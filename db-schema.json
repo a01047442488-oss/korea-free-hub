@@ -15,7 +15,26 @@
       "Only data the user creates or toggles (posts, listings, favorites, checklists, memos) is persisted.",
       "Apps are linked by relative paths (../<app>/index.html) so the whole web-apps folder can be deployed as-is."
     ],
-    "appCount": 10
+    "appCount": 17,
+    "versionNote": "v3.0.0 — 11~17위 신규 라이브 앱 7종 추가(정리콕·출석/포인트 레이더·로컬 체험단 0%·오늘의 운세/타로·실손 청구 체크·청약/전세안심 레이더·인스타→지도/음력 변환), 지원금레이더 고수요 환급금·장려금 섹션 추가, PWA(manifest·서비스 워커·아이콘) 적용.",
+    "pwa": {
+      "manifest": "manifest.webmanifest",
+      "serviceWorker": "sw.js",
+      "cacheVersion": "damoa0won-v1",
+      "documentStrategy": "network-first (4s timeout) -> cached shell fallback",
+      "assetStrategy": "cache-first + background refresh",
+      "ignored": "cross-origin requests and requests outside the service worker scope",
+      "scope": "./ (repo root, GitHub Pages /korea-free-hub/) · identical copy synced at korea-free-hub/manifest.webmanifest, korea-free-hub/sw.js, korea-free-hub/icons/",
+      "icons": [
+        "icons/icon-192.png",
+        "icons/icon-512.png",
+        "icons/icon-maskable-512.png",
+        "icons/apple-touch-icon.png",
+        "icons/favicon-32.png",
+        "icons/favicon.ico"
+      ],
+      "installUx": "beforeinstallprompt one-tap install + iOS/Android manual guide modal + installed state (이미 앱처럼 실행 중)"
+    }
   },
   "platforms": {
     "dongnaenanoom": {
@@ -278,7 +297,8 @@
         "checks": "korea-free-hub-db/jiwonradar/checks/<id>_<n>.json",
         "memos": "korea-free-hub-db/jiwonradar/memos/<id>.json"
       },
-      "sampleData": "지원사업 12개 카탈로그와 금액·마감일은 HTML 내장 '안내 예시'이며 저장 대상이 아님. 공식 포털 링크: bizinfo.go.kr, sbiz24.kr, gov.kr, bokjiro.go.kr, k-startup.go.kr."
+      "sampleData": "지원사업 12개 카탈로그와 금액·마감일은 HTML 내장 '안내 예시'이며 저장 대상이 아님. 공식 포털 링크: bizinfo.go.kr, sbiz24.kr, gov.kr, bokjiro.go.kr, k-startup.go.kr. 고수요 환급금·장려금 5곳은 공식 포털 홈 링크만 제공하며 금액·자격은 공식 공고 확인 필요.",
+      "highDemandSection": "고수요 환급금·장려금 바로가기(jrBenefits): 정부24 혜택알리미(plus.gov.kr/portal/benefitV2/), 근로·자녀장려금(hometax.go.kr), 정부24 미환급금(gov.kr), 건강보험료·병원비 환급(nhis.or.kr), 소상공인24(sbiz24.kr) 공식 링크 5곳. 저장 키 변경 없음(정적 링크 섹션)."
     },
     "ansimmedi24": {
       "rank": 5,
@@ -631,6 +651,334 @@
       },
       "sampleData": "예시 상품 10개(구룡포 과메기·흥해 시금치·경주 햇사과·영덕 황태채·여수 돌산갓김치·완도 미역·제주 감귤·평창 감자·괴산 절임배추·구룡포 바다 꾸러미), 제철 수확 월, 생산자 스토리, 수수료 12~15%·도소매 마진 약 45%·공동구매 목표 30명·묶음 할인 10%·무료배송 3만 원 가정은 HTML 내장 '예시 데이터/가정치'이며 저장 대상이 아님.",
       "v2Note": "v2.0 월드클래스: 1~12월 제철 수확 캘린더·생산자 스토리·3단 투명 가격 비교표(도소매 마진 약 45% 가정)·공동구매 게이지(sd_group_<id>)·제철 꾸러미 담기 시뮬레이터(sd_box) 추가."
+    },
+    "jeongrikok": {
+      "rank": 11,
+      "name": "정리콕",
+      "version": "1.0",
+      "subtitle": "1분 탈퇴·구독 해지 대시보드",
+      "folder": "jeongrikok/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "jk_state_<id>",
+          "valueType": "text",
+          "description": "\"planned\"(해지 예정) 또는 \"done\"(해지 완료). 키가 없으면 미정. id는 내장 서비스 id 또는 jk_custom_ id"
+        },
+        {
+          "pattern": "jk_custom_<id>",
+          "valueType": "json",
+          "description": "사용자가 직접 추가한 서비스",
+          "fields": {
+            "id": "string (c + epoch ms)",
+            "name": "string",
+            "cat": "string (포털·SNS | 쇼핑·배달 | OTT·콘텐츠 | 통신·멤버십 | 금융·기타)",
+            "fee": "number (월 이용료, 원)",
+            "memo": "string",
+            "custom": "boolean (true)",
+            "createdAt": "number (epoch ms)"
+          }
+        }
+      ],
+      "sheetsTabs": [
+        "정리상태",
+        "내가추가한서비스"
+      ],
+      "driveFolder": "korea-free-hub-db/jeongrikok/",
+      "driveLayout": {
+        "states": "korea-free-hub-db/jeongrikok/states/<id>.json",
+        "custom": "korea-free-hub-db/jeongrikok/custom/<id>.json"
+      },
+      "sampleData": "서비스 26곳(포털·SNS 5·쇼핑·배달 5·OTT·콘텐츠 5·통신·멤버십 6·금융·기타 5)의 난이도·단계별 가이드·예상 월 이용료는 HTML 내장 참고 예시(저장 대상 아님). 공식 링크는 각 서비스 공식 홈페이지.",
+      "v3Note": "절약 계산 합계·추가 절약 시뮬레이션은 입력한 상태·예시 이용료를 단순 합산한 참고치. 절약 계산 입력(jkExtraFee)은 저장하지 않음."
+    },
+    "pointradar": {
+      "rank": 12,
+      "name": "출석·포인트 레이더",
+      "version": "1.0",
+      "subtitle": "매일 출석 루틴·소멸 포인트·구매확정 체크",
+      "folder": "pointradar/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "pr_att_<id>",
+          "valueType": "text",
+          "description": "오늘 출석 체크한 날짜(YYYY-MM-DD). 날짜가 지나면 자동으로 미체크 상태로 초기화"
+        },
+        {
+          "pattern": "pr_streak_<id>",
+          "valueType": "json",
+          "description": "연속 출석 기록",
+          "fields": {
+            "count": "number",
+            "lastDate": "string (YYYY-MM-DD)"
+          }
+        },
+        {
+          "pattern": "pr_point_<id>",
+          "valueType": "json",
+          "description": "소멸 예정 포인트·통신사 혜택 항목",
+          "fields": {
+            "id": "string (p/ex + epoch ms)",
+            "name": "string",
+            "amount": "number (원·P)",
+            "expiry": "string (YYYY-MM-DD)",
+            "note": "string",
+            "example": "boolean (예시 항목이면 true)",
+            "createdAt": "number (epoch ms)"
+          }
+        },
+        {
+          "pattern": "pr_buy_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "쇼핑 플랫폼 구매확정 체크 완료 (id: coupang, naver, gmarket, 11st, ssg, kurly, musinsa, oliveyoung)"
+        },
+        {
+          "pattern": "pr_routine_<id>",
+          "valueType": "json",
+          "description": "사용자가 추가한 출석 루틴",
+          "fields": {
+            "id": "string (cr + epoch ms)",
+            "name": "string",
+            "dailyEst": "number (하루 예상 적립, 원)",
+            "tip": "string",
+            "custom": "boolean (true)",
+            "createdAt": "number (epoch ms)"
+          }
+        },
+        {
+          "pattern": "pr_carrier_<n>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "통신사 장기혜택 점검표 n번째 항목 체크 (n = 0~4)"
+        },
+        {
+          "pattern": "pr_carrier_est",
+          "valueType": "text",
+          "description": "통신사 장기혜택 예상 금액(연, 원) — 숫자 문자열"
+        }
+      ],
+      "sheetsTabs": [
+        "출석체크",
+        "연속출석",
+        "포인트·혜택",
+        "구매확정",
+        "내출석루틴",
+        "통신사혜택예상"
+      ],
+      "driveFolder": "korea-free-hub-db/pointradar/",
+      "driveLayout": {
+        "att": "korea-free-hub-db/pointradar/att/<id>.json",
+        "streaks": "korea-free-hub-db/pointradar/streaks/<id>.json",
+        "points": "korea-free-hub-db/pointradar/points/<id>.json",
+        "buys": "korea-free-hub-db/pointradar/buys/<id>.json",
+        "routines": "korea-free-hub-db/pointradar/routines/<id>.json",
+        "carrier": "korea-free-hub-db/pointradar/carrier.json"
+      },
+      "sampleData": "출석 루틴 6개·하루 예상 적립·플랫폼별 연간 예상 포인트 8곳·연간 예상 회수 계산은 HTML 내장 예시/가정치(저장 대상 아님). 공식 조회 링크: cardpoint.or.kr, accountinfo.or.kr, payinfo.or.kr, smartchoice.or.kr, sktelecom.com, kt.com, lguplus.com.",
+      "v3Note": "연간 예상 회수 = 만료 전 모아둔 포인트 + 출석 루틴 하루 적립×365 + 구매확정 체크 예상 + 통신사 혜택 예상(직접 입력)."
+    },
+    "localtrial": {
+      "rank": 13,
+      "name": "로컬 체험단 0%",
+      "version": "1.0",
+      "subtitle": "포항·경주 무료 체험단",
+      "folder": "localtrial/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "lt_apply_<id>",
+          "valueType": "json",
+          "description": "내 체험 신청·리뷰 마감 기록",
+          "fields": {
+            "id": "string (a + epoch ms)",
+            "name": "string",
+            "visitAt": "string (YYYY-MM-DD, 빈 값 가능)",
+            "deadline": "string (YYYY-MM-DD, 리뷰 마감일)",
+            "memo": "string",
+            "done": "boolean (리뷰 작성 완료)",
+            "createdAt": "number (epoch ms)"
+          }
+        },
+        {
+          "pattern": "lt_recruit_<id>",
+          "valueType": "json",
+          "description": "사장님 체험단 모집 공고 미리보기(localStorage에만 저장)",
+          "fields": {
+            "id": "string (r + epoch ms)",
+            "name": "string",
+            "cat": "string (카페·맛집 | 숙박·여행 | 뷰티·건강 | 생활·쇼핑)",
+            "region": "string (포항 | 경주 | 온라인)",
+            "count": "number (모집 인원)",
+            "offer": "string",
+            "deadline": "string (YYYY-MM-DD)",
+            "contact": "string",
+            "createdAt": "number (epoch ms)"
+          }
+        }
+      ],
+      "sheetsTabs": [
+        "체험신청",
+        "모집공고미리보기"
+      ],
+      "driveFolder": "korea-free-hub-db/localtrial/",
+      "driveLayout": {
+        "applies": "korea-free-hub-db/localtrial/applies/<id>.json",
+        "recruits": "korea-free-hub-db/localtrial/recruits/<id>.json"
+      },
+      "sampleData": "대표 파트너 2곳(마초마린 카페·경주 보문채펜션)의 주소·영업·시설 정보는 공개 자료 기준이며 체험단 모집·무료 제공 조건은 미확정. 그 외 예시 카드 6개는 실제 업체가 아님(저장 대상 아님). 플랫폼 링크: revu.net, chvu.co.kr, seoulouba.co.kr.",
+      "v3Note": "무료 체험·제공 조건을 임의로 만들지 않았으며, 대표 파트너 카드에는 \"체험단 모집 준비 중 / 예시 안내\" 배지를 표시."
+    },
+    "dailyfun": {
+      "rank": 14,
+      "name": "오늘의 운세·타로",
+      "version": "1.0",
+      "subtitle": "오늘의 3장 타로·운세·커피·여행 성향 테스트",
+      "folder": "dailyfun/index.html",
+      "source": "built-in-this-task",
+      "keys": [],
+      "sheetsTabs": [],
+      "driveFolder": "korea-free-hub-db/dailyfun/",
+      "driveLayout": {},
+      "sampleData": "타로 12종 아키타입·운세 문구·행운 색/숫자·추천 카페 메뉴 7종·여행 무드 7종·성향 테스트 5문항/4아키타입은 HTML 내장 재미용 콘텐츠이며 저장 대상 아님.",
+      "v3Note": "localStorage 저장 없음(생년월일·선택값은 계산에만 사용하며 서버 전송·저장 없음). 오늘의 운세는 오늘 날짜 + 생년월일 해시로 같은 날 같은 결과를 보장."
+    },
+    "silsoncheck": {
+      "rank": 15,
+      "name": "실손 청구 체크",
+      "version": "1.0",
+      "subtitle": "보험·실손 청구 서류 체크·숨은 보험금 조회",
+      "folder": "silsoncheck/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "sc_doc_<type>_<item>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "진료 유형별 서류 체크 (type: outpatient | pharmacy | inpatient | surgery, item: 서류 id)"
+        },
+        {
+          "pattern": "sc_claim_<id>",
+          "valueType": "json",
+          "description": "내 청구 기록",
+          "fields": {
+            "id": "string (c + epoch ms)",
+            "date": "string (YYYY-MM-DD, 진료일)",
+            "hospital": "string",
+            "type": "string (통원 진료 | 약국 처방 | 입원 | 수술·특약)",
+            "amount": "number (청구 금액, 원)",
+            "insurer": "string (보험사명)",
+            "status": "string (준비중 | 청구완료 | 지급완료)",
+            "createdAt": "number (epoch ms)"
+          }
+        }
+      ],
+      "sheetsTabs": [
+        "서류체크",
+        "청구기록"
+      ],
+      "driveFolder": "korea-free-hub-db/silsoncheck/",
+      "driveLayout": {
+        "docs": "korea-free-hub-db/silsoncheck/docs/<type>_<item>.json",
+        "claims": "korea-free-hub-db/silsoncheck/claims/<id>.json"
+      },
+      "sampleData": "진료 유형 4종 서류 체크리스트(27개 항목)·주요 보험사 고객센터 8곳(삼성화재 1588-5114, 현대해상 1588-5656, DB손해보험 1588-0100, KB손해보험 1544-0114, 메리츠화재 1566-7711, 한화손해보험 1566-8000, 우체국보험 1599-0100, 농협손해보험 1644-9000)은 공개 자료 기준 참고 정보(저장 대상 아님). 공식 조회: cont.insure.or.kr, klia.or.kr, knia.or.kr, nhis.or.kr, gov.kr.",
+      "v3Note": "안심메디 24(../ansimmedi24/index.html)로 교차 링크."
+    },
+    "safehome": {
+      "rank": 16,
+      "name": "청약·전세안심 레이더",
+      "version": "1.0",
+      "subtitle": "청약·전세 계약 전 안전 체크·전세가율 계산",
+      "folder": "safehome/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "sh_check_<stage>_<item>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "3단계 안전 체크리스트 체크 (stage: before | day | after)"
+        },
+        {
+          "pattern": "sh_house_<id>",
+          "valueType": "json",
+          "description": "집 후보 비교 노트",
+          "fields": {
+            "id": "string (h + epoch ms)",
+            "name": "string",
+            "price": "number (매매 시세, 만원)",
+            "deposit": "number (보증금, 만원)",
+            "mortgage": "number (선순위 근저당, 만원)",
+            "memo": "string",
+            "createdAt": "number (epoch ms)"
+          }
+        }
+      ],
+      "sheetsTabs": [
+        "안전체크",
+        "집후보노트"
+      ],
+      "driveFolder": "korea-free-hub-db/safehome/",
+      "driveLayout": {
+        "checks": "korea-free-hub-db/safehome/checks/<stage>_<item>.json",
+        "houses": "korea-free-hub-db/safehome/houses/<id>.json"
+      },
+      "sampleData": "3단계 체크 항목 23개·전세가율/총부담 비율 간이 판정 기준(총부담 70% 이하 양호·80% 이하 주의·초과 위험, 80% 기준 안전 한도 = 시세×0.8−선순위 근저당)은 HTML 내장 참고 정보(저장 대상 아님). 공식 링크: applyhome.co.kr, apply.lh.go.kr, iros.go.kr, gov.kr, rt.molit.go.kr, khug.or.kr.",
+      "v3Note": "계산 결과는 입력값으로만 계산한 간이 참고치이며 법률·부동산 자문이 아님."
+    },
+    "lifetools": {
+      "rank": 17,
+      "name": "인스타→지도·음력 변환",
+      "version": "1.0",
+      "subtitle": "인스타→카카오맵·음력 생신 양력 변환",
+      "folder": "lifetools/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "lt_place_<id>",
+          "valueType": "json",
+          "description": "지도 링크로 변환·저장한 장소",
+          "fields": {
+            "id": "string (p + 32bit hash of normalized name)",
+            "name": "string",
+            "createdAt": "number (epoch ms)"
+          }
+        },
+        {
+          "pattern": "lt_visit_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "장소 방문 완료 체크"
+        },
+        {
+          "pattern": "lt_lunar_<id>",
+          "valueType": "json",
+          "description": "저장한 가족 음력 생신",
+          "fields": {
+            "id": "string (f + epoch ms)",
+            "name": "string",
+            "month": "number (1~12)",
+            "day": "number (1~30)",
+            "leap": "boolean (윤달)",
+            "birthYear": "number | null (음력 태어난 해, 1900~2049)",
+            "createdAt": "number (epoch ms)"
+          }
+        }
+      ],
+      "sheetsTabs": [
+        "지도장소",
+        "방문체크",
+        "가족생신"
+      ],
+      "driveFolder": "korea-free-hub-db/lifetools/",
+      "driveLayout": {
+        "places": "korea-free-hub-db/lifetools/places/<id>.json",
+        "visits": "korea-free-hub-db/lifetools/visits/<id>.json",
+        "lunar": "korea-free-hub-db/lifetools/lunar/<id>.json"
+      },
+      "sampleData": "1900~2049년 음력→양력 변환표(LUNAR_TABLE, 한국천문연구원 음양력 데이터 기반 korean_lunar_calendar로 생성·전수 대조)와 포항·경주 샘플 10곳은 HTML 내장 상수(저장 대상 아님). 지도 링크는 map.kakao.com·map.naver.com 검색 URL로 변환.",
+      "v3Note": "지원 범위: 음력 1900~2049년, 양력 변환 표 2026~2030년. 범위 밖은 추측하지 않고 안내만 표시. .ics 파일은 2026~2030년 양력 생신을 종일 VEVENT 5개로 생성."
     }
   },
   "hubExport": {
@@ -640,7 +988,7 @@
       "exportedAt": "2026-12-19T09:00:00.000Z",
       "hub": "다모아0원 무료 플랫폼",
       "version": "3.0",
-      "note": "localStorage key-value backup for Google Drive / Sheets sync (all 10 platforms). Sample data is not included; only this browser's saved keys are exported.",
+      "note": "localStorage key-value backup for Google Drive / Sheets sync (all 17 platforms). Sample data is not included; only this browser's saved keys are exported.",
       "apps": {
         "dongnaenanoom": {
           "dn_fav_pk-bike": "1",
@@ -687,6 +1035,34 @@
           "sd_item_i1766100000000": "{\"id\":\"i1766100000000\",\"name\":\"구룡포 과메기 세트\",\"producer\":\"구룡포 바다농장\",\"cat\":\"지역특산물\",\"region\":\"포항(구룡포·흥해)\",\"price\":32000,\"feeRate\":0.14,\"custom\":true,\"createdAt\":1766100000000}",
           "sd_box": "{\"sd-gwamegi\":1,\"sd-apple\":1}",
           "sd_group_sd-gwamegi": "1"
+        },
+        "jeongrikok": {
+          "jk_state_netflix": "planned",
+          "jk_custom_c1766100000000": "{\"id\":\"c1766100000000\",\"name\":\"우리동네 요가 구독\",\"cat\":\"금융·기타\",\"fee\":9900,\"memo\":\"앱 설정에서 해지\",\"custom\":true,\"createdAt\":1766100000000}"
+        },
+        "pointradar": {
+          "pr_att_r-tel": "2026-12-19",
+          "pr_streak_r-tel": "{\"count\":3,\"lastDate\":\"2026-12-19\"}",
+          "pr_point_p1766100000000": "{\"id\":\"p1766100000000\",\"name\":\"카드 포인트\",\"amount\":12000,\"expiry\":\"2027-01-31\",\"note\":\"\",\"createdAt\":1766100000000}",
+          "pr_buy_coupang": "1",
+          "pr_carrier_est": "120000"
+        },
+        "localtrial": {
+          "lt_apply_a1766100000000": "{\"id\":\"a1766100000000\",\"name\":\"흥해 카페 체험단\",\"visitAt\":\"2026-12-24\",\"deadline\":\"2026-12-31\",\"memo\":\"블로그 후기\",\"done\":false,\"createdAt\":1766100000000}",
+          "lt_recruit_r1766100000000": "{\"id\":\"r1766100000000\",\"name\":\"흥해 OO카페\",\"cat\":\"카페·맛집\",\"region\":\"포항\",\"count\":5,\"offer\":\"대표 음료 1잔 (예시)\",\"deadline\":\"2027-01-15\",\"contact\":\"인스타 DM\",\"createdAt\":1766100000000}"
+        },
+        "silsoncheck": {
+          "sc_doc_outpatient_receipt": "1",
+          "sc_claim_c1766100000000": "{\"id\":\"c1766100000000\",\"date\":\"2026-12-18\",\"hospital\":\"흥해 OO의원\",\"type\":\"통원 진료\",\"amount\":35000,\"insurer\":\"삼성화재\",\"status\":\"청구완료\",\"createdAt\":1766100000000}"
+        },
+        "safehome": {
+          "sh_check_before_registry": "1",
+          "sh_house_h1766100000000": "{\"id\":\"h1766100000000\",\"name\":\"흥해 OO빌라 3층\",\"price\":25000,\"deposit\":17000,\"mortgage\":2000,\"memo\":\"역세권\",\"createdAt\":1766100000000}"
+        },
+        "lifetools": {
+          "lt_place_p1a2b3c": "{\"id\":\"p1a2b3c\",\"name\":\"마초마린 카페\",\"createdAt\":1766100000000}",
+          "lt_visit_p1a2b3c": "1",
+          "lt_lunar_f1766100000000": "{\"id\":\"f1766100000000\",\"name\":\"어머니\",\"month\":8,\"day\":15,\"leap\":false,\"birthYear\":1958,\"createdAt\":1766100000000}"
         }
       }
     }
@@ -703,7 +1079,13 @@
       "korea-free-hub-db/freepark/{favs,tips,cong}/ + parkmemo.json",
       "korea-free-hub-db/seniorjob/{favs,posts,safety}/ + profile.json",
       "korea-free-hub-db/invitecard/{drafts,rsvp}/",
-      "korea-free-hub-db/sanjidirect/{favs,items,group}/ + box.json"
+      "korea-free-hub-db/sanjidirect/{favs,items,group}/ + box.json",
+      "korea-free-hub-db/jeongrikok/{states,custom}/",
+      "korea-free-hub-db/pointradar/{att,streaks,points,buys,routines}/ + carrier.json",
+      "korea-free-hub-db/localtrial/{applies,recruits}/",
+      "korea-free-hub-db/silsoncheck/{docs,claims}/",
+      "korea-free-hub-db/safehome/{checks,houses}/",
+      "korea-free-hub-db/lifetools/{places,visits,lunar}/"
     ],
     "sheets": {
       "spreadsheetName": "다모아0원 무료 플랫폼 DB",
@@ -759,6 +1141,34 @@
           "등록상품",
           "제철꾸러미",
           "공동구매참여"
+        ],
+        "jeongrikok": [
+          "정리상태",
+          "내가추가한서비스"
+        ],
+        "pointradar": [
+          "출석체크",
+          "연속출석",
+          "포인트·혜택",
+          "구매확정"
+        ],
+        "localtrial": [
+          "체험신청",
+          "모집공고미리보기"
+        ],
+        "dailyfun": [],
+        "silsoncheck": [
+          "서류체크",
+          "청구기록"
+        ],
+        "safehome": [
+          "안전체크",
+          "집후보노트"
+        ],
+        "lifetools": [
+          "지도장소",
+          "방문체크",
+          "가족생신"
         ]
       }
     },
@@ -770,9 +1180,10 @@
     ]
   },
   "disclaimers": [
-    "허브·이웃마루·지원금레이더·안심메디 24·알뜰체크·주차콕·다시일터·초대톡·산지직통 0%의 기본 데이터는 모두 예시 데이터이며 실제 거래·공고·진료·가격·주차·채용·초대장·산지 상품 정보가 아니다.(마초마린 카페 1곳은 공개 기준 실제 안내)",
+    "허브·이웃마루·지원금레이더·안심메디 24·알뜰체크·주차콕·다시일터·초대톡·산지직통 0%·정리콕·출석/포인트 레이더·로컬 체험단 0%·오늘의 운세/타로·실손 청구 체크·청약/전세안심 레이더·인스타→지도/음력 변환의 기본 데이터는 모두 예시 데이터이며 실제 거래·공고·진료·가격·주차·채용·초대장·산지 상품·구독료·포인트·체험단·운세·보험금·전세가율 정보가 아니다.(마초마린 카페·경주 보문채펜션 공개 정보는 공개 자료 기준)",
     "6~10위 앱(알뜰체크·주차콕·다시일터·초대톡·산지직통 0%)은 v2.0 월드클래스 업그레이드로 추가된 가격 추이·구매 타이밍·혼잡도·주차 요금·매칭 점수·D-Day·식순·RSVP·제철·공동구매 참여 인원·3단 가격 비교·절약액 모두 예시 데이터·가정치로 계산한 참고 정보다.",
     "미식한바퀴 v3.0과 바로숙박 0% v2.1은 박상준님의 Pickle이 전달한 HTML을 수정 없이 복사한 것이다.",
-    "이 스키마는 2026-12-19 기준 현재 코드에 실제로 쓰이는 localStorage 키만 기록한다. (1~10위 앱 10개 플랫폼 · schemaVersion 2.0.0)"
+    "이 스키마는 2026-12-19 기준 현재 코드에 실제로 쓰이는 localStorage 키만 기록한다. (1~17위 앱 17개 플랫폼 · schemaVersion 3.0.0 · PWA 적용)",
+    "11~17위 앱(정리콕·출석/포인트 레이더·로컬 체험단 0%·오늘의 운세/타로·실손 청구 체크·청약/전세안심 레이더·인스타→지도/음력 변환)은 2026-12-19 신규 제작한 독립 웹 앱이다. 예상 이용료·포인트·연간 회수액·체험단 예시 카드·타로/운세·청구 서류·전세가율 판정은 참고 예시이며, 음력→양력 변환표(1900~2049)는 한국천문연구원 음양력 기반 생성 데이터를 내장해 오프라인 계산한다."
   ]
 }
