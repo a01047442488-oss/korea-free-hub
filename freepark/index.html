@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>주차콕 v2.0 · 전국 무료·공영주차장 & 개방 화장실</title>
+<meta name="description" content="포항·경주 영일대해수욕장·환호공원·동궁과 월지·황리단길 일대부터 전국까지 무료·공영주차장, 개방 화장실, 전기차 충전 정보를 찾아보세요. 혼잡도 참고 배지, 주차 요금 시뮬레이터, 내 주차 위치·기둥 번호 메모까지. 주차콕 v2.0.">
+<meta name="keywords" content="무료주차장, 공영주차장, 개방화장실, 전기차 충전소, 포항 주차장, 경주 주차장, 영일대, 환호공원, 동궁과 월지, 황리단길, 주차콕, 대한민국 무료 플랫폼 허브">
+<meta name="theme-color" content="#0B86BA">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대한민국 무료 플랫폼 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="주차콕 v2.0 · 전국 무료·공영주차장 & 개방 화장실">
+<meta property="og:description" content="영일대·환호공원·동궁과 월지·황리단길부터 전국까지 무료·공영주차장, 개방 화장실, 전기차 충전 정보를 한눈에. 이웃 제보와 카카오맵 확인. 대한민국 무료 플랫폼 허브 7위 웹 앱.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="주차콕 v2.0 · 전국 무료·공영주차장 & 개방 화장실">
+<meta name="twitter:description" content="영일대·환호공원·동궁과 월지·황리단길부터 전국까지 무료·공영주차장, 개방 화장실, 전기차 충전 정보를 한눈에. 이웃 제보와 카카오맵 확인. 대한민국 무료 플랫폼 허브 7위 웹 앱.">
+<style>
+/* ===== 대한민국 무료 플랫폼 허브 공통 테마 (sunny coastal palette) ===== */
+:root {
+  --bg: #F4FAFD;
+  --bg-alt: #E7F4FA;
+  --surface: #FFFFFF;
+  --ink: #133245;
+  --ink-secondary: #3C5F73;
+  --ink-muted: #658496;
+  --accent: #FF6B4A;
+  --accent-strong: #E35130;
+  --accent-soft: #FFF0EB;
+  --navy: #0B86BA;
+  --navy-soft: #E0F3FB;
+  --slate: #0E9FA8;
+  --slate-soft: #E2F7F6;
+  --rose: #F2526B;
+  --sun: #FFC93C;
+  --sun-strong: #F2A200;
+  --sun-soft: #FFF7D6;
+  --mint: #14A36F;
+  --mint-soft: #E4F7EE;
+  --line: rgba(11, 134, 186, 0.12);
+  --line-strong: rgba(11, 134, 186, 0.22);
+  --shadow-sm: 0 4px 14px rgba(11, 134, 186, 0.07);
+  --shadow: 0 12px 30px rgba(11, 134, 186, 0.11);
+  --shadow-lg: 0 20px 46px rgba(11, 134, 186, 0.20);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-serif: "Hahmlet", "Noto Serif KR", Georgia, serif;
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+
+.glyph { width: 20px; height: 20px; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.hidden { display: none !important; }
+.muted-note { font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+@media (min-width: 768px) { .wrap { padding: 0 28px; } }
+
+/* ===== Header ===== */
+.site-header {
+  background: linear-gradient(135deg, #077EB5 0%, #16A6C8 55%, #37C7C9 100%);
+  color: #FFFFFF;
+  padding: 12px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 102, 0.50), rgba(255, 224, 102, 0) 68%);
+  pointer-events: none;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: #FFFFFF; min-width: 0; }
+.brand-logo { width: 34px; height: 34px; flex-shrink: 0; display: block; }
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.brand-pill {
+  font-size: 11px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #FFE066, #FFA931);
+  color: #133245;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.top-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #133245;
+  background: linear-gradient(135deg, #FFE066, #FFC93C);
+  border-radius: 999px;
+  padding: 7px 11px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(8, 70, 100, 0.18);
+}
+.hub-link:hover { background: #FFD94A; }
+.share-btn {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.share-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.desktop-nav { display: none; align-items: center; gap: 4px; }
+@media (min-width: 960px) { .desktop-nav { display: flex; } }
+.dnav-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.dnav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+.dnav-btn.active { background: rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+
+@media (max-width: 760px) { .brand-pill { display: none; } .brand-title { font-size: 16.5px; } }
+@media (max-width: 420px) { .brand-logo { width: 30px; height: 30px; } .hub-link { padding: 6px 9px; font-size: 11px; } .share-btn { padding: 6px 9px; font-size: 11px; } }
+
+.hero-headline { padding: 4px 0 22px; position: relative; z-index: 2; }
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 4.4vw, 36px);
+  line-height: 1.22;
+  font-weight: 700;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.hero-title em { font-style: normal; color: #FFE066; }
+.hero-sub { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.92); max-width: 680px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.hero-chip {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* ===== Sticky desktop section nav ===== */
+.desk-sticky {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 960px) { .desk-sticky { display: block; } }
+.desk-sticky-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.desk-sticky .stab {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.desk-sticky .stab.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.desk-sticky .stab-note { margin-left: auto; font-size: 12px; color: var(--ink-muted); font-weight: 700; }
+
+/* ===== Views ===== */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ===== Search bar ===== */
+.search-bar {
+  margin: 16px 0 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  padding: 6px 12px;
+  box-shadow: var(--shadow-sm);
+}
+.search-bar .glyph { color: var(--ink-muted); }
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  min-height: 40px;
+  outline: none;
+  min-width: 0;
+}
+
+/* ===== Rails & chips ===== */
+.rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rail::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.chip.active, .chip[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+.chip.cat-chip.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+.chip:active { transform: scale(0.96); }
+.rail-label { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); margin: 10px 0 0; letter-spacing: 0.01em; }
+
+/* ===== Section head ===== */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 12px;
+  flex-wrap: wrap;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.section-note { font-size: 12px; color: var(--ink-muted); }
+
+/* ===== Buttons ===== */
+.btn {
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: transform 0.12s ease;
+  line-height: 1.2;
+}
+.btn:active { transform: scale(0.97); }
+.btn-gold { background: linear-gradient(135deg, #FF7F5C, #FF5B3B); color: #FFFFFF; box-shadow: 0 6px 16px rgba(255, 91, 59, 0.28); }
+.btn-sun { background: linear-gradient(135deg, #FFE066, #FFC43D); color: #133245; box-shadow: 0 6px 16px rgba(242, 162, 0, 0.24); }
+.btn-navy { background: var(--navy); color: #FFFFFF; }
+.btn-primary { background: linear-gradient(135deg, #0B86BA, #12A9C4); color: #FFFFFF; }
+.btn-soft { background: var(--bg-alt); color: var(--ink); border: 1px solid var(--line-strong); }
+.btn-danger { background: rgba(180, 76, 66, 0.12); color: var(--rose); border: 1px solid rgba(180, 76, 66, 0.28); }
+.btn-ghost { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.45); }
+.btn-sm { min-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }
+.btn-block { width: 100%; }
+
+/* ===== Panels & notices ===== */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+.notice-box {
+  background: var(--sun-soft);
+  border: 1px solid rgba(242, 162, 0, 0.30);
+  color: #5B4A12;
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.notice-box strong { color: #3F3308; }
+.notice-box.blue { background: var(--navy-soft); border-color: rgba(11, 134, 186, 0.22); color: #16455C; }
+.notice-box.blue strong { color: #0E3A4F; }
+.notice-box.coral { background: var(--accent-soft); border-color: rgba(255, 107, 74, 0.30); color: #7A2E1A; }
+.notice-box.coral strong { color: #5E2112; }
+.notice-box.mint { background: var(--mint-soft); border-color: rgba(20, 163, 111, 0.28); color: #0E5038; }
+.notice-box.mint strong { color: #0B3E2B; }
+
+/* ===== Forms ===== */
+.field { margin-bottom: 13px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 5px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.field textarea { min-height: 82px; resize: vertical; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+.field-hint { font-size: 11.5px; color: var(--ink-muted); margin-top: 4px; }
+
+/* ===== Portal cards (shared) ===== */
+.portal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+@media (min-width: 700px) { .portal-grid { grid-template-columns: repeat(3, 1fr); } }
+.portal-grid.two { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .portal-grid.two { grid-template-columns: repeat(2, 1fr); } }
+.portal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.portal-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.portal-top { display: flex; align-items: center; gap: 9px; }
+.portal-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #FFE066, #FFB23E);
+  color: #133245;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 16px;
+}
+.portal-name { font-family: var(--font-serif); font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+.portal-tag { font-size: 10.2px; font-weight: 800; color: var(--navy); background: var(--navy-soft); border-radius: 7px; padding: 2px 7px; display: inline-block; }
+.portal-desc { margin: 0; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; }
+.portal-url { font-size: 11.5px; font-weight: 700; color: var(--navy); margin-top: auto; word-break: break-all; }
+
+/* ===== Form actions ===== */
+.pw-form-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pw-form-actions .btn { flex: 1; }
+
+/* ===== Modal / sheet ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 30, 44, 0.62);
+  backdrop-filter: blur(5px);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.overlay.open { display: flex; }
+@media (min-width: 720px) { .overlay { align-items: center; padding: 20px; } }
+.sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+@media (min-width: 720px) { .sheet { border-radius: 22px; } }
+.sheet-art { height: 190px; position: relative; overflow: hidden; }
+.sheet-art svg { width: 100%; height: 100%; display: block; }
+.sheet-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(19, 50, 69, 0.62);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.sheet-body { padding: 18px 18px 10px; }
+
+/* ===== Favorites heart ===== */
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(19, 50, 69, 0.45);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+.fav-btn.active { background: var(--rose); }
+.fav-btn:active { transform: scale(0.88); }
+.fav-inline {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.fav-inline.active { background: var(--rose); border-color: var(--rose); color: #FFFFFF; }
+
+/* ===== Tags & info ===== */
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.mini-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-alt);
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+.sample-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #133245;
+  border: 1px solid rgba(19, 50, 69, 0.08);
+  white-space: nowrap;
+}
+.sample-badge.custom { background: #E4F7EE; color: #0E6B47; border-color: rgba(20, 163, 111, 0.3); }
+.sample-badge.live { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.4); }
+
+.info-list {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.info-row { display: flex; gap: 10px; }
+.info-label { min-width: 74px; font-weight: 700; color: var(--ink-muted); flex-shrink: 0; }
+
+/* ===== Empty state ===== */
+.empty-state {
+  text-align: center;
+  padding: 36px 18px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  grid-column: 1 / -1;
+}
+.empty-state h3 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 17px; color: var(--ink); }
+.empty-state p { margin: 0 0 12px; font-size: 13.5px; }
+
+/* ===== Inline delete toggle ===== */
+.del-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.del-toggle .del-q { font-size: 12px; font-weight: 800; color: var(--accent-strong); }
+.del-toggle.confirming .del-btn { display: none; }
+
+/* ===== Selectable text box ===== */
+.select-box {
+  background: var(--bg);
+  border: 1px dashed var(--line-strong);
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+.select-box::selection { background: #FFE066; }
+
+/* ===== Bottom nav ===== */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+.nav-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.nav-inner.nav-3 { grid-template-columns: repeat(3, 1fr); }
+.nav-inner.nav-5 { grid-template-columns: repeat(5, 1fr); }
+.nav-btn {
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  position: relative;
+  text-decoration: none;
+  padding: 0 2px;
+  text-align: center;
+}
+.nav-btn.active { color: var(--ink); background: var(--accent-soft); }
+.nav-btn.active svg { color: var(--accent-strong); }
+.nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 16%;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 300;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== Footer ===== */
+.site-footer {
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-alt);
+  padding: 26px 0 34px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.footer-disclaimer {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink-secondary);
+}
+.footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.footer-links a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+
+/* ===== Desktop responsive ===== */
+@media (min-width: 960px) {
+  body { padding-bottom: 0; }
+  .bottom-nav { display: none; }
+  .toast { bottom: 28px; }
+}
+
+/* decorative wave divider helper */
+.wave-strip { display: block; width: 100%; height: 26px; margin-top: -1px; }
+
+/* ===== Step flow cards (shared) ===== */
+.steps-flow { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0 4px; }
+@media (min-width: 700px) { .steps-flow { grid-template-columns: repeat(4, 1fr); } }
+.flow-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; box-shadow: var(--shadow-sm); }
+.flow-card b { display: inline-flex; width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, #FFE066, #FFA931); color: #133245; align-items: center; justify-content: center; font-size: 12px; margin-bottom: 6px; }
+.flow-card strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+.flow-card span { font-size: 12px; color: var(--ink-secondary); line-height: 1.5; display: block; }
+
+/* ===== 주차콕 전용 ===== */
+.fp-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #E0F3FB, #E2F7F6);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+.fp-summary-row strong { color: var(--accent-strong); font-size: 15px; }
+
+.fp-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+@media (min-width: 640px) { .fp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .fp-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.fp-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.fp-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.fp-card.custom { border-color: rgba(20, 163, 111, 0.45); }
+.fp-art {
+  position: relative;
+  height: 122px;
+  background: linear-gradient(135deg, #D8F1FB 0%, #EAF8EE 60%, #FFF7D6 100%);
+  overflow: hidden;
+}
+.fp-art svg { width: 100%; height: 100%; display: block; }
+.fp-badge { position: absolute; top: 10px; left: 10px; }
+.fp-type-tag {
+  position: absolute;
+  bottom: 9px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  box-shadow: 0 3px 8px rgba(10, 40, 60, 0.2);
+}
+.t-free { background: #14A36F; }
+.t-public { background: #0B86BA; }
+.t-wc { background: #E35130; }
+.t-ev { background: #7A5AD6; }
+.fp-body { padding: 13px 15px 15px; display: flex; flex-direction: column; flex: 1; }
+.fp-top { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 6px; }
+.fp-region-pill { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--navy-soft); color: var(--navy); white-space: nowrap; }
+.fp-name { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; margin: 0 0 4px; line-height: 1.3; letter-spacing: -0.02em; }
+.fp-loc { display: flex; gap: 5px; align-items: flex-start; font-size: 12px; color: var(--ink-secondary); margin-bottom: 9px; line-height: 1.45; }
+.fp-loc .glyph { width: 14px; height: 14px; color: var(--accent); margin-top: 1px; }
+.fp-notes { display: grid; gap: 5px; margin-bottom: 11px; }
+.fp-note-row { display: flex; gap: 7px; font-size: 12px; line-height: 1.5; }
+.fp-k { flex-shrink: 0; width: 56px; font-weight: 800; color: var(--ink-muted); }
+.fp-v { color: var(--ink-secondary); }
+.fp-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 7px; }
+.fp-actions .btn { flex: 1; min-height: 40px; font-size: 12.5px; padding: 0 9px; }
+
+/* 상세 시트 */
+.fp-modal-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.fp-modal-title { font-family: var(--font-serif); font-size: 22px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.02em; line-height: 1.3; }
+.fp-modal-sub { font-size: 13px; color: var(--ink-secondary); margin-bottom: 10px; }
+.fp-modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fp-modal-actions .btn { flex: 1; min-width: 140px; }
+
+/* 제보 폼 */
+.fp-preview {
+  background: linear-gradient(135deg, #E0F3FB, #FFF7D6);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.fp-preview .pv-label { font-size: 11px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+.fp-preview h4 { font-family: var(--font-serif); font-size: 17px; margin: 0 0 5px; letter-spacing: -0.02em; }
+.fp-preview p { margin: 0 0 4px; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; }
+
+/* 확인 안내 */
+.guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 10px 0 14px; }
+@media (min-width: 700px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
+.guide-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow-sm); }
+.guide-card b { display: inline-flex; width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, #FFE066, #FFA931); color: #133245; align-items: center; justify-content: center; font-size: 12px; margin-bottom: 7px; }
+.guide-card strong { display: block; font-size: 14.5px; margin-bottom: 4px; }
+.guide-card span { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; display: block; }
+
+.legend-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 4px; }
+.legend-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-secondary); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 10px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+.fp-alert-list { display: grid; gap: 12px; margin-bottom: 18px; }
+
+/* ===== v2.0 월드클래스 업그레이드 ===== */
+.fp-ver-pill { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--sun-soft); color: #7A5A00; border: 1px solid rgba(242,162,0,.28); white-space: nowrap; }
+.fp-cong-badge { position: absolute; right: 10px; bottom: 9px; font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; color: #FFFFFF; box-shadow: 0 3px 8px rgba(10,40,60,.2); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.fp-cong-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+.cong-low { background: #14A36F; }
+.cong-mid { background: #F2A200; color: #133245; }
+.cong-high { background: #E35130; }
+.fp-cong-inline { position: static; box-shadow: none; display: inline-flex; }
+.fp-cong-low { background: #E4F7EE; color: #0E6B47; border: 1px solid rgba(20,163,111,.38); }
+.fp-cong-mid { background: #FFF7D6; color: #8A5A00; border: 1px solid rgba(242,162,0,.38); }
+.fp-cong-high { background: #FFF0EB; color: #9A3218; border: 1px solid rgba(227,81,48,.38); }
+
+.fp-memo-card { background: linear-gradient(135deg, #E0F3FB, #FFF7D6); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 12px 14px; margin: 12px 0 4px; box-shadow: var(--shadow-sm); }
+.fp-memo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fp-memo-toggle { border: none; background: transparent; display: flex; align-items: center; gap: 9px; text-align: left; padding: 0; flex: 1; min-width: 0; }
+.fp-memo-ico { width: 34px; height: 34px; border-radius: 11px; background: #0B86BA; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; flex-shrink: 0; }
+.fp-memo-toggle strong { display: block; font-family: var(--font-serif); font-size: 16px; letter-spacing: -0.02em; }
+.fp-memo-toggle small { display: block; font-size: 11.5px; color: var(--ink-secondary); margin-top: 1px; }
+.fp-memo-saved { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; margin-top: 10px; }
+.fp-memo-saved .fp-memo-place { font-family: var(--font-serif); font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+.fp-memo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.fp-memo-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; min-width: 0; }
+.fp-memo-cell span { display: block; font-size: 10px; font-weight: 800; color: var(--ink-muted); }
+.fp-memo-cell strong { font-size: 14px; font-weight: 800; color: var(--ink); word-break: break-word; }
+.fp-memo-timer { font-size: 14px; font-weight: 800; color: var(--accent-strong); background: var(--accent-soft); border: 1px solid rgba(255,107,74,.28); border-radius: 10px; padding: 7px 10px; display: flex; align-items: center; gap: 6px; margin: 7px 0; }
+.fp-memo-form { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+.fp-memo-form .field { margin-bottom: 10px; }
+.fp-memo-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 520px) { .fp-memo-3 { grid-template-columns: 1fr 1fr; } }
+.fp-memo-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; align-items: center; }
+.fp-v2-block { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; margin: 12px 0; }
+.fp-v2-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14.5px; font-weight: 800; margin-bottom: 8px; }
+.fp-cong-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fp-cong-pick .chip { height: 34px; font-size: 12px; padding: 0 11px; }
+.fp-sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fp-sim-row .field { margin-bottom: 8px; }
+.fp-sim-day { display: flex; gap: 6px; margin: 2px 0 9px; }
+.fp-sim-day .chip { height: 34px; font-size: 12px; padding: 0 12px; }
+.fp-sim-result { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: var(--ink-secondary); }
+.fp-sim-result strong { color: var(--accent-strong); font-size: 15px; }
+.fp-sim-result .fp-sim-free { color: var(--mint); }
+
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="glyph-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1Z"/></symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="glyph-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="glyph-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
+    <symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+    <symbol id="glyph-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="glyph-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></symbol>
+    <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="glyph-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="주차콕 홈">
+        <svg class="brand-logo" viewBox="0 0 36 36" aria-hidden="true">
+          <defs><linearGradient id="fpLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="100%" stop-color="#FFA931"/></linearGradient></defs>
+          <rect width="36" height="36" rx="10" fill="url(#fpLogo)"/>
+          <rect x="9" y="7" width="18" height="20" rx="5" fill="#0B86BA"/>
+          <text x="18" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">P</text>
+          <rect x="16.5" y="27" width="3" height="5" fill="#133245"/>
+          <circle cx="26" cy="27" r="4" fill="#FF6B4A"/>
+        </svg>
+        <span class="brand-title">주차콕</span>
+        <span class="brand-pill">v2.0 · 무료·공영주차장 · 개방 화장실</span>
+      </a>
+      <nav class="desktop-nav" aria-label="데스크톱 메뉴">
+        <button type="button" class="dnav-btn active" data-view="find">주차장 찾기</button>
+        <button type="button" class="dnav-btn" data-view="report">제보하기</button>
+        <button type="button" class="dnav-btn" data-view="favs">저장한 곳</button>
+        <button type="button" class="dnav-btn" data-view="guide">확인 안내</button>
+      </nav>
+      <div class="top-actions">
+        <a class="hub-link" href="../korea-free-hub/index.html">← 대한민국 무료 플랫폼 허브</a>
+        <button type="button" class="share-btn" id="shareAppBtn">공유하기</button>
+      </div>
+    </div>
+    <div class="hero-headline">
+      <h1 class="hero-title">주차콕! <em>무료·공영주차장</em>과 <em>개방 화장실</em>을 한눈에</h1>
+      <p class="hero-sub">포항·경주 영일대·환호공원·동궁과 월지·황리단길 일대를 비롯해 전국의 무료·공영주차장, 개방 화장실, 전기차 충전 정보를 찾아보세요. 혼잡도 참고 배지·주차 요금 시뮬레이터·내 주차 위치 메모까지 한 번에!</p>
+      <div class="hero-chips">
+        <span class="hero-chip">혼잡도 참고 배지(여유·보통·혼잡)</span>
+        <span class="hero-chip">주차 요금 시뮬레이터</span>
+        <span class="hero-chip">내 주차 위치·기둥 번호 메모</span>
+        <span class="hero-chip">빠른 조건 4종(야간무료·주말무료·개방화장실·전기차급속)</span>
+        <span class="hero-chip">대한민국 무료 플랫폼 허브 7위</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="desk-sticky" role="navigation" aria-label="섹션 바로가기">
+  <div class="desk-sticky-inner">
+    <button type="button" class="stab active" data-view="find">주차장 찾기</button>
+    <button type="button" class="stab" data-view="report">제보하기</button>
+    <button type="button" class="stab" data-view="favs">저장한 곳</button>
+    <button type="button" class="stab" data-view="guide">확인 안내</button>
+    <span class="stab-note">주차콕 v2.0 · 대한민국 무료 플랫폼 허브 7위</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ VIEW: FIND ============ -->
+  <main id="view-find" class="view active">
+    <div class="search-bar">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input type="search" id="fpSearch" placeholder="지역·장소 이름으로 찾기 (예: 영일대, 환호공원, 황리단길, 화장실)" aria-label="주차장·화장실 검색">
+    </div>
+
+    <!-- v2.0 내 주차 위치·기둥 번호 메모 (localStorage fp_parkmemo) -->
+    <section class="fp-memo-card" id="fpMemoCard" aria-label="내 주차 위치 메모">
+      <div class="fp-memo-head">
+        <button type="button" class="fp-memo-toggle" id="fpMemoToggle" aria-expanded="true" aria-controls="fpMemoBody">
+          <span class="fp-memo-ico" aria-hidden="true">P</span>
+          <span><strong>내 주차 위치 메모 <span class="fp-ver-pill">v2.0</span></strong><small id="fpMemoSummary">층수·구역·기둥 번호를 저장해 두면 찾기 쉬워요</small></span>
+        </button>
+        <span class="muted-note" id="fpMemoToggleLabel">접기</span>
+      </div>
+      <div id="fpMemoBody">
+        <div id="fpMemoSaved"></div>
+        <form class="fp-memo-form" id="fpMemoForm" novalidate>
+          <div class="field">
+            <label for="fpMemoPlace">주차한 곳 (장소)</label>
+            <input type="text" id="fpMemoPlace" maxlength="50" placeholder="예: 환호공원 무료주차장" autocomplete="off">
+          </div>
+          <div class="field-row fp-memo-3">
+            <div class="field"><label for="fpMemoFloor">층수</label><input type="text" id="fpMemoFloor" maxlength="14" placeholder="예: 지하 2층" autocomplete="off"></div>
+            <div class="field"><label for="fpMemoZone">구역</label><input type="text" id="fpMemoZone" maxlength="14" placeholder="예: A구역" autocomplete="off"></div>
+            <div class="field"><label for="fpMemoPillar">기둥 번호</label><input type="text" id="fpMemoPillar" maxlength="14" placeholder="예: 12번" autocomplete="off"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="fpMemoAt">주차 시각</label><input type="datetime-local" id="fpMemoAt"></div>
+            <div class="field"><label for="fpMemoNote">메모 (선택)</label><input type="text" id="fpMemoNote" maxlength="60" placeholder="예: 하얀 승용차 · 출구 쪽" autocomplete="off"></div>
+          </div>
+          <div class="fp-memo-actions">
+            <button type="submit" class="btn btn-gold btn-sm">주차 위치 저장</button>
+            <button type="button" class="btn btn-soft btn-sm" id="fpMemoNowBtn">지금 시각으로 채우기</button>
+          </div>
+          <div class="field-hint">저장한 메모는 이 브라우저(localStorage <code>fp_parkmemo</code>)에만 저장되며, 서버로 전송되지 않아요.</div>
+        </form>
+      </div>
+    </section>
+
+    <div class="rail-label">유형</div>
+    <div class="rail" id="fpTypeRail" role="group" aria-label="유형 선택"></div>
+    <div class="rail-label">빠른 조건 (여러 개 선택 가능)</div>
+    <div class="rail" id="fpQuickRail" role="group" aria-label="빠른 조건 선택"></div>
+    <div class="rail-label">지역</div>
+    <div class="rail" id="fpRegionRail" role="group" aria-label="지역 선택"></div>
+
+    <div class="fp-summary-row" id="fpSummary">안내 카드를 불러오는 중…</div>
+
+    <section class="fp-grid" id="fpGrid" aria-label="무료·공영주차장 및 개방 화장실 목록"></section>
+
+    <div class="notice-box coral">
+      <strong>꼭 확인하세요:</strong> 이 앱의 주차장·화장실 정보는 실제 명소 위치를 참고한 <strong>예시·참고 안내</strong>입니다. 무료/유료 여부와 운영 시간은 시기·계절·정책에 따라 달라질 수 있으니, <strong>주차 전 반드시 현장 표지판과 카카오맵, 지자체·공공데이터 안내를 확인</strong>해 주세요.
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">유형 한눈에 보기</h2>
+      <span class="section-note">색상 태그로 구분해요</span>
+    </div>
+    <div class="legend-row">
+      <span class="legend-pill"><span class="legend-dot" style="background:#14A36F"></span>무료주차장</span>
+      <span class="legend-pill"><span class="legend-dot" style="background:#0B86BA"></span>공영주차장</span>
+      <span class="legend-pill"><span class="legend-dot" style="background:#E35130"></span>개방화장실</span>
+      <span class="legend-pill"><span class="legend-dot" style="background:#7A5AD6"></span>전기차충전</span>
+    </div>
+  </main>
+
+  <!-- ============ VIEW: REPORT ============ -->
+  <section id="view-report" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">이웃 제보하기</h2>
+      <span class="section-note">내가 아는 무료 주차장·개방 화장실을 나눠요</span>
+    </div>
+
+    <div class="fp-preview" id="tipPreview" aria-live="polite"></div>
+
+    <form class="panel" id="tipForm" novalidate>
+      <div class="field">
+        <label for="tipName">장소 이름</label>
+        <input type="text" id="tipName" maxlength="50" placeholder="예: 흥해시장 입구 무료 공영주차장" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="tipRegion">지역</label>
+          <select id="tipRegion"></select>
+        </div>
+        <div class="field">
+          <label for="tipType">유형</label>
+          <select id="tipType"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="tipAddr">위치·주소 힌트</label>
+        <input type="text" id="tipAddr" maxlength="80" placeholder="예: 포항시 북구 흥해읍 시장길 일대 · 시장 입구 옆" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="tipFee">무료 조건·운영 메모</label>
+        <textarea id="tipFee" maxlength="200" placeholder="예: 2시간 무료, 이후 30분당 500원 · 주말 24시간 개방 참고"></textarea>
+      </div>
+      <div class="field">
+        <label for="tipNote">추가 팁 (선택)</label>
+        <input type="text" id="tipNote" maxlength="80" placeholder="예: 장날에는 오전 10시 전에 가야 자리가 있어요" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="tipNick">닉네임 (선택)</label>
+        <input type="text" id="tipNick" maxlength="20" placeholder="예: 흥해주민 (비우면 '이웃 제보')" autocomplete="off">
+      </div>
+      <div class="pw-form-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="submit" class="btn btn-gold" style="flex:1;">
+          <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          제보 등록하기
+        </button>
+        <button type="reset" class="btn btn-soft" style="flex:1;">입력 지우기</button>
+      </div>
+      <div class="field-hint">제보는 이 브라우저(localStorage <code>fp_tip_&lt;id&gt;</code>)에만 저장되며, 서버로 전송되지 않아요.</div>
+    </form>
+
+    <div class="section-head">
+      <h2 class="section-title">내가 제보한 곳</h2>
+      <span class="section-note"><strong id="tipMineCount">0</strong>곳 · 저장한 순서</span>
+    </div>
+    <div id="tipMineList" class="fp-alert-list"></div>
+  </section>
+
+  <!-- ============ VIEW: FAVS ============ -->
+  <section id="view-favs" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">저장한 곳</h2>
+      <span class="section-note">하트로 저장한 주차장·화장실 · <strong id="favCountLabel">0</strong>곳</span>
+    </div>
+    <div class="fp-grid" id="favGrid"></div>
+    <div class="notice-box blue">저장한 곳은 이 브라우저(localStorage <code>fp_fav_&lt;id&gt;</code>)에만 저장됩니다.</div>
+  </section>
+
+  <!-- ============ VIEW: GUIDE ============ -->
+  <section id="view-guide" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">주차 전 확인 안내</h2>
+      <span class="section-note">표지판 · 카카오맵 · 공공데이터 3중 확인</span>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card"><b>1</b><strong>현장 표지판 먼저</strong><span>입구의 요금표·무료 시간·주차 가능 차량·견인 구역 안내를 꼭 읽어요. 무료였던 곳도 갑자기 유료로 바뀔 수 있어요.</span></div>
+      <div class="guide-card"><b>2</b><strong>카카오맵에서 위치 확인</strong><span>카드를 눌러 카카오맵 검색으로 이동한 뒤 실제 위치·영업시간·리뷰의 최신 안내를 확인해요.</span></div>
+      <div class="guide-card"><b>3</b><strong>공공데이터·지자체 확인</strong><span>지자체 홈페이지나 공공데이터포털의 주차장 정보로 운영 시간·요금 변경 여부를 확인해요.</span></div>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">공식 확인처 바로가기</h2>
+      <span class="section-note">실제 정보는 공식 채널에서</span>
+    </div>
+    <div class="portal-grid" id="fpPortalGrid"></div>
+
+    <div class="notice-box">
+      <strong>개방 화장실 이용 예절:</strong> 카페·편의점·상가의 개방 화장실은 소비자 이용을 전제로 한 곳이 많아요. 음료 한 잔 등 최소한의 이용과 함께, 깨끗하게 쓰고 나오는 배려를 부탁해요.
+    </div>
+    <div class="notice-box coral">
+      <strong>안내:</strong> 주차콕은 수수료·광고비를 받지 않는 독립 무료 웹 앱이며, 지자체·공공기관의 공식 서비스가 아닙니다. 이 앱의 카드와 이웃 제보는 참고용일 뿐이므로, 주차·이용 전 반드시 현장 표지와 공식 안내를 확인해 주세요.
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">주차콕 · 전국 무료·공영주차장 &amp; 개방 화장실</div>
+    <div>수수료 0원·광고비 0원, 주차 걱정 줄여 주는 무료 생활 웹 앱 (독립 웹 앱 버전)</div>
+    <div class="footer-disclaimer">
+      ※ 안내: 이 앱의 주차장·화장실 위치, 운영 시간, 무료 조건, 요금 메모는 실제 명소 위치를 참고한 <strong>예시·참고 안내(예시 데이터)</strong>이며 실제 운영 정책과 다를 수 있습니다. 무료·유료 여부와 개방 시간은 수시로 바뀌므로 주차·이용 전 <strong>현장 표지판과 카카오맵(map.kakao.com), 지자체·공공데이터포털(data.go.kr)</strong>에서 꼭 확인해 주세요. 이웃 제보·저장 목록은 사용자의 브라우저(localStorage)에만 저장됩니다.
+    </div>
+    <div class="footer-links" aria-label="다른 무료 플랫폼 앱">
+      <a href="../korea-free-hub/index.html">대한민국 무료 플랫폼 허브</a>
+      <a href="../dongnaenanoom/index.html">이웃마루 (1위)</a>
+      <a href="../ansimmedi24/index.html">안심메디 24 (5위)</a>
+      <a href="../pricewatch/index.html">알뜰체크 (6위)</a>
+      <a href="../seniorjob/index.html">다시일터 (8위)</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DETAIL SHEET ============ -->
+<div class="overlay" id="fpOverlay" role="dialog" aria-modal="true" aria-labelledby="fpModalTitle">
+  <div class="sheet">
+    <div class="sheet-art" id="fpSheetArt">
+      <div id="fpModalArtSvg" style="width:100%;height:100%;"></div>
+      <button type="button" class="sheet-close" id="fpModalClose" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="fp-modal-pills" id="fpModalPills"></div>
+      <h2 class="fp-modal-title" id="fpModalTitle"></h2>
+      <div class="fp-modal-sub" id="fpModalSub"></div>
+      <div class="info-list" id="fpModalInfo"></div>
+
+      <!-- v2.0 혼잡도 참고 배지 + 내 메모 -->
+      <div class="fp-v2-block" id="fpModalCongestion"></div>
+
+      <!-- v2.0 주차 요금 시뮬레이터 -->
+      <div class="fp-v2-block" id="fpModalSim">
+        <div class="fp-v2-title">주차 요금 시뮬레이터 <span class="sample-badge">예시 요금 가정</span></div>
+        <div class="fp-sim-row">
+          <div class="field"><label for="fpSimIn">입차 시간</label><input type="time" id="fpSimIn" value="10:00"></div>
+          <div class="field"><label for="fpSimOut">출차 시간</label><input type="time" id="fpSimOut" value="12:30"></div>
+        </div>
+        <div class="fp-sim-day" role="group" aria-label="요일 구분">
+          <button type="button" class="chip fp-sim-daybtn active" data-simday="weekday" aria-pressed="true">평일</button>
+          <button type="button" class="chip fp-sim-daybtn" data-simday="weekend" aria-pressed="false">주말</button>
+        </div>
+        <div class="fp-sim-result" id="fpSimResult"></div>
+        <div class="muted-note" style="margin-top:6px;" id="fpSimNote"></div>
+      </div>
+
+      <div class="notice-box" id="fpModalNotice"></div>
+      <div class="fp-modal-actions" id="fpModalActions"></div>
+      <div class="muted-note" style="margin-top:10px;">※ 카카오맵 검색 결과는 실시간으로 달라요. 위치·운영 정보는 현장 표지와 함께 꼭 확인해 주세요.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <div class="nav-inner">
+    <button type="button" class="nav-btn active" data-view="find">
+      <svg class="glyph"><use href="#glyph-map-pin"></use></svg>
+      <span>주차장 찾기</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="report">
+      <svg class="glyph"><use href="#glyph-plus"></use></svg>
+      <span>제보하기</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="favs">
+      <svg class="glyph"><use href="#glyph-heart"></use></svg>
+      <span>저장한 곳</span>
+      <span class="nav-badge hidden" id="navFavBadge">0</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="guide">
+      <svg class="glyph"><use href="#glyph-info"></use></svg>
+      <span>확인 안내</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TYPES = ["전체", "무료주차장", "공영주차장", "개방화장실", "전기차충전"];
+const REGIONS = ["전체", "포항·경주", "부산", "대구", "서울", "강원", "전라", "제주"];
+const TYPE_CLASS = { "무료주차장": "t-free", "공영주차장": "t-public", "개방화장실": "t-wc", "전기차충전": "t-ev" };
+const TYPE_ART = { "무료주차장": "free", "공영주차장": "park", "개방화장실": "wc", "전기차충전": "ev" };
+
+const PLACES = [
+  { id: "fp-yeongildae-park", name: "영일대해수욕장 공영주차장", region: "포항·경주", type: "공영주차장", district: "경북 포항시 북구 영일대길 일대 (예시 위치)", hours: "24시간 개방 참고 · 운영 시간 변동 가능", fee: "유료 공영주차장으로 안내되는 곳 · 최초 무료 시간 등 요금은 현장 표지 확인", note: "주말·성수기 저녁에는 혼잡 · 영일대 일출 명소 인근", tip: "카카오맵에서 '영일대해수욕장 주차장' 검색 후 혼잡도를 확인하세요.", query: "영일대해수욕장 주차장", landmark: true },
+  { id: "fp-hwanho-free", name: "환호공원 무료주차장", region: "포항·경주", type: "무료주차장", district: "경북 포항시 북구 환호공원 일대 (예시 위치)", hours: "상시 개방 참고", fee: "무료 개방으로 안내되는 예시 · 현장 표지 기준", note: "주말 낮 혼잡 · 공원 산책·전망대 이용 시 편리", tip: "공원 안에 주차장이 여러 곳 있어요. '환호공원 주차장'으로 검색해 보세요.", query: "환호공원 주차장", landmark: true },
+  { id: "fp-donggung-park", name: "동궁과 월지 공영주차장", region: "포항·경주", type: "공영주차장", district: "경북 경주시 원화로 일대 (예시 위치)", hours: "24시간 개방 참고 · 야간 관람 시간대 운영 확인", fee: "유료 공영주차장으로 안내 · 요금은 현장 표지 확인", note: "야간 경관 관람 시간대 차량 많음 · 주말 저녁 혼잡", tip: "'동궁과 월지 주차장' 검색 · 주말 저녁은 대중교통이 편해요.", query: "동궁과 월지 주차장", landmark: true },
+  { id: "fp-hwangnidan-park", name: "황리단길 공영주차장", region: "포항·경주", type: "공영주차장", district: "경북 경주시 황남동 황리단길 인근 (예시 위치)", hours: "오전~저녁 운영 참고 · 현장 확인", fee: "유료 공영주차장 · 최초 30분 무료 등 요금표 변동", note: "주말·관광 성수기 만차 잦음 · 골목 주차 금지", tip: "'황리단길 공영주차장' 검색 후 도보로 이동을 추천해요.", query: "황리단길 공영주차장", landmark: true },
+  { id: "fp-yeongildae-wc", name: "영일대 관광안내소 개방 화장실", region: "포항·경주", type: "개방화장실", district: "경북 포항시 북구 영일대 해변 산책로 인근 (예시 위치)", hours: "09:00~22:00 참고 · 계절·시설별 변동", fee: "무료 개방 화장실", note: "야간에는 운영 시간 확인 · 해수욕장 성수기 연장 가능", tip: "'영일대 관광안내소' 또는 '영일대 화장실'로 검색해 보세요.", query: "영일대 관광안내소 화장실", landmark: true },
+  { id: "fp-hwanho-ev", name: "환호공원 전기차 충전소", region: "포항·경주", type: "전기차충전", district: "경북 포항시 북구 환호공원 주차장 내 (예시 위치)", hours: "24시간 또는 이용 시간 참고", fee: "환경부·지자체 요금제 참고 · 완속/급속 구분", note: "충전 중 주차 시간 규정 확인 · 빈 자리는 충전 앱에서 확인", tip: "'환호공원 전기차 충전소' 검색 후 급속/완속을 확인하세요.", query: "환호공원 전기차 충전소", landmark: true },
+  { id: "fp-gwangalli-free", name: "광안리 해변 무료주차장", region: "부산", type: "무료주차장", district: "부산 수영구 광안리 해변 인근 (예시 위치)", hours: "상시 개방 참고", fee: "무료 구역으로 안내되는 예시 · 현장 표지 확인", note: "주말·야간 만차 잦음 · 해변 축제 시 차량 통제 가능", tip: "'광안리 해변 무료주차장' 검색 후 주변 유료 주차장도 함께 확인하세요.", query: "광안리 해변 무료주차장" },
+  { id: "fp-dongseongno-park", name: "동성로 공영주차장", region: "대구", type: "공영주차장", district: "대구 중구 동성로 상권 인근 (예시 위치)", hours: "24시간 개방 참고", fee: "유료 공영주차장 · 상인 할인 가능", note: "주말 낮~저녁 만차 잦음", tip: "'동성로 공영주차장' 검색 · 대중교통 이용을 추천해요.", query: "동성로 공영주차장" },
+  { id: "fp-seoulforest-wc", name: "서울숲 공원 개방 화장실", region: "서울", type: "개방화장실", district: "서울 성동구 서울숲 일대 (예시 위치)", hours: "06:00~22:00 참고 · 계절 변동", fee: "무료 개방 화장실", note: "주말 오후 혼잡 · 공원 안에 여러 곳 있음", tip: "'서울숲 화장실' 검색으로 가까운 곳을 찾아보세요.", query: "서울숲 화장실" },
+  { id: "fp-anmok-park", name: "강릉 안목해변 공영주차장", region: "강원", type: "공영주차장", district: "강원 강릉시 창해로 안목해변 인근 (예시 위치)", hours: "24시간 개방 참고", fee: "유료 공영주차장 · 성수기 요금 인상 가능", note: "여름 성수기·주말 만차 · 커피거리 도보권", tip: "'안목해변 공영주차장' 검색 후 실시간 혼잡도를 확인하세요.", query: "안목해변 공영주차장" },
+  { id: "fp-yisunsin-park", name: "여수 이순신광장 공영주차장", region: "전라", type: "공영주차장", district: "전남 여수시 중앙동 이순신광장 인근 (예시 위치)", hours: "24시간 개방 참고", fee: "유료 공영주차장 · 야간 할인 가능", note: "축제·주말 저녁 혼잡", tip: "'이순신광장 공영주차장' 검색 · 야시장 시간대는 도보 이동 추천.", query: "이순신광장 공영주차장" },
+  { id: "fp-dongmun-park-ev", name: "제주 동문재래시장 공영주차장·전기차 충전", region: "제주", type: "전기차충전", district: "제주 제주시 동문로 일대 (예시 위치)", hours: "24시간 개방 참고", fee: "유료 공영주차장 · 전기차 충전 요금 별도", note: "시장 번화가 · 낮 시간대 혼잡", tip: "'동문재래시장 주차장' 또는 '동문 전기차 충전소'로 검색해 보세요.", query: "동문재래시장 공영주차장 전기차 충전" }
+];
+
+const PORTALS = [
+  { id: "kakao", name: "카카오맵", initial: "카", url: "https://map.kakao.com", tag: "위치·혼잡도 확인", desc: "주차장·화장실의 실제 위치, 영업시간, 최신 리뷰와 혼잡도를 확인할 수 있어요." },
+  { id: "data", name: "공공데이터포털", initial: "공", url: "https://www.data.go.kr", tag: "지자체 주차장 데이터", desc: "지자체가 공개한 전국 주차장 정보(위치·요금·운영시간)를 검색할 수 있는 공식 포털이에요." }
+];
+
+const state = { view: "find", type: "전체", region: "전체", q: "", modalId: null, confirmDel: new Set(), quick: new Set(), simIn: "10:00", simOut: "12:30", simDay: "weekday", memoEditing: false, memoConfirm: false, memoOpen: true };
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+}
+function keysWithPrefix(prefix) {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(prefix)) out.push(k);
+  }
+  return out;
+}
+function getTips() {
+  const out = [];
+  keysWithPrefix("fp_tip_").forEach(k => {
+    try { const v = JSON.parse(localStorage.getItem(k)); if (v && v.id) out.push(v); } catch (err) {}
+  });
+  out.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  return out;
+}
+function getFavSet() {
+  const s = new Set();
+  keysWithPrefix("fp_fav_").forEach(k => { if (localStorage.getItem(k) === "1") s.add(k.slice("fp_fav_".length)); });
+  return s;
+}
+function allPlaces() { return getTips().concat(PLACES); }
+function findPlace(id) { return allPlaces().find(p => p.id === id) || null; }
+
+/* ===== 일러스트 ===== */
+let fpArtSeq = 0;
+function fpArt(kind) {
+  const gid = "fpSky_" + kind + "_" + (++fpArtSeq);
+  let inner = "";
+  if (kind === "park") {
+    inner = `<rect x="0" y="94" width="240" height="34" fill="#7FBFD6" opacity="0.4"/>
+      <path d="M26 110 h22 M66 110 h22 M106 110 h22 M146 110 h22 M186 110 h22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <rect x="62" y="24" width="44" height="44" rx="10" fill="#0B86BA"/>
+      <text x="84" y="56" text-anchor="middle" font-size="29" font-weight="800" fill="#FFFFFF">P</text>
+      <rect x="82" y="68" width="4" height="30" fill="#658496"/>
+      <path d="M124 88 q0 -16 18 -16 h30 q16 0 22 16 l4 10 h-78 Z" fill="#FF6B4A"/>
+      <circle cx="140" cy="98" r="9" fill="#133245"/><circle cx="140" cy="98" r="3.8" fill="#FFFFFF"/>
+      <circle cx="176" cy="98" r="9" fill="#133245"/><circle cx="176" cy="98" r="3.8" fill="#FFFFFF"/>
+      <rect x="136" y="76" width="26" height="11" rx="4" fill="#FFFFFF" opacity="0.85"/>`;
+  } else if (kind === "free") {
+    inner = `<rect x="0" y="96" width="240" height="32" fill="#7FD4A8" opacity="0.38"/>
+      <rect x="62" y="24" width="44" height="44" rx="10" fill="#14A36F"/>
+      <text x="84" y="56" text-anchor="middle" font-size="29" font-weight="800" fill="#FFFFFF">P</text>
+      <rect x="82" y="68" width="4" height="30" fill="#658496"/>
+      <path d="M124 94 q28 -24 56 0 q-28 16 -56 0 Z" fill="#2DC27A"/>
+      <path d="M152 68 v26" stroke="#14A36F" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="188" cy="40" r="13" fill="#FFD94A"/>
+      <path d="M170 74 q-8 -10 2 -16" stroke="#2DC27A" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  } else if (kind === "wc") {
+    inner = `<rect x="50" y="20" width="140" height="86" rx="18" fill="#FFFFFF" stroke="#B9DDEC" stroke-width="3"/>
+      <rect x="66" y="34" width="26" height="26" rx="7" fill="#0B86BA"/>
+      <text x="79" y="53" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">남</text>
+      <rect x="148" y="34" width="26" height="26" rx="7" fill="#FF6B4A"/>
+      <text x="161" y="53" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">여</text>
+      <circle cx="79" cy="76" r="7" fill="#0B86BA"/>
+      <path d="M79 84 v14 M71 90 h16" stroke="#0B86BA" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="161" cy="75" r="7" fill="#FF6B4A"/>
+      <path d="M161 83 l-9 16 h18 Z" fill="#FF6B4A"/>`;
+  } else {
+    inner = `<rect x="0" y="100" width="240" height="28" fill="#C9C2F5" opacity="0.5"/>
+      <path d="M28 88 q0 -14 16 -14 h26 q12 0 16 14 l2 10 h-62 Z" fill="#16A6C8"/>
+      <circle cx="46" cy="98" r="8" fill="#133245"/><circle cx="46" cy="98" r="3.5" fill="#FFFFFF"/>
+      <circle cx="80" cy="98" r="8" fill="#133245"/><circle cx="80" cy="98" r="3.5" fill="#FFFFFF"/>
+      <rect x="104" y="24" width="44" height="76" rx="10" fill="#7A5AD6"/>
+      <rect x="116" y="36" width="20" height="16" rx="4" fill="#FFF7D6"/>
+      <path d="M126 56 l-8 14 h9 l-5 14" stroke="#FFE066" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M148 60 q22 -4 22 20 q0 16 -12 18" stroke="#133245" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="150" y="96" width="16" height="12" rx="4" fill="#133245"/>`;
+  }
+  return `<svg viewBox="0 0 240 128" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C3ECFA"/><stop offset="100%" stop-color="#FFF7D6"/></linearGradient></defs>
+    <rect width="240" height="128" fill="url(#${gid})"/>
+    <circle cx="212" cy="22" r="15" fill="#FFD94A" opacity="0.9"/>
+    <ellipse cx="40" cy="20" rx="24" ry="7" fill="#FFFFFF" opacity="0.85"/>
+    ${inner}
+  </svg>`;
+}
+
+/* ===== 모델 정리 ===== */
+function modelOf(p) {
+  return {
+    id: p.id, name: p.name, region: p.region, type: p.type,
+    district: p.district || "위치 힌트 없음",
+    hours: p.custom ? "현장 확인 필요 (이웃 제보)" : (p.hours || "현장 확인 필요"),
+    fee: p.fee || "현장 확인 필요",
+    note: p.note || "방문 전 현장 표지와 카카오맵으로 확인해 주세요",
+    tip: p.tip || "",
+    query: p.query || (p.name + " " + (p.region === "전체" ? "" : p.region)),
+    art: p.art || TYPE_ART[p.type] || "park",
+    custom: !!p.custom,
+    landmark: !!p.landmark,
+    nick: p.nick || ""
+  };
+}
+function kakaoUrl(query) { return "https://map.kakao.com/link/search/" + encodeURIComponent(query); }
+
+/* ===== 필터 ===== */
+function filteredPlaces() {
+  const q = state.q.trim().toLowerCase();
+  return allPlaces().map(modelOf).filter(p => {
+    if (state.type !== "전체" && p.type !== state.type) return false;
+    if (state.region !== "전체" && p.region !== state.region) return false;
+    if (state.quick.size > 0) {
+      const fl = flagsOf(p);
+      let ok = true;
+      state.quick.forEach(k => { if (!fl.has(k)) ok = false; });
+      if (!ok) return false;
+    }
+    if (q) {
+      const hay = (p.name + " " + p.district + " " + p.region + " " + p.type + " " + p.fee + " " + p.note).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+/* ===== 렌더 ===== */
+function renderRails() {
+  document.getElementById("fpTypeRail").innerHTML = TYPES.map(t =>
+    `<button type="button" class="chip ${state.type === t ? "active" : ""}" data-type="${esc(t)}" aria-pressed="${state.type === t}">${esc(t)}</button>`
+  ).join("");
+  document.getElementById("fpQuickRail").innerHTML = FP_QUICK.map(q =>
+    `<button type="button" class="chip ${state.quick.has(q.id) ? "active" : ""}" data-quick="${esc(q.id)}" aria-pressed="${state.quick.has(q.id)}">${esc(q.label)}</button>`
+  ).join("");
+  document.getElementById("fpRegionRail").innerHTML = REGIONS.map(r =>
+    `<button type="button" class="chip ${state.region === r ? "active" : ""}" data-region="${esc(r)}" aria-pressed="${state.region === r}">${esc(r)}</button>`
+  ).join("");
+}
+
+function cardHTML(p, favs) {
+  const isFav = favs.has(p.id);
+  const cong = getCongestion(p);
+  const badge = p.custom ? `<span class="sample-badge custom fp-badge">이웃 제보</span>` : `<span class="sample-badge fp-badge">${p.landmark ? "참고 안내 · 예시" : "예시 정보"}</span>`;
+  const confirming = state.confirmDel.has(p.id);
+  const delHtml = p.custom
+    ? `<div class="del-toggle ${confirming ? "confirming" : ""}" style="margin-top:4px;">
+        ${confirming
+          ? `<span class="del-q">정말 삭제할까요?</span><button type="button" class="btn btn-danger btn-sm" data-delyes="${esc(p.id)}">삭제</button><button type="button" class="btn btn-soft btn-sm" data-delno="${esc(p.id)}">취소</button>`
+          : `<button type="button" class="btn btn-danger btn-sm del-btn" data-del="${esc(p.id)}"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-trash"></use></svg> 제보 삭제</button>`}
+      </div>`
+    : "";
+  return `<article class="fp-card ${p.custom ? "custom" : ""}" data-card="${esc(p.id)}">
+    <div class="fp-art">
+      ${fpArt(p.art)}
+      ${badge}
+      <span class="fp-type-tag ${TYPE_CLASS[p.type] || "t-public"}">${esc(p.type)}</span>
+      <span class="fp-cong-badge cong-${cong.level}" title="혼잡도 참고 배지(예시) — 누르면 상세에서 내 메모로 바꿀 수 있어요"><span class="dot"></span>혼잡도 ${cong.label}${cong.mine ? " · 내 메모" : ""}</span>
+      <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${esc(p.id)}" aria-label="저장하기" aria-pressed="${isFav}"><svg class="glyph"><use href="#glyph-heart"></use></svg></button>
+    </div>
+    <div class="fp-body">
+      <div class="fp-top"><span class="fp-region-pill">${esc(p.region)}</span>${p.custom && p.nick ? `<span class="mini-tag">제보: ${esc(p.nick)}</span>` : ""}</div>
+      <h3 class="fp-name">${esc(p.name)}</h3>
+      <div class="fp-loc"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span>${esc(p.district)}</span></div>
+      <div class="fp-notes">
+        <div class="fp-note-row"><span class="fp-k">운영</span><span class="fp-v">${esc(p.hours)}</span></div>
+        <div class="fp-note-row"><span class="fp-k">무료 조건</span><span class="fp-v">${esc(p.fee)}</span></div>
+        <div class="fp-note-row"><span class="fp-k">참고</span><span class="fp-v">${esc(p.note)}</span></div>
+      </div>
+      <div class="fp-actions">
+        <button type="button" class="btn btn-soft btn-sm" data-detail="${esc(p.id)}">자세히 보기</button>
+        <a class="btn btn-gold btn-sm" href="${kakaoUrl(p.query)}" target="_blank" rel="noopener">카카오맵 확인 ↗</a>
+      </div>
+      ${delHtml}
+    </div>
+  </article>`;
+}
+
+function renderGrid() {
+  const favs = getFavSet();
+  const list = filteredPlaces();
+  const grid = document.getElementById("fpGrid");
+  grid.innerHTML = list.length
+    ? list.map(p => cardHTML(p, favs)).join("")
+    : `<div class="empty-state"><h3>조건에 맞는 곳이 없어요</h3><p>검색어를 지우거나 다른 유형·지역을 골라 보세요.</p><button type="button" class="btn btn-navy btn-sm" data-reset-filter>전체 보기</button></div>`;
+  const tipCount = getTips().length;
+  const quickNote = state.quick.size > 0 ? ` · 빠른 조건 <strong>${state.quick.size}개</strong> 적용` : "";
+  document.getElementById("fpSummary").innerHTML = `안내 카드 <strong>${list.length}곳</strong> · 이웃 제보 <strong>${tipCount}곳</strong> 포함${quickNote} (예시·참고 안내 기준)`;
+}
+
+function renderFavs() {
+  const favs = getFavSet();
+  const list = allPlaces().map(modelOf).filter(p => favs.has(p.id));
+  document.getElementById("favCountLabel").textContent = list.length;
+  const badge = document.getElementById("navFavBadge");
+  if (list.length > 0) { badge.textContent = list.length; badge.classList.remove("hidden"); } else { badge.classList.add("hidden"); }
+  document.getElementById("favGrid").innerHTML = list.length
+    ? list.map(p => cardHTML(p, favs)).join("")
+    : `<div class="empty-state"><h3>아직 저장한 곳이 없어요</h3><p>주차장 찾기에서 하트를 누르면 여기에 모아 볼 수 있어요.</p><button type="button" class="btn btn-navy btn-sm" data-view="find">주차장 찾기로 가기</button></div>`;
+}
+
+function renderTipMine() {
+  const tips = getTips().map(modelOf);
+  document.getElementById("tipMineCount").textContent = tips.length;
+  const wrap = document.getElementById("tipMineList");
+  if (!tips.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>아직 제보한 곳이 없어요</h3><p>위 입력칸에서 내가 아는 무료 주차장·개방 화장실을 제보해 보세요.</p></div>`;
+    return;
+  }
+  wrap.innerHTML = tips.map(p => {
+    const confirming = state.confirmDel.has(p.id);
+    const delHtml = confirming
+      ? `<span class="del-q">정말 삭제할까요?</span><button type="button" class="btn btn-danger btn-sm" data-delyes="${esc(p.id)}">삭제</button><button type="button" class="btn btn-soft btn-sm" data-delno="${esc(p.id)}">취소</button>`
+      : `<button type="button" class="btn btn-danger btn-sm del-btn" data-del="${esc(p.id)}"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-trash"></use></svg> 제보 삭제</button>`;
+    return `<article style="background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:7px;">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start;">
+        <div><h3 style="font-family:var(--font-serif);font-size:17px;margin:0;line-height:1.3;">${esc(p.name)}</h3>
+        <div class="muted-note">${esc(p.region)} · ${esc(p.type)}${p.nick ? " · 제보 " + esc(p.nick) : ""}</div></div>
+        <div class="del-toggle ${confirming ? "confirming" : ""}">${delHtml}</div>
+      </div>
+      <div class="fp-note-row"><span class="fp-k">위치</span><span class="fp-v">${esc(p.district)}</span></div>
+      <div class="fp-note-row"><span class="fp-k">무료 조건</span><span class="fp-v">${esc(p.fee)}</span></div>
+      <div class="fp-note-row"><span class="fp-k">팁</span><span class="fp-v">${esc(p.note)}</span></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:3px;">
+        <button type="button" class="btn btn-soft btn-sm" data-detail="${esc(p.id)}">자세히 보기</button>
+        <a class="btn btn-gold btn-sm" href="${kakaoUrl(p.query)}" target="_blank" rel="noopener">카카오맵 확인 ↗</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderPortals() {
+  document.getElementById("fpPortalGrid").innerHTML = PORTALS.map(p =>
+    `<a class="portal-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <div class="portal-top"><div class="portal-ico">${esc(p.initial)}</div><div><h3 class="portal-name">${esc(p.name)}</h3><span class="portal-tag">${esc(p.tag)}</span></div></div>
+      <p class="portal-desc">${esc(p.desc)}</p>
+      <span class="portal-url">${esc(p.url.replace("https://", ""))} ↗</span>
+    </a>`).join("");
+}
+
+function renderTipPreview() {
+  const name = document.getElementById("tipName").value.trim();
+  const region = document.getElementById("tipRegion").value;
+  const type = document.getElementById("tipType").value;
+  const addr = document.getElementById("tipAddr").value.trim();
+  const fee = document.getElementById("tipFee").value.trim();
+  const note = document.getElementById("tipNote").value.trim();
+  const nick = document.getElementById("tipNick").value.trim();
+  document.getElementById("tipPreview").innerHTML = `<div class="pv-label">미리보기 — 이웃 제보 카드</div>
+    <h4>${esc(name || "장소 이름을 입력해 주세요")}</h4>
+    <p><span class="sample-badge custom">이웃 제보</span> &nbsp;${esc(region)} · ${esc(type)}${nick ? " · 제보 " + esc(nick) : ""}</p>
+    <p>위치: ${esc(addr || "위치·주소 힌트를 입력해 주세요")}</p>
+    <p>무료 조건: ${esc(fee || "무료 조건·운영 메모를 입력해 주세요")}</p>
+    ${note ? `<p>팁: ${esc(note)}</p>` : ""}`;
+}
+
+/* ===== 상세 시트 ===== */
+function renderModal() {
+  const raw = findPlace(state.modalId);
+  if (!raw) { closeModal(); return; }
+  const p = modelOf(raw);
+  const isFav = getFavSet().has(p.id);
+  document.getElementById("fpModalArtSvg").innerHTML = fpArt(p.art);
+  document.getElementById("fpModalPills").innerHTML = `<span class="fp-type-tag ${TYPE_CLASS[p.type] || "t-public"}" style="position:static;">${esc(p.type)}</span><span class="fp-region-pill">${esc(p.region)}</span>${p.custom ? `<span class="sample-badge custom">이웃 제보</span>` : `<span class="sample-badge">${p.landmark ? "참고 안내 · 예시" : "예시 정보"}</span>`}`;
+  document.getElementById("fpModalTitle").textContent = p.name;
+  document.getElementById("fpModalSub").textContent = p.custom ? ("제보: " + (p.nick || "이웃") + " · 이 브라우저에 저장된 제보") : (p.landmark ? "실제 명소 위치를 참고한 예시·참고 안내 카드" : "예시 정보 카드");
+  document.getElementById("fpModalInfo").innerHTML = `
+    <div class="info-row"><span class="info-label">위치</span><span>${esc(p.district)}</span></div>
+    <div class="info-row"><span class="info-label">운영 시간</span><span>${esc(p.hours)}</span></div>
+    <div class="info-row"><span class="info-label">무료 조건</span><span>${esc(p.fee)}</span></div>
+    <div class="info-row"><span class="info-label">참고</span><span>${esc(p.note)}</span></div>
+    <div class="info-row"><span class="info-label">이용 팁</span><span>${esc(p.tip || "방문 전 카카오맵에서 최신 정보를 확인해 주세요.")}</span></div>`;
+  renderModalCongestion(p);
+  renderSim(p);
+  document.getElementById("fpModalNotice").innerHTML = `<strong>확인 안내:</strong> 이 카드는 참고용입니다. 실제 무료/유료 여부·개방 시간은 <strong>현장 표지판과 카카오맵·공공데이터</strong>로 꼭 확인한 뒤 이용해 주세요.`;
+  const confirming = state.confirmDel.has(p.id);
+  let delHtml = "";
+  if (p.custom) {
+    delHtml = confirming
+      ? `<div class="del-toggle confirming"><span class="del-q">정말 삭제할까요?</span><button type="button" class="btn btn-danger btn-sm" data-delyes="${esc(p.id)}">삭제</button><button type="button" class="btn btn-soft btn-sm" data-delno="${esc(p.id)}">취소</button></div>`
+      : `<div class="del-toggle"><button type="button" class="btn btn-danger btn-sm del-btn" data-del="${esc(p.id)}"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-trash"></use></svg> 제보 삭제</button></div>`;
+  }
+  document.getElementById("fpModalActions").innerHTML = `
+    <a class="btn btn-gold" href="${kakaoUrl(p.query)}" target="_blank" rel="noopener"><svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-map-pin"></use></svg> 카카오맵에서 위치 확인</a>
+    <button type="button" class="btn btn-navy" data-memo-place="${esc(p.name)}"><span aria-hidden="true">P</span> 여기에 주차했어요</button>
+    <button type="button" class="btn ${isFav ? "btn-soft" : "btn-soft"}" id="fpModalFav" data-fav="${esc(p.id)}"><svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-heart"></use></svg> ${isFav ? "저장 해제" : "저장하기"}</button>
+    ${delHtml}`;
+}
+
+function openDetail(id) {
+  state.modalId = id;
+  renderModal();
+  document.getElementById("fpOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal() {
+  state.modalId = null;
+  document.getElementById("fpOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function setView(v) {
+  state.view = v;
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === "view-" + v));
+  document.querySelectorAll("[data-view]").forEach(el => el.classList.toggle("active", el.getAttribute("data-view") === v));
+  if (v === "favs") renderFavs();
+  if (v === "report") { renderTipMine(); renderTipPreview(); }
+  if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
+}
+
+function toggleFav(id) {
+  const key = "fp_fav_" + id;
+  const on = localStorage.getItem(key) === "1";
+  if (on) { localStorage.removeItem(key); showToast("저장을 해제했어요"); }
+  else { localStorage.setItem(key, "1"); showToast("저장한 곳에 담았어요"); }
+  renderGrid();
+  renderFavs();
+  if (state.modalId === id) renderModal();
+}
+
+function deleteTip(id) {
+  localStorage.removeItem("fp_tip_" + id);
+  state.confirmDel.delete(id);
+  renderGrid();
+  renderFavs();
+  renderTipMine();
+  if (state.modalId === id) closeModal();
+  showToast("제보를 삭제했어요");
+}
+
+/* ===== 이벤트 ===== */
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (!t || typeof t.closest !== "function") return;
+  const viewBtn = t.closest("[data-view]");
+  if (viewBtn) { setView(viewBtn.getAttribute("data-view")); return; }
+  const typeBtn = t.closest("[data-type]");
+  if (typeBtn) { state.type = typeBtn.getAttribute("data-type"); renderRails(); renderGrid(); return; }
+  const regionBtn = t.closest("[data-region]");
+  if (regionBtn) { state.region = regionBtn.getAttribute("data-region"); renderRails(); renderGrid(); return; }
+  const favBtn = t.closest("[data-fav]");
+  if (favBtn) { toggleFav(favBtn.getAttribute("data-fav")); return; }
+  const delBtn = t.closest("[data-del]");
+  if (delBtn) { state.confirmDel.add(delBtn.getAttribute("data-del")); renderGrid(); renderFavs(); renderTipMine(); if (state.modalId) renderModal(); return; }
+  const delYes = t.closest("[data-delyes]");
+  if (delYes) { deleteTip(delYes.getAttribute("data-delyes")); return; }
+  const delNo = t.closest("[data-delno]");
+  if (delNo) { state.confirmDel.delete(delNo.getAttribute("data-delno")); renderGrid(); renderFavs(); renderTipMine(); if (state.modalId) renderModal(); return; }
+  const detailBtn = t.closest("[data-detail]");
+  if (detailBtn) { openDetail(detailBtn.getAttribute("data-detail")); return; }
+  const resetBtn = t.closest("[data-reset-filter]");
+  if (resetBtn) { state.type = "전체"; state.region = "전체"; state.q = ""; document.getElementById("fpSearch").value = ""; renderRails(); renderGrid(); return; }
+  const closeBtn = t.closest("#fpModalClose");
+  if (closeBtn) { closeModal(); return; }
+  if (t.id === "fpOverlay") { closeModal(); return; }
+  const card = t.closest("[data-card]");
+  if (card && !t.closest("button") && !t.closest("a")) { openDetail(card.getAttribute("data-card")); return; }
+});
+
+document.getElementById("fpSearch").addEventListener("input", e => {
+  state.q = e.target.value;
+  renderGrid();
+});
+
+document.getElementById("tipForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("tipName").value.trim();
+  const region = document.getElementById("tipRegion").value;
+  const type = document.getElementById("tipType").value;
+  const addr = document.getElementById("tipAddr").value.trim();
+  const fee = document.getElementById("tipFee").value.trim();
+  const note = document.getElementById("tipNote").value.trim();
+  const nick = document.getElementById("tipNick").value.trim();
+  if (!name) { showToast("장소 이름을 입력해 주세요"); return; }
+  if (!addr) { showToast("위치·주소 힌트를 입력해 주세요"); return; }
+  const id = "t" + Date.now();
+  const obj = { id, name, region, type, district: addr, fee: fee || "현장 확인 필요", note: note || "이웃 제보 — 방문 전 현장 표시를 확인해 주세요", tip: "", nick: nick || "이웃", query: name + " " + region, custom: true, createdAt: Date.now() };
+  localStorage.setItem("fp_tip_" + id, JSON.stringify(obj));
+  document.getElementById("tipForm").reset();
+  renderTipPreview();
+  renderTipMine();
+  renderGrid();
+  state.type = "전체"; state.region = "전체"; state.q = "";
+  document.getElementById("fpSearch").value = "";
+  renderRails();
+  renderGrid();
+  setView("find");
+  showToast("이웃 제보를 등록했어요. 목록 맨 위에 보여요");
+});
+
+document.getElementById("tipForm").addEventListener("reset", () => { setTimeout(renderTipPreview, 0); });
+
+["tipName", "tipRegion", "tipType", "tipAddr", "tipFee", "tipNote", "tipNick"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", renderTipPreview);
+  if (el && el.tagName === "SELECT") el.addEventListener("change", renderTipPreview);
+});
+
+document.getElementById("shareAppBtn").addEventListener("click", async () => {
+  const shareData = {
+    title: "주차콕 · 전국 무료·공영주차장 & 개방 화장실",
+    text: "영일대·환호공원·동궁과 월지·황리단길부터 전국까지! 무료·공영주차장과 개방 화장실, 전기차 충전 정보를 한눈에. 주차콕",
+    url: location.href.startsWith("http") ? location.href : undefined
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; } catch (err) {}
+  }
+  showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
+});
+
+document.getElementById("tipRegion").innerHTML = REGIONS.filter(r => r !== "전체").map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+document.getElementById("tipType").innerHTML = TYPES.filter(t => t !== "전체").map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+
+/* =========================================================
+   v2.0 월드클래스 업그레이드 — 혼잡도 참고 배지 · 주차 요금 시뮬레이터 · 내 주차 위치 메모 · 빠른 조건
+   ========================================================= */
+const FP_QUICK = [
+  { id: "nightFree", label: "야간무료" },
+  { id: "weekendFree", label: "주말무료" },
+  { id: "wc", label: "개방화장실" },
+  { id: "evFast", label: "전기차급속" }
+];
+const FP_FLAGS = {
+  "fp-yeongildae-park": ["nightFree"],
+  "fp-hwanho-free": ["nightFree", "weekendFree"],
+  "fp-donggung-park": ["nightFree"],
+  "fp-hwangnidan-park": ["weekendFree"],
+  "fp-yeongildae-wc": ["wc"],
+  "fp-hwanho-ev": ["nightFree", "evFast"],
+  "fp-gwangalli-free": ["nightFree", "weekendFree"],
+  "fp-dongseongno-park": ["nightFree"],
+  "fp-seoulforest-wc": ["wc"],
+  "fp-anmok-park": ["nightFree", "weekendFree"],
+  "fp-yisunsin-park": ["nightFree"],
+  "fp-dongmun-park-ev": ["evFast"]
+};
+const FP_CONG_BASE = {
+  "fp-yeongildae-park": "high", "fp-hwanho-free": "mid", "fp-donggung-park": "high", "fp-hwangnidan-park": "high",
+  "fp-yeongildae-wc": "low", "fp-hwanho-ev": "low", "fp-gwangalli-free": "mid", "fp-dongseongno-park": "high",
+  "fp-seoulforest-wc": "mid", "fp-anmok-park": "high", "fp-yisunsin-park": "mid", "fp-dongmun-park-ev": "mid"
+};
+const FP_CONG_LABEL = { low: "여유", mid: "보통", high: "혼잡" };
+const FP_CONG_PCT = { low: 25, mid: 55, high: 85 };
+const FP_FEEMODEL = {
+  "fp-yeongildae-park": { baseFree: 30, per30: 600, dailyMax: 6000, nightFree: false, weekendFree: false, note: "최초 30분 무료 · 30분당 600원 · 1일 최대 6,000원 가정" },
+  "fp-donggung-park": { baseFree: 30, per30: 500, dailyMax: 5000, nightFree: false, weekendFree: false, note: "최초 30분 무료 · 30분당 500원 · 1일 최대 5,000원 가정" },
+  "fp-hwangnidan-park": { baseFree: 30, per30: 700, dailyMax: 7000, nightFree: false, weekendFree: false, note: "최초 30분 무료 · 30분당 700원 · 1일 최대 7,000원 가정" },
+  "fp-dongseongno-park": { baseFree: 30, per30: 800, dailyMax: 8000, nightFree: false, weekendFree: false, note: "최초 30분 무료 · 30분당 800원 · 1일 최대 8,000원 가정" },
+  "fp-anmok-park": { baseFree: 0, per30: 500, dailyMax: 5000, nightFree: false, weekendFree: false, note: "기본 무료 시간 없음 · 30분당 500원 · 1일 최대 5,000원 가정" },
+  "fp-yisunsin-park": { baseFree: 30, per30: 600, dailyMax: 6000, nightFree: false, weekendFree: false, note: "최초 30분 무료 · 30분당 600원 · 1일 최대 6,000원 가정" },
+  "fp-dongmun-park-ev": { baseFree: 30, per30: 600, dailyMax: 6000, nightFree: false, weekendFree: false, note: "최초 30분 무료 · 30분당 600원 · 1일 최대 6,000원 가정 (충전 요금 별도)" }
+};
+function fpSeed(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0); }
+function fpWon(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
+function flagsOf(p) {
+  const s = new Set(FP_FLAGS[p.id] || []);
+  const text = (p.fee || "") + " " + (p.hours || "") + " " + (p.note || "");
+  if (!FP_FLAGS[p.id]) {
+    if (/야간|24시간|상시/.test(text)) s.add("nightFree");
+    if (/주말/.test(text)) s.add("weekendFree");
+  }
+  if (p.type === "개방화장실") s.add("wc");
+  if (p.type === "전기차충전") s.add("ev");
+  if (p.type === "전기차충전" && /급속/.test(text + " " + (p.tip || ""))) s.add("evFast");
+  return s;
+}
+function getCongestion(p) {
+  let level = FP_CONG_BASE[p.id];
+  if (!level) { const s = fpSeed(p.id) % 3; level = s === 0 ? "low" : (s === 1 ? "mid" : "high"); }
+  let mine = false, at = 0;
+  try {
+    const v = JSON.parse(localStorage.getItem("fp_cong_" + p.id) || "null");
+    if (v && v.level && FP_CONG_LABEL[v.level]) { level = v.level; mine = true; at = v.at || 0; }
+  } catch (err) {}
+  return { level: level, label: FP_CONG_LABEL[level], pct: FP_CONG_PCT[level], mine: mine, at: at };
+}
+function setCongestion(id, level) {
+  if (!FP_CONG_LABEL[level]) return;
+  localStorage.setItem("fp_cong_" + id, JSON.stringify({ level: level, at: Date.now() }));
+  showToast("혼잡도 메모를 '" + FP_CONG_LABEL[level] + "'로 저장했어요 (이 브라우저에만)");
+  renderGrid(); renderFavs(); if (state.modalId === id) renderModal();
+}
+function clearCongestion(id) {
+  localStorage.removeItem("fp_cong_" + id);
+  showToast("내 혼잡도 메모를 지웠어요");
+  renderGrid(); renderFavs(); if (state.modalId === id) renderModal();
+}
+function renderModalCongestion(p) {
+  const c = getCongestion(p);
+  const atText = c.mine && c.at ? new Date(c.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  document.getElementById("fpModalCongestion").innerHTML =
+    "<div class=\"fp-v2-title\">실시간 혼잡도 참고 <span class=\"sample-badge\">예시 안내</span></div>" +
+    "<div style=\"display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;\">" +
+      "<span class=\"fp-cong-badge fp-cong-inline fp-cong-" + c.level + "\"><span class=\"dot\"></span>혼잡도 " + c.label + "</span>" +
+      "<span style=\"font-size:12.5px;color:var(--ink-secondary);\">예시 점유율 약 " + c.pct + "%</span>" +
+      (c.mine ? "<span class=\"muted-note\">내 메모" + (atText ? " · " + esc(atText) : "") + "</span>" : "") +
+    "</div>" +
+    "<div class=\"muted-note\" style=\"margin-bottom:7px;\">실제 실시간 혼잡도가 아니라 참고용 예시 배지예요. 현장에 다녀왔다면 지금 상황을 내 메모로 남겨 두세요 (localStorage <code>fp_cong_&lt;id&gt;</code>).</div>" +
+    "<div class=\"fp-cong-pick\" role=\"group\" aria-label=\"혼잡도 메모 선택\">" +
+      "<button type=\"button\" class=\"chip " + (c.mine && c.level === "low" ? "active" : "") + "\" data-cong=\"low\" data-cong-id=\"" + esc(p.id) + "\">여유</button>" +
+      "<button type=\"button\" class=\"chip " + (c.mine && c.level === "mid" ? "active" : "") + "\" data-cong=\"mid\" data-cong-id=\"" + esc(p.id) + "\">보통</button>" +
+      "<button type=\"button\" class=\"chip " + (c.mine && c.level === "high" ? "active" : "") + "\" data-cong=\"high\" data-cong-id=\"" + esc(p.id) + "\">혼잡</button>" +
+      (c.mine ? "<button type=\"button\" class=\"btn btn-soft btn-sm\" data-congclear=\"" + esc(p.id) + "\">내 메모 지우기</button>" : "") +
+    "</div>";
+}
+function feeModelOf(p) {
+  if (p.type === "무료주차장" || p.type === "개방화장실") return { free: true, baseFree: 0, per30: 0, dailyMax: 0, nightFree: false, weekendFree: true, note: p.type === "개방화장실" ? "화장실 이용 시 주차 정책은 현장 확인" : "무료 개방으로 안내되는 예시" };
+  if (FP_FEEMODEL[p.id]) return FP_FEEMODEL[p.id];
+  const seed = fpSeed(p.id);
+  const fl = flagsOf(p);
+  return { baseFree: 30, per30: 500 + (seed % 4) * 100, dailyMax: 5000 + (seed % 4) * 1000, nightFree: fl.has("nightFree"), weekendFree: fl.has("weekendFree"), note: "예시 요금 가정 — 현장 요금표 확인" };
+}
+function fpParseTime(s) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(s || "").trim());
+  if (!m) return null;
+  const h = Number(m[1]), mi = Number(m[2]);
+  if (h > 23 || mi > 59) return null;
+  return h * 60 + mi;
+}
+function fpDurText(mins) { const h = Math.floor(mins / 60), m = mins % 60; return (h > 0 ? h + "시간 " : "") + m + "분"; }
+function fpSimCalc(p) {
+  const model = feeModelOf(p);
+  const a = fpParseTime(state.simIn), b = fpParseTime(state.simOut);
+  if (a == null || b == null) return { error: "입차·출차 시간을 먼저 정해 주세요." };
+  let dur = b - a; if (dur <= 0) dur += 1440;
+  const weekend = state.simDay === "weekend";
+  const out = { dur: dur, model: model, weekend: weekend, freeMinutes: 0, chargeMinutes: 0, units: 0, fee: 0, capped: false, notes: [] };
+  if (model.free) { out.freePlace = true; out.notes.push("무료 개방으로 안내되는 곳"); return out; }
+  const baseFree = Math.min(model.baseFree || 0, dur);
+  out.freeMinutes += baseFree;
+  if (baseFree > 0) out.notes.push("기본 무료 " + baseFree + "분");
+  if (weekend && model.weekendFree) { out.freeMinutes = dur; out.notes.push("주말 무료 개방 적용"); out.chargeMinutes = 0; return out; }
+  let charge = 0;
+  let nightFreeMin = 0;
+  for (let i = 0; i < dur; i++) {
+    const abs = a + i;
+    const mm = ((abs % 1440) + 1440) % 1440;
+    const hour = Math.floor(mm / 60);
+    if (i < baseFree) continue;
+    if (model.nightFree && (hour >= 22 || hour < 8)) { nightFreeMin++; continue; }
+    charge++;
+  }
+  if (nightFreeMin > 0) { out.freeMinutes += nightFreeMin; out.notes.push("야간(22:00~08:00) 무료 " + nightFreeMin + "분"); }
+  out.chargeMinutes = charge;
+  out.units = Math.ceil(charge / 30);
+  let fee = out.units * model.per30;
+  const days = Math.ceil(dur / 1440);
+  const cap = model.dailyMax * days;
+  if (fee > cap) { fee = cap; out.capped = true; out.notes.push("1일 최대 요금 적용"); }
+  out.fee = fee;
+  return out;
+}
+function renderSim(p) {
+  document.getElementById("fpSimIn").value = state.simIn;
+  document.getElementById("fpSimOut").value = state.simOut;
+  document.querySelectorAll("[data-simday]").forEach(function (b) {
+    const on = b.getAttribute("data-simday") === state.simDay;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const r = fpSimCalc(p);
+  const box = document.getElementById("fpSimResult");
+  const note = document.getElementById("fpSimNote");
+  if (r.error) { box.innerHTML = esc(r.error); note.textContent = ""; return; }
+  note.textContent = "요금 가정: " + r.model.note + " · " + (r.weekend ? "주말" : "평일") + " 기준";
+  if (r.freePlace) {
+    box.innerHTML = "총 주차 <strong>" + fpDurText(r.dur) + "</strong> · 이곳은 <span class=\"fp-sim-free\"><strong>무료</strong></span>로 안내되는 예시예요. 예상 요금 <strong>0원</strong>";
+    return;
+  }
+  const freeText = r.freeMinutes > 0 ? fpDurText(r.freeMinutes) + " 무료" : "없음";
+  const nextDay = fpParseTime(state.simOut) <= fpParseTime(state.simIn) ? " 다음 날" : "";
+  box.innerHTML = "총 주차 <strong>" + fpDurText(r.dur) + "</strong> (" + esc(state.simIn) + " → " + esc(state.simOut) + nextDay + ")<br>무료 구간: " + freeText + (r.notes.length ? " (" + esc(r.notes.join(" · ")) + ")" : "") + "<br>청구 시간: " + fpDurText(r.chargeMinutes) + (r.units > 0 ? " (" + r.units + "개 30분 구간)" : "") + "<br>예상 요금: <strong>" + fpWon(r.fee) + "</strong>" + (r.capped ? " (1일 최대 요금 적용)" : "");
+}
+
+/* ===== 내 주차 위치·기둥 번호 메모 (localStorage fp_parkmemo) ===== */
+function getParkMemo() {
+  try { const v = JSON.parse(localStorage.getItem("fp_parkmemo") || "null"); if (v && v.parkedAt) return v; } catch (err) {}
+  return null;
+}
+function fpLocalInput(ms) {
+  const d = new Date(ms);
+  function p(n) { return String(n).padStart(2, "0"); }
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function fpElapsedText(ms) {
+  const mins = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+  const h = Math.floor(mins / 60), m = mins % 60;
+  if (h >= 24) { const d = Math.floor(h / 24); return d + "일 " + (h % 24) + "시간 경과"; }
+  return h > 0 ? h + "시간 " + m + "분 경과" : m + "분 경과";
+}
+function renderParkMemo() {
+  const memo = getParkMemo();
+  const saved = document.getElementById("fpMemoSaved");
+  const summary = document.getElementById("fpMemoSummary");
+  const form = document.getElementById("fpMemoForm");
+  const body = document.getElementById("fpMemoBody");
+  const toggleLabel = document.getElementById("fpMemoToggleLabel");
+  if (body) body.classList.toggle("hidden", !state.memoOpen);
+  if (toggleLabel) toggleLabel.textContent = state.memoOpen ? "접기" : "펼치기";
+  const toggleBtn = document.getElementById("fpMemoToggle");
+  if (toggleBtn) toggleBtn.setAttribute("aria-expanded", state.memoOpen ? "true" : "false");
+  if (!memo) {
+    saved.innerHTML = "";
+    summary.textContent = "층수·구역·기둥 번호를 저장해 두면 찾기 쉬워요";
+    if (form) form.classList.remove("hidden");
+    state.memoEditing = true;
+    return;
+  }
+  const at = new Date(memo.parkedAt);
+  function p2(n) { return String(n).padStart(2, "0"); }
+  const timeText = at.getFullYear() + "." + p2(at.getMonth() + 1) + "." + p2(at.getDate()) + " " + p2(at.getHours()) + ":" + p2(at.getMinutes());
+  const confirmHtml = state.memoConfirm
+    ? "<span class=\"del-q\">정말 비울까요?</span><button type=\"button\" class=\"btn btn-danger btn-sm\" data-memo-clearyes>비우기</button><button type=\"button\" class=\"btn btn-soft btn-sm\" data-memo-clearno>취소</button>"
+    : "<button type=\"button\" class=\"btn btn-danger btn-sm\" data-memo-clear>메모 비우기</button>";
+  saved.innerHTML = "<div class=\"fp-memo-saved\">" +
+    "<h3 class=\"fp-memo-place\">" + esc(memo.place || "내 주차 위치") + "</h3>" +
+    "<div class=\"fp-memo-timer\"><svg class=\"glyph\" style=\"width:16px;height:16px;\" aria-hidden=\"true\"><use href=\"#glyph-clock\"></use></svg><span id=\"fpMemoTimer\">주차 후 " + fpElapsedText(memo.parkedAt) + "</span><span class=\"muted-note\" style=\"margin-left:auto;font-weight:700;\">" + esc(timeText) + " 주차</span></div>" +
+    "<div class=\"fp-memo-grid\">" +
+      "<div class=\"fp-memo-cell\"><span>층수</span><strong>" + esc(memo.floor || "미입력") + "</strong></div>" +
+      "<div class=\"fp-memo-cell\"><span>구역</span><strong>" + esc(memo.zone || "미입력") + "</strong></div>" +
+      "<div class=\"fp-memo-cell\"><span>기둥 번호</span><strong>" + esc(memo.pillar || "미입력") + "</strong></div>" +
+    "</div>" +
+    (memo.memo ? "<div class=\"muted-note\" style=\"margin-bottom:7px;\">메모: " + esc(memo.memo) + "</div>" : "") +
+    "<div class=\"fp-memo-actions\">" +
+      "<button type=\"button\" class=\"btn btn-soft btn-sm\" data-memo-edit>층수·기둥 번호 수정</button>" +
+      confirmHtml +
+    "</div>" +
+  "</div>";
+  summary.textContent = (memo.place || "내 주차 위치") + " · " + fpElapsedText(memo.parkedAt);
+  if (form) form.classList.toggle("hidden", !state.memoEditing);
+  document.getElementById("fpMemoPlace").value = memo.place || "";
+  document.getElementById("fpMemoFloor").value = memo.floor || "";
+  document.getElementById("fpMemoZone").value = memo.zone || "";
+  document.getElementById("fpMemoPillar").value = memo.pillar || "";
+  document.getElementById("fpMemoAt").value = fpLocalInput(memo.parkedAt);
+  document.getElementById("fpMemoNote").value = memo.memo || "";
+}
+function openMemoForPlace(placeName) {
+  const now = Date.now();
+  const prev = getParkMemo() || {};
+  const obj = { place: placeName || prev.place || "내 주차 위치", floor: (prev.place === placeName ? (prev.floor || "") : ""), zone: (prev.place === placeName ? (prev.zone || "") : ""), pillar: "", memo: "", parkedAt: now, createdAt: prev.createdAt || now, updatedAt: now };
+  localStorage.setItem("fp_parkmemo", JSON.stringify(obj));
+  state.memoEditing = true; state.memoConfirm = false; state.memoOpen = true;
+  closeModal();
+  setView("find");
+  renderParkMemo();
+  showToast("주차 위치를 저장했어요! 층수·구역·기둥 번호를 이어서 적어 보세요");
+  const el = document.getElementById("fpMemoCard");
+  if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function initMemoAt() {
+  const el = document.getElementById("fpMemoAt");
+  if (el && !el.value) el.value = fpLocalInput(Date.now());
+}
+
+document.addEventListener("click", function (e) {
+  const t = e.target;
+  if (!t || typeof t.closest !== "function") return;
+  const quickBtn = t.closest("[data-quick]");
+  if (quickBtn) {
+    const id = quickBtn.getAttribute("data-quick");
+    if (state.quick.has(id)) state.quick.delete(id); else state.quick.add(id);
+    renderRails(); renderGrid(); return;
+  }
+  const congBtn = t.closest("[data-cong]");
+  if (congBtn) { setCongestion(congBtn.getAttribute("data-cong-id"), congBtn.getAttribute("data-cong")); return; }
+  const congClear = t.closest("[data-congclear]");
+  if (congClear) { clearCongestion(congClear.getAttribute("data-congclear")); return; }
+  const dayBtn = t.closest("[data-simday]");
+  if (dayBtn) { state.simDay = dayBtn.getAttribute("data-simday") === "weekend" ? "weekend" : "weekday"; if (state.modalId) { const raw = findPlace(state.modalId); if (raw) renderSim(modelOf(raw)); } return; }
+  const memoPlaceBtn = t.closest("[data-memo-place]");
+  if (memoPlaceBtn) { openMemoForPlace(memoPlaceBtn.getAttribute("data-memo-place")); return; }
+  if (t.closest("#fpMemoToggle")) { state.memoOpen = !state.memoOpen; renderParkMemo(); return; }
+  if (t.closest("#fpMemoNowBtn")) { document.getElementById("fpMemoAt").value = fpLocalInput(Date.now()); showToast("주차 시각을 지금으로 채웠어요"); return; }
+  if (t.closest("[data-memo-edit]")) { state.memoEditing = true; state.memoConfirm = false; renderParkMemo(); return; }
+  if (t.closest("[data-memo-clear]")) { state.memoConfirm = true; renderParkMemo(); return; }
+  if (t.closest("[data-memo-clearno]")) { state.memoConfirm = false; renderParkMemo(); return; }
+  if (t.closest("[data-memo-clearyes]")) { localStorage.removeItem("fp_parkmemo"); state.memoConfirm = false; state.memoEditing = true; renderParkMemo(); initMemoAt(); showToast("주차 위치 메모를 비웠어요"); return; }
+});
+["fpSimIn", "fpSimOut"].forEach(function (id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener("input", function (ev) {
+    if (id === "fpSimIn") state.simIn = ev.target.value || state.simIn; else state.simOut = ev.target.value || state.simOut;
+    if (state.modalId) { const raw = findPlace(state.modalId); if (raw) renderSim(modelOf(raw)); }
+  });
+  el.addEventListener("change", function (ev) {
+    if (id === "fpSimIn") state.simIn = ev.target.value || state.simIn; else state.simOut = ev.target.value || state.simOut;
+    if (state.modalId) { const raw = findPlace(state.modalId); if (raw) renderSim(modelOf(raw)); }
+  });
+});
+document.getElementById("fpMemoForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const place = document.getElementById("fpMemoPlace").value.trim();
+  if (!place) { showToast("주차한 곳(장소)을 입력해 주세요"); return; }
+  const atVal = document.getElementById("fpMemoAt").value;
+  let parkedAt = atVal ? new Date(atVal).getTime() : Date.now();
+  if (!(parkedAt > 0)) parkedAt = Date.now();
+  const prev = getParkMemo() || {};
+  const now = Date.now();
+  const obj = {
+    place: place,
+    floor: document.getElementById("fpMemoFloor").value.trim(),
+    zone: document.getElementById("fpMemoZone").value.trim(),
+    pillar: document.getElementById("fpMemoPillar").value.trim(),
+    memo: document.getElementById("fpMemoNote").value.trim(),
+    parkedAt: parkedAt,
+    createdAt: prev.createdAt || now,
+    updatedAt: now
+  };
+  localStorage.setItem("fp_parkmemo", JSON.stringify(obj));
+  state.memoEditing = false; state.memoConfirm = false; state.memoOpen = true;
+  renderParkMemo();
+  showToast("내 주차 위치를 저장했어요 (" + esc(place) + ")");
+});
+setInterval(function () {
+  const m = getParkMemo();
+  if (!m) return;
+  const t = document.getElementById("fpMemoTimer");
+  if (t) t.textContent = "주차 후 " + fpElapsedText(m.parkedAt);
+  const s = document.getElementById("fpMemoSummary");
+  if (s) s.textContent = (m.place || "내 주차 위치") + " · " + fpElapsedText(m.parkedAt);
+}, 30000);
+
+initMemoAt();
+renderRails();
+renderGrid();
+renderFavs();
+renderTipMine();
+renderTipPreview();
+renderPortals();
+renderParkMemo();
+</script>
+
+</body>
+</html>

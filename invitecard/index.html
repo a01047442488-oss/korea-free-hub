@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>초대톡 v2.0 · 무료 모바일 초대장·청첩장·안내장</title>
+<meta name="description" content="청첩장, 돌잔치·생일, 매장 오픈·행사, 모임·동창회, 개업·기념일까지! 문구를 입력하면 실시간 모바일 초대장으로 완성되는 무료 초대장 만들기. 봉투 열기 애니메이션, D-Day 카운트다운, 식순 타임라인, 카카오맵 오시는 길, RSVP·축하 방명록, 캘린더(.ics)·HTML 파일 내려받기까지. 초대톡 v2.0.">
+<meta name="keywords" content="무료 초대장, 모바일 초대장, 청첩장, 돌잔치 초대장, 생일 초대장, 매장 오픈 초대장, 카페 오픈 이벤트, 모임 초대장, 개업 초대장, 초대톡, 대한민국 무료 플랫폼 허브">
+<meta name="theme-color" content="#0B86BA">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대한민국 무료 플랫폼 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="초대톡 v2.0 · 무료 모바일 초대장·청첩장·안내장">
+<meta property="og:description" content="제목·문구·일시·장소만 입력하면 완성되는 무료 모바일 초대장! 5가지 테마와 실시간 미리보기, 초대 문구 전체 선택, HTML 파일 내려받기. 대한민국 무료 플랫폼 허브 9위 웹 앱.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="초대톡 v2.0 · 무료 모바일 초대장·청첩장·안내장">
+<meta name="twitter:description" content="제목·문구·일시·장소만 입력하면 완성되는 무료 모바일 초대장! 5가지 테마와 실시간 미리보기, 초대 문구 전체 선택, HTML 파일 내려받기. 대한민국 무료 플랫폼 허브 9위 웹 앱.">
+<style>
+/* ===== 대한민국 무료 플랫폼 허브 공통 테마 (sunny coastal palette) ===== */
+:root {
+  --bg: #F4FAFD;
+  --bg-alt: #E7F4FA;
+  --surface: #FFFFFF;
+  --ink: #133245;
+  --ink-secondary: #3C5F73;
+  --ink-muted: #658496;
+  --accent: #FF6B4A;
+  --accent-strong: #E35130;
+  --accent-soft: #FFF0EB;
+  --navy: #0B86BA;
+  --navy-soft: #E0F3FB;
+  --slate: #0E9FA8;
+  --slate-soft: #E2F7F6;
+  --rose: #F2526B;
+  --sun: #FFC93C;
+  --sun-strong: #F2A200;
+  --sun-soft: #FFF7D6;
+  --mint: #14A36F;
+  --mint-soft: #E4F7EE;
+  --line: rgba(11, 134, 186, 0.12);
+  --line-strong: rgba(11, 134, 186, 0.22);
+  --shadow-sm: 0 4px 14px rgba(11, 134, 186, 0.07);
+  --shadow: 0 12px 30px rgba(11, 134, 186, 0.11);
+  --shadow-lg: 0 20px 46px rgba(11, 134, 186, 0.20);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-serif: "Hahmlet", "Noto Serif KR", Georgia, serif;
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+
+.glyph { width: 20px; height: 20px; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.hidden { display: none !important; }
+.muted-note { font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+@media (min-width: 768px) { .wrap { padding: 0 28px; } }
+
+/* ===== Header ===== */
+.site-header {
+  background: linear-gradient(135deg, #077EB5 0%, #16A6C8 55%, #37C7C9 100%);
+  color: #FFFFFF;
+  padding: 12px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 102, 0.50), rgba(255, 224, 102, 0) 68%);
+  pointer-events: none;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: #FFFFFF; min-width: 0; }
+.brand-logo { width: 34px; height: 34px; flex-shrink: 0; display: block; }
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+.brand-pill {
+  font-size: 11px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #FFE066, #FFA931);
+  color: #133245;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.top-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #133245;
+  background: linear-gradient(135deg, #FFE066, #FFC93C);
+  border-radius: 999px;
+  padding: 7px 11px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(8, 70, 100, 0.18);
+}
+.hub-link:hover { background: #FFD94A; }
+.share-btn {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.share-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.desktop-nav { display: none; align-items: center; gap: 4px; }
+@media (min-width: 960px) { .desktop-nav { display: flex; } }
+.dnav-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.dnav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+.dnav-btn.active { background: rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+
+@media (max-width: 760px) { .brand-pill { display: none; } .brand-title { font-size: 16.5px; } }
+@media (max-width: 420px) { .brand-logo { width: 30px; height: 30px; } .hub-link { padding: 6px 9px; font-size: 11px; } .share-btn { padding: 6px 9px; font-size: 11px; } }
+
+.hero-headline { padding: 4px 0 22px; position: relative; z-index: 2; }
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 4.4vw, 36px);
+  line-height: 1.22;
+  font-weight: 700;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.hero-title em { font-style: normal; color: #FFE066; }
+.hero-sub { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.92); max-width: 680px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.hero-chip {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* ===== Sticky desktop section nav ===== */
+.desk-sticky {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 960px) { .desk-sticky { display: block; } }
+.desk-sticky-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.desk-sticky .stab {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.desk-sticky .stab.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.desk-sticky .stab-note { margin-left: auto; font-size: 12px; color: var(--ink-muted); font-weight: 700; }
+
+/* ===== Views ===== */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ===== Search bar ===== */
+.search-bar {
+  margin: 16px 0 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  padding: 6px 12px;
+  box-shadow: var(--shadow-sm);
+}
+.search-bar .glyph { color: var(--ink-muted); }
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  min-height: 40px;
+  outline: none;
+  min-width: 0;
+}
+
+/* ===== Rails & chips ===== */
+.rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rail::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.chip.active, .chip[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+.chip.cat-chip.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+.chip:active { transform: scale(0.96); }
+.rail-label { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); margin: 10px 0 0; letter-spacing: 0.01em; }
+
+/* ===== Section head ===== */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 12px;
+  flex-wrap: wrap;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.section-note { font-size: 12px; color: var(--ink-muted); }
+
+/* ===== Buttons ===== */
+.btn {
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: transform 0.12s ease;
+  line-height: 1.2;
+}
+.btn:active { transform: scale(0.97); }
+.btn-gold { background: linear-gradient(135deg, #FF7F5C, #FF5B3B); color: #FFFFFF; box-shadow: 0 6px 16px rgba(255, 91, 59, 0.28); }
+.btn-sun { background: linear-gradient(135deg, #FFE066, #FFC43D); color: #133245; box-shadow: 0 6px 16px rgba(242, 162, 0, 0.24); }
+.btn-navy { background: var(--navy); color: #FFFFFF; }
+.btn-primary { background: linear-gradient(135deg, #0B86BA, #12A9C4); color: #FFFFFF; }
+.btn-soft { background: var(--bg-alt); color: var(--ink); border: 1px solid var(--line-strong); }
+.btn-danger { background: rgba(180, 76, 66, 0.12); color: var(--rose); border: 1px solid rgba(180, 76, 66, 0.28); }
+.btn-ghost { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.45); }
+.btn-sm { min-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }
+.btn-block { width: 100%; }
+
+/* ===== Panels & notices ===== */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+.notice-box {
+  background: var(--sun-soft);
+  border: 1px solid rgba(242, 162, 0, 0.30);
+  color: #5B4A12;
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.notice-box strong { color: #3F3308; }
+.notice-box.blue { background: var(--navy-soft); border-color: rgba(11, 134, 186, 0.22); color: #16455C; }
+.notice-box.blue strong { color: #0E3A4F; }
+.notice-box.coral { background: var(--accent-soft); border-color: rgba(255, 107, 74, 0.30); color: #7A2E1A; }
+.notice-box.coral strong { color: #5E2112; }
+.notice-box.mint { background: var(--mint-soft); border-color: rgba(20, 163, 111, 0.28); color: #0E5038; }
+.notice-box.mint strong { color: #0B3E2B; }
+
+/* ===== Forms ===== */
+.field { margin-bottom: 13px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 5px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.field textarea { min-height: 82px; resize: vertical; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+.field-hint { font-size: 11.5px; color: var(--ink-muted); margin-top: 4px; }
+
+/* ===== Portal cards (shared) ===== */
+.portal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+@media (min-width: 700px) { .portal-grid { grid-template-columns: repeat(3, 1fr); } }
+.portal-grid.two { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .portal-grid.two { grid-template-columns: repeat(2, 1fr); } }
+.portal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.portal-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.portal-top { display: flex; align-items: center; gap: 9px; }
+.portal-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #FFE066, #FFB23E);
+  color: #133245;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 16px;
+}
+.portal-name { font-family: var(--font-serif); font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+.portal-tag { font-size: 10.2px; font-weight: 800; color: var(--navy); background: var(--navy-soft); border-radius: 7px; padding: 2px 7px; display: inline-block; }
+.portal-desc { margin: 0; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; }
+.portal-url { font-size: 11.5px; font-weight: 700; color: var(--navy); margin-top: auto; word-break: break-all; }
+
+/* ===== Form actions ===== */
+.pw-form-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pw-form-actions .btn { flex: 1; }
+
+/* ===== Modal / sheet ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 30, 44, 0.62);
+  backdrop-filter: blur(5px);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.overlay.open { display: flex; }
+@media (min-width: 720px) { .overlay { align-items: center; padding: 20px; } }
+.sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+@media (min-width: 720px) { .sheet { border-radius: 22px; } }
+.sheet-art { height: 190px; position: relative; overflow: hidden; }
+.sheet-art svg { width: 100%; height: 100%; display: block; }
+.sheet-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(19, 50, 69, 0.62);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.sheet-body { padding: 18px 18px 10px; }
+
+/* ===== Favorites heart ===== */
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(19, 50, 69, 0.45);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+.fav-btn.active { background: var(--rose); }
+.fav-btn:active { transform: scale(0.88); }
+.fav-inline {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.fav-inline.active { background: var(--rose); border-color: var(--rose); color: #FFFFFF; }
+
+/* ===== Tags & info ===== */
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.mini-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-alt);
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+.sample-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #133245;
+  border: 1px solid rgba(19, 50, 69, 0.08);
+  white-space: nowrap;
+}
+.sample-badge.custom { background: #E4F7EE; color: #0E6B47; border-color: rgba(20, 163, 111, 0.3); }
+.sample-badge.live { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.4); }
+
+.info-list {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.info-row { display: flex; gap: 10px; }
+.info-label { min-width: 74px; font-weight: 700; color: var(--ink-muted); flex-shrink: 0; }
+
+/* ===== Empty state ===== */
+.empty-state {
+  text-align: center;
+  padding: 36px 18px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  grid-column: 1 / -1;
+}
+.empty-state h3 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 17px; color: var(--ink); }
+.empty-state p { margin: 0 0 12px; font-size: 13.5px; }
+
+/* ===== Inline delete toggle ===== */
+.del-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.del-toggle .del-q { font-size: 12px; font-weight: 800; color: var(--accent-strong); }
+.del-toggle.confirming .del-btn { display: none; }
+
+/* ===== Selectable text box ===== */
+.select-box {
+  background: var(--bg);
+  border: 1px dashed var(--line-strong);
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+.select-box::selection { background: #FFE066; }
+
+/* ===== Bottom nav ===== */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+.nav-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.nav-inner.nav-3 { grid-template-columns: repeat(3, 1fr); }
+.nav-inner.nav-5 { grid-template-columns: repeat(5, 1fr); }
+.nav-btn {
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  position: relative;
+  text-decoration: none;
+  padding: 0 2px;
+  text-align: center;
+}
+.nav-btn.active { color: var(--ink); background: var(--accent-soft); }
+.nav-btn.active svg { color: var(--accent-strong); }
+.nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 16%;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 300;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== Footer ===== */
+.site-footer {
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-alt);
+  padding: 26px 0 34px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.footer-disclaimer {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink-secondary);
+}
+.footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.footer-links a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+
+/* ===== Desktop responsive ===== */
+@media (min-width: 960px) {
+  body { padding-bottom: 0; }
+  .bottom-nav { display: none; }
+  .toast { bottom: 28px; }
+}
+
+/* decorative wave divider helper */
+.wave-strip { display: block; width: 100%; height: 26px; margin-top: -1px; }
+
+/* ===== Step flow cards (shared) ===== */
+.steps-flow { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 10px 0 4px; }
+@media (min-width: 700px) { .steps-flow { grid-template-columns: repeat(4, 1fr); } }
+.flow-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; box-shadow: var(--shadow-sm); }
+.flow-card b { display: inline-flex; width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(135deg, #FFE066, #FFA931); color: #133245; align-items: center; justify-content: center; font-size: 12px; margin-bottom: 6px; }
+.flow-card strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+.flow-card span { font-size: 12px; color: var(--ink-secondary); line-height: 1.5; display: block; }
+
+/* ===== 초대톡 전용 ===== */
+.ic-builder { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 14px; align-items: start; }
+@media (min-width: 960px) { .ic-builder { grid-template-columns: minmax(0, 1fr) 430px; } }
+
+.ic-preview-col { min-width: 0; }
+@media (min-width: 960px) { .ic-preview-col { position: sticky; top: 66px; } }
+.ic-preview-label { font-size: 13px; font-weight: 800; color: var(--ink-secondary); margin-bottom: 8px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ic-preview-actions { display: grid; gap: 8px; margin-top: 14px; }
+.ic-theme-dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 1px rgba(19, 50, 69, 0.15); }
+.chip .ic-theme-dot { margin-right: 2px; }
+
+/* ===== 초대장 카드 ===== */
+.inv-card {
+  --inv-bg1: #FFF8E6;
+  --inv-bg2: #FFE9B8;
+  --inv-accent: #C9861A;
+  --inv-accent2: #F2A200;
+  --inv-ink: #4A3A12;
+  --inv-soft: rgba(201, 134, 26, 0.12);
+  --inv-line: rgba(201, 134, 26, 0.30);
+  background: linear-gradient(165deg, var(--inv-bg1) 0%, var(--inv-bg2) 100%);
+  color: var(--inv-ink);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 20px 46px rgba(11, 60, 90, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  max-width: 420px;
+  margin: 0 auto;
+  position: relative;
+}
+.inv-card.theme-gold { --inv-bg1: #FFF8E6; --inv-bg2: #FFE9B8; --inv-accent: #C9861A; --inv-accent2: #F2A200; --inv-ink: #4A3A12; --inv-soft: rgba(201, 134, 26, 0.12); --inv-line: rgba(201, 134, 26, 0.30); }
+.inv-card.theme-ocean { --inv-bg1: #EAF8FE; --inv-bg2: #C6EBFA; --inv-accent: #0B86BA; --inv-accent2: #37C7C9; --inv-ink: #0E3A4F; --inv-soft: rgba(11, 134, 186, 0.12); --inv-line: rgba(11, 134, 186, 0.30); }
+.inv-card.theme-coral { --inv-bg1: #FFF3F0; --inv-bg2: #FFD6CE; --inv-accent: #E35130; --inv-accent2: #F2526B; --inv-ink: #5E2112; --inv-soft: rgba(227, 81, 48, 0.12); --inv-line: rgba(227, 81, 48, 0.28); }
+.inv-card.theme-forest { --inv-bg1: #F0FAF3; --inv-bg2: #C9EDD8; --inv-accent: #14A36F; --inv-accent2: #2DC27A; --inv-ink: #0E3B28; --inv-soft: rgba(20, 163, 111, 0.12); --inv-line: rgba(20, 163, 111, 0.28); }
+.inv-card.theme-ivory { --inv-bg1: #FDFBF6; --inv-bg2: #EFE7D6; --inv-accent: #6B5B3E; --inv-accent2: #A08B65; --inv-ink: #2E2A22; --inv-soft: rgba(107, 91, 62, 0.12); --inv-line: rgba(107, 91, 62, 0.28); }
+
+.inv-deco {
+  height: 96px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--inv-accent) 0%, var(--inv-accent2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.inv-deco-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+.inv-deco-icon { position: relative; z-index: 1; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12)); }
+.inv-deco-icon svg { width: 62px; height: 62px; display: block; }
+.inv-body { padding: 20px 24px 22px; text-align: center; }
+.inv-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--inv-accent); background: rgba(255, 255, 255, 0.82); border: 1px solid var(--inv-line); border-radius: 999px; padding: 5px 13px; margin-bottom: 12px; }
+.inv-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 0.34em; color: var(--inv-accent); opacity: 0.85; margin-bottom: 6px; }
+.inv-title { font-family: var(--font-serif); font-size: 24px; font-weight: 700; line-height: 1.32; letter-spacing: -0.02em; margin: 0 0 10px; word-break: keep-all; }
+.inv-rule { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 12px; }
+.inv-rule span { display: block; height: 2px; width: 34px; border-radius: 999px; background: var(--inv-accent); opacity: 0.45; }
+.inv-rule i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--inv-accent); transform: rotate(45deg); border-radius: 2px; }
+.inv-message { font-size: 14.5px; line-height: 1.75; margin: 0 0 16px; white-space: pre-line; word-break: keep-all; }
+.inv-details { text-align: left; background: rgba(255, 255, 255, 0.68); border: 1px solid var(--inv-line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; margin-bottom: 14px; }
+.inv-detail { display: flex; gap: 9px; font-size: 13px; line-height: 1.55; }
+.inv-k { flex-shrink: 0; min-width: 46px; font-weight: 800; color: var(--inv-accent); font-size: 12px; padding-top: 1px; }
+.inv-v { color: var(--inv-ink); word-break: break-word; }
+.inv-foot { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--inv-accent); opacity: 0.78; }
+
+.inv-card.inv-mini { border-radius: 18px; box-shadow: 0 8px 20px rgba(11, 60, 90, 0.12); }
+.inv-card.inv-mini .inv-deco { height: 52px; }
+.inv-card.inv-mini .inv-deco-icon { width: 34px; height: 34px; }
+.inv-card.inv-mini .inv-deco-icon svg { width: 34px; height: 34px; }
+.inv-card.inv-mini .inv-body { padding: 12px 14px 13px; }
+.inv-card.inv-mini .inv-badge { font-size: 9.5px; padding: 3px 9px; margin-bottom: 7px; }
+.inv-card.inv-mini .inv-eyebrow { display: none; }
+.inv-card.inv-mini .inv-title { font-size: 16.5px; margin-bottom: 6px; }
+.inv-card.inv-mini .inv-rule { margin-bottom: 7px; }
+.inv-card.inv-mini .inv-message { font-size: 12px; line-height: 1.6; margin-bottom: 9px; }
+.inv-card.inv-mini .inv-details { padding: 8px 10px; gap: 5px; margin-bottom: 8px; }
+.inv-card.inv-mini .inv-detail { font-size: 11.5px; }
+.inv-card.inv-mini .inv-foot { font-size: 9px; }
+
+/* ===== 저장목록 ===== */
+.ic-saved-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+@media (min-width: 760px) { .ic-saved-grid { grid-template-columns: repeat(2, 1fr); } }
+.ic-saved-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px; }
+.ic-saved-preview { max-width: 290px; margin: 0 auto; width: 100%; }
+.ic-saved-info { display: flex; flex-direction: column; gap: 8px; }
+.ic-saved-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ic-saved-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.ic-saved-actions .btn { flex: 1; min-height: 40px; font-size: 12.5px; }
+
+/* ===== 팁 ===== */
+.ic-steps { display: grid; grid-template-columns: 1fr; gap: 11px; margin: 12px 0 8px; }
+@media (min-width: 760px) { .ic-steps { grid-template-columns: repeat(4, 1fr); } }
+.ic-step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; box-shadow: var(--shadow-sm); }
+.ic-step b { display: inline-flex; width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(135deg, #FFE066, #FFA931); color: #133245; align-items: center; justify-content: center; font-size: 13px; margin-bottom: 7px; }
+.ic-step strong { display: block; font-size: 14.5px; margin-bottom: 4px; }
+.ic-step span { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; display: block; }
+
+.ic-export-wrap { max-width: 460px; margin: 0 auto; padding: 28px 16px 34px; }
+.ic-export-note { text-align: center; font-size: 12px; color: var(--ink-muted); margin-top: 16px; font-family: var(--font-body); }
+.ic-export-actions { text-align: center; margin-top: 14px; }
+
+/* ===== v2.0 월드클래스 업그레이드 ===== */
+.ic-ver-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--sun-soft); color: #7A5A00; border: 1px solid rgba(242,162,0,.3); white-space: nowrap; }
+.ic-preview-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ic-env-toggle { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-secondary); font-size: 12px; font-weight: 800; padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
+.ic-env-toggle[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+
+.inv-env-stage { display: grid; max-width: 420px; margin: 0 auto; }
+.inv-env-stage > * { grid-area: 1 / 1; }
+.inv-env-stage .inv-card { transition: transform .7s cubic-bezier(.2,.7,.2,1) .25s, opacity .5s ease .25s; }
+.inv-env-stage:not(.open) .inv-card { transform: translateY(34px) scale(.94); opacity: .25; }
+.inv-env-cover { position: relative; border: none; padding: 18px; border-radius: 26px; overflow: hidden; min-height: 100%; cursor: pointer; background: linear-gradient(160deg, var(--env-a, #0B86BA), var(--env-b, #37C7C9)); box-shadow: 0 20px 46px rgba(11,60,90,.22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #FFFFFF; z-index: 5; transition: opacity .45s ease .55s, transform .55s ease .55s; }
+.inv-env-cover.theme-gold { --env-a: #C9861A; --env-b: #F2A200; }
+.inv-env-cover.theme-ocean { --env-a: #077EB5; --env-b: #37C7C9; }
+.inv-env-cover.theme-coral { --env-a: #D9482A; --env-b: #F2526B; }
+.inv-env-cover.theme-forest { --env-a: #0E8A5C; --env-b: #2DC27A; }
+.inv-env-cover.theme-ivory { --env-a: #6B5B3E; --env-b: #A08B65; }
+.inv-env-stage.open .inv-env-cover { opacity: 0; transform: translateY(26px) scale(.96); pointer-events: none; }
+.inv-env-flap { position: absolute; left: 0; top: 0; width: 100%; height: 46%; background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.08)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform .65s cubic-bezier(.3,.7,.3,1); }
+.inv-env-stage.open .inv-env-flap { transform: rotateX(180deg); }
+.inv-env-seal { width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE9A8, #F2A200 70%); display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 6px 16px rgba(10,40,60,.25); position: relative; z-index: 1; transform: rotate(-6deg); color: #5B3A00; }
+.inv-env-title { position: relative; z-index: 1; font-family: var(--font-serif); font-size: 17px; font-weight: 700; padding: 0 18px; text-align: center; word-break: keep-all; text-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.inv-env-hint { position: relative; z-index: 1; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.55); border-radius: 999px; padding: 6px 12px; }
+
+.inv-deco .inv-dday { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(255,255,255,.94); color: var(--inv-accent); font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--inv-line); box-shadow: 0 3px 8px rgba(10,40,60,.15); }
+.inv-timeline { text-align: left; background: rgba(255,255,255,.55); border: 1px dashed var(--inv-line); border-radius: 14px; padding: 10px 12px; margin: 0 0 12px; display: grid; gap: 6px; }
+.inv-timeline-title { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: var(--inv-accent); margin-bottom: 1px; }
+.inv-tl-item { display: flex; gap: 8px; font-size: 12.5px; align-items: baseline; }
+.inv-tl-time { flex-shrink: 0; min-width: 42px; font-weight: 800; color: var(--inv-accent); font-variant-numeric: tabular-nums; }
+.inv-tl-title { color: var(--inv-ink); }
+.inv-map-link { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; color: var(--inv-accent); text-decoration: none; border-bottom: 1px dashed var(--inv-accent); }
+.inv-card.inv-mini .inv-timeline { padding: 6px 8px; gap: 3px; margin-bottom: 8px; }
+.inv-card.inv-mini .inv-tl-item { font-size: 10.5px; }
+.inv-card.inv-mini .inv-deco .inv-dday { font-size: 9px; padding: 2px 7px; top: 6px; right: 6px; }
+
+.ic-sched-list { display: grid; gap: 7px; margin-bottom: 8px; }
+.ic-sched-row { display: grid; grid-template-columns: 82px 1fr 38px; gap: 6px; align-items: center; }
+.ic-sched-row input { min-height: 40px; font-size: 13.5px; padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); width: 100%; }
+.ic-sched-del { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(180,76,66,.28); background: rgba(180,76,66,.12); color: var(--rose); display: inline-flex; align-items: center; justify-content: center; }
+
+.ic-rsvp { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 14px 15px; margin-top: 14px; box-shadow: var(--shadow-sm); }
+.ic-rsvp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ic-rsvp-head strong { font-family: var(--font-serif); font-size: 16.5px; letter-spacing: -0.02em; }
+.ic-rsvp-stats { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11.5px; font-weight: 800; margin-bottom: 9px; }
+.ic-rsvp-stat { padding: 3px 9px; border-radius: 999px; background: var(--bg-alt); color: var(--ink-secondary); }
+.ic-rsvp-stat.yes { background: var(--mint-soft); color: #0E6B47; }
+.ic-rsvp-stat.no { background: var(--accent-soft); color: #9A3218; }
+.ic-rsvp-stat.maybe { background: var(--sun-soft); color: #8A5A00; }
+.ic-rsvp-form { display: grid; gap: 8px; margin-bottom: 11px; padding-bottom: 11px; border-bottom: 1px dashed var(--line-strong); }
+.ic-rsvp-form .field { margin-bottom: 0; }
+.ic-rsvp-form .field label { font-size: 12px; }
+.ic-rsvp-form .field input, .ic-rsvp-form .field select { min-height: 40px; font-size: 13.5px; padding: 8px 10px; }
+.ic-rsvp-row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+.ic-rsvp-list { display: grid; gap: 7px; }
+.ic-rsvp-item { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; }
+.ic-rsvp-item .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-weight: 800; }
+.ic-rsvp-item .msg { color: var(--ink-secondary); margin-top: 3px; white-space: pre-wrap; word-break: break-word; }
+.ic-rsvp-empty { font-size: 12px; color: var(--ink-muted); }
+.ic-rsvp-del { border: none; background: transparent; color: var(--rose); font-size: 11.5px; font-weight: 800; margin-left: auto; padding: 2px 4px; }
+
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="glyph-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1Z"/></symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="glyph-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="glyph-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
+    <symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+    <symbol id="glyph-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="glyph-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></symbol>
+    <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="glyph-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="초대톡 홈">
+        <svg class="brand-logo" viewBox="0 0 36 36" aria-hidden="true">
+          <defs><linearGradient id="icLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="100%" stop-color="#FFA931"/></linearGradient></defs>
+          <rect width="36" height="36" rx="10" fill="url(#icLogo)"/>
+          <rect x="7" y="10" width="22" height="16" rx="4" fill="#FFFFFF"/>
+          <path d="M8 12 L18 20 L28 12" stroke="#FF6B4A" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="24" r="4" fill="#0B86BA"/>
+        </svg>
+        <span class="brand-title">초대톡</span>
+        <span class="brand-pill">v2.0 · 무료 모바일 초대장 · 청첩장 · 안내장</span>
+      </a>
+      <nav class="desktop-nav" aria-label="데스크톱 메뉴">
+        <button type="button" class="dnav-btn active" data-view="make">초대장 만들기</button>
+        <button type="button" class="dnav-btn" data-view="saved">저장한 초대장</button>
+        <button type="button" class="dnav-btn" data-view="tips">보내기 팁</button>
+      </nav>
+      <div class="top-actions">
+        <a class="hub-link" href="../korea-free-hub/index.html">← 대한민국 무료 플랫폼 허브</a>
+        <button type="button" class="share-btn" id="shareAppBtn">공유하기</button>
+      </div>
+    </div>
+    <div class="hero-headline">
+      <h1 class="hero-title"><em>초대톡</em>, 글자만 넣으면 완성되는 무료 <em>모바일 초대장</em></h1>
+      <p class="hero-sub">청첩장, 돌잔치·생일, 매장 오픈·행사, 모임·동창회, 개업·기념일까지. 봉투 열기 애니메이션, D-Day 카운트다운, 식순 타임라인, 카카오맵 오시는 길, RSVP·축하 방명록, 캘린더(.ics) 저장까지 한 번에!</p>
+      <div class="hero-chips">
+        <span class="hero-chip">봉투 열기 애니메이션</span>
+        <span class="hero-chip">D-Day 자동 카운트다운</span>
+        <span class="hero-chip">식순 타임라인 · 카카오맵 오시는 길</span>
+        <span class="hero-chip">RSVP · 축하 방명록</span>
+        <span class="hero-chip">.ics 캘린더 · HTML 내려받기</span>
+        <span class="hero-chip">대한민국 무료 플랫폼 허브 9위</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="desk-sticky" role="navigation" aria-label="섹션 바로가기">
+  <div class="desk-sticky-inner">
+    <button type="button" class="stab active" data-view="make">초대장 만들기</button>
+    <button type="button" class="stab" data-view="saved">저장한 초대장</button>
+    <button type="button" class="stab" data-view="tips">보내기 팁</button>
+    <span class="stab-note">초대톡 v2.0 · 대한민국 무료 플랫폼 허브 9위</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ VIEW: MAKE ============ -->
+  <main id="view-make" class="view active">
+    <div class="rail-label">행사 템플릿</div>
+    <div class="rail" id="icTemplateRail" role="group" aria-label="행사 템플릿 선택"></div>
+    <div class="rail-label">분위기 테마</div>
+    <div class="rail" id="icThemeRail" role="group" aria-label="테마 선택"></div>
+
+    <div class="ic-builder">
+      <div>
+        <form class="panel" id="icForm" novalidate>
+          <div class="field">
+            <label for="icBadge">강조 배지</label>
+            <input type="text" id="icBadge" maxlength="30" placeholder="예: GRAND OPEN · 주말 이벤트" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="icTitle">제목</label>
+            <input type="text" id="icTitle" maxlength="60" placeholder="예: 햇살가득 카페, 주말 오픈 파티에 초대합니다" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="icMessage">초대 문구</label>
+            <textarea id="icMessage" maxlength="320" placeholder="초대의 마음을 담은 문구를 적어 주세요. 줄바꿈도 그대로 보여요."></textarea>
+          </div>
+          <div class="field">
+            <label for="icWhen">일시</label>
+            <input type="text" id="icWhen" maxlength="70" placeholder="예: 2026년 12월 26일 (토) ~ 27일 (일) · 11:00 – 20:00" autocomplete="off">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="icDate">행사 날짜 (D-Day·캘린더 저장용)</label>
+              <input type="date" id="icDate">
+            </div>
+            <div class="field">
+              <label for="icTime">시작 시간 (캘린더 저장용)</label>
+              <input type="time" id="icTime" value="11:00">
+            </div>
+          </div>
+          <div class="field">
+            <label for="icPlace">장소</label>
+            <input type="text" id="icPlace" maxlength="70" placeholder="예: 경북 포항시 북구 흥해읍 · 햇살가득 카페 (예시)" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="icMapQuery">오시는 길 카카오맵 검색어 (선택)</label>
+            <input type="text" id="icMapQuery" maxlength="60" placeholder="예: 햇살가득 카페 흥해읍 (비우면 장소로 검색)" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="icContact">연락·비고</label>
+            <input type="text" id="icContact" maxlength="90" placeholder="예: 아메리카노 1+1 · 주차 가능 · 문의 010-0000-0000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>식순·타임라인 (선택 · 최대 5개)</label>
+            <div class="ic-sched-list" id="icSchedList"></div>
+            <button type="button" class="btn btn-soft btn-sm" id="icSchedAdd">+ 식순 추가</button>
+            <div class="field-hint">시간과 순서 이름을 적으면 초대장 카드에 타임라인으로 바로 보여요. (예: 14:00 · 식사)</div>
+          </div>
+          <div class="pw-form-actions">
+            <button type="submit" class="btn btn-gold" id="icSaveBtn">
+              <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-star"></use></svg>
+              초대장 저장하기
+            </button>
+            <button type="button" class="btn btn-soft" id="icNewBtn">새로 쓰기</button>
+          </div>
+          <div class="field-hint" id="icEditHint">아직 저장하지 않은 새 초대장이에요. 저장하면 이 브라우저(localStorage <code>ic_draft_&lt;id&gt;</code>)에 보관돼요.</div>
+        </form>
+
+        <div class="notice-box">
+          <strong>예시 안내:</strong> 기본으로 채워진 “햇살가득 카페 주말 오픈 이벤트” 초대장은 기능을 보여 드리기 위한 <strong>예시 초대장</strong>이에요. 실제 모임·매장 정보에 맞게 자유롭게 고쳐서 사용해 주세요.
+        </div>
+        <div class="notice-box blue">
+          <strong>저장 안내:</strong> 초대장은 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장돼요. 다른 기기로 옮기려면 <strong>HTML 파일로 내려받기</strong>를 이용해 주세요.
+        </div>
+      </div>
+
+      <div class="ic-preview-col">
+        <div class="ic-preview-toolbar">
+          <span class="ic-preview-label" style="margin-bottom:0;"><span>실시간 미리보기</span></span>
+          <button type="button" class="ic-env-toggle" id="icEnvToggle" aria-pressed="false">✉ 봉투 열기 미리보기</button>
+        </div>
+        <div id="icCard"></div>
+        <div class="ic-preview-actions">
+          <button type="button" class="btn btn-navy btn-block" id="icSelectBtn">
+            <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-check"></use></svg>
+            초대 문구 전체 선택
+          </button>
+          <button type="button" class="btn btn-soft btn-block" id="icDownloadBtn">
+            <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-download"></use></svg>
+            HTML 파일로 내려받기
+          </button>
+          <button type="button" class="btn btn-primary btn-block" id="icIcsBtn">
+            <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+            캘린더(.ics) 파일 내려받기
+          </button>
+        </div>
+        <div class="muted-note" style="margin:10px 0 4px;">카카오톡·문자에 붙여넣을 초대 문구 (아래 상자를 길게 눌러도 직접 복사할 수 있어요)</div>
+        <div class="select-box" id="icShareBox"></div>
+
+        <!-- v2.0 RSVP 참석 여부 & 축하 방명록 보드 (localStorage ic_rsvp_<id>) -->
+        <section class="ic-rsvp" id="icRsvpPanel" aria-label="RSVP 참석 여부와 축하 방명록">
+          <div class="ic-rsvp-head"><strong>RSVP · 참석 여부 &amp; 축하 방명록</strong><span class="sample-badge">데모</span></div>
+          <div class="muted-note" style="margin-bottom:8px;">손님이 어떻게 응답하는지 미리 체험해 보세요. 응답은 이 브라우저(localStorage <code>ic_rsvp_&lt;id&gt;</code>)에만 저장돼요.</div>
+          <div class="ic-rsvp-stats" id="icRsvpStats"></div>
+          <form class="ic-rsvp-form" id="icRsvpForm" novalidate>
+            <div class="ic-rsvp-row">
+              <div class="field"><label for="icRsvpName">손님 이름</label><input type="text" id="icRsvpName" maxlength="20" placeholder="예: 김하객" autocomplete="off"></div>
+              <div class="field"><label for="icRsvpAttend">참석 여부</label><select id="icRsvpAttend"><option value="참석">참석</option><option value="미정">미정</option><option value="불참">불참</option></select></div>
+            </div>
+            <div class="field"><label for="icRsvpMsg">축하 메시지 (선택)</label><input type="text" id="icRsvpMsg" maxlength="120" placeholder="예: 오픈 축하해요! 꼭 갈게요" autocomplete="off"></div>
+            <button type="submit" class="btn btn-gold btn-block btn-sm">RSVP · 방명록 남기기</button>
+          </form>
+          <div class="ic-rsvp-list" id="icRsvpList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ VIEW: SAVED ============ -->
+  <section id="view-saved" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">저장한 초대장</h2>
+      <span class="section-note">이 브라우저에 보관 중 · <strong id="icSavedCount">0</strong>개</span>
+    </div>
+    <div class="ic-saved-grid" id="icSavedGrid"></div>
+    <div class="notice-box blue">저장한 초대장은 이 브라우저(localStorage <code>ic_draft_&lt;id&gt;</code>)에만 저장됩니다. “불러와서 수정”을 누르면 만들기 화면에서 이어서 고칠 수 있어요.</div>
+  </section>
+
+  <!-- ============ VIEW: TIPS ============ -->
+  <section id="view-tips" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">초대장 보내는 방법</h2>
+      <span class="section-note">4단계면 충분해요</span>
+    </div>
+    <div class="ic-steps">
+      <div class="ic-step"><b>1</b><strong>템플릿·테마 고르기</strong><span>행사에 맞는 템플릿과 분위기 테마를 골라요. 기본 문구가 자동으로 채워져요.</span></div>
+      <div class="ic-step"><b>2</b><strong>문구 입력하기</strong><span>제목·초대 문구·일시·장소·연락·비고를 입력하면 미리보기가 바로 바뀌어요.</span></div>
+      <div class="ic-step"><b>3</b><strong>문구 전체 선택해 보내기</strong><span>“초대 문구 전체 선택”을 누르고 길게 눌러 복사한 뒤 카카오톡·문자에 붙여넣어요.</span></div>
+      <div class="ic-step"><b>4</b><strong>HTML 파일로 공유하기</strong><span>“HTML 파일로 내려받기”로 받은 파일을 메신저·이메일로 보내면 초대장 카드가 그대로 열려요.</span></div>
+    </div>
+
+    <div class="notice-box">
+      <strong>초대장 예절 팁:</strong> 일시·장소는 지도 앱에 검색했을 때 나오는 이름 그대로 적으면 손님들이 찾기 쉬워요. 연락·비고에는 주차 안내, 식사 여부, 참석 회신 기한을 함께 적어 보세요.
+    </div>
+    <div class="notice-box coral">
+      <strong>안내:</strong> 초대톡은 수수료·광고비를 받지 않는 독립 무료 웹 앱이며, 입력한 초대장은 어디에도 전송되지 않아요. 내려받은 HTML 파일을 공유할 때는 개인정보(전화번호·주소 등)가 들어가지 않았는지 한 번 더 확인해 주세요.
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">초대톡 · 무료 모바일 초대장·청첩장·안내장</div>
+    <div>수수료 0원·광고비 0원, 글자만 넣으면 완성되는 무료 초대장 만들기 (독립 웹 앱 버전)</div>
+    <div class="footer-disclaimer">
+      ※ 안내: 기본으로 제공되는 “햇살가득 카페 주말 오픈 이벤트” 초대장을 비롯한 템플릿 문구·일시·장소·연락처는 모두 기능 소개용 <strong>예시 데이터</strong>입니다. 실제 행사 정보로 고쳐 사용해 주세요. 저장한 초대장은 사용자의 브라우저(localStorage)에만 보관되며 서버로 전송되지 않습니다.
+    </div>
+    <div class="footer-links" aria-label="다른 무료 플랫폼 앱">
+      <a href="../korea-free-hub/index.html">대한민국 무료 플랫폼 허브</a>
+      <a href="../dongnaenanoom/index.html">이웃마루 (1위)</a>
+      <a href="../misik-hanbakwi/index.html">미식한바퀴 (2위)</a>
+      <a href="../seniorjob/index.html">다시일터 (8위)</a>
+      <a href="../sanjidirect/index.html">산지직통 0% (10위)</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <div class="nav-inner nav-3">
+    <button type="button" class="nav-btn active" data-view="make">
+      <svg class="glyph"><use href="#glyph-star"></use></svg>
+      <span>초대장 만들기</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="saved">
+      <svg class="glyph"><use href="#glyph-heart"></use></svg>
+      <span>저장한 초대장</span>
+      <span class="nav-badge hidden" id="icSavedBadge">0</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="tips">
+      <svg class="glyph"><use href="#glyph-info"></use></svg>
+      <span>보내기 팁</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TEMPLATE_ORDER = ["wedding", "birthday", "open", "meetup", "opening"];
+const TEMPLATES = {
+  wedding: {
+    name: "청첩장",
+    badge: "결혼합니다",
+    title: "저희 두 사람, 결혼합니다",
+    message: "서로 아끼고 사랑하며 한 가정을 이루려 합니다.\n바쁘시더라도 함께해 주셔서 축복해 주시면 큰 기쁨이 되겠습니다.",
+    when: "2026년 12월 26일 (토) 오후 2시",
+    place: "○○웨딩홀 3층 그랜드홀 (예시)",
+    contact: "신랑 [이름] · 신부 [이름] · 010-0000-0000 (예시)",
+    date: "2026-12-26", time: "14:00", mapQuery: "○○웨딩홀",
+    schedule: [{ time: "14:00", title: "예식 시작" }, { time: "15:00", title: "사진 촬영" }, { time: "16:00", title: "피로연" }]
+  },
+  birthday: {
+    name: "돌잔치·생일",
+    badge: "HAPPY BIRTHDAY",
+    title: "우리 아기의 첫 생일, 함께해요",
+    message: "우리 [이름]의 첫 생일을 맞아 소중한 분들을 모시고 작은 잔치를 엽니다.\n따뜻한 축복과 사랑을 나눠 주세요.",
+    when: "2027년 1월 10일 (일) 오전 11시 30분",
+    place: "○○파티룸 (예시)",
+    contact: "부모 [이름] · 010-0000-0000 (예시)",
+    date: "2027-01-10", time: "11:30", mapQuery: "○○파티룸",
+    schedule: [{ time: "11:30", title: "손님 맞이" }, { time: "12:00", title: "식사 · 케이크" }, { time: "13:00", title: "기념 사진" }]
+  },
+  open: {
+    name: "매장 오픈·행사",
+    badge: "GRAND OPEN · 주말 이벤트",
+    title: "햇살가득 카페, 주말 오픈 파티에 초대합니다",
+    message: "포항 흥해읍에 작은 카페를 열었어요.\n따뜻한 커피와 갓 구운 빵을 준비하고 기다릴게요. 주말에는 오픈 기념 이벤트도 함께해요!",
+    when: "2026년 12월 26일 (토) ~ 12월 27일 (일) · 11:00 – 20:00",
+    place: "경북 포항시 북구 흥해읍 · 햇살가득 카페 (예시)",
+    contact: "주말 한정 아메리카노 1+1 · 방문 인증 시 디저트 증정 (예시)",
+    date: "2026-12-26", time: "11:00", mapQuery: "햇살가득 카페 흥해읍",
+    schedule: [{ time: "11:00", title: "오픈 & 웰컴 커피" }, { time: "14:00", title: "시음회" }, { time: "18:00", title: "어쿠스틱 공연" }]
+  },
+  meetup: {
+    name: "모임·동창회",
+    badge: "함께해요",
+    title: "오랜만에 모여요! 송년 모임에 초대합니다",
+    message: "바쁜 하루 잠시 내려놓고, 오랜 친구들과 따뜻한 저녁을 함께해요.\n보고 싶었던 얼굴들, 모두 모여요.",
+    when: "2026년 12월 30일 (수) 오후 6시 30분",
+    place: "포항 ○○식당 2층 단체방 (예시)",
+    contact: "회장 [이름] · 010-0000-0000 · 참가비 3만 원 (예시)",
+    date: "2026-12-30", time: "18:30", mapQuery: "포항 ○○식당",
+    schedule: [{ time: "18:30", title: "모임 시작" }, { time: "19:30", title: "저녁 식사" }, { time: "21:00", title: "사진 · 마무리" }]
+  },
+  opening: {
+    name: "개업·기념일",
+    badge: "OPEN · 개업 안내",
+    title: "○○식당, 새로 문을 엽니다",
+    message: "그동안 준비해 온 작은 가게가 드디어 문을 엽니다.\n첫걸음을 함께해 주실 분들을 정성껏 모시겠습니다.",
+    when: "2027년 1월 3일 (일) 오전 10시",
+    place: "대구 ○○동 ○○식당 (예시)",
+    contact: "예약·문의 053-000-0000 (예시)",
+    date: "2027-01-03", time: "10:00", mapQuery: "대구 ○○식당",
+    schedule: [{ time: "10:00", title: "개업 인사" }, { time: "12:00", title: "점심 대접" }]
+  }
+};
+const THEMES = [
+  { id: "gold", name: "햇살 골드", dot: "#F2A200" },
+  { id: "ocean", name: "오션 블루", dot: "#0B86BA" },
+  { id: "coral", name: "벚꽃 코랄", dot: "#F2526B" },
+  { id: "forest", name: "포레스트 그린", dot: "#14A36F" },
+  { id: "ivory", name: "클래식 아이보리", dot: "#6B5B3E" }
+];
+
+const state = { view: "make", template: "open", theme: "gold", editingId: null, confirmDel: new Set(), envOn: false, envOpen: false, schedule: [] };
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+function keysWithPrefix(prefix) {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(prefix)) out.push(k);
+  }
+  return out;
+}
+function getDrafts() {
+  const out = [];
+  keysWithPrefix("ic_draft_").forEach(k => {
+    try { const v = JSON.parse(localStorage.getItem(k)); if (v && v.id) out.push(v); } catch (err) {}
+  });
+  out.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+  return out;
+}
+function templateName(id) { return TEMPLATES[id] ? TEMPLATES[id].name : "초대장"; }
+function themeName(id) { const t = THEMES.find(x => x.id === id); return t ? t.name : "햇살 골드"; }
+function dateText(ms) {
+  const d = new Date(ms || Date.now());
+  return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+}
+
+/* ===== 초대장 카드 HTML ===== */
+function decoIcon(template) {
+  if (template === "wedding") {
+    return `<circle cx="25" cy="37" r="14" fill="none" stroke="#FFFFFF" stroke-width="4.5"/><circle cx="41" cy="37" r="14" fill="none" stroke="#FFFFFF" stroke-width="4.5"/><path d="M33 18 c-3 -6 -12 -3 -9 2 c3 5 9 7 9 7 c0 0 6 -2 9 -7 c3 -5 -6 -8 -9 -2 Z" fill="#FFFFFF"/>`;
+  }
+  if (template === "birthday") {
+    return `<circle cx="24" cy="22" r="11" fill="#FFFFFF"/><circle cx="43" cy="19" r="9" fill="#FFFFFF" opacity="0.85"/><path d="M24 33 v7 M43 28 v8" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><rect x="15" y="40" width="36" height="14" rx="5" fill="#FFFFFF"/><path d="M33 34 v6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><path d="M33 28 q4 -6 8 -2" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  }
+  if (template === "meetup") {
+    return `<circle cx="24" cy="24" r="8" fill="#FFFFFF"/><path d="M10 50 q0 -15 14 -15 q14 0 14 15 Z" fill="#FFFFFF"/><circle cx="43" cy="29" r="7" fill="#FFFFFF" opacity="0.85"/><path d="M32 50 q2 -13 11 -13 q11 0 11 13 Z" fill="#FFFFFF" opacity="0.85"/>`;
+  }
+  if (template === "opening") {
+    return `<rect x="14" y="30" width="36" height="22" rx="5" fill="#FFFFFF"/><rect x="11" y="23" width="42" height="9" rx="4" fill="#FFFFFF" opacity="0.9"/><rect x="29.5" y="23" width="5" height="29" fill="rgba(0,0,0,0.14)"/><path d="M32 23 q-11 -13 -17 -4 q6 9 17 4 q11 5 17 -4 q-6 -9 -17 4 Z" fill="#FFFFFF"/>`;
+  }
+  return `<path d="M17 31 h26 v11 a13 13 0 0 1 -26 0 Z" fill="#FFFFFF"/><path d="M43 34 q10 0 8 9 q-2 7 -11 5" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M24 23 q5 -6 10 0 q5 6 10 0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><ellipse cx="32" cy="53" rx="20" ry="4" fill="#FFFFFF" opacity="0.55"/>`;
+}
+
+function decoHTML(template, dday) {
+  return `<div class="inv-deco">
+    <svg class="inv-deco-wave" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="316" cy="16" r="36" fill="#FFFFFF" opacity="0.14"/>
+      <circle cx="42" cy="84" r="32" fill="#FFFFFF" opacity="0.12"/>
+      <path d="M0 78 Q60 62 120 76 T240 72 T360 78 V96 H0 Z" fill="#FFFFFF" opacity="0.16"/>
+    </svg>
+    <div class="inv-deco-icon"><svg viewBox="0 0 64 64" aria-hidden="true">${decoIcon(template)}</svg></div>
+    ${dday ? `<span class="inv-dday">${esc(dday)}</span>` : ""}
+  </div>`;
+}
+
+/* ===== v2.0: D-Day · 타임라인 · 오시는 길 ===== */
+function icDdayText(dateStr) {
+  if (!dateStr) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr).trim());
+  if (!m) return "";
+  const ev = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((ev - today) / 86400000);
+  if (diff === 0) return "오늘 D-DAY";
+  if (diff > 0) return "D-" + diff;
+  return "D+" + (-diff) + " · 종료";
+}
+function icKakaoUrl(query) { return "https://map.kakao.com/link/search/" + encodeURIComponent(String(query || "").trim()); }
+function icCleanSchedule(arr) {
+  return (arr || []).filter(function (it) { return it && (String(it.time || "").trim() || String(it.title || "").trim()); }).slice(0, 5).map(function (it) { return { time: String(it.time || "").trim(), title: String(it.title || "").trim() }; });
+}
+function cardInnerHTML(d, opts) {
+  const badge = (d.badge || "").trim();
+  const title = (d.title || "").trim() || "제목을 입력해 주세요";
+  const message = (d.message || "").trim();
+  const when = (d.when || "").trim();
+  const place = (d.place || "").trim();
+  const contact = (d.contact || "").trim();
+  const dday = icDdayText(d.date);
+  const sched = icCleanSchedule(d.schedule);
+  const mapQ = (d.mapQuery || "").trim() || place;
+  let rows = "";
+  if (when) rows += `<div class="inv-detail"><span class="inv-k">일시</span><span class="inv-v">${esc(when)}</span></div>`;
+  if (place) rows += `<div class="inv-detail"><span class="inv-k">장소</span><span class="inv-v">${esc(place)}</span></div>`;
+  if (place || (d.mapQuery || "").trim()) rows += `<div class="inv-detail"><span class="inv-k">오시는 길</span><span class="inv-v"><a class="inv-map-link" href="${icKakaoUrl(mapQ)}" target="_blank" rel="noopener">카카오맵에서 길 찾기 ↗</a></span></div>`;
+  if (contact) rows += `<div class="inv-detail"><span class="inv-k">연락·비고</span><span class="inv-v">${esc(contact)}</span></div>`;
+  if (!rows) rows = `<div class="inv-detail"><span class="inv-k">안내</span><span class="inv-v">일시·장소를 입력해 주세요</span></div>`;
+  const timeline = sched.length
+    ? `<div class="inv-timeline"><div class="inv-timeline-title">식순 · TIMELINE</div>${sched.map(function (it) { return `<div class="inv-tl-item"><span class="inv-tl-time">${esc(it.time || "·")}</span><span class="inv-tl-title">${esc(it.title)}</span></div>`; }).join("")}</div>`
+    : "";
+  return `${decoHTML(d.template, dday)}
+    <div class="inv-body">
+      ${badge ? `<span class="inv-badge">${esc(badge)}</span>` : ""}
+      <div class="inv-eyebrow">INVITATION</div>
+      <h2 class="inv-title">${esc(title)}</h2>
+      <div class="inv-rule"><span></span><i></i><span></span></div>
+      ${message ? `<p class="inv-message">${esc(message)}</p>` : ""}
+      ${timeline}
+      <div class="inv-details">${rows}</div>
+      <div class="inv-foot">초대톡 · 무료 모바일 초대장</div>
+    </div>`;
+}
+
+function shareText(d) {
+  const lines = [];
+  if ((d.badge || "").trim()) lines.push("[" + d.badge.trim() + "]");
+  lines.push((d.title || "").trim() || "초대합니다");
+  lines.push("");
+  if ((d.message || "").trim()) { lines.push(d.message.trim()); lines.push(""); }
+  if ((d.when || "").trim()) lines.push("· 일시: " + d.when.trim());
+  if ((d.place || "").trim()) lines.push("· 장소: " + d.place.trim());
+  if ((d.contact || "").trim()) lines.push("· 연락·비고: " + d.contact.trim());
+  const sched = icCleanSchedule(d.schedule);
+  if (sched.length) {
+    lines.push("");
+    lines.push("· 식순");
+    sched.forEach(function (it) { lines.push("  " + (it.time || "") + " " + (it.title || "")); });
+  }
+  const dday = icDdayText(d.date);
+  if (dday) lines.push("· " + dday);
+  lines.push("");
+  lines.push("— 초대톡 무료 모바일 초대장");
+  return lines.join("\n");
+}
+
+/* ===== 폼 / 상태 ===== */
+function formData() {
+  return {
+    template: state.template,
+    theme: state.theme,
+    badge: document.getElementById("icBadge").value,
+    title: document.getElementById("icTitle").value,
+    message: document.getElementById("icMessage").value,
+    when: document.getElementById("icWhen").value,
+    place: document.getElementById("icPlace").value,
+    contact: document.getElementById("icContact").value,
+    date: document.getElementById("icDate").value,
+    time: document.getElementById("icTime").value,
+    mapQuery: document.getElementById("icMapQuery").value,
+    schedule: state.schedule.slice(0, 5).map(function (it) { return { time: it.time || "", title: it.title || "" }; })
+  };
+}
+function cleanData(d) {
+  return {
+    template: d.template, theme: d.theme,
+    badge: String(d.badge || "").trim(), title: String(d.title || "").trim(), message: String(d.message || "").trim(),
+    when: String(d.when || "").trim(), place: String(d.place || "").trim(), contact: String(d.contact || "").trim(),
+    date: String(d.date || "").trim(), time: String(d.time || "").trim(), mapQuery: String(d.mapQuery || "").trim(),
+    schedule: icCleanSchedule(d.schedule)
+  };
+}
+function fillForm(d) {
+  document.getElementById("icBadge").value = d.badge || "";
+  document.getElementById("icTitle").value = d.title || "";
+  document.getElementById("icMessage").value = d.message || "";
+  document.getElementById("icWhen").value = d.when || "";
+  document.getElementById("icPlace").value = d.place || "";
+  document.getElementById("icContact").value = d.contact || "";
+  document.getElementById("icDate").value = d.date || "";
+  document.getElementById("icTime").value = d.time || "";
+  document.getElementById("icMapQuery").value = d.mapQuery || "";
+  state.schedule = icCleanSchedule(d.schedule);
+  renderScheduleEditor();
+}
+
+function renderRails() {
+  document.getElementById("icTemplateRail").innerHTML = TEMPLATE_ORDER.map(t =>
+    `<button type="button" class="chip ${state.template === t ? "active" : ""}" data-template="${esc(t)}" aria-pressed="${state.template === t}">${esc(TEMPLATES[t].name)}</button>`
+  ).join("");
+  document.getElementById("icThemeRail").innerHTML = THEMES.map(t =>
+    `<button type="button" class="chip ${state.theme === t.id ? "active" : ""}" data-theme="${esc(t.id)}" aria-pressed="${state.theme === t.id}"><span class="ic-theme-dot" style="background:${t.dot}"></span>${esc(t.name)}</button>`
+  ).join("");
+}
+
+function renderPreview() {
+  const d = formData();
+  const inner = `<div class="inv-card theme-${esc(state.theme)}">${cardInnerHTML(d)}</div>`;
+  let cardHtml = inner;
+  if (state.envOn) {
+    const hint = state.envOpen ? "봉투가 열렸어요" : "탭해서 봉투 열기";
+    cardHtml = `<div class="inv-env-stage ${state.envOpen ? "open" : ""}">${inner}<button type="button" class="inv-env-cover theme-${esc(state.theme)}" data-env-open aria-label="봉투 열기"><span class="inv-env-flap"></span><span class="inv-env-seal" aria-hidden="true">✉</span><span class="inv-env-title">${esc((d.title || "").trim() || "초대장")}</span><span class="inv-env-hint">${hint}</span></button></div>`;
+  }
+  document.getElementById("icCard").innerHTML = cardHtml;
+  document.getElementById("icShareBox").textContent = shareText(d);
+  const envBtn = document.getElementById("icEnvToggle");
+  if (envBtn) {
+    envBtn.setAttribute("aria-pressed", state.envOn ? "true" : "false");
+    envBtn.textContent = state.envOn ? "✉ 봉투 미리보기 끄기" : "✉ 봉투 열기 미리보기";
+  }
+  renderRsvp();
+}
+
+/* ===== v2.0: 식순·타임라인 편집기 ===== */
+function renderScheduleEditor() {
+  const host = document.getElementById("icSchedList");
+  if (!host) return;
+  state.schedule = state.schedule.slice(0, 5);
+  if (!state.schedule.length) {
+    host.innerHTML = `<div class="muted-note">아직 식순이 없어요. 아래 ‘+ 식순 추가’를 눌러 보세요.</div>`;
+  } else {
+    host.innerHTML = state.schedule.map(function (it, i) {
+      return `<div class="ic-sched-row"><input type="text" data-sch-time="${i}" maxlength="10" placeholder="14:00" value="${esc(it.time || "")}" aria-label="식순 ${i + 1} 시간"><input type="text" data-sch-title="${i}" maxlength="30" placeholder="예: 식사" value="${esc(it.title || "")}" aria-label="식순 ${i + 1} 이름"><button type="button" class="ic-sched-del" data-sch-del="${i}" aria-label="식순 ${i + 1} 삭제"><svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-trash"></use></svg></button></div>`;
+    }).join("");
+  }
+  const addBtn = document.getElementById("icSchedAdd");
+  if (addBtn) {
+    const full = state.schedule.length >= 5;
+    addBtn.disabled = full;
+    addBtn.textContent = full ? "식순은 최대 5개까지 추가할 수 있어요" : "+ 식순 추가";
+  }
+}
+
+/* ===== v2.0: RSVP · 축하 방명록 (localStorage ic_rsvp_<id>) ===== */
+function rsvpKey() { return "ic_rsvp_" + (state.editingId || "preview"); }
+function getRsvps() {
+  try { const v = JSON.parse(localStorage.getItem(rsvpKey()) || "[]"); return Array.isArray(v) ? v : []; } catch (err) { return []; }
+}
+function saveRsvps(list) { localStorage.setItem(rsvpKey(), JSON.stringify(list.slice(0, 50))); }
+function renderRsvp() {
+  const stats = document.getElementById("icRsvpStats");
+  const listEl = document.getElementById("icRsvpList");
+  if (!stats || !listEl) return;
+  const list = getRsvps();
+  let yes = 0, no = 0, maybe = 0;
+  list.forEach(function (r) { if (r.attend === "참석") yes++; else if (r.attend === "불참") no++; else maybe++; });
+  stats.innerHTML = `<span class="ic-rsvp-stat yes">참석 ${yes}</span><span class="ic-rsvp-stat maybe">미정 ${maybe}</span><span class="ic-rsvp-stat no">불참 ${no}</span><span class="ic-rsvp-stat">방명록 ${list.length}개</span>`;
+  if (!list.length) {
+    listEl.innerHTML = `<div class="ic-rsvp-empty">아직 응답이 없어요. 위에서 손님 이름과 참석 여부를 골라 첫 RSVP를 남겨 보세요.</div>`;
+    return;
+  }
+  listEl.innerHTML = list.slice().reverse().map(function (r) {
+    const cls = r.attend === "참석" ? "yes" : (r.attend === "불참" ? "no" : "maybe");
+    const d = new Date(r.createdAt || Date.now());
+    const dateText = (d.getMonth() + 1) + "." + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    return `<div class="ic-rsvp-item"><div class="meta"><span class="ic-rsvp-stat ${cls}">${esc(r.attend || "미정")}</span><span>${esc(r.name || "손님")}</span><span class="muted-note" style="font-weight:700;">${dateText}</span><button type="button" class="ic-rsvp-del" data-rsvp-del="${esc(r.id)}">삭제</button></div>${r.msg ? `<div class="msg">${esc(r.msg)}</div>` : ""}</div>`;
+  }).join("");
+}
+
+/* ===== v2.0: 캘린더(.ics) 내려받기 ===== */
+function icsEscape(s) { return String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function icsDatePart(dateStr) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim()); return m ? m[1] + m[2] + m[3] : ""; }
+function icsPad(n) { return String(n).padStart(2, "0"); }
+function icsDescription(d) {
+  const parts = [];
+  if ((d.message || "").trim()) parts.push(d.message.trim());
+  const sched = icCleanSchedule(d.schedule);
+  if (sched.length) parts.push("식순: " + sched.map(function (it) { return (it.time || "") + " " + it.title; }).join(" / "));
+  if ((d.contact || "").trim()) parts.push("연락·비고: " + d.contact.trim());
+  const mapQ = (d.mapQuery || "").trim() || (d.place || "").trim();
+  if (mapQ) parts.push("지도: " + icKakaoUrl(mapQ));
+  parts.push("초대톡으로 만든 무료 모바일 초대장");
+  return parts.join("\n");
+}
+function buildICS(d) {
+  const day = icsDatePart(d.date);
+  if (!day) return "";
+  const tm = /^(\d{1,2}):(\d{2})$/.exec(String(d.time || "10:00").trim());
+  const hh = tm ? Number(tm[1]) : 10, mm = tm ? Number(tm[2]) : 0;
+  const start = new Date(Number(day.slice(0, 4)), Number(day.slice(4, 6)) - 1, Number(day.slice(6, 8)), hh, mm, 0);
+  const end = new Date(start.getTime() + 2 * 3600000);
+  function fmt(dt) { return dt.getFullYear() + icsPad(dt.getMonth() + 1) + icsPad(dt.getDate()) + "T" + icsPad(dt.getHours()) + icsPad(dt.getMinutes()) + "00"; }
+  const uid = "invite-" + Date.now() + "@invitetalk.local";
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const lines = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//초대톡//무료 모바일 초대장//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", "UID:" + uid, "DTSTAMP:" + stamp,
+    "DTSTART:" + fmt(start), "DTEND:" + fmt(end),
+    "SUMMARY:" + icsEscape((d.title || "").trim() || "초대합니다"),
+    "LOCATION:" + icsEscape((d.place || "").trim()),
+    "DESCRIPTION:" + icsEscape(icsDescription(d)),
+    "END:VEVENT", "END:VCALENDAR"
+  ];
+  return lines.join("\r\n") + "\r\n";
+}
+function downloadICSFor(d) {
+  if (!icsDatePart(d.date)) { showToast("행사 날짜를 먼저 입력해 주세요"); return; }
+  const ics = buildICS(d);
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const safe = ((d.title || "초대장").trim() || "초대장").replace(/[\\/:*?"<>|]/g, "").slice(0, 24);
+  a.href = url;
+  a.download = "초대장-" + safe + ".ics";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  showToast("캘린더(.ics) 파일을 내려받았어요. 아이폰·안드로이드·구글 캘린더에서 바로 열려요!");
+}
+
+function updateEditHint() {
+  const hint = document.getElementById("icEditHint");
+  if (state.editingId) {
+    hint.innerHTML = `저장된 초대장(<code>ic_draft_${esc(state.editingId)}</code>)을 수정 중이에요. 다시 저장하면 같은 초대장에 반영돼요.`;
+  } else {
+    hint.innerHTML = "아직 저장하지 않은 새 초대장이에요. 저장하면 이 브라우저(localStorage <code>ic_draft_&lt;id&gt;</code>)에 보관돼요.";
+  }
+}
+
+function renderSaved() {
+  const drafts = getDrafts();
+  document.getElementById("icSavedCount").textContent = drafts.length;
+  const badge = document.getElementById("icSavedBadge");
+  if (drafts.length > 0) { badge.textContent = drafts.length; badge.classList.remove("hidden"); } else { badge.classList.add("hidden"); }
+  const grid = document.getElementById("icSavedGrid");
+  if (!drafts.length) {
+    grid.innerHTML = `<div class="empty-state"><h3>아직 저장한 초대장이 없어요</h3><p>초대장 만들기에서 문구를 적고 “초대장 저장하기”를 눌러 보세요.</p><button type="button" class="btn btn-navy btn-sm" data-view="make">초대장 만들러 가기</button></div>`;
+    return;
+  }
+  grid.innerHTML = drafts.map(d => {
+    const confirming = state.confirmDel.has(d.id);
+    const delHtml = confirming
+      ? `<span class="del-q">정말 삭제할까요?</span><button type="button" class="btn btn-danger btn-sm" data-delyes="${esc(d.id)}">삭제</button><button type="button" class="btn btn-soft btn-sm" data-delno="${esc(d.id)}">취소</button>`
+      : `<button type="button" class="btn btn-danger btn-sm del-btn" data-del="${esc(d.id)}"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-trash"></use></svg> 삭제</button>`;
+    const theme = THEMES.some(t => t.id === d.theme) ? d.theme : "gold";
+    return `<article class="ic-saved-item">
+      <div class="ic-saved-preview"><div class="inv-card theme-${esc(theme)} inv-mini">${cardInnerHTML(d)}</div></div>
+      <div class="ic-saved-info">
+        <div class="ic-saved-meta">
+          <span class="mini-tag">${esc(templateName(d.template))}</span>
+          <span class="mini-tag">${esc(themeName(theme))}</span>
+          <span class="muted-note">${dateText(d.updatedAt || d.createdAt)} 저장${state.editingId === d.id ? " · 수정 중" : ""}</span>
+        </div>
+        <div class="ic-saved-actions">
+          <button type="button" class="btn btn-navy btn-sm" data-load="${esc(d.id)}">불러와서 수정</button>
+          <button type="button" class="btn btn-soft btn-sm" data-export="${esc(d.id)}">HTML 내려받기</button>
+          <button type="button" class="btn btn-primary btn-sm" data-ics="${esc(d.id)}">.ics 캘린더</button>
+          <div class="del-toggle ${confirming ? "confirming" : ""}" style="flex:1 1 100%; justify-content:flex-end;">${delHtml}</div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+/* ===== 내려받기 / 선택 ===== */
+function buildExportHTML(d) {
+  const cssEl = document.querySelector("style");
+  const css = cssEl ? cssEl.textContent : "";
+  const extra = "\n.ic-export-wrap{max-width:460px;margin:0 auto;padding:28px 16px 34px;}\n.ic-export-note{text-align:center;font-size:12px;color:#658496;margin-top:16px;}\nbody{padding-bottom:24px;}\n";
+  const title = (d.title || "").trim() || "초대장";
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="초대톡으로 만든 무료 모바일 초대장">
+<meta name="robots" content="noindex">
+<style>${css}${extra}</style>
+</head>
+<body>
+<div class="ic-export-wrap">
+<div class="inv-card theme-${esc(d.theme || "gold")}">${cardInnerHTML(d)}</div>
+<p class="ic-export-note">초대톡 · 대한민국 무료 플랫폼 허브로 만든 무료 모바일 초대장</p>
+</div>
+</body>
+</html>`;
+}
+
+function downloadHTMLFor(d) {
+  const html = buildExportHTML(d);
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const safe = ((d.title || "초대장").trim() || "초대장").replace(/[\\/:*?"<>|]/g, "").slice(0, 24);
+  a.href = url;
+  a.download = "초대장-" + safe + ".html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  showToast("초대장 HTML 파일을 내려받았어요. 메신저로 보내 보세요!");
+}
+
+function selectShareText() {
+  const box = document.getElementById("icShareBox");
+  if (!box) return;
+  const range = document.createRange();
+  range.selectNodeContents(box);
+  const sel = window.getSelection();
+  if (!sel) { showToast("아래 초대 문구를 길게 눌러 직접 선택해 주세요"); return; }
+  sel.removeAllRanges();
+  sel.addRange(range);
+  showToast("초대 문구가 선택됐어요! 길게 눌러 복사하거나 Ctrl+C로 복사한 뒤 카카오톡·문자에 붙여넣으세요.");
+}
+
+/* ===== 동작 ===== */
+function applyTemplate(tplId) {
+  const t = TEMPLATES[tplId];
+  if (!t) return;
+  state.template = tplId;
+  state.envOpen = false;
+  fillForm(t);
+  renderRails();
+  renderPreview();
+}
+
+function loadDraft(id) {
+  const d = getDrafts().find(x => x.id === id);
+  if (!d) return;
+  state.editingId = id;
+  state.template = TEMPLATES[d.template] ? d.template : "open";
+  state.theme = THEMES.some(t => t.id === d.theme) ? d.theme : "gold";
+  state.envOpen = false;
+  fillForm(d);
+  renderRails();
+  renderPreview();
+  updateEditHint();
+  renderSaved();
+  setView("make");
+  showToast("저장한 초대장을 불러왔어요. 이어서 수정해 보세요");
+}
+
+function setView(v) {
+  state.view = v;
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === "view-" + v));
+  document.querySelectorAll("[data-view]").forEach(el => el.classList.toggle("active", el.getAttribute("data-view") === v));
+  if (v === "saved") renderSaved();
+  if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
+}
+
+/* ===== 이벤트 ===== */
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (!t || typeof t.closest !== "function") return;
+  const viewBtn = t.closest("[data-view]");
+  if (viewBtn) { setView(viewBtn.getAttribute("data-view")); return; }
+  const tplBtn = t.closest("[data-template]");
+  if (tplBtn) {
+    const tplId = tplBtn.getAttribute("data-template");
+    if (state.editingId) { state.editingId = null; updateEditHint(); }
+    applyTemplate(tplId);
+    showToast(TEMPLATES[tplId].name + " 템플릿을 불러왔어요. 문구를 자유롭게 고쳐 보세요");
+    return;
+  }
+  const themeBtn = t.closest("[data-theme]");
+  if (themeBtn) { state.theme = themeBtn.getAttribute("data-theme"); renderRails(); renderPreview(); return; }
+  const loadBtn = t.closest("[data-load]");
+  if (loadBtn) { loadDraft(loadBtn.getAttribute("data-load")); return; }
+  const exportBtn = t.closest("[data-export]");
+  if (exportBtn) {
+    const d = getDrafts().find(x => x.id === exportBtn.getAttribute("data-export"));
+    if (d) downloadHTMLFor(d);
+    return;
+  }
+  const delBtn = t.closest("[data-del]");
+  if (delBtn) { state.confirmDel.add(delBtn.getAttribute("data-del")); renderSaved(); return; }
+  const delYes = t.closest("[data-delyes]");
+  if (delYes) {
+    const id = delYes.getAttribute("data-delyes");
+    localStorage.removeItem("ic_draft_" + id);
+    state.confirmDel.delete(id);
+    if (state.editingId === id) { state.editingId = null; updateEditHint(); }
+    renderSaved();
+    showToast("저장한 초대장을 삭제했어요");
+    return;
+  }
+  const delNo = t.closest("[data-delno]");
+  if (delNo) { state.confirmDel.delete(delNo.getAttribute("data-delno")); renderSaved(); return; }
+});
+
+document.getElementById("icForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = cleanData(formData());
+  if (!d.title) { showToast("제목을 입력해 주세요"); return; }
+  const now = Date.now();
+  let id = state.editingId;
+  if (!id) {
+    id = "d" + now;
+    state.editingId = id;
+    const prevRsvp = localStorage.getItem("ic_rsvp_preview");
+    if (prevRsvp) {
+      localStorage.setItem("ic_rsvp_" + id, prevRsvp);
+      localStorage.removeItem("ic_rsvp_preview");
+    }
+  }
+  let createdAt = now;
+  const prevRaw = localStorage.getItem("ic_draft_" + id);
+  if (prevRaw) { try { const prev = JSON.parse(prevRaw); if (prev.createdAt) createdAt = prev.createdAt; } catch (err) {} }
+  const obj = Object.assign({}, d, { id: id, createdAt: createdAt, updatedAt: now });
+  localStorage.setItem("ic_draft_" + id, JSON.stringify(obj));
+  fillForm(d);
+  renderSaved();
+  updateEditHint();
+  renderPreview();
+  showToast("초대장을 저장했어요 (저장한 초대장 " + getDrafts().length + "개)");
+});
+
+document.getElementById("icNewBtn").addEventListener("click", () => {
+  state.editingId = null;
+  state.theme = "gold";
+  state.envOpen = false;
+  applyTemplate("open");
+  updateEditHint();
+  renderSaved();
+  showToast("새 초대장을 시작했어요. 기본 예시 문구를 고쳐 보세요");
+});
+
+document.getElementById("icSelectBtn").addEventListener("click", selectShareText);
+document.getElementById("icDownloadBtn").addEventListener("click", () => {
+  const d = cleanData(formData());
+  if (!d.title) { showToast("제목을 먼저 입력해 주세요"); return; }
+  downloadHTMLFor(d);
+});
+document.getElementById("icIcsBtn").addEventListener("click", () => {
+  const d = cleanData(formData());
+  if (!d.title) { showToast("제목을 먼저 입력해 주세요"); return; }
+  downloadICSFor(d);
+});
+
+["icBadge", "icTitle", "icMessage", "icWhen", "icDate", "icTime", "icPlace", "icMapQuery", "icContact"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderPreview);
+});
+
+/* ===== v2.0 이벤트: 봉투 열기 · 식순 편집 · .ics · RSVP ===== */
+document.addEventListener("click", function (e) {
+  const t = e.target;
+  if (!t || typeof t.closest !== "function") return;
+  if (t.closest("#icEnvToggle")) { state.envOn = !state.envOn; state.envOpen = false; renderPreview(); return; }
+  const cover = t.closest("[data-env-open]");
+  if (cover) {
+    state.envOpen = true;
+    const stage = cover.closest(".inv-env-stage");
+    if (stage) stage.classList.add("open");
+    showToast("봉투를 열었어요!");
+    return;
+  }
+  if (t.closest("#icSchedAdd")) {
+    if (state.schedule.length >= 5) { showToast("식순은 최대 5개까지 추가할 수 있어요"); return; }
+    state.schedule.push({ time: "", title: "" });
+    renderScheduleEditor();
+    renderPreview();
+    return;
+  }
+  const schDel = t.closest("[data-sch-del]");
+  if (schDel) {
+    const i = Number(schDel.getAttribute("data-sch-del"));
+    state.schedule.splice(i, 1);
+    renderScheduleEditor();
+    renderPreview();
+    return;
+  }
+  const icsBtn = t.closest("[data-ics]");
+  if (icsBtn) {
+    const d = getDrafts().find(x => x.id === icsBtn.getAttribute("data-ics"));
+    if (d) downloadICSFor(d);
+    return;
+  }
+  const rsvpDel = t.closest("[data-rsvp-del]");
+  if (rsvpDel) {
+    const rid = rsvpDel.getAttribute("data-rsvp-del");
+    saveRsvps(getRsvps().filter(function (r) { return r.id !== rid; }));
+    renderRsvp();
+    showToast("RSVP·방명록 항목을 삭제했어요");
+    return;
+  }
+});
+document.addEventListener("input", function (e) {
+  const t = e.target;
+  if (!t || typeof t.getAttribute !== "function") return;
+  const ti = t.getAttribute("data-sch-time");
+  const tt = t.getAttribute("data-sch-title");
+  if (ti !== null && ti !== undefined && state.schedule[Number(ti)]) { state.schedule[Number(ti)].time = t.value; renderPreview(); return; }
+  if (tt !== null && tt !== undefined && state.schedule[Number(tt)]) { state.schedule[Number(tt)].title = t.value; renderPreview(); return; }
+});
+document.getElementById("icRsvpForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const name = document.getElementById("icRsvpName").value.trim();
+  const attend = document.getElementById("icRsvpAttend").value;
+  const msg = document.getElementById("icRsvpMsg").value.trim();
+  if (!name) { showToast("손님 이름을 입력해 주세요"); return; }
+  const list = getRsvps();
+  list.push({ id: "r" + Date.now(), name: name, attend: attend, msg: msg, createdAt: Date.now() });
+  saveRsvps(list);
+  document.getElementById("icRsvpForm").reset();
+  renderRsvp();
+  showToast("RSVP·축하 방명록을 남겼어요 (" + rsvpKey() + ")");
+});
+
+document.getElementById("shareAppBtn").addEventListener("click", async () => {
+  const shareData = {
+    title: "초대톡 · 무료 모바일 초대장·청첩장·안내장",
+    text: "글자만 넣으면 완성되는 무료 모바일 초대장! 청첩장·돌잔치·매장 오픈·모임 초대장을 5가지 테마로 만들어 보세요. 초대톡",
+    url: location.href.startsWith("http") ? location.href : undefined
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; } catch (err) {}
+  }
+  showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
+});
+
+applyTemplate("open");
+updateEditHint();
+renderSaved();
+renderScheduleEditor();
+renderRsvp();
+</script>
+
+</body>
+</html>
