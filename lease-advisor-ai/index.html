@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>임대차 프로 자문 (LeaseMaru AI) — 상가·오피스 임대차 포트폴리오 4인 에이전트 어드바이저</title>
+<meta name="description" content="상가·오피스 임대차 포트폴리오를 4인 에이전트 워크플로(전략가→포트폴리오 분석가→갱신 이벤트 매니저→관리비 감사관)로 점검하고, 갱신·축소·이전·해지 3년 총비용 시뮬레이션과 관리비(CAM) 증감률 감사, 의사결정 메모(HTML·TXT·CSV·인쇄)를 무료로 제공하는 브라우저 기반 도구.">
+<meta name="theme-color" content="#0F233D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="임대차 프로 자문">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+:root{
+  --white:#FFFFFF; --paper:#FAF7F1; --paper2:#F5EFE4; --paper3:#EFE8DA;
+  --navy:#0F233D; --navy2:#1C3A5C; --navy3:#2A4E77;
+  --gold:#B8934A; --gold2:#D4B06B; --gold-deep:#9A7734; --gold-soft:#F5EBD6;
+  --sage:#2F6F5E; --sage-soft:#E4F0EA; --sage-line:#C5DED3;
+  --ink:#17212E; --muted:#5F6875; --line:#E7E0D2; --line2:#D6CEBD;
+  --danger:#B3412E; --danger-soft:#FBEAE5; --danger-line:#EDC7BD;
+  --amber:#9C6410; --amber-soft:#FBF0DA; --amber-line:#EBD5A8;
+  --card:#FFFFFF; --radius:18px;
+  --shadow:0 1px 2px rgba(15,35,61,.05), 0 12px 30px -18px rgba(15,35,61,.22);
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;background-image:radial-gradient(1100px 420px at 85% -80px, rgba(212,176,107,.22), rgba(212,176,107,0) 70%),radial-gradient(900px 380px at -10% 0, rgba(255,255,255,.9), rgba(255,255,255,0) 70%)}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--navy);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;font-weight:700;text-decoration:none}
+.skip-link:focus{left:0}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 22px}
+
+/* ============ TOP BAR ============ */
+.topbar{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;height:60px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
+.brand .logo{width:36px;height:36px;border-radius:10px;flex:0 0 auto;box-shadow:0 2px 8px rgba(15,35,61,.25)}
+.brand-txt{min-width:0}
+.brand-txt h1{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--navy);line-height:1.15;white-space:nowrap}
+.brand-txt h1 span{color:var(--gold);font-weight:800}
+.brand-txt p{font-size:10.5px;color:var(--muted);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.chip-free{background:var(--sage-soft);color:var(--sage);border:1px solid var(--sage-line)}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid transparent;padding:9px 14px;font-size:13px;font-weight:700;letter-spacing:-.01em;transition:transform .06s ease, background .15s ease, box-shadow .15s ease;background:var(--navy);color:#fff;white-space:nowrap;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-navy:hover{background:var(--navy2)}
+.btn-gold{background:linear-gradient(135deg,#C9A45C,#A8833A);color:#fff;box-shadow:0 4px 14px -6px rgba(168,131,58,.65)}
+.btn-gold:hover{background:linear-gradient(135deg,#D4B06B,#B8934A)}
+.btn-gold-soft{background:var(--gold-soft);color:var(--gold-deep);border-color:#E5D2A8}
+.btn-gold-soft:hover{background:#EFE0BF}
+.btn-soft{background:#fff;color:var(--navy);border-color:var(--line2)}
+.btn-soft:hover{background:var(--paper)}
+.btn-sm{padding:7px 11px;font-size:12px;border-radius:9px}
+.btn-block{width:100%}
+.link-btn{border:0;background:none;color:var(--gold-deep);font-size:12px;font-weight:700;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+
+/* ============ SECTION NAV ============ */
+.secnav{position:sticky;top:60px;z-index:60;background:rgba(250,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.secnav-in{max-width:1240px;margin:0 auto;padding:8px 22px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.secnav-in::-webkit-scrollbar{display:none}
+.secnav a{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--navy2);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.secnav a:hover{border-color:var(--gold);color:var(--gold-deep);background:var(--gold-soft)}
+.secnav a b{color:var(--gold-deep);font-weight:800;margin-right:3px}
+
+/* ============ HERO ============ */
+.hero{padding-top:38px;padding-bottom:10px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold-deep);text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4.4vw,46px);line-height:1.24;letter-spacing:-.02em;color:var(--navy);margin:14px 0 14px;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--gold-deep);position:relative}
+.hero-lead{max-width:820px;font-size:15px;color:#33404f;line-height:1.75;word-break:keep-all}
+.hero-lead strong{color:var(--navy)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.kpi-k{display:block;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.kpi-v{display:block;font-size:clamp(18px,2vw,24px);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.3;margin:3px 0 2px;overflow-wrap:anywhere}
+.kpi-s{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+
+/* ============ SECTION BLOCKS ============ */
+.block{padding-top:36px;padding-bottom:4px;scroll-margin-top:118px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head-l{min-width:0}
+.sec-no{display:inline-block;font-family:var(--serif);font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--gold-deep)}
+.sec-head h2{font-size:clamp(21px,2.4vw,27px);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.3;margin-top:2px;word-break:keep-all}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:5px;max-width:820px;line-height:1.65;word-break:keep-all}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card + .card{margin-top:14px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.panel-head h3{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.panel-head h3::before{content:"";width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px;word-break:keep-all}
+.mini-chip{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--gold-deep);background:var(--gold-soft);border:1px solid #E7D6B0;border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+/* ============ FORMS ============ */
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fgrid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fgrid .full{grid-column:1/-1}
+.fld{display:block;min-width:0}
+.fld > span{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line2);border-radius:9px;padding:8px 10px;background:#fff;font-size:13px;font-weight:600;color:var(--navy);min-width:0}
+.fld textarea{resize:vertical;line-height:1.6;font-weight:500}
+.fld input[type=number]{font-variant-numeric:tabular-nums}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,147,74,.16)}
+.fld select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.form-err{display:none;margin-top:10px;background:var(--danger-soft);border:1px solid var(--danger-line);color:var(--danger);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700}
+.form-err.show{display:block}
+
+/* ============ BADGES ============ */
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;letter-spacing:.01em;white-space:nowrap;border:1px solid transparent}
+.b-ok{background:var(--sage-soft);color:var(--sage);border-color:var(--sage-line)}
+.b-warn{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+.b-danger{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)}
+.b-navy{background:#EAF0F7;color:var(--navy2);border-color:#D3DEEA}
+.b-gold{background:var(--gold-soft);color:var(--gold-deep);border-color:#E5D2A8}
+
+/* ============ WORKFLOW BOARD ============ */
+.wf-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.wf-progress{flex:1 1 200px;height:8px;border-radius:999px;background:var(--paper3);overflow:hidden;min-width:140px}
+.wf-progress-in{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .3s ease}
+.wf-progress-txt{font-size:12px;font-weight:800;color:var(--navy2);white-space:nowrap}
+.wf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wf-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
+.wf-card.done{border-color:var(--gold);background:linear-gradient(180deg,#FFFDF8,#FFFFFF)}
+.wf-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.wf-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--navy);color:var(--gold2);font-family:var(--serif);font-weight:800;font-size:14px;flex:0 0 auto}
+.wf-card.done .wf-no{background:var(--gold);color:#fff}
+.wf-tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--gold-deep);text-transform:uppercase}
+.wf-name{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.wf-role{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px;word-break:keep-all}
+.wf-out-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:12px 0 5px}
+.wf-output{flex:1 1 auto;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:10px 11px;font-size:12px;line-height:1.65;color:#26313f;white-space:pre-line;overflow-wrap:anywhere;min-height:120px}
+.wf-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;flex-wrap:wrap}
+.wf-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--navy2);cursor:pointer}
+.wf-check input{width:17px;height:17px;accent-color:var(--gold);margin:0}
+
+/* ============ PORTFOLIO ============ */
+.two-col{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:16px;align-items:start}
+.prop-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.prop-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:15px 16px;min-width:0}
+.prop-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prop-head h3{font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.35;overflow-wrap:anywhere}
+.prop-region{font-size:11.5px;color:var(--muted);margin-top:2px}
+.prop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:12px 0 4px}
+.prop-grid > div{min-width:0}
+.prop-grid span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.prop-grid b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);line-height:1.45;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.prop-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.prop-empty{background:var(--paper);border:1px dashed var(--line2);border-radius:16px;padding:26px 18px;text-align:center;color:var(--muted);font-size:13px}
+
+/* ============ SCENARIO ============ */
+.scen-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:start;margin-top:14px}
+.chart-card{min-width:0}
+#scChart{width:100%;min-width:0}
+.sc-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sc-tile{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;box-shadow:var(--shadow);min-width:0;position:relative}
+.sc-tile.best{border-color:var(--gold);background:linear-gradient(180deg,#FFFCF4,#FFFFFF)}
+.sc-tile.best::after{content:"최저 비용";position:absolute;right:10px;top:10px;font-size:10px;font-weight:800;color:#fff;background:var(--gold);border-radius:999px;padding:2px 7px}
+.sc-k{display:block;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.sc-v{display:block;font-size:clamp(16px,1.8vw,20px);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;margin-top:2px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sc-d{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5;overflow-wrap:anywhere}
+details.adv{margin-top:14px;border:1px dashed var(--line2);border-radius:12px;padding:10px 13px;background:var(--paper)}
+details.adv summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--navy2);line-height:1.5}
+details.adv[open] summary{margin-bottom:10px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.comp-table{width:100%;border-collapse:collapse;min-width:760px;font-size:12.5px}
+.comp-table th,.comp-table td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.comp-table th:first-child,.comp-table td:first-child{text-align:left;font-weight:800;color:var(--navy)}
+.comp-table thead th{background:var(--paper2);font-size:11px;font-weight:800;color:var(--navy2);letter-spacing:.02em}
+.comp-table tbody tr:last-child td{border-bottom:0}
+.comp-table td.total{font-weight:800;color:var(--navy)}
+.comp-table tr.best td{background:#FFF9EC}
+
+/* ============ CAM ============ */
+.cam-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:end}
+.cam-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.cs-tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.cs-tile span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.cs-tile b{display:block;font-size:clamp(14px,1.6vw,18px);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cs-tile.alert b{color:var(--danger)}
+.cs-tile.good b{color:var(--sage)}
+.cam-table{width:100%;border-collapse:collapse;min-width:680px;font-size:12.5px}
+.cam-table th,.cam-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums}
+.cam-table th{background:var(--paper2);font-size:11px;font-weight:800;color:var(--navy2);letter-spacing:.02em;white-space:nowrap}
+.cam-table th:first-child,.cam-table td:first-child{text-align:left}
+.cam-table tr:last-child td{border-bottom:0}
+.cam-table input{border:1px solid var(--line2);border-radius:8px;padding:5px 7px;font-size:12px;font-weight:700;color:var(--navy);background:#fff;width:100%;min-width:80px;text-align:right}
+.cam-table input.cam-name{text-align:left;min-width:130px;font-weight:700}
+.cam-table input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,147,74,.16)}
+.cam-table tr.flag-high td{background:#FDF1ED}
+.cam-table tr.flag-warn td{background:#FEF8EA}
+.cam-rate{font-weight:800;white-space:nowrap}
+.cam-rate.up{color:var(--danger)}
+.cam-rate.down{color:var(--sage)}
+.cam-flag{white-space:nowrap}
+.row-del{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.row-del:hover{border-color:var(--danger-line);color:var(--danger);background:var(--danger-soft)}
+.cam-add{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:12px;align-items:end}
+.cam-add .fld > span{font-size:10.5px}
+.cam-checks{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.cam-checks h3{font-size:14.5px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.cam-cap-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;font-weight:800;color:var(--navy2)}
+.cam-cap-row select{border:1px solid var(--line2);border-radius:8px;padding:6px 26px 6px 9px;font-size:12.5px;font-weight:700;background:#fff;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.chk-list{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.chk{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.55;color:#2a3542;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;word-break:keep-all}
+.chk input{width:17px;height:17px;margin-top:1px;accent-color:var(--gold);flex:0 0 auto}
+.chk.checked{border-color:var(--sage-line);background:var(--sage-soft)}
+
+/* ============ EXPORT ============ */
+.memo-preview-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:16px 0 6px}
+.memo-preview{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 17px;font-family:var(--font);font-size:12.5px;line-height:1.75;color:#222d3a;white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow-y:auto}
+#copyFallback{width:100%;margin-top:10px;border:1px solid var(--gold);border-radius:10px;padding:10px;font-size:12px;line-height:1.6;min-height:120px;background:#FFFDF7;color:var(--navy)}
+#copyFallback[hidden]{display:none}
+
+/* ============ BENCHMARK ============ */
+.bench-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bench-tab{border:1px solid var(--line2);background:#fff;color:var(--navy2);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.bench-tab:hover{border-color:var(--gold);background:var(--gold-soft)}
+.bench-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.bench-panel[hidden]{display:none}
+.bench-table{width:100%;border-collapse:collapse;min-width:820px;font-size:12.5px;line-height:1.6}
+.bench-table th,.bench-table td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.bench-table thead th{background:var(--paper2);font-size:11px;font-weight:800;color:var(--navy2);letter-spacing:.03em;white-space:nowrap}
+.bench-table tbody tr:last-child td{border-bottom:0}
+.bench-table td.svc{min-width:150px}
+.bench-table td.svc b{display:block;font-size:13.5px;color:var(--navy);letter-spacing:-.01em}
+.bench-table td.svc span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.bench-table td.price{min-width:190px;font-variant-numeric:tabular-nums}
+.bench-table td.src{min-width:150px;font-size:11px;color:var(--muted)}
+.bench-table .unknown{display:inline-block;font-size:10.5px;font-weight:800;color:var(--amber);background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:999px;padding:1px 7px;margin-right:3px}
+.bench-table .pub{display:inline-block;font-size:10.5px;font-weight:800;color:var(--sage);background:var(--sage-soft);border:1px solid var(--sage-line);border-radius:999px;padding:1px 7px;margin-right:3px}
+.bench-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.bench-col{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#fff}
+.bench-col h3{font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.bench-col ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.75;color:#2a3542}
+.bench-col li{margin-bottom:3px}
+
+/* ============ DISCLAIMER ============ */
+.disc-card{background:linear-gradient(135deg,#FFFDF7,#FFF8EA);border:1px solid #E6D2A6;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.disc-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--gold-deep);border-radius:999px;padding:3px 10px;margin-bottom:9px}
+.disc-card h2{font-size:clamp(18px,2.1vw,22px);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+.disc-card ul{margin:12px 0 0;padding-left:19px;font-size:13px;line-height:1.8;color:#3a3426}
+.disc-card li{margin-bottom:4px;word-break:keep-all}
+.disc-card li strong{color:var(--navy)}
+
+/* ============ PG GUIDE BOX ============ */
+#pgGuideBox{--pgg-ink:#0F233D;--pgg-sub:#3D5370;--pgg-line:#E6DFD1;--pgg-soft:#F7F2E8;--pgg-paper:#FFFFFF;box-sizing:border-box;width:100%;max-width:100%;margin:26px 0 0;padding:20px 22px;background:var(--pgg-paper);border:1px solid var(--pgg-line);border-radius:20px;color:var(--pgg-ink);font-family:inherit;text-align:left;box-shadow:0 8px 24px rgba(15,35,61,.06);overflow-wrap:anywhere;scroll-margin-top:118px}
+#pgGuideBox *,#pgGuideBox *::before,#pgGuideBox *::after{box-sizing:border-box}
+#pgGuideBox .pgg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+#pgGuideBox .pgg-head-txt{flex:1 1 210px;min-width:0}
+#pgGuideBox .pgg-kicker{display:inline-block;margin:0 0 7px;padding:3px 10px;border:1px solid #E5D2A8;border-radius:999px;background:#F5EBD6;color:#8A6A2C;font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:.01em}
+#pgGuideBox .pgg-title{margin:0;color:var(--pgg-ink);font-size:18px;font-weight:800;line-height:1.38;letter-spacing:-.02em;word-break:keep-all}
+#pgGuideBox .pgg-toggle{flex:0 0 auto;min-height:38px;margin:0;padding:8px 15px;border:1px solid #D3C3A0;border-radius:999px;background:var(--pgg-paper);color:var(--pgg-ink);font-family:inherit;font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer}
+#pgGuideBox .pgg-toggle:hover{background:var(--pgg-soft)}
+#pgGuideBox .pgg-toggle:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(15,35,61,.14)}
+#pgGuideBox .pgg-body{margin-top:14px;padding-top:14px;border-top:1px dashed var(--pgg-line)}
+#pgGuideBox.pgg-collapsed .pgg-body{display:none}
+#pgGuideBox .pgg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#pgGuideBox .pgg-block{min-width:0;margin:0;padding:14px 15px;border:1px solid var(--pgg-line);border-radius:14px;background:var(--pgg-paper)}
+#pgGuideBox .pgg-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--pgg-ink);font-size:14.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+#pgGuideBox .pgg-chip,#pgGuideBox .pgg-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid #E5D2A8;border-radius:7px;background:#F5EBD6;color:#8A6A2C;font-size:12px;font-weight:800;line-height:1}
+#pgGuideBox .pgg-p{margin:0 0 8px;color:var(--pgg-sub);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere}
+#pgGuideBox .pgg-p:last-child{margin-bottom:0}
+#pgGuideBox .pgg-p strong,#pgGuideBox .pgg-steps li strong,#pgGuideBox .pgg-tips li strong{color:var(--pgg-ink);font-weight:800}
+#pgGuideBox .pgg-steps,#pgGuideBox .pgg-tips{margin:0;padding:0;list-style:none}
+#pgGuideBox .pgg-steps li{display:flex;align-items:flex-start;gap:9px;margin:0 0 8px;color:var(--pgg-sub);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere}
+#pgGuideBox .pgg-steps li:last-child{margin-bottom:0}
+#pgGuideBox .pgg-steps .pgg-num{margin-top:2px}
+#pgGuideBox .pgg-tips li{position:relative;margin:0 0 6px;padding-left:15px;color:var(--pgg-sub);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere}
+#pgGuideBox .pgg-tips li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold);}
+#pgGuideBox .pgg-tips li:last-child{margin-bottom:0}
+
+/* ============ FOOTER ============ */
+footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
+.ft-in{max-width:1240px;margin:0 auto;padding:22px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ft-brand{display:flex;align-items:center;gap:9px}
+.ft-brand img{width:28px;height:28px;border-radius:8px}
+.ft-brand b{font-size:13.5px;color:var(--navy);letter-spacing:-.01em}
+.ft-note{font-size:11.5px;color:var(--muted);line-height:1.7;max-width:760px;word-break:keep-all}
+
+/* ============ MODAL / TOAST ============ */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,35,61,.48)}
+.modal.open{display:flex}
+.modal-card{position:relative;width:100%;max-width:440px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 60px -20px rgba(15,35,61,.5)}
+.modal-card h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:10px;padding-right:30px}
+.modal-x{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy2);font-weight:800;font-size:14px;line-height:1}
+.modal-x:hover{background:var(--paper)}
+.inst-steps{margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.75;color:#2a3542}
+.inst-steps li{margin-bottom:5px}
+.inst-note{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+#btnInstallNow{margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:150;background:var(--navy);color:#fff;border-radius:999px;padding:10px 18px;font-size:12.5px;font-weight:700;box-shadow:0 14px 34px -12px rgba(15,35,61,.6);opacity:0;pointer-events:none;transition:opacity .22s ease, transform .22s ease;max-width:calc(100vw - 32px);text-align:center;line-height:1.45}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1080px){
+  .wf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cam-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .two-col{grid-template-columns:minmax(0,1fr)}
+  .scen-grid{grid-template-columns:minmax(0,1fr)}
+  .fgrid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bench-note{grid-template-columns:minmax(0,1fr)}
+  .cam-top{grid-template-columns:minmax(0,1fr);align-items:stretch}
+  .cam-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+  .cam-add .fld:nth-child(1){grid-column:1/-1}
+  .cam-add .btn{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .wrap{padding:0 14px}
+  .topbar-in{padding:0 14px}
+  .secnav-in{padding:8px 14px}
+  .hero{padding-top:26px;padding-bottom:6px}
+  .block{padding-top:28px;padding-bottom:4px;scroll-margin-top:110px}
+  .card{padding:15px 14px;border-radius:16px}
+  .wf-grid{grid-template-columns:minmax(0,1fr)}
+  .prop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid,.fgrid-3{grid-template-columns:minmax(0,1fr)}
+  .sc-tiles{grid-template-columns:minmax(0,1fr)}
+  .cam-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand-txt p{display:none}
+  .chip-free{display:none}
+  #pgGuideBox{padding:15px 14px;border-radius:16px}
+  #pgGuideBox .pgg-title{font-size:16.5px}
+  #pgGuideBox .pgg-block{padding:12px 12px}
+  .ft-in{padding:18px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ============ PRINT ============ */
+@media print{
+  .topbar,.secnav,.no-print,.hero-actions,footer.ft,#pgGuideBox,#installModal,#toast,.skip-link,.modal{display:none!important}
+  body{background:#fff;background-image:none;font-size:11.5pt}
+  .wrap{max-width:100%;padding:0}
+  .block{padding-top:8px;padding-bottom:8px;page-break-inside:avoid}
+  .card,.prop-card,.disc-card{box-shadow:none;border:1px solid #bbb}
+  .memo-preview{max-height:none;overflow:visible;border:1px solid #999}
+  a{text-decoration:none;color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#secTop" aria-label="임대차 프로 자문 홈">
+      <img class="logo" src="./icons/icon-192.png" alt="" width="36" height="36">
+      <div class="brand-txt">
+        <h1>임대차 프로 자문<span>.</span></h1>
+        <p>LEASE PORTFOLIO ADVISOR · LEASEMARU AI</p>
+      </div>
+    </a>
+    <div class="top-actions">
+      <span class="chip chip-free">무료 · 0원</span>
+      <button type="button" class="btn btn-gold btn-sm" id="btnInstall">📲 앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<nav class="secnav" aria-label="구역 바로가기">
+  <div class="secnav-in">
+    <a href="#secWorkflow"><b>01</b>에이전트 워크플로</a>
+    <a href="#secPortfolio"><b>02</b>포트폴리오 등록</a>
+    <a href="#secScenario"><b>03</b>시나리오 시뮬레이터</a>
+    <a href="#secCam"><b>04</b>관리비 감사</a>
+    <a href="#secExport"><b>05</b>의사결정 메모</a>
+    <a href="#secBench"><b>06</b>글로벌·국내 비교</a>
+    <a href="#secDisclaimer"><b>07</b>정직한 안내</a>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap" id="secTop" aria-label="소개">
+    <span class="eyebrow">Lease Portfolio Advisor · 4-Agent Workflow</span>
+    <h1>임대차는 계약서가 아니라<br><em>날짜와 숫자</em>로 지킵니다.</h1>
+    <p class="hero-lead">상가·오피스 임대차 포트폴리오를 <strong>4명의 에이전트</strong>가 나누어 점검합니다 — 전략가 → 포트폴리오 분석가 → 갱신 이벤트 매니저 → 관리비(CAM) 감사관. 갱신·축소·이전·해지 4가지 시나리오의 3년 총비용을 비교하고, 관리비 증감률 이상 항목을 찾아 <strong>의사결정 메모</strong>까지 내보내세요. <strong>무료 · 설치 불필요 · 입력한 자료는 이 기기 밖으로 나가지 않습니다.</strong></p>
+    <div class="hero-actions">
+      <a class="btn btn-navy" href="#secPortfolio">① 포트폴리오 등록 시작</a>
+      <a class="btn btn-soft" href="#secWorkflow">4인 에이전트 워크플로 보기</a>
+      <a class="btn btn-soft" href="#pgGuideBox">처음 사용 안내</a>
+    </div>
+    <div class="kpis" aria-label="현재 포트폴리오 요약">
+      <div class="kpi"><span class="kpi-k">총 호실</span><b class="kpi-v" id="kpiCount">–</b><span class="kpi-s" id="kpiCountSub">–</span></div>
+      <div class="kpi"><span class="kpi-k">연간 임대료 (월세×12)</span><b class="kpi-v" id="kpiRent">–</b><span class="kpi-s" id="kpiRentSub">–</span></div>
+      <div class="kpi"><span class="kpi-k">12개월 내 만기</span><b class="kpi-v" id="kpiExp">–</b><span class="kpi-s" id="kpiExpSub">–</span></div>
+      <div class="kpi"><span class="kpi-k">관리비 절감 후보</span><b class="kpi-v" id="kpiCam">–</b><span class="kpi-s" id="kpiCamSub">–</span></div>
+    </div>
+  </section>
+
+  <!-- ================= 01 WORKFLOW ================= -->
+  <section class="block wrap" id="secWorkflow" aria-labelledby="wfH">
+    <div class="sec-head">
+      <div class="sec-head-l">
+        <span class="sec-no">01 · FOUR-AGENT WORKFLOW BOARD</span>
+        <h2 id="wfH">4인 에이전트 워크플로 보드</h2>
+        <p class="sec-sub">전략가 → 포트폴리오 분석가 → 갱신 이벤트 매니저 → 관리비(CAM) 감사관이 차례로 일을 넘겨받습니다. 각 단계의 산출물은 등록한 포트폴리오 숫자에서 자동으로 다시 계산되고, 검토를 마친 단계는 ‘검토 완료’로 체크해 진행률을 관리하세요.</p>
+      </div>
+      <button type="button" class="btn btn-gold btn-sm" id="btnRefreshAll">↻ 전체 산출물 갱신</button>
+    </div>
+    <div class="wf-bar-row" aria-live="polite">
+      <div class="wf-progress" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="wfProgressBar"><div class="wf-progress-in" id="wfBar"></div></div>
+      <span class="wf-progress-txt" id="wfProgress">0 / 4 검토 완료</span>
+    </div>
+    <div class="wf-grid" id="wfGrid">
+      <article class="wf-card" data-step="1">
+        <div class="wf-top"><span class="wf-no">1</span><span class="wf-tag">Strategist</span></div>
+        <h3 class="wf-name">전략가</h3>
+        <p class="wf-role">총면적·연간 임대료·집중도를 보고 어떤 호실을 먼저 손볼지 우선순위를 정합니다.</p>
+        <div class="wf-out-label">산출물 ① — 포트폴리오 우선순위</div>
+        <div class="wf-output" id="wfOut1">호실을 등록하면 산출물이 자동으로 생성됩니다.</div>
+        <div class="wf-foot">
+          <label class="wf-check"><input type="checkbox" data-wfcheck="1"><span>검토 완료</span></label>
+          <button type="button" class="btn btn-soft btn-sm" data-wfrefresh="1">↻ 갱신</button>
+        </div>
+      </article>
+      <article class="wf-card" data-step="2">
+        <div class="wf-top"><span class="wf-no">2</span><span class="wf-tag">Portfolio Analyst</span></div>
+        <h3 class="wf-name">포트폴리오 분석가</h3>
+        <p class="wf-role">호실별 만기 타임라인과 비용 집중도를 검증해 포트폴리오 전체의 위험을 보여 줍니다.</p>
+        <div class="wf-out-label">산출물 ② — 만기 타임라인·집중도</div>
+        <div class="wf-output" id="wfOut2">호실을 등록하면 산출물이 자동으로 생성됩니다.</div>
+        <div class="wf-foot">
+          <label class="wf-check"><input type="checkbox" data-wfcheck="2"><span>검토 완료</span></label>
+          <button type="button" class="btn btn-soft btn-sm" data-wfrefresh="2">↻ 갱신</button>
+        </div>
+      </article>
+      <article class="wf-card" data-step="3">
+        <div class="wf-top"><span class="wf-no">3</span><span class="wf-tag">Lease Event Manager</span></div>
+        <h3 class="wf-name">갱신 이벤트 매니저</h3>
+        <p class="wf-role">갱신·중단·통지 기한을 계산해 오늘 해야 할 메모와 다음 행동을 만듭니다.</p>
+        <div class="wf-out-label">산출물 ③ — 통지 기한·이벤트 메모</div>
+        <div class="wf-output" id="wfOut3">호실을 등록하면 산출물이 자동으로 생성됩니다.</div>
+        <div class="wf-foot">
+          <label class="wf-check"><input type="checkbox" data-wfcheck="3"><span>검토 완료</span></label>
+          <button type="button" class="btn btn-soft btn-sm" data-wfrefresh="3">↻ 갱신</button>
+        </div>
+      </article>
+      <article class="wf-card" data-step="4">
+        <div class="wf-top"><span class="wf-no">4</span><span class="wf-tag">CAM Auditor</span></div>
+        <h3 class="wf-name">관리비(CAM) 감사관</h3>
+        <p class="wf-role">관리비 항목을 전년도와 대조해 증감률 이상 항목과 임대인에게 물어볼 질문을 뽑습니다.</p>
+        <div class="wf-out-label">산출물 ④ — 관리비 이상 항목·질문</div>
+        <div class="wf-output" id="wfOut4">관리비(CAM) 감사에서 항목을 불러오면 산출물이 생성됩니다.</div>
+        <div class="wf-foot">
+          <label class="wf-check"><input type="checkbox" data-wfcheck="4"><span>검토 완료</span></label>
+          <button type="button" class="btn btn-soft btn-sm" data-wfrefresh="4">↻ 갱신</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 02 PORTFOLIO ================= -->
+  <section class="block wrap" id="secPortfolio" aria-labelledby="pfH">
+    <div class="sec-head">
+      <div class="sec-head-l">
+        <span class="sec-no">02 · LEASE PORTFOLIO REGISTER</span>
+        <h2 id="pfH">호실·상가·오피스 포트폴리오 등록기</h2>
+        <p class="sec-sub">상가·오피스·물류 호실을 등록하세요. 지역·면적·보증금·월세·관리비·만기일·갱신옵션·통지 기한을 넣으면 만기 D-day와 통지 기한, 평당 월세, 연간 비용이 자동 계산됩니다. 예시 4건(가상의 샘플)이 기본으로 들어 있고, 입력 내용은 이 브라우저에만 저장됩니다.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="panel-head"><h3 id="propFormTitle">새 호실 등록</h3><span class="mini-chip">localStorage 저장</span></div>
+        <form id="propForm" autocomplete="off" novalidate>
+          <input type="hidden" id="pfId" value="">
+          <div class="fgrid">
+            <label class="fld full"><span>호실·상가 이름 *</span><input type="text" id="pfName" maxlength="60" placeholder="예: 마포 상가 1층 101호"></label>
+            <label class="fld"><span>유형</span>
+              <select id="pfType"><option>상가</option><option>오피스</option><option>물류·창고</option><option>기타</option></select>
+            </label>
+            <label class="fld"><span>지역</span><input type="text" id="pfRegion" maxlength="50" placeholder="예: 서울 마포구"></label>
+            <label class="fld"><span>면적 (㎡)</span><input type="number" id="pfArea" min="0" step="0.1" value="40" inputmode="decimal"></label>
+            <label class="fld"><span>보증금 (원)</span><input type="number" id="pfDeposit" min="0" step="100000" value="30000000" inputmode="numeric"></label>
+            <label class="fld"><span>월세 (원)</span><input type="number" id="pfRent" min="0" step="10000" value="1800000" inputmode="numeric"></label>
+            <label class="fld"><span>월 관리비 (원)</span><input type="number" id="pfCam" min="0" step="10000" value="220000" inputmode="numeric"></label>
+            <label class="fld"><span>만기일 *</span><input type="date" id="pfExpiry" value="2027-03-31"></label>
+            <label class="fld"><span>갱신옵션</span>
+              <select id="pfRenew"><option>갱신 1회</option><option>갱신 2회</option><option>갱신 없음</option><option>협의</option></select>
+            </label>
+            <label class="fld"><span>통지 기한 (만기 n개월 전)</span><input type="number" id="pfNotice" min="0" max="24" step="1" value="3" inputmode="numeric"></label>
+            <label class="fld"><span>인테리어 잔여 장부가 (원)</span><input type="number" id="pfInterior" min="0" step="100000" value="5000000" inputmode="numeric"></label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-navy" id="btnSaveProp">＋ 호실 저장</button>
+            <button type="button" class="btn btn-soft" id="btnCancelEdit" hidden>수정 취소</button>
+            <button type="button" class="btn btn-gold-soft" id="btnSeed">＋ 예시 4건 불러오기</button>
+          </div>
+          <div class="form-err" id="propErr" role="alert"></div>
+          <p class="hint">※ 예시 4건은 가상의 샘플입니다. 실제 계약 자료로 바꿔 사용하세요. 모든 입력은 이 브라우저(localStorage)에만 저장되며 어디에도 전송되지 않습니다.</p>
+        </form>
+      </div>
+      <div>
+        <div class="panel-head">
+          <h3>등록된 호실 <span class="mini-chip" id="propCountChip">0개</span></h3>
+          <span class="hint" style="margin-top:0">만기·통지 기한은 오늘 날짜 기준으로 자동 계산됩니다.</span>
+        </div>
+        <div class="prop-list" id="propList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 SCENARIO ================= -->
+  <section class="block wrap" id="secScenario" aria-labelledby="scH">
+    <div class="sec-head">
+      <div class="sec-head-l">
+        <span class="sec-no">03 · RENEW · SHRINK · RELOCATE · EXIT</span>
+        <h2 id="scH">갱신·축소·이전·해지 시나리오 손익 시뮬레이터</h2>
+        <p class="sec-sub">호실 하나를 골라 네 가지 선택지의 <strong>3년 총비용</strong>을 나란히 비교합니다. 임대료 인상률, 공실 기간, 축소 비율, 인테리어 잔여 장부가 상각·손상, 이전·원상복구·위약금을 입력하면 인라인 SVG 막대 차트와 항목별 표가 바로 바뀝니다.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="fgrid fgrid-3">
+        <label class="fld"><span>분석할 호실</span><select id="scProp"></select></label>
+        <label class="fld"><span>분석 기간 (년)</span><input type="number" id="scYears" min="1" max="7" step="1" value="3" inputmode="numeric"></label>
+        <label class="fld"><span>연 임대료 인상률 (%)</span><input type="number" id="scGrowth" min="-10" max="30" step="0.1" value="3.5" inputmode="decimal"></label>
+        <label class="fld"><span>공실·이중 부담 기간 (개월)</span><input type="number" id="scVacancy" min="0" max="24" step="1" value="3" inputmode="numeric"></label>
+        <label class="fld"><span>축소 비율 (%)</span><input type="number" id="scShrink" min="0" max="90" step="1" value="30" inputmode="numeric"></label>
+        <label class="fld"><span>인테리어 잔여 상각 개월</span><input type="number" id="scRemMonths" min="0" max="120" step="1" value="24" inputmode="numeric"></label>
+      </div>
+      <details class="adv" id="scAdv">
+        <summary>시나리오별 비용·조건 가정 펼치기 (갱신 개선비 · 축소 공사비 · 이전비 · 원상복구비 · 위약금 · 신규 조건)</summary>
+        <div class="fgrid fgrid-3">
+          <label class="fld"><span>갱신 시 인테리어 개선비 (원)</span><input type="number" id="scRenewFit" min="0" step="100000" value="2000000" inputmode="numeric"></label>
+          <label class="fld"><span>축소 공사·이동 비용 (원)</span><input type="number" id="scShrinkCost" min="0" step="100000" value="1500000" inputmode="numeric"></label>
+          <label class="fld"><span>이전·신규 인테리어 비용 (원)</span><input type="number" id="scMoveCost" min="0" step="100000" value="5000000" inputmode="numeric"></label>
+          <label class="fld"><span>원상복구비 (원 · 이전·해지)</span><input type="number" id="scRestore" min="0" step="100000" value="4000000" inputmode="numeric"></label>
+          <label class="fld"><span>해지 위약금 (원)</span><input type="number" id="scPenalty" min="0" step="100000" value="3000000" inputmode="numeric"></label>
+          <label class="fld"><span>이전 시 신규 월세 (원)</span><input type="number" id="scMoveRent" min="0" step="10000" value="1800000" inputmode="numeric"></label>
+          <label class="fld"><span>이전 시 신규 월 관리비 (원)</span><input type="number" id="scMoveCam" min="0" step="10000" value="220000" inputmode="numeric"></label>
+        </div>
+        <p class="hint">※ 이전 시 신규 보증금은 분석 호실의 보증금과 같다고 보고 비용에서 제외합니다(보증금은 반환·예치금). 해지는 3년 유지비가 0으로 계산되므로 대체 공간 비용·매출 손실을 포함하면 순위가 달라질 수 있습니다.</p>
+      </details>
+      <div class="scen-grid">
+        <div class="card chart-card" style="box-shadow:none">
+          <div class="panel-head"><h3 id="scChartHead">3년 총비용 비교</h3><span class="mini-chip" id="scChartNote">단위: 원</span></div>
+          <div id="scChart" aria-live="polite"></div>
+          <p class="hint" id="scBestNote"></p>
+        </div>
+        <div class="sc-tiles" id="scTiles"></div>
+      </div>
+      <div class="table-wrap" id="scTableWrap"></div>
+      <p class="hint" id="scAssumNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= 04 CAM AUDIT ================= -->
+  <section class="block wrap" id="secCam" aria-labelledby="camH">
+    <div class="sec-head">
+      <div class="sec-head-l">
+        <span class="sec-no">04 · CAM RECONCILIATION AUDIT</span>
+        <h2 id="camH">관리비(CAM) 정산 감사 체크리스트</h2>
+        <p class="sec-sub">호실별 관리비 항목을 전년도와 당해 연도로 나눠 넣으면 증감률을 계산해 <strong>+15% 이상(확인 필요)</strong>, <strong>+30% 이상(집중 감사)</strong>, <strong>-15% 이하(급감 확인)</strong> 항목을 자동 표시합니다. 아래 계약서 대조 체크리스트와 함께 쓰면 임대인에게 물어볼 질문을 빠짐없이 정리할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cam-top">
+        <label class="fld"><span>감사할 호실</span><select id="camProp"></select></label>
+        <button type="button" class="btn btn-gold-soft btn-sm" id="camPreset">표준 예시 10개 항목 불러오기</button>
+        <button type="button" class="btn btn-soft btn-sm" id="camClear">항목 비우기</button>
+      </div>
+      <div class="cam-summary" id="camSummary" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table class="cam-table" id="camTable">
+          <thead>
+            <tr><th>항목</th><th>전년도 (원)</th><th>당해 (원)</th><th>증감률</th><th>판정</th><th></th></tr>
+          </thead>
+          <tbody id="camBody"></tbody>
+        </table>
+      </div>
+      <div id="camEmpty" class="hint" hidden>아직 관리비 항목이 없습니다. 위의 <strong>표준 예시 10개 항목 불러오기</strong>로 시작하거나 아래에서 항목을 직접 추가하세요.</div>
+      <form class="cam-add" id="camAddForm" autocomplete="off" novalidate>
+        <label class="fld"><span>항목명</span><input type="text" id="camAddName" maxlength="40" placeholder="예: 승강기 유지비"></label>
+        <label class="fld"><span>전년도 (원)</span><input type="number" id="camAddPrev" min="0" step="1000" placeholder="0" inputmode="numeric"></label>
+        <label class="fld"><span>당해 (원)</span><input type="number" id="camAddCur" min="0" step="1000" placeholder="0" inputmode="numeric"></label>
+        <button type="submit" class="btn btn-navy btn-sm" id="btnCamAdd">＋ 항목 추가</button>
+      </form>
+      <div class="cam-checks">
+        <h3>계약서 대조 체크리스트 <span class="mini-chip" id="camCheckChip">0 / 6</span></h3>
+        <div class="cam-cap-row">
+          <label for="camCap">관리비 상한(CAP) 조항</label>
+          <select id="camCap"><option>미확인</option><option>있음</option><option>없음</option></select>
+          <span class="hint" style="margin:0">계약서에 상한·고정액·제외 항목이 있는지 먼저 확인하세요.</span>
+        </div>
+        <div class="chk-list" id="camCheckList">
+          <label class="chk"><input type="checkbox" data-camchk="0"><span>임대인 부담 수선·자본적 지출(CapEx)이 관리비에 섞이지 않았는지 확인했어요.</span></label>
+          <label class="chk"><input type="checkbox" data-camchk="1"><span>공실 호실의 관리비가 내 배분비율로 전가되지 않았는지 확인했어요.</span></label>
+          <label class="chk"><input type="checkbox" data-camchk="2"><span>전용면적·임대면적 배분 기준이 계약서와 일치하는지 확인했어요.</span></label>
+          <label class="chk"><input type="checkbox" data-camchk="3"><span>전년도 대비 +15% 초과 항목의 산출 근거·영수증·세부 명세를 요청할 목록을 만들었어요.</span></label>
+          <label class="chk"><input type="checkbox" data-camchk="4"><span>이의제기 기한(계약서 기준, 통상 명세서 수령 후 30~90일)과 통지 방법을 확인했어요.</span></label>
+          <label class="chk"><input type="checkbox" data-camchk="5"><span>당해 예산서·결산서와 관리단(관리업체) 회계 보고를 함께 보관했어요.</span></label>
+        </div>
+        <p class="hint">※ ‘절감 후보’는 전년도보다 늘어난 금액을 표시한 <strong>확인 후보</strong>일 뿐, 실제 부당청구로 확정된 금액이 아닙니다. 반드시 계약서 원문·명세서·영수증과 전문가 검토로 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 EXPORT ================= -->
+  <section class="block wrap" id="secExport" aria-labelledby="exH">
+    <div class="sec-head">
+      <div class="sec-head-l">
+        <span class="sec-no">05 · DECISION MEMO &amp; EXPORT</span>
+        <h2 id="exH">의사결정 메모·요약서 생성 &amp; 다운로드</h2>
+        <p class="sec-sub">포트폴리오 현황, 4인 에이전트 산출물, 시나리오 비교, 관리비 감사 요약, 자유 메모가 한 문서로 합쳐집니다. HTML·TXT·CSV(UTF-8 BOM)로 내려받거나 A4 인쇄·요약 복사로 공유하세요.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="fgrid">
+        <label class="fld"><span>메모 제목</span><input type="text" id="memoTitle" maxlength="80" value="임대차 포트폴리오 의사결정 메모"></label>
+        <label class="fld"><span>작성자·부서 (선택)</span><input type="text" id="memoAuthor" maxlength="40" placeholder="예: 자산관리팀"></label>
+        <label class="fld full"><span>의사결정 메모 (자유 입력)</span><textarea id="memoText" rows="4" maxlength="2000" placeholder="예: 해운대 상가 201호는 통지 기한이 지났으니 이번 주 안에 임대인과 인상률·공실 조건을 재협상한다. 마포 101호는 갱신 조건으로 3년 비용을 비교한 뒤 결정한다."></textarea></label>
+      </div>
+      <div class="form-actions no-print">
+        <button type="button" class="btn btn-navy" id="btnHtml">📄 HTML 저장</button>
+        <button type="button" class="btn btn-soft" id="btnTxt">📝 TXT 저장</button>
+        <button type="button" class="btn btn-soft" id="btnCsv">📊 CSV 저장 (UTF-8 BOM)</button>
+        <button type="button" class="btn btn-gold" id="btnPrint">🖨️ 인쇄 (A4)</button>
+        <button type="button" class="btn btn-soft" id="btnCopy">📋 요약 복사</button>
+      </div>
+      <textarea id="copyFallback" aria-label="복사용 요약 텍스트" readonly hidden></textarea>
+      <div class="memo-preview-label">요약서 미리보기 — 저장·인쇄되는 내용</div>
+      <pre id="memoPreview" class="memo-preview" tabindex="0"></pre>
+    </div>
+  </section>
+
+  <!-- ================= 06 BENCHMARK ================= -->
+  <section class="block wrap" id="secBench" aria-labelledby="bnH">
+    <div class="sec-head">
+      <div class="sec-head-l">
+        <span class="sec-no">06 · GLOBAL &amp; KOREA BENCHMARK</span>
+        <h2 id="bnH">글로벌·국내 비교 — 실제 공개 기능과 가격 정책</h2>
+        <p class="sec-sub">상가·오피스 임대차 포트폴리오·관리비 감사 플랫폼의 <strong>공식 홈페이지·공식 가격 페이지 공개 내용</strong>을 2026-12-20에 확인해 사실대로 정리했습니다. 공개 자료에서 확인되지 않은 항목은 숨기지 않고 <strong>‘공개 미확인’</strong>으로 표시하며, 어떤 경쟁사도 비방하지 않습니다. 가격·기능은 수시로 바뀔 수 있으니 도입 전 공식 페이지에서 다시 확인하세요.</p>
+      </div>
+    </div>
+    <div class="bench-tabs" role="tablist" aria-label="비교 대상 구분">
+      <button type="button" class="bench-tab active" role="tab" id="benchTabGlobal" aria-selected="true" aria-controls="benchGlobal" data-bench="global">글로벌 임대차 플랫폼 (6)</button>
+      <button type="button" class="bench-tab" role="tab" id="benchTabKr" aria-selected="false" aria-controls="benchKr" data-bench="kr" tabindex="-1">국내 플랫폼 (2)</button>
+      <button type="button" class="bench-tab" role="tab" id="benchTabAi" aria-selected="false" aria-controls="benchAi" data-bench="ai" tabindex="-1">신흥 AI 도구 참고 (3)</button>
+    </div>
+
+    <div class="bench-panel" id="benchGlobal" role="tabpanel" aria-labelledby="benchTabGlobal">
+      <div class="table-wrap" style="margin-top:0">
+        <table class="bench-table">
+          <thead><tr><th>서비스 · 국가</th><th>핵심 공개 기능</th><th>공개 가격 정책</th><th>출처 · 확인</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="svc"><b>Basking Advisor · Basking</b><span>영국·글로벌 · basking.ai</span></td>
+              <td>4개 에이전트(Strategist · Portfolio Analyst · Lease Event Manager · CAM Auditor). 리스 PDF와 관리비 명세서를 올리면 갱신·축소·이탈 비용 비교, 갱신·중단 옵션·통지 창 등 중요일, 관리비 명세를 리스 조항·전년도와 대조한 환급 청구액·이의 기한·청구 메일 초안(발송은 사용자)을 제시. 점유율은 배지·Wi-Fi 데이터 또는 추정 모델. SOC 2 Type II·GDPR 명시.</td>
+              <td class="price"><span class="pub">공개 요금 있음</span> Studio 첫 작업 무료(1 job). Pay-as-you-go 작업당 <b>$150 / $450 / $1,200</b>. Studio Pro <b>$750/월</b>. LeaseOps Starter(50리스) <b>$9,500/년</b> · Pro <b>$15,000/년</b>. Lease Accounting <b>$12,000/년~</b>, Payments Reconciliation(CAM) <b>$10,000/년~</b>, Occupancy Analytics <b>$1.50/㎡/년~</b>.</td>
+              <td class="src">basking.ai · basking.io/pricing (2026-12-20 확인). 자사 소개: 30,000+ 리스 추출 · 60M+ ㎡ · 50+ 국가.</td>
+            </tr>
+            <tr>
+              <td class="svc"><b>LeaseAccelerator</b><span>미국 · insightsoftware</span></td>
+              <td>리스 회계(ASC 842 · IFRS 16 · FRS 102), 리스 관리(중앙 리스 데이터·워크플로), 조기종료·연장·통합 시나리오 모델링, lease-vs-buy 분석, PureLease 마켓(500+ lessor), Lineos AI 가이드, SAP·ERP 연동.</td>
+              <td class="price"><span class="unknown">공개 미확인</span> 공식 가격 페이지 없음 — ‘Get Pricing’·데모 문의만. 제3자 디렉터리(Software Advice)가 사용자당 연 $20,000을 표기하나 벤더 출처가 아니고 출처별 금액이 서로 다름.</td>
+              <td class="src">insightsoftware.com/leaseaccelerator (2026-12-20 확인). 가격은 제3자 요약·보도 기준.</td>
+            </tr>
+            <tr>
+              <td class="svc"><b>Occupier</b><span>미국 · occupier.com</span></td>
+              <td>임차인용 상업 리스 관리: 중요일 추적·알림, 조항 관리, CAM·OPEX·세금 추적, CAM 상한·제외 항목 대조, percentage rent, AI Clause Intelligence, AI Responsibilities Mapping, Lease Audit Services. 회계 모듈(ASC 842·IFRS 16·GASB 87·FRS 102)은 추가 모듈.</td>
+              <td class="price"><span class="unknown">공개 미확인</span> 리스당·모듈당 과금, <b>최소 20 active leases</b>, 모든 요금제 사용자 무제한. 리스 단가·총액은 공개하지 않음. 추상화·마이그레이션 등 구현은 별도 견적.</td>
+              <td class="src">occupier.com/pricing · occupier.com/product/lease-administration (2026-12-20 확인).</td>
+            </tr>
+            <tr>
+              <td class="svc"><b>Visual Lease</b><span>미국 · CoStar Group 2024년 인수</span></td>
+              <td>임대차 관리·리스 회계, CAM/OpEx Audit Manager(규칙·임계값으로 임대인 청구서 검증), 100+ 표준 보고서, 무제한 사용자 정의 필드, 다통화·다중 통합. 인터페이스는 영어만 지원.</td>
+              <td class="price"><span class="unknown">공개 미확인</span> 요청 기반 맞춤 견적(가격 페이지 없음). 제3자 리뷰는 자산당 과금 구조로 소개.</td>
+              <td class="src">visuallease.com/request-pricing · lease-accounting-key-features (2026-12-20 확인).</td>
+            </tr>
+            <tr>
+              <td class="svc"><b>CoStar Real Estate Manager</b><span>미국 · costarmanager.com</span></td>
+              <td>엔터프라이즈 리스 관리·회계(ASC 842·IFRS 16), CAM·OpEx 정산, percentage rent, co-tenancy 추적, TIA(테넌트 개선비) 관리, 리테일 캘린더(4-4-5 등), 중요일·의무 관리.</td>
+              <td class="price"><span class="unknown">공개 미확인</span> 리스 수·로케이션 수·프로젝트 수 기준 과금, 견적 문의. 사용자 수는 무제한.</td>
+              <td class="src">costarmanager.com/lease-administration-software · lp.costarmanager.com/demo (2026-12-20 확인).</td>
+            </tr>
+            <tr>
+              <td class="svc"><b>CBRE Lease Administration · Expense Management(EMS)</b><span>미국·글로벌 · cbre.com</span></td>
+              <td>브로커리지 기반 아웃소싱 임대차 관리·리스 감사(EMS). 자사 게시 사례: IT·경영컨설팅사 과오납 $545K 회수·$939K 비용 회피, 패스트캐주얼 체인 percentage rent $408K 회수.</td>
+              <td class="price"><span class="unknown">공개 미확인</span> 맞춤 제안·컨설팅 계약. 참고로 제3자 가이드(LeaseAudit HQ, 2026-12-10)는 대형 브로커리지 아웃소싱을 리스당 월 $45~$125+ 수준으로 추정하나 공식 가격이 아님.</td>
+              <td class="src">cbre.com/services/…/expense-management-solutions (2026-12-20 확인).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bench-panel" id="benchKr" role="tabpanel" aria-labelledby="benchTabKr" hidden>
+      <div class="table-wrap" style="margin-top:0">
+        <table class="bench-table">
+          <thead><tr><th>서비스 · 국가</th><th>핵심 공개 기능</th><th>공개 가격 정책</th><th>출처 · 확인</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="svc"><b>알스퀘어 RSQUARE</b><span>한국 · rsquare.co.kr</span></td>
+              <td>오피스 임대차 중개, 임대관리(LM)·자산관리(PM)·시설관리·인테리어. 3만+ 임차인 DB 기반 공실 해소·임대차 계약 지원. 알스퀘어 애널리틱스에서 오피스 빌딩 임대료·공실률·NOC·Cap Rate·거래 데이터 구독 제공.</td>
+              <td class="price"><span class="unknown">공개 미확인</span> 서비스 상담·구독 문의 방식. 임차인 셀프 관리비 감사 도구는 공개 페이지에서 확인되지 않음.</td>
+              <td class="src">rsquare.co.kr/leasing-management · Property-management · analytics 도움말 (2026-12-20 확인).</td>
+            </tr>
+            <tr>
+              <td class="svc"><b>밸류맵 ValueUpMap</b><span>한국 · valueupmap.com</span></td>
+              <td>토지·건물 실거래가·공시지가, 수익률(캐피탈레이트) 산정, AI 건축설계, 매매·임대 매물 등록, 일반회원·중개전문가회원. 임대 포트폴리오·관리비 감사 기능은 공개 페이지에서 확인되지 않음.</td>
+              <td class="price"><span class="unknown">공개 미확인</span> 기본 실거래가 조회는 무료, 상세 데이터·프리미엄 콘텐츠는 멤버십 기반(금액 비공개).</td>
+              <td class="src">valueupmap.com/operations/faqs · 공지 (2026-12-20 확인).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bench-panel" id="benchAi" role="tabpanel" aria-labelledby="benchTabAi" hidden>
+      <div class="table-wrap" style="margin-top:0">
+        <table class="bench-table">
+          <thead><tr><th>서비스 · 국가</th><th>핵심 공개 기능</th><th>공개 가격 정책</th><th>출처 · 확인</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="svc"><b>Leaseta</b><span>미국 · leaseta.com</span></td>
+              <td>상업용 리스 PDF를 읽어 16개 필드(임대료·날짜·인상·책임·갱신 조건)를 출처 조항과 함께 추출, 갱신·임대료 알림, 포트폴리오 표·채팅 에이전트. 소유주·브로커용.</td>
+              <td class="price"><span class="pub">공개 요금 있음</span> Starter(≤10리스) <b>$49/월</b> · Growth(≤25) <b>$99/월</b> · Portfolio(≤75) <b>$249/월</b>. 7일 무료 체험, 30일 환불 보장.</td>
+              <td class="src">leaseta.com (2026-12-20 확인).</td>
+            </tr>
+            <tr>
+              <td class="svc"><b>LeaseArc</b><span>미국 · leasearc.ai</span></td>
+              <td>AI 리스 인텔리전스: 리스 추상화, 중요일·의무 추적, 임대료·인보이스 조정, CAM 감사, 회계 규정 준수, 대화형 AI 어시스턴트.</td>
+              <td class="price"><span class="unknown">공개 미확인</span> 가격 페이지·공개 단가 없음.</td>
+              <td class="src">leasearc.ai (2026-12-20 확인).</td>
+            </tr>
+            <tr>
+              <td class="svc"><b>LeaseBoss</b><span>미국 · leaseboss.ai</span></td>
+              <td>리스 업로드 후 출처 인용이 붙은 구조화 요약, 만기 사다리·WALT·임대료 보고서, 중요일·결제 일정 알림, 포트폴리오 검색·내보내기.</td>
+              <td class="price"><span class="pub">공개 요금 있음</span> 리스 1건 <b>$20</b>, 또는 무제한 요약 구독(금액 페이지 표기).</td>
+              <td class="src">leaseboss.ai (2026-12-20 확인).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bench-note">
+      <div class="bench-col">
+        <h3>임대차 프로 자문이 제공하는 것</h3>
+        <ul>
+          <li><strong>0원</strong> · 설치·회원가입 불필요 · 한국어 · 오프라인(PWA) 사용</li>
+          <li>4인 에이전트 워크플로 보드(전략가 → 분석가 → 갱신 이벤트 → CAM 감사관)</li>
+          <li>호실별 만기 D-day·통지 기한 자동 계산, 3년 시나리오 4종 비교(SVG 차트)</li>
+          <li>관리비 항목별 전년 대비 증감률·이상 항목 자동 표시, 계약서 대조 체크리스트</li>
+          <li>의사결정 메모 HTML·TXT·CSV(UTF-8 BOM) 저장·A4 인쇄·복사</li>
+          <li><strong>모든 입력이 이 브라우저(localStorage)에만 저장</strong> — 서버 전송 0건</li>
+        </ul>
+      </div>
+      <div class="bench-col">
+        <h3>정직하게 — 제공하지 않는 것</h3>
+        <ul>
+          <li>리스 PDF 자동 판독(OCR/AI 추출)·문서 보관함 — 위 유료 도구의 영역</li>
+          <li>IFRS 16·ASC 842 등 회계기준 장부·분개 — 회계 전문 소프트웨어·회계사 영역</li>
+          <li>빌딩 임대 시세·실거래가 DB — 알스퀘어·밸류맵 등 데이터 서비스 영역</li>
+          <li>법률·세무·감정 자문, 계약서 작성·송달 대행 — 공인중개사·변호사·세무사 영역</li>
+          <li>관리비 ‘절감 후보’는 확인 질문 목록이지 부당청구 확정 금액이 아닙니다</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint">조사 방법: 2026-12-20 공식 홈페이지·공식 요금 페이지의 공개 내용(검색 스니펫 포함)을 확인해 요약했습니다. 일부 수치는 벤더가 아닌 제3자 디렉터리·가이드의 추정임을 본문에 명시했습니다. 어떤 업체의 기능·가격도 비방하거나 과장하지 않았습니다.</p>
+  </section>
+
+  <!-- ================= 07 DISCLAIMER ================= -->
+  <section class="block wrap" id="secDisclaimer" aria-labelledby="discH">
+    <div class="disc-card">
+      <span class="disc-badge">정직한 안내</span>
+      <h2 id="discH">이 도구는 실제 인허가·법률·세무 자문을 대신할 수 없습니다</h2>
+      <ul>
+        <li><strong>참고용 계산 도구입니다.</strong> 3년 시나리오 손익·관리비 증감률·절감 후보는 입력하신 값으로 계산한 추정치이며, 실제 계약 조건·세금·감정·시장 변동을 모두 반영하지 않습니다.</li>
+        <li><strong>법률·계약 판단은 전문가 확인이 필수입니다.</strong> 상가건물 임대차보호법·민법 등 관련 법령의 적용, 갱신거절·갱신요구·권리금·원상복구·위약금·통지 효력은 계약 형태·면적·보증금·업종에 따라 달라질 수 있으니 계약서 원문과 <strong>공인중개사·변호사(필요 시 세무사·회계사)</strong>의 최종 검토를 받으세요.</li>
+        <li><strong>관리비 ‘이상 항목·절감 후보’는 부당청구 확정이 아닙니다.</strong> 전년 대비 증가분을 표시한 확인 후보일 뿐이며, 반드시 계약서의 상한·제외 항목·이의제기 기한과 관리단 명세서·영수증으로 검증하세요.</li>
+        <li><strong>인허가·건축·소방 등 공법상 검토</strong>는 관할 지자체와 해당 분야 전문가의 확인이 필요합니다.</li>
+        <li><strong>개인정보 보호:</strong> 입력한 내용은 이 브라우저의 localStorage에만 저장되고 어떤 서버로도 전송되지 않습니다. 공용 기기에서는 사용 후 ‘호실 삭제’ 또는 브라우저 사이트 데이터 삭제로 정리하세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PG GUIDE BOX ================= -->
+  <div class="wrap">
+    <section id="pgGuideBox" class="pgg" data-pgg-folder="lease-advisor-ai" aria-label="임대차 프로 자문 처음 사용 안내">
+      <div class="pgg-head">
+        <div class="pgg-head-txt">
+          <span class="pgg-kicker">처음 오셨나요? · 임대차 프로 자문 1분 안내</span>
+          <h2 class="pgg-title">호실을 넣으면 4명의 에이전트가 만기·비용·관리비를 먼저 점검합니다</h2>
+        </div>
+        <button type="button" class="pgg-toggle" id="pgGuideToggle" aria-expanded="true" aria-controls="pgGuideBody">접기</button>
+      </div>
+      <div class="pgg-body" id="pgGuideBody">
+        <div class="pgg-grid">
+          <section class="pgg-block">
+            <h3 class="pgg-h"><span class="pgg-chip">1</span>이 플랫폼은?</h3>
+            <p class="pgg-p">임대차 프로 자문(LeaseMaru AI)은 상가·오피스·물류 <strong>임대차 포트폴리오를 4인 에이전트 워크플로</strong>(전략가 → 포트폴리오 분석가 → 갱신 이벤트 매니저 → 관리비(CAM) 감사관)로 점검하는 무료 웹 앱이에요. 갱신·축소·이전·해지 4가지 시나리오의 <strong>3년 총비용</strong>을 인라인 SVG 차트로 비교하고, 관리비 항목별 전년 대비 증감률로 이상 항목을 표시한 뒤, <strong>의사결정 메모(HTML·TXT·CSV·인쇄)</strong>로 정리합니다. 모든 계산은 이 브라우저 안에서만 처리되고 입력 내용은 서버로 전송되지 않아요.</p>
+          </section>
+          <section class="pgg-block">
+            <h3 class="pgg-h"><span class="pgg-chip">2</span>따라 하기 4단계</h3>
+            <ol class="pgg-steps">
+              <li><span class="pgg-num">1</span><span><strong>② 포트폴리오 등록</strong>에서 호실 이름·유형·면적·보증금·월세·관리비·만기일·갱신옵션·통지 기한을 넣고 <strong>＋ 호실 저장</strong>을 누르세요. 기본으로 들어 있는 <strong>예시 4건</strong>은 가상 샘플이니 실제 계약 자료로 바꿔 보세요.</span></li>
+              <li><span class="pgg-num">2</span><span><strong>① 에이전트 워크플로 보드</strong>에서 4단계 산출물을 확인하고, 검토를 마친 단계는 <strong>검토 완료</strong>에 체크하세요. 우선순위·만기 타임라인·통지 기한·관리비 이상 항목이 등록한 숫자에서 자동으로 다시 계산됩니다.</span></li>
+              <li><span class="pgg-num">3</span><span><strong>③ 시나리오 시뮬레이터</strong>에서 호실을 고르고 인상률·공실 기간·축소 비율·인테리어 잔여 상각 개월을 조정해 3년 총비용 막대 차트를 비교하세요. <strong>④ 관리비 감사</strong>에서는 <strong>표준 예시 10개 항목 불러오기</strong> 후 실제 명세로 숫자를 바꾸고 체크리스트 6항목을 점검합니다.</span></li>
+              <li><span class="pgg-num">4</span><span><strong>⑤ 의사결정 메모</strong>에 자유 메모를 적고 <strong>HTML·TXT·CSV 저장</strong>, <strong>A4 인쇄</strong>, <strong>요약 복사</strong>로 공유하세요. 오프라인에서도 쓰려면 오른쪽 위 <strong>📲 앱 설치</strong>로 홈 화면에 추가하면 됩니다.</span></li>
+            </ol>
+          </section>
+          <section class="pgg-block">
+            <h3 class="pgg-h"><span class="pgg-chip">3</span>추천 대상 &amp; 꿀팁</h3>
+            <p class="pgg-p"><strong>이런 분께: 상가·오피스·다지점 매장을 임차해 운영하는 소상공인·법인 담당자, 공인중개사·자산관리 대행사, 만기·관리비 정산을 엑셀로 관리하다 놓치기 쉬운 분.</strong></p>
+            <ul class="pgg-tips">
+              <li>만기일·통지 기한은 샘플이 아니라 <strong>실제 계약서 기재일</strong>로 넣어야 D-day·통지 임박 알림이 정확합니다. 통지 방법(내용증명 등)은 계약서를 확인하세요.</li>
+              <li>관리비 <strong>이상 항목·절감 후보</strong>는 ‘확인 후보’일 뿐 부당청구 확정이 아니에요. 계약서의 상한(CAP)·제외 항목·이의제기 기한을 확인하고 전문가 검토를 받으세요.</li>
+              <li>이 앱은 참고용 도구이며 <strong>법률·세무·회계·감정 자문이 아닙니다</strong>. 실제 갱신·해지·이의제기 전에는 공인중개사·변호사 등 전문가의 최종 검토를 권장합니다.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-brand">
+      <img src="./icons/icon-192.png" alt="" width="28" height="28">
+      <b>임대차 프로 자문 · LeaseMaru AI</b>
+    </div>
+    <p class="ft-note">무료 임대차 포트폴리오 어드바이저. 모든 계산은 이 브라우저에서 처리되며 입력한 자료는 서버로 전송·저장되지 않습니다. 이 도구는 참고용이며 법률·세무·회계·감정평가 자문이 아닙니다 — 계약 판단은 공인중개사·변호사 등 전문가의 검토를 받으세요.</p>
+  </div>
+</footer>
+
+<!-- ================= INSTALL MODAL ================= -->
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+  <div class="modal-card">
+    <button type="button" class="modal-x" id="installClose" aria-label="닫기">✕</button>
+    <h3 id="installTitle">📲 앱처럼 설치해서 쓰기</h3>
+    <p class="inst-note">홈 화면에 추가하면 주소창 없이 앱처럼 열리고, 한 번 연 뒤에는 <strong>인터넷이 없어도</strong> 오프라인으로 동작합니다. 설치해도 입력한 자료는 이 기기에만 저장됩니다.</p>
+    <ol class="inst-steps">
+      <li><strong>Android Chrome:</strong> 오른쪽 위 ⋮ 메뉴 → <strong>앱 설치</strong>(또는 ‘홈 화면에 추가’).</li>
+      <li><strong>iPhone Safari:</strong> 아래 공유 버튼 → <strong>홈 화면에 추가</strong>.</li>
+      <li><strong>PC Chrome·Edge:</strong> 주소창 오른쪽 설치 아이콘 또는 메뉴 → <strong>앱 설치</strong>.</li>
+    </ol>
+    <button type="button" class="btn btn-gold btn-block" id="btnInstallNow" hidden>지금 설치하기</button>
+    <button type="button" class="btn btn-soft btn-block" id="installClose2">닫기</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding:20px 22px">
+    <div class="disc-card"><strong>자바스크립트가 꺼져 있어 계산 기능을 사용할 수 없습니다.</strong> 브라우저 설정에서 자바스크립트를 허용한 뒤 다시 열어 주세요.</div>
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'leasepro.v1';
+  var GUIDE_KEY = 'pgg.lease-advisor-ai.v1';
+  var PYEONG = 3.3058;
+
+  /* =========================================================
+     UTIL
+     ========================================================= */
+  function $(id) { return document.getElementById(id); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toNum(v, def) {
+    if (v === '' || v === null || typeof v === 'undefined') return def;
+    var x = Number(v);
+    return isFinite(x) ? x : def;
+  }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function won(n) {
+    n = Math.round(Number(n) || 0);
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function fmtShort(n) {
+    n = Math.round(Number(n) || 0);
+    var a = Math.abs(n);
+    if (a >= 100000000) {
+      var eok = Math.round(n / 100000000 * 100) / 100;
+      return eok.toLocaleString('ko-KR') + '억원';
+    }
+    if (a >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만원';
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function fmtNum1(n) { return String(Math.round(n * 10) / 10); }
+  function todayStart() {
+    var d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function fmtYMD(d) {
+    if (!d) return '–';
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseYMD(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (isNaN(d.getTime())) return null;
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+    return d;
+  }
+  function subMonths(date, months) {
+    var y = date.getFullYear();
+    var mo = date.getMonth() - months;
+    var day = date.getDate();
+    var first = new Date(y, mo, 1);
+    var lastDay = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    return new Date(first.getFullYear(), first.getMonth(), Math.min(day, lastDay));
+  }
+  function ddayText(days) {
+    if (days === null || typeof days === 'undefined' || isNaN(days)) return '–';
+    if (days === 0) return 'D-DAY';
+    if (days > 0) return 'D-' + days;
+    return 'D+' + Math.abs(days) + ' (경과)';
+  }
+  function noticeText(days) {
+    if (days === null || typeof days === 'undefined' || isNaN(days)) return '–';
+    if (days < 0) return Math.abs(days) + '일 경과';
+    if (days === 0) return '오늘 마감';
+    return 'D-' + days;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* =========================================================
+     DATA
+     ========================================================= */
+  var CAM_PRESET = [
+    { name: '관리인건비', prev: 18000000, cur: 19800000 },
+    { name: '청소비', prev: 6000000, cur: 6300000 },
+    { name: '경비·방범비', prev: 4800000, cur: 4800000 },
+    { name: '시설유지·수선비', prev: 5500000, cur: 7700000 },
+    { name: '승강기·기계실 유지비', prev: 3600000, cur: 3780000 },
+    { name: '보험료', prev: 2400000, cur: 2640000 },
+    { name: '공과금(공용 전기·수도)', prev: 7200000, cur: 9000000 },
+    { name: '관리수수료', prev: 4200000, cur: 5460000 },
+    { name: '주차장 관리비', prev: 1800000, cur: 1800000 },
+    { name: '제세공과금', prev: 3000000, cur: 3060000 }
+  ];
+
+  function sampleProps() {
+    return [
+      { id: 'p1', name: '마포 상가 1층 101호', type: '상가', region: '서울 마포구', areaM2: 42.5, deposit: 30000000, rent: 1800000, cam: 220000, expiry: '2027-03-31', renew: '갱신 1회', noticeMonths: 3, interiorBook: 6000000 },
+      { id: 'p2', name: '분당 오피스 3층 302호', type: '오피스', region: '경기 성남시 분당구', areaM2: 68.0, deposit: 20000000, rent: 1300000, cam: 350000, expiry: '2027-08-31', renew: '갱신 1회', noticeMonths: 2, interiorBook: 4500000 },
+      { id: 'p3', name: '해운대 상가 B동 2층 201호', type: '상가', region: '부산 해운대구', areaM2: 55.0, deposit: 25000000, rent: 1500000, cam: 300000, expiry: '2027-01-31', renew: '갱신 1회', noticeMonths: 2, interiorBook: 3000000 },
+      { id: 'p4', name: '동성로 오피스 5층 501호', type: '오피스', region: '대구 중구', areaM2: 85.0, deposit: 50000000, rent: 3200000, cam: 600000, expiry: '2028-02-29', renew: '갱신 2회', noticeMonths: 6, interiorBook: 9000000 }
+    ];
+  }
+
+  function defaultState() {
+    return {
+      version: 1,
+      props: sampleProps(),
+      workflow: { 1: false, 2: false, 3: false, 4: false },
+      scenario: {
+        propId: 'p1', years: 3, growth: 3.5, vacancy: 3, shrink: 30, remMonths: 24,
+        renewFit: 2000000, shrinkCost: 1500000, moveCost: 5000000, restore: 4000000,
+        penalty: 3000000, moveRent: 1800000, moveCam: 220000
+      },
+      camSel: 'p1',
+      cam: {},
+      memo: { title: '임대차 포트폴리오 의사결정 메모', author: '', text: '' }
+    };
+  }
+
+  function normalizeProp(p, idx) {
+    var types = ['상가', '오피스', '물류·창고', '기타'];
+    var renews = ['갱신 1회', '갱신 2회', '갱신 없음', '협의'];
+    var ex = String(p.expiry || '');
+    if (!parseYMD(ex)) ex = '2027-12-31';
+    return {
+      id: String(p.id || ('p' + (idx + 1))),
+      name: String(p.name || '이름 없는 호실').slice(0, 80),
+      type: types.indexOf(p.type) >= 0 ? p.type : '상가',
+      region: String(p.region || '').slice(0, 60),
+      areaM2: Math.max(0, toNum(p.areaM2, 0)),
+      deposit: Math.max(0, toNum(p.deposit, 0)),
+      rent: Math.max(0, toNum(p.rent, 0)),
+      cam: Math.max(0, toNum(p.cam, 0)),
+      expiry: ex,
+      renew: renews.indexOf(p.renew) >= 0 ? p.renew : '갱신 1회',
+      noticeMonths: clamp(Math.round(toNum(p.noticeMonths, 3)), 0, 24),
+      interiorBook: Math.max(0, toNum(p.interiorBook, 0))
+    };
+  }
+
+  function loadState() {
+    var base = defaultState();
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      var obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object') return base;
+      if (Array.isArray(obj.props)) {
+        base.props = obj.props.filter(function (p) { return p && typeof p === 'object'; }).slice(0, 60).map(normalizeProp);
+      }
+      if (obj.workflow && typeof obj.workflow === 'object') {
+        [1, 2, 3, 4].forEach(function (n) { base.workflow[n] = !!obj.workflow[n]; });
+      }
+      if (obj.scenario && typeof obj.scenario === 'object') {
+        Object.keys(base.scenario).forEach(function (k) {
+          if (typeof obj.scenario[k] !== 'undefined') base.scenario[k] = obj.scenario[k];
+        });
+      }
+      if (typeof obj.camSel === 'string') base.camSel = obj.camSel;
+      if (obj.cam && typeof obj.cam === 'object') {
+        var camOut = {};
+        Object.keys(obj.cam).forEach(function (pid) {
+          var rec = obj.cam[pid];
+          if (!rec || typeof rec !== 'object') return;
+          var items = Array.isArray(rec.items) ? rec.items.filter(function (it) { return it && typeof it === 'object'; }).map(function (it) {
+            return { name: String(it.name || '').slice(0, 40), prev: Math.max(0, toNum(it.prev, 0)), cur: Math.max(0, toNum(it.cur, 0)) };
+          }) : [];
+          var checks = [false, false, false, false, false, false];
+          if (Array.isArray(rec.checks)) { for (var i = 0; i < 6; i++) checks[i] = !!rec.checks[i]; }
+          var cap = ['미확인', '있음', '없음'].indexOf(rec.cap) >= 0 ? rec.cap : '미확인';
+          camOut[pid] = { items: items, cap: cap, checks: checks };
+        });
+        base.cam = camOut;
+      }
+      if (obj.memo && typeof obj.memo === 'object') {
+        base.memo = {
+          title: String(obj.memo.title || '').slice(0, 80),
+          author: String(obj.memo.author || '').slice(0, 40),
+          text: String(obj.memo.text || '').slice(0, 2000)
+        };
+      }
+      return base;
+    } catch (e) {
+      return base;
+    }
+  }
+
+  var state = loadState();
+
+  function saveState() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function getProp(id) {
+    for (var i = 0; i < state.props.length; i++) {
+      if (state.props[i].id === id) return state.props[i];
+    }
+    return null;
+  }
+  function nextPropId() {
+    var max = 0;
+    state.props.forEach(function (p) {
+      var m = /^p(\d+)$/.exec(p.id);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    return 'p' + (max + 1);
+  }
+
+  function propInfo(p) {
+    var exD = parseYMD(p.expiry);
+    var t = todayStart();
+    var expiryDays = exD ? Math.round((exD - t) / 86400000) : null;
+    var noticeDate = null;
+    var noticeDays = null;
+    if (exD) {
+      noticeDate = subMonths(exD, Math.max(0, Math.round(toNum(p.noticeMonths, 0))));
+      noticeDays = Math.round((noticeDate - t) / 86400000);
+    }
+    return { expiryDate: exD, expiryDays: expiryDays, noticeDate: noticeDate, noticeDays: noticeDays };
+  }
+
+  function sortedByExpiry(props) {
+    return props.slice().sort(function (a, b) {
+      var da = propInfo(a).expiryDays;
+      var db = propInfo(b).expiryDays;
+      if (da === null) da = 1e9;
+      if (db === null) db = 1e9;
+      return da - db;
+    });
+  }
+
+  /* =========================================================
+     CAM
+     ========================================================= */
+  function defaultCamRec() {
+    return { items: [], cap: '미확인', checks: [false, false, false, false, false, false] };
+  }
+  function getCam(pid) {
+    var rec = state.cam[pid];
+    if (!rec) { rec = defaultCamRec(); state.cam[pid] = rec; }
+    if (!Array.isArray(rec.items)) rec.items = [];
+    if (!Array.isArray(rec.checks) || rec.checks.length !== 6) rec.checks = [false, false, false, false, false, false];
+    if (!rec.cap) rec.cap = '미확인';
+    return rec;
+  }
+  function camFlag(prev, cur) {
+    prev = Math.max(0, Number(prev) || 0);
+    cur = Math.max(0, Number(cur) || 0);
+    if (prev <= 0) {
+      if (cur > 0) return { rate: null, level: 'warn', label: '신규 항목 · 확인 필요', saving: cur };
+      return { rate: 0, level: 'ok', label: '–', saving: 0 };
+    }
+    var rate = (cur - prev) / prev * 100;
+    if (rate >= 30) return { rate: rate, level: 'high', label: '집중 감사', saving: Math.max(0, cur - prev) };
+    if (rate >= 15) return { rate: rate, level: 'warn', label: '확인 필요', saving: Math.max(0, cur - prev) };
+    if (rate <= -15) return { rate: rate, level: 'warn', label: '급감 · 배분 확인', saving: 0 };
+    return { rate: rate, level: 'ok', label: '정상 범위', saving: 0 };
+  }
+  function camDerived(rec) {
+    var prevSum = 0, curSum = 0, high = 0, warn = 0, savings = 0;
+    (rec.items || []).forEach(function (it) {
+      prevSum += Math.max(0, Number(it.prev) || 0);
+      curSum += Math.max(0, Number(it.cur) || 0);
+      var f = camFlag(it.prev, it.cur);
+      if (f.level === 'high') high++;
+      else if (f.level === 'warn') warn++;
+      savings += f.saving || 0;
+    });
+    var rate = null;
+    if (prevSum > 0) rate = (curSum - prevSum) / prevSum * 100;
+    else if (curSum > 0) rate = null;
+    else rate = 0;
+    return {
+      prevSum: prevSum, curSum: curSum, rate: rate, high: high, warn: warn,
+      abnormal: high + warn, savings: savings,
+      checksDone: (rec.checks || []).filter(Boolean).length
+    };
+  }
+  function flagBadgeHtml(d) {
+    if (d.level === 'high') return '<span class="badge b-danger">집중 감사</span>';
+    if (d.level === 'warn') return '<span class="badge b-warn">' + esc(d.label) + '</span>';
+    if (d.label === '–') return '<span class="badge b-navy">–</span>';
+    return '<span class="badge b-ok">정상 범위</span>';
+  }
+  function rateText(rate) {
+    if (rate === null || typeof rate === 'undefined' || isNaN(rate)) return '–';
+    return (rate > 0 ? '+' : '') + rate.toFixed(1) + '%';
+  }
+
+  /* =========================================================
+     SCENARIO ENGINE
+     ========================================================= */
+  function computeScenarios(p, a) {
+    var years = clamp(Math.round(toNum(a.years, 3)), 1, 7);
+    var months = years * 12;
+    var g = clamp(toNum(a.growth, 0), -50, 100) / 100;
+    var s = clamp(toNum(a.shrink, 0), 0, 90) / 100;
+    var vac = clamp(Math.round(toNum(a.vacancy, 0)), 0, months);
+    var rent = Math.max(0, toNum(p.rent, 0));
+    var cam = Math.max(0, toNum(p.cam, 0));
+    var book = Math.max(0, toNum(p.interiorBook, 0));
+    var renewFit = Math.max(0, toNum(a.renewFit, 0));
+    var shrinkCost = Math.max(0, toNum(a.shrinkCost, 0));
+    var moveCost = Math.max(0, toNum(a.moveCost, 0));
+    var restore = Math.max(0, toNum(a.restore, 0));
+    var penalty = Math.max(0, toNum(a.penalty, 0));
+    var moveRent = Math.max(0, toNum(a.moveRent, rent));
+    var moveCam = Math.max(0, toNum(a.moveCam, cam));
+    var remMonths = clamp(Math.round(toNum(a.remMonths, 0)), 0, 360);
+    function factor(t) { return Math.pow(1 + g, t); }
+
+    var m;
+    var renew = { rent: 0, cam: 0, vacancy: 0, fit: renewFit, oneTime: 0, bookLoss: 0 };
+    var shrink = { rent: 0, cam: 0, vacancy: s * (rent + cam) * vac, fit: shrinkCost, oneTime: 0, bookLoss: book * s };
+    var move = { rent: 0, cam: 0, vacancy: vac * (rent + cam), fit: moveCost, oneTime: restore, bookLoss: book };
+    var exit = { rent: 0, cam: 0, vacancy: 0, fit: 0, oneTime: penalty + restore, bookLoss: book };
+
+    for (m = 0; m < months; m++) {
+      renew.rent += rent * factor(Math.floor(m / 12) + 1);
+      renew.cam += cam;
+      shrink.rent += rent * (1 - s) * factor(Math.floor(m / 12) + 1);
+      shrink.cam += cam * (1 - s);
+    }
+    for (m = vac; m < months; m++) {
+      move.rent += moveRent * factor(Math.floor((m - vac) / 12));
+      move.cam += moveCam;
+    }
+
+    ['renew', 'shrink', 'move', 'exit'].forEach(function (k) {
+      var o = k === 'renew' ? renew : k === 'shrink' ? shrink : k === 'move' ? move : exit;
+      o.total = o.rent + o.cam + o.vacancy + o.fit + o.oneTime + o.bookLoss;
+    });
+
+    return {
+      renew: renew, shrink: shrink, move: move, exit: exit,
+      meta: {
+        years: years, months: months, g: g, s: s, vac: vac, remMonths: remMonths,
+        rent: rent, cam: cam, book: book, moveRent: moveRent, moveCam: moveCam,
+        amortYear: remMonths > 0 ? book / remMonths * 12 : 0
+      }
+    };
+  }
+
+  function bestScenarioKey(res) {
+    var keys = ['renew', 'shrink', 'move', 'exit'];
+    var best = keys[0];
+    keys.forEach(function (k) { if (res[k].total < res[best].total) best = k; });
+    return best;
+  }
+
+  /* =========================================================
+     WORKFLOW OUTPUTS
+     ========================================================= */
+  function wfOut1() {
+    var ps = state.props;
+    if (!ps.length) return '등록된 호실이 없습니다. ② 포트폴리오 등록에서 호실을 추가하거나 ‘＋ 예시 4건 불러오기’를 누르세요.';
+    var m2 = 0, rentS = 0, camS = 0;
+    ps.forEach(function (p) { m2 += toNum(p.areaM2, 0); rentS += toNum(p.rent, 0); camS += toNum(p.cam, 0); });
+    var top = ps.slice().sort(function (a, b) { return (b.rent + b.cam) - (a.rent + a.cam); })[0];
+    var share = rentS > 0 ? (top.rent / rentS * 100) : 0;
+    var sorted = sortedByExpiry(ps);
+    var order = sorted.map(function (p, i) { return (i + 1) + ') ' + p.name + ' (' + p.expiry + ')'; }).join(' ');
+    var soon = sorted.filter(function (p) { var ie = propInfo(p).expiryDays; return ie !== null && ie >= 0 && ie <= 365; }).length;
+    return [
+      '총 ' + ps.length + '개 호실 · 총면적 ' + m2.toFixed(1) + '㎡(' + (m2 / PYEONG).toFixed(1) + '평) · 월세 합계 ' + won(rentS) + ' · 월 관리비 합계 ' + won(camS),
+      '비중이 가장 큰 호실: ' + top.name + ' — 월세+관리비 ' + won(top.rent + top.cam) + ' (연간 ' + won((top.rent + top.cam) * 12) + ', 월세 비중 ' + share.toFixed(1) + '%)',
+      '만기 우선순위: ' + order,
+      '권장: 12개월 내 만기 ' + soon + '건은 ③ 시나리오 시뮬레이터에서 갱신·축소·이전·해지 3년 비용을 먼저 비교하세요.'
+    ].join('\n');
+  }
+
+  function wfOut2() {
+    var ps = state.props;
+    if (!ps.length) return '등록된 호실이 없습니다.';
+    var sorted = sortedByExpiry(ps);
+    var lines = ['만기 타임라인:'];
+    sorted.forEach(function (p, i) {
+      var inf = propInfo(p);
+      lines.push((i + 1) + ') ' + p.name + ' — ' + p.expiry + ' (' + ddayText(inf.expiryDays) + ') · 통지 ' + fmtYMD(inf.noticeDate) + ' (' + noticeText(inf.noticeDays) + ')');
+    });
+    var within = sorted.filter(function (p) {
+      var ie = propInfo(p).expiryDays;
+      return ie !== null && ie >= 0 && ie <= 365;
+    }).length;
+    var rentS = 0, camS = 0;
+    ps.forEach(function (p) { rentS += toNum(p.rent, 0); camS += toNum(p.cam, 0); });
+    var top = ps.slice().sort(function (a, b) { return b.rent - a.rent; })[0];
+    var share = rentS > 0 ? top.rent / rentS * 100 : 0;
+    lines.push('12개월 내 만기 ' + within + '건 / 전체 ' + ps.length + '건 (' + (ps.length ? Math.round(within / ps.length * 100) : 0) + '%)');
+    lines.push('집중도: 최대 호실(' + top.name + ')이 월세 합계의 ' + share.toFixed(1) + '% 차지');
+    lines.push('월 임대비용 합계 ' + won(rentS + camS) + ' — 3년 단순 합계 ' + won((rentS + camS) * 36) + '(인상·공실·관리비 변동 제외)');
+    return lines.join('\n');
+  }
+
+  function wfOut3() {
+    var ps = state.props;
+    if (!ps.length) return '등록된 호실이 없습니다.';
+    var sorted = sortedByExpiry(ps);
+    var lines = [];
+    var urgent = 0;
+    var caution = 0;
+    sorted.forEach(function (p) {
+      var inf = propInfo(p);
+      var tag = '[여유]';
+      if (inf.noticeDays !== null && inf.noticeDays <= 0) { tag = '[긴급]'; urgent++; }
+      else if ((inf.noticeDays !== null && inf.noticeDays <= 30) || (inf.expiryDays !== null && inf.expiryDays <= 90)) { tag = '[주의]'; caution++; }
+      lines.push(tag + ' ' + p.name + ' — 통지 기한 ' + fmtYMD(inf.noticeDate) + ' (' + noticeText(inf.noticeDays) + ') · 만기 ' + p.expiry + ' (' + ddayText(inf.expiryDays) + ') · ' + p.renew + ' · 통지 ' + p.noticeMonths + '개월 전');
+    });
+    lines.push('');
+    lines.push('다음 행동: ' + (urgent ? '통지 기한이 경과한 ' + urgent + '건은 오늘 바로 임대인에게 연락해 갱신 조건(인상률·공실·위약금)을 확인하고, ' : '') + '③ 시나리오 시뮬레이터로 3년 비용을 비교한 뒤 계약서에 정한 통지 방법(내용증명 등)으로 통지하세요.');
+    return lines.join('\n');
+  }
+
+  function wfOut4() {
+    var loaded = 0, abnormal = 0, high = 0, warn = 0, savings = 0;
+    var topItem = null;
+    state.props.forEach(function (p) {
+      var rec = state.cam[p.id];
+      if (!rec || !rec.items || !rec.items.length) return;
+      loaded++;
+      rec.items.forEach(function (it) {
+        var d = camFlag(it.prev, it.cur);
+        if (d.level === 'high') { high++; abnormal++; }
+        else if (d.level === 'warn') { warn++; abnormal++; }
+        savings += d.saving || 0;
+        if (d.level !== 'ok' && it.prev > 0 && (!topItem || (it.cur - it.prev) > topItem.diff)) {
+          topItem = { name: it.name, prev: it.prev, cur: it.cur, rate: d.rate, diff: it.cur - it.prev };
+        }
+      });
+    });
+    if (!loaded) return '아직 관리비 항목이 없습니다. ④ 관리비(CAM) 감사에서 호실을 고르고 ‘표준 예시 10개 항목 불러오기’로 시작하세요.';
+    var selProp = getProp(state.camSel);
+    var recSel = selProp ? getCam(selProp.id) : null;
+    var checksDone = recSel ? recSel.checks.filter(Boolean).length : 0;
+    var lines = [
+      '관리비 항목 등록 호실 ' + loaded + '곳 · 이상 항목 ' + abnormal + '개(집중 감사 ' + high + ' · 확인 필요 ' + warn + ')',
+      '절감 후보(전년 수준 초과분 합계): ' + won(savings) + ' — 실제 부당청구 확정이 아니라 확인 질문 대상입니다.'
+    ];
+    if (topItem) lines.push('최대 증가 항목: ' + topItem.name + ' ' + (topItem.rate !== null ? (topItem.rate >= 0 ? '+' : '') + topItem.rate.toFixed(1) + '% ' : '') + '(' + won(topItem.prev) + ' → ' + won(topItem.cur) + ')');
+    lines.push('계약서 대조 체크리스트: ' + checksDone + ' / 6 완료' + (recSel ? ' · 상한(CAP) 조항: ' + recSel.cap : ''));
+    lines.push('질문 예시: “' + (topItem ? topItem.name : '증가 항목') + ' 증가분의 산출 근거·세부 명세·영수증을 보내 주세요. 계약서상 배분 기준과 상한을 확인하고 싶습니다.”');
+    return lines.join('\n');
+  }
+
+  function getWorkflowOutputs() {
+    return { 1: wfOut1(), 2: wfOut2(), 3: wfOut3(), 4: wfOut4() };
+  }
+
+  /* =========================================================
+     MEMO / EXPORT BUILDERS
+     ========================================================= */
+  function buildMemoText() {
+    var now = new Date();
+    var stamp = fmtYMD(now) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    var L = [];
+    var title = String(state.memo.title || '').trim() || '임대차 포트폴리오 의사결정 메모';
+    L.push('===============================================');
+    L.push(' 임대차 프로 자문 — 의사결정 메모');
+    L.push('===============================================');
+    L.push('제목: ' + title);
+    if (String(state.memo.author || '').trim()) L.push('작성자: ' + state.memo.author.trim());
+    L.push('생성일시: ' + stamp);
+    L.push('');
+    L.push('■ 1. 포트폴리오 현황 (' + state.props.length + '개 호실)');
+    if (!state.props.length) L.push('  등록된 호실이 없습니다.');
+    state.props.forEach(function (p, i) {
+      var inf = propInfo(p);
+      L.push(' ' + (i + 1) + ') ' + p.name + ' · ' + p.type + ' · ' + (p.region || '지역 미입력'));
+      L.push('    면적 ' + toNum(p.areaM2, 0).toFixed(1) + '㎡(' + (toNum(p.areaM2, 0) / PYEONG).toFixed(1) + '평) · 보증금 ' + won(p.deposit) + ' · 월세 ' + won(p.rent) + ' · 월 관리비 ' + won(p.cam));
+      L.push('    만기 ' + p.expiry + ' (' + ddayText(inf.expiryDays) + ') · 통지 기한 ' + fmtYMD(inf.noticeDate) + ' (' + noticeText(inf.noticeDays) + ') · ' + p.renew + ' · 인테리어 잔여 장부가 ' + won(p.interiorBook));
+    });
+    L.push('');
+    L.push('■ 2. 4인 에이전트 워크플로 산출물');
+    var outs = getWorkflowOutputs();
+    var names = { 1: '전략가(Strategist)', 2: '포트폴리오 분석가(Portfolio Analyst)', 3: '갱신 이벤트 매니저(Lease Event Manager)', 4: '관리비(CAM) 감사관(CAM Auditor)' };
+    [1, 2, 3, 4].forEach(function (n) {
+      L.push(' [' + n + '] ' + names[n] + ' — ' + (state.workflow[n] ? '검토 완료' : '미검토'));
+      outs[n].split('\n').forEach(function (ln) { L.push('    ' + ln); });
+    });
+    L.push('');
+    var sp = getProp(state.scenario.propId);
+    L.push('■ 3. 시나리오 비교 (' + (sp ? sp.name : '호실 없음') + ')');
+    if (sp) {
+      var res = computeScenarios(sp, state.scenario);
+      L.push('  분석 기간 ' + res.meta.years + '년 · 연 인상률 ' + fmtNum1(res.meta.g * 100) + '% · 축소 ' + Math.round(res.meta.s * 100) + '% · 공실 ' + res.meta.vac + '개월');
+      var kl = [['renew', '갱신'], ['shrink', '축소'], ['move', '이전'], ['exit', '해지']];
+      var best = bestScenarioKey(res);
+      kl.forEach(function (k) {
+        var diff = res[k[0]].total - res.renew.total;
+        L.push('  - ' + k[1] + ': 3년 총비용 ' + won(res[k[0]].total) + (k[0] === 'renew' ? ' (기준선)' : ' (갱신 대비 ' + (diff <= 0 ? '-' + won(-diff) : '+' + won(diff)) + ')'));
+      });
+      L.push('  최저 비용 시나리오: ' + ({ renew: '갱신', shrink: '축소', move: '이전', exit: '해지' })[best] + ' — ' + won(res[best].total));
+      if (best === 'exit') L.push('  ※ 해지는 3년 유지비가 0으로 계산되며 대체 공간 비용·매출 손실은 포함되지 않았습니다.');
+    }
+    L.push('');
+    var cp = getProp(state.camSel);
+    L.push('■ 4. 관리비(CAM) 감사 요약 (' + (cp ? cp.name : '호실 없음') + ')');
+    if (cp) {
+      var rec = getCam(cp.id);
+      var der = camDerived(rec);
+      if (!rec.items.length) {
+        L.push('  관리비 항목이 없습니다.');
+      } else {
+        L.push('  전년도 합계 ' + won(der.prevSum) + ' → 당해 합계 ' + won(der.curSum) + ' (' + rateText(der.rate) + ')');
+        L.push('  이상 항목 ' + der.abnormal + '개 (집중 감사 ' + der.high + ' · 확인 필요 ' + der.warn + ') · 절감 후보 ' + won(der.savings));
+        rec.items.forEach(function (it) {
+          var d = camFlag(it.prev, it.cur);
+          if (d.level !== 'ok') L.push('   - ' + it.name + ': ' + won(it.prev) + ' → ' + won(it.cur) + ' (' + (d.rate === null ? '신규' : rateText(d.rate)) + ') [' + d.label + ']');
+        });
+        L.push('  ※ 절감 후보는 확인 질문 대상이며 부당청구 확정 금액이 아닙니다.');
+      }
+      L.push('  체크리스트 ' + rec.checks.filter(Boolean).length + ' / 6 완료 · 상한(CAP) 조항: ' + rec.cap);
+    }
+    L.push('');
+    L.push('■ 5. 의사결정 메모');
+    var memoBody = String(state.memo.text || '').trim();
+    L.push('  ' + (memoBody ? memoBody.split('\n').join('\n  ') : '(작성된 메모 없음 — ⑤ 의사결정 메모에서 자유롭게 입력하세요.)'));
+    L.push('');
+    L.push('■ 면책 안내');
+    L.push('  이 문서는 입력한 자료를 바탕으로 한 참고용 요약이며 법률·세무·회계·감정평가 자문이 아닙니다.');
+    L.push('  실제 갱신·해지·관리비 이의제기 전에는 계약서 원문과 공인중개사·변호사·세무사 등 전문가의 검토를 받으세요.');
+    return L.join('\n');
+  }
+
+  function buildReportHtml(title, bodyText) {
+    var d = new Date();
+    var stamp = fmtYMD(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    var css = [
+      '*{box-sizing:border-box}',
+      'body{margin:0;background:#FAF7F1;color:#17212E;font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.7}',
+      '.doc{max-width:860px;margin:28px auto;background:#fff;border:1px solid #E7E0D2;border-radius:16px;padding:34px 38px}',
+      '.kicker{font-size:11px;font-weight:800;letter-spacing:.16em;color:#9A7734}',
+      'h1{font-size:26px;line-height:1.3;color:#0F233D;margin:8px 0 6px;letter-spacing:-.02em}',
+      '.meta{font-size:12px;color:#5F6875;border-bottom:2px solid #D4B06B;padding-bottom:14px;margin:0 0 18px}',
+      'pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;line-height:1.8;margin:0}',
+      'footer{margin-top:22px;padding-top:12px;border-top:1px solid #E7E0D2;font-size:11.5px;color:#5F6875}',
+      '@media print{body{background:#fff}.doc{border:0;margin:0;padding:12mm;max-width:none}}'
+    ].join('\n');
+    return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(title) + ' — 임대차 프로 자문</title><style>' + css + '</style></head><body><article class="doc"><div class="kicker">임대차 프로 자문 · LeaseMaru AI</div><h1>' + esc(title) + '</h1><p class="meta">생성일시 ' + esc(stamp) + ' · 브라우저에서 생성된 참고용 문서</p><pre>' + esc(bodyText) + '</pre><footer>이 문서는 참고용 요약이며 법률·세무·회계 자문이 아닙니다. 계약 판단은 공인중개사·변호사 등 전문가의 검토를 받으세요.</footer></article></body></html>';
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function buildCsv() {
+    var rows = [];
+    rows.push(['구분', '호실', '유형', '지역', '면적(㎡)', '보증금(원)', '월세(원)', '월관리비(원)', '만기일', '만기 D-day', '통지기한', '통지 D-day', '갱신옵션', '인테리어 잔여 장부가(원)']);
+    state.props.forEach(function (p) {
+      var inf = propInfo(p);
+      rows.push(['포트폴리오', p.name, p.type, p.region, p.areaM2, p.deposit, p.rent, p.cam, p.expiry, ddayText(inf.expiryDays), fmtYMD(inf.noticeDate), ddayText(inf.noticeDays), p.renew, p.interiorBook]);
+    });
+    rows.push([]);
+    rows.push(['구분', '호실', '항목', '전년도(원)', '당해(원)', '증감률(%)', '판정']);
+    state.props.forEach(function (p) {
+      var rec = state.cam[p.id];
+      if (!rec || !rec.items) return;
+      rec.items.forEach(function (it) {
+        var f = camFlag(it.prev, it.cur);
+        rows.push(['관리비', p.name, it.name, it.prev, it.cur, f.rate === null ? '' : (Math.round(f.rate * 10) / 10), f.label]);
+      });
+    });
+    rows.push([]);
+    rows.push(['구분', '호실', '시나리오', '3년 총비용(원)', '갱신 대비 차이(원)']);
+    var sp = getProp(state.scenario.propId);
+    if (sp) {
+      var res = computeScenarios(sp, state.scenario);
+      [['renew', '갱신'], ['shrink', '축소'], ['move', '이전'], ['exit', '해지']].forEach(function (k) {
+        rows.push(['시나리오', sp.name, k[1], res[k[0]].total, res[k[0]].total - res.renew.total]);
+      });
+    }
+    return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+  }
+
+  function downloadFile(name, content, mime) {
+    try {
+      var blob = new Blob([content], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 1000);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function ymdStamp() {
+    var d = new Date();
+    return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
+
+  function copyMemo() {
+    var text = buildMemoText();
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    try {
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    try { if (ta.parentNode) ta.parentNode.removeChild(ta); } catch (e) {}
+    var fb = $('copyFallback');
+    if (ok) {
+      fb.hidden = true;
+      fb.value = '';
+      toast('요약을 복사했습니다. 메시지·문서에 붙여넣어 보세요.');
+    } else {
+      fb.hidden = false;
+      fb.value = text;
+      fb.focus();
+      fb.select();
+      toast('자동 복사가 막혀 아래 상자에 담았습니다. 직접 복사(Ctrl+C)해 주세요.');
+    }
+  }
+
+  /* =========================================================
+     RENDER — KPIs
+     ========================================================= */
+  function renderKpis() {
+    var ps = state.props;
+    var m2 = 0, monthlyRent = 0, expSoon = 0, noticeUrgent = 0;
+    ps.forEach(function (p) {
+      m2 += toNum(p.areaM2, 0);
+      monthlyRent += toNum(p.rent, 0);
+      var inf = propInfo(p);
+      if (inf.expiryDays !== null && inf.expiryDays >= 0 && inf.expiryDays <= 365) expSoon++;
+      if (inf.noticeDays !== null && inf.noticeDays <= 30) noticeUrgent++;
+    });
+    var camLoaded = 0, camSavings = 0;
+    ps.forEach(function (p) {
+      var rec = state.cam[p.id];
+      if (rec && rec.items && rec.items.length) {
+        camLoaded++;
+        camSavings += camDerived(rec).savings;
+      }
+    });
+    $('kpiCount').textContent = ps.length + '개';
+    $('kpiCountSub').textContent = '총면적 ' + m2.toFixed(1) + '㎡ · ' + (m2 / PYEONG).toFixed(1) + '평';
+    $('kpiRent').textContent = fmtShort(monthlyRent * 12);
+    $('kpiRentSub').textContent = '월세 합계 ' + won(monthlyRent);
+    $('kpiExp').textContent = expSoon + '건';
+    $('kpiExpSub').textContent = '통지 기한 임박·경과 ' + noticeUrgent + '건';
+    $('kpiCam').textContent = fmtShort(camSavings);
+    $('kpiCamSub').textContent = '관리비 항목 등록 ' + camLoaded + '개 호실';
+  }
+
+  /* =========================================================
+     RENDER — PORTFOLIO
+     ========================================================= */
+  function renderPortfolio() {
+    var list = $('propList');
+    var ps = state.props;
+    $('propCountChip').textContent = ps.length + '개';
+    if (!ps.length) {
+      list.innerHTML = '<div class="prop-empty">등록된 호실이 없습니다. 왼쪽에서 새 호실을 등록하거나 <strong>＋ 예시 4건 불러오기</strong>를 눌러 보세요.</div>';
+      return;
+    }
+    list.innerHTML = ps.map(function (p) {
+      var inf = propInfo(p);
+      var pyeong = toNum(p.areaM2, 0) / PYEONG;
+      var perPyeong = pyeong > 0 ? toNum(p.rent, 0) / pyeong : 0;
+      var annual = (toNum(p.rent, 0) + toNum(p.cam, 0)) * 12;
+      var exBadge;
+      if (inf.expiryDays !== null && inf.expiryDays < 0) exBadge = '<span class="badge b-danger">만기 경과 ' + Math.abs(inf.expiryDays) + '일</span>';
+      else if (inf.expiryDays !== null && inf.expiryDays <= 90) exBadge = '<span class="badge b-warn">만기 ' + ddayText(inf.expiryDays) + '</span>';
+      else exBadge = '<span class="badge b-ok">만기 ' + ddayText(inf.expiryDays) + '</span>';
+      var ntBadge;
+      if (inf.noticeDays !== null && inf.noticeDays < 0) ntBadge = '<span class="badge b-danger">' + noticeText(inf.noticeDays) + '</span>';
+      else if (inf.noticeDays !== null && inf.noticeDays <= 30) ntBadge = '<span class="badge b-warn">통지 D-' + inf.noticeDays + '</span>';
+      else ntBadge = '<span class="badge b-navy">통지 D-' + inf.noticeDays + '</span>';
+      return '<article class="prop-card" data-id="' + esc(p.id) + '">' +
+        '<div class="prop-head"><div><h3>' + esc(p.name) + '</h3><p class="prop-region">' + esc(p.type) + ' · ' + esc(p.region || '지역 미입력') + '</p></div>' + exBadge + '</div>' +
+        '<div class="prop-grid">' +
+          '<div><span>면적</span><b>' + toNum(p.areaM2, 0).toFixed(1) + '㎡ · ' + pyeong.toFixed(1) + '평</b></div>' +
+          '<div><span>보증금</span><b>' + fmtShort(p.deposit) + '</b></div>' +
+          '<div><span>월세</span><b>' + fmtShort(p.rent) + '</b></div>' +
+          '<div><span>월 관리비</span><b>' + fmtShort(p.cam) + '</b></div>' +
+          '<div><span>평당 월세</span><b>' + fmtShort(perPyeong) + '/평</b></div>' +
+          '<div><span>연간 비용 (월세+관리비)</span><b>' + fmtShort(annual) + '</b></div>' +
+          '<div><span>만기일</span><b>' + esc(p.expiry) + ' (' + ddayText(inf.expiryDays) + ')</b></div>' +
+          '<div><span>통지 기한</span><b>' + fmtYMD(inf.noticeDate) + ' ' + ntBadge + '</b></div>' +
+          '<div><span>갱신옵션</span><b>' + esc(p.renew) + ' · 통지 ' + p.noticeMonths + '개월 전</b></div>' +
+          '<div><span>인테리어 잔여 장부가</span><b>' + fmtShort(p.interiorBook) + '</b></div>' +
+        '</div>' +
+        '<div class="prop-actions">' +
+          '<button type="button" class="btn btn-soft btn-sm" data-edit="' + esc(p.id) + '">✎ 수정</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-del="' + esc(p.id) + '">삭제</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function fillPropSelects() {
+    var sc = $('scProp'), cp = $('camProp');
+    var opts = state.props.length
+      ? state.props.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + ' · ' + esc(p.type) + '</option>'; }).join('')
+      : '<option value="">등록된 호실 없음</option>';
+    sc.innerHTML = opts;
+    cp.innerHTML = opts;
+    if (!getProp(state.scenario.propId)) state.scenario.propId = state.props.length ? state.props[0].id : '';
+    if (!getProp(state.camSel)) state.camSel = state.props.length ? state.props[0].id : '';
+    sc.value = state.scenario.propId;
+    cp.value = state.camSel;
+  }
+
+  /* =========================================================
+     RENDER — WORKFLOW
+     ========================================================= */
+  function renderWorkflow() {
+    var outs = getWorkflowOutputs();
+    [1, 2, 3, 4].forEach(function (n) {
+      $('wfOut' + n).textContent = outs[n];
+      var card = document.querySelector('.wf-card[data-step="' + n + '"]');
+      var cb = document.querySelector('input[data-wfcheck="' + n + '"]');
+      var done = !!state.workflow[n];
+      if (cb) cb.checked = done;
+      if (card) card.classList.toggle('done', done);
+    });
+    var doneCount = [1, 2, 3, 4].filter(function (n) { return !!state.workflow[n]; }).length;
+    $('wfBar').style.width = (doneCount / 4 * 100) + '%';
+    $('wfProgress').textContent = doneCount + ' / 4 검토 완료';
+    $('wfProgressBar').setAttribute('aria-valuenow', String(doneCount));
+  }
+
+  /* =========================================================
+     RENDER — SCENARIO
+     ========================================================= */
+  function buildChartSvg(items, bestKey, years) {
+    var W = 400;
+    var top = 6;
+    var rh = 54;
+    var barH = 18;
+    var H = top + items.length * rh + 4;
+    var max = 1;
+    items.forEach(function (it) { if (it.value > max) max = it.value; });
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="scChartTitle" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block">';
+    svg += '<title id="scChartTitle">시나리오별 ' + years + '년 총비용 막대 차트</title>';
+    items.forEach(function (it, i) {
+      var y = top + i * rh;
+      var w = Math.max(3, Math.round((W - 4) * (it.value / max)));
+      var isBest = it.key === bestKey;
+      svg += '<text x="2" y="' + (y + 13) + '" font-size="12.5" font-weight="800" fill="#0F233D">' + esc(it.label) + (isBest ? ' ★ 최저' : '') + '</text>';
+      svg += '<text x="' + (W - 2) + '" y="' + (y + 13) + '" font-size="12" font-weight="800" text-anchor="end" fill="' + (isBest ? '#9A7734' : '#1C3A5C') + '">' + esc(fmtShort(it.value)) + '</text>';
+      svg += '<rect x="1" y="' + (y + 19) + '" width="' + (W - 2) + '" height="' + barH + '" rx="6" fill="#EFE8DA"/>';
+      svg += '<rect x="1" y="' + (y + 19) + '" width="' + w + '" height="' + barH + '" rx="6" fill="' + (isBest ? '#C9A45C' : '#1C3A5C') + '"/>';
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  function renderScenario() {
+    var p = getProp(state.scenario.propId);
+    var chartEl = $('scChart');
+    var tilesEl = $('scTiles');
+    var tableWrap = $('scTableWrap');
+    if (!p) {
+      $('scChartHead').textContent = '3년 총비용 비교';
+      chartEl.innerHTML = '<p class="hint">등록된 호실이 없습니다. ② 포트폴리오 등록에서 호실을 추가하세요.</p>';
+      tilesEl.innerHTML = '';
+      tableWrap.innerHTML = '';
+      $('scBestNote').textContent = '';
+      $('scAssumNote').textContent = '';
+      return;
+    }
+    var res = computeScenarios(p, state.scenario);
+    var keys = ['renew', 'shrink', 'move', 'exit'];
+    var labels = { renew: '갱신', shrink: '축소(' + Math.round(res.meta.s * 100) + '%)', move: '이전', exit: '해지' };
+    var bestKey = bestScenarioKey(res);
+    var items = keys.map(function (k) { return { key: k, label: labels[k], value: res[k].total }; });
+
+    $('scChartHead').textContent = p.name + ' · ' + res.meta.years + '년 총비용 비교';
+    chartEl.innerHTML = buildChartSvg(items, bestKey, res.meta.years);
+
+    tilesEl.innerHTML = keys.map(function (k) {
+      var t = res[k].total;
+      var diff = t - res.renew.total;
+      var desc;
+      if (k === 'renew') desc = '기준선 · 기존 인테리어 유지';
+      else if (diff === 0) desc = '갱신과 동일';
+      else if (diff < 0) desc = '갱신 대비 -' + fmtShort(-diff) + ' 절감';
+      else desc = '갱신 대비 +' + fmtShort(diff);
+      return '<div class="sc-tile' + (k === bestKey ? ' best' : '') + '" data-sc="' + k + '">' +
+        '<span class="sc-k">' + labels[k] + '</span><b class="sc-v">' + fmtShort(t) + '</b><span class="sc-d">' + desc + '</span></div>';
+    }).join('');
+
+    var bestNote = '최저 비용은 ' + labels[bestKey] + ' — ' + won(res[bestKey].total) + '입니다. ';
+    if (bestKey === 'exit') bestNote += '해지는 3년 유지비가 0으로 계산되므로 가장 낮게 나오는 것이 당연할 수 있어요. 대체 공간 비용·매출 손실·직원·고객 이전 비용은 포함되지 않았습니다.';
+    else if (bestKey === 'renew') bestNote += '갱신 조건(인상률·개선비)을 조정해 보며 축소·이전·해지와 다시 비교해 보세요.';
+    else bestNote += '단, 공실 기간·이전 비용·신규 조건을 바꾸면 순위가 달라질 수 있으니 위 가정을 조정해 확인하세요.';
+    $('scBestNote').textContent = bestNote;
+
+    var head = '<table class="comp-table"><thead><tr><th>구분</th><th>임대료</th><th>관리비</th><th>공실·이중</th><th>개선·공사비</th><th>이전·위약금·원상복구</th><th>장부가 손상</th><th>' + res.meta.years + '년 합계</th></tr></thead><tbody>';
+    var body = keys.map(function (k) {
+      var o = res[k];
+      return '<tr' + (k === bestKey ? ' class="best"' : '') + '><td>' + labels[k] + '</td><td>' + won(o.rent) + '</td><td>' + won(o.cam) + '</td><td>' + won(o.vacancy) + '</td><td>' + won(o.fit) + '</td><td>' + won(o.oneTime) + '</td><td>' + won(o.bookLoss) + '</td><td class="total">' + won(o.total) + '</td></tr>';
+    }).join('');
+    tableWrap.innerHTML = head + body + '</tbody></table>';
+
+    $('scAssumNote').textContent = '가정: ' + res.meta.years + '년(' + res.meta.months + '개월) · 연 인상률 ' + fmtNum1(res.meta.g * 100) + '% 복리 · 갱신 첫해 월세 = 현 월세×(1+인상률) · 축소 ' + Math.round(res.meta.s * 100) + '% · 공실 ' + res.meta.vac + '개월 · 관리비는 기간 중 변동 없음 · 보증금은 반환 전제로 비용 제외 · 인테리어 잔여 장부가 ' + won(res.meta.book) + (res.meta.remMonths > 0 ? '(잔여 상각 ' + res.meta.remMonths + '개월, 연 상각 참고 ' + won(res.meta.amortYear) + ')' : '(잔여 상각 개월 미입력)') + ' · 이전 시 신규 월세 ' + won(res.meta.moveRent) + '·관리비 ' + won(res.meta.moveCam) + '.';
+  }
+
+  /* =========================================================
+     RENDER — CAM
+     ========================================================= */
+  function renderCamTable(rec) {
+    var body = $('camBody');
+    body.innerHTML = rec.items.map(function (it, i) {
+      var d = camFlag(it.prev, it.cur);
+      return '<tr data-idx="' + i + '" class="flag-' + d.level + '">' +
+        '<td><input class="cam-name" type="text" data-field="name" maxlength="40" value="' + esc(it.name) + '" aria-label="항목명"></td>' +
+        '<td><input type="number" data-field="prev" min="0" step="1000" value="' + esc(it.prev) + '" aria-label="전년도 금액"></td>' +
+        '<td><input type="number" data-field="cur" min="0" step="1000" value="' + esc(it.cur) + '" aria-label="당해 금액"></td>' +
+        '<td class="cam-rate' + (d.rate > 0 ? ' up' : d.rate < 0 ? ' down' : '') + '">' + rateText(d.rate) + '</td>' +
+        '<td class="cam-flag">' + flagBadgeHtml(d) + '</td>' +
+        '<td><button type="button" class="row-del" data-camdel="' + i + '" aria-label="항목 삭제">삭제</button></td>' +
+      '</tr>';
+    }).join('');
+    $('camEmpty').hidden = rec.items.length > 0;
+  }
+
+  function renderCamSummary(rec) {
+    var der = camDerived(rec);
+    var rateCls = der.rate !== null && der.rate >= 15 ? ' alert' : (der.rate !== null && der.rate <= 0 && der.curSum > 0 ? ' good' : '');
+    var derRate = der.rate !== null && der.rate <= 0 ? '' : rateCls;
+    $('camSummary').innerHTML =
+      '<div class="cs-tile"><span>전년도 합계</span><b>' + won(der.prevSum) + '</b></div>' +
+      '<div class="cs-tile"><span>당해 합계</span><b>' + won(der.curSum) + '</b></div>' +
+      '<div class="cs-tile' + derRate + '"><span>증감률</span><b>' + rateText(der.rate) + '</b></div>' +
+      '<div class="cs-tile' + (der.abnormal > 0 ? ' alert' : ' good') + '"><span>이상 항목</span><b>' + der.abnormal + '개</b></div>' +
+      '<div class="cs-tile' + (der.savings > 0 ? ' alert' : '') + '"><span>절감 후보 (전년 초과분)</span><b>' + won(der.savings) + '</b></div>';
+  }
+
+  function renderCamChecks(rec) {
+    var boxes = $$('#camCheckList input[data-camchk]');
+    boxes.forEach(function (cb) {
+      var i = parseInt(cb.getAttribute('data-camchk'), 10);
+      cb.checked = !!rec.checks[i];
+      var label = cb.parentNode;
+      if (label && label.classList) label.classList.toggle('checked', !!rec.checks[i]);
+    });
+    $('camCap').value = rec.cap || '미확인';
+    $('camCheckChip').textContent = rec.checks.filter(Boolean).length + ' / 6';
+  }
+
+  function renderCam() {
+    var p = getProp(state.camSel);
+    if (!p) {
+      $('camBody').innerHTML = '';
+      $('camSummary').innerHTML = '';
+      $('camEmpty').hidden = false;
+      $('camEmpty').textContent = '등록된 호실이 없습니다. ② 포트폴리오 등록에서 호실을 먼저 추가하세요.';
+      $('camCheckChip').textContent = '0 / 6';
+      return;
+    }
+    $('camEmpty').textContent = '아직 관리비 항목이 없습니다. 위의 표준 예시 10개 항목 불러오기로 시작하거나 아래에서 항목을 직접 추가하세요.';
+    var rec = getCam(p.id);
+    renderCamTable(rec);
+    renderCamSummary(rec);
+    renderCamChecks(rec);
+  }
+
+  /* =========================================================
+     RENDER — MEMO
+     ========================================================= */
+  function renderMemo() {
+    $('memoPreview').textContent = buildMemoText();
+  }
+
+  function updateSecondary() {
+    renderKpis();
+    renderWorkflow();
+    renderMemo();
+  }
+
+  function renderAll() {
+    renderKpis();
+    renderPortfolio();
+    fillPropSelects();
+    renderWorkflow();
+    renderScenario();
+    renderCam();
+    renderMemo();
+  }
+
+  /* =========================================================
+     PORTFOLIO FORM
+     ========================================================= */
+  function showPropErr(msg) {
+    var el = $('propErr');
+    if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+  function defaultPropForm() {
+    $('pfId').value = '';
+    $('pfName').value = '';
+    $('pfType').value = '상가';
+    $('pfRegion').value = '';
+    $('pfArea').value = '40';
+    $('pfDeposit').value = '30000000';
+    $('pfRent').value = '1800000';
+    $('pfCam').value = '220000';
+    $('pfExpiry').value = '2027-03-31';
+    $('pfRenew').value = '갱신 1회';
+    $('pfNotice').value = '3';
+    $('pfInterior').value = '5000000';
+    $('propFormTitle').textContent = '새 호실 등록';
+    $('btnSaveProp').textContent = '＋ 호실 저장';
+    $('btnCancelEdit').hidden = true;
+    showPropErr('');
+  }
+  function fillPropForm(p) {
+    $('pfId').value = p.id;
+    $('pfName').value = p.name;
+    $('pfType').value = p.type;
+    $('pfRegion').value = p.region;
+    $('pfArea').value = p.areaM2;
+    $('pfDeposit').value = p.deposit;
+    $('pfRent').value = p.rent;
+    $('pfCam').value = p.cam;
+    $('pfExpiry').value = p.expiry;
+    $('pfRenew').value = p.renew;
+    $('pfNotice').value = p.noticeMonths;
+    $('pfInterior').value = p.interiorBook;
+    $('propFormTitle').textContent = '호실 수정 — ' + p.name;
+    $('btnSaveProp').textContent = '✎ 수정 저장';
+    $('btnCancelEdit').hidden = false;
+    showPropErr('');
+  }
+
+  function bindPortfolio() {
+    $('propForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('pfName').value.trim();
+      var expiry = $('pfExpiry').value;
+      var area = toNum($('pfArea').value, 0);
+      var errs = [];
+      if (!name) errs.push('호실·상가 이름을 입력하세요.');
+      if (!parseYMD(expiry)) errs.push('만기일을 YYYY-MM-DD 형식으로 입력하세요.');
+      if (!(area > 0)) errs.push('면적(㎡)은 0보다 커야 합니다.');
+      if (errs.length) { showPropErr(errs.join(' ')); return; }
+      var editId = $('pfId').value;
+      var data = normalizeProp({
+        id: editId || nextPropId(),
+        name: name,
+        type: $('pfType').value,
+        region: $('pfRegion').value.trim(),
+        areaM2: area,
+        deposit: toNum($('pfDeposit').value, 0),
+        rent: toNum($('pfRent').value, 0),
+        cam: toNum($('pfCam').value, 0),
+        expiry: expiry,
+        renew: $('pfRenew').value,
+        noticeMonths: toNum($('pfNotice').value, 3),
+        interiorBook: toNum($('pfInterior').value, 0)
+      }, 0);
+      if (editId && getProp(editId)) {
+        var arr = state.props;
+        for (var i = 0; i < arr.length; i++) { if (arr[i].id === editId) { arr[i] = data; break; } }
+        toast('호실 정보를 수정했습니다.');
+      } else {
+        state.props.push(data);
+        toast('호실을 저장했습니다. (' + data.name + ')');
+      }
+      saveState();
+      defaultPropForm();
+      renderAll();
+    });
+
+    $('btnCancelEdit').addEventListener('click', function () {
+      defaultPropForm();
+    });
+
+    $('btnSeed').addEventListener('click', function () {
+      var samples = sampleProps();
+      var added = 0;
+      samples.forEach(function (sp) {
+        if (!getProp(sp.id)) { state.props.push(sp); added++; }
+      });
+      if (added > 0) {
+        saveState();
+        renderAll();
+        toast('예시 ' + added + '건을 추가했습니다.');
+      } else {
+        toast('예시 4건이 이미 모두 등록되어 있습니다.');
+      }
+    });
+
+    $('propList').addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var editId = t.getAttribute('data-edit');
+      var delId = t.getAttribute('data-del');
+      if (editId) {
+        var p = getProp(editId);
+        if (p) {
+          fillPropForm(p);
+          try { $('propForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+          $('pfName').focus();
+        }
+        return;
+      }
+      if (delId) {
+        var target = getProp(delId);
+        state.props = state.props.filter(function (x) { return x.id !== delId; });
+        if (state.scenario.propId === delId) state.scenario.propId = state.props.length ? state.props[0].id : '';
+        if (state.camSel === delId) state.camSel = state.props.length ? state.props[0].id : '';
+        saveState();
+        renderAll();
+        toast('호실을 삭제했습니다.' + (target ? ' (' + target.name + ')' : ''));
+      }
+    });
+  }
+
+  /* =========================================================
+     SCENARIO BINDINGS
+     ========================================================= */
+  var SC_FIELDS = [
+    ['scYears', 'years'], ['scGrowth', 'growth'], ['scVacancy', 'vacancy'], ['scShrink', 'shrink'],
+    ['scRemMonths', 'remMonths'], ['scRenewFit', 'renewFit'], ['scShrinkCost', 'shrinkCost'],
+    ['scMoveCost', 'moveCost'], ['scRestore', 'restore'], ['scPenalty', 'penalty'],
+    ['scMoveRent', 'moveRent'], ['scMoveCam', 'moveCam']
+  ];
+
+  function initScenarioInputs() {
+    SC_FIELDS.forEach(function (pair) {
+      var el = $(pair[0]);
+      if (el && typeof state.scenario[pair[1]] !== 'undefined') el.value = state.scenario[pair[1]];
+    });
+  }
+
+  function bindScenario() {
+    SC_FIELDS.forEach(function (pair) {
+      var el = $(pair[0]);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        var v = el.value;
+        state.scenario[pair[1]] = (v === '') ? '' : Number(v);
+        saveState();
+        renderScenario();
+        updateSecondary();
+      });
+    });
+    $('scProp').addEventListener('change', function () {
+      var pid = $('scProp').value;
+      state.scenario.propId = pid;
+      var p = getProp(pid);
+      if (p) {
+        state.scenario.moveRent = p.rent;
+        state.scenario.moveCam = p.cam;
+        $('scMoveRent').value = p.rent;
+        $('scMoveCam').value = p.cam;
+      }
+      saveState();
+      renderScenario();
+      updateSecondary();
+    });
+  }
+
+  /* =========================================================
+     CAM BINDINGS
+     ========================================================= */
+  function bindCam() {
+    $('camProp').addEventListener('change', function () {
+      state.camSel = $('camProp').value;
+      saveState();
+      renderCam();
+      updateSecondary();
+    });
+
+    $('camPreset').addEventListener('click', function () {
+      var p = getProp(state.camSel);
+      if (!p) { toast('먼저 호실을 등록하세요.'); return; }
+      var rec = getCam(p.id);
+      rec.items = CAM_PRESET.map(function (it) { return { name: it.name, prev: it.prev, cur: it.cur }; });
+      saveState();
+      renderCam();
+      updateSecondary();
+      toast('표준 예시 10개 항목을 불러왔습니다. 실제 명세 숫자로 바꿔 보세요.');
+    });
+
+    $('camClear').addEventListener('click', function () {
+      var p = getProp(state.camSel);
+      if (!p) return;
+      var rec = getCam(p.id);
+      rec.items = [];
+      saveState();
+      renderCam();
+      updateSecondary();
+      toast('관리비 항목을 비웠습니다.');
+    });
+
+    $('camBody').addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var field = t.getAttribute('data-field');
+      if (!field) return;
+      var tr = t.closest ? t.closest('tr') : null;
+      if (!tr) return;
+      var idx = parseInt(tr.getAttribute('data-idx'), 10);
+      var p = getProp(state.camSel);
+      if (!p) return;
+      var rec = getCam(p.id);
+      if (!rec.items[idx]) return;
+      if (field === 'name') rec.items[idx].name = t.value.slice(0, 40);
+      else rec.items[idx][field] = Math.max(0, toNum(t.value, 0));
+      var d = camFlag(rec.items[idx].prev, rec.items[idx].cur);
+      tr.className = 'flag-' + d.level;
+      var rateTd = tr.querySelector('.cam-rate');
+      if (rateTd) {
+        rateTd.className = 'cam-rate' + (d.rate > 0 ? ' up' : d.rate < 0 ? ' down' : '');
+        rateTd.textContent = rateText(d.rate);
+      }
+      var flagTd = tr.querySelector('.cam-flag');
+      if (flagTd) flagTd.innerHTML = flagBadgeHtml(d);
+      saveState();
+      renderCamSummary(rec);
+      updateSecondary();
+    });
+
+    $('camBody').addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var del = t.getAttribute('data-camdel');
+      if (del === null) return;
+      var idx = parseInt(del, 10);
+      var p = getProp(state.camSel);
+      if (!p) return;
+      var rec = getCam(p.id);
+      rec.items.splice(idx, 1);
+      saveState();
+      renderCam();
+      updateSecondary();
+    });
+
+    $('camAddForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = getProp(state.camSel);
+      if (!p) { toast('먼저 호실을 등록하세요.'); return; }
+      var name = $('camAddName').value.trim();
+      if (!name) { toast('항목명을 입력하세요.'); $('camAddName').focus(); return; }
+      var rec = getCam(p.id);
+      rec.items.push({ name: name.slice(0, 40), prev: Math.max(0, toNum($('camAddPrev').value, 0)), cur: Math.max(0, toNum($('camAddCur').value, 0)) });
+      $('camAddName').value = '';
+      $('camAddPrev').value = '';
+      $('camAddCur').value = '';
+      saveState();
+      renderCam();
+      updateSecondary();
+      toast('항목을 추가했습니다. (' + name + ')');
+    });
+
+    $('camCap').addEventListener('change', function () {
+      var p = getProp(state.camSel);
+      if (!p) return;
+      var rec = getCam(p.id);
+      rec.cap = $('camCap').value;
+      saveState();
+      updateSecondary();
+    });
+
+    $('camCheckList').addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var idx = t.getAttribute('data-camchk');
+      if (idx === null) return;
+      var p = getProp(state.camSel);
+      if (!p) return;
+      var rec = getCam(p.id);
+      rec.checks[parseInt(idx, 10)] = !!t.checked;
+      var label = t.parentNode;
+      if (label && label.classList) label.classList.toggle('checked', !!t.checked);
+      $('camCheckChip').textContent = rec.checks.filter(Boolean).length + ' / 6';
+      saveState();
+      updateSecondary();
+    });
+  }
+
+  /* =========================================================
+     WORKFLOW / MEMO / EXPORT BINDINGS
+     ========================================================= */
+  function bindWorkflowAndExport() {
+    $$('input[data-wfcheck]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var n = parseInt(cb.getAttribute('data-wfcheck'), 10);
+        state.workflow[n] = !!cb.checked;
+        saveState();
+        renderWorkflow();
+        renderMemo();
+        if (cb.checked) toast('에이전트 ' + n + '단계를 검토 완료로 표시했습니다.');
+      });
+    });
+    $$('[data-wfrefresh]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        renderWorkflow();
+        renderMemo();
+        toast('산출물을 갱신했습니다.');
+      });
+    });
+    $('btnRefreshAll').addEventListener('click', function () {
+      renderAll();
+      toast('전체 산출물을 갱신했습니다.');
+    });
+
+    $('memoTitle').addEventListener('input', function () { state.memo.title = $('memoTitle').value.slice(0, 80); saveState(); renderMemo(); });
+    $('memoAuthor').addEventListener('input', function () { state.memo.author = $('memoAuthor').value.slice(0, 40); saveState(); renderMemo(); });
+    $('memoText').addEventListener('input', function () { state.memo.text = $('memoText').value.slice(0, 2000); saveState(); renderMemo(); });
+
+    $('btnHtml').addEventListener('click', function () {
+      var title = String(state.memo.title || '').trim() || '임대차 포트폴리오 의사결정 메모';
+      var ok = downloadFile('임대차프로자문_의사결정메모_' + ymdStamp() + '.html', buildReportHtml(title, buildMemoText()), 'text/html;charset=utf-8');
+      toast(ok ? 'HTML 의사결정 메모를 저장했습니다.' : '다운로드를 시작하지 못했습니다.');
+    });
+    $('btnTxt').addEventListener('click', function () {
+      var ok = downloadFile('임대차프로자문_의사결정메모_' + ymdStamp() + '.txt', buildMemoText(), 'text/plain;charset=utf-8');
+      toast(ok ? 'TXT 의사결정 메모를 저장했습니다.' : '다운로드를 시작하지 못했습니다.');
+    });
+    $('btnCsv').addEventListener('click', function () {
+      var ok = downloadFile('임대차프로자문_포트폴리오_' + ymdStamp() + '.csv', '\uFEFF' + buildCsv(), 'text/csv;charset=utf-8');
+      toast(ok ? 'CSV(UTF-8 BOM)를 저장했습니다.' : '다운로드를 시작하지 못했습니다.');
+    });
+    $('btnPrint').addEventListener('click', function () {
+      renderMemo();
+      toast('인쇄 창을 엽니다. A4·세로를 권장합니다.');
+      setTimeout(function () { try { window.print(); } catch (e) {} }, 120);
+    });
+    $('btnCopy').addEventListener('click', copyMemo);
+  }
+
+  /* =========================================================
+     GUIDE BOX
+     ========================================================= */
+  function setupGuide() {
+    var box = $('pgGuideBox');
+    var btn = $('pgGuideToggle');
+    if (!box || !btn) return;
+    function applyGuide(collapsed) {
+      if (collapsed) {
+        box.classList.add('pgg-collapsed');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '사용법 보기';
+      } else {
+        box.classList.remove('pgg-collapsed');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = '접기';
+      }
+    }
+    var saved = null;
+    try { saved = window.localStorage.getItem(GUIDE_KEY); } catch (e) {}
+    applyGuide(saved === '0');
+    btn.addEventListener('click', function () {
+      var next = !box.classList.contains('pgg-collapsed');
+      applyGuide(next);
+      try { window.localStorage.setItem(GUIDE_KEY, next ? '0' : '1'); } catch (e) {}
+    });
+  }
+
+  /* =========================================================
+     BENCHMARK TABS
+     ========================================================= */
+  function setupTabs() {
+    var tabs = $$('.bench-tab');
+    if (!tabs.length) return;
+    function activate(name, focus) {
+      var panelId = 'bench' + name.charAt(0).toUpperCase() + name.slice(1);
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-bench') === name;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) { try { t.focus(); } catch (e) {} }
+      });
+      $$('.bench-panel').forEach(function (pnl) {
+        pnl.hidden = (pnl.id !== panelId);
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { activate(t.getAttribute('data-bench'), false); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var ni = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+          activate(tabs[ni].getAttribute('data-bench'), true);
+        }
+      });
+    });
+  }
+
+  /* =========================================================
+     INSTALL (PWA)
+     ========================================================= */
+  var deferredPrompt = null;
+  function openInstallModal() {
+    var m = $('installModal');
+    if (!m) return;
+    m.hidden = false;
+    m.classList.add('open');
+    try { $('installClose').focus(); } catch (e) {}
+  }
+  function closeInstallModal() {
+    var m = $('installModal');
+    if (!m) return;
+    m.classList.remove('open');
+    m.hidden = true;
+  }
+  function runInstall() {
+    if (!deferredPrompt) { openInstallModal(); return; }
+    var ev = deferredPrompt;
+    deferredPrompt = null;
+    var nowBtn = $('btnInstallNow');
+    if (nowBtn) nowBtn.hidden = true;
+    try {
+      ev['prompt']();
+      if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+        ev.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') toast('앱 설치를 시작했습니다. 홈 화면에서 열어 보세요.');
+          else toast('설치를 취소했습니다. 언제든 📲 앱 설치로 다시 시도할 수 있어요.');
+        })['catch'](function () {});
+      }
+    } catch (e) {
+      openInstallModal();
+      return;
+    }
+    closeInstallModal();
+  }
+  function setupInstall() {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      var b = $('btnInstallNow');
+      if (b) b.hidden = false;
+    });
+    $('btnInstall').addEventListener('click', function () {
+      if (deferredPrompt) runInstall();
+      else openInstallModal();
+    });
+    $('btnInstallNow').addEventListener('click', runInstall);
+    $('installClose').addEventListener('click', closeInstallModal);
+    $('installClose2').addEventListener('click', closeInstallModal);
+    $('installModal').addEventListener('click', function (e) { if (e.target === $('installModal')) closeInstallModal(); });
+    document.addEventListener('keydown', function (e) {
+      var m = $('installModal');
+      if (e.key === 'Escape' && m && m.classList.contains('open')) closeInstallModal();
+    });
+    window.addEventListener('appinstalled', function () {
+      toast('앱이 설치되었습니다. 홈 화면에서 여세요.');
+    });
+  }
+
+  /* =========================================================
+     SERVICE WORKER
+     ========================================================= */
+  function setupSw() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        } catch (e) {}
+      });
+    }
+  }
+
+  /* =========================================================
+     INIT
+     ========================================================= */
+  function prefillFromState() {
+    $('memoTitle').value = state.memo.title || '';
+    $('memoAuthor').value = state.memo.author || '';
+    $('memoText').value = state.memo.text || '';
+    initScenarioInputs();
+  }
+
+  function init() {
+    prefillFromState();
+    bindPortfolio();
+    bindScenario();
+    bindCam();
+    bindWorkflowAndExport();
+    setupGuide();
+    setupTabs();
+    setupInstall();
+    setupSw();
+    renderAll();
+  }
+
+  window.__leasepro = {
+    version: '1.0.0',
+    storageKey: STORAGE_KEY,
+    guideKey: GUIDE_KEY,
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    computeScenarios: function (pid, overrides) {
+      var p = getProp(pid || state.scenario.propId);
+      if (!p) return null;
+      var a = {};
+      Object.keys(state.scenario).forEach(function (k) { a[k] = state.scenario[k]; });
+      if (overrides) Object.keys(overrides).forEach(function (k) { a[k] = overrides[k]; });
+      return computeScenarios(p, a);
+    },
+    getWorkflowOutputs: getWorkflowOutputs,
+    buildMemoText: buildMemoText,
+    buildCsv: buildCsv,
+    camFlag: camFlag,
+    camDerived: camDerived,
+    propInfo: propInfo,
+    reloadFromStorage: function () { state = loadState(); renderAll(); }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
