@@ -2236,9 +2236,10 @@ var CJ_DATA = {
     renderStarList();
     updateResumePreview();
   }
-  function starField(field, label, val, full, placeholder) {
-    return '<div class="form-row' + (full ? ' full' : '') + '"><label>' + esc(label) + '</label>' +
-      '<textarea class="textarea" data-star-field="' + field + '" placeholder="' + esc(placeholder || '') + '" style="min-height:62px;">' + esc(val || '') + '</textarea></div>';
+  function starField(field, label, val, full, placeholder, idx) {
+    var fid = 'star-' + idx + '-' + field;
+    return '<div class="form-row' + (full ? ' full' : '') + '"><label for="' + fid + '">' + esc(label) + '</label>' +
+      '<textarea class="textarea" id="' + fid + '" data-star-field="' + field + '" placeholder="' + esc(placeholder || '') + '" style="min-height:62px;">' + esc(val || '') + '</textarea></div>';
   }
   function renderStarList() {
     var host = $('#starList');
@@ -2249,12 +2250,12 @@ var CJ_DATA = {
         '<div class="si-head"><b>경험 ' + (i + 1) + '</b>' +
         (stars.length > 1 ? '<button type="button" class="btn btn-sm" data-star-remove="' + i + '">삭제</button>' : '') + '</div>' +
         '<div class="star-grid">' +
-        '<div class="form-row"><label>역할 · 기간</label><input class="input" data-star-field="role" type="text" maxlength="60" placeholder="예: 카페 아르바이트 · 1년" value="' + esc(st.role || '') + '"></div>' +
-        '<div class="form-row"><label>직무 연관 키워드</label><input class="input" data-star-field="period" type="text" maxlength="60" placeholder="예: 고객응대, 재고정리" value="' + esc(st.period || '') + '"></div>' +
-        starField('s', 'S · 상황 (Situation)', st.s, true, '예: 주말 손님이 몰리는 시간대에 신입 2명과 함께 근무') +
-        starField('t', 'T · 과제 (Task)', st.t, true, '예: 대기 시간을 줄이고 실수를 없애야 했어요') +
-        starField('a', 'A · 행동 (Action)', st.a, true, '예: 주문 순서표를 만들어 두고, 재고를 개장 전에 점검했어요') +
-        starField('r', 'R · 결과 (Result)', st.r, true, '예: 대기 시간이 줄고, 정산 오류가 한 달 2건에서 0건이 되었어요') +
+        '<div class="form-row"><label for="star-' + i + '-role">역할 · 기간</label><input class="input" id="star-' + i + '-role" data-star-field="role" type="text" maxlength="60" placeholder="예: 카페 아르바이트 · 1년" value="' + esc(st.role || '') + '"></div>' +
+        '<div class="form-row"><label for="star-' + i + '-period">직무 연관 키워드</label><input class="input" id="star-' + i + '-period" data-star-field="period" type="text" maxlength="60" placeholder="예: 고객응대, 재고정리" value="' + esc(st.period || '') + '"></div>' +
+        starField('s', 'S · 상황 (Situation)', st.s, true, '예: 주말 손님이 몰리는 시간대에 신입 2명과 함께 근무', i) +
+        starField('t', 'T · 과제 (Task)', st.t, true, '예: 대기 시간을 줄이고 실수를 없애야 했어요', i) +
+        starField('a', 'A · 행동 (Action)', st.a, true, '예: 주문 순서표를 만들어 두고, 재고를 개장 전에 점검했어요', i) +
+        starField('r', 'R · 결과 (Result)', st.r, true, '예: 대기 시간이 줄고, 정산 오류가 한 달 2건에서 0건이 되었어요', i) +
         '</div></div>';
     }).join('');
     var cnt = $('#starCount');
