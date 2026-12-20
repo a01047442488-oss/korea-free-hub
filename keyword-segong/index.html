@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>키워드세공 — 네이버·구글 가성비 키워드·해시태그 발굴</title>
+<meta name="description" content="키워드세공: 대표 키워드 하나를 넣으면 지역·상황·의도·계절로 다듬은 가성비 변형 키워드 30~50개 이상과 네이버 블로그·스마트스토어·인스타그램 해시태그·롱테일 제목 아이디어를 바로 만들어 주는 무료 키워드 세공 도구. 초기 무료 오픈·로그인 없음.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0F2540">
+<meta property="og:title" content="키워드세공 — 비싼 대표 키워드, 보석처럼 다듬어 가성비로 쓰세요">
+<meta property="og:description" content="대표 키워드 하나로 변형 키워드 30~50개 이상·태그·해시태그·롱테일 제목 자동 조합. 초기 무료 오픈.">
+<meta property="og:type" content="website">
+<style>
+/* 키워드세공 — 밝은 럭셔리 에디토리얼(순백·웜 아이보리·연하늘 틴트 + 딥 네이비 + 샴페인 골드) */
+:root {
+  --navy: #0F2540;
+  --navy-2: #1C3A5E;
+  --navy-3: #2B527D;
+  --gold: #B89352;
+  --gold-2: #9A7A3E;
+  --gold-3: #E9DCC4;
+  --gold-bg: #F7F1E6;
+  --tint: #F2F6FB;
+  --tint-2: #E8F0F9;
+  --ivory: #FAF9F6;
+  --white: #FFFFFF;
+  --ink: #1B2A3A;
+  --muted: #5F7083;
+  --line: #E4EAF1;
+  --line-2: #D8E1EA;
+  --green: #1E7A54;
+  --green-bg: #E7F3EC;
+  --amber: #93610C;
+  --amber-bg: #FBF2DC;
+  --red: #A9453A;
+  --red-bg: #F8E7E3;
+  --shadow-xs: 0 1px 2px rgba(15, 37, 64, .05);
+  --shadow-sm: 0 1px 2px rgba(15, 37, 64, .04), 0 8px 22px rgba(15, 37, 64, .05);
+  --shadow: 0 2px 4px rgba(15, 37, 64, .04), 0 16px 40px rgba(15, 37, 64, .08);
+  --shadow-lg: 0 2px 6px rgba(15, 37, 64, .05), 0 28px 64px rgba(15, 37, 64, .12);
+  --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Segoe UI", sans-serif;
+  --radius: 24px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(233, 220, 196, .32) 0%, rgba(233, 220, 196, 0) 62%),
+    radial-gradient(1000px 520px at 92% -6%, rgba(210, 228, 246, .55) 0%, rgba(210, 228, 246, 0) 60%),
+    var(--white);
+  font-size: 16px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: var(--navy-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+h1, h2, h3, h4 { line-height: 1.28; letter-spacing: -0.03em; margin: 0; color: var(--navy); }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+img, svg { display: block; }
+::selection { background: rgba(184, 147, 82, .25); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- 초기 무료 오픈 배너 ---------- */
+.free-banner { background: var(--navy); color: #fff; font-size: 13px; letter-spacing: .005em; }
+.free-banner-inner {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  min-height: 48px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; text-align: center;
+}
+.free-pill {
+  background: var(--gold); color: #fff; font-weight: 800; font-size: 11.5px;
+  padding: 4px 13px; border-radius: 999px; letter-spacing: .08em; white-space: nowrap;
+}
+.free-banner p { color: rgba(255,255,255,.9); }
+.free-banner p strong { color: var(--gold-3); font-weight: 800; }
+.free-link { color: var(--gold-3); font-weight: 700; border-bottom: 1px solid rgba(233,220,196,.55); white-space: nowrap; }
+.free-link:hover { text-decoration: none; border-bottom-color: var(--gold-3); }
+
+/* ---------- 헤더 ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
+.brand:hover { text-decoration: none; }
+.brand-mark { display: inline-flex; flex: 0 0 auto; filter: drop-shadow(0 8px 16px rgba(15, 37, 64, .22)); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.brand-text strong { font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; white-space: nowrap; }
+.brand-text small { font-size: 9.5px; color: var(--gold-2); letter-spacing: .1em; font-weight: 700; white-space: nowrap; }
+.header-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 600; color: var(--navy-2); }
+.header-links a { color: var(--navy-2); padding-bottom: 2px; border-bottom: 1px solid transparent; white-space: nowrap; }
+.header-links a:hover { color: var(--navy); border-bottom-color: var(--gold); text-decoration: none; }
+.nav-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px;
+  padding: 0 6px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-2);
+  font-size: 11px; font-weight: 800; vertical-align: 1px; border: 1px solid rgba(184,147,82,.28);
+}
+.header-cta {
+  border: 1px solid var(--gold) !important; color: var(--navy) !important; padding: 8px 18px !important;
+  border-radius: 999px; font-weight: 700; transition: all .18s ease;
+}
+.header-cta:hover { background: var(--gold-bg); border-bottom-color: var(--gold) !important; }
+
+/* ---------- 히어로 ---------- */
+.hero { padding: 72px 0 34px; position: relative; overflow: hidden; }
+.hero-inner { position: relative; z-index: 1; text-align: center; max-width: 920px; margin: 0 auto; }
+.eyebrow {
+  font-size: 11.5px; font-weight: 800; color: var(--gold-2); letter-spacing: .16em; margin-bottom: 14px; text-transform: uppercase;
+}
+.eyebrow.small { font-size: 11px; margin-bottom: 6px; letter-spacing: .14em; }
+.hero .eyebrow::before, .hero .eyebrow::after {
+  content: ""; display: inline-block; width: 26px; height: 1px; background: var(--gold); vertical-align: 4px; margin: 0 12px; opacity: .7;
+}
+.hero h1 { font-size: clamp(32px, 5.2vw, 58px); font-weight: 800; color: var(--navy); letter-spacing: -0.04em; line-height: 1.2; }
+.hl {
+  position: relative; white-space: nowrap;
+  background: linear-gradient(transparent 70%, rgba(184, 147, 82, .32) 70%);
+  padding: 0 3px;
+}
+.hero-offer {
+  display: inline-block; margin-top: 22px; font-size: 14px; color: var(--navy-2); font-weight: 600;
+  background: var(--ivory); border: 1px solid #EEE6D8; padding: 9px 20px; border-radius: 999px;
+  box-shadow: var(--shadow-xs);
+}
+.hero-offer strong { color: var(--gold-2); font-weight: 800; }
+.hero-sub { margin: 16px auto 0; color: var(--muted); font-size: 16.5px; max-width: 680px; }
+.hero-sub strong { color: var(--navy-2); font-weight: 800; }
+
+/* ---------- 세공기 카드 ---------- */
+.segong-card {
+  max-width: 960px; margin: 30px auto 0; text-align: left;
+  background: #fff; border: 1px solid var(--line); border-radius: 28px;
+  box-shadow: var(--shadow-lg); padding: 24px 24px 20px;
+}
+.segong-card.shake { animation: shake .32s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.segong-main {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--line-2); border-radius: 22px; padding: 8px 8px 8px 20px;
+  background: #fff; transition: border-color .18s ease, box-shadow .18s ease;
+}
+.segong-main:focus-within { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(184, 147, 82, .14); }
+.segong-gem { flex: 0 0 auto; display: inline-flex; color: var(--gold); }
+.segong-main input {
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+  font-family: inherit; font-size: 17px; font-weight: 600; color: var(--ink); padding: 11px 6px;
+}
+.segong-main input::placeholder { color: #9AA9B8; font-weight: 500; }
+.seg-btn {
+  flex: 0 0 auto; border: 0; background: var(--navy); color: #fff;
+  font-weight: 800; font-size: 15px; letter-spacing: -0.01em; padding: 15px 26px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(15, 37, 64, .22);
+  transition: transform .16s ease, background .16s ease;
+}
+.seg-btn:hover { background: var(--navy-2); transform: translateY(-1px); }
+.seg-btn:active { transform: translateY(0); }
+.seg-btn .spark { color: var(--gold-3); margin-left: 4px; }
+.segong-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.opt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.opt-label { font-size: 11px; font-weight: 800; color: var(--gold-2); letter-spacing: .04em; padding-left: 4px; }
+.opt-label em { font-style: normal; font-weight: 600; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
+.opt input {
+  width: 100%; min-width: 0; font-family: inherit; font-size: 13.5px; color: var(--ink);
+  background: var(--ivory); border: 1px solid var(--line); border-radius: 13px; padding: 10px 13px; outline: none;
+  transition: border-color .16s ease, background .16s ease;
+}
+.opt input::placeholder { color: #9AA9B8; }
+.opt input:focus { border-color: var(--gold); background: #fff; }
+.preset-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.preset-label { font-size: 11.5px; color: var(--gold-2); font-weight: 800; letter-spacing: .08em; margin-right: 4px; white-space: nowrap; }
+.preset-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--navy-2); font-size: 13px; font-weight: 700;
+  padding: 8px 15px; border-radius: 999px; transition: all .16s ease; display: inline-flex; align-items: center; gap: 6px;
+}
+.preset-btn .pg { color: var(--gold); font-size: 11px; }
+.preset-btn:hover { border-color: var(--gold); background: var(--ivory); transform: translateY(-1px); }
+.preset-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.preset-btn.active .pg { color: var(--gold-3); }
+.preset-note {
+  margin-top: 12px; font-size: 12px; color: var(--navy-2); background: var(--gold-bg);
+  border: 1px solid #EADFC9; border-radius: 13px; padding: 10px 14px; line-height: 1.6;
+}
+.preset-note strong { color: var(--gold-2); }
+
+.trust-badges {
+  list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px;
+  margin: 24px auto 0; padding: 14px 18px; max-width: 900px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.trust-badges li { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #51647A; }
+.tb-gem { width: 6px; height: 6px; transform: rotate(45deg); background: var(--gold); display: inline-block; border-radius: 1px; flex: 0 0 auto; }
+.hero-note { margin-top: 14px; font-size: 12px; color: var(--muted); max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.65; }
+.hero-note strong { color: var(--navy-2); }
+
+/* ---------- 공통 버튼 ---------- */
+.btn-primary, .btn-soft, .btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 999px; font-weight: 700; font-size: 13.5px; padding: 11px 20px; border: 1px solid transparent;
+  transition: all .16s ease; white-space: nowrap;
+}
+.btn-primary { background: var(--navy); color: #fff; box-shadow: 0 8px 18px rgba(15,37,64,.18); }
+.btn-primary:hover { background: var(--navy-2); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .42; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-soft { background: var(--gold-bg); color: var(--gold-2); border-color: rgba(184,147,82,.35); }
+.btn-soft:hover { background: var(--gold-3); }
+.btn-soft:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ghost { background: #fff; color: var(--navy-2); border-color: var(--line-2); }
+.btn-ghost:hover { border-color: var(--gold); background: var(--ivory); }
+.btn-ghost:disabled { opacity: .45; cursor: not-allowed; }
+.btn-soft.small, .btn-ghost.small { padding: 7px 13px; font-size: 12.5px; }
+.btn-ghost.danger { color: var(--red); border-color: #EBCBC4; }
+.btn-ghost.danger:hover { background: var(--red-bg); border-color: var(--red); }
+.btn-ghost.armed { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* ---------- 섹션 공통 ---------- */
+.section { padding: 78px 0; scroll-margin-top: 78px; }
+.section-ivory { background: var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-tint { background: var(--tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-head { margin-bottom: 28px; }
+.section-head.center { text-align: center; max-width: 740px; margin-left: auto; margin-right: auto; }
+.section-head.row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.section-head.row > div { min-width: 0; }
+.section-head h2 { font-size: clamp(25px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.035em; }
+.section-sub { margin-top: 10px; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+.section-sub strong { color: var(--navy-2); }
+
+.disc-chip {
+  font-size: 11.5px; color: var(--muted); background: #fff; border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 15px; box-shadow: var(--shadow-xs); line-height: 1.5; max-width: 100%;
+}
+.disc-chip strong { color: var(--gold-2); }
+.disc-note {
+  margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.75;
+  background: rgba(255, 255, 255, .7); border: 1px dashed var(--line-2); border-radius: 14px; padding: 12px 16px;
+}
+.disc-note strong { color: var(--navy-2); }
+
+/* ---------- 결과 플레이스홀더 ---------- */
+.result-placeholder {
+  max-width: 900px; margin: 0 auto; border: 1px dashed var(--line-2); background: rgba(255, 255, 255, .75);
+  border-radius: var(--radius); padding: 28px 24px; text-align: center; color: var(--muted); font-size: 13.5px;
+  display: flex; align-items: center; justify-content: center; gap: 10px; line-height: 1.7;
+}
+.rp-icon { font-size: 20px; color: var(--gold); flex: 0 0 auto; }
+.result-placeholder strong { color: var(--navy-2); }
+.result-meta { margin-top: 8px; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.6; }
+
+/* ---------- Before → After ---------- */
+.ba-card {
+  display: grid; grid-template-columns: 1fr 52px 1.12fr; align-items: stretch; gap: 8px;
+}
+.ba-panel {
+  border-radius: 24px; padding: 24px 26px; display: flex; flex-direction: column; gap: 9px; min-width: 0;
+}
+.ba-panel.before {
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-xs);
+}
+.ba-panel.after {
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 70%);
+  border: 1.5px solid rgba(184, 147, 82, .65);
+  box-shadow: 0 2px 4px rgba(184,147,82,.06), 0 18px 44px rgba(184, 147, 82, .13);
+  position: relative;
+}
+.ba-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ba-kicker { font-size: 10.5px; font-weight: 800; color: var(--gold-2); letter-spacing: .14em; }
+.ba-panel.before .ba-kicker { color: var(--muted); }
+.ba-kw { font-size: clamp(22px, 2.5vw, 30px); font-weight: 800; color: var(--navy); letter-spacing: -0.035em; line-height: 1.3; overflow-wrap: anywhere; }
+.ba-panel.before .ba-kw { color: var(--navy-3); }
+.ba-sub { font-size: 12px; font-weight: 700; color: var(--muted); }
+.ba-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.ba-score-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.ba-score { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; color: var(--navy-3); line-height: 1; font-variant-numeric: tabular-nums; }
+.ba-panel.after .ba-score { color: var(--gold-2); }
+.ba-score-row .bar { flex: 1; min-width: 70px; height: 8px; background: #E9EEF4; border-radius: 999px; overflow: hidden; }
+.ba-score-row .bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8EA0B3, #B7C4D1); }
+.ba-score-row .bar.gold > i { background: linear-gradient(90deg, var(--navy-2), var(--gold)); }
+.ba-score-label { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ba-desc { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+.ba-missing { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 8px; }
+.ba-missing span { font-size: 10.5px; font-weight: 700; color: #8A9AAB; background: #F4F6F9; border: 1px dashed var(--line-2); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.ba-others { margin-top: 6px; padding-top: 10px; border-top: 1px dashed #E7D9BE; }
+.ba-others-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--gold-2); letter-spacing: .08em; margin-bottom: 6px; }
+.after-chip { font-size: 12px; padding: 6px 12px; }
+.after-chip em { font-style: normal; font-weight: 800; color: var(--gold-2); margin-left: 3px; font-size: 11px; }
+.ba-arrow { display: flex; align-items: center; justify-content: center; color: var(--gold); }
+.ba-arrow-badge {
+  width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1px solid rgba(184,147,82,.5);
+  display: inline-flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);
+}
+.rec-badge {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800;
+  background: var(--navy); color: var(--gold-3); padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+}
+.rec-badge.small { font-size: 10.5px; padding: 3px 9px; }
+
+/* ---------- 필터 · 카드 ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  border: 1px solid var(--line); background: #fff; color: var(--navy-2); font-size: 12.5px; font-weight: 700;
+  padding: 7px 14px; border-radius: 999px; transition: all .16s ease; display: inline-flex; align-items: center; gap: 5px;
+  max-width: 100%; text-align: left;
+}
+.chip b { font-size: 11px; font-weight: 800; color: var(--gold-2); font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--gold); background: var(--ivory); transform: translateY(-1px); }
+.chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.chip.active b { color: var(--gold-3); }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.filter-chips { flex: 1 1 auto; }
+.toolbar-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.toolbar-right select {
+  font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--navy-2); background: #fff;
+  border: 1px solid var(--line-2); border-radius: 999px; padding: 8px 14px; outline: none; max-width: 100%;
+}
+.toolbar-right select:focus { border-color: var(--gold); }
+
+.sel-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 14px; padding: 11px 16px; background: #fff; border: 1px solid var(--line); border-radius: 15px;
+}
+.sel-info { font-size: 12.5px; color: var(--navy-2); font-weight: 700; }
+.sel-info strong { color: var(--gold-2); font-size: 15px; font-weight: 800; }
+.sel-hint { color: var(--muted); font-weight: 500; }
+.sel-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.kw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.kw-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 12px;
+  box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;
+}
+.kw-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--line-2); }
+.kw-card.selected {
+  border-color: rgba(184, 147, 82, .7);
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
+  box-shadow: 0 0 0 2px rgba(184, 147, 82, .12), var(--shadow-sm);
+}
+.kw-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.kw-select {
+  flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 8px;
+  background: none; border: 0; padding: 0; text-align: left; color: inherit;
+}
+.kw-check {
+  flex: 0 0 auto; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%;
+  border: 1px solid var(--line-2); background: #fff; color: #98A7B7;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; line-height: 1;
+  transition: all .15s ease;
+}
+.kw-card.selected .kw-check { background: var(--navy); border-color: var(--navy); color: #fff; }
+.kw-text { font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.025em; line-height: 1.42; overflow-wrap: anywhere; }
+.star-btn {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-2); background: #fff;
+  font-size: 16px; line-height: 1; color: #A7B5C4; display: inline-flex; align-items: center; justify-content: center;
+  transition: all .16s ease;
+}
+.star-btn:hover { border-color: var(--gold); color: var(--gold-2); background: var(--gold-bg); }
+.star-btn.active { color: var(--gold-2); background: var(--gold-bg); border-color: var(--gold); }
+.kw-meta { display: flex; flex-wrap: wrap; gap: 5px; padding-left: 28px; }
+.type-pill {
+  display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; padding: 3px 9px;
+  border-radius: 999px; white-space: nowrap; border: 1px solid transparent; line-height: 1.4;
+}
+.type-pill.region { background: var(--tint-2); color: var(--navy-3); border-color: #D7E4F3; }
+.type-pill.situation { background: var(--gold-bg); color: var(--gold-2); border-color: #EADFC9; }
+.type-pill.intent { background: var(--green-bg); color: var(--green); border-color: #CDE6D7; }
+.type-pill.season { background: #FBEFE3; color: #A8642A; border-color: #F0DCC4; }
+.ac-pill {
+  display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; padding: 3px 9px;
+  border-radius: 999px; white-space: nowrap; background: var(--navy); color: var(--gold-3); line-height: 1.4;
+}
+.kw-score-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-left: 28px; margin-top: auto; }
+.kw-score { display: inline-flex; align-items: baseline; gap: 3px; }
+.kw-score strong { font-size: 18px; font-weight: 800; color: var(--gold-2); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.kw-score span { font-size: 10px; color: var(--muted); font-weight: 700; }
+.kw-score-row .bar { flex: 1; min-width: 42px; height: 6px; background: #EDF1F6; border-radius: 999px; overflow: hidden; }
+.kw-score-row .bar > i { display: block; height: 100%; border-radius: 999px; }
+.kw-score-row .bar > i.high { background: linear-gradient(90deg, #1E7A54, #5FA988); }
+.kw-score-row .bar > i.mid { background: linear-gradient(90deg, #B89352, #D9BE8A); }
+.kw-score-row .bar > i.low { background: linear-gradient(90deg, #8EA0B3, #B7C4D1); }
+.rel { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; line-height: 1.5; }
+.rel.high { background: var(--green-bg); color: var(--green); }
+.rel.mid { background: var(--amber-bg); color: var(--amber); }
+.rel.low { background: #EEF2F6; color: #61778C; }
+.grid-empty { margin-top: 18px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* ---------- 태그 조합기 ---------- */
+.tag-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow);
+  padding: 26px 28px 24px;
+}
+.tag-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag-tab {
+  border: 1px solid var(--line); background: #fff; color: var(--navy-2); font-size: 12.5px; font-weight: 700;
+  padding: 9px 15px; border-radius: 999px; transition: all .16s ease;
+}
+.tag-tab:hover { border-color: var(--gold); background: var(--ivory); }
+.tag-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 8px 18px rgba(15,37,64,.16); }
+.tag-count {
+  font-size: 12px; font-weight: 800; color: var(--gold-2); background: var(--gold-bg);
+  border: 1px solid rgba(184,147,82,.32); padding: 6px 13px; border-radius: 999px; white-space: nowrap;
+}
+.tag-desc { margin-top: 14px; font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.6; }
+.tag-output {
+  display: block; width: 100%; margin-top: 10px; min-height: 148px; resize: vertical;
+  font-family: var(--font); font-size: 14px; line-height: 1.75; color: var(--ink);
+  background: var(--ivory); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px;
+  outline: none; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+}
+.tag-output:focus { border-color: var(--gold); background: #fff; }
+.tag-output::placeholder { color: #94A4B4; }
+.tag-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.tag-tip { font-size: 11.5px; color: var(--muted); line-height: 1.5; flex: 1 1 220px; }
+.copy-fallback {
+  margin-top: 12px; font-size: 12.5px; color: var(--amber); background: var(--amber-bg);
+  border: 1px solid #EFDFB8; border-radius: 13px; padding: 10px 14px; line-height: 1.6;
+}
+.copy-fallback strong { color: #7A4F07; }
+
+/* ---------- 보관함 ---------- */
+.lib-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.quota-chip {
+  background: #fff; border: 1px solid rgba(184,147,82,.35); color: var(--gold-2);
+  font-weight: 800; font-size: 12px; padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+}
+.lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.lib-card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 22px 22px 20px; box-shadow: var(--shadow-sm); min-width: 0; }
+.lib-h { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lib-h span { color: var(--gold-2); font-size: 11.5px; background: var(--gold-bg); border: 1px solid #EADFC9; padding: 1px 9px; border-radius: 999px; }
+.saved-kw-list { display: flex; flex-direction: column; }
+.saved-kw { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.saved-kw:last-child { border-bottom: 0; }
+.saved-kw-main { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.saved-kw-text { font-size: 14.5px; font-weight: 800; color: var(--navy); overflow-wrap: anywhere; line-height: 1.45; }
+.saved-kw-meta { font-size: 11px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+.sk-del {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gold);
+  background: var(--gold-bg); color: var(--gold-2); font-size: 15px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; transition: all .16s ease;
+}
+.sk-del:hover { background: var(--gold-3); }
+.saved-set { border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; background: var(--ivory); margin-bottom: 10px; }
+.saved-set:last-child { margin-bottom: 0; }
+.saved-set-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.saved-set-head > div:first-child { min-width: 0; }
+.saved-set-title { display: block; font-size: 14px; font-weight: 800; color: var(--navy); overflow-wrap: anywhere; line-height: 1.45; }
+.saved-set-meta { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+.saved-set-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.saved-set-details { margin-top: 10px; }
+.saved-set-details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--navy-2); padding: 2px 0; }
+.ss-label { margin-top: 10px; font-size: 10.5px; font-weight: 800; color: var(--gold-2); letter-spacing: .04em; }
+.ss-text { font-size: 12px; color: var(--ink); overflow-wrap: anywhere; line-height: 1.65; margin-top: 2px; }
+.ss-titles { margin: 3px 0 0 17px; font-size: 12px; color: var(--ink); line-height: 1.65; }
+.lib-empty { font-size: 12.5px; color: var(--muted); padding: 8px 0 2px; line-height: 1.65; }
+
+/* ---------- 세공 기준 ---------- */
+.method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.method-card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 26px 28px; box-shadow: var(--shadow-sm); min-width: 0; }
+.method-card h3 { font-size: 17px; font-weight: 800; }
+.formula {
+  margin-top: 12px; background: var(--ivory); border: 1px solid #EEE6D8; border-radius: 14px;
+  padding: 12px 14px; font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.65;
+}
+.method-list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.method-list li { position: relative; padding-left: 16px; font-size: 13px; color: var(--ink); line-height: 1.65; }
+.method-list li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.method-list strong { color: var(--navy-2); }
+.legend { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.legend-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.method-disclaimer { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.75; }
+.method-disclaimer strong { color: var(--navy-2); }
+
+/* ---------- 오픈 안내 ---------- */
+.open-card {
+  background: linear-gradient(135deg, #0F2540 0%, #16345A 55%, #1C3A5E 100%);
+  color: #fff; border-radius: 30px; padding: 46px 46px 40px; max-width: 920px; margin: 0 auto;
+  box-shadow: 0 24px 60px rgba(15, 37, 64, .25); position: relative; overflow: hidden; text-align: center;
+}
+.open-card::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 147, 82, .28) 0%, rgba(184, 147, 82, 0) 68%); pointer-events: none;
+}
+.open-card > * { position: relative; z-index: 1; }
+.eyebrow.light { color: var(--gold-3); }
+.eyebrow.light::before, .eyebrow.light::after {
+  content: ""; display: inline-block; width: 26px; height: 1px; background: var(--gold); vertical-align: 4px; margin: 0 12px; opacity: .8;
+}
+.open-card h2 { color: #fff; font-size: clamp(25px, 3.2vw, 36px); font-weight: 800; }
+.open-desc { color: rgba(255,255,255,.86); font-size: 14.5px; max-width: 660px; margin: 14px auto 0; line-height: 1.78; }
+.open-desc strong { color: var(--gold-3); }
+.open-feats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 24px auto 0; max-width: 760px; text-align: left; }
+.open-feats li {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(233,220,196,.25); border-radius: 14px;
+  padding: 12px 14px; font-size: 12.5px; color: rgba(255,255,255,.93); display: flex; gap: 8px; line-height: 1.55;
+}
+.open-feats li::before { content: "✦"; color: var(--gold-3); flex: 0 0 auto; }
+.open-note { margin-top: 22px; font-size: 12px; color: var(--gold-3); font-weight: 700; }
+
+/* ---------- 푸터 ---------- */
+.site-footer { border-top: 1px solid var(--line); background: var(--ivory); padding: 30px 0 34px; }
+.footer-inner { display: flex; flex-direction: column; gap: 8px; }
+.footer-brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.footer-brand strong { font-size: 16px; font-weight: 800; color: var(--navy); }
+.footer-brand span { font-size: 12px; color: var(--gold-2); font-weight: 700; }
+.footer-note { font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 900px; }
+.footer-note strong { color: var(--navy-2); }
+.footer-copy { font-size: 11.5px; color: #8A9AAB; font-weight: 600; margin-top: 4px; }
+
+/* ---------- 토스트 · 복사 도우미 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px);
+  background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .22s ease;
+  z-index: 100; max-width: calc(100vw - 32px); text-align: center; box-shadow: 0 12px 30px rgba(15,37,64,.28);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+#copyHelper { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1000px) {
+  .kw-grid { grid-template-columns: repeat(2, 1fr); }
+  .header-links { gap: 16px; font-size: 13px; }
+}
+@media (max-width: 860px) {
+  .header-links { display: none; }
+  .section { padding: 60px 0; }
+  .hero { padding: 48px 0 26px; }
+  .ba-card { grid-template-columns: 1fr; gap: 8px; }
+  .ba-arrow { padding: 2px 0; }
+  .ba-arrow-badge { transform: rotate(90deg); width: 34px; height: 34px; }
+  .lib-grid, .method-grid { grid-template-columns: 1fr; }
+  .tag-card { padding: 20px 18px; border-radius: 24px; }
+  .open-card { padding: 34px 22px 30px; border-radius: 26px; }
+  .open-feats { grid-template-columns: 1fr; }
+  .method-card { padding: 22px 20px; }
+}
+@media (max-width: 760px) {
+  .segong-opts { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 18px; }
+  .site-header .wrap { padding: 0 18px; }
+  .header-inner { min-height: 64px; }
+  .brand-text strong { font-size: 18px; }
+  .brand-text small { font-size: 8.5px; letter-spacing: .06em; }
+  .brand-mark svg { width: 34px; height: 34px; }
+  .hero h1 { font-size: clamp(29px, 8.6vw, 40px); }
+  .hero-sub { font-size: 14.5px; }
+  .hero-offer { font-size: 12.5px; padding: 8px 14px; margin-top: 16px; line-height: 1.5; }
+  .segong-card { padding: 14px 14px 14px; border-radius: 24px; margin-top: 22px; }
+  .segong-main { flex-wrap: wrap; padding: 10px 10px 12px 14px; border-radius: 20px; row-gap: 8px; }
+  .segong-gem svg { width: 20px; height: 20px; }
+  .segong-main input { flex: 1 1 calc(100% - 36px); font-size: 15.5px; padding: 8px 2px; }
+  .seg-btn { width: 100%; padding: 13px 18px; font-size: 14.5px; }
+  .preset-row { gap: 6px; }
+  .preset-btn { font-size: 12.5px; padding: 7px 12px; }
+  .trust-badges { gap: 8px 14px; padding: 12px 4px; }
+  .trust-badges li { font-size: 11px; }
+  .hero-note { font-size: 11.5px; }
+  .section-head { margin-bottom: 20px; }
+  .disc-chip { border-radius: 14px; padding: 8px 12px; font-size: 11px; }
+  .ba-panel { padding: 18px 16px; border-radius: 20px; }
+  .ba-kw { font-size: 22px; }
+  .kw-grid { grid-template-columns: 1fr; gap: 10px; }
+  .kw-meta, .kw-score-row { padding-left: 0; }
+  .sel-bar { padding: 10px 12px; }
+  .tag-tab { font-size: 12px; padding: 8px 12px; }
+  .tag-output { font-size: 13.5px; padding: 13px 14px; min-height: 132px; }
+  .tag-actions .btn-primary, .tag-actions .btn-soft { flex: 1 1 auto; }
+  .tag-tip { flex-basis: 100%; }
+  .lib-card { padding: 18px 16px; border-radius: 20px; }
+  .saved-set { padding: 12px 12px; }
+  .site-footer { padding: 24px 0 28px; }
+}
+
+/* ---------- 인쇄(PDF 미리보기) ---------- */
+@media print {
+  html { scroll-behavior: auto; }
+  body { background: #fff; }
+  .site-header { position: static; }
+  .free-banner, .site-header, .hero, .section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toast, #copyHelper, .tag-tip, .copy-fallback, .star-btn, .sel-actions, .lib-actions .btn-ghost { display: none !important; }
+  .section { padding: 26px 0; }
+  .hero { padding: 26px 0 18px; }
+  .segong-card, .ba-panel, .tag-card, .lib-card, .method-card, .open-card { box-shadow: none; }
+  .kw-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kw-card { break-inside: avoid; box-shadow: none; }
+  .saved-set, .method-card, .ba-panel { break-inside: avoid; }
+  .tag-output { min-height: 0; resize: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="free-banner" role="status">
+  <div class="wrap free-banner-inner">
+    <span class="free-pill">초기 무료 오픈</span>
+    <p>지금은 로그인·결제 없이 <strong>모든 기능을 무료로</strong> 쓸 수 있습니다. 곧 통합/개별 서비스로 확장 예정.</p>
+    <a href="#open" class="free-link">오픈 안내 보기 →</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="키워드세공 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="21" fill="#0F2540"/>
+          <circle cx="22" cy="22" r="18.2" stroke="#B89352" stroke-width=".8" opacity=".55"/>
+          <path d="M13.5 17.2h17l4.4 6.2L22 35.6 9.1 23.4l4.4-6.2Z" fill="#FAF9F6"/>
+          <path d="M13.5 17.2h17l1.5 6.2H12l1.5-6.2Z" fill="#EFE2C9"/>
+          <path d="M22 17.2h8.5l4.4 6.2H22v-6.2Z" fill="#D9BE8A"/>
+          <path d="M22 17.2h-8.5L12 23.4h10v-6.2Z" fill="#F5EBD9"/>
+          <path d="M22 17.2 27.4 23.4 22 35.6 16.6 23.4 22 17.2Z" fill="#FFFFFF"/>
+          <path d="M13.5 17.2 9.1 23.4h6.9l-2.5-6.2ZM30.5 17.2l4.4 6.2h-6.9l2.5-6.2ZM22 17.2l5.4 6.2H16.6L22 17.2Z" stroke="#B89352" stroke-width=".9" stroke-linejoin="round"/>
+          <path d="M9.1 23.4 22 35.6l12.9-12.2M15.6 23.4 22 35.6l6.4-12.2" stroke="#B89352" stroke-width=".75" stroke-linejoin="round" opacity=".85"/>
+          <circle cx="22" cy="23.4" r="1.5" fill="#B89352"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>키워드세공</strong><small>KEYWORD SEGONG · 다모아0원 패밀리</small></span>
+    </a>
+    <nav class="header-links" aria-label="페이지 바로가기">
+      <a href="#result">세공 결과</a>
+      <a href="#tags">태그 조합</a>
+      <a href="#library">보관함 <span class="nav-count" id="navSavedCount">0</span></a>
+      <a href="#open" class="header-cta">오픈 안내</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 + 실시간 키워드 세공기 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">무료 키워드 세공 도구 · 로그인 없음 · 초기 무료 오픈</p>
+      <h1 id="heroTitle">비싼 대표 키워드,<br> 보석처럼 <span class="hl">다듬어</span> 가성비로 쓰세요</h1>
+      <p class="hero-offer">네이버·구글 <strong>가성비 키워드 발굴</strong> · 전 기능 무료</p>
+      <p class="hero-sub">대표 키워드 하나를 넣으면 지역·상황·의도·계절까지 쪼갠 <strong>변형 키워드 30~50개 이상</strong>과, 바로 붙여 넣을 <strong>태그·해시태그·롱테일 제목</strong>까지 한 번에 만들어 드립니다.</p>
+
+      <form class="segong-card" id="segongForm" autocomplete="off" novalidate>
+        <div class="segong-main">
+          <span class="segong-gem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.5 4.5h11l3.5 5L12 20.5 3 9.5l3.5-5Z" fill="#F7F1E6" stroke="#B89352" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M3 9.5h18M9 4.5 7.8 9.5 12 20.5l4.2-11L15 4.5M12 4.5v5" stroke="#B89352" stroke-width="1" stroke-linejoin="round" opacity=".85"/>
+            </svg>
+          </span>
+          <label class="sr-only" for="seedInput">대표 키워드</label>
+          <input id="seedInput" name="seed" type="text" maxlength="40" placeholder="대표 키워드를 입력하세요. 예: 포항 카페, 경주 펜션, 포항 원룸, 캠핑 의자">
+          <button type="submit" class="seg-btn" id="segongBtn">세공하기 <span class="spark" aria-hidden="true">✦</span></button>
+        </div>
+        <div class="segong-opts">
+          <label class="opt">
+            <span class="opt-label">지역 <em>선택</em></span>
+            <input id="regionInput" name="region" type="text" maxlength="20" placeholder="예: 흥해읍, 보문단지, 포항 북구">
+          </label>
+          <label class="opt">
+            <span class="opt-label">업종·카테고리 <em>선택</em></span>
+            <input id="categoryInput" name="category" type="text" maxlength="20" placeholder="예: 카페·브런치, 펜션·숙소, 원룸·월세">
+          </label>
+          <label class="opt">
+            <span class="opt-label">타깃·분위기 <em>선택</em></span>
+            <input id="targetInput" name="target" type="text" maxlength="40" placeholder="예: 조용한·감성·가족 (·로 구분)">
+          </label>
+        </div>
+        <div class="preset-row" role="group" aria-label="원클릭 프리셋">
+          <span class="preset-label">원클릭 프리셋</span>
+          <button type="button" class="preset-btn js-preset" data-preset="macho"><span class="pg" aria-hidden="true">✦</span>마초마린 카페</button>
+          <button type="button" class="preset-btn js-preset" data-preset="bomun"><span class="pg" aria-hidden="true">✦</span>경주 보문채펜션</button>
+          <button type="button" class="preset-btn js-preset" data-preset="wonroom"><span class="pg" aria-hidden="true">✦</span>포항 월세·원룸</button>
+          <button type="button" class="preset-btn js-preset" data-preset="store"><span class="pg" aria-hidden="true">✦</span>스마트스토어 상품</button>
+        </div>
+        <p class="preset-note" id="presetNote" hidden></p>
+      </form>
+
+      <ul class="trust-badges" aria-label="도구 특성 안내">
+        <li><span class="tb-gem" aria-hidden="true"></span>단어 구조 기반 참고 추정 · 실제 입찰가 아님</li>
+        <li><span class="tb-gem" aria-hidden="true"></span>로그인 없음 · 이 브라우저에만 저장</li>
+        <li><span class="tb-gem" aria-hidden="true"></span>외부로 보내는 데이터 없음</li>
+        <li><span class="tb-gem" aria-hidden="true"></span>초기 무료 오픈 · 결제 없음</li>
+      </ul>
+      <p class="hero-note">구체성·틈새도 점수와 예상 광고 경쟁 완화 수준은 <strong>단어 길이·지역·의도 구체성 기반 참고 추정치</strong>이며, 실제 네이버·구글 CPC(클릭당 광고비)나 월간 검색량이 아닙니다. 계산 기준은 아래 <a href="#method">세공 기준</a>에서 그대로 확인할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- 세공 결과 -->
+  <section class="section section-ivory" id="result" aria-labelledby="resultTitle">
+    <div class="wrap">
+      <div class="result-placeholder" id="resultPlaceholder">
+        <span class="rp-icon" aria-hidden="true">✦</span>
+        <p>위 입력창에 대표 키워드를 넣고 <strong>세공하기</strong>를 누르면, 여기에 <strong>Before → After 비교</strong>와 4가지 유형의 변형 키워드가 펼쳐집니다. 프리셋 버튼을 눌러 바로 확인해 보셔도 좋아요.</p>
+      </div>
+
+      <div id="resultBody" hidden>
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">실시간 세공 결과</p>
+            <h2 id="resultTitle">보석처럼 다듬은 <span id="resultCount">0</span>개의 변형 키워드</h2>
+            <p class="result-meta" id="resultMeta"></p>
+          </div>
+          <p class="disc-chip">점수·경쟁 완화 수준은 <strong>참고 추정치</strong> (실제 입찰가·검색량 아님)</p>
+        </div>
+
+        <!-- Before → After -->
+        <div class="ba-card" aria-label="대표 키워드와 추천 변형 키워드 비교">
+          <div class="ba-panel before">
+            <p class="ba-kicker">BEFORE · 대표 키워드</p>
+            <p class="ba-kw" id="beforeKw">—</p>
+            <p class="ba-sub" id="beforeSub">대형·경쟁 치열 · 구체성 낮음</p>
+            <div class="ba-score-row">
+              <span class="ba-score">24</span>
+              <div class="bar" role="img" aria-label="대표 키워드 구체성 참고치 24"><i style="width:24%"></i></div>
+              <span class="ba-score-label">구체성 참고치</span>
+            </div>
+            <p class="ba-desc">검색은 많지만 광고와 글이 몰려 있는 대표어예요. 작은 예산으로는 순위를 잡기 어려운 자리입니다.</p>
+            <div class="ba-missing" aria-hidden="true"><span>지역 세분화 없음</span><span>상황·타깃 없음</span><span>의도 없음</span><span>계절 없음</span></div>
+          </div>
+          <div class="ba-arrow" aria-hidden="true">
+            <span class="ba-arrow-badge">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <div class="ba-panel after">
+            <div class="ba-head">
+              <p class="ba-kicker">AFTER · 추천 세공어</p>
+              <span class="rec-badge">✦ 가장 추천</span>
+            </div>
+            <p class="ba-kw" id="afterKw">—</p>
+            <div class="ba-badges" id="afterBadges"></div>
+            <div class="ba-score-row">
+              <span class="ba-score" id="afterScore">0</span>
+              <div class="bar gold" role="img" aria-label="추천 세공어 구체성 참고치"><i id="afterBar" style="width:0%"></i></div>
+              <span class="ba-score-label" id="afterRelief">경쟁 완화 —</span>
+            </div>
+            <p class="ba-desc" id="afterDesc"></p>
+            <div class="ba-others">
+              <span class="ba-others-label">다음 추천 변형 — 누르면 태그 조합에 담겨요</span>
+              <div class="chips" id="afterOthers"></div>
+            </div>
+          </div>
+        </div>
+        <p class="disc-note">왜 바꿔야 할까요? 대표어는 경쟁이 가장 치열한 자리입니다. 지역·상황·의도·계절을 하나씩 더한 변형어는 검색량은 작아도 <strong>찾는 사람의 의도가 분명</strong>해 클릭·방문으로 이어지기 쉽습니다. 모든 점수와 경쟁 완화 수준은 <strong>단어 길이·지역·의도 구체성 기반 참고 추정치(실제 입찰가·검색량 아님)</strong>입니다.</p>
+
+        <!-- 필터 · 정렬 -->
+        <div class="toolbar">
+          <div class="chips filter-chips" id="filterChips" role="group" aria-label="변형 유형 필터"></div>
+          <div class="toolbar-right">
+            <label class="sr-only" for="sortSelect">정렬</label>
+            <select id="sortSelect">
+              <option value="niche">정렬: 틈새도 높은 순</option>
+              <option value="short">정렬: 짧은 순</option>
+              <option value="long">정렬: 긴 롱테일 순</option>
+            </select>
+          </div>
+        </div>
+        <div class="sel-bar">
+          <p class="sel-info">태그로 조합할 키워드 <strong id="selectedCount">0</strong>개 선택됨 <span class="sel-hint">· 키워드 카드를 누르면 선택/해제</span></p>
+          <div class="sel-actions">
+            <button type="button" class="btn-ghost small" id="selectTopBtn">상위 12개 선택</button>
+            <button type="button" class="btn-ghost small" id="clearSelBtn">선택 해제</button>
+          </div>
+        </div>
+
+        <div class="kw-grid" id="kwGrid"></div>
+        <p class="grid-empty" id="gridEmpty" hidden>이 유형의 키워드가 없어요. 다른 필터를 골라 보세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 태그·해시태그 조합기 -->
+  <section class="section" id="tags" aria-labelledby="tagsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">태그·해시태그 조합기</p>
+        <h2 id="tagsTitle">고른 키워드, 한 번에 4가지 형식으로</h2>
+        <p class="section-sub">위 결과에서 고른 키워드가 아래 4가지 형식으로 자동 변환됩니다. 형식을 고르고 <strong>복사하기</strong>만 누르면 바로 붙여 넣을 수 있어요. 선택을 바꾸면 내용도 바로 바뀝니다.</p>
+      </div>
+      <div class="tag-card">
+        <div class="tag-top">
+          <div class="tag-tabs" role="tablist" aria-label="출력 형식">
+            <button type="button" role="tab" class="tag-tab active" data-format="blog" aria-selected="true">네이버 블로그 태그</button>
+            <button type="button" role="tab" class="tag-tab" data-format="store" aria-selected="false">스마트스토어 핵심태그</button>
+            <button type="button" role="tab" class="tag-tab" data-format="insta" aria-selected="false">인스타그램 해시태그</button>
+            <button type="button" role="tab" class="tag-tab" data-format="titles" aria-selected="false">구글·유튜브 제목 5개</button>
+          </div>
+          <span class="tag-count" id="tagSelectedInfo">선택 0개</span>
+        </div>
+        <p class="tag-desc" id="tagOutputInfo">네이버 블로그 발행 태그 · 콤마(,)로 구분</p>
+        <textarea id="tagOutput" class="tag-output" readonly rows="6" placeholder="세공 결과에서 키워드를 선택하면 여기에 태그·해시태그·제목 아이디어가 자동으로 조합됩니다." aria-label="태그 조합 결과"></textarea>
+        <div class="tag-actions">
+          <button type="button" class="btn-primary" id="copyOutputBtn" disabled>복사하기</button>
+          <button type="button" class="btn-soft" id="saveSetBtn" disabled>☆ 이 세트 보관함에 저장</button>
+          <span class="tag-tip">복사가 막히는 기기에서는 아래 내용을 길게 눌러 전체 선택한 뒤 복사하세요.</span>
+        </div>
+        <p class="copy-fallback" id="copyFallback" hidden>자동 복사가 막혀 있어요. 아래 내용을 <strong>길게 눌러 전체 선택</strong>한 뒤 복사해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 내 세공 보관함 -->
+  <section class="section section-tint" id="library" aria-labelledby="libraryTitle">
+    <div class="wrap">
+      <div class="section-head row">
+        <div>
+          <p class="eyebrow">내 세공 보관함</p>
+          <h2 id="libraryTitle">별표한 키워드와 태그 세트</h2>
+          <p class="section-sub">저장 내용은 이 브라우저(localStorage)에만 남습니다. 엑셀에서 한글 깨짐 없이 열리는 <strong>UTF-8 BOM CSV</strong>로 내려받아 정리해 보세요.</p>
+        </div>
+        <div class="lib-actions">
+          <span class="quota-chip" id="libCount">0개 보관</span>
+          <button type="button" class="btn-ghost" id="exportCsvBtn">CSV 내려받기</button>
+          <button type="button" class="btn-ghost danger" id="clearLibraryBtn">전체 비우기</button>
+        </div>
+      </div>
+      <div class="lib-grid">
+        <div class="lib-card">
+          <h3 class="lib-h">★ 저장한 변형 키워드 <span id="savedKwCount">0</span></h3>
+          <div class="saved-kw-list" id="savedKwList"></div>
+          <p class="lib-empty" id="savedKwEmpty">아직 별표한 키워드가 없어요. 세공 결과 카드의 <strong>☆</strong>를 누르면 여기에 모입니다.</p>
+        </div>
+        <div class="lib-card">
+          <h3 class="lib-h">✦ 저장한 태그 세트 <span id="savedSetCount">0</span></h3>
+          <div class="saved-set-list" id="savedSetsList"></div>
+          <p class="lib-empty" id="savedSetsEmpty">아직 저장한 태그 세트가 없어요. 태그 조합기에서 <strong>☆ 이 세트 보관함에 저장</strong>을 누르면 여기에 모입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 세공 기준 -->
+  <section class="section section-ivory" id="method" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">세공 기준 · 투명 안내</p>
+        <h2 id="methodTitle">점수는 이렇게 매깁니다</h2>
+        <p class="section-sub">숨기지 않습니다. 어떤 요소로 점수를 추정했는지 화면에 그대로 적어 둡니다.</p>
+      </div>
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>구체성·틈새도 참고 점수</h3>
+          <p class="formula">기본 42 + 단어 길이 × 5 + 지역 세분화 + 구체 수식어 + 숫자·계절 보정</p>
+          <ul class="method-list">
+            <li><strong>단어 길이</strong> — 대표어보다 길수록(롱테일) 검색 의도가 좁고 구체적입니다.</li>
+            <li><strong>지역 세분화</strong> — 동·읍·면·주변 명소가 붙으면 +14, 도시명만 있으면 +4</li>
+            <li><strong>구체 수식어</strong> — 조용한·애견동반·오션뷰·독채·스파·중도퇴실·주차·가성비·초보용 등 +8</li>
+            <li><strong>숫자·인원</strong>(10인·3개월·1박2일 등) +5, 변형 유형(상황·의도·계절·지역) +4~5</li>
+            <li>‘추천·맛집’처럼 널리 쓰이는 말만 붙은 변형은 −6</li>
+          </ul>
+        </div>
+        <div class="method-card">
+          <h3>예상 광고 경쟁 완화 수준</h3>
+          <div class="legend">
+            <div class="legend-row"><span class="rel high">경쟁 완화 높음</span><span>참고 점수 78점 이상</span></div>
+            <div class="legend-row"><span class="rel mid">경쟁 완화 중간</span><span>참고 점수 60점 이상 78점 미만</span></div>
+            <div class="legend-row"><span class="rel low">경쟁 완화 낮음</span><span>참고 점수 60점 미만</span></div>
+          </div>
+          <p class="method-disclaimer"><strong>꼭 확인해 주세요</strong> — 구체성·틈새도 점수와 경쟁 완화 수준은 <strong>단어 길이·지역·의도 구체성 기반 참고 추정치</strong>이며, 실제 네이버·구글 CPC(클릭당 광고비)나 월간 검색량이 아닙니다. ‘자동완성 확인’ 배지는 2026-12-20 네이버·구글 자동완성에 실제로 노출된 검색어를 조사한 결과(마초마린 272개·보문채펜션 337개)와 일치할 때만 붙습니다. 실제 입찰가·검색량은 네이버 검색광고·구글 애즈에서 별도로 확인하시길 권장합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오픈 안내 (결제 버튼 없음) -->
+  <section class="section" id="open" aria-labelledby="openTitle">
+    <div class="wrap">
+      <div class="open-card">
+        <p class="eyebrow light">초기 무료 오픈</p>
+        <h2 id="openTitle">지금은 모든 기능을 무료로</h2>
+        <p class="open-desc">키워드세공은 <strong>초기 무료 오픈 기간</strong>입니다. 로그인 없이, 결제 없이 지금의 모든 기능을 그대로 쓸 수 있어요. 곧 <strong>다모아0원 통합 서비스</strong>와 개별 서비스로 확장할 예정이며, 유료 전환·별도 요금이 확정되면 이 화면에서 가장 먼저 안내해 드립니다.</p>
+        <ul class="open-feats">
+          <li>대표 키워드 1개로 변형 키워드 30~50개 이상 즉시 생성</li>
+          <li>Before → After 가성비 비교 · 유형 필터 · 틈새도 정렬</li>
+          <li>네이버 블로그·스마트스토어·인스타그램·롱테일 제목 자동 조합</li>
+          <li>내 보관함(localStorage) + UTF-8 BOM CSV 내려받기</li>
+        </ul>
+        <p class="open-note">결제 버튼 없음 · 지금은 가격 안내 없이 무료 베타로만 운영합니다.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong>키워드세공</strong>
+      <span>네이버·구글 가성비 키워드·해시태그 발굴 · 다모아0원 패밀리 도구</span>
+    </div>
+    <p class="footer-note"><strong>데이터 성격 안내</strong> — 구체성·틈새도 점수와 예상 광고 경쟁 완화 수준은 단어 길이·지역·의도 구체성 기반 참고 추정치이며 실제 CPC(클릭당 광고비)·월간 검색량이 아닙니다. 실제 CPC·검색량은 네이버 검색광고·구글 애즈에서 별도 확인을 권장합니다.</p>
+    <p class="footer-note">로그인 없음 · 저장은 이 브라우저(localStorage)에만 · 외부로 보내는 데이터 없음 · 입력한 개인정보를 받지 않습니다</p>
+    <p class="footer-copy">키워드세공 · 다모아0원 패밀리 도구</p>
+  </div>
+</footer>
+
+<textarea id="copyHelper" aria-hidden="true" tabindex="-1" readonly></textarea>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1. 자동완성 조사 데이터 (2026-12-20, keyword-work 수집 원본)
+     ============================================================ */
+  const AC_RAW = {"macho":["12월 포항 가볼만한곳","겨울 포항 가볼만한곳","겨울 포항 여행","경주 포항 가볼만한곳","경주 포항 여행","경주 포항 여행 1박 2일","경주 포항 여행 3박 4일","경주 포항 여행 코스","마초마린","마초마린 뜻","마초마린 카페","맛집 포항시 북구 흥해읍","포항 1박 2일 여행 코스","포항 1박2일 여행지","포항 1박2일 여행코스","포항 2박 3일 여행코스","포항 가볼만한곳","포항 가볼만한곳 12월","포항 가볼만한곳 1월","포항 가볼만한곳 겨울","포항 가볼만한곳 디시","포항 가볼만한곳 베스트 10","포항 가볼만한곳 시장","포항 가볼만한곳 실내","포항 가볼만한곳 아이랑","포항 가볼만한곳 아이랑 실내","포항 가볼만한곳 카페","포항 가족 여행 숙소","포항 감성 카페","포항 감성 카페 추천","포항 겨울 여행 코스","포항 경주 여행","포항 경주 여행 코스","포항 공본 스터디카페","포항 공부 카페","포항 공부 하기 좋은 카페","포항 근처 여행지","포항 남구 브런치","포항 남구 브런치 맛집","포항 남구 브런치 카페","포항 남구 브런치 카페 추천","포항 남구 브런치카페","포항 남구 카페","포항 남구 카페 공부","포항 남구 카페 맛집","포항 남구 카페 아기랑","포항 남구 카페 오션뷰","포항 남구 카페 추천","포항 노트북 카페","포항 당일 치기 여행 코스","포항 당일치기","포항 당일치기 가볼만한곳","포항 당일치기 겨울","포항 당일치기 글램핑","포항 당일치기 디시","포항 당일치기 뚜벅이","포항 당일치기 여행","포항 당일치기 여행 뚜벅이","포항 당일치기 여행 추천","포항 당일치기 캠핑","포항 당일치기 코스","포항 당일치기 혼자 여행","포항 대형 베이커리 카페","포항 대형 카페","포항 대형 카페 아기랑","포항 대형 카페 오션뷰","포항 대형 카페 추천","포항 대형 키즈 카페","포항 대형카페","포항 대형카페 브런치","포항 대형카페 빵","포항 대형카페 애견동반","포항 대형카페 추천","포항 데이트","포항 데이트 놀거리","포항 데이트 더쿠","포항 데이트 디시","포항 데이트 맛집","포항 데이트 술집","포항 데이트 식당","포항 데이트 실내","포항 데이트 장소","포항 데이트 점심","포항 데이트 체험","포항 데이트 추천","포항 데이트 카페","포항 데이트 코스","포항 데이트 코스 디시","포항 데이트 코스 추천","포항 데이트코스","포항 데이트코스 디시","포항 뚜벅이 여행 코스","포항 마초마린","포항 마초마린 카페","포항 모임 장소","포항 모임장소 식당 좋은곳","포항 모임장소 좋은곳","포항 미래 여행사","포항 바비 스웨 디시 카페","포항 배 카페","포항 뱅쇼 맛집","포항 북구 대형 카페","포항 북구 대형카페","포항 북구 카페","포항 북구 카페 맛집","포항 북구 카페 아기랑","포항 북구 카페 오션뷰","포항 북구 카페 추천","포항 브런치","포항 브런치 둘레","포항 브런치 맛집","포항 브런치 맛집 추천","포항 브런치 아기랑","포항 브런치 카페","포항 브런치 카페 맛집","포항 브런치 카페 추천","포항 브런치이니","포항 브런치카페","포항 브런치카페 남구","포항 브런치카페 샐러드","포항 브런치카페 신상","포항 브런치카페 아기의자","포항 빵 맛집","포항 빵 맛집 내돈내산","포항 빵 맛집 카페","포항 소금 빵 맛집","포항 스웨 디시 카페","포항 스터디 카페","포항 시내 데이트 코스","포항 시내 데이트코스","포항 신상 대형카페","포항 실내 가볼만한곳","포항 실내 데이트","포항 실내 데이트 코스","포항 아이들과 가볼만한곳","포항 아이랑 가볼만한곳","포항 애견동반 카페","포항 애견동반 카페 구룡포","포항 애견동반 카페 실내","포항 야경 카페","포항 양덕 브런치","포항 양덕 브런치 맛집","포항 양덕 브런치카페","포항 양덕 스터디 카페","포항 어린이 가볼만한곳","포항 여행","포항 여행 당일 치기","포항 여행 디시","포항 여행 선물","포항 여행 선물 추천","포항 여행 숙소","포항 여행 지도","포항 여행 지원금","포항 여행 추천","포항 여행 코스","포항 여행 코스 1박 2일","포항 여행 코스 1박 2일 뚜벅이","포항 여행 코스 2박 3일","포항 여행 코스 당일치기","포항 여행 코스 디시","포항 여행 코스 추천","포항 여행 필수 코스","포항 여행사","포항 여행사 버스","포항 여행사 추천","포항 여행지","포항 여행지 가볼만한곳","포항 여행지 도","포항 여행지 지도","포항 여행지 추천","포항 여행지 호미곶","포항 여행지원금","포항 여행코스","포항 여행코스 디시","포항 영 일대 데이트 코스","포항 영일대 데이트코스","포항 영일대 브런치","포항 영일대 브런치 맛집","포항 영일대 브런치 버거","포항 영일대 브런치 카페","포항 오션뷰 대형 카페","포항 오션뷰 대형카페","포항 오션뷰 카페","포항 오션뷰 카페 디시","포항 오션뷰 카페 신상","포항 오션뷰 카페 아기랑","포항 오션뷰 카페 추천","포항 원데이클래스","포항 원데이클래스 공방","포항 원데이클래스 도자기","포항 원데이클래스 베이킹","포항 원데이클래스 은반지 가격","포항 원데이클래스 케이크","포항 원데이클래스 쿠킹","포항 원데이클래스 키즈","포항 육 거리 카페","포항 이동 브런치 카페","포항 이동 브런치카페","포항 이동 스터디 카페","포항 일본 가옥 거리 카페","포항 작심 스터디 카페","포항 제이 캠프 여행사","포항 제일 여행사","포항 조용한 카페","포항 주변 가볼만한곳","포항 지곡 스터디 카페","포항 카페","포항 카페 1703","포항 카페 거리","포항 카페 낙원","포항 카페 더쿠","포항 카페 디시","포항 카페 맛집","포항 카페 무이네","포항 카페 무주","포항 카페 연일","포항 카페 오딘","포항 카페 오션뷰","포항 카페 오이 아 카페 브런치 맛집","포항 카페 추천","포항 카페 추천 디시","포항 카페 파도","포항 카페 포토피아","포항 카페거리","포항 카페몬드","포항 카페무이네","포항 카페빈땅","포항 카페연일","포항 카페인중독","포항 카페인중독 가격","포항 카페인중독 두바이","포항 카페인중독 와플","포항 크리스마스 카페","포항 클로버 스웨 디시 카페","포항 효자 스터디 카페","포항 흥해 맛집","포항 흥해 맛집 리스트","포항 흥해 맛집 포장","포항 흥해 카페","포항 흥해 카페 브런치","포항 흥해 카페 아기랑","포항 흥해 카페 추천","포항 흥해시장 맛집","포항 흥해읍 맛집","포항.당일여행 코스","포항역 근처 카페","포항역 카페","포항역 카페 베네","포항역 카페 영업 시간","포항역 카페 추천","포항역 카페베네","포항영일대 브런치","흥해 돈까스 맛집","흥해 맛집","흥해 맛집 점심","흥해 맛집 최고 평점","흥해 맛집 추천","흥해 물회 맛집","흥해 브런치","흥해 소고기 맛집","흥해 시장 맛집","흥해 초곡 맛집","흥해 추어탕 맛집","흥해 카페","흥해 카페 디저트","흥해 카페 맛집","흥해 카페 잘하는곳","흥해 카페 추천","흥해 칼국수 맛집","흥해시장 맛집","흥해읍 맛집","흥해읍 카페"],"bomun":["10월 경주 가볼만한곳","12월 경주 가볼만한 곳 추천","12월 경주 가볼만한곳","12월 경주 가볼만한곳 애견동반","1월 경주 가볼만한곳","겨울 경주 2박 3일 여행 코스","겨울 경주 2박3일 여행 코스","겨울 경주 가볼만한곳","겨울 경주 여행 코스 1박 2일","겨울 경주 여행코스 1박 2일","경주 10인 독채 펜션","경주 1박 2일 여행 비용","경주 1박 2일 여행 숙소","경주 1박 2일 여행 일정","경주 1박 2일 코스 뚜벅이","경주 1박2일","경주 1박2일 vs 2박 3일","경주 1박2일 가족 여행","경주 1박2일 가족여행","경주 1박2일 경비","경주 1박2일 디시","경주 1박2일 뚜벅이","경주 1박2일 뚜벅이 코스","경주 1박2일 맛집","경주 1박2일 맛집 리스트","경주 1박2일 숙소","경주 1박2일 여행","경주 1박2일 여행코스","경주 1박2일 여행코스 디시","경주 1박2일 여행코스 추천","경주 1박2일 일정","경주 1박2일 코스","경주 1박2일 코스 12월","경주 1박2일 코스 추천","경주 1박2일코스","경주 20 인 독채 펜션","경주 20번가 스파펜션","경주 30 인 독채 펜션","경주 가볼만한곳","경주 가볼만한곳 12월","경주 가볼만한곳 겨울","경주 가볼만한곳 더쿠","경주 가볼만한곳 디시","경주 가볼만한곳 베스트 10","경주 가볼만한곳 실내","경주 가볼만한곳 실내 무료","경주 가볼만한곳 실내 아이랑","경주 가볼만한곳 실내 추천","경주 가볼만한곳 아이","경주 가볼만한곳 아이랑","경주 가볼만한곳 아이와","경주 가볼만한곳 총정리","경주 가볼만한곳 테마파크","경주 가성비 펜션","경주 가성비 펜션 2인","경주 가성비 펜션 4인","경주 가성비 펜션 대가족","경주 가성비 펜션 추천","경주 가족 여행 숙소","경주 가족 여행 숙소 추천","경주 가족 펜션","경주 가족여행 숙소","경주 가족여행 숙소 10명","경주 가족여행 숙소 6명","경주 가족여행 숙소 추천","경주 겨울 가족여행","경주 겨울 여행","경주 겨울 여행 2박 3일","경주 겨울 여행 디시","경주 겨울 여행 뚜벅이","경주 겨울 여행 숙소","경주 겨울 여행 아이랑","경주 겨울 여행 추천","경주 겨울 여행 코스","경주 겨울 여행 코스 추천","경주 겨울 여행지","경주 겨울에 가볼만한곳","경주 겨울여행 코스 짜는법","경주 눈코입 스파 펜션","경주 단체 숙소","경주 단체 숙소 10명","경주 단체 숙소 12명","경주 단체 숙소 15명","경주 단체 숙소 20명","경주 단체 숙소 20인","경주 단체 숙소 30명","경주 단체 숙소 30인","경주 단체 숙소 추천","경주 단체 펜션","경주 단체 펜션 추천","경주 단체숙소 찾는법","경주 단풍 명소","경주 단풍 명소 실시간","경주 당일치기 여행코스","경주 대명 리조트 리모델링","경주 대명 리조트 수영장","경주 대명 리조트 예약","경주 대명 리조트 워터 파크","경주 대명 리조트 위치","경주 대형 펜션","경주 대형 펜션 10명","경주 대형 펜션 15명","경주 대형 펜션 20명","경주 대형 펜션 30명","경주 더 스테이 스파 펜션","경주 더스테이 스파 펜션","경주 더원 스파 펜션","경주 독채 가족 펜션","경주 독채 펜션","경주 독채 펜션 10인","경주 독채 펜션 노래방","경주 독채 펜션 추천","경주 독채펜션 12인","경주 독채펜션 20인","경주 독채펜션 2인","경주 독채펜션 4인","경주 독채펜션 6인","경주 독채펜션 8인","경주 독채펜션 매매","경주 둥지 가족 펜션","경주 둥지가족펜션","경주 리조트","경주 리조트 붕괴","경주 리조트 붕괴 사고","경주 리조트 붕괴 사망자","경주 리조트 뽀로로","경주 리조트 사고","경주 리조트 수영장","경주 리조트 아기랑","경주 리조트 예약","경주 리조트 온천","경주 리조트 추천","경주 리조트 추천 대가족","경주 리조트 키즈","경주 리조트 한화","경주 리조트 호텔","경주 바베큐 펜션","경주 바베큐 펜션 단체","경주 벚꽃 마라톤 숙소","경주 벚꽃 명소","경주 보문단지 가볼만한곳","경주 보문단지 숙소","경주 보문단지 숙소 4인","경주 보문단지 숙소 6인","경주 보문단지 숙소 가성비","경주 보문단지 숙소 모텔","경주 보문단지 숙소 비교","경주 보문단지 숙소 추천","경주 보문단지 펜션","경주 보문채 펜션","경주 보문채펜션","경주 보문호 벚꽃","경주 복층 펜션","경주 봄봄 독채 펜션","경주 봄봄 독채펜션","경주 불멍","경주 불멍 가능 펜션","경주 불멍 글램핑","경주 불멍 독채","경주 불멍 숙소","경주 불멍 카페","경주 불멍 펜션","경주 불멍 펜션 추천","경주 불멍 풀빌라","경주 불멍삼캠","경주 브리즈 스파 펜션","경주 브리즈스파펜션","경주 블랑 스파 펜션","경주 사조 온천 리조트","경주 성호리조트 예약","경주 수영장 있는 펜션","경주 수영장 펜션","경주 수학 여행 숙소","경주 숨은 벚꽃 명소","경주 스타 스파 펜션","경주 스파 펜션","경주 실내 바베큐 펜션","경주 실내 수영장 펜션","경주 아담 원 한옥 독채 펜션","경주 아이들과 가볼만한곳","경주 아이랑 가볼만한곳","경주 아이랑 숙소","경주 아이랑 숙소 온돌","경주 아이랑 숙소 추천","경주 아이와 가볼만한곳","경주 아이와 숙소","경주 에필로그 스파 펜션","경주 에필로그스파펜션","경주 엔 한옥 펜션 가격","경주 여행 숙소","경주 여행 숙소 가성비","경주 여행 숙소 더쿠","경주 여행 숙소 디시","경주 여행 숙소 위치","경주 여행 숙소 위치 추천","경주 여행 숙소 추천","경주 여행 코스","경주 여행 코스 1박 2일","경주 여행 코스 1박2일 디시","경주 여행 코스 2박 3일","경주 여행 코스 2박 3일 디시","경주 여행 코스 3박 4일","경주 여행 코스 당일 치기","경주 여행 코스 디시","경주 여행 코스 지도","경주 여행 코스 추천","경주 여행 코스 추천 1박 2일","경주 여행 코스 추천 2박 3일","경주 여행 코스 추천 아이랑","경주 여행 코스 추천 아이와","경주 여행코스 1박","경주 여행코스 1박 2일","경주 여행코스 1박2일 디시","경주 여행코스 당일","경주 온천 리조트","경주 용장 한옥 펜션 가격","경주 월드 단체 숙소","경주 천북면 펜션","경주 커플 숙소","경주 커플 숙소 내돈내산","경주 커플 숙소 독채","경주 커플 숙소 자쿠지","경주 커플 숙소 추천","경주 커플 숙소 호텔","경주 커플 숙소 황리단길","경주 커플 여행 숙소","경주 커플 펜션","경주 크리스마스 여행지","경주 펜션","경주 펜션 5분","경주 펜션 가격","경주 펜션 보배드림","경주 펜션 사건","경주 펜션 예약","경주 펜션 위약금","경주 펜션 일자리","경주 펜션 추천","경주 펜션 추천 디시","경주 펜션 환불","경주 펜션 환불 사건","경주 펜션600","경주 포항 1박2일","경주 포항 가볼만한곳","경주 한옥 독채 펜션","경주 한옥 펜션 가격","경주 한옥 펜션 추천","경주 한화 리조트 근처 맛집","경주 한화 리조트 뽀로로","경주 한화 리조트 뽀로로 룸","경주 한화 리조트 뽀로로 아쿠아 빌리지","경주 한화 리조트 사우나","경주 한화 리조트 수영장","경주 한화 리조트 예약","경주 한화 리조트 온천","경주 한화 리조트 조식","경주 해바라기 독채 펜션","경주 호텔","경주 호텔 공간","경주 호텔 나무","경주 호텔 별","경주 호텔 뷔페","경주 호텔 뷔페 추천","경주 호텔 순위","경주 호텔 예약","경주 호텔 추천","경주 호텔 추천 디시","경주 혼자 여행 숙소","경주 휴림 풀빌라 독채 펜션","경주가족펜션","경주단체펜션","경주보문단지펜션","경주스파펜션","경주여행 스파펜션","경주펜션","경주펜션 600","경주펜션 논란","경주펜션 독채","경주펜션 바다의꿈","경주펜션 보배드림","경주펜션 위약금","경주펜션 추천","경주펜션 폐업","경주펜션 환불","경주펜션추천","경주호텔","경주호텔 뷔페 추천","경주호텔 예약","경주호텔 옹기","경주호텔 첸나이","경주호텔 팰리스","경주호텔공간","경주호텔뷔페","경주호텔추천","경주호텔학교","대명 경주 리조트","대명 리조트 경주 스위트","대명 리조트 경주 아쿠아 월드","대명 콘도 경주 리조트","보문 책방","보문관광단지 숙소","보문관광단지 펜션","보문채펜션","보문호 산책","보문호 산책 코스","보문호 산책길이","보문호 산책로","소노 캄 경주 대명 리조트","소노캄 경주 리조트","소노캄 경주 리조트 가격","소노캄 경주 리조트 스위트","소노캄 경주 리조트 온천","소노캄 경주 리조트 패밀리","소노캄 경주 리조트 호텔 차이","소노호텔&리조트 소노캄 경주","아기랑 경주 가볼만한 곳 실내","아기랑 경주 가볼만한곳","예쁜 경주 펜션","예쁜경주펜션","켄싱턴 리조트 경주 예약","크리스마스 경주 여행","포항 경주 여행","포항 경주 여행 코스","한화 경주 리조트","한화 경주 리조트 디럭스","한화 경주 리조트 뽀로로","한화 경주 리조트 사우나","한화 경주 리조트 수영장","한화 경주 리조트 조식","한화 경주리조트 담톤","한화 경주리조트 디럭스베드","한화 경주리조트 에톤","한화 경주리조트 에톤 디럭스","한화 리조트 경주 가격","한화 리조트 경주 담톤","한화 리조트 경주 사진","한화 리조트 경주 에톤","한화 리조트 경주 에톤 후기"]};
+  const AC_MACHO = (AC_RAW && AC_RAW.macho) || [];
+  const AC_BOMUN = (AC_RAW && AC_RAW.bomun) || [];
+  const normKey = s => String(s || '').replace(/\s+/g, '').trim();
+  const AC_NORM = new Set([].concat(AC_MACHO, AC_BOMUN).map(normKey));
+
+  /* ============================================================
+     2. 지역·생활권 데이터
+     ============================================================ */
+  const CITY_DB = {
+    '포항': ['북구', '남구', '흥해', '초곡', '양덕', '장성', '우현', '죽도', '두호', '송도', '연일', '오천', '영일대', '포항역', '죽도시장', '구룡포', '호미곶', '이동', '효자', '대이'],
+    '경주': ['보문단지', '보문호', '황리단길', '천북면', '감포', '안강', '외동', '건천', '불국사', '동궁원', '경주월드', '첨성대', '대릉원', '문무대왕릉'],
+    '울산': ['삼산', '달동', '울산역', '태화강', '간절곶', '대왕암'],
+    '대구': ['동성로', '수성못', '앞산', '동대구역', '반월당', '교동', '김광석길', '이월드'],
+    '부산': ['해운대', '광안리', '서면', '남포동', '전포', '송정', '기장', '영도', '부산역'],
+    '영천': ['영천역', '보현산', '임고', '금호'],
+    '경산': ['영남대', '대구대', '펜타힐즈', '사동'],
+    '구미': ['구미역', '형곡', '원평', '진미'],
+    '창원': ['상남', '용호', '마산', '상대'],
+    '서울': ['홍대', '강남', '성수', '연남', '을지로', '한남', '잠실', '건대', '명동']
+  };
+  const DISTRICT_CITY = {};
+  Object.keys(CITY_DB).forEach(function (c) {
+    CITY_DB[c].forEach(function (d) { if (!DISTRICT_CITY[d]) DISTRICT_CITY[d] = c; });
+  });
+
+  function findCity(text) {
+    if (!text) return '';
+    const keys = Object.keys(CITY_DB);
+    for (let i = 0; i < keys.length; i++) { if (text.indexOf(keys[i]) !== -1) return keys[i]; }
+    return '';
+  }
+  function matchDistrict(city, token) {
+    if (!city || !token) return '';
+    const list = CITY_DB[city] || [];
+    if (list.indexOf(token) !== -1) return token;
+    const st = token.replace(/(읍|면)$/, '');
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].replace(/(읍|면)$/, '') === st) return list[i];
+    }
+    return '';
+  }
+  function districtCity(token) {
+    if (!token) return '';
+    if (DISTRICT_CITY[token]) return DISTRICT_CITY[token];
+    const keys = Object.keys(DISTRICT_CITY);
+    for (let i = 0; i < keys.length; i++) {
+      if (keys[i].replace(/(읍|면)$/, '') === token.replace(/(읍|면)$/, '') && token.length >= 2) return DISTRICT_CITY[keys[i]];
+    }
+    return '';
+  }
+
+  /* ============================================================
+     3. 유형·도메인 정의
+     ============================================================ */
+  const TYPE_META = {
+    region: { label: '지역', full: '① 지역·생활권 세분화', icon: '①' },
+    situation: { label: '상황·타깃', full: '② 상황·타깃 결합', icon: '②' },
+    intent: { label: '의도', full: '③ 구매·방문 의도 롱테일', icon: '③' },
+    season: { label: '계절·시간', full: '④ 계절·시간대·문제 해결', icon: '④' }
+  };
+  const FILTERS = [['all', '전체'], ['region', '지역'], ['situation', '상황·타깃'], ['intent', '의도'], ['season', '계절']];
+  const DOMAIN_LABEL = {
+    cafe: '카페·브런치', stay: '펜션·숙소', food: '맛집·식당', beauty: '뷰티·병원', realestate: '원룸·부동산', product: '상품·스마트스토어'
+  };
+
+  function detectDomain(seed, category) {
+    const t = (seed || '') + ' ' + (category || '');
+    if (/원룸|투룸|쓰리룸|월세|전세|매매|아파트|빌라|오피스텔|상가|사무실|공장|토지|임대|반전세|부동산/.test(t)) return 'realestate';
+    if (/펜션|숙소|호텔|리조트|모텔|글램핑|캠핑장|민박|게스트하우스|풀빌라|독채|한옥|콘도/.test(t)) return 'stay';
+    if (/카페|브런치|디저트|베이커리|커피|와플|케이크|빵집/.test(t)) return 'cafe';
+    if (/맛집|식당|국밥|고기|횟집|초밥|분식|치킨|피자|술집|포차|냉면|돈까스|한식|중식|일식|양식|뷔페|백반/.test(t)) return 'food';
+    if (/미용실|헤어|네일|피부과|병원|치과|한의원|약국|필라테스|요가|헬스|사우나|마사지|학원|안경|스튜디오/.test(t)) return 'beauty';
+    return 'product';
+  }
+
+  /* 도메인별 수식어 은행: pre → (지역) [수식어] [업종] / post → [대표어] [수식어] */
+  const BANKS = {
+    cafe: {
+      sitPre: ['대형', '조용한', '감성', '오션뷰', '루프탑', '테라스', '애견동반', '아이랑', '아기랑', '커플', '가족', '노트북', '공부', '스터디', '단체', '데이트', '사진 찍기 좋은', '한적한', '신상', '브런치', '디저트', '숨은'],
+      sitPost: ['아기랑', '아이랑', '커플', '가족', '모임', '단체', '데이트', '노트북', '공부', '반려동물', '사진'],
+      intPre: ['가성비', '저렴한', '주차 편한', '예약 가능한', '분위기 좋은'],
+      intPost: ['추천', '맛집', '가성비', '주차', '예약', '후기', '가격', '영업시간', '메뉴', '와이파이', '콘센트', '포장'],
+      seaPre: ['겨울', '봄', '벚꽃', '여름', '가을', '크리스마스', '연말', '주말', '야간', '비 오는 날', '당일', '뱅쇼'],
+      seaPost: ['겨울', '크리스마스', '야간', '주말', '당일', '무료']
+    },
+    stay: {
+      sitPre: ['가족', '커플', '아이랑', '아기랑', '반려견', '애견동반', '단체', '대가족', '신혼', '친구끼리', '조용한', '독채', '스파', '한옥', '복층', '수영장', '불멍', '바베큐', '실내 바베큐', '풀빌라', '대형'],
+      sitPost: ['가족', '커플', '아이랑', '반려견', '단체', '독채', '스파', '10인', '20인', '30인', '대가족', '신혼', '바베큐', '불멍', '수영장', '복층', '한옥'],
+      intPre: ['가성비', '저렴한', '조용한'],
+      intPost: ['추천', '가성비', '예약', '가격', '후기', '주차', '비교', '1박2일', '2박3일', '위치', '할인'],
+      seaPre: ['겨울', '봄', '벚꽃', '여름', '가을', '단풍', '성수기', '비수기', '크리스마스', '연말', '새해', '주말', '평일', '당일'],
+      seaPost: ['중도퇴실', '무료취소', '주말', '평일', '겨울', '벚꽃', '1박2일', '2박3일']
+    },
+    food: {
+      sitPre: ['가족', '커플', '아이랑', '아기랑', '반려견', '직장인', '혼밥', '회식', '단체', '모임', '조용한', '숨은', '로컬', '노포', '가성비', '예약'],
+      sitPost: ['혼밥', '회식', '모임', '단체', '가족', '아이랑', '직장인', '반려동물', '포장'],
+      intPre: ['가성비', '저렴한', '주차 편한', '예약 가능한', '현지인'],
+      intPost: ['추천', '맛집', '가성비', '주차', '예약', '후기', '가격', '웨이팅', '영업시간', '포장', '배달', '메뉴'],
+      seaPre: ['겨울', '봄', '여름', '가을', '크리스마스', '연말', '주말', '평일', '야간', '점심', '저녁', '당일', '비 오는 날'],
+      seaPost: ['겨울철', '주말', '야간', '점심특선', '저녁', '당일', '포장', '예약']
+    },
+    beauty: {
+      sitPre: ['여성', '남성', '20대', '30대', '직장인', '학생', '커플', '예약', '주차', '조용한', '친절한', '특화'],
+      sitPost: [],
+      intPre: ['가성비', '저렴한', '주차 편한', '예약 가능한', '친절한'],
+      intPost: ['추천', '가격', '후기', '예약', '주차', '위치', '영업시간', '비용', '순위', '잘하는곳', '야간진료', '주말'],
+      seaPre: ['주말', '평일', '오전', '야간', '토요일', '공휴일'],
+      seaPost: ['야간진료', '토요일', '주말', '예약']
+    },
+    realestate: {
+      sitPre: ['1인', '신혼', '직장인', '대학생', '자취', '반려동물', '여성전용', '커플', '조용한', '채광 좋은', '신축', '풀옵션', '리모델링'],
+      sitPost: [],
+      intPre: ['가성비', '저렴한', '주차 편한', '즉시입주'],
+      intPost: ['추천', '가성비', '주차', '풀옵션', '반전세', '전세', '보증금', '관리비', '즉시입주', '매매', '시세', '후기', '단기'],
+      seaPre: [],
+      seaPost: ['겨울', '학기 초', '방학', '2월', '3월', '9월', '단기', '3개월', '6개월', '중도입주', '관리비 포함', '즉시입주']
+    },
+    product: {
+      spacePre: ['가정용', '야외용', '캠핑용', '차량용', '사무실용', '원룸용', '베란다용', '선물용', '업소용', '휴대용', '접이식', '경량', '미니', '대용량', '1인용', '2인용', '4인용', '차박용'],
+      sitPre: ['커플용', '가족용', '아이용', '반려동물용', '직장인용', '학생용', '자취용', '1인가구용', '부모님 선물용', '신혼용', '초보용', '초보 캠퍼용', '남성용', '여성용', '등산용', '낚시용', '혼캠핑용'],
+      sitPost: [],
+      intPre: ['가성비', '저렴한', '인기', '정품', '가성비 좋은'],
+      intPost: ['추천', '가성비', '최저가', '후기', '리뷰', '순위', '비교', '세일', '할인', '정품', '무료배송', '사은품', '인기', '베스트', '내돈내산'],
+      seaPre: ['겨울', '봄', '여름', '가을', '장마철', '여름 휴가', '주말 캠핑', '야간', '명절 선물', '크리스마스 선물', '홈캠핑', '낚시', '등산'],
+      seaPost: ['세일', '할인', '선물']
+    }
+  };
+
+  /* 원클릭 프리셋 + 자동완성 확인 키워드(2026-12-20 조사 일치분) */
+  const PRESETS = {
+    macho: { id: 'macho', label: '마초마린 카페', seed: '포항 카페', region: '흥해읍', category: '카페·브런치', target: '조용한·감성·브런치', ac: 'macho', note: '마초마린(포항 북구 흥해읍) 기준' },
+    bomun: { id: 'bomun', label: '경주 보문채펜션', seed: '경주 펜션', region: '보문단지', category: '펜션·숙소', target: '가족·커플·독채·스파', ac: 'bomun', note: '보문채펜션(경주 보문단지) 기준' },
+    wonroom: { id: 'wonroom', label: '포항 월세·원룸', seed: '포항 원룸', region: '포항', category: '원룸·월세', target: '1인·직장인·대학생', ac: null, note: '공인중개사 사무소 예시' },
+    store: { id: 'store', label: '스마트스토어 상품', seed: '캠핑 의자', region: '', category: '스마트스토어 상품', target: '가성비·캠핑·초보', ac: null, note: '온라인 셀러 예시' }
+  };
+  const PRESET_AC = {
+    macho: {
+      region: ['포항 흥해 카페', '흥해 카페', '흥해읍 카페', '포항 북구 카페', '포항 남구 카페', '포항역 카페', '포항역 근처 카페', '포항 영일대 브런치', '포항 이동 브런치 카페', '포항 양덕 브런치', '포항 카페거리'],
+      situation: ['포항 흥해 카페 브런치', '포항 흥해 카페 아기랑', '포항 북구 카페 아기랑', '포항 오션뷰 카페 아기랑', '포항 오션뷰 카페', '포항 카페 오션뷰', '포항 조용한 카페', '포항 애견동반 카페', '포항 대형 카페', '포항 북구 대형 카페', '포항 공부 카페', '포항 브런치 카페', '포항 감성 카페', '흥해 카페 디저트', '포항 데이트 카페'],
+      intent: ['포항 카페 추천', '포항 카페 맛집', '포항 흥해 맛집', '포항 흥해 카페 추천', '포항 북구 카페 맛집', '포항역 카페 추천', '포항 빵 맛집', '포항 흥해 맛집 리스트', '포항 남구 카페 추천', '흥해 카페 추천', '흥해 카페 잘하는곳'],
+      season: ['포항 크리스마스 카페', '포항 야경 카페', '포항 오션뷰 카페 신상', '포항 브런치카페 신상', '포항 뱅쇼 맛집']
+    },
+    bomun: {
+      region: ['경주 보문단지 숙소', '경주 보문단지 펜션', '경주보문단지펜션', '보문관광단지 숙소', '보문관광단지 펜션', '경주 천북면 펜션', '경주 보문채펜션', '경주 보문채 펜션', '보문채펜션'],
+      situation: ['경주 독채 펜션', '경주 가족 펜션', '경주가족펜션', '경주 단체 펜션', '경주 대형 펜션', '경주 복층 펜션', '경주 한옥 독채 펜션', '경주 커플 숙소', '경주 커플 숙소 독채', '경주 커플 숙소 자쿠지', '경주 스파 펜션', '경주 불멍 펜션', '경주 수영장 있는 펜션', '경주 실내 바베큐 펜션', '경주 바베큐 펜션', '경주 아이랑 숙소', '경주 독채 펜션 노래방', '경주 대형 펜션 30명', '경주 단체 숙소 20명', '경주 10인 독채 펜션', '경주 보문단지 숙소 4인', '경주 보문단지 숙소 6인'],
+      intent: ['경주 펜션 추천', '경주펜션추천', '경주 보문단지 숙소 추천', '경주 보문단지 숙소 비교', '경주 가성비 펜션', '경주 가성비 펜션 추천', '경주 독채 펜션 추천', '경주 단체 펜션 추천', '경주 여행 숙소 추천', '경주 펜션 가격', '경주 펜션 예약', '경주 가족여행 숙소 추천', '경주 아이랑 숙소 추천', '경주 단체 숙소 추천', '경주 보문단지 숙소 가성비'],
+      season: ['경주 보문호 벚꽃', '경주 겨울 여행', '경주 겨울 여행 숙소', '경주 단풍 명소', '경주 크리스마스 여행지', '크리스마스 경주 여행', '경주 1박2일 숙소', '경주 1박 2일 여행 숙소', '겨울 경주 2박 3일 여행 코스']
+    }
+  };
+
+  /* ============================================================
+     4. 상태·유틸
+     ============================================================ */
+  const LS_KEY = 'keywordSegong.v1';
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  const esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  };
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function nowStr() {
+    const d = new Date();
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  const state = {
+    seed: '', city: '', region: '', domain: '', meta: null,
+    keywords: [], selected: new Set(), filter: 'all', sort: 'niche',
+    activeFormat: 'blog', outputs: null
+  };
+
+  let store = { saved: [], sets: [] };
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        store.saved = Array.isArray(parsed.saved) ? parsed.saved : [];
+        store.sets = Array.isArray(parsed.sets) ? parsed.sets : [];
+      }
+    }
+  } catch (e) { store = { saved: [], sets: [] }; }
+  function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {} }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2300);
+  }
+
+  /* ============================================================
+     5. 키워드 세공 엔진
+     ============================================================ */
+  function splitMods(raw) {
+    return String(raw || '').split(/[\s,·/|]+/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 6);
+  }
+  function stemOf(w) { return String(w || '').replace(/(\s?선물|용)$/, '').trim(); }
+  function hasDupStem(core, w) {
+    if (!w) return true;
+    const coreToks = core.split(/\s+/);
+    const wToks = stemOf(w).split(/\s+/).filter(Boolean);
+    for (let i = 0; i < wToks.length; i++) {
+      if (wToks[i].length >= 2 && coreToks.indexOf(wToks[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function analyze(seedRaw, regionRaw, categoryRaw, targetRaw) {
+    const seed = String(seedRaw || '').trim().replace(/\s+/g, ' ');
+    const region = String(regionRaw || '').trim().replace(/\s+/g, ' ');
+    const category = String(categoryRaw || '').trim();
+    const target = splitMods(targetRaw);
+    const domain = detectDomain(seed, category);
+
+    const tokens = seed.split(' ').filter(Boolean);
+    const seedCity = findCity(seed);
+    let coreTokens = tokens.slice();
+    let seedDist = '';
+    if (seedCity) {
+      const rest = [];
+      tokens.forEach(function (t) {
+        if (t === seedCity) return;
+        if (!seedDist) {
+          const d = matchDistrict(seedCity, t);
+          if (d) { seedDist = d; return; }
+        }
+        rest.push(t);
+      });
+      coreTokens = rest;
+    }
+    const core = (coreTokens.length ? coreTokens.join(' ') : tokens.join(' ')) || seed;
+
+    let city = seedCity || findCity(region);
+    if (!city && region) {
+      const rparts = region.replace(/[/,·]/g, ' ').split(/\s+/).filter(Boolean);
+      for (let i = 0; i < rparts.length; i++) { const dc = districtCity(rparts[i]); if (dc) { city = dc; break; } }
+    }
+
+    const pref = []; const seenPref = new Set();
+    function addPref(short, full) { if (!short || seenPref.has(short)) return; seenPref.add(short); pref.push({ short: short, full: full || short }); }
+    if (seedDist) addPref(seedDist, seedDist);
+    if (region) {
+      const rparts = region.replace(/[/,·]/g, ' ').split(/\s+/).filter(Boolean);
+      rparts.forEach(function (p) {
+        if (city && p === city) return;
+        const d = city ? matchDistrict(city, p) : '';
+        if (d) addPref(d, p);
+        else if (p.length >= 2 && p !== city) addPref(p, p);
+      });
+    }
+
+    const regionLast = region ? region.split(' ').slice(-1)[0] : '';
+    const regionHead = city || regionLast;
+    let base;
+    if (domain === 'product') base = core;
+    else if (city) base = city + ' ' + core;
+    else if (regionLast) base = regionLast + ' ' + core;
+    else base = core;
+
+    const districts = [];
+    if (city) {
+      pref.forEach(function (p) { if (districts.indexOf(p.short) === -1) districts.push(p.short); });
+      (CITY_DB[city] || []).forEach(function (d) { if (districts.indexOf(d) === -1) districts.push(d); });
+    }
+
+    return {
+      seed: seed, region: region, category: category, domain: domain, city: city, core: core, base: base,
+      pref: pref, districts: districts, regionHead: regionHead, target: target,
+      seedCompact: normKey(seed), baseCompact: normKey(base)
+    };
+  }
+
+  function placeRegionList(meta) {
+    const out = [];
+    if (meta.city) {
+      const list = CITY_DB[meta.city] || [];
+      meta.pref.forEach(function (p) { out.push(meta.city + ' ' + p.short + ' ' + meta.core); });
+      list.forEach(function (d) {
+        if (!meta.pref.some(function (p) { return p.short === d; })) out.push(meta.city + ' ' + d + ' ' + meta.core);
+      });
+      meta.pref.forEach(function (p) {
+        out.push(p.short + ' ' + meta.core);
+        if (p.full !== p.short) out.push(p.full + ' ' + meta.core);
+      });
+    } else if (meta.region) {
+      const r = meta.region.split(' ').slice(-1)[0];
+      out.push(r + ' ' + meta.core);
+      ['동네', '근처', '시내', '중심가', '번화가', '역 근처'].forEach(function (x) { out.push(r + ' ' + x + ' ' + meta.core); });
+    } else {
+      ['동네', '집 근처', '회사 근처', '학교 근처', '역 근처', '시내', '번화가'].forEach(function (x) { out.push(x + ' ' + meta.core); });
+    }
+    return out;
+  }
+  function productSpaceList(meta) {
+    const out = [];
+    if (meta.regionHead) out.push(meta.regionHead + ' ' + meta.core);
+    (BANKS.product.spacePre || []).forEach(function (w) {
+      if (!hasDupStem(meta.core, w)) out.push(w + ' ' + meta.core);
+    });
+    return out;
+  }
+
+  function modifiers(meta, bank, preKey, postKey, limit, targetPre) {
+    const out = []; const seen = new Set();
+    const isProduct = meta.domain === 'product';
+    function push(kw) {
+      const k = normKey(kw);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push(kw.replace(/\s+/g, ' ').trim());
+    }
+    const preList = (targetPre || []).concat((bank && bank[preKey]) || []);
+    const postList = (bank && bank[postKey]) || [];
+
+    if (targetPre && targetPre.length && meta.city && meta.pref.length && !isProduct) {
+      targetPre.slice(0, 2).forEach(function (m) {
+        if (!hasDupStem(meta.core, m)) push(meta.city + ' ' + meta.pref[0].short + ' ' + m + ' ' + meta.core);
+      });
+    }
+    let i = 0, j = 0, guard = 0;
+    while (out.length < limit && (i < preList.length || j < postList.length) && guard < 300) {
+      guard++;
+      if (i < preList.length) {
+        const w = preList[i++];
+        if (!hasDupStem(meta.core, w)) {
+          if (isProduct) push(w + ' ' + meta.core);
+          else push(meta.regionHead ? meta.regionHead + ' ' + w + ' ' + meta.core : w + ' ' + meta.core);
+        }
+      }
+      if (out.length < limit && j < postList.length) {
+        const w = postList[j++];
+        if (!hasDupStem(meta.core, w)) push(meta.base + ' ' + w);
+      }
+    }
+    return out.slice(0, limit);
+  }
+
+  const SPECIFIC_RE = /(조용한|한적한|애견동반|반려동물|반려견|오션뷰|루프탑|테라스|노트북|스터디|아기랑|아이랑|독채|스파|불멍|바베큐|중도퇴실|무료\s?취소|풀옵션|반전세|즉시입주|주차|예약|가성비|초보|경량|접이식|휴대용|대용량|신상|숨은|겨울|봄|여름|가을|벚꽃|크리스마스|단풍|성수기|연말|야간|자쿠지|수영장|한옥|복층|대가족|단체|커플|가족|혼밥|회식|모임|직장인|대학생|신혼|여성전용|채광|베란다|브런치|디저트|베이커리|수제|가정용|야외용|캠핑용|차량용|사무실용|원룸용|선물용|커플용|가족용|초보용|남성용|여성용|등산용|낚시용|내돈내산|최저가|무료배송|사은품)/;
+  const NUMBER_RE = /(\d+\s?(인|명|개월|박|일|시간)|1박2일|2박3일|1박 2일|2박 3일|3박 4일)/;
+  const GENERIC_RE = /(추천|맛집|가볼만한곳)/;
+
+  function scoreKeyword(kw, type, meta) {
+    const key = normKey(kw);
+    const extra = Math.max(0, key.length - meta.seedCompact.length);
+    let s = 42 + extra * 5;
+    const hasDist = !!(meta.city && meta.districts.some(function (d) { return key.indexOf(d) !== -1; }));
+    const hasCity = !!(meta.city && key.indexOf(meta.city) !== -1);
+    if (hasDist) s += 14; else if (hasCity) s += 4;
+    if (SPECIFIC_RE.test(kw)) s += 8;
+    if (NUMBER_RE.test(kw)) s += 5;
+    if (type === 'situation' || type === 'intent' || type === 'region') s += 4;
+    else if (type === 'season') s += 5;
+    if (GENERIC_RE.test(kw) && !/조용한|주차|예약|가성비|특화|혼밥/.test(kw)) s -= 6;
+    return Math.max(42, Math.min(96, Math.round(s)));
+  }
+  function reliefOf(score) { return score >= 78 ? '높음' : score >= 60 ? '중간' : '낮음'; }
+
+  function buildKeywords(seedRaw, regionRaw, categoryRaw, targetRaw) {
+    const meta = analyze(seedRaw, regionRaw, categoryRaw, targetRaw);
+    if (!meta.seed) return null;
+    const domain = meta.domain;
+    const bank = BANKS[domain];
+    const isProduct = domain === 'product';
+    const items = []; const seen = new Map();
+
+    function add(kw, type, opts) {
+      opts = opts || {};
+      const clean = String(kw || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      const key = normKey(clean);
+      if (!key) return;
+      if (seen.has(key)) {
+        const ex = seen.get(key);
+        if (opts.ac && !ex.ac) ex.ac = true;
+        if (opts.curated && !ex.curated) ex.curated = true;
+        return;
+      }
+      const score = scoreKeyword(clean, type, meta);
+      const item = {
+        kw: clean, kwKey: key, type: type, score: score, relief: reliefOf(score),
+        ac: !!opts.ac || AC_NORM.has(key), curated: !!opts.curated
+      };
+      seen.set(key, item); items.push(item);
+    }
+
+    /* 프리셋(마초마린·보문채) 자동완성 확인 키워드 먼저 반영 */
+    let preset = null;
+    Object.keys(PRESETS).forEach(function (id) {
+      const p = PRESETS[id];
+      const sameTarget = p.target.replace(/[·,\s/|]+/g, '') === meta.target.join('');
+      if (normKey(p.seed) === normKey(meta.seed) && normKey(p.region) === normKey(meta.region) && normKey(p.category) === normKey(meta.category) && sameTarget) preset = p;
+    });
+    if (!preset) {
+      Object.keys(PRESETS).forEach(function (id) {
+        const p = PRESETS[id];
+        if (p.ac && (meta.seed.indexOf('마초마린') !== -1 || meta.seed.indexOf('보문채') !== -1)) preset = p;
+      });
+    }
+    if (preset && preset.ac && PRESET_AC[preset.ac]) {
+      const cur = PRESET_AC[preset.ac];
+      ['region', 'situation', 'intent', 'season'].forEach(function (t) {
+        (cur[t] || []).forEach(function (kw) { add(kw, t, { ac: true, curated: true }); });
+      });
+    }
+
+    /* ① 지역·생활권 세분화 */
+    const regionList = isProduct ? productSpaceList(meta) : placeRegionList(meta);
+    regionList.slice(0, 12).forEach(function (kw) { add(kw, 'region'); });
+
+    /* ② 상황·타깃 결합 */
+    let targetPre = meta.target.slice();
+    if (isProduct) {
+      targetPre = targetPre.map(function (t) {
+        return /(용|선물|가성비|저렴한|인기|추천|할인|세일|최저가)$/.test(t) ? t : t + '용';
+      });
+    }
+    modifiers(meta, bank, 'sitPre', 'sitPost', 14, targetPre).forEach(function (kw) { add(kw, 'situation'); });
+
+    /* ③ 구매·방문 의도 롱테일 */
+    modifiers(meta, bank, 'intPre', 'intPost', 12, []).forEach(function (kw) { add(kw, 'intent'); });
+
+    /* ④ 계절·시간대·문제 해결 */
+    modifiers(meta, bank, 'seaPre', 'seaPost', 10, []).forEach(function (kw) { add(kw, 'season'); });
+
+    return { meta: meta, items: items, preset: preset };
+  }
+
+  /* ============================================================
+     6. 렌더링
+     ============================================================ */
+  function initFilterChips() {
+    $('#filterChips').innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" class="chip' + (f[0] === 'all' ? ' active' : '') + '" data-filter="' + f[0] + '" aria-pressed="' + (f[0] === 'all' ? 'true' : 'false') + '">' + f[1] + ' <b>0</b></button>';
+    }).join('');
+  }
+
+  function nicheCompare(a, b) {
+    const d = b.score - a.score;
+    if (d) return d;
+    const meta = state.meta;
+    const pref = (meta && meta.pref && meta.pref.length) ? meta.pref.map(function (p) { return p.short; }) : [];
+    const ap = pref.some(function (p) { return a.kwKey.indexOf(p) !== -1; }) ? 1 : 0;
+    const bp = pref.some(function (p) { return b.kwKey.indexOf(p) !== -1; }) ? 1 : 0;
+    if (ap !== bp) return bp - ap;
+    if (!!a.ac !== !!b.ac) return b.ac ? 1 : -1;
+    const ld = b.kwKey.length - a.kwKey.length;
+    if (ld) return ld;
+    return 0;
+  }
+  function sortByNiche(list) { return list.slice().sort(nicheCompare); }
+
+  function renderResultHeader(built) {
+    const sorted = sortByNiche(built.items);
+    const top = sorted[0];
+    const others = sorted.slice(1, 5);
+    const meta = built.meta;
+    const tm = TYPE_META[top.type];
+
+    $('#resultCount').textContent = built.items.length;
+    $('#beforeKw').textContent = meta.seed;
+    $('#beforeSub').textContent = '대형·경쟁 치열 · ' + (DOMAIN_LABEL[meta.domain] || '대표어') + ' · 구체성 낮음';
+    $('#afterKw').textContent = top.kw;
+    $('#afterScore').textContent = top.score;
+    $('#afterBar').style.width = top.score + '%';
+    $('#afterRelief').textContent = '경쟁 완화 ' + top.relief;
+    const badgeHtml = '<span class="type-pill ' + top.type + '">' + tm.icon + ' ' + tm.label + '</span>' +
+      '<span class="rec-badge small">✦ 추천 세공어</span>' +
+      (top.ac ? '<span class="ac-pill">✓ 자동완성 확인</span>' : '');
+    $('#afterBadges').innerHTML = badgeHtml;
+    const extra = Math.max(0, top.kwKey.length - meta.seedCompact.length);
+    $('#afterDesc').textContent = '대표어보다 ' + extra + '자 길고 ' + tm.full + ' 변형이에요. 검색 의도가 구체적이어서 광고 경쟁이 덜할 가능성이 높아요. (단어 길이·지역·의도 기반 참고 추정)';
+    $('#afterOthers').innerHTML = others.map(function (e) {
+      return '<button type="button" class="chip after-chip" data-key="' + esc(e.kwKey) + '">' + esc(e.kw) + ' <em>' + e.score + '</em></button>';
+    }).join('');
+
+    const acCount = built.items.filter(function (e) { return e.ac; }).length;
+    const bits = ['대표어 “' + meta.seed + '”', '분야 ' + (DOMAIN_LABEL[meta.domain] || '')];
+    if (meta.region) bits.push('지역 ' + meta.region);
+    if (meta.target.length) bits.push('타깃 ' + meta.target.join('·'));
+    bits.push('변형 ' + built.items.length + '개');
+    if (acCount) bits.push('자동완성 확인 ' + acCount + '개');
+    $('#resultMeta').textContent = bits.join(' · ');
+  }
+
+  function renderGrid() {
+    const items = state.keywords || [];
+    const counts = { all: items.length, region: 0, situation: 0, intent: 0, season: 0 };
+    items.forEach(function (e) { counts[e.type] = (counts[e.type] || 0) + 1; });
+    $$('#filterChips .chip').forEach(function (b) {
+      const f = b.getAttribute('data-filter');
+      const on = f === state.filter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const c = b.querySelector('b'); if (c) c.textContent = counts[f] || 0;
+    });
+
+    let list = items.filter(function (e) { return state.filter === 'all' || e.type === state.filter; });
+    if (state.sort === 'short') list = list.slice().sort(function (a, b) { return a.kwKey.length - b.kwKey.length || b.score - a.score; });
+    else if (state.sort === 'long') list = list.slice().sort(function (a, b) { return b.kwKey.length - a.kwKey.length || b.score - a.score; });
+    else list = sortByNiche(list);
+
+    const savedKeys = new Set((store.saved || []).map(function (s) { return s.kwKey; }));
+    const grid = $('#kwGrid');
+    grid.innerHTML = list.map(function (e) {
+      const tm = TYPE_META[e.type];
+      const isSel = state.selected.has(e.kwKey);
+      const isSaved = savedKeys.has(e.kwKey);
+      const relClass = e.relief === '높음' ? 'high' : e.relief === '중간' ? 'mid' : 'low';
+      return '<article class="kw-card type-' + e.type + (isSel ? ' selected' : '') + '" data-key="' + esc(e.kwKey) + '" data-type="' + e.type + '">' +
+        '<div class="kw-card-top">' +
+          '<button type="button" class="kw-select" aria-pressed="' + (isSel ? 'true' : 'false') + '" aria-label="' + esc(e.kw) + ' 태그 조합에 ' + (isSel ? '빼기' : '담기') + '">' +
+            '<span class="kw-check" aria-hidden="true">' + (isSel ? '✓' : '+') + '</span>' +
+            '<span class="kw-text">' + esc(e.kw) + '</span>' +
+          '</button>' +
+          '<button type="button" class="star-btn' + (isSaved ? ' active' : '') + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="' + esc(e.kw) + ' ' + (isSaved ? '보관함에서 빼기' : '보관함에 별표 저장') + '" title="별표 저장">' + (isSaved ? '★' : '☆') + '</button>' +
+        '</div>' +
+        '<div class="kw-meta">' +
+          '<span class="type-pill ' + e.type + '">' + tm.icon + ' ' + tm.label + '</span>' +
+          (e.ac ? '<span class="ac-pill" title="2026-12-20 네이버·구글 자동완성에 실제로 노출된 검색어와 일치">✓ 자동완성 확인</span>' : '') +
+        '</div>' +
+        '<div class="kw-score-row">' +
+          '<span class="kw-score"><strong>' + e.score + '</strong><span>틈새도</span></span>' +
+          '<div class="bar" role="img" aria-label="틈새도 참고 추정치 ' + e.score + '"><i class="' + relClass + '" style="width:' + e.score + '%"></i></div>' +
+          '<span class="rel ' + relClass + '">경쟁 완화 ' + e.relief + '</span>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    $('#gridEmpty').hidden = list.length > 0;
+    $('#selectedCount').textContent = state.selected.size;
+    renderTagOutput();
+  }
+
+  function renderLibrary() {
+    const saved = store.saved || [];
+    const sets = store.sets || [];
+    const total = saved.length + sets.length;
+    $('#navSavedCount').textContent = total;
+    $('#libCount').textContent = total + '개 보관';
+    $('#savedKwCount').textContent = saved.length;
+    $('#savedSetCount').textContent = sets.length;
+
+    const kwList = $('#savedKwList');
+    if (saved.length) {
+      kwList.innerHTML = saved.map(function (s) {
+        const tm = TYPE_META[s.type];
+        const metaBits = [];
+        if (tm) metaBits.push(tm.label);
+        if (s.score != null) metaBits.push('틈새도 ' + s.score);
+        if (s.relief) metaBits.push('경쟁 완화 ' + s.relief);
+        if (s.ac) metaBits.push('자동완성 확인');
+        if (s.seed) metaBits.push('대표어 ' + s.seed);
+        return '<div class="saved-kw">' +
+          '<div class="saved-kw-main">' +
+            '<strong class="saved-kw-text">' + esc(s.kw) + '</strong>' +
+            '<span class="saved-kw-meta">' + esc(metaBits.join(' · ')) + '</span>' +
+          '</div>' +
+          '<button type="button" class="sk-del" data-id="' + esc(s.id) + '" aria-label="' + esc(s.kw) + ' 보관함에서 빼기" title="보관함에서 빼기">★</button>' +
+        '</div>';
+      }).join('');
+    } else { kwList.innerHTML = ''; }
+    $('#savedKwEmpty').hidden = saved.length > 0;
+
+    const setList = $('#savedSetsList');
+    if (sets.length) {
+      setList.innerHTML = sets.map(function (set) {
+        const titles = (set.titles || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+        return '<article class="saved-set" data-id="' + esc(set.id) + '">' +
+          '<header class="saved-set-head">' +
+            '<div><strong class="saved-set-title">' + esc(set.seed) + ' 태그 세트</strong>' +
+            '<span class="saved-set-meta">' + esc(set.count) + '개 키워드 · ' + esc(set.createdAt) + '</span></div>' +
+            '<div class="saved-set-actions">' +
+              '<button type="button" class="btn-ghost small set-copy" data-id="' + esc(set.id) + '">복사</button>' +
+              '<button type="button" class="btn-ghost small danger set-del" data-id="' + esc(set.id) + '">삭제</button>' +
+            '</div>' +
+          '</header>' +
+          '<details class="saved-set-details">' +
+            '<summary>4가지 형식 펼쳐 보기</summary>' +
+            '<div class="saved-set-body">' +
+              '<p class="ss-label">네이버 블로그 태그</p><p class="ss-text">' + esc(set.blog) + '</p>' +
+              '<p class="ss-label">스마트스토어 핵심태그</p><p class="ss-text">' + esc(set.store) + '</p>' +
+              '<p class="ss-label">인스타그램 해시태그</p><p class="ss-text">' + esc(set.insta) + '</p>' +
+              '<p class="ss-label">구글·유튜브 롱테일 제목 아이디어</p><ol class="ss-titles">' + titles + '</ol>' +
+            '</div>' +
+          '</details>' +
+        '</article>';
+      }).join('');
+    } else { setList.innerHTML = ''; }
+    $('#savedSetsEmpty').hidden = sets.length > 0;
+
+    clearArmed = false;
+    const cb = $('#clearLibraryBtn');
+    if (cb) { cb.textContent = '전체 비우기'; cb.classList.remove('armed'); }
+  }
+
+  /* ============================================================
+     7. 태그·해시태그 조합기
+     ============================================================ */
+  const FORMAT_INFO = {
+    blog: { label: '네이버 블로그 발행 태그', desc: '콤마(,)로 구분 · 선택한 키워드 전체' },
+    store: { label: '스마트스토어 핵심태그', desc: '최대 10개 · 틈새도 높은 순' },
+    insta: { label: '인스타그램 해시태그', desc: '최대 20개 · 공백 제거 후 # 붙임' },
+    titles: { label: '구글·유튜브 롱테일 제목 아이디어', desc: '5개 · 틈새도 높은 키워드 기준' }
+  };
+  const TITLE_SETS = {
+    cafe: [
+      function (k) { return k + ' 솔직 후기 — 가기 전에 확인할 위치·주차·분위기'; },
+      function (k) { return k + ' 총정리｜' + (state.city || state.region || '동네') + '에서 고르는 기준'; },
+      function (k) { return k + ' 추천 — 오늘 바로 가기 좋은 곳'; },
+      function (k) { return k + ' 가격·영업시간·예약 한눈에 정리'; },
+      function (k, k2) { return k2 ? k + ' vs ' + k2 + ' — 어디가 내 취향일까' : k + ' 하나만 알아도 충분할까 — 고르는 기준 정리'; }
+    ],
+    stay: [
+      function (k) { return k + ' 후기｜가족·커플이 꼭 확인할 포인트'; },
+      function (k) { return k + ' 추천 — 예약 전에 보는 체크리스트'; },
+      function (k) { return k + ' 가격·후기 총정리'; },
+      function (k) { return k + ' 예약 전 체크리스트 — 주차·시설·환불 규정'; },
+      function (k, k2) { return k2 ? k + ' vs ' + k2 + ' 비교 — 어떤 숙소가 맞을까' : k + ' 하나만 알아도 충분할까 — 숙소 고르는 기준'; }
+    ],
+    food: [
+      function (k) { return k + ' 솔직 후기 — 가기 전에 확인할 위치·주차·웨이팅'; },
+      function (k) { return k + ' 총정리｜' + (state.city || state.region || '동네') + '에서 고르는 기준'; },
+      function (k) { return k + ' 추천 — 오늘 바로 가기 좋은 곳'; },
+      function (k) { return k + ' 가격·영업시간·예약 한눈에 정리'; },
+      function (k, k2) { return k2 ? k + ' vs ' + k2 + ' — 어디가 내 취향일까' : k + ' 하나만 알아도 충분할까 — 고르는 기준 정리'; }
+    ],
+    beauty: [
+      function (k) { return k + ' 후기 — 가기 전에 확인할 가격·주차·예약'; },
+      function (k) { return k + ' 총정리｜' + (state.city || state.region || '동네') + '에서 고르는 기준'; },
+      function (k) { return k + ' 추천 — 처음 방문해도 실패 없는 곳'; },
+      function (k) { return k + ' 비용·영업시간·예약 한눈에 정리'; },
+      function (k, k2) { return k2 ? k + ' vs ' + k2 + ' — 어디가 내 취향일까' : k + ' 하나만 알아도 충분할까 — 고르는 기준 정리'; }
+    ],
+    realestate: [
+      function (k) { return k + ' 알아볼 때 꼭 확인할 것 (가격·관리비·주차)'; },
+      function (k) { return k + ' 추천｜조건별로 골라 보는 방법'; },
+      function (k) { return k + ' 후기 — 직접 알아본 솔직 정리'; },
+      function (k) { return k + ' 시세·계약 전 체크리스트'; },
+      function (k, k2) { return k2 ? k + ' vs ' + k2 + ' 비교 — 무엇이 다를까' : k + ' 하나만 알아도 충분할까 — 원룸 고르는 기준'; }
+    ],
+    product: [
+      function (k) { return k + ' 후기｜써 보고 정리한 장단점'; },
+      function (k) { return k + ' 고르는 기준 5가지 (초보자용)'; },
+      function (k) { return k + ' 가격 비교 — 비슷한 상품과 무엇이 다를까'; },
+      function (k) { return k + ' 추천｜가성비 기준 베스트'; },
+      function (k, k2) { return k2 ? k + ' vs ' + k2 + ' 비교 리뷰' : k + ' 하나만 알아도 충분할까 — 상품 고르는 기준'; }
+    ]
+  };
+
+  function getSelectedItems() {
+    return sortByNiche((state.keywords || []).filter(function (e) { return state.selected.has(e.kwKey); }));
+  }
+  function buildTitles(sel) {
+    const kws = sel.map(function (e) { return e.kw; });
+    if (!kws.length) return [];
+    const set = TITLE_SETS[state.domain] || TITLE_SETS.product;
+    const out = [];
+    for (let i = 0; i < 5; i++) {
+      const k = kws[i] || kws[0];
+      const k2 = kws[i + 1] || (kws.length > 1 ? kws[0] : '');
+      out.push(set[i](k, k2));
+    }
+    return out;
+  }
+  function buildOutputs() {
+    const sel = getSelectedItems();
+    const kws = sel.map(function (e) { return e.kw; });
+    const blog = kws.join(', ');
+    const store = kws.slice(0, 10).join(', ');
+    const insta = kws.slice(0, 20).map(function (k) {
+      return '#' + k.replace(/\s+/g, '').replace(/[#.,!?'"·/]/g, '');
+    }).join(' ');
+    const titles = buildTitles(sel);
+    return { count: kws.length, kws: kws, blog: blog, store: store, insta: insta, titles: titles };
+  }
+
+  function renderTagOutput() {
+    const out = buildOutputs();
+    state.outputs = out;
+    const fmt = state.activeFormat || 'blog';
+    const fi = FORMAT_INFO[fmt];
+    const ta = $('#tagOutput');
+    let text = '';
+    if (out.count) text = fmt === 'titles' ? out.titles.map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n') : out[fmt];
+    ta.value = text;
+    let countNote = '';
+    if (fmt === 'blog') countNote = out.count + '개 키워드';
+    else if (fmt === 'store') countNote = Math.min(out.count, 10) + ' / 10개 (선택 ' + out.count + '개 중 틈새도 높은 순)';
+    else if (fmt === 'insta') countNote = Math.min(out.count, 20) + ' / 20개';
+    else countNote = (out.count ? 5 : 0) + '개 제목 아이디어';
+    $('#tagOutputInfo').textContent = out.count ? fi.label + ' · ' + countNote + ' — ' + fi.desc : fi.label + ' · ' + fi.desc;
+    $('#tagSelectedInfo').textContent = '선택 ' + out.count + '개';
+    $$('.tag-tab').forEach(function (b) {
+      const on = b.getAttribute('data-format') === fmt;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#copyOutputBtn').disabled = !out.count;
+    $('#saveSetBtn').disabled = !out.count;
+    if (!out.count) $('#copyFallback').hidden = true;
+  }
+
+  /* ============================================================
+     8. 복사·보관함·CSV
+     ============================================================ */
+  function hideCopyFallback() { $('#copyFallback').hidden = true; }
+  function showCopyFallback(srcEl) {
+    $('#copyFallback').hidden = false;
+    if (srcEl && typeof srcEl.focus === 'function') {
+      try {
+        srcEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        srcEl.focus({ preventScroll: true });
+        srcEl.select();
+        if (srcEl.setSelectionRange) srcEl.setSelectionRange(0, srcEl.value.length);
+      } catch (e) {}
+    }
+    toast('자동 복사가 막혀 있어요 — 내용을 길게 눌러 복사해 주세요');
+  }
+  function copyText(text, srcEl) {
+    if (!text) { toast('복사할 내용이 없어요'); return false; }
+    const helper = $('#copyHelper');
+    let ok = false;
+    try {
+      helper.value = text;
+      helper.focus({ preventScroll: true });
+      helper.select();
+      helper.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    try { helper.value = ''; helper.blur(); } catch (e) {}
+    if (ok) { hideCopyFallback(); toast('복사했어요'); return true; }
+    showCopyFallback(srcEl);
+    return false;
+  }
+
+  function toggleSave(item) {
+    const idx = store.saved.findIndex(function (s) { return s.kwKey === item.kwKey; });
+    if (idx >= 0) {
+      store.saved.splice(idx, 1);
+      persist(); renderGrid(); renderLibrary();
+      toast('보관함에서 뺐어요');
+    } else {
+      store.saved.unshift({
+        id: uid(), kw: item.kw, kwKey: item.kwKey, type: item.type, score: item.score,
+        relief: item.relief, ac: !!item.ac, seed: state.seed, savedAt: nowStr()
+      });
+      persist(); renderGrid(); renderLibrary();
+      toast('보관함에 별표 저장했어요');
+    }
+  }
+  function toggleSelect(key) {
+    if (state.selected.has(key)) state.selected.delete(key);
+    else state.selected.add(key);
+    renderGrid();
+  }
+  function saveCurrentSet() {
+    const out = state.outputs;
+    if (!out || !out.count) return;
+    const set = {
+      id: uid(), seed: state.seed, domain: state.domain, createdAt: nowStr(), count: out.count,
+      keywords: out.kws.slice(0, 40), blog: out.blog, store: out.store, insta: out.insta, titles: out.titles
+    };
+    store.sets.unshift(set);
+    persist(); renderLibrary();
+    toast('태그 세트를 보관함에 저장했어요');
+  }
+  function setToText(set) {
+    const titles = (set.titles || []).map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n');
+    return '[키워드세공] 대표 키워드: ' + set.seed + '\n\n' +
+      '■ 네이버 블로그 태그\n' + (set.blog || '') + '\n\n' +
+      '■ 스마트스토어 핵심태그\n' + (set.store || '') + '\n\n' +
+      '■ 인스타그램 해시태그\n' + (set.insta || '') + '\n\n' +
+      '■ 구글·유튜브 롱테일 제목 아이디어\n' + titles;
+  }
+  function exportCsv() {
+    const rows = [['구분', '대표키워드', '항목', '내용', '유형', '틈새도(참고 추정치)', '예상 광고 경쟁 완화 수준', '자동완성 확인', '저장일시']];
+    (store.saved || []).forEach(function (s) {
+      const tm = TYPE_META[s.type];
+      rows.push(['변형 키워드', s.seed || '', s.kw, '', tm ? tm.label : '', s.score != null ? String(s.score) : '', s.relief || '', s.ac ? '확인' : '', s.savedAt || '']);
+    });
+    (store.sets || []).forEach(function (set) {
+      rows.push(['태그 세트', set.seed || '', '네이버 블로그 태그', set.blog || '', '', '', '', '', set.createdAt || '']);
+      rows.push(['태그 세트', set.seed || '', '스마트스토어 핵심태그', set.store || '', '', '', '', '', set.createdAt || '']);
+      rows.push(['태그 세트', set.seed || '', '인스타그램 해시태그', set.insta || '', '', '', '', '', set.createdAt || '']);
+      (set.titles || []).forEach(function (t, i) {
+        rows.push(['태그 세트', set.seed || '', '롱테일 제목 아이디어 ' + (i + 1), t, '', '', '', '', set.createdAt || '']);
+      });
+    });
+    if (rows.length === 1) { toast('보관함에 내려받을 항목이 없어요'); return; }
+    function cell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'; }
+    const csv = '\uFEFF' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n') + '\r\n';
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const d = new Date();
+    const stamp = '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    const a = document.createElement('a');
+    a.href = url; a.download = '키워드세공_보관함_' + stamp + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('CSV 파일을 내려받았어요');
+  }
+
+  /* ============================================================
+     9. 세공 실행·이벤트
+     ============================================================ */
+  function runSegong() {
+    const seed = $('#seedInput').value.trim();
+    if (!seed) {
+      const card = $('.segong-card');
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      $('#seedInput').focus();
+      toast('대표 키워드를 먼저 입력해 주세요');
+      return;
+    }
+    const region = $('#regionInput').value.trim();
+    const category = $('#categoryInput').value.trim();
+    const target = $('#targetInput').value.trim();
+    const built = buildKeywords(seed, region, category, target);
+    if (!built || !built.items.length) { toast('키워드를 만들지 못했어요. 다른 키워드로 시도해 주세요'); return; }
+
+    state.meta = built.meta;
+    state.keywords = built.items;
+    state.domain = built.meta.domain;
+    state.seed = built.meta.seed;
+    state.city = built.meta.city;
+    state.region = built.meta.region;
+    state.filter = 'all';
+    state.sort = 'niche';
+    $('#sortSelect').value = 'niche';
+
+    const top = sortByNiche(built.items).slice(0, 12);
+    state.selected = new Set(top.map(function (e) { return e.kwKey; }));
+
+    /* 프리셋 버튼 활성 상태 */
+    $$('.js-preset').forEach(function (b) {
+      b.classList.toggle('active', !!built.preset && b.getAttribute('data-preset') === built.preset.id);
+    });
+    const note = $('#presetNote');
+    if (built.preset) {
+      const p = built.preset;
+      if (p.ac) {
+        const acCount = built.items.filter(function (e) { return e.ac; }).length;
+        note.innerHTML = '<strong>' + esc(p.label) + '</strong> 프리셋 · ' + esc(p.note) + ' · 2026-12-20 네이버·구글 자동완성에서 실제로 확인된 키워드 <strong>' + acCount + '개</strong>를 반영했습니다.';
+      } else {
+        note.innerHTML = '<strong>' + esc(p.label) + '</strong> 프리셋 · ' + esc(p.note) + ' — 입력값을 자유롭게 바꿔 다시 세공해 보세요.';
+      }
+      note.hidden = false;
+    } else {
+      note.hidden = true;
+    }
+
+    $('#resultPlaceholder').hidden = true;
+    $('#resultBody').hidden = false;
+    renderResultHeader(built);
+    renderGrid();
+    setTimeout(function () { $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+
+  let clearArmed = false;
+
+  function bindEvents() {
+    $('#segongForm').addEventListener('submit', function (e) { e.preventDefault(); runSegong(); });
+
+    $$('.js-preset').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const id = btn.getAttribute('data-preset');
+        const p = PRESETS[id]; if (!p) return;
+        $('#seedInput').value = p.seed;
+        $('#regionInput').value = p.region;
+        $('#categoryInput').value = p.category;
+        $('#targetInput').value = p.target;
+        runSegong();
+      });
+    });
+
+    $('#filterChips').addEventListener('click', function (e) {
+      const b = e.target.closest('.chip'); if (!b) return;
+      state.filter = b.getAttribute('data-filter') || 'all';
+      renderGrid();
+    });
+    $('#sortSelect').addEventListener('change', function (e) {
+      state.sort = e.target.value; renderGrid();
+    });
+    $('#selectTopBtn').addEventListener('click', function () {
+      const top = sortByNiche(state.keywords || []).slice(0, 12);
+      state.selected = new Set(top.map(function (e) { return e.kwKey; }));
+      renderGrid(); toast('상위 12개를 선택했어요');
+    });
+    $('#clearSelBtn').addEventListener('click', function () {
+      state.selected.clear(); renderGrid(); toast('선택을 해제했어요');
+    });
+
+    $('#kwGrid').addEventListener('click', function (e) {
+      const card = e.target.closest('.kw-card'); if (!card) return;
+      const key = card.getAttribute('data-key');
+      const item = (state.keywords || []).find(function (x) { return x.kwKey === key; });
+      if (!item) return;
+      if (e.target.closest('.star-btn')) { toggleSave(item); return; }
+      toggleSelect(key);
+    });
+
+    $('#afterOthers').addEventListener('click', function (e) {
+      const b = e.target.closest('.after-chip'); if (!b) return;
+      const key = b.getAttribute('data-key');
+      if (!key) return;
+      if (state.selected.has(key)) { toast('이미 선택된 키워드예요'); return; }
+      state.selected.add(key);
+      renderGrid();
+      toast('태그 조합에 담았어요');
+    });
+
+    $$('.tag-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        state.activeFormat = tab.getAttribute('data-format') || 'blog';
+        renderTagOutput();
+      });
+    });
+    $('#copyOutputBtn').addEventListener('click', function () {
+      const ta = $('#tagOutput');
+      copyText(ta.value, ta);
+    });
+    $('#saveSetBtn').addEventListener('click', saveCurrentSet);
+
+    $('#library').addEventListener('click', function (e) {
+      const skDel = e.target.closest('.sk-del');
+      if (skDel) {
+        const id = skDel.getAttribute('data-id');
+        store.saved = store.saved.filter(function (s) { return s.id !== id; });
+        persist(); renderGrid(); renderLibrary();
+        toast('보관함에서 뺐어요');
+        return;
+      }
+      const setDel = e.target.closest('.set-del');
+      if (setDel) {
+        const id = setDel.getAttribute('data-id');
+        store.sets = store.sets.filter(function (s) { return s.id !== id; });
+        persist(); renderLibrary();
+        toast('태그 세트를 삭제했어요');
+        return;
+      }
+      const setCopy = e.target.closest('.set-copy');
+      if (setCopy) {
+        const id = setCopy.getAttribute('data-id');
+        const set = store.sets.find(function (s) { return s.id === id; });
+        if (set) copyText(setToText(set), null);
+      }
+    });
+
+    $('#exportCsvBtn').addEventListener('click', exportCsv);
+    $('#clearLibraryBtn').addEventListener('click', function () {
+      const btn = $('#clearLibraryBtn');
+      if (!store.saved.length && !store.sets.length) { toast('보관함이 이미 비어 있어요'); return; }
+      if (!clearArmed) {
+        clearArmed = true;
+        btn.classList.add('armed');
+        btn.textContent = '한 번 더 누르면 전체 삭제';
+        setTimeout(function () {
+          if (clearArmed) { clearArmed = false; btn.classList.remove('armed'); btn.textContent = '전체 비우기'; }
+        }, 4000);
+        return;
+      }
+      store.saved = []; store.sets = [];
+      persist(); renderGrid(); renderLibrary();
+      toast('보관함을 모두 비웠어요');
+    });
+
+    /* Esc로 복사 안내 닫기 */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') hideCopyFallback();
+    });
+  }
+
+  /* ============================================================
+     10. 초기화
+     ============================================================ */
+  initFilterChips();
+  bindEvents();
+  renderLibrary();
+  renderGrid();
+})();
+</script>
+</body>
+</html>

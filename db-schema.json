@@ -3,7 +3,7 @@
     "name": "다모아0원 무료 플랫폼",
     "hubFile": "korea-free-hub/index.html",
     "schemaVersion": "3.0.0",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-20",
     "storageEngine": "Browser localStorage (per-key, key = prefix + id)",
     "syncImplement": "localStorage only (Google Drive / Google Sheets sync is a design plan, not yet implemented)",
     "exportFilePattern": "korea-free-hub-backup-YYYYMMDD.json",
@@ -15,8 +15,8 @@
       "Only data the user creates or toggles (posts, listings, favorites, checklists, memos) is persisted.",
       "Apps are linked by relative paths (../<app>/index.html) so the whole web-apps folder can be deployed as-is."
     ],
-    "appCount": 17,
-    "versionNote": "v3.0.0 — 11~17위 신규 라이브 앱 7종 추가(정리콕·출석/포인트 레이더·로컬 체험단 0%·오늘의 운세/타로·실손 청구 체크·청약/전세안심 레이더·인스타→지도/음력 변환), 지원금레이더 고수요 환급금·장려금 섹션 추가, PWA(manifest·서비스 워커·아이콘) 적용.",
+    "appCount": 19,
+    "versionNote": "v3.0.0 — 11~17위 신규 라이브 앱 7종 추가(정리콕·출석/포인트 레이더·로컬 체험단 0%·오늘의 운세/타로·실손 청구 체크·청약/전세안심 레이더·인스타→지도/음력 변환), 지원금레이더 고수요 환급금·장려금 섹션 추가, PWA(manifest·서비스 워커·아이콘) 적용 / 2026-12-20: 패밀리 도구 2종(아이템나침반·키워드세공) 추가로 총 19개 플랫폼.",
     "pwa": {
       "manifest": "manifest.webmanifest",
       "serviceWorker": "sw.js",
@@ -979,16 +979,123 @@
       },
       "sampleData": "1900~2049년 음력→양력 변환표(LUNAR_TABLE, 한국천문연구원 음양력 데이터 기반 korean_lunar_calendar로 생성·전수 대조)와 포항·경주 샘플 10곳은 HTML 내장 상수(저장 대상 아님). 지도 링크는 map.kakao.com·map.naver.com 검색 URL로 변환.",
       "v3Note": "지원 범위: 음력 1900~2049년, 양력 변환 표 2026~2030년. 범위 밖은 추측하지 않고 안내만 표시. .ics 파일은 2026~2030년 양력 생신을 종일 VEVENT 5개로 생성."
+    },
+    "item-compass": {
+      "rank": null,
+      "familyTool": true,
+      "name": "아이템나침반",
+      "version": "1.0",
+      "subtitle": "검색·트렌드 기반 사업 아이템·키워드 발굴",
+      "folder": "item-compass/index.html",
+      "source": "built-in-preview-approved (2026-12-20)",
+      "keys": [
+        {
+          "pattern": "itemcompass.v1.bookmarks",
+          "valueType": "json",
+          "description": "별표 저장한 내 아이템(북마크) 목록",
+          "fields": {
+            "key": "string",
+            "keyword": "string",
+            "category": "string",
+            "demand": "number",
+            "competition": "number",
+            "trend": "string",
+            "note": "string",
+            "evidence": "string"
+          }
+        },
+        {
+          "pattern": "itemcompass.v1.roadmaps",
+          "valueType": "json",
+          "description": "키워드별 4단계 실행 로드맵 체크 상태 (key → boolean[])",
+          "fields": {
+            "step0": "boolean",
+            "step1": "boolean",
+            "step2": "boolean",
+            "step3": "boolean"
+          }
+        },
+        {
+          "pattern": "itemcompass.v1.alerts",
+          "valueType": "json",
+          "description": "키워드 알림 예약(키 문자열 배열 · 실제 발송 없음)"
+        },
+        {
+          "pattern": "itemcompass.v1.usage",
+          "valueType": "json",
+          "description": "날짜별 무료 조회 횟수",
+          "fields": {
+            "date": "string (YYYY-M-D)",
+            "lookups": "number"
+          }
+        },
+        {
+          "pattern": "itemcompass.v1.adminVisits",
+          "valueType": "number",
+          "description": "관리자용 로컬 테스트 카운터(실제 방문자 집계 아님)"
+        },
+        {
+          "pattern": "itemcompass.v1.alertSignup",
+          "valueType": "json",
+          "description": "알림 신청 로컬 시연 표시",
+          "fields": {
+            "saved": "boolean",
+            "at": "string (ISO 8601)"
+          }
+        }
+      ],
+      "sheetsTabs": [
+        "내아이템(북마크)",
+        "실행로드맵",
+        "알림예약"
+      ],
+      "driveFolder": "korea-free-hub-db/item-compass/",
+      "driveLayout": {
+        "bookmarks": "korea-free-hub-db/item-compass/bookmarks.json",
+        "roadmaps": "korea-free-hub-db/item-compass/roadmaps.json",
+        "usage": "korea-free-hub-db/item-compass/usage.json"
+      },
+      "sampleData": "내장 키워드 166개·10개 카테고리(data/keywords.json·data/keywords.js)와 수요·경쟁 지표·추세는 참고용 예시 데이터이며 실제 네이버 검색량·상품수를 실시간 조회한 값이 아니다. 기회점수 = √(수요 × (100 − 경쟁)) 참고 점수.",
+      "pricingNote": "첫 1개월 전면 무료·유입 100명까지 무료 오픈 예정. 프로 플랜 월 3,900원 / 연 결제 시 월 2,900원 예정(출시 전 안내이며 현재 결제 기능 없음). 로그인 없음."
+    },
+    "keyword-segong": {
+      "rank": null,
+      "familyTool": true,
+      "name": "키워드세공",
+      "version": "1.0",
+      "subtitle": "네이버·구글 가성비 키워드·해시태그 발굴",
+      "folder": "keyword-segong/index.html",
+      "source": "built-in-preview-approved (2026-12-20)",
+      "keys": [
+        {
+          "pattern": "keywordSegong.v1",
+          "valueType": "json",
+          "description": "보관함 — 별표 저장한 키워드(saved)와 태그 세트(sets)",
+          "fields": {
+            "saved": "array (id·kw·kwKey·type·score·relief·ac·seed·savedAt)",
+            "sets": "array (id·seed·domain·createdAt·count·keywords·blog·store·insta·titles)"
+          }
+        }
+      ],
+      "sheetsTabs": [
+        "보관함(키워드·태그세트)"
+      ],
+      "driveFolder": "korea-free-hub-db/keyword-segong/",
+      "driveLayout": {
+        "keywordSegong.v1": "korea-free-hub-db/keyword-segong/keywordSegong.v1.json"
+      },
+      "sampleData": "대표 키워드·지역·업종·타깃 입력으로 조합 생성하는 변형 키워드 30~50개 이상·해시태그·롱테일 제목과 구체성·틈새도 점수는 단어 구조 기반 참고 추정치이며 실제 검색량·CPC 데이터가 아니다.",
+      "pricingNote": "초기 무료 오픈(로그인 없음·결제 기능 없음). 참고 추정치."
     }
   },
   "hubExport": {
     "fileName": "korea-free-hub-backup-YYYYMMDD.json",
     "trigger": "korea-free-hub/index.html > DB 설계 > '내 데이터 JSON 내보내기' 버튼",
     "example": {
-      "exportedAt": "2026-12-19T09:00:00.000Z",
+      "exportedAt": "2026-12-20T05:00:00.000Z",
       "hub": "다모아0원 무료 플랫폼",
       "version": "3.0",
-      "note": "localStorage key-value backup for Google Drive / Sheets sync (all 17 platforms). Sample data is not included; only this browser's saved keys are exported.",
+      "note": "localStorage key-value backup for Google Drive / Sheets sync (all 19 platforms). Sample data is not included; only this browser's saved keys are exported.",
       "apps": {
         "dongnaenanoom": {
           "dn_fav_pk-bike": "1",
@@ -1063,6 +1170,13 @@
           "lt_place_p1a2b3c": "{\"id\":\"p1a2b3c\",\"name\":\"마초마린 카페\",\"createdAt\":1766100000000}",
           "lt_visit_p1a2b3c": "1",
           "lt_lunar_f1766100000000": "{\"id\":\"f1766100000000\",\"name\":\"어머니\",\"month\":8,\"day\":15,\"leap\":false,\"birthYear\":1958,\"createdAt\":1766100000000}"
+        },
+        "item-compass": {
+          "itemcompass.v1.bookmarks": "[{\"key\":\"k0\",\"keyword\":\"포항 브런치\",\"category\":\"외식·카페\",\"demand\":72,\"competition\":38,\"trend\":\"상승\",\"note\":\"\",\"evidence\":\"\"}]",
+          "itemcompass.v1.usage": "{\"date\":\"2026-12-20\",\"lookups\":1}"
+        },
+        "keyword-segong": {
+          "keywordSegong.v1": "{\"saved\":[{\"id\":\"abc123\",\"kw\":\"포항 브런치 카페\",\"kwKey\":\"pohangbrunchcafe\",\"type\":\"지역\",\"score\":78,\"relief\":\"높음\",\"ac\":false,\"seed\":\"포항 카페\",\"savedAt\":\"2026.12.20 14:30\"}],\"sets\":[]}"
         }
       }
     }
@@ -1085,7 +1199,9 @@
       "korea-free-hub-db/localtrial/{applies,recruits}/",
       "korea-free-hub-db/silsoncheck/{docs,claims}/",
       "korea-free-hub-db/safehome/{checks,houses}/",
-      "korea-free-hub-db/lifetools/{places,visits,lunar}/"
+      "korea-free-hub-db/lifetools/{places,visits,lunar}/",
+      "korea-free-hub-db/item-compass/{bookmarks,roadmaps,usage}/",
+      "korea-free-hub-db/keyword-segong/"
     ],
     "sheets": {
       "spreadsheetName": "다모아0원 무료 플랫폼 DB",
@@ -1169,6 +1285,14 @@
           "지도장소",
           "방문체크",
           "가족생신"
+        ],
+        "item-compass": [
+          "내아이템(북마크)",
+          "실행로드맵",
+          "알림예약"
+        ],
+        "keyword-segong": [
+          "보관함(키워드·태그세트)"
         ]
       }
     },
@@ -1183,7 +1307,8 @@
     "허브·이웃마루·지원금레이더·안심메디 24·알뜰체크·주차콕·다시일터·초대톡·산지직통 0%·정리콕·출석/포인트 레이더·로컬 체험단 0%·오늘의 운세/타로·실손 청구 체크·청약/전세안심 레이더·인스타→지도/음력 변환의 기본 데이터는 모두 예시 데이터이며 실제 거래·공고·진료·가격·주차·채용·초대장·산지 상품·구독료·포인트·체험단·운세·보험금·전세가율 정보가 아니다.(마초마린 카페·경주 보문채펜션 공개 정보는 공개 자료 기준)",
     "6~10위 앱(알뜰체크·주차콕·다시일터·초대톡·산지직통 0%)은 v2.0 월드클래스 업그레이드로 추가된 가격 추이·구매 타이밍·혼잡도·주차 요금·매칭 점수·D-Day·식순·RSVP·제철·공동구매 참여 인원·3단 가격 비교·절약액 모두 예시 데이터·가정치로 계산한 참고 정보다.",
     "미식한바퀴 v3.0과 바로숙박 0% v2.1은 박상준님의 Pickle이 전달한 HTML을 수정 없이 복사한 것이다.",
-    "이 스키마는 2026-12-19 기준 현재 코드에 실제로 쓰이는 localStorage 키만 기록한다. (1~17위 앱 17개 플랫폼 · schemaVersion 3.0.0 · PWA 적용)",
-    "11~17위 앱(정리콕·출석/포인트 레이더·로컬 체험단 0%·오늘의 운세/타로·실손 청구 체크·청약/전세안심 레이더·인스타→지도/음력 변환)은 2026-12-19 신규 제작한 독립 웹 앱이다. 예상 이용료·포인트·연간 회수액·체험단 예시 카드·타로/운세·청구 서류·전세가율 판정은 참고 예시이며, 음력→양력 변환표(1900~2049)는 한국천문연구원 음양력 기반 생성 데이터를 내장해 오프라인 계산한다."
+    "이 스키마는 2026-12-20 기준 현재 코드에 실제로 쓰이는 localStorage 키만 기록한다. (1~17위 앱 17종 + 패밀리 도구 2종(아이템나침반·키워드세공) = 19개 플랫폼 · schemaVersion 3.0.0 · PWA 적용)",
+    "11~17위 앱(정리콕·출석/포인트 레이더·로컬 체험단 0%·오늘의 운세/타로·실손 청구 체크·청약/전세안심 레이더·인스타→지도/음력 변환)은 2026-12-19 신규 제작한 독립 웹 앱이다. 예상 이용료·포인트·연간 회수액·체험단 예시 카드·타로/운세·청구 서류·전세가율 판정은 참고 예시이며, 음력→양력 변환표(1900~2049)는 한국천문연구원 음양력 기반 생성 데이터를 내장해 오프라인 계산한다.",
+    "패밀리 도구 2종(아이템나침반·키워드세공)은 2026-12-20 추가한 독립 웹 앱이다. 내장 키워드·수요·경쟁·가성비 지표와 기회점수·예상 광고 경쟁 완화 수준은 단어 구조·내장 데이터 기반 참고 추정치·예시 데이터이며 실제 검색량·CPC·상품수가 아니고, 두 도구 모두 로그인 없음·현재 결제 기능 없음이다."
   ]
 }
