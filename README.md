@@ -1,11 +1,11 @@
 # 다모아0원 무료 플랫폼 · 대한민국 생활 무료 앱 통합 포털 (무료 독립 웹 앱 모음)
 
-수수료 0원·광고비 0원을 목표로 만든 **단독 실행형(standalone) 한국어 웹 앱** 모음입니다. 현재 **1~17위 라이브 플랫폼 17개 + 패밀리 도구 3종(아이템나침반·키워드세공·앱부티크) + 글로벌 K-컬처 5종(소리한글·K-Glow Med & Shop·K-Name Studio·K-Bite Guide·K-Stay Travel) + 브리핑타임즈 1종 + AI 신사업 5종(AI 점원 스튜디오·AI 행정데스크·AI 팀룸·완성본 스튜디오·AI 안전검수 랩) = 총 31개**가 연결되어 있습니다.
+수수료 0원·광고비 0원을 목표로 만든 **단독 실행형(standalone) 한국어 웹 앱** 모음입니다. 현재 **1~17위 라이브 플랫폼 17개 + 패밀리 도구 3종(아이템나침반·키워드세공·앱부티크) + 글로벌 K-컬처 5종(소리한글·K-Glow Med & Shop·K-Name Studio·K-Bite Guide·K-Stay Travel) + 브리핑타임즈 1종 + AI 신사업 5종(AI 점원 스튜디오·AI 행정데스크·AI 팀룸·완성본 스튜디오·AI 안전검수 랩) + 신규 웹앱 6종(필지가설계3D·AI 운영관제 스튜디오·보이스샵 빌더·AI 커머스 입점 킷·휴먼사인 안심확인·로컬배송 AI 데스크) = 총 37개**가 연결되어 있습니다.
 모든 앱은 외부 CDN·외부 스크립트·외부 이미지 요청 없이 **하나의 HTML 파일**로 동작하며, 설치 없이 브라우저에서 바로 열 수 있습니다. 통합 포털은 **설치형 PWA(Progressive Web App)** 로도 동작해 핸드폰 홈 화면에 앱처럼 설치할 수 있습니다.
 
-- **메인 진입점: 「앱부티크 (App Boutique)」** — https://a01047442488-oss.github.io/korea-free-hub/app-boutique/ (개별 실제 라이브 웹앱 30종 + 예시 입점작 5종 = **총 35종** · 12개 언어 i18n · 자체 PWA 캐시 `app-boutique-shell-v7`). 2026-12-20부터 **다모아0원과 앱부티크를 앱부티크 하나로 통합**했습니다. 개별 30개 라이브 앱의 URL은 전부 그대로 유지됩니다.
+- **메인 진입점: 「앱부티크 (App Boutique)」** — https://a01047442488-oss.github.io/korea-free-hub/app-boutique/ (개별 실제 라이브 웹앱 36종 + 예시 입점작 5종 = **총 41종** · 전 앱 상세 모달에 플랫폼 설명·활용 방법 3단계·추천 대상 안내 · 12개 언어 i18n · 자체 PWA 캐시 `app-boutique-shell-v8`). 2026-12-20부터 **다모아0원과 앱부티크를 앱부티크 하나로 통합**했습니다. 개별 36개 라이브 앱의 URL은 전부 그대로 유지됩니다.
 - GitHub Pages 루트 `index.html`(https://a01047442488-oss.github.io/korea-free-hub/)과 `korea-free-hub/index.html`은 **앱부티크로 자동 연결(리디렉트)**됩니다(쿼리스트링 `?lang=en`·해시도 그대로 전달, 수동 「앱부티크 바로 열기 →」 버튼 포함). 이전 다모아0원 허브 HTML은 `archive-damoa0won.html`(루트·`korea-free-hub/` 양쪽)로 백업 보관하며 외부 메뉴에는 노출하지 않습니다.
-- 루트 서비스 워커 `sw.js` 캐시 버전을 `damoa0won-redirect-v3`로 올려 구 허브 캐시(`damoa0won-v2`)를 정리하고 리디렉트가 즉시 반영되게 했습니다(앱부티크 자체 PWA `app-boutique-shell-v7`은 그대로 유지).
+- 루트 서비스 워커 `sw.js` 캐시 버전을 `damoa0won-redirect-v3`로 올려 구 허브 캐시(`damoa0won-v2`)를 정리하고 리디렉트가 즉시 반영되게 했습니다(앱부티크 자체 PWA `app-boutique-shell-v8`로 갱신).
 - PWA: `manifest.webmanifest` · `sw.js` · `icons/`(icon-192, icon-512, icon-maskable-512, apple-touch-icon, favicon)가 루트와 `korea-free-hub/` 폴더에 동기화되어 있습니다.
 
 ---
@@ -67,7 +67,7 @@ web-apps/
 │   └── index.html          # 패밀리 도구 · 키워드세공 — 네이버·구글 가성비 키워드·해시태그 발굴 (초기 무료 오픈 · 참고 추정치)
 ├── app-boutique/
 │   ├── index.html          # 패밀리 도구 · 앱부티크 (App Boutique) — 웹으로 열고, 손안에 설치하는 프리미엄 웹앱 부티크 (1단계 오픈 · PWA 설치 지원 · 결제 기능은 2단계 예정)
-│   ├── manifest.webmanifest · sw.js · icons/   # 앱부티크 자체 PWA (캐시 app-boutique-shell-v7 · scope ./)
+│   ├── manifest.webmanifest · sw.js · icons/   # 앱부티크 자체 PWA (캐시 app-boutique-shell-v8 · scope ./)
 ├── sorihangul/
 │   ├── index.html          # 글로벌 K-컬처 · 소리한글 (SoriHangul) — 노래로 배우는 한국어 (오리지널 학습 노래 10곡 · EN/한국어 PWA)
 │   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 sorihangul-shell-v1 · scope ./)
@@ -103,7 +103,25 @@ web-apps/
 ├── ai-safety-lab/
 │   ├── index.html          # AI 신사업 · AI 안전검수 랩 (AI Safety Lab) — 출시 전 안전·신뢰 30항목 자가진단 · 고위험 시나리오 8종 · HTML/TXT/JSON 진단 리포트
 │   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 aisafetylab-shell-v1 · scope ./)
-├── db-schema.json          # 31개 플랫폼(앱 17종 + 패밀리 도구 3종 + 글로벌 K-컬처 5종 + 브리핑타임즈 1종 + AI 신사업 5종) localStorage 키 · Google Sheets/Drive 매핑 스키마 문서 (schemaVersion 3.2.0 · appCount 31 · pwa 정보)
+├── pilji-studio-3d/
+│   ├── index.html          # 신규 · 필지가설계3D (Pilji Sketch 3D) — 용도지역 21종 건폐율·용적률·일조권 계산 · 360° 3D 가설계 · 시나리오 A/B/C · PNG·A4 리포트
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 piljistudio3d-shell-v1 · scope ./)
+├── ai-ops-guard/
+│   ├── index.html          # 신규 · AI 운영관제 스튜디오 (AI Ops Guard) — 6개 업종 × 36칸 권한 매트릭스 · 예산 차단 시뮬레이터 · 정책서 · 글로벌 5곳 비교
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 aiopsguard-shell-v1 · scope ./)
+├── voice-shop-builder/
+│   ├── index.html          # 신규 · 보이스샵 빌더 (VoiceShop Builder) — 말·글 한 줄 → 모바일 매장 웹앱 · 업종 5종·테마 4종 · 독립 HTML
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 voiceshop-shell-v1 · scope ./)
+├── agentic-commerce-kit/
+│   ├── index.html          # 신규 · AI 커머스 입점 킷 (Agentic Commerce Kit) — 글로벌 8곳 지도 · 준비도 20항목 · JSON-LD/llms.txt/정책 · 상품 피드 CSV
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 agenticcomm-shell-v1 · scope ./)
+├── human-verify-desk/
+│   ├── index.html          # 신규 · 휴먼사인 안심확인 (HumanSign Desk) — 위험도 점수 · 적응형 질문 9문항 · 서명 캔버스 · 확인 기록서
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 humansign-shell-v1 · scope ./)
+├── local-logistics-ai/
+│   ├── index.html          # 신규 · 로컬배송 AI 데스크 (LocalFlow Desk) — 배송 예외 보드 4업종·6유형 · 응대 대본 · 기록부 CSV · 절감 시뮬레이터
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 localflow-shell-v1 · scope ./)
+├── db-schema.json          # 37개 플랫폼(앱 17종 + 패밀리 도구 3종 + 글로벌 K-컬처 5종 + 브리핑타임즈 1종 + AI 신사업 5종 + 신규 웹앱 6종) localStorage 키 · Google Sheets/Drive 매핑 스키마 문서 (schemaVersion 3.3.0 · appCount 37 · pwa 정보)
 └── README.md               # 이 문서
 ```
 
@@ -134,7 +152,7 @@ web-apps/
 | 17위 | **인스타→지도·음력 변환** · 인스타→카카오맵·음력 생신 양력 변환 | `lifetools/` | 라이브 · 신규 · 검색 수요 4.3만명+ | **Tab A**: 인스타·메모 목록 붙여넣기 → 번호·기호·해시태그 정리·중복 제거 → **카카오맵·네이버지도 검색 링크** 자동 생성, 포항·경주 샘플 10곳, 저장(`lt_place_`)·방문 완료 체크(`lt_visit_`)·삭제. **Tab B**: **음력→양력 변환**(1900~2049년 한국천문연구원 음양력 기반 내장 표, 윤달 지원, 2026~2030년 변환표, 범위 밖은 추측 없이 안내), 태어난 해 양력 생일, 다음 생신 D-Day, 가족 생신 저장(`lt_lunar_`), **`.ics` 캘린더 파일 내려받기**, 미식한바퀴·초대톡 교차 링크 |
 | 패밀리 도구 | **아이템나침반** · 검색·트렌드 기반 사업 아이템·키워드 발굴 | `item-compass/` | 라이브 · NEW · 첫 1개월·유입 100명 무료 오픈 (프로 월 3,900원 / 연 월 2,900원 예정 · 결제 기능 없음) | 키워드 검색 → **기회점수**(√(수요×(100−경쟁)) 참고 점수)와 판정(60점 이상 지금 들어가도 되는 키워드 / 45~59 틈새 공략 / 45 미만 피해야 할 키워드), 내장 키워드 166개·10개 카테고리 필터·정렬(`data/keywords.json`·`data/keywords.js`), 북마크(`itemcompass.v1.bookmarks`·무료 10개 제한), 4단계 실행 로드맵(`itemcompass.v1.roadmaps`), 키워드 알림 미리보기(`itemcompass.v1.alerts`), 단어 구조 기반 수요·경쟁 지표는 참고용 예시 데이터 |
 | 패밀리 도구 | **키워드세공** · 네이버·구글 가성비 키워드·해시태그 발굴 | `keyword-segong/` | 라이브 · NEW · 초기 무료 오픈 (참고 추정치) | 대표 키워드 하나로 지역·상황·의도·계절을 쪼갠 **변형 키워드 30~50개 이상**, 네이버 블로그·스마트스토어·인스타그램 **해시태그**, 구글·유튜브 **롱테일 제목 아이디어** 조합, 보관함 저장(`keywordSegong.v1`의 `saved`·`sets`)과 UTF-8 BOM CSV 내려받기. 구체성·틈새도 점수와 예상 광고 경쟁 완화 수준은 단어 구조 기반 참고 추정치 |
-| 패밀리 도구 | **앱부티크 (App Boutique)** · 웹으로 열고, 손안에 설치하는 프리미엄 웹앱 부티크 | `app-boutique/` | 1단계 오픈 · PWA 설치 지원 (결제 기능은 2단계 예정 · 예시 데이터) | 개별 실제 라이브 웹앱 30종 + 예시 입점작 5종 = **큐레이션 35종**(카테고리·구분(실제 라이브만/예시 입점작만)·PWA 준비도·정렬·**12개 언어 i18n(en·ja·zh-CN·zh-TW·es·fr·de·vi·th·id·ar, RTL ar)**), 상세 모달(라이브 앱 열기 링크·업그레이드 참고 링크), 입점 등록 센터(`appboutique.v1.submissions`, 로컬 저장·CSV/JSON 내보내기), PWA 준비도 6항목 체크, 수수료 계산기, 찜(`appboutique.v1.wishlist`), 자체 PWA(manifest·`sw.js` 캐시 `app-boutique-shell-v7`·icons)와 📲 앱 설치 안내 |
+| 패밀리 도구 | **앱부티크 (App Boutique)** · 웹으로 열고, 손안에 설치하는 프리미엄 웹앱 부티크 | `app-boutique/` | 1단계 오픈 · PWA 설치 지원 (결제 기능은 2단계 예정 · 예시 데이터) | 개별 실제 라이브 웹앱 36종 + 예시 입점작 5종 = **큐레이션 41종**(카테고리·구분(실제 라이브만/예시 입점작만)·PWA 준비도·정렬·**12개 언어 i18n(en·ja·zh-CN·zh-TW·es·fr·de·vi·th·id·ar, RTL ar)**), **전 앱 상세 모달에 ① 플랫폼 설명(이 플랫폼은?) ② 활용 방법 3단계(이렇게 활용해 보세요) ③ 추천 대상(이런 분께 추천해요)** 안내, 상세 모달(라이브 앱 열기 링크·업그레이드 참고 링크), 입점 등록 센터(`appboutique.v1.submissions`, 로컬 저장·CSV/JSON 내보내기), PWA 준비도 6항목 체크, 수수료 계산기, 찜(`appboutique.v1.wishlist`), 자체 PWA(manifest·`sw.js` 캐시 `app-boutique-shell-v8`·icons)와 📲 앱 설치 안내 |
 | 글로벌 K-컬처 | **소리한글 (SoriHangul)** · 노래로 배우는 한국어 | `sorihangul/` | 라이브 · NEW · EN/한국어 · PWA 6/6 | 입문·초급·중급·심화 4단계 **오리지널 학습 노래 10곡**(저작권 0% 자체 제작 멜로디·가사), 가라오케 싱어롱(한 줄 반복·악기 선택), 핵심 단어·문법, 미니 퀴즈, 한글 자모 소리판. 외부 음원 0건(Web Audio API 합성), 오프라인 지원 |
 | 글로벌 K-컬처 | **K-Glow Med & Shop** · K-뷰티·K-의료관광·K-쇼핑 가이드 | `kbeauty-med/` | 라이브 · NEW · EN/한국어 · PWA 6/6 | 피부 타입별 스킨케어 루틴 빌더, 화장품 성분 한↔영 사전 30종과 궁합 가이드, K-의료관광 안전 체크리스트, 면세·텍스리펀드·예산 계산기, 병원·약국 큰 글씨 회화 카드, 한국 의류·신발 사이즈 변환기, K-쇼핑 체크리스트 |
 | 글로벌 K-컬처 | **K-Name Studio** · 한국어 이름 추천·네임카드 PNG·12지신 띠 테스트 | `kname-studio/` | 라이브 · NEW · EN/한국어 · PWA 6/6 | 발음·성격 기반 한국어 이름 3개 추천, 1080×1350 네임카드 PNG 3테마 저장, 12지신 띠 재미 테스트, 한글 발음 표기 변환기, 내 이름함. 회원가입 없이 기기 안에서만 동작 |
@@ -146,6 +164,12 @@ web-apps/
 | AI 신사업 | **AI 팀룸 (AI TeamRoom)** · 소상공인·1인 창업자 AI 직원 팀 빌더 | `ai-teamroom/` | 라이브 · NEW · 무료 · PWA 6/6 S등급 | 7개 업종 × AI 직원 11명(77역할) 자동 편성, 50개 반복 업무 템플릿, 바로 붙여 넣는 실전 프롬프트, 주간 루틴표·월 절감 시간·가치 시뮬레이터. |
 | AI 신사업 | **완성본 스튜디오 (FinishPack Studio)** · 사장님 가게 완성본 5종 무료 제작팩 | `finishpack-studio/` | 라이브 · NEW · 무료 · PWA 6/6 S등급 | 1회 입력으로 브랜드 소개서·슬로건 3안, 미니 랜딩 `.html`, 홍보 글 3종, 1080×1350 포스터 PNG 3테마, GEO FAQ·llms.txt 완성. 외주 견적 비교 계산기·보관함. |
 | AI 신사업 | **AI 안전검수 랩 (AI Safety Lab)** · AI 에이전트 출시 전 안전·신뢰 자가진단 | `ai-safety-lab/` | 라이브 · NEW · 무료 · PWA 6/6 S등급 | 출시 전 안전·신뢰 30항목 자가진단(100점·등급·TOP 5), 고위험 시나리오 모의 테스트 8종과 가드레일 문구, HTML/TXT/JSON 진단 리포트. |
+| 신규 웹앱 | **필지가설계3D (Pilji Sketch 3D)** · 토지·건축 3D 가설계 스튜디오 | `pilji-studio-3d/` | 라이브 · NEW · 무료 · 부동산·중개 · PWA 6/6 S등급 | 토지 용도지역 21종 법정 건폐율·용적률·일조권 사선 제한 자동 계산, 360° 3D 입체 가설계(카페·주택·펜션·근린·다가구·상가주택), 시나리오 A/B/C 비교, 평당 공사비 시뮬레이터, 조감도 PNG & A4 HTML 리포트. 자체 PWA 캐시 `piljistudio3d-shell-v1`. |
+| 신규 웹앱 | **AI 운영관제 스튜디오 (AI Ops Guard)** · AI 에이전트 권한·예산·승인 정책 설계 | `ai-ops-guard/` | 라이브 · NEW · 무료 · 마케팅·도구 · PWA 6/6 S등급 | 6개 업종 × 36칸 권한 매트릭스(자율 실행·사람 승인·절대 금지), 일·월·건당 예산 차단 시뮬레이터, 정책서(MD·JSON·TXT), 글로벌 5곳 비교. 자체 PWA 캐시 `aiopsguard-shell-v1`. |
+| 신규 웹앱 | **보이스샵 빌더 (VoiceShop Builder)** · 말 한 줄로 만드는 내 가게 웹앱 | `voice-shop-builder/` | 라이브 · NEW · 무료 · 매장·카페 · PWA 6/6 S등급 | 말·글 한 줄 → 모바일 매장 웹앱 즉시 완성, 업종 프리셋 5종·컬러 테마 4종, 외부 요청 0 독립 `.html` 매장 페이지 다운로드, 글로벌 5곳 비교. 자체 PWA 캐시 `voiceshop-shell-v1`. |
+| 신규 웹앱 | **AI 커머스 입점 킷 (Agentic Commerce Kit)** · AI 쇼핑 입점 준비 도구 | `agentic-commerce-kit/` | 라이브 · NEW · 무료 · 마케팅·도구 · PWA 6/6 S등급 | 글로벌 8곳 에이전틱 커머스 지도, 입점 준비도 20항목 진단(100점·TOP 5), JSON-LD·`llms.txt`·정책 초안 3종 자동 생성, 상품 피드 CSV(UTF-8 BOM) 빌더. 자체 PWA 캐시 `agenticcomm-shell-v1`. |
+| 신규 웹앱 | **휴먼사인 안심확인 (HumanSign Desk)** · 큰 거래 전 본인 의사 확인·기록 | `human-verify-desk/` | 라이브 · NEW · 무료 · 부동산·중개 · PWA 6/6 S등급 | 6개 업종 고위험 거래 프리셋, 위험도 점수·적응형 확인 질문 9문항, 서명 캔버스, 1회용 확인 기록서(HTML·TXT·JSON), 글로벌 7곳 비교. 자체 PWA 캐시 `humansign-shell-v1`. |
+| 신규 웹앱 | **로컬배송 AI 데스크 (LocalFlow Desk)** · 배송 예외 정리·응대 문구·기록부 | `local-logistics-ai/` | 라이브 · NEW · 무료 · 매장·카페 · PWA 6/6 S등급 | 4개 업종 6종 배송 예외 보드, 문자/이메일/전화 대본 자동 생성, CSV(BOM)/JSON 기록부, 절감 시뮬레이터, 글로벌 6곳 비교. 자체 PWA 캐시 `localflow-shell-v1`. |
 
 ### 2위·3위 파일에 대한 기록 (중요)
 
@@ -244,6 +268,15 @@ web-apps/
 - `sitemap.xml`에 5종 URL(`/ai-clerk/`·`/ai-bizdesk/`·`/ai-teamroom/`·`/finishpack-studio/`·`/ai-safety-lab/`)을 더해 **총 34개 URL**(`lastmod 2026-12-20`)이 되었으며, `llms.txt`·`db-schema.json`(appCount 31, schemaVersion 3.2.0)도 AI 신사업 5종·앱부티크 35종·12개 언어·v7 기준으로 동기화했습니다.
 - 정직 표기: AI 신사업 5종의 ROI·견적·절감 수치·진단 점수·법률/세무 문구는 모두 참고 예시이며, AI 팀룸은 외부 발송이 아닌 프롬프트 패키지, AI 안전검수 랩은 공식 인증이 아닌 출시 전 자체 점검 도구입니다.
 
+### 신규 웹앱 6종 라이브 배포 · 앱부티크 v8 (41종 · 전 앱 설명·활용법 안내) 기록 (2026-12-20)
+
+- 개별 라이브 배포를 마친 **신규 웹앱 6종**을 「앱부티크 (App Boutique)」에 일괄 입점 등록했습니다: **필지가설계3D (Pilji Sketch 3D)**(`pilji-studio-3d/`, 부동산·중개), **AI 운영관제 스튜디오 (AI Ops Guard)**(`ai-ops-guard/`, 마케팅·도구), **보이스샵 빌더 (VoiceShop Builder)**(`voice-shop-builder/`, 매장·카페), **AI 커머스 입점 킷 (Agentic Commerce Kit)**(`agentic-commerce-kit/`, 마케팅·도구), **휴먼사인 안심확인 (HumanSign Desk)**(`human-verify-desk/`, 부동산·중개), **로컬배송 AI 데스크 (LocalFlow Desk)**(`local-logistics-ai/`, 매장·카페). 여섯 앱 모두 무료 · PWA 6/6 S등급입니다.
+- 앱부티크 카탈로그는 **실제 라이브 36종 + 예시 입점작 5종 = 총 41종**이 되었고, 박미영님 지시(**"실제 열기 전에 플랫폼에 대한 설명과 활용 방법 등에 대한 것을 알려줘"**)에 따라 **전체 41종의 상세 모달**에 ① **이 플랫폼은?**(플랫폼 상세 설명) ② **이렇게 활용해 보세요**(번호 1·2·3 실전 활용법) ③ **이런 분께 추천해요**(추천 대상) 세 섹션을 `실제 웹앱 열기 ↗` 버튼 바로 위에 추가했습니다. 카드를 누르면 바로 이동하지 않고 상세 모달이 먼저 열려 설명·활용법을 본 뒤 열 수 있습니다.
+- 12개 언어 인라인 i18n(ko·en·ja·zh-CN·zh-TW·es·fr·de·vi·th·id·ar, RTL ar 유지)에 신규 6종의 전체 필드와 41종의 안내 3종(about·howto·who)·새 섹션 헤더 3개를 번역·추가했습니다(비한국어 11개 언어 한글 잔존 0건). 개수 문구는 12개 언어 전부 `실제 라이브 36종 · 예시 입점작 5종 · 총 41종`으로 일괄 갱신했습니다.
+- `app-boutique/sw.js` 캐시 이름을 **`app-boutique-shell-v8`**로 올리고, `app-boutique/manifest.webmanifest` 설명을 41종·전 앱 안내 기준으로 갱신했습니다.
+- `sitemap.xml`에 6종 URL(`/pilji-studio-3d/`·`/ai-ops-guard/`·`/voice-shop-builder/`·`/agentic-commerce-kit/`·`/human-verify-desk/`·`/local-logistics-ai/`)을 더해 **총 40개 URL**(`lastmod 2026-12-20`)이 되었으며, `llms.txt`·`db-schema.json`(appCount 37, schemaVersion 3.3.0)도 신규 6종·앱부티크 41종·12개 언어·v8 기준으로 동기화했습니다.
+- 정직 표기: 신규 6종의 건폐율·용적률·공사비, 위험도 점수, 절감 수치·벤치마크는 모두 참고 예시이며, 각 앱은 실제 AI 에이전트·결제·법적 본인확인·문자 발송을 대체하지 않는 정책·제작·확인 보조 도구입니다.
+
 ### 다모아0원 → 앱부티크 통합 리디렉트 기록 (2026-12-20 · 박미영님 확정 "①번 앱부티크로 통합")
 
 - **대표 메인 진입점을 「앱부티크 (App Boutique)」(`app-boutique/`) 하나로 통합**했습니다. 기존에 배포해 둔 블로그·QR·공유 링크가 깨지지 않도록 루트 `index.html`과 `korea-free-hub/index.html`을 가벼운 자동 리디렉트 페이지로 교체했습니다(`<meta http-equiv="refresh">` + `location.replace('./app-boutique/' + location.search + location.hash)` + 수동 「앱부티크 바로 열기 →」 버튼, 하위 폴더 버전은 `../app-boutique/`). `?lang=en` 같은 쿼리스트링과 해시도 그대로 전달됩니다.
@@ -282,7 +315,7 @@ python3 -m http.server 8080
 # 브라우저에서 http://localhost:8080/korea-free-hub/ 열기
 ```
 
-> `localStorage`는 출처(origin) 단위로 공유됩니다. `file://`로 열면 브라우저에 따라 파일별로 저장이 분리될 수 있고, 같은 사이트로 배포하면 허브의 "저장된 데이터 현황"과 "JSON 내보내기"가 31개 앱 데이터를 함께 집계합니다.
+> `localStorage`는 출처(origin) 단위로 공유됩니다. `file://`로 열면 브라우저에 따라 파일별로 저장이 분리될 수 있고, 같은 사이트로 배포하면 허브의 "저장된 데이터 현황"과 "JSON 내보내기"가 37개 앱 데이터를 함께 집계합니다.
 
 ---
 
@@ -361,7 +394,7 @@ Google Drive는 정적 웹사이트 호스팅 서비스가 아니므로, Drive�
 | 글로벌 K-컬처 · K-Bite Guide | `kbiteguide.v1` | JSON(lang·favs·checklist·servings·custom·filter·tab·order) |
 | 글로벌 K-컬처 · K-Stay Travel | `kstaytravel.v1` | JSON(v·lang·tab·region·plan[{id,note}]·checks) |
 | 패밀리 도구 · 브리핑타임즈 | `briefingtimes.v1.saved` · `briefingtimes.v1.theme` | JSON 배열(스크랩한 기사 id: a01~a10) / `"light"`·`"dark"`(대비 테마) |
-| 허브 | (내보내기 파일) `korea-free-hub-backup-YYYYMMDD.json` | 31개 앱 키-값 묶음 JSON |
+| 허브 | (내보내기 파일) `korea-free-hub-backup-YYYYMMDD.json` | 37개 앱 키-값 묶음 JSON |
 
 ### Google Drive / Google Sheets 동기화 설계 (미구현 · 설계만)
 
