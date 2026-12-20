@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자산아틀리에 (Asset Atelier) — 6대 영역 재무건강검진·인생 목표·3층 연금 무료 설계 도구</title>
+<meta name="description" content="6대 영역 재무건강검진(현금흐름·비상자금·부채건전성·보장준비·은퇴준비·자산균형) 100점 자가진단과 6각 레이더 차트, 인생 목표 타임라인·현금흐름 시뮬레이터, 비상금·부채 상환(눈덩이 vs 눈사태) 비교, 3층 연금 기초 계산기, 7대 자격증 통합 생태계 로드맵, 스냅샷 보관과 A4 리포트를 무료·오프라인으로 제공하는 교육·자가진단 도구. 개별 상품·종목을 추천하거나 수익률을 보장하지 않으며, 투자자문·일임이 아닙니다.">
+<meta name="theme-color" content="#0F1E38">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="자산아틀리에">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="자산아틀리에">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   자산아틀리에 (Asset Atelier) — Bright Private-Banking Editorial Theme
+   Warm Ivory #FAF6EE · Pure White #FFFFFF · Deep Navy #0F1E38
+   Champagne Gold #B08A45 · Emerald #146C52
+   ========================================================= */
+:root {
+  --ivory: #FAF6EE;
+  --ivory-2: #F4EEE1;
+  --ivory-3: #FCF9F4;
+  --white: #FFFFFF;
+  --navy: #0F1E38;
+  --navy-2: #1B3255;
+  --navy-3: #2B446B;
+  --navy-soft: #E8EDF5;
+  --navy-line: #C9D4E4;
+  --gold: #B08A45;
+  --gold-2: #C9A45F;
+  --gold-d: #7E6030;
+  --gold-soft: #FBF4E4;
+  --gold-line: #EADAB8;
+  --emerald: #146C52;
+  --emerald-d: #0E5340;
+  --emerald-soft: #E9F5EF;
+  --emerald-line: #BFE0D0;
+  --ink: #14213A;
+  --muted: #5E6A7D;
+  --line: #E7DFD0;
+  --line-2: #F1EADD;
+  --rose: #A94444;
+  --rose-soft: #FBEDED;
+  --rose-line: #EFC9C9;
+  --warn: #8E611C;
+  --warn-soft: #FCF4E3;
+  --warn-line: #EFDCB4;
+  --shadow-sm: 0 1px 2px rgba(15, 30, 56, .05), 0 2px 8px rgba(15, 30, 56, .04);
+  --shadow-md: 0 14px 36px rgba(15, 30, 56, .09);
+  --shadow-lg: 0 26px 70px rgba(15, 30, 56, .18);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  --display: Georgia, "Times New Roman", "Noto Serif CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html[data-fs="large"] { font-size: 18.5px; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--ink);
+  background: linear-gradient(180deg, #FCF9F3 0%, var(--ivory) 44%, #F7F1E5 100%);
+  background-attachment: fixed;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; letter-spacing: -0.015em; }
+p { margin: 0; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--emerald-d); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+::selection { background: var(--gold-line); color: var(--navy); }
+:focus-visible { outline: 3px solid rgba(176, 138, 69, .45); outline-offset: 2px; border-radius: 8px; }
+.skip { position: absolute; left: -9999px; top: 0; z-index: 999; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 0 0 12px 0; }
+.skip:focus { left: 0; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(255, 253, 248, .94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gold-line);
+}
+.hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; padding-top: 8px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-mark { width: 42px; height: 42px; flex: none; border-radius: 13px; background: linear-gradient(145deg, var(--navy) 0%, var(--navy-2) 100%); box-shadow: 0 6px 16px rgba(15, 30, 56, .22); display: inline-flex; align-items: center; justify-content: center; }
+.brand-mark svg { width: 30px; height: 30px; display: block; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.brand-text strong { font-family: var(--display); font-size: 1.18rem; font-weight: 700; color: var(--navy); letter-spacing: .01em; white-space: nowrap; }
+.brand-text small { font-size: 0.6rem; font-weight: 800; color: var(--gold-d); letter-spacing: .18em; white-space: nowrap; }
+.header-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+.fs-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--ivory-2); border: 1px solid var(--line); }
+.fs-toggle button { appearance: none; border: 0; background: transparent; border-radius: 999px; padding: 6px 11px; font-size: 0.74rem; font-weight: 800; color: var(--muted); line-height: 1.2; white-space: nowrap; }
+.fs-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: var(--shadow-sm); }
+.hdr-btn { appearance: none; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--white); color: var(--navy); border-radius: 999px; padding: 8px 13px; font-size: 0.76rem; font-weight: 800; white-space: nowrap; box-shadow: var(--shadow-sm); }
+.hdr-btn:hover { border-color: var(--gold-line); background: var(--gold-soft); }
+.hdr-btn.is-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+.hdr-btn.is-primary:hover { background: var(--navy-2); }
+
+/* ---------- Legal top bar ---------- */
+.legal-bar { background: linear-gradient(90deg, #F6EDD8 0%, #FBF4E4 50%, #F6EDD8 100%); border-bottom: 1px solid var(--gold-line); }
+.legal-bar .wrap { display: flex; align-items: flex-start; gap: 8px; padding-top: 8px; padding-bottom: 8px; font-size: 0.76rem; line-height: 1.5; color: #5A4516; font-weight: 600; }
+.legal-bar b { color: var(--navy); font-weight: 900; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 40px 0 24px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 30px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 0.74rem; font-weight: 900; letter-spacing: .14em; color: var(--gold-d); text-transform: uppercase; }
+.eyebrow-line { width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+.hero h1 { font-family: var(--display); font-size: clamp(2rem, 4.6vw, 3.05rem); font-weight: 700; color: var(--navy); line-height: 1.24; margin-bottom: 16px; letter-spacing: -0.01em; }
+.hero h1 em { font-style: normal; color: var(--emerald); background: linear-gradient(180deg, transparent 62%, rgba(201, 164, 95, .35) 62%); padding: 0 2px; }
+.hero-lead { font-size: 1.02rem; color: #3B4960; line-height: 1.82; margin-bottom: 18px; max-width: 640px; }
+.hero-lead b { color: var(--navy); font-weight: 800; }
+.hero-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 20px; }
+.hero-badges li { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-sm); font-size: 0.78rem; font-weight: 700; color: #445269; }
+.hero-badges li b { color: var(--emerald-d); font-weight: 900; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--navy); font-weight: 800; font-size: 0.9rem; line-height: 1.25; box-shadow: var(--shadow-sm); transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, border-color .12s ease; text-decoration: none; }
+.btn:hover { border-color: var(--gold-line); background: var(--gold-soft); transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-color: var(--navy); color: #fff; box-shadow: 0 10px 24px rgba(15, 30, 56, .22); }
+.btn-primary:hover { background: linear-gradient(135deg, var(--navy-2) 0%, var(--navy-3) 100%); border-color: var(--navy-2); color: #fff; }
+.btn-emerald { background: linear-gradient(135deg, var(--emerald-d) 0%, var(--emerald) 100%); border-color: var(--emerald-d); color: #fff; box-shadow: 0 10px 24px rgba(20, 108, 82, .2); }
+.btn-emerald:hover { background: var(--emerald-d); border-color: var(--emerald-d); color: #fff; }
+.btn-sm { padding: 8px 14px; font-size: 0.8rem; }
+.btn-danger-ghost { color: var(--rose); border-color: var(--rose-line); background: #fff; }
+.btn-danger-ghost:hover { background: var(--rose-soft); border-color: var(--rose-line); }
+.hero-card { background: var(--white); border: 1px solid var(--gold-line); border-radius: 26px; padding: 20px 20px 18px; box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+.hero-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-2) 45%, var(--emerald) 100%); }
+.hc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.hc-kicker { font-family: var(--display); font-size: 0.68rem; font-weight: 700; letter-spacing: .18em; color: var(--gold-d); }
+.hc-badge { font-size: 0.68rem; font-weight: 900; padding: 4px 9px; border-radius: 999px; background: var(--emerald-soft); border: 1px solid var(--emerald-line); color: var(--emerald-d); white-space: nowrap; }
+.hc-main { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.hc-crest { width: 96px; height: 96px; flex: none; }
+.hc-title { font-family: var(--display); font-size: 1.2rem; color: var(--navy); margin-bottom: 4px; }
+.hc-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+.hc-steps { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 9px; }
+.hc-steps li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.8rem; color: #3B4960; line-height: 1.5; }
+.hc-no { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-d); font-family: var(--display); font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+
+/* ---------- pgGuideBox ---------- */
+.pgg-shell { width: 100%; max-width: 1180px; margin: 8px auto 0; padding: 0 20px; }
+#pgGuideBox.pgg { box-sizing: border-box; width: 100%; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid var(--gold-line); border-radius: 20px; box-shadow: 0 14px 36px rgba(15, 30, 56, .08), 0 1px 2px rgba(15, 30, 56, .04); color: var(--navy); font-family: inherit; font-size: 14px; line-height: 1.65; letter-spacing: -.01em; text-align: left; word-break: keep-all; overflow-wrap: anywhere; overflow: hidden; }
+#pgGuideBox.pgg *, #pgGuideBox.pgg *::before, #pgGuideBox.pgg *::after { box-sizing: border-box; }
+#pgGuideBox .pgg-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F2 100%); border-bottom: 1px solid var(--line-2); }
+#pgGuideBox.pgg-collapsed .pgg-top { border-bottom-color: transparent; }
+#pgGuideBox .pgg-top-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+#pgGuideBox .pgg-eyebrow { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-d); font-size: 11px; font-weight: 800; line-height: 1.3; letter-spacing: 0; white-space: nowrap; }
+#pgGuideBox .pgg-top-title { display: block; min-width: 0; font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--navy); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pgGuideBox .pgg-toggle { flex: none; appearance: none; -webkit-appearance: none; margin: 0; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--navy); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; box-shadow: none; text-transform: none; transition: background-color .15s ease, border-color .15s ease; }
+#pgGuideBox .pgg-toggle:hover { background: var(--gold-soft); border-color: var(--gold-line); }
+#pgGuideBox .pgg-toggle:focus-visible { outline: 3px solid rgba(176, 138, 69, .3); outline-offset: 2px; }
+#pgGuideBox .pgg-body { padding: 16px 16px 18px; }
+#pgGuideBox.pgg-collapsed .pgg-body { display: none !important; }
+#pgGuideBox .pgg-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.34fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
+#pgGuideBox .pgg-blk { min-width: 0; padding: 0 18px; margin: 0; }
+#pgGuideBox .pgg-blk:first-child { padding-left: 2px; }
+#pgGuideBox .pgg-blk:last-child { padding-right: 2px; }
+#pgGuideBox .pgg-blk + .pgg-blk { border-left: 1px solid var(--line-2); }
+#pgGuideBox .pgg-h { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 13px; font-weight: 900; line-height: 1.35; letter-spacing: -.01em; color: var(--navy); text-transform: none; }
+#pgGuideBox .pgg-h-ico { font-size: 14px; line-height: 1; }
+#pgGuideBox .pgg-what { margin: 0; padding: 0; font-size: 13px; line-height: 1.72; color: #465265; }
+#pgGuideBox .pgg-what b { color: var(--navy); font-weight: 800; }
+#pgGuideBox .pgg-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#pgGuideBox .pgg-steps li { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 0; font-size: 13px; line-height: 1.65; color: #465265; }
+#pgGuideBox .pgg-num { flex: none; width: 22px; height: 22px; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-d); font-size: 11.5px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+#pgGuideBox .pgg-step-txt { display: block; min-width: 0; flex: 1; }
+#pgGuideBox .pgg-steps b { color: var(--navy); font-weight: 800; }
+#pgGuideBox .pgg-who { margin: 0 0 9px; padding: 0; font-size: 13px; line-height: 1.68; color: #465265; }
+#pgGuideBox .pgg-who b { color: var(--navy); font-weight: 800; }
+#pgGuideBox .pgg-tip { margin: 0; padding: 9px 11px; border-radius: 11px; background: var(--gold-soft); border: 1px solid var(--gold-line); font-size: 12.5px; line-height: 1.62; color: #5E4820; }
+#pgGuideBox .pgg-tip b { color: #4A3917; font-weight: 800; }
+@media (max-width: 860px) {
+  #pgGuideBox .pgg-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #pgGuideBox .pgg-blk { padding: 0; }
+  #pgGuideBox .pgg-blk + .pgg-blk { border-left: 0; border-top: 1px solid var(--line-2); padding-top: 14px; }
+}
+@media (max-width: 520px) {
+  #pgGuideBox.pgg { border-radius: 16px; }
+  #pgGuideBox .pgg-top { padding: 10px 12px; gap: 8px; }
+  #pgGuideBox .pgg-eyebrow { padding: 3px 8px; font-size: 10px; }
+  #pgGuideBox .pgg-top-title { font-size: 12.5px; }
+  #pgGuideBox .pgg-toggle { padding: 5px 11px; font-size: 11.5px; }
+  #pgGuideBox .pgg-body { padding: 13px 12px 15px; }
+  #pgGuideBox .pgg-what, #pgGuideBox .pgg-steps li, #pgGuideBox .pgg-who { font-size: 12.8px; }
+  #pgGuideBox .pgg-tip { font-size: 12.2px; padding: 8px 10px; }
+}
+
+/* ---------- Notice & stats ---------- */
+.notice-wrap { margin-top: 18px; }
+.notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 18px; background: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: 16px; font-size: 0.82rem; line-height: 1.68; color: #56431E; }
+.notice-ico { font-size: 1.05rem; line-height: 1.4; flex: none; }
+.notice b { color: var(--navy); font-weight: 800; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px auto 0; max-width: 1180px; padding: 0 20px; }
+.stat { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.stat-num { display: block; font-family: var(--display); font-size: 1.45rem; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.stat-num em { font-style: normal; color: var(--gold-d); }
+.stat-label { display: block; margin-top: 3px; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+
+/* ---------- Tabs ---------- */
+.work { padding-top: 22px; padding-bottom: 30px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 7px; padding: 6px; background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+.tab { appearance: none; flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; background: transparent; border-radius: 12px; padding: 10px 11px; font-size: 0.82rem; font-weight: 800; color: #4A576C; line-height: 1.25; white-space: nowrap; transition: background-color .12s ease, color .12s ease, border-color .12s ease; }
+.tab:hover { background: var(--ivory-3); border-color: var(--line-2); color: var(--navy); }
+.tab .tab-no { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ivory-2); color: var(--gold-d); font-family: var(--display); font-size: 0.7rem; font-weight: 700; flex: none; }
+.tab.is-active { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); border-color: var(--navy); color: #fff; box-shadow: 0 8px 18px rgba(15, 30, 56, .2); }
+.tab.is-active .tab-no { background: rgba(201, 164, 95, .28); color: #F3E3C2; }
+.panel { animation: panelIn .18s ease; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- Cards & layout ---------- */
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); min-width: 0; }
+.card + .card { margin-top: 16px; }
+.card-gold { border-color: var(--gold-line); box-shadow: var(--shadow-md); }
+.sec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sec-kicker { font-size: 0.68rem; font-weight: 900; letter-spacing: .15em; color: var(--gold-d); text-transform: uppercase; margin-bottom: 4px; display: block; }
+.sec-title { font-family: var(--display); font-size: 1.36rem; color: var(--navy); font-weight: 700; }
+.sec-sub { font-size: 0.83rem; color: var(--muted); margin-top: 5px; line-height: 1.62; max-width: 760px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 16px; align-items: start; }
+.grid-2-even { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.divider { height: 1px; background: var(--line-2); margin: 14px 0; border: 0; }
+
+/* ---------- Forms ---------- */
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .field-lbl { font-size: 0.74rem; font-weight: 800; color: #44516A; line-height: 1.35; }
+.hint { font-size: 0.7rem; color: var(--muted); line-height: 1.45; }
+.inp { width: 100%; min-width: 0; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px; background: #FFFDF9; font-size: 0.88rem; font-weight: 700; color: var(--navy); line-height: 1.35; transition: border-color .12s ease, box-shadow .12s ease; }
+.inp:hover { border-color: var(--gold-line); }
+.inp:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(176, 138, 69, .18); background: #fff; }
+select.inp { appearance: auto; font-weight: 700; }
+.mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mini-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.check-list { display: flex; flex-direction: column; gap: 7px; }
+.check-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 11px; background: #FFFDF9; font-size: 0.79rem; line-height: 1.5; color: #34425A; font-weight: 600; cursor: pointer; }
+.check-row input { margin-top: 3px; accent-color: var(--emerald); width: 16px; height: 16px; flex: none; }
+.check-row:has(input:checked) { background: var(--emerald-soft); border-color: var(--emerald-line); color: var(--emerald-d); }
+.range-row { display: flex; align-items: center; gap: 10px; }
+.range-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--emerald); height: 28px; }
+.range-val { flex: none; min-width: 56px; text-align: right; font-family: var(--display); font-weight: 700; color: var(--emerald-d); font-size: 0.95rem; }
+
+/* ---------- Diagnosis ---------- */
+.area-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.area-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 15px 15px 14px; box-shadow: var(--shadow-sm); min-width: 0; }
+.area-card.is-weak { border-color: var(--gold-line); background: linear-gradient(180deg, #FFFFFF 0%, #FFFCF5 100%); }
+.area-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.area-name { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 900; color: var(--navy); min-width: 0; }
+.area-ico { flex: none; width: 30px; height: 30px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.94rem; background: var(--gold-soft); border: 1px solid var(--gold-line); }
+.area-score { flex: none; font-family: var(--display); font-size: 0.95rem; font-weight: 700; color: var(--emerald-d); background: var(--emerald-soft); border: 1px solid var(--emerald-line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.area-score.is-low { color: var(--rose); background: var(--rose-soft); border-color: var(--rose-line); }
+.area-card .mini-grid { gap: 8px; }
+.area-card .inp { padding: 8px 10px; font-size: 0.84rem; }
+.area-card .field-wide { grid-column: 1 / -1; }
+.result-sticky { position: sticky; top: 80px; }
+.result-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.score-ring { position: relative; width: 116px; height: 116px; flex: none; }
+.score-ring svg { width: 116px; height: 116px; display: block; }
+.score-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+.score-ring-center strong { font-family: var(--display); font-size: 2rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.score-ring-center span { font-size: 0.62rem; font-weight: 800; color: var(--muted); letter-spacing: .06em; }
+.result-grade-wrap { min-width: 0; flex: 1; }
+.grade-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 0.78rem; font-weight: 900; margin-bottom: 6px; }
+.grade-chip.g-a { background: var(--emerald); }
+.grade-chip.g-b { background: var(--gold-d); }
+.grade-chip.g-c { background: var(--warn); }
+.grade-chip.g-d { background: var(--rose); }
+.result-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.58; }
+.radar-wrap { background: #FFFDF8; border: 1px solid var(--line-2); border-radius: 16px; padding: 8px 6px 4px; margin-bottom: 12px; }
+.radar-wrap svg { width: 100%; height: auto; max-width: 390px; display: block; margin: 0 auto; }
+.area-bars { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.area-bar-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) 46px; align-items: center; gap: 8px; font-size: 0.76rem; }
+.area-bar-name { font-weight: 800; color: #3B4960; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.area-bar-track { height: 8px; border-radius: 999px; background: var(--ivory-2); overflow: hidden; }
+.area-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald) 0%, #2F8F6F 100%); transition: width .2s ease; }
+.area-bar-fill.is-low { background: linear-gradient(90deg, #C26A4A 0%, var(--rose) 100%); }
+.area-bar-val { text-align: right; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; }
+.weak-title { font-size: 0.8rem; font-weight: 900; color: var(--navy); margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+.weak-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.weak-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 12px; background: var(--rose-soft); border: 1px solid var(--rose-line); font-size: 0.78rem; line-height: 1.55; color: #6A3434; }
+.weak-item.is-ok { background: var(--emerald-soft); border-color: var(--emerald-line); color: var(--emerald-d); }
+.weak-rank { flex: none; width: 21px; height: 21px; border-radius: 50%; background: #fff; border: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 900; }
+.weak-item b { display: block; color: var(--navy); font-weight: 900; }
+.reco-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.reco-item { padding: 9px 11px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold-line); font-size: 0.78rem; line-height: 1.58; color: #5A4516; }
+.reco-item b { color: var(--navy); font-weight: 900; }
+.mini-disclaimer { font-size: 0.72rem; line-height: 1.58; color: var(--muted); padding: 9px 11px; border-radius: 11px; background: var(--ivory-3); border: 1px dashed var(--line); }
+.mini-disclaimer b { color: var(--navy); }
+.inline-msg { font-size: 0.78rem; font-weight: 800; color: var(--emerald-d); min-height: 1.2em; }
+.inline-msg.is-err { color: var(--rose); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* ---------- Goals ---------- */
+.goal-rows { display: flex; flex-direction: column; gap: 8px; }
+.goal-row { display: grid; grid-template-columns: minmax(0, 1.3fr) 78px 116px 34px; gap: 7px; align-items: end; padding: 9px 10px; border: 1px solid var(--line-2); border-radius: 13px; background: #FFFDF9; }
+.goal-row .field > label { font-size: 0.66rem; color: var(--muted); }
+.goal-row .rm-btn, .debt-row .rm-btn { appearance: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--rose-line); background: #fff; color: var(--rose); font-weight: 900; font-size: 0.9rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.goal-row .rm-btn:hover, .debt-row .rm-btn:hover { background: var(--rose-soft); }
+.chart-box { background: #FFFDF8; border: 1px solid var(--line-2); border-radius: 16px; padding: 8px 6px; margin: 12px 0; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.goal-list { display: flex; flex-direction: column; gap: 8px; }
+.goal-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--line-2); background: #FFFDF9; }
+.goal-item.is-short { border-color: var(--rose-line); background: #FFF9F8; }
+.goal-item.is-ok { border-color: var(--emerald-line); background: #F7FCF9; }
+.goal-item-name { font-weight: 900; color: var(--navy); font-size: 0.85rem; }
+.goal-item-meta { font-size: 0.74rem; color: var(--muted); line-height: 1.55; }
+.goal-item-verdict { display: inline-flex; align-items: center; align-self: start; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; white-space: nowrap; }
+.goal-item.is-ok .goal-item-verdict { background: var(--emerald-soft); color: var(--emerald-d); border: 1px solid var(--emerald-line); }
+.goal-item.is-short .goal-item-verdict { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-line); }
+.goal-figures { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.gf { background: #fff; border: 1px solid var(--line-2); border-radius: 9px; padding: 6px 8px; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+.gf b { display: block; color: var(--navy); font-size: 0.82rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.assumption { font-size: 0.74rem; color: var(--muted); line-height: 1.62; padding: 9px 11px; border-radius: 11px; background: var(--ivory-3); border: 1px dashed var(--line); }
+.assumption b { color: var(--navy); }
+
+/* ---------- Debt ---------- */
+.debt-rows { display: flex; flex-direction: column; gap: 8px; }
+.debt-row { display: grid; grid-template-columns: minmax(0, 1.25fr) 92px 70px 92px 34px; gap: 7px; align-items: end; padding: 9px 10px; border: 1px solid var(--line-2); border-radius: 13px; background: #FFFDF9; }
+.debt-row .field > label { font-size: 0.64rem; color: var(--muted); }
+.progress { height: 12px; border-radius: 999px; background: var(--ivory-2); overflow: hidden; border: 1px solid var(--line-2); }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%); transition: width .2s ease; }
+.efd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 8px; }
+.kpi { background: #FFFDF9; border: 1px solid var(--line-2); border-radius: 12px; padding: 9px 11px; min-width: 0; }
+.kpi .k-lbl { display: block; font-size: 0.68rem; font-weight: 800; color: var(--muted); margin-bottom: 2px; }
+.kpi .k-val { display: block; font-family: var(--display); font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.kpi .k-val.is-good { color: var(--emerald-d); }
+.kpi .k-val.is-bad { color: var(--rose); }
+.strat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.strat-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; background: #FFFDF9; min-width: 0; position: relative; }
+.strat-card.is-best { border-color: var(--emerald-line); background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF7 100%); box-shadow: 0 8px 20px rgba(20, 108, 82, .1); }
+.strat-name { font-size: 0.82rem; font-weight: 900; color: var(--navy); margin-bottom: 2px; }
+.strat-sub { font-size: 0.68rem; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+.strat-big { font-family: var(--display); font-size: 1.16rem; font-weight: 700; color: var(--navy); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.strat-meta { font-size: 0.72rem; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+.strat-best-badge { position: absolute; top: -9px; right: 10px; font-size: 0.64rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; background: var(--emerald); color: #fff; }
+.save-banner { padding: 10px 12px; border-radius: 12px; background: var(--emerald-soft); border: 1px solid var(--emerald-line); font-size: 0.8rem; line-height: 1.58; color: var(--emerald-d); margin-bottom: 10px; }
+.save-banner b { font-weight: 900; }
+
+/* ---------- Pension ---------- */
+.layer-block { border: 1px solid var(--line); border-radius: 15px; padding: 12px 13px; background: #FFFDF9; }
+.layer-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.layer-tag { font-size: 0.66rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.lt-1 { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-d); }
+.lt-2 { background: var(--navy-soft); border-color: var(--navy-line); color: var(--navy); }
+.lt-3 { background: var(--emerald-soft); border-color: var(--emerald-line); color: var(--emerald-d); }
+.layer-title { font-size: 0.86rem; font-weight: 900; color: var(--navy); }
+.layer-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
+.pension-out-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.pension-total { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.donut-wrap { width: 156px; height: 156px; flex: none; }
+.donut-wrap svg { width: 156px; height: 156px; display: block; }
+.legend { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 180px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: #3B4960; font-weight: 700; }
+.legend-dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+.legend-item b { margin-left: auto; color: var(--navy); font-weight: 900; font-variant-numeric: tabular-nums; }
+
+/* ---------- Ecosystem ---------- */
+.cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cert-card { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: #FFFDF9; min-width: 0; }
+.cert-card.is-here { border-color: var(--gold-line); background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%); box-shadow: var(--shadow-sm); }
+.cert-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.cert-no { flex: none; width: 30px; height: 30px; border-radius: 10px; background: var(--navy); color: #F3E3C2; display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 0.82rem; font-weight: 700; }
+.cert-card.is-here .cert-no { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-d) 100%); color: #fff; }
+.cert-title { font-size: 0.9rem; font-weight: 900; color: var(--navy); line-height: 1.35; }
+.cert-role { font-size: 0.73rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.tool-list { display: flex; flex-direction: column; gap: 6px; }
+.tool { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; font-size: 0.78rem; font-weight: 800; color: var(--navy); text-decoration: none; min-width: 0; }
+.tool:hover { border-color: var(--gold-line); background: var(--gold-soft); }
+.tool .tool-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool .tool-sub { display: block; font-size: 0.68rem; font-weight: 600; color: var(--muted); white-space: normal; line-height: 1.35; }
+.badge { flex: none; font-size: 0.62rem; font-weight: 900; padding: 3px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge-live { background: var(--emerald-soft); border-color: var(--emerald-line); color: var(--emerald-d); }
+.badge-soon { background: var(--warn-soft); border-color: var(--warn-line); color: var(--warn); }
+.badge-here { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-d); }
+.tool-soon { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px dashed var(--warn-line); background: #FFFCF6; font-size: 0.78rem; font-weight: 800; color: #6B5326; }
+.tool-soon .tool-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eco-path { display: flex; flex-direction: column; gap: 9px; }
+.eco-step { display: flex; gap: 11px; align-items: flex-start; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--gold-line); background: var(--gold-soft); font-size: 0.8rem; line-height: 1.6; color: #54421E; }
+.eco-step-no { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #F3E3C2; display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 0.76rem; font-weight: 700; }
+.eco-step b { color: var(--navy); font-weight: 900; }
+.eco-step a { color: var(--emerald-d); font-weight: 800; }
+
+/* ---------- Records ---------- */
+.snap-list { display: flex; flex-direction: column; gap: 9px; }
+.snap-item { display: flex; align-items: center; gap: 13px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 14px; background: #FFFDF9; flex-wrap: wrap; }
+.snap-score { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--gold); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+.snap-score strong { font-family: var(--display); font-size: 1.08rem; color: var(--navy); font-weight: 700; font-variant-numeric: tabular-nums; }
+.snap-score span { font-size: 0.55rem; font-weight: 800; color: var(--muted); }
+.snap-body { flex: 1; min-width: 180px; }
+.snap-title { font-weight: 900; color: var(--navy); font-size: 0.88rem; }
+.snap-meta { font-size: 0.73rem; color: var(--muted); line-height: 1.55; }
+.snap-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.snap-empty { padding: 18px 14px; text-align: center; font-size: 0.82rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 14px; background: var(--ivory-3); line-height: 1.6; }
+.report-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.rp-block { padding: 10px 12px; border-radius: 12px; background: #FFFDF9; border: 1px solid var(--line-2); font-size: 0.78rem; line-height: 1.6; color: #3B4960; min-width: 0; }
+.rp-block b { display: block; font-size: 0.72rem; font-weight: 900; color: var(--gold-d); letter-spacing: .04em; margin-bottom: 2px; }
+.rp-block strong { color: var(--navy); }
+
+/* ---------- Compare ---------- */
+.cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cmp-card { border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; background: #FFFDF9; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.cmp-card.cmp-own { border-color: var(--gold-line); background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%); box-shadow: var(--shadow-sm); }
+.cmp-card.cmp-public { border-color: var(--navy-line); background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FD 100%); }
+.cmp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.cmp-name { font-size: 0.92rem; font-weight: 900; color: var(--navy); line-height: 1.35; }
+.cmp-region { font-size: 0.64rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--ivory-2); border: 1px solid var(--line); color: #5A6679; white-space: nowrap; flex: none; }
+.cmp-card.cmp-own .cmp-region { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-d); }
+.cmp-price { font-size: 0.8rem; font-weight: 800; color: var(--emerald-d); line-height: 1.5; background: var(--emerald-soft); border: 1px solid var(--emerald-line); border-radius: 10px; padding: 7px 10px; }
+.cmp-card.cmp-own .cmp-price { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-d); }
+.cmp-feat { margin: 0; padding-left: 16px; font-size: 0.77rem; color: #44516A; line-height: 1.62; }
+.cmp-feat li { margin-bottom: 2px; }
+.cmp-src { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.69rem; color: var(--muted); border-top: 1px solid var(--line-2); padding-top: 7px; margin-top: auto; }
+.cmp-src a { font-weight: 800; overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 640px; }
+.cmp-table th, .cmp-table td { padding: 9px 11px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; line-height: 1.5; }
+.cmp-table th { background: var(--ivory-3); color: var(--gold-d); font-size: 0.7rem; font-weight: 900; letter-spacing: .03em; white-space: nowrap; }
+.cmp-table td:first-child { font-weight: 900; color: var(--navy); white-space: nowrap; }
+.cmp-table tr:last-child td { border-bottom: 0; }
+.cmp-table tr.is-own td { background: #FFFAF0; }
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: 26px; background: linear-gradient(180deg, var(--gold-soft) 0%, #F6EEDD 100%); border-top: 1px solid var(--gold-line); padding: 26px 0 30px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 22px; align-items: start; }
+.foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.foot-brand strong { font-family: var(--display); font-size: 1.05rem; color: var(--navy); }
+.foot-legal { font-size: 0.76rem; line-height: 1.72; color: #5A4A2A; }
+.foot-legal b { color: var(--navy); }
+.foot-links { display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; }
+.foot-links a { font-weight: 800; color: var(--navy); }
+.foot-links span { color: #6A5936; font-size: 0.72rem; line-height: 1.5; }
+.foot-copy { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--gold-line); font-size: 0.7rem; color: #7A6A49; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(15, 30, 56, .46); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.modal { width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto; background: #fff; border-radius: 20px; border: 1px solid var(--gold-line); box-shadow: var(--shadow-lg); padding: 18px 18px 16px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.modal-head h3 { font-family: var(--display); font-size: 1.08rem; color: var(--navy); }
+.modal-close { appearance: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--navy); font-weight: 900; }
+.modal-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.modal-tabs button { appearance: none; flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 7px 8px; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+.modal-tabs button.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.modal ol { margin: 0 0 10px; padding-left: 20px; font-size: 0.82rem; line-height: 1.72; color: #3B4960; }
+.modal-note { font-size: 0.74rem; color: var(--muted); line-height: 1.58; background: var(--ivory-3); border-radius: 10px; padding: 8px 10px; }
+
+/* ---------- Print report ---------- */
+#printReport { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm 13mm; }
+  html, body { background: #fff !important; font-size: 11pt !important; }
+  #appRoot { display: none !important; }
+  #printReport { display: block !important; color: #14213A; font-family: var(--font); line-height: 1.6; }
+  #printReport .pr-head { border-bottom: 2px solid #0F1E38; padding-bottom: 8px; margin-bottom: 14px; }
+  #printReport .pr-brand { font-family: var(--display); font-size: 20pt; color: #0F1E38; font-weight: 700; }
+  #printReport .pr-sub { font-size: 9pt; color: #6A5936; margin-top: 2px; }
+  #printReport h2 { font-family: var(--display); font-size: 13pt; color: #0F1E38; margin: 14px 0 6px; border-left: 4px solid #B08A45; padding-left: 8px; }
+  #printReport .pr-legal { font-size: 8.6pt; background: #FBF4E4; border: 1px solid #EADAB8; padding: 7px 9px; border-radius: 6px; color: #5A4516; margin-bottom: 12px; }
+  #printReport .pr-score { display: flex; gap: 16px; align-items: center; border: 1px solid #E7DFD0; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  #printReport .pr-score strong { font-family: var(--display); font-size: 30pt; color: #0F1E38; line-height: 1; }
+  #printReport table { width: 100%; border-collapse: collapse; font-size: 9.4pt; margin-bottom: 8px; }
+  #printReport th, #printReport td { border: 1px solid #DCD3C2; padding: 5px 7px; text-align: left; vertical-align: top; }
+  #printReport th { background: #FAF6EE; font-weight: 800; color: #0F1E38; }
+  #printReport .pr-foot { margin-top: 14px; padding-top: 8px; border-top: 1px solid #DCD3C2; font-size: 8.4pt; color: #6A5936; }
+  #printReport .pr-break { page-break-before: auto; }
+  #printReport .pr-nobreak { break-inside: avoid; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .result-sticky { position: static; }
+  .cert-grid, .cmp-grid { grid-template-columns: minmax(0, 1fr); }
+  .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 14px; }
+  .pgg-shell { padding: 0 14px; }
+  .stats { padding: 0 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .area-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid-2-even { grid-template-columns: minmax(0, 1fr); }
+  .strat-grid { grid-template-columns: minmax(0, 1fr); }
+  .pension-out-grid { grid-template-columns: minmax(0, 1fr); }
+  .report-preview { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 26px; }
+  .hero h1 { font-size: 1.92rem; }
+  .brand-text strong { font-size: 1.05rem; }
+  .hdr-btn .hb-txt { display: none; }
+  .hdr-btn { padding: 8px 10px; }
+  .tab { flex: 1 1 calc(50% - 8px); font-size: 0.76rem; padding: 8px 7px; white-space: normal; }
+  .card { padding: 15px 13px; border-radius: 18px; }
+  .goal-row { grid-template-columns: minmax(0, 1fr) 70px 104px 34px; }
+  .debt-row { grid-template-columns: minmax(0, 1fr) 86px 64px 86px 34px; padding: 8px; gap: 5px; }
+  .goal-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .efd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mini-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .area-bar-row { grid-template-columns: 74px minmax(0, 1fr) 40px; }
+  .donut-wrap, .donut-wrap svg { width: 132px; height: 132px; }
+}
+@media (max-width: 520px) {
+  #btnPrintTop { display: none; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 11px; }
+  .brand-text strong { font-size: 1rem; }
+  .brand-text small { font-size: 0.54rem; }
+  .fs-toggle button { padding: 6px 9px; font-size: 0.7rem; }
+}
+@media (max-width: 430px) {
+  .goal-row { grid-template-columns: minmax(0, 1fr) 62px 92px 34px; gap: 5px; }
+  .debt-row { grid-template-columns: minmax(0, 1fr) 76px 56px 76px 32px; gap: 4px; }
+  .debt-row .inp { padding: 8px 6px; font-size: 0.78rem; }
+  .goal-row .inp { padding: 8px 6px; font-size: 0.78rem; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat { padding: 11px 12px; }
+  .stat-num { font-size: 1.22rem; }
+  .mini-grid { grid-template-columns: minmax(0, 1fr); }
+  .mini-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .area-card .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">본문 바로가기</a>
+
+<div id="appRoot">
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><polygon points="20,3 34,11 34,29 20,37 6,29 6,11" fill="none" stroke="#C9A45F" stroke-width="1.6"/><path d="M13,28 L19,12 H21 L27,28 M15.5,22.5 H24.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>자산아틀리에</strong>
+        <small>ASSET ATELIER</small>
+      </span>
+    </div>
+    <div class="header-tools">
+      <div class="fs-toggle" role="group" aria-label="글씨 크기">
+        <button type="button" id="fsNormal" aria-pressed="true">보통</button>
+        <button type="button" id="fsLarge" aria-pressed="false">글씨 크게</button>
+      </div>
+      <button type="button" class="hdr-btn" id="btnPrintTop" title="A4 리포트 인쇄"><span aria-hidden="true">🖨</span><span class="hb-txt"> 인쇄</span></button>
+      <button type="button" class="hdr-btn is-primary" id="btnInstall"><span aria-hidden="true">📲</span><span class="hb-txt"> 앱 설치</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="legal-bar" role="note" aria-label="법적 안전 안내">
+  <div class="wrap">
+    <span aria-hidden="true">⚖️</span>
+    <span><b>교육·자가진단·목표 시뮬레이션·로드맵 도구</b>입니다. 개별 종목·금융상품의 매수·매도를 추천하거나 수익률을 보장하지 않으며, 유료 투자자문·일임 서비스가 <b>아닙니다.</b> 모든 수치는 입력값과 가정에 따른 참고 예시이며, 최종 실행은 공인 전문가·공식 기관에서 확인하세요.</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span>AFP K 재무설계 관문 · 7대 자격증 통합 생태계</p>
+      <h1>당신의 인생 재무를,<br><em>한 점의 작품</em>처럼 설계합니다.</h1>
+      <p class="hero-lead">현금흐름부터 비상자금·부채·보장·은퇴·자산균형까지 <b>6대 영역 재무건강검진</b>으로 지금 위치를 확인하고, <b>인생 목표 타임라인·비상금·부채 상환·3층 연금</b>까지 무료로 시뮬레이션해 보세요. 진단에서 끝나지 않고, <b>7대 자격증 통합 생태계</b>의 다음 도구로 자연스럽게 이어 드립니다.</p>
+      <ul class="hero-badges">
+        <li><b>100%</b> 무료</li>
+        <li><b>로그인</b> 없음 · 계좌연동 없음</li>
+        <li>입력은 <b>내 브라우저에만</b></li>
+        <li><b>오프라인</b> 설치형 PWA</li>
+      </ul>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-goto="diagnose">재무건강검진 시작하기 →</button>
+        <button type="button" class="btn" data-goto="goals">인생 목표 시뮬레이터</button>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="아틀리에 설계 흐름 요약">
+      <div class="hc-top">
+        <span class="hc-kicker">ATELIER CONCIERGE</span>
+        <span class="hc-badge">무료 · 오프라인</span>
+      </div>
+      <div class="hc-main">
+        <svg class="hc-crest" viewBox="0 0 120 120" role="img" aria-label="자산아틀리에 육각 레이더 문장">
+          <circle cx="60" cy="60" r="56" fill="#FBF4E4" stroke="#EADAB8" stroke-width="1.5"/>
+          <polygon points="60,18 96,39 96,81 60,102 24,81 24,39" fill="none" stroke="#C9A45F" stroke-width="1.4"/>
+          <polygon points="60,30 86,45 86,75 60,90 34,75 34,45" fill="none" stroke="#146C52" stroke-opacity=".35" stroke-width="1"/>
+          <polygon points="60,30 86,45 70,57 60,44" fill="#146C52" fill-opacity=".18"/>
+          <polygon points="60,30 86,45 86,75 60,90" fill="#0F1E38" fill-opacity=".1"/>
+          <path d="M44,84 L58,36 L64,36 L78,84 M50,68 H72" fill="none" stroke="#0F1E38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="18" r="3" fill="#B08A45"/>
+          <circle cx="96" cy="39" r="2.4" fill="#B08A45"/>
+          <circle cx="96" cy="81" r="2.4" fill="#B08A45"/>
+          <circle cx="60" cy="102" r="3" fill="#B08A45"/>
+          <circle cx="24" cy="81" r="2.4" fill="#B08A45"/>
+          <circle cx="24" cy="39" r="2.4" fill="#B08A45"/>
+        </svg>
+        <div>
+          <h2 class="hc-title">오늘의 설계 카드</h2>
+          <p class="hc-sub">진단 → 목표 → 정리 → 기록. 순서대로 따라오면 한 장의 A4 재무 리포트가 완성됩니다.</p>
+        </div>
+      </div>
+      <ol class="hc-steps">
+        <li><span class="hc-no">1</span>6대 영역 재무건강검진 — 100점 자가진단 &amp; 6각 레이더</li>
+        <li><span class="hc-no">2</span>인생 목표 타임라인 — 연도별 자산 곡선 &amp; 목표 판정</li>
+        <li><span class="hc-no">3</span>비상금·부채(눈덩이 vs 눈사태) &amp; 3층 연금 기초 계산</li>
+        <li><span class="hc-no">4</span>7대 자격증 생태계 로드맵 · 월별 스냅샷 · A4 리포트</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<!-- pgg:begin : 처음 방문 온보딩 안내 카드 -->
+<div class="pgg-shell">
+<div id="pgGuideBox" class="pgg" role="region" aria-label="자산아틀리에 처음 방문 안내">
+  <div class="pgg-top">
+    <div class="pgg-top-l">
+      <span class="pgg-eyebrow">처음 오셨나요?</span>
+      <span class="pgg-top-title">자산아틀리에 사용 안내</span>
+    </div>
+    <button type="button" class="pgg-toggle" aria-expanded="true" aria-controls="pggBody">접기</button>
+  </div>
+  <div class="pgg-body" id="pggBody">
+    <div class="pgg-grid">
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">📖</span>이 플랫폼은?</h3>
+        <p class="pgg-what">현금흐름·비상자금·부채·보장·은퇴·자산균형 <b>6대 영역을 100점으로 진단</b>하고, 인생 목표·비상금·부채 상환·3층 연금을 직접 시뮬레이션해 보는 <b>무료 교육·자가진단 도구</b>예요. 진단 결과에 따라 <b>7대 자격증 통합 생태계</b>(부동산·커리어·보험·투자·웰니스)의 다음 도구까지 이어서 안내합니다.</p>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🧭</span>따라 하기 4단계</h3>
+        <ol class="pgg-steps">
+          <li><span class="pgg-num" aria-hidden="true">1</span><span class="pgg-step-txt"><b>1번 재무건강검진</b>에서 6개 영역의 숫자와 체크를 입력하면 즉시 <b>종합 점수·6각 레이더 차트·취약 TOP 3</b>가 그려집니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">2</span><span class="pgg-step-txt"><b>2번 인생 목표 설계</b>에서 결혼·주거·교육·은퇴·건강 목표의 시점과 금액을 넣고, <b>월 저축액·가정 수익률 슬라이더</b>를 움직이며 연도별 자산 곡선을 확인합니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">3</span><span class="pgg-step-txt"><b>3번 비상금·부채</b>에서 눈덩이 vs 눈사태 상환을 비교하고, <b>4번 3층 연금</b>에서 공적·퇴직·개인연금을 나눠 월 예상 수령액을 가늠해 봅니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">4</span><span class="pgg-step-txt"><b>5번 생태계 로드맵</b>에서 취약 영역에 맞는 다음 도구를 찾고, <b>6번 기록·리포트</b>에서 스냅샷을 저장해 <b>A4 인쇄·HTML·TXT·CSV(UTF-8 BOM)</b>로 내려받습니다.</span></li>
+        </ol>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">💡</span>추천 대상 &amp; 꿀팁</h3>
+        <p class="pgg-who"><b>이런 분께 추천해요.</b> 내 재무 상태를 객관적으로 점검하고 싶은 분, 내 집 마련·자녀 교육·은퇴 자금을 미리 그려보고 싶은 분, 부채와 비상금부터 정리하고 싶은 분, AFPK·공인중개사·직업상담사 등 7대 자격증 생태계를 한눈에 보고 싶은 분.</p>
+        <p class="pgg-tip"><b>꿀팁.</b> 글씨가 작으면 오른쪽 위 <b>[글씨 크게]</b>를 누르세요. 입력한 내용은 서버로 보내지 않고 이 브라우저(localStorage)에만 저장돼요. 이 도구는 교육·자가진단용이며 <b>개별 상품·종목을 추천하거나 수익률을 보장하지 않으며, 투자자문·일임이 아닙니다.</b></p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- pgg:end -->
+
+<section class="wrap notice-wrap" aria-label="정직 안내">
+  <div class="notice">
+    <span class="notice-ico" aria-hidden="true">⚖️</span>
+    <div><b>정직 안내.</b> 자산아틀리에는 <b>교육·자가진단·목표 시뮬레이션·로드맵 도구</b>로, 개별 종목·금융상품의 매수·매도를 추천하거나 수익률을 보장하지 않으며 유료 투자자문·일임 서비스를 제공하지 않습니다. <b>공인 전문가(CFP·AFPK·공인중개사·세무사 등)의 자문이나 공식 기관의 안내를 대신하지 않으며, 한국FPSB·금융감독원 등 공식 기관과 무관한 독립 도구입니다.</b> 입력값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 중요한 결정은 공인 전문가·공식 기관과 함께 확인하세요.</div>
+  </div>
+</section>
+
+<section class="stats" aria-label="주요 구성">
+  <div class="stat"><span class="stat-num"><em>6</em>대 영역</span><span class="stat-label">100점 재무건강검진 · 6각 레이더</span></div>
+  <div class="stat"><span class="stat-num"><em>7</em>대 자격증</span><span class="stat-label">통합 생태계 로드맵</span></div>
+  <div class="stat"><span class="stat-num"><em>3</em>층 연금</span><span class="stat-label">공적·퇴직·개인연금 기초 계산</span></div>
+  <div class="stat"><span class="stat-num"><em>0</em>원</span><span class="stat-label">이용료 · 계좌연동 · 서버 전송 없음</span></div>
+</section>
+
+<main class="wrap work" id="work">
+  <nav class="tabs" role="tablist" aria-label="자산아틀리에 메뉴">
+    <button class="tab is-active" id="tab-diagnose" data-tab="diagnose" role="tab" aria-selected="true" aria-controls="panel-diagnose" type="button"><span class="tab-no">1</span><span class="tab-txt">재무건강검진</span></button>
+    <button class="tab" id="tab-goals" data-tab="goals" role="tab" aria-selected="false" aria-controls="panel-goals" type="button"><span class="tab-no">2</span><span class="tab-txt">인생 목표 설계</span></button>
+    <button class="tab" id="tab-debt" data-tab="debt" role="tab" aria-selected="false" aria-controls="panel-debt" type="button"><span class="tab-no">3</span><span class="tab-txt">비상금·부채</span></button>
+    <button class="tab" id="tab-pension" data-tab="pension" role="tab" aria-selected="false" aria-controls="panel-pension" type="button"><span class="tab-no">4</span><span class="tab-txt">3층 연금</span></button>
+    <button class="tab" id="tab-ecosystem" data-tab="ecosystem" role="tab" aria-selected="false" aria-controls="panel-ecosystem" type="button"><span class="tab-no">5</span><span class="tab-txt">생태계 로드맵</span></button>
+    <button class="tab" id="tab-records" data-tab="records" role="tab" aria-selected="false" aria-controls="panel-records" type="button"><span class="tab-no">6</span><span class="tab-txt">기록·리포트</span></button>
+    <button class="tab" id="tab-compare" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare" type="button"><span class="tab-no">7</span><span class="tab-txt">글로벌·국내 비교</span></button>
+  </nav>
+
+  <!-- ============ PANEL 1: 재무건강검진 ============ -->
+  <section class="panel" id="panel-diagnose" role="tabpanel" aria-labelledby="tab-diagnose">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Step 01 · Financial Health Checkup</span>
+        <h2 class="sec-title">6대 영역 재무건강검진 — 100점 자가진단</h2>
+        <p class="sec-sub">숫자를 바꾸면 오른쪽 점수·6각 레이더·취약 TOP 3가 <b>즉시</b> 다시 계산됩니다. 모든 점수는 입력값 기반 참고 지표이며, 진단 결과는 교육·자가점검 목적입니다.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm" id="btnDiagReset">기본 예시값으로 되돌리기</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="area-grid" id="diagForm">
+        <!-- 1 현금흐름 -->
+        <div class="area-card" data-area="cash">
+          <div class="area-head">
+            <span class="area-name"><span class="area-ico" aria-hidden="true">💧</span>현금흐름</span>
+            <span class="area-score" id="sc-cash">—</span>
+          </div>
+          <div class="mini-grid">
+            <div class="field"><label for="cfIncome">월 세후 소득 (만원)</label><input class="inp" id="cfIncome" type="number" min="0" step="10" inputmode="numeric" value="400"></div>
+            <div class="field"><label for="cfSave">월 저축·투자액 (만원)</label><input class="inp" id="cfSave" type="number" min="0" step="10" inputmode="numeric" value="100"></div>
+            <div class="field field-wide"><label for="cfStable">수입 안정성</label><select class="inp" id="cfStable"><option value="1" selected>안정적 (급여·연금 등)</option><option value="0.92">보통 (계절·실적 변동)</option><option value="0.82">변동이 큼 (프리랜서·사업)</option></select></div>
+          </div>
+        </div>
+        <!-- 2 비상자금 -->
+        <div class="area-card" data-area="emergency">
+          <div class="area-head">
+            <span class="area-name"><span class="area-ico" aria-hidden="true">🛟</span>비상자금</span>
+            <span class="area-score" id="sc-emergency">—</span>
+          </div>
+          <div class="mini-grid">
+            <div class="field"><label for="efCash">현재 비상금 (만원)</label><input class="inp" id="efCash" type="number" min="0" step="10" inputmode="numeric" value="900"></div>
+            <div class="field"><label for="efExpense">월 필수생활비 (만원)</label><input class="inp" id="efExpense" type="number" min="1" step="10" inputmode="numeric" value="200"></div>
+            <div class="field field-wide"><label for="efLiquid">인출 가능성</label><select class="inp" id="efLiquid"><option value="1" selected>예금·CMA 등 즉시 인출</option><option value="0.85">일부만 즉시 인출</option><option value="0.7">대부분 묶여 있음</option></select></div>
+          </div>
+        </div>
+        <!-- 3 부채건전성 -->
+        <div class="area-card" data-area="debt">
+          <div class="area-head">
+            <span class="area-name"><span class="area-ico" aria-hidden="true">⚖️</span>부채건전성</span>
+            <span class="area-score" id="sc-debt">—</span>
+          </div>
+          <div class="mini-grid">
+            <div class="field"><label for="dbTotal">총 부채 (만원)</label><input class="inp" id="dbTotal" type="number" min="0" step="100" inputmode="numeric" value="0"></div>
+            <div class="field"><label for="dbAnnualPay">연간 원리금 상환액 (만원)</label><input class="inp" id="dbAnnualPay" type="number" min="0" step="10" inputmode="numeric" value="0"></div>
+            <div class="field field-wide"><label for="dbHighRate">가장 높은 부채 금리</label><select class="inp" id="dbHighRate"><option value="0" selected>부채 없음 / 5% 이하</option><option value="8">5% 초과 ~ 10% 이하</option><option value="16">10% 초과</option></select></div>
+          </div>
+        </div>
+        <!-- 4 보장준비 -->
+        <div class="area-card" data-area="protection">
+          <div class="area-head">
+            <span class="area-name"><span class="area-ico" aria-hidden="true">🛡️</span>보장준비</span>
+            <span class="area-score" id="sc-protection">—</span>
+          </div>
+          <div class="check-list">
+            <label class="check-row"><input type="checkbox" id="pr1"><span>질병·상해·사망 시 가족의 소득 공백 대비 보장을 점검했다</span></label>
+            <label class="check-row"><input type="checkbox" id="pr2"><span>실손(의료비) 보험에 가입해 있다</span></label>
+            <label class="check-row"><input type="checkbox" id="pr3"><span>가족 생활비·주거비·대출 대비 필요한 보장 규모를 알고 있다</span></label>
+            <label class="check-row"><input type="checkbox" id="pr4"><span>보험료가 월 소득의 8% 이내로 과도하지 않다</span></label>
+            <label class="check-row"><input type="checkbox" id="pr5"><span>최근 1년 내 보험 중복·불필요 보장을 점검했다</span></label>
+          </div>
+        </div>
+        <!-- 5 은퇴준비 -->
+        <div class="area-card" data-area="retirement">
+          <div class="area-head">
+            <span class="area-name"><span class="area-ico" aria-hidden="true">🌅</span>은퇴준비</span>
+            <span class="area-score" id="sc-retirement">—</span>
+          </div>
+          <div class="mini-grid">
+            <div class="field"><label for="rtAge">현재 나이 (세)</label><input class="inp" id="rtAge" type="number" min="19" max="90" step="1" inputmode="numeric" value="50"></div>
+            <div class="field"><label for="rtRetireAge">은퇴 희망 나이 (세)</label><input class="inp" id="rtRetireAge" type="number" min="20" max="95" step="1" inputmode="numeric" value="65"></div>
+            <div class="field"><label for="rtAssets">은퇴 준비 자산 (만원)</label><input class="inp" id="rtAssets" type="number" min="0" step="100" inputmode="numeric" value="5000"></div>
+            <div class="field"><label for="rtMonthly">노후 희망 월 생활비 (만원)</label><input class="inp" id="rtMonthly" type="number" min="0" step="10" inputmode="numeric" value="200"></div>
+            <div class="field"><label for="rtNps">국민연금 예상 월 수령액 (만원)</label><input class="inp" id="rtNps" type="number" min="0" step="10" inputmode="numeric" value="80"></div>
+          </div>
+        </div>
+        <!-- 6 자산균형 -->
+        <div class="area-card" data-area="balance">
+          <div class="area-head">
+            <span class="area-name"><span class="area-ico" aria-hidden="true">🏛️</span>자산균형·부동산</span>
+            <span class="area-score" id="sc-balance">—</span>
+          </div>
+          <div class="mini-grid">
+            <div class="field"><label for="balCash">예금·현금성 자산 (만원)</label><input class="inp" id="balCash" type="number" min="0" step="100" inputmode="numeric" value="2000"></div>
+            <div class="field"><label for="balInvest">투자자산 (주식·펀드 등, 만원)</label><input class="inp" id="balInvest" type="number" min="0" step="100" inputmode="numeric" value="1500"></div>
+            <div class="field"><label for="balPension">연금자산 (연금·IRP·퇴직금, 만원)</label><input class="inp" id="balPension" type="number" min="0" step="100" inputmode="numeric" value="4000"></div>
+            <div class="field"><label for="balHome">실거주 주택 (만원)</label><input class="inp" id="balHome" type="number" min="0" step="500" inputmode="numeric" value="30000"></div>
+            <div class="field"><label for="balOtherRe">기타 부동산·토지 (만원)</label><input class="inp" id="balOtherRe" type="number" min="0" step="500" inputmode="numeric" value="0"></div>
+            <div class="field"><label for="balOther">기타 실물자산 (차량·보석 등, 만원)</label><input class="inp" id="balOther" type="number" min="0" step="100" inputmode="numeric" value="0"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card card-gold result-sticky" id="diagResult" aria-live="polite">
+        <div class="result-top">
+          <div class="score-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#F1EADD" stroke-width="10"></circle>
+              <circle id="ringFill" cx="60" cy="60" r="50" fill="none" stroke="#146C52" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <div class="score-ring-center"><strong id="diagTotal">0</strong><span>/ 100</span></div>
+          </div>
+          <div class="result-grade-wrap">
+            <div class="grade-chip" id="diagGrade">계산 중</div>
+            <p class="result-desc" id="diagDesc">입력값을 바탕으로 6대 영역 점수를 계산합니다.</p>
+          </div>
+        </div>
+        <div class="radar-wrap">
+          <svg id="radarSvg" viewBox="0 0 340 340" role="img" aria-label="6대 영역 재무건강 레이더 차트">
+            <g id="radarGrid"></g>
+            <polygon id="radarData" points="" fill="rgba(20, 108, 82, .18)" stroke="#146C52" stroke-width="2.4" stroke-linejoin="round"></polygon>
+            <g id="radarDots"></g>
+            <g id="radarLabels"></g>
+          </svg>
+        </div>
+        <div class="area-bars" id="areaBars"></div>
+        <div class="weak-title"><span aria-hidden="true">🔎</span>취약 TOP 3 · 우선 보완 영역</div>
+        <div class="weak-list" id="weakList"></div>
+        <div class="weak-title"><span aria-hidden="true">🧭</span>다음 걸음 제안</div>
+        <div class="reco-list" id="diagReco"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-emerald btn-sm" id="btnDiagSave">이번 진단 스냅샷 저장</button>
+          <button type="button" class="btn btn-sm" data-goto="ecosystem">생태계 로드맵 보기 →</button>
+        </div>
+        <div class="inline-msg" id="diagMsg" role="status"></div>
+        <p class="mini-disclaimer"><b>교육·자가진단 안내.</b> 이 점수는 입력값에 따른 참고 지표이며 개별 상품·종목을 추천하거나 수익률을 보장하지 않으며, 투자자문·일임이 아닙니다. 보장·연금·세제의 최종 확인은 공인 전문가와 공식 기관 안내를 이용하세요.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 2: 인생 목표 설계 ============ -->
+  <section class="panel" id="panel-goals" role="tabpanel" aria-labelledby="tab-goals" hidden>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Step 02 · Life Goal Timeline &amp; Cash-flow</span>
+        <h2 class="sec-title">인생 목표 타임라인 &amp; 현금흐름 시뮬레이터</h2>
+        <p class="sec-sub">결혼·주거·자녀교육·은퇴·건강 등 목표의 <b>시점과 목표액</b>을 넣고, 월 저축액과 가정 수익률을 움직여 보세요. 연도별 자산 곡선과 목표 달성 가능성을 한눈에 보여 드립니다.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <div class="card">
+          <div class="sec-head">
+            <h3 class="sec-title" style="font-size:1.08rem">기본 가정</h3>
+            <button type="button" class="btn btn-sm" id="btnGoalReset">목표 예시값 복원</button>
+          </div>
+          <div class="mini-grid">
+            <div class="field"><label for="gAge">현재 나이 (세)</label><input class="inp" id="gAge" type="number" min="19" max="85" step="1" inputmode="numeric" value="50"></div>
+            <div class="field"><label for="gAsset">현재 금융자산 (만원)</label><input class="inp" id="gAsset" type="number" min="0" step="100" inputmode="numeric" value="5000"></div>
+            <div class="field"><label for="gMonthly">월 저축·투자액 (만원)</label><input class="inp" id="gMonthly" type="number" min="0" step="10" inputmode="numeric" value="80"></div>
+            <div class="field"><label for="gEndAge">시뮬레이션 종료 나이 (세)</label><input class="inp" id="gEndAge" type="number" min="40" max="100" step="1" inputmode="numeric" value="85"></div>
+          </div>
+          <div class="mini-grid" style="margin-top:10px">
+            <div class="field">
+              <label class="field-lbl" for="gReturn">가정 연 수익률 (세전, 명목) — <span id="gReturnVal">4.0%</span></label>
+              <div class="range-row"><input id="gReturn" type="range" min="0" max="8" step="0.5" value="4" aria-describedby="gReturnVal"></div>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="gInflation">가정 물가상승률 — <span id="gInflationVal">2.0%</span></label>
+              <div class="range-row"><input id="gInflation" type="range" min="0" max="4" step="0.5" value="2" aria-describedby="gInflationVal"></div>
+            </div>
+          </div>
+          <p class="assumption" style="margin-top:10px"><b>가정 안내.</b> 연 단위 단순 계산(연 수익률 복리 + 연간 저축 합산)이며, 세금·수수료·물가 연동 지출은 반영하지 않습니다. 수익률은 보장된 값이 아니라 <b>가정 수치</b>입니다.</p>
+        </div>
+        <div class="card">
+          <div class="sec-head">
+            <h3 class="sec-title" style="font-size:1.08rem">인생 목표 목록</h3>
+            <button type="button" class="btn btn-sm" id="btnAddGoal">+ 목표 추가</button>
+          </div>
+          <div class="goal-rows" id="goalRows"></div>
+          <p class="hint" style="margin-top:8px">목표 금액은 오늘 가치 기준(만원)으로 입력하세요. 계산 시 목표 시점까지 물가상승률을 반영합니다.</p>
+        </div>
+      </div>
+      <aside class="card card-gold">
+        <div class="sec-head">
+          <div>
+            <h3 class="sec-title" style="font-size:1.12rem">예상 자산 곡선 &amp; 목표 판정</h3>
+            <p class="sec-sub" id="goalSummary">목표를 입력하면 결과가 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="chart-box"><div id="goalChart"></div></div>
+        <div class="goal-list" id="goalList"></div>
+        <div class="save-banner" id="goalAdvice" style="margin-top:10px" hidden></div>
+        <p class="assumption" id="goalAssumption" style="margin-top:10px"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 3: 비상금·부채 ============ -->
+  <section class="panel" id="panel-debt" role="tabpanel" aria-labelledby="tab-debt" hidden>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Step 03 · Emergency Fund &amp; Debt Payoff</span>
+        <h2 class="sec-title">비상금·부채 상환 시뮬레이터</h2>
+        <p class="sec-sub">비상금 목표(3·6·12개월)까지의 도달 개월을 계산하고, <b>눈덩이(소액 잔액 우선) vs 눈사태(고금리 우선)</b> 상환 방식의 총 이자를 나란히 비교해 보세요.</p>
+      </div>
+    </div>
+    <div class="grid-2-even">
+      <div class="card">
+        <div class="sec-head">
+          <div><h3 class="sec-title" style="font-size:1.08rem">🛟 비상금 준비 계산</h3><p class="sec-sub">월 필수생활비의 3~6개월을 일반적인 기준으로 안내합니다.</p></div>
+        </div>
+        <div class="mini-grid">
+          <div class="field"><label for="efdExpense">월 필수생활비 (만원)</label><input class="inp" id="efdExpense" type="number" min="1" step="10" inputmode="numeric" value="200"></div>
+          <div class="field"><label for="efdCash">현재 비상금 (만원)</label><input class="inp" id="efdCash" type="number" min="0" step="10" inputmode="numeric" value="300"></div>
+          <div class="field"><label for="efdMonthly">월 저축 여력 (만원)</label><input class="inp" id="efdMonthly" type="number" min="0" step="10" inputmode="numeric" value="50"></div>
+          <div class="field"><label for="efdTarget">목표 기준</label><select class="inp" id="efdTarget"><option value="3">3개월</option><option value="6" selected>6개월</option><option value="12">12개월</option></select></div>
+        </div>
+        <div class="efd-stats">
+          <div class="kpi"><span class="k-lbl">목표 비상금</span><span class="k-val" id="efdTargetAmt">—</span></div>
+          <div class="kpi"><span class="k-lbl">부족액</span><span class="k-val" id="efdGap">—</span></div>
+          <div class="kpi"><span class="k-lbl">도달 예상</span><span class="k-val" id="efdNeed">—</span></div>
+        </div>
+        <div class="progress" role="progressbar" aria-label="비상금 준비율" aria-valuemin="0" aria-valuemax="100" id="efdBarWrap"><div class="progress-fill" id="efdBar" style="width:0%"></div></div>
+        <p class="inline-msg" id="efdMsg" role="status"></p>
+        <p class="assumption">비상금은 언제든 꺼낼 수 있는 <b>예금·CMA 등 현금성 자산</b>을 기준으로 하고, 보너스·예상치 못한 지출은 별도로 두는 것을 권합니다. 이 계산은 단순 나눗셈 참고 예시입니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <div><h3 class="sec-title" style="font-size:1.08rem">⚖️ 부채 상환 비교</h3><p class="sec-sub">부채별 잔액·금리·월 최소 상환액을 입력하세요. 예시값은 가상 수치입니다.</p></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btnAddDebt">+ 부채 추가</button>
+            <button type="button" class="btn btn-sm" id="btnDebtReset">예시 복원</button>
+          </div>
+        </div>
+        <div class="debt-rows" id="debtRows"></div>
+        <div class="mini-grid" style="margin-top:10px">
+          <div class="field"><label for="extraPay">월 추가 상환액 (만원)</label><input class="inp" id="extraPay" type="number" min="0" step="5" inputmode="numeric" value="30"></div>
+          <div class="field"><label>원금·이자 계산 방식</label><div class="assumption" style="padding:8px 10px">월 단위 원리금 균등·최소납입+추가납입, 연 이자율/12 단순 적용(수수료·세금 미반영)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-gold" style="margin-top:16px">
+      <div class="sec-head">
+        <div><h3 class="sec-title" style="font-size:1.12rem">상환 전략 비교 결과</h3><p class="sec-sub" id="debtNote">부채를 입력하면 세 가지 방식의 총 이자와 상환 기간을 비교합니다.</p></div>
+      </div>
+      <div class="save-banner" id="debtSaveBanner" hidden></div>
+      <div class="strat-grid" id="debtStrats"></div>
+      <div class="chart-box"><div id="debtChart"></div></div>
+      <div class="inline-msg" id="debtMsg" role="status"></div>
+      <p class="mini-disclaimer"><b>참고 예시 안내.</b> 실제 금융회사의 이자 계산 방식(원리금 균등·원금 균등·중도상환수수료·변동금리 등)과 다를 수 있습니다. 대출 상환·대환이 필요한 결정은 금융회사와 공식 기관(금융감독원 파인 금융자문서비스 등)에서 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 4: 3층 연금 ============ -->
+  <section class="panel" id="panel-pension" role="tabpanel" aria-labelledby="tab-pension" hidden>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Step 04 · Three-Pillar Pension Basics</span>
+        <h2 class="sec-title">3층 연금 기초 계산기</h2>
+        <p class="sec-sub"><b>1층 공적연금(국민연금) · 2층 퇴직연금(DB·DC·IRP) · 3층 개인연금(연금저축)</b>을 나누어 은퇴 시점의 적립금과 월 예상 수령액을 가늠해 보세요. 공식 수령액이 아닌 <b>참고 예시</b>입니다.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <div class="card">
+          <div class="mini-grid-3">
+            <div class="field"><label for="pAge">현재 나이 (세)</label><input class="inp" id="pAge" type="number" min="19" max="90" step="1" inputmode="numeric" value="50"></div>
+            <div class="field"><label for="pRetire">은퇴 나이 (세)</label><input class="inp" id="pRetire" type="number" min="20" max="95" step="1" inputmode="numeric" value="65"></div>
+            <div class="field"><label for="pYears">연금 수령 기간</label><select class="inp" id="pYears"><option value="20">20년</option><option value="25" selected>25년</option><option value="30">30년</option></select></div>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label class="field-lbl" for="pRate">2·3층 가정 연 수익률 (세전) — <span id="pRateVal">3.5%</span></label>
+            <div class="range-row"><input id="pRate" type="range" min="1" max="7" step="0.5" value="3.5" aria-describedby="pRateVal"></div>
+          </div>
+          <p class="assumption" style="margin-top:8px"><b>가정 안내.</b> 은퇴 시점까지 매월 납입과 연 복리를 가정하고, 은퇴 후에는 적립금을 수령 기간으로 단순 균등 분할합니다. 물가상승률·세금·연금개시 조건·수령 방식은 반영하지 않았습니다.</p>
+        </div>
+        <div class="layer-block">
+          <div class="layer-head"><span class="layer-tag lt-1">1층</span><span class="layer-title">공적연금 · 국민연금</span></div>
+          <p class="layer-desc">국민연금공단의 <b>예상연금 간단계산</b>에서 확인한 월 예상 수령액을 직접 입력하세요(모르면 0으로 두어도 됩니다).</p>
+          <div class="mini-grid" style="margin-top:8px">
+            <div class="field"><label for="pNps">예상 월 수령액 (만원)</label><input class="inp" id="pNps" type="number" min="0" step="5" inputmode="numeric" value="80"></div>
+          </div>
+        </div>
+        <div class="layer-block">
+          <div class="layer-head"><span class="layer-tag lt-2">2층</span><span class="layer-title">퇴직연금 · DB / DC / IRP</span></div>
+          <div class="mini-grid">
+            <div class="field"><label for="pRetAssets">현재 적립금 (만원)</label><input class="inp" id="pRetAssets" type="number" min="0" step="100" inputmode="numeric" value="3000"></div>
+            <div class="field"><label for="pRetMonthly">월 납입액 (만원)</label><input class="inp" id="pRetMonthly" type="number" min="0" step="5" inputmode="numeric" value="30"></div>
+          </div>
+        </div>
+        <div class="layer-block">
+          <div class="layer-head"><span class="layer-tag lt-3">3층</span><span class="layer-title">개인연금 · 연금저축</span></div>
+          <div class="mini-grid">
+            <div class="field"><label for="pPrvAssets">현재 적립금 (만원)</label><input class="inp" id="pPrvAssets" type="number" min="0" step="100" inputmode="numeric" value="1000"></div>
+            <div class="field"><label for="pPrvMonthly">월 납입액 (만원)</label><input class="inp" id="pPrvMonthly" type="number" min="0" step="5" inputmode="numeric" value="30"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="card card-gold">
+        <div class="sec-head">
+          <div><h3 class="sec-title" style="font-size:1.12rem">은퇴 시점 예상 결과</h3><p class="sec-sub" id="pensionSub">입력값에 따라 즉시 계산됩니다.</p></div>
+        </div>
+        <div class="pension-out-grid" id="pensionKpis"></div>
+        <div class="pension-total">
+          <div class="donut-wrap" id="pensionDonut" aria-hidden="true"></div>
+          <div class="legend" id="pensionLegend"></div>
+        </div>
+        <div class="save-banner" id="pensionTotalBanner" style="margin-top:10px"></div>
+        <div class="inline-msg" id="pensionMsg" role="status"></div>
+        <p class="mini-disclaimer" id="pensionNote"><b>참고 예시 안내.</b> 국민연금·퇴직연금·개인연금의 실제 수령액은 가입 기간, 소득, 운용 성과, 세제·연금개시 조건에 따라 달라집니다. 공식 수령액은 <a href="https://www.nps.or.kr/" target="_blank" rel="noopener noreferrer">국민연금공단</a> 예상연금 간단계산과 금융회사·공식 기관 안내에서 확인하세요. 이 계산기는 <b>개별 상품·종목을 추천하지 않으며 수익률을 보장하지 않습니다.</b></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 5: 생태계 로드맵 ============ -->
+  <section class="panel" id="panel-ecosystem" role="tabpanel" aria-labelledby="tab-ecosystem" hidden>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Step 05 · 7-Certificate Ecosystem</span>
+        <h2 class="sec-title">7대 자격증 통합 생태계 로드맵</h2>
+        <p class="sec-sub">자산아틀리에는 <b>AFPK 재무설계 관문</b>입니다. 진단에서 드러난 취약 영역에 따라 부동산·커리어·보험·투자·웰니스 도구로 자연스럽게 이어집니다. 아직 오픈 전인 도구는 정직하게 <b>준비 중</b>으로 표시하며, 모든 링크는 실제 운영 중인 페이지만 연결합니다.</p>
+      </div>
+    </div>
+
+    <div class="card card-gold" style="margin-bottom:14px">
+      <div class="sec-head">
+        <div><h3 class="sec-title" style="font-size:1.1rem">🧭 내 진단 연동 추천 경로</h3><p class="sec-sub">1번 재무건강검진의 취약 TOP 3가 이 순서에 반영됩니다.</p></div>
+        <button type="button" class="btn btn-sm" data-goto="diagnose">진단 결과 확인 →</button>
+      </div>
+      <div class="eco-path" id="ecoPath"></div>
+    </div>
+
+    <div class="cert-grid" id="certGrid">
+      <div class="cert-card is-here">
+        <div class="cert-head"><span class="cert-no">1</span><div><div class="cert-title">AFPK · 국제공인재무설계사</div><div class="cert-role">종합 재무설계 관문 · 현금흐름·비상금·부채·보장·은퇴·자산균형</div></div></div>
+        <div class="tool-list">
+          <span class="tool tool-soon" style="border-style:solid;border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold-d)"><span class="tool-name">자산아틀리에 (지금 이 앱)<span class="tool-sub">6대 영역 진단 · 목표·부채·연금 시뮬레이터 · A4 리포트</span></span><span class="badge badge-here">지금 여기</span></span>
+          <a class="tool" href="#panel-diagnose" data-goto="diagnose"><span class="tool-name">재무건강검진 시작하기</span><span class="badge badge-live">이용 가능</span></a>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-head"><span class="cert-no">2</span><div><div class="cert-title">공인중개사</div><div class="cert-role">부동산 · 주거 · 임대차 · 청약·전세 안전</div></div></div>
+        <div class="tool-list">
+          <a class="tool" href="../pilji-studio-3d/" target="_blank" rel="noopener noreferrer"><span class="tool-name">필지가설계3D<span class="tool-sub">지자체 조례 반영 토지·건축 3D 가설계</span></span><span class="badge badge-live">라이브</span></a>
+          <a class="tool" href="../lease-advisor-ai/" target="_blank" rel="noopener noreferrer"><span class="tool-name">임대차 프로 자문<span class="tool-sub">상가·오피스 임대차 포트폴리오 점검</span></span><span class="badge badge-live">라이브</span></a>
+          <a class="tool" href="../safehome/" target="_blank" rel="noopener noreferrer"><span class="tool-name">청약·전세안심 레이더<span class="tool-sub">전세 안전 체크리스트 · 전세가율 계산</span></span><span class="badge badge-live">라이브</span></a>
+          <a class="tool" href="../rent-shield-ai/" target="_blank" rel="noopener noreferrer"><span class="tool-name">임대안심 시뮬레이터<span class="tool-sub">임대·전세 보증 조건 무료 시뮬레이션</span></span><span class="badge badge-live">라이브</span></a>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-head"><span class="cert-no">3</span><div><div class="cert-title">직업상담사</div><div class="cert-role">커리어 · 일 · 재취업 · 소득 연장</div></div></div>
+        <div class="tool-list">
+          <a class="tool" href="../career-counselor-ai/" target="_blank" rel="noopener noreferrer"><span class="tool-name">커리어자람 AI<span class="tool-sub">전 생애 직업상담 · 역량 진단 · 모의 면접</span></span><span class="badge badge-live">라이브</span></a>
+          <a class="tool" href="../seniorjob/" target="_blank" rel="noopener noreferrer"><span class="tool-name">다시일터<span class="tool-sub">시니어·중장년 맞춤 일자리·부업</span></span><span class="badge badge-live">라이브</span></a>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-head"><span class="cert-no">4</span><div><div class="cert-title">자산운용사 ① · 집합투자(펀드·ETF)</div><div class="cert-role">투자 교육 · 분산투자 기초 · 상품 구조 이해</div></div></div>
+        <div class="tool-list">
+          <a class="tool" href="../invest-edu-lab/" target="_blank" rel="noopener noreferrer"><span class="tool-name">투자결 랩 (InvestGyeol Lab)<span class="tool-sub">주식투자·ETF·펀드·자산배분 교육 랩</span></span><span class="badge badge-live">라이브</span></a>
+          <div class="assumption">교육용 도구이며 <b>개별 종목·상품을 추천하지 않습니다.</b> <b>1번 재무건강검진의 자산균형 영역</b>과 함께 점검해 보세요.</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-head"><span class="cert-no">5</span><div><div class="cert-title">자산운용사 ② · 일임·자산배분</div><div class="cert-role">포트폴리오 설계 · 위험 균형 · 은퇴 자산 배분</div></div></div>
+        <div class="tool-list">
+          <span class="tool-soon"><span class="tool-name">포트폴리오 랩<span class="tool-sub" style="display:block;font-size:.68rem;font-weight:600;color:var(--warn)">자산배분 원리와 포트폴리오 점검을 위한 교육 도구</span></span><span class="badge badge-soon">준비 중</span></span>
+          <div class="assumption">현재는 <a href="../invest-edu-lab/" target="_blank" rel="noopener noreferrer">투자결 랩</a>의 위험 성향·리밸런싱 시뮬레이터와 <b>4번 3층 연금 기초 계산기</b>에서 은퇴 자산의 3층 구성을 점검할 수 있습니다.</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-head"><span class="cert-no">6</span><div><div class="cert-title">보험설계사</div><div class="cert-role">보장 점검 · 실손 청구 · 중복·불필요 보장 확인</div></div></div>
+        <div class="tool-list">
+          <a class="tool" href="../silsoncheck/" target="_blank" rel="noopener noreferrer"><span class="tool-name">실손 청구 체크<span class="tool-sub">보험·실손 청구 서류 · 숨은 보험금 조회 안내</span></span><span class="badge badge-live">라이브</span></a>
+          <a class="tool" href="../insurance-check-pro/" target="_blank" rel="noopener noreferrer"><span class="tool-name">보장돋보기 (CoverLoupe)<span class="tool-sub">보험 보장 빈틈·중복 자가체크</span></span><span class="badge badge-live">라이브</span></a>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-head"><span class="cert-no">7</span><div><div class="cert-title">수지침</div><div class="cert-role">웰니스 · 건강 · 5분 셀프케어</div></div></div>
+        <div class="tool-list">
+          <span class="tool-soon"><span class="tool-name">손끝웰니스 5분 셀프케어<span class="tool-sub" style="display:block;font-size:.68rem;font-weight:600;color:var(--warn)">손끝 지압·수지침 원리 기반 셀프케어 안내</span></span><span class="badge badge-soon">준비 중</span></span>
+          <div class="assumption">건강·의료비는 <b>2번 인생 목표 설계</b>의 ‘건강·의료비’ 목표로 미리 준비해 보세요. 셀프케어는 질환 치료를 대신하지 않습니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="sec-head">
+        <div><h3 class="sec-title" style="font-size:1.1rem">생활 재무 지원 도구</h3><p class="sec-sub">현금흐름을 돕는 무료 생활 도구 예시입니다. 새 창에서 열립니다.</p></div>
+      </div>
+      <div class="cert-grid">
+        <div class="tool-list">
+          <a class="tool" href="../jiwonradar/" target="_blank" rel="noopener noreferrer"><span class="tool-name">지원금레이더<span class="tool-sub">정부·소상공인·지자체 지원사업 매칭</span></span><span class="badge badge-live">라이브</span></a>
+          <a class="tool" href="../pricewatch/" target="_blank" rel="noopener noreferrer"><span class="tool-name">알뜰체크<span class="tool-sub">최저가 비교 · 가격 변동 체크</span></span><span class="badge badge-live">라이브</span></a>
+        </div>
+        <div class="tool-list">
+          <a class="tool" href="../customer-memory-ai/" target="_blank" rel="noopener noreferrer"><span class="tool-name">단골메모리 AI<span class="tool-sub">카페·펜션·부동산 사업자의 단골 고객 기억 정리</span></span><span class="badge badge-live">라이브</span></a>
+          <a class="tool" href="../app-boutique/" target="_blank" rel="noopener noreferrer"><span class="tool-name">앱부티크<span class="tool-sub">무료 웹앱 컬렉션 한눈에 보기</span></span><span class="badge badge-live">라이브</span></a>
+        </div>
+      </div>
+      <hr class="divider">
+      <p class="assumption"><b>공식 확인처.</b> 국민연금 예상 수령액은 <a href="https://www.nps.or.kr/" target="_blank" rel="noopener noreferrer">국민연금공단</a>, 부채·보장·은퇴 상담은 <a href="https://fine.fss.or.kr/fine/main/contents.do?menuNo=900068" target="_blank" rel="noopener noreferrer">금융감독원 파인 온라인 재무진단·금융자문서비스</a>에서 무료로 확인할 수 있습니다. 자산아틀리에는 어떤 기관·협회와도 공식 제휴 관계가 없는 독립 교육 도구입니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 6: 기록·리포트 ============ -->
+  <section class="panel" id="panel-records" role="tabpanel" aria-labelledby="tab-records" hidden>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Step 06 · Snapshots &amp; Reports</span>
+        <h2 class="sec-title">월별 진단 스냅샷 &amp; A4 리포트</h2>
+        <p class="sec-sub">이번 진단을 이름을 붙여 저장하고, 월별로 비교해 보세요. 저장한 내용은 이 브라우저(localStorage)에만 남으며, <b>A4 인쇄·HTML·TXT·CSV(UTF-8 BOM)</b>로 내려받을 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="stack">
+        <div class="card">
+          <div class="sec-head">
+            <h3 class="sec-title" style="font-size:1.08rem">📒 이번 진단 스냅샷 저장</h3>
+          </div>
+          <div class="mini-grid">
+            <div class="field"><label for="snapLabel">스냅샷 이름</label><input class="inp" id="snapLabel" type="text" maxlength="40" placeholder="예: 2026-12 진단"></div>
+            <div class="field"><label>저장될 내용</label><div class="assumption" style="padding:8px 10px">종합 점수·6대 영역 점수·취약 TOP 3·입력값·목표·부채·연금 요약</div></div>
+          </div>
+          <div class="btn-row" style="margin-top:10px">
+            <button type="button" class="btn btn-emerald btn-sm" id="btnSaveSnap">현재 진단 스냅샷 저장</button>
+            <button type="button" class="btn btn-sm btn-danger-ghost" id="btnClearSnaps">전체 삭제</button>
+          </div>
+          <div class="inline-msg" id="snapMsg" role="status"></div>
+        </div>
+        <div class="card">
+          <div class="sec-head">
+            <h3 class="sec-title" style="font-size:1.08rem">🗂 저장된 스냅샷 <span class="area-score" id="snapCount">0</span></h3>
+          </div>
+          <div class="snap-list" id="snapList"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card card-gold">
+          <div class="sec-head">
+            <div><h3 class="sec-title" style="font-size:1.08rem">📄 현재 재무 리포트 미리보기</h3><p class="sec-sub">아래 내용으로 A4 인쇄·HTML·TXT·CSV를 만듭니다.</p></div>
+          </div>
+          <div class="report-preview" id="reportPreview"></div>
+          <div class="btn-row" style="margin-top:12px">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPrintReport">🖨 A4 인쇄 / PDF</button>
+            <button type="button" class="btn btn-sm" id="btnExpHtml">HTML 리포트</button>
+            <button type="button" class="btn btn-sm" id="btnExpTxt">TXT 리포트</button>
+            <button type="button" class="btn btn-sm" id="btnExpCsv">CSV (UTF-8 BOM)</button>
+          </div>
+          <div class="inline-msg" id="recMsg" role="status"></div>
+          <p class="mini-disclaimer" style="margin-top:8px"><b>리포트 안내.</b> 내려받은 리포트에는 이 도구가 <b>교육·자가진단용이며 개별 상품·종목을 추천하거나 수익률을 보장하지 않으며 투자자문·일임이 아님</b>이 함께 표시됩니다. 최종 실행은 공인 전문가·공식 기관에서 확인하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PANEL 7: 글로벌·국내 비교 ============ -->
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Step 07 · Global &amp; Korea Benchmark</span>
+        <h2 class="sec-title">글로벌·국내 종합 재무설계 플랫폼 비교</h2>
+        <p class="sec-sub">각 사의 <b>공개된 기능과 가격</b>을 사실대로 정리했습니다(조회일 2026-12-20). 가격·기능은 변동될 수 있으며, 미확인 항목은 <b>공개 미확인</b>으로 표기합니다. 어떤 서비스도 비방하지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;padding:0;overflow:hidden">
+      <div class="table-wrap" style="border:0;border-radius:0">
+        <table class="cmp-table" id="cmpTable">
+          <thead><tr><th>서비스</th><th>무료 이용</th><th>유료 가격 (공개)</th><th>계좌 연동</th><th>성격</th></tr></thead>
+          <tbody>
+            <tr><td>Empower Personal Dashboard (미국)</td><td>무료 대시보드</td><td>자문 연 0.89%부터 ($100,000 이상)</td><td>연동</td><td>대시보드 + 유료 자산관리</td></tr>
+            <tr><td>Kubera (미국)</td><td>14일 체험</td><td>Essentials $250/년 · Black $2,500/년</td><td>연동</td><td>넷워스·자산 추적</td></tr>
+            <tr><td>ProjectionLab (미국)</td><td>Basic 무료</td><td>Premium $129/년 · Pro $549/년</td><td>미연동</td><td>DIY 은퇴·재무 시뮬레이션</td></tr>
+            <tr><td>Monarch Money (미국)</td><td>7일 체험</td><td>Core $99.99/년 또는 $14.99/월 · Plus $199.99/년</td><td>연동</td><td>예산·넷워스·투자 추적</td></tr>
+            <tr><td>Origin (미국)</td><td>7일 체험(프로모션에 따라 다름)</td><td>연 $99 (월 $12.99) · CFP 세션 별도</td><td>연동</td><td>예산·예측 + AI Advisor</td></tr>
+            <tr><td>Boldin · 구 NewRetirement (미국)</td><td>Basic 무료</td><td>PlannerPlus $14/월 또는 $168/년 · CFP 점검 $3,200</td><td>PlannerPlus에서 연동</td><td>은퇴 계획</td></tr>
+            <tr><td>베러웰스 (한국)</td><td>공개 미확인(유료 플랜)</td><td>BASIC 월 10만원/사용자 · PREMIUM 월 15만원/사용자 · ENTERPRISE 문의</td><td>연동(마이데이터)</td><td>FA·고객용 자산관리 플랫폼</td></tr>
+            <tr><td>라이프파이낸스 AI (한국)</td><td>베타 기간 무료</td><td>유료 플랜 미정(공개 안내 없음)</td><td>미연동</td><td>무료 재무진단·로드맵</td></tr>
+            <tr><td>금융감독원 파인 (한국, 공공)</td><td>무료</td><td>없음(공공 무료 서비스)</td><td>미연동</td><td>온라인 재무진단·금융자문서비스</td></tr>
+            <tr class="is-own"><td>자산아틀리에 (한국)</td><td>전 기능 무료</td><td>없음(광고·유료 결제 없음)</td><td>미연동(입력식)</td><td>교육·자가진단·목표 시뮬레이션</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cmp-grid" id="cmpGrid">
+      <article class="cmp-card">
+        <div class="cmp-head"><div class="cmp-name">Empower Personal Dashboard <span style="font-weight:700;color:var(--muted);font-size:.74rem">(구 Personal Capital)</span></div><span class="cmp-region">미국</span></div>
+        <div class="cmp-price">대시보드 무료 · 유료 자문 Personal Strategy 연 0.89%($100,000 이상), Private Client $1M 이상 첫 $3M 0.79%부터 구간별</div>
+        <ul class="cmp-feat"><li>계좌 연동 기반 순자산·현금흐름·예산·투자 점검·수수료 분석</li><li>은퇴 플래너와 Monte Carlo 시뮬레이션 제공</li><li>무료 대시보드는 자산관리 자문을 위한 연결 창구 역할도 겸함</li></ul>
+        <div class="cmp-src"><span>출처: 공식 사이트 · 조회 2026-12-20</span><a href="https://www.empower.com/" target="_blank" rel="noopener noreferrer">empower.com</a></div>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head"><div class="cmp-name">Kubera</div><span class="cmp-region">미국</span></div>
+        <div class="cmp-price">Essentials $250/년 · Black $2,500/년 · 14일 체험(전 기능)</div>
+        <ul class="cmp-feat"><li>부동산·암호화폐·사모펀드·다중통화 등 자산·부채 통합 추적</li><li>문서 보관, AI 에이전트·MCP 연동, 자산 변동 요약(Recap)</li><li>자산 규모 비례 수수료 없음</li></ul>
+        <div class="cmp-src"><span>출처: 공식 사이트·도움말 · 조회 2026-12-20</span><a href="https://www.kubera.com/" target="_blank" rel="noopener noreferrer">kubera.com</a></div>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head"><div class="cmp-name">ProjectionLab</div><span class="cmp-region">미국</span></div>
+        <div class="cmp-price">Basic 무료 · Premium $129/년 · Pro $549/년(어드바이저용)</div>
+        <ul class="cmp-feat"><li>DIY 재무·은퇴 계획, 미래 자산 예측, Monte Carlo·과거 백테스트(무료 Basic에도 포함)</li><li>Premium: 현금흐름·세금 추정·인출 전략·Roth 변환·시나리오 비교·리포트</li><li>계좌 연동 없이 직접 입력하는 방식</li></ul>
+        <div class="cmp-src"><span>출처: 공식 요금 페이지 · 조회 2026-12-20</span><a href="https://projectionlab.com/pricing" target="_blank" rel="noopener noreferrer">projectionlab.com/pricing</a></div>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head"><div class="cmp-name">Monarch Money</div><span class="cmp-region">미국</span></div>
+        <div class="cmp-price">Core $99.99/년 또는 $14.99/월 · Plus $199.99/년 · 7일 체험</div>
+        <ul class="cmp-feat"><li>계좌 연동 예산(카테고리·플렉스), 순자산·투자 추적, 청구서·구독 관리</li><li>Plus: 미래 예측(Forecasting), 사업 추적, 고급 투자 도구, 세금 로트</li><li>부부·파트너 공동 사용 지원</li></ul>
+        <div class="cmp-src"><span>출처: 공식 요금 페이지·도움말 · 조회 2026-12-20</span><a href="https://www.monarch.com/pricing" target="_blank" rel="noopener noreferrer">monarch.com/pricing</a></div>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head"><div class="cmp-name">Origin</div><span class="cmp-region">미국</span></div>
+        <div class="cmp-price">연 $99 (월 $12.99) · 7일 체험(프로모션 시 변동) · CFP 세션 별도(30분 $99·60분 $149)</div>
+        <ul class="cmp-feat"><li>예산·반복 청구 감지·순자산·신용 점수·예측·투자·유언/신탁</li><li>계좌 연동 기반 AI Advisor(미국 SEC 등록 투자자문사 구조)와 금융 건강 점수</li><li>미국 거주·시민 중심 서비스, 일부 기능은 아직 범위 제한</li></ul>
+        <div class="cmp-src"><span>출처: 공식 FAQ·도움말 · 조회 2026-12-20</span><a href="https://useorigin.com/" target="_blank" rel="noopener noreferrer">useorigin.com</a></div>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head"><div class="cmp-name">Boldin <span style="font-weight:700;color:var(--muted);font-size:.74rem">(구 NewRetirement)</span></div><span class="cmp-region">미국</span></div>
+        <div class="cmp-price">Basic 무료 · PlannerPlus $14/월 또는 $168/년(14일 체험) · Boldin Advisors CFP 점검 $3,200 정액</div>
+        <ul class="cmp-feat"><li>은퇴 계획 시뮬레이션, ‘what if’ 시나리오</li><li>PlannerPlus: Monte Carlo, Roth 변환 탐색기, 세금·Social Security·Medicare 분석, 문서 보관</li><li>운용자산 비례 수수료 없음</li></ul>
+        <div class="cmp-src"><span>출처: 공식 요금 페이지 · 조회 2026-12-20</span><a href="https://www.boldin.com/retirement/pricing/" target="_blank" rel="noopener noreferrer">boldin.com/retirement/pricing</a></div>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head"><div class="cmp-name">베러웰스 (BetterWealth)</div><span class="cmp-region">한국</span></div>
+        <div class="cmp-price">BASIC 월 10만원/사용자 · PREMIUM 월 15만원/사용자(20만원에서 25% 할인 표기) · ENTERPRISE 별도 문의 · 첫 해 1년 약정</div>
+        <ul class="cmp-feat"><li>FA·고객용 자산관리·재무설계 플랫폼: 자산 통합(마이데이터), 투자 진단, 현금흐름, 은퇴 설계, 리포트</li><li>3층 연금 분석, 연금 인출 세금 분석, 고객 전용 앱</li><li>PREMIUM: IRP·ISA·연금저축 포트폴리오, AI 코멘트 월 50개</li></ul>
+        <div class="cmp-src"><span>출처: 공식 요금·기능 페이지 · 조회 2026-12-20</span><a href="https://www.betterwealth.co.kr/pricing.html" target="_blank" rel="noopener noreferrer">betterwealth.co.kr/pricing.html</a></div>
+      </article>
+      <article class="cmp-card">
+        <div class="cmp-head"><div class="cmp-name">라이프파이낸스 AI (인생재무연구소)</div><span class="cmp-region">한국</span></div>
+        <div class="cmp-price">베타 기간 무료 · 유료 플랜은 공개 안내 없음 · 가입 없이 3분 진단</div>
+        <ul class="cmp-feat"><li>6대 지표 0~100점(재무 건강·비상금·투자 준비·은퇴 준비·생활 안정·소비 습관)</li><li>인생 로드맵, 20년 자산 시뮬레이션, AI CFO 챗(로그인)</li><li>계좌 연동 없음, 특정 상품 권유 없음 표방</li></ul>
+        <div class="cmp-src"><span>출처: 공식 사이트·FAQ · 조회 2026-12-20</span><a href="https://lifefinanceai.org/" target="_blank" rel="noopener noreferrer">lifefinanceai.org</a></div>
+      </article>
+      <article class="cmp-card cmp-public">
+        <div class="cmp-head"><div class="cmp-name">금융감독원 파인 — 온라인 재무진단·금융자문서비스</div><span class="cmp-region">한국 · 공공</span></div>
+        <div class="cmp-price">무료 공공 서비스</div>
+        <ul class="cmp-feat"><li>온라인 재무진단: 간편진단(객관식 13~29문항), 정밀진단(소득·저축·부채·지출 입력)</li><li>금융자문서비스: 국제공인재무설계사(CFP) 자격 상담전문역의 무료 1:1 상담(예약제, 대면·전화 1332·온라인, 금융회사 상품 소개 제외)</li><li>공식 페이지에 온라인 재무진단 <b>서비스 종료 예정</b> 및 금융자문서비스 이용 안내가 표시됨(2026-12-20 확인)</li></ul>
+        <div class="cmp-src"><span>출처: 파인 공식 페이지 · 조회 2026-12-20</span><a href="https://fine.fss.or.kr/fine/main/contents.do?menuNo=900068" target="_blank" rel="noopener noreferrer">fine.fss.or.kr</a></div>
+      </article>
+      <article class="cmp-card cmp-own">
+        <div class="cmp-head"><div class="cmp-name">자산아틀리에 (Asset Atelier)</div><span class="cmp-region">한국 · 이 앱</span></div>
+        <div class="cmp-price">전 기능 무료 · 광고·유료 결제·계좌연동·로그인 없음 · 오프라인 PWA</div>
+        <ul class="cmp-feat"><li>6대 영역 재무건강검진 100점 자가진단 + 6각 레이더 + 취약 TOP 3</li><li>인생 목표 타임라인·현금흐름 시뮬레이터, 비상금·부채 상환(눈덩이 vs 눈사태), 3층 연금 기초 계산</li><li>7대 자격증 통합 생태계 로드맵, 월별 스냅샷, A4 인쇄·HTML·TXT·CSV 리포트</li><li><b>교육·자가진단·목표 시뮬레이션 도구</b>이며 투자자문·일임 서비스가 아니고, 상품을 추천하거나 수익률을 보장하지 않습니다.</li></ul>
+        <div class="cmp-src"><span>조회 2026-12-20</span><span>입력값은 브라우저에만 저장</span></div>
+      </article>
+    </div>
+    <p class="assumption" style="margin-top:12px"><b>비교 기준 안내.</b> 모든 가격은 각 사 공개 페이지의 표시 가격(세금·환율·프로모션 제외)이며, 조회일 이후 변경될 수 있습니다. 국내 서비스의 세부 가격·기능은 공개된 범위까지만 기재했고, 확인되지 않은 내용은 ‘공개 미확인’으로 두었습니다. 이 표는 특정 서비스의 가입이나 해지를 권유하지 않습니다.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark" aria-hidden="true" style="width:34px;height:34px;border-radius:10px">
+            <svg viewBox="0 0 40 40" style="width:24px;height:24px"><polygon points="20,3 34,11 34,29 20,37 6,29 6,11" fill="none" stroke="#C9A45F" stroke-width="1.6"/><path d="M13,28 L19,12 H21 L27,28 M15.5,22.5 H24.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>자산아틀리에 (Asset Atelier)</strong>
+        </div>
+        <p class="foot-legal"><b>법적 안내.</b> 자산아틀리에는 <b>교육·자가진단·목표 시뮬레이션·로드맵 도구</b>입니다. 개별 종목·금융상품의 매수·매도를 추천하거나 수익률을 보장하지 않으며, 유료 투자자문·일임을 제공하지 않으며, 공인 전문가(CFP·AFPK·공인중개사·세무사 등)의 자문이나 공식 기관의 안내를 대신하지 않습니다. 한국FPSB·금융감독원 등 어떤 기관·협회와도 공식 제휴 관계가 없는 독립 도구입니다. 모든 수치는 입력값과 가정에 따른 참고 예시이며, 최종 실행은 공인 전문가·공식 기관에서 확인하세요.</p>
+        <p class="foot-legal" style="margin-top:8px"><b>개인정보.</b> 입력하신 내용은 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장됩니다. 외부 추적·광고·외부 자산(폰트·스크립트) 0건이며, 인터넷이 없어도 열립니다.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://www.nps.or.kr/" target="_blank" rel="noopener noreferrer">국민연금공단 — 예상연금 간단계산</a>
+        <a href="https://fine.fss.or.kr/fine/main/contents.do?menuNo=900068" target="_blank" rel="noopener noreferrer">금융감독원 파인 — 온라인 재무진단·금융자문서비스</a>
+        <a href="../" target="_blank" rel="noopener noreferrer">다모아0원 · 앱부티크 허브</a>
+        <span>위 공식 기관 링크는 새 창에서 열리며, 자산아틀리에와 공식 제휴 관계는 없습니다.</span>
+      </div>
+    </div>
+    <div class="foot-copy">
+      <span>© 2026 자산아틀리에 (Asset Atelier) · 무료 교육·자가진단 도구</span>
+      <span>버전 v1.0 · PWA 오프라인 지원 · 외부 자산 0건</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 설치 안내 모달 -->
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-head">
+      <h3 id="installTitle">📲 홈 화면에 앱으로 설치하기</h3>
+      <button type="button" class="modal-close" id="btnCloseInstall" aria-label="설치 안내 닫기">✕</button>
+    </div>
+    <div class="modal-tabs" role="tablist" aria-label="기기 선택">
+      <button type="button" class="is-active" id="insAndroid" data-insp="android" role="tab" aria-selected="true">Android</button>
+      <button type="button" id="insIphone" data-insp="iphone" role="tab" aria-selected="false">iPhone</button>
+      <button type="button" id="insPc" data-insp="pc" role="tab" aria-selected="false">PC 브라우저</button>
+    </div>
+    <div id="inspAndroid">
+      <ol>
+        <li>Chrome에서 이 페이지를 엽니다.</li>
+        <li>오른쪽 위 <b>⋮ 메뉴</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.</li>
+        <li>이름을 확인하고 <b>설치</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li>
+        <li>설치 후에는 인터넷이 없어도 앱이 열립니다.</li>
+      </ol>
+    </div>
+    <div id="inspIphone" hidden>
+      <ol>
+        <li>Safari에서 이 페이지를 엽니다.</li>
+        <li>아래 <b>공유</b> 버튼(□↑)을 누릅니다.</li>
+        <li><b>홈 화면에 추가</b>를 선택하고 <b>추가</b>를 누릅니다.</li>
+        <li>홈 화면의 <b>자산아틀리에</b> 아이콘으로 열 수 있습니다.</li>
+      </ol>
+    </div>
+    <div id="inspPc" hidden>
+      <ol>
+        <li>Chrome·Edge에서 이 페이지를 엽니다.</li>
+        <li>주소창 오른쪽의 <b>설치 아이콘(⊕/모니터)</b>을 누릅니다.</li>
+        <li>또는 메뉴 → <b>저장 및 공유</b> → <b>페이지를 앱으로 설치</b>를 선택합니다.</li>
+        <li>설치하면 작업표시줄·바탕화면에서 바로 열 수 있습니다.</li>
+      </ol>
+    </div>
+    <p class="modal-note" id="installNote">이 앱은 무료 오프라인 PWA입니다. 설치해도 개인정보를 수집하지 않으며 입력값은 이 브라우저에만 저장됩니다.</p>
+  </div>
+</div>
+</div>
+
+<!-- A4 인쇄 전용 리포트 -->
+<div id="printReport" aria-hidden="true"></div>
+<script>
+(function () {
+  'use strict';
+
+  var LS = {
+    fs: 'aa.fs.v1',
+    pgg: 'pgg.asset-atelier.v1',
+    tab: 'aa.tab.v1',
+    diag: 'aa.diag.v1',
+    goals: 'aa.goals.v1',
+    debts: 'aa.debts.v1',
+    efd: 'aa.efd.v1',
+    pension: 'aa.pension.v1',
+    snaps: 'aa.snaps.v1'
+  };
+  var HUB = '../';
+  var MAX_SNAPS = 24;
+  var state = {
+    tab: 'diagnose',
+    deferredPrompt: null,
+    computed: null,
+    goals: [],
+    debts: [],
+    snaps: [],
+    pendingSnapDel: null,
+    clearSnapsArmed: false
+  };
+
+  var AREAS = [
+    { key: 'cash', name: '현금흐름', short: '현금흐름', weight: 0.20, icon: '💧' },
+    { key: 'emergency', name: '비상자금', short: '비상자금', weight: 0.15, icon: '🛟' },
+    { key: 'debt', name: '부채건전성', short: '부채건전성', weight: 0.20, icon: '⚖️' },
+    { key: 'protection', name: '보장준비', short: '보장준비', weight: 0.15, icon: '🛡️' },
+    { key: 'retirement', name: '은퇴준비', short: '은퇴준비', weight: 0.20, icon: '🌅' },
+    { key: 'balance', name: '자산균형·부동산', short: '자산균형', weight: 0.10, icon: '🏛️' }
+  ];
+
+  var DIAG_DEFAULTS = {
+    cfIncome: 400, cfSave: 100, cfStable: 1,
+    efCash: 900, efExpense: 200, efLiquid: 1,
+    dbTotal: 0, dbAnnualPay: 0, dbHighRate: 0,
+    pr: [false, false, false, false, false],
+    rtAge: 50, rtRetireAge: 65, rtAssets: 5000, rtMonthly: 200, rtNps: 80,
+    balCash: 2000, balInvest: 1500, balPension: 4000, balHome: 30000, balOtherRe: 0, balOther: 0
+  };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function nfmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function load(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (raw === null) return fallback;
+      var v = JSON.parse(raw);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function save(key, val) {
+    try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function lerpMap(x, pts) {
+    if (!isFinite(x)) return pts[0][1];
+    if (x <= pts[0][0]) return pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      if (x <= pts[i][0]) {
+        var a = pts[i - 1], b = pts[i];
+        var t = (x - a[0]) / (b[0] - a[0]);
+        return a[1] + (b[1] - a[1]) * t;
+      }
+    }
+    return pts[pts.length - 1][1];
+  }
+  function won(man) {
+    if (!isFinite(man)) return '—';
+    var neg = man < 0; var a = Math.abs(man); var s;
+    if (a >= 10000) {
+      var eok = Math.floor(a / 10000);
+      var rest = Math.round(a - eok * 10000);
+      if (rest >= 10000) { eok += 1; rest -= 10000; }
+      s = eok + '억' + (rest > 0 ? ' ' + nfmt(rest) + '만' : '') + '원';
+    } else {
+      s = nfmt(a) + '만원';
+    }
+    return (neg ? '-' : '') + s;
+  }
+  function shortWon(man) {
+    if (!isFinite(man)) return '—';
+    var a = Math.abs(man);
+    if (a >= 10000) {
+      var v = a / 10000;
+      return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '') + '억';
+    }
+    if (a >= 1000) return nfmt(a) + '만';
+    return Math.round(a) + '만';
+  }
+  function fmtMonths(m) {
+    if (m >= 12) {
+      var y = Math.floor(m / 12), r = m % 12;
+      return y + '년' + (r > 0 ? ' ' + r + '개월' : '');
+    }
+    return m + '개월';
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stamp() {
+    var d = new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+  function fmtDateTime(iso) {
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso || '');
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    } catch (e) { return String(iso || ''); }
+  }
+  function defaultSnapLabel() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + ' 진단';
+  }
+
+  /* =========================================================
+     1) 재무건강검진 — 점수 계산
+     ========================================================= */
+  function scoreCash(d) {
+    var income = num(d.cfIncome), sv = num(d.cfSave);
+    if (income <= 0) return 15;
+    if (sv <= 0) return 15;
+    var rate = sv / income;
+    var base = lerpMap(rate, [[0, 20], [0.05, 45], [0.10, 62], [0.15, 75], [0.20, 86], [0.30, 100]]);
+    var factor = num(d.cfStable) || 1;
+    return Math.round(clamp(base * factor, 0, 100));
+  }
+  function scoreEmergency(d) {
+    var cash = num(d.efCash), exp = Math.max(num(d.efExpense), 1);
+    if (cash <= 0) return 10;
+    var months = cash / exp;
+    var base = lerpMap(months, [[0, 10], [1, 35], [2, 55], [3, 72], [4.5, 88], [6, 100]]);
+    var factor = num(d.efLiquid) || 1;
+    return Math.round(clamp(base * factor, 0, 100));
+  }
+  function scoreDebt(d) {
+    var total = num(d.dbTotal);
+    if (total <= 0) return 100;
+    var income = num(d.cfIncome) * 12;
+    var annualPay = num(d.dbAnnualPay);
+    var assets = num(d.balCash) + num(d.balInvest) + num(d.balPension) + num(d.balHome) + num(d.balOtherRe) + num(d.balOther);
+    var a = income > 0 ? lerpMap(annualPay / income, [[0.15, 100], [0.25, 85], [0.35, 65], [0.45, 45], [0.60, 20], [1.0, 5]]) : 30;
+    var b = assets > 0 ? lerpMap(total / assets, [[0.20, 100], [0.30, 88], [0.50, 70], [0.70, 48], [1.0, 25], [1.5, 5]]) : 20;
+    var pen = num(d.dbHighRate);
+    return Math.round(clamp(a * 0.5 + b * 0.5 - pen, 0, 100));
+  }
+  function scoreProtection(d) {
+    var count = 0;
+    (d.pr || []).forEach(function (v) { if (v) count++; });
+    return 10 + count * 18;
+  }
+  function scoreRetirement(d) {
+    var age = num(d.rtAge), ret = num(d.rtRetireAge), assets = num(d.rtAssets), monthly = num(d.rtMonthly), nps = num(d.rtNps);
+    if (age < 19 || age > 90) return 20;
+    if (monthly <= 0) return 30;
+    var gap = Math.max(monthly - nps, 0);
+    if (gap <= 0) return 100;
+    var years = clamp(ret - age, 1, 50);
+    var target = gap * 12 * 25;
+    var r = 0.035;
+    var growth = Math.pow(1 + r, years);
+    var ann = (growth - 1) / r;
+    var sv = num(d.cfSave);
+    var pts = [[0, 5], [0.1, 22], [0.25, 42], [0.5, 65], [0.75, 84], [1, 100]];
+    var coverScore = lerpMap(assets / target, pts);
+    var proj = assets * growth + sv * 12 * ann;
+    var projScore = lerpMap(proj / target, pts);
+    var reqM = Math.max((target - assets * growth) / (12 * ann), 0);
+    var feas = reqM <= 0 ? 1 : clamp(sv / reqM, 0, 1);
+    return Math.round(clamp(coverScore * 0.4 + projScore * 0.35 + (feas * 100) * 0.25, 0, 100));
+  }
+  function scoreBalance(d) {
+    var cash = num(d.balCash), inv = num(d.balInvest), pen = num(d.balPension), home = num(d.balHome), ore = num(d.balOtherRe), oth = num(d.balOther);
+    var total = cash + inv + pen + home + ore + oth;
+    if (total <= 0) return 10;
+    var re = home + ore;
+    var reRatio = re / total, cashRatio = cash / total;
+    var reScore = lerpMap(reRatio, [[0, 100], [0.5, 100], [0.6, 88], [0.7, 74], [0.8, 58], [0.9, 40], [1.0, 25]]);
+    var liqScore = lerpMap(cashRatio, [[0, 25], [0.05, 45], [0.10, 70], [0.15, 85], [0.25, 100], [0.50, 90], [0.80, 70], [1.0, 55]]);
+    var n = 0; if (cash > 0) n++; if (inv > 0) n++; if (pen > 0) n++; if (re > 0) n++; if (oth > 0) n++;
+    var divScore = lerpMap(n, [[1, 35], [2, 60], [3, 80], [4, 92], [5, 100]]);
+    return Math.round(clamp(reScore * 0.40 + liqScore * 0.30 + divScore * 0.30, 0, 100));
+  }
+
+  function gradeOf(total) {
+    if (total >= 85) return { cls: 'g-a', label: 'S · 명품 설계', desc: '6대 영역이 고르게 빛나는 상태예요. 지금의 저축·점검 습관을 유지하며 연 1회 재진단해 보세요.' };
+    if (total >= 70) return { cls: 'g-a', label: 'A · 탄탄한 기초', desc: '기초가 단단해요. 취약 TOP 3 영역만 보완하면 한 단계 더 올라갈 수 있습니다.' };
+    if (total >= 55) return { cls: 'g-b', label: 'B · 균형 성장', desc: '균형은 잡혀 있어요. 비상금·부채·은퇴 중 낮은 영역부터 순서대로 다듬어 보세요.' };
+    if (total >= 40) return { cls: 'g-c', label: 'C · 보완 필요', desc: '우선순위 정리가 필요한 단계예요. 취약 TOP 3의 첫 항목부터 작게 시작해 보세요.' };
+    return { cls: 'g-d', label: 'D · 첫 점검 필요', desc: '먼저 현재 숫자를 정확히 확인하는 것이 출발점이에요. 비상금·부채부터 차근차근 점검해 보세요.' };
+  }
+
+  function computeDiag(d) {
+    var areas = {
+      cash: scoreCash(d),
+      emergency: scoreEmergency(d),
+      debt: scoreDebt(d),
+      protection: scoreProtection(d),
+      retirement: scoreRetirement(d),
+      balance: scoreBalance(d)
+    };
+    var total = 0;
+    AREAS.forEach(function (a) { total += areas[a.key] * a.weight; });
+    total = Math.round(clamp(total, 0, 100));
+    var list = AREAS.map(function (a) { return { key: a.key, name: a.name, short: a.short, score: areas[a.key] }; });
+    var sorted = list.slice().sort(function (x, y) { return x.score - y.score || AREAS.findIndex(function (a) { return a.key === x.key; }) - AREAS.findIndex(function (a) { return a.key === y.key; }); });
+    return { areas: areas, total: total, grade: gradeOf(total), weak: sorted.slice(0, 3), all: list };
+  }
+
+  var TIPS = {
+    cash: '저축률 15~30%를 목표로 고정비를 점검하고, 수입 안정성에 맞춰 비상금·자동이체를 설계해 보세요.',
+    emergency: '월 필수생활비 3~6개월을 목표로 예금·CMA 등 즉시 꺼낼 수 있는 곳에 준비해 보세요.',
+    debt: '가장 금리가 높은 부채부터 갚는 눈사태 방식을 3번 비상금·부채 탭에서 시뮬레이션해 보세요.',
+    protection: '소득 공백·실손·보험료 비중·중복 보장을 5가지 체크로 점검하고, 보험금 청구 서류도 확인해 두세요.',
+    retirement: '4번 3층 연금 탭에서 국민·퇴직·개인연금을 나눠 월 예상 수령액을 가늠해 보고 부족분을 조정해 보세요.',
+    balance: '실거주·부동산 쏠림과 현금성 비중을 점검하고, 필요하면 2번 인생 목표 설계로 주거 계획을 세워 보세요.'
+  };
+
+  function ecoStepHtml(step, item) {
+    var guides = {
+      cash: '3번 <b>비상금·부채</b> 탭에서 저축 여력을 확인하고, <a href="' + HUB + 'pricewatch/" target="_blank" rel="noopener noreferrer">알뜰체크</a>와 <a href="' + HUB + 'jiwonradar/" target="_blank" rel="noopener noreferrer">지원금레이더</a>로 고정비·지원금을 점검해 보세요.',
+      emergency: '3번 <b>비상금·부채</b> 탭의 비상금 계산기로 목표 금액과 도달 개월을 확인하세요. 월 필수생활비의 3~6개월을 즉시 인출 가능한 곳에 두는 것이 일반적입니다.',
+      debt: '3번 <b>비상금·부채</b> 탭에서 눈사태(고금리 우선)와 눈덩이(소액 잔액 우선)를 비교해 보세요. 상환이 어렵다면 <a href="https://fine.fss.or.kr/fine/main/contents.do?menuNo=900068" target="_blank" rel="noopener noreferrer">금융감독원 파인 금융자문서비스</a>(무료)도 확인할 수 있어요.',
+      protection: '보장 점검은 <a href="' + HUB + 'insurance-check-pro/" target="_blank" rel="noopener noreferrer">보장돋보기 (CoverLoupe)</a>에서 빈틈·중복을 자가 점검하고, <a href="' + HUB + 'silsoncheck/" target="_blank" rel="noopener noreferrer">실손 청구 체크</a>로 청구 서류와 숨은 보험금을 확인해 보세요.',
+      retirement: '4번 <b>3층 연금</b> 탭에서 공적·퇴직·개인연금을 나눠 계산해 보고, 일을 더 이어갈 계획이라면 <a href="' + HUB + 'career-counselor-ai/" target="_blank" rel="noopener noreferrer">커리어자람 AI</a>로 커리어 옵션도 점검해 보세요.',
+      balance: '2번 <b>인생 목표 설계</b>로 주거·은퇴 자금 계획을 세우고, 부동산 점검은 <a href="' + HUB + 'pilji-studio-3d/" target="_blank" rel="noopener noreferrer">필지가설계3D</a>·<a href="' + HUB + 'lease-advisor-ai/" target="_blank" rel="noopener noreferrer">임대차 프로 자문</a>·<a href="' + HUB + 'safehome/" target="_blank" rel="noopener noreferrer">청약·전세안심 레이더</a>·<a href="' + HUB + 'rent-shield-ai/" target="_blank" rel="noopener noreferrer">임대안심 시뮬레이터</a>에서 이어서 확인하세요.'
+    };
+    return '<div class="eco-step"><span class="eco-step-no">' + step + '</span><span><b>' + esc(item.name) + ' ' + item.score + '점</b> — ' + guides[item.key] + '</span></div>';
+  }
+
+  function renderEcoPath(computed) {
+    var box = $('#ecoPath');
+    if (!box) return;
+    var html = '';
+    var weak = computed.weak.filter(function (w) { return w.score < 80; });
+    if (!weak.length) {
+      html += '<div class="eco-step"><span class="eco-step-no">✓</span><span><b>모든 영역이 80점 이상이에요.</b> 지금 상태를 유지하며 <b>4번 3층 연금</b>과 <b>2번 인생 목표 설계</b>로 은퇴·목표 계획을 정교하게 다듬어 보세요.</span></div>';
+      html += ecoStepHtml(1, computed.weak[0]);
+    } else {
+      var steps = weak.slice(0, 3);
+      if (steps.length < 3) steps = computed.weak.slice(0, 3);
+      steps.forEach(function (item, i) { html += ecoStepHtml(i + 1, item); });
+    }
+    box.innerHTML = html;
+  }
+
+  function renderRadar(areas) {
+    var cx = 170, cy = 170, R = 100, labelR = 122;
+    var keys = AREAS.map(function (a) { return a.key; });
+    function pt(i, val) {
+      var ang = -Math.PI / 2 + i * Math.PI / 3;
+      var r = R * clamp(val, 0, 100) / 100;
+      return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+    }
+    var grid = '';
+    [20, 40, 60, 80, 100].forEach(function (ring) {
+      var pts = keys.map(function (_, i) { var p = pt(i, ring); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      grid += '<polygon points="' + pts + '" fill="' + (ring === 100 ? '#FFFFFF' : 'none') + '" stroke="' + (ring === 100 ? '#D8CCB4' : '#E9E0CF') + '" stroke-width="' + (ring === 100 ? 1.5 : 1) + '"/>';
+    });
+    keys.forEach(function (_, i) {
+      var p = pt(i, 100);
+      grid += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#E9E0CF" stroke-width="1"/>';
+    });
+    $('#radarGrid').innerHTML = grid;
+    var dp = keys.map(function (k, i) { var p = pt(i, areas[k]); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    $('#radarData').setAttribute('points', dp);
+    var dots = '';
+    keys.forEach(function (k, i) {
+      var p = pt(i, areas[k]);
+      dots += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="#146C52" stroke="#FFFFFF" stroke-width="1.6"/>';
+    });
+    $('#radarDots').innerHTML = dots;
+    var labels = '';
+    keys.forEach(function (k, i) {
+      var ang = -Math.PI / 2 + i * Math.PI / 3;
+      var x = cx + labelR * Math.cos(ang), y = cy + labelR * Math.sin(ang);
+      var cos = Math.cos(ang), sin = Math.sin(ang);
+      var anchor = Math.abs(cos) < 0.15 ? 'middle' : (cos > 0 ? 'start' : 'end');
+      var ny = y + (sin < -0.5 ? -2 : (sin > 0.5 ? 2 : 4));
+      var name = AREAS[i].short;
+      labels += '<text x="' + x.toFixed(1) + '" y="' + ny.toFixed(1) + '" text-anchor="' + anchor + '" font-size="13" font-weight="800" fill="#14213A">' + name + '</text>';
+      labels += '<text x="' + x.toFixed(1) + '" y="' + (ny + 15).toFixed(1) + '" text-anchor="' + anchor + '" font-size="12" font-weight="800" fill="#146C52">' + areas[k] + '점</text>';
+    });
+    $('#radarLabels').innerHTML = labels;
+  }
+
+  function updateDiag(skipSave) {
+    var d = readDiag();
+    if (!skipSave) save(LS.diag, d);
+    var c = computeDiag(d);
+    state.computed = c;
+    var totalEl = $('#diagTotal');
+    if (totalEl) totalEl.textContent = c.total;
+    var ring = $('#ringFill');
+    if (ring) {
+      var circ = 2 * Math.PI * 50;
+      ring.setAttribute('stroke-dasharray', circ.toFixed(2));
+      ring.setAttribute('stroke-dashoffset', (circ * (1 - c.total / 100)).toFixed(2));
+      ring.setAttribute('stroke', c.total >= 70 ? '#146C52' : (c.total >= 55 ? '#B08A45' : (c.total >= 40 ? '#8E611C' : '#A94444')));
+    }
+    var g = $('#diagGrade');
+    if (g) { g.className = 'grade-chip ' + c.grade.cls; g.textContent = c.grade.label; }
+    var desc = $('#diagDesc');
+    if (desc) desc.textContent = c.grade.desc;
+
+    AREAS.forEach(function (a) {
+      var el = $('#sc-' + a.key);
+      if (el) { el.textContent = c.areas[a.key] + '점'; el.classList.toggle('is-low', c.areas[a.key] < 55); }
+      var card = $('.area-card[data-area="' + a.key + '"]');
+      if (card) card.classList.toggle('is-weak', c.weak.some(function (w) { return w.key === a.key && w.score < 60; }));
+    });
+
+    renderRadar(c.areas);
+
+    var bars = '';
+    c.all.forEach(function (a) {
+      bars += '<div class="area-bar-row"><span class="area-bar-name">' + a.short + '</span><div class="area-bar-track"><div class="area-bar-fill' + (a.score < 55 ? ' is-low' : '') + '" style="width:' + a.score + '%"></div></div><span class="area-bar-val">' + a.score + '</span></div>';
+    });
+    var barBox = $('#areaBars');
+    if (barBox) barBox.innerHTML = bars;
+
+    var weakHtml = '';
+    var weakLow = c.weak.filter(function (w) { return w.score < 70; });
+    if (!weakLow.length) {
+      weakHtml = '<div class="weak-item is-ok"><span class="weak-rank">✓</span><span><b>뚜렷한 취약 영역이 없어요</b>지금 점수(최저 ' + c.weak[0].short + ' ' + c.weak[0].score + '점)를 유지하며 정기적으로 재진단해 보세요.</span></div>';
+    } else {
+      c.weak.forEach(function (w, i) {
+        weakHtml += '<div class="weak-item"><span class="weak-rank">' + (i + 1) + '</span><span><b>' + esc(w.name) + ' · ' + w.score + '점</b>' + TIPS[w.key] + '</span></div>';
+      });
+    }
+    var weakBox = $('#weakList');
+    if (weakBox) weakBox.innerHTML = weakHtml;
+
+    var reco = '';
+    c.weak.slice(0, 3).forEach(function (w, i) {
+      reco += '<div class="reco-item"><b>' + (i + 1) + '. ' + esc(w.short) + ' (' + w.score + '점)</b> — ' + TIPS[w.key] + '</div>';
+    });
+    var recoBox = $('#diagReco');
+    if (recoBox) recoBox.innerHTML = reco;
+
+    renderEcoPath(c);
+    renderReportPreview();
+  }
+
+  function applyDiag(d) {
+    if (!d) return;
+    var map = ['cfIncome', 'cfSave', 'cfStable', 'efCash', 'efExpense', 'efLiquid', 'dbTotal', 'dbAnnualPay', 'dbHighRate', 'rtAge', 'rtRetireAge', 'rtAssets', 'rtMonthly', 'rtNps', 'balCash', 'balInvest', 'balPension', 'balHome', 'balOtherRe', 'balOther'];
+    map.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && d[id] !== undefined && d[id] !== null) el.value = String(d[id]);
+    });
+    ['pr1', 'pr2', 'pr3', 'pr4', 'pr5'].forEach(function (id, i) {
+      var el = document.getElementById(id);
+      if (el) el.checked = !!(d.pr && d.pr[i]);
+    });
+  }
+  function readDiag() {
+    return {
+      cfIncome: num($('#cfIncome').value), cfSave: num($('#cfSave').value), cfStable: num($('#cfStable').value),
+      efCash: num($('#efCash').value), efExpense: num($('#efExpense').value), efLiquid: num($('#efLiquid').value),
+      dbTotal: num($('#dbTotal').value), dbAnnualPay: num($('#dbAnnualPay').value), dbHighRate: num($('#dbHighRate').value),
+      pr: ['pr1', 'pr2', 'pr3', 'pr4', 'pr5'].map(function (id) { var el = document.getElementById(id); return !!(el && el.checked); }),
+      rtAge: num($('#rtAge').value), rtRetireAge: num($('#rtRetireAge').value), rtAssets: num($('#rtAssets').value), rtMonthly: num($('#rtMonthly').value), rtNps: num($('#rtNps').value),
+      balCash: num($('#balCash').value), balInvest: num($('#balInvest').value), balPension: num($('#balPension').value), balHome: num($('#balHome').value), balOtherRe: num($('#balOtherRe').value), balOther: num($('#balOther').value)
+    };
+  }
+
+  /* =========================================================
+     2) 인생 목표 타임라인 & 현금흐름 시뮬레이터
+     ========================================================= */
+  function defaultGoalList(age) {
+    var a = clamp(num(age) || 50, 19, 85);
+    function ag(off) { return clamp(a + off, a + 1, 95); }
+    return [
+      { name: '주거 자금 (내 집 마련·이사)', age: ag(5), amount: 10000 },
+      { name: '자녀 교육·독립', age: ag(10), amount: 5000 },
+      { name: '은퇴 준비 자금', age: ag(15), amount: 30000 },
+      { name: '건강·의료비', age: ag(20), amount: 3000 },
+      { name: '여행·취미', age: ag(10), amount: 2000 }
+    ];
+  }
+
+  function renderGoalRows() {
+    var box = $('#goalRows');
+    if (!box) return;
+    var html = '';
+    state.goals.forEach(function (g, i) {
+      html += '<div class="goal-row" data-idx="' + i + '">' +
+        '<div class="field"><label for="gName' + i + '">목표 이름</label><input class="inp g-name" id="gName' + i + '" type="text" maxlength="30" value="' + esc(g.name) + '"></div>' +
+        '<div class="field"><label for="gAge' + i + '">목표 나이</label><input class="inp g-age" id="gAge' + i + '" type="number" min="19" max="100" step="1" inputmode="numeric" value="' + num(g.age) + '"></div>' +
+        '<div class="field"><label for="gAmt' + i + '">목표액(만원)</label><input class="inp g-amt" id="gAmt' + i + '" type="number" min="0" step="100" inputmode="numeric" value="' + num(g.amount) + '"></div>' +
+        '<button type="button" class="rm-btn" data-rm-goal="' + i + '" aria-label="' + esc(g.name) + ' 목표 삭제">✕</button>' +
+        '</div>';
+    });
+    box.innerHTML = html;
+  }
+  function syncGoalsFromDom() {
+    var rows = $$('#goalRows .goal-row');
+    var out = [];
+    rows.forEach(function (row) {
+      out.push({
+        name: ($('.g-name', row) ? $('.g-name', row).value : '').slice(0, 30),
+        age: num($('.g-age', row) ? $('.g-age', row).value : 0),
+        amount: Math.max(num($('.g-amt', row) ? $('.g-amt', row).value : 0), 0)
+      });
+    });
+    state.goals = out.slice(0, 8);
+  }
+  function saveGoalState() {
+    save(LS.goals, {
+      age: num($('#gAge').value), asset: num($('#gAsset').value), monthly: num($('#gMonthly').value),
+      endAge: num($('#gEndAge').value), ret: num($('#gReturn').value), infl: num($('#gInflation').value),
+      goals: state.goals
+    });
+  }
+
+  function niceMax(v) {
+    if (!isFinite(v) || v <= 0) return 100;
+    var exp = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+    var f = v / exp;
+    var nf = f <= 1 ? 1 : (f <= 2 ? 2 : (f <= 2.5 ? 2.5 : (f <= 5 ? 5 : 10)));
+    return nf * exp;
+  }
+
+  function drawGoalChart(series, results, age) {
+    var box = $('#goalChart');
+    if (!box) return;
+    var W = 720, H = 330, L = 60, R = 18, T = 24, B = 36;
+    var plotW = W - L - R, plotH = H - T - B;
+    var maxV = 0;
+    series.forEach(function (s) { if (s.bal > maxV) maxV = s.bal; });
+    results.forEach(function (g) { if (g.projBal != null && g.projBal > maxV) maxV = g.projBal; if (g.targetFuture > maxV) maxV = g.targetFuture; });
+    var yMax = niceMax(maxV * 1.08);
+    var lastAge = series[series.length - 1].age;
+    var n = Math.max(lastAge - age, 1);
+    function X(a) { return L + (a - age) / n * plotW; }
+    function Y(v) { return T + plotH - clamp(v / yMax, 0, 1) * plotH; }
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="나이별 예상 자산 곡선과 목표 시점 차트">';
+    svg += '<defs><linearGradient id="goalGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#146C52" stop-opacity=".26"/><stop offset="100%" stop-color="#146C52" stop-opacity=".02"/></linearGradient></defs>';
+    // grid + y labels
+    for (var k = 0; k <= 4; k++) {
+      var gv = yMax * k / 4; var gy = Y(gv);
+      svg += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="#EEE6D8" stroke-width="1"' + (k === 0 ? ' stroke="#D8CCB4"' : '') + '/>';
+      svg += '<text x="' + (L - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#6B7485">' + shortWon(gv) + '</text>';
+    }
+    // x ticks
+    var tickCount = Math.min(6, Math.max(2, n + 1));
+    for (var t = 0; t < tickCount; t++) {
+      var ta = Math.round(age + (lastAge - age) * t / (tickCount - 1));
+      svg += '<text x="' + X(ta).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="#6B7485">' + ta + '세</text>';
+    }
+    // area + line
+    var pts = series.map(function (s) { return X(s.age).toFixed(1) + ',' + Y(s.bal).toFixed(1); });
+    svg += '<path d="M ' + X(series[0].age).toFixed(1) + ',' + Y(series[0].bal).toFixed(1) + ' L ' + pts.join(' L ') + ' L ' + X(lastAge).toFixed(1) + ',' + Y(0).toFixed(1) + ' L ' + X(age).toFixed(1) + ',' + Y(0).toFixed(1) + ' Z" fill="url(#goalGrad)"/>';
+    svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#146C52" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>';
+    // goal markers
+    results.forEach(function (g, i) {
+      if (g.projBal == null) return;
+      var gx = X(g.age), gy = Y(g.projBal), ty = Y(g.targetFuture);
+      svg += '<line x1="' + gx.toFixed(1) + '" y1="' + ty.toFixed(1) + '" x2="' + gx.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="' + (g.ok ? '#B08A45' : '#A94444') + '" stroke-width="2" stroke-dasharray="' + (g.ok ? '3 3' : '4 3') + '"/>';
+      svg += '<line x1="' + (gx - 5).toFixed(1) + '" y1="' + ty.toFixed(1) + '" x2="' + (gx + 5).toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="#0F1E38" stroke-width="2.4"/>';
+      svg += '<circle cx="' + gx.toFixed(1) + '" cy="' + gy.toFixed(1) + '" r="5" fill="' + (g.ok ? '#B08A45' : '#A94444') + '" stroke="#FFFFFF" stroke-width="1.8"/>';
+      var nm = g.name.length > 9 ? g.name.slice(0, 8) + '…' : g.name;
+      var ly = Math.max(T + 11, gy - 10 - (i % 2) * 12);
+      svg += '<text x="' + gx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F1E38">' + esc(nm) + '</text>';
+    });
+    svg += '</svg>';
+    box.innerHTML = svg;
+  }
+
+  function computeGoals() {
+    var age = clamp(num($('#gAge').value) || 50, 19, 85);
+    var asset = Math.max(num($('#gAsset').value), 0);
+    var monthly = Math.max(num($('#gMonthly').value), 0);
+    var r = num($('#gReturn').value) / 100;
+    var infl = num($('#gInflation').value) / 100;
+    var endAgeIn = num($('#gEndAge').value) || 85;
+    var goals = state.goals.map(function (g) {
+      return { name: String(g.name || '목표'), age: num(g.age), amount: Math.max(num(g.amount), 0) };
+    });
+    var maxGoalAge = age;
+    goals.forEach(function (g) { if (g.age >= age && g.age <= 100 && g.age > maxGoalAge) maxGoalAge = g.age; });
+    var lastAge = clamp(Math.max(endAgeIn, maxGoalAge, age + 1), age + 1, 100);
+    var N = lastAge - age;
+    var series = [{ age: age, bal: asset }];
+    var bal = asset;
+    for (var y = 1; y <= N; y++) {
+      bal = bal * (1 + r) + monthly * 12;
+      series.push({ age: age + y, bal: bal });
+    }
+    var results = goals.map(function (g) {
+      var yr = g.age - age;
+      var inRange = yr >= 0 && g.age <= lastAge && g.age >= age;
+      var factor = Math.pow(1 + infl, Math.max(yr, 0));
+      var targetFuture = g.amount * factor;
+      var projBal = inRange ? series[yr].bal : null;
+      var shortfall = projBal == null ? null : targetFuture - projBal;
+      var ok = shortfall != null && shortfall <= 0;
+      var needMonthly = null;
+      if (inRange) {
+        if (yr === 0) needMonthly = Math.max(targetFuture - asset, 0) / 12;
+        else {
+          var growth = Math.pow(1 + r, yr);
+          var ann = r > 0 ? (growth - 1) / r : yr;
+          needMonthly = Math.max((targetFuture - asset * growth) / (12 * ann), 0);
+        }
+      }
+      return { name: g.name, age: g.age, amount: g.amount, years: yr, inRange: inRange, targetFuture: targetFuture, projBal: projBal, shortfall: shortfall, ok: ok, needMonthly: needMonthly };
+    });
+    return { age: age, asset: asset, monthly: monthly, r: r, infl: infl, lastAge: lastAge, series: series, results: results };
+  }
+
+  function updateGoals() {
+    var rv = $('#gReturnVal'), iv = $('#gInflationVal');
+    if (rv) rv.textContent = num($('#gReturn').value).toFixed(1) + '%';
+    if (iv) iv.textContent = num($('#gInflation').value).toFixed(1) + '%';
+    saveGoalState();
+    var g = computeGoals();
+    state.goalData = g;
+    var okCount = 0, shortCount = 0, totalToday = 0, worst = null;
+    g.results.forEach(function (x) {
+      totalToday += x.amount;
+      if (x.inRange) {
+        if (x.ok) okCount++;
+        else {
+          shortCount++;
+          if (!worst || (x.shortfall != null && worst.shortfall != null && x.shortfall > worst.shortfall)) worst = x;
+        }
+      } else if (!worst) { worst = x; }
+    });
+    drawGoalChart(g.series, g.results, g.age);
+
+    var summary = $('#goalSummary');
+    if (summary) summary.textContent = '목표 ' + g.results.length + '개 · 오늘 가치 합계 ' + won(totalToday) + ' · 달성 가능 ' + okCount + '개 / 부족 ' + shortCount + '개';
+
+    var listHtml = '';
+    g.results.forEach(function (x) {
+      if (!x.inRange) {
+        listHtml += '<div class="goal-item is-short"><div><div class="goal-item-name">' + esc(x.name) + '</div><div class="goal-item-meta">' + x.age + '세 · 시점을 확인해 주세요(현재 ' + g.age + '세~' + g.lastAge + '세 범위)</div></div><span class="goal-item-verdict">시점 확인 필요</span></div>';
+        return;
+      }
+      var verdict = x.ok ? '달성 가능' + (x.shortfall < 0 ? ' (+' + nfmt(-x.shortfall) + '만)' : '') : '부족 ' + nfmt(x.shortfall) + '만원';
+      listHtml += '<div class="goal-item ' + (x.ok ? 'is-ok' : 'is-short') + '">' +
+        '<div><div class="goal-item-name">' + esc(x.name) + '</div><div class="goal-item-meta">' + x.age + '세 · ' + x.years + '년 후 · 오늘 가치 ' + won(x.amount) + ' (' + (g.infl * 100).toFixed(1) + '% 물가 반영 ' + won(x.targetFuture) + ')</div></div>' +
+        '<span class="goal-item-verdict">' + verdict + '</span>' +
+        '<div class="goal-figures">' +
+          '<div class="gf">목표 시점 예상 자산<b>' + won(x.projBal) + '</b></div>' +
+          '<div class="gf">물가 반영 목표액<b>' + won(x.targetFuture) + '</b></div>' +
+          '<div class="gf">이 목표 단독 필요 월 저축<b>' + won(x.needMonthly) + '</b></div>' +
+        '</div></div>';
+    });
+    var listBox = $('#goalList');
+    if (listBox) listBox.innerHTML = listHtml;
+
+    var adv = $('#goalAdvice');
+    if (adv) {
+      if (worst && worst.inRange && !worst.ok && worst.shortfall != null) {
+        var extra = Math.max((worst.needMonthly || 0) - g.monthly, 0);
+        adv.hidden = false;
+        adv.innerHTML = '<b>' + esc(worst.name) + '</b> 목표가 ' + won(worst.shortfall) + ' 부족해 보여요. 이 목표만 기준으로 계산하면 현재 월 저축 ' + won(g.monthly) + '에 <b>월 약 ' + won(extra) + ' 추가</b>가 필요합니다(가정 기준, 다른 목표 제외).';
+      } else if (worst && !worst.inRange) {
+        adv.hidden = false;
+        adv.innerHTML = '<b>' + esc(worst.name) + '</b> 목표 시점이 현재 나이 ' + g.age + '세보다 앞이거나 범위를 벗어났어요. 목표 나이를 다시 확인해 주세요.';
+      } else {
+        adv.hidden = false;
+        adv.innerHTML = '<b>모든 목표가 현재 가정에서 달성 가능 범위에 있어요.</b> 가정 수익률·물가상승률을 바꿔 스트레스 테스트를 해보고, 목표 금액을 조정해 보세요.';
+      }
+    }
+    var asm = $('#goalAssumption');
+    if (asm) asm.innerHTML = '<b>가정 수치.</b> 현재 나이 ' + g.age + '세, 현재 금융자산 ' + won(g.asset) + ', 월 저축 ' + won(g.monthly) + ', 가정 연 수익률 ' + (g.r * 100).toFixed(1) + '%, 물가상승률 ' + (g.infl * 100).toFixed(1) + '% · 시뮬레이션 ' + g.age + '~' + g.lastAge + '세. 세금·수수료 미반영, 수익률은 보장값이 아닌 가정 수치입니다.';
+  }
+
+  function initGoalState() {
+    var saved = load(LS.goals, null);
+    if (saved && typeof saved === 'object') {
+      if (saved.age !== undefined) $('#gAge').value = saved.age;
+      if (saved.asset !== undefined) $('#gAsset').value = saved.asset;
+      if (saved.monthly !== undefined) $('#gMonthly').value = saved.monthly;
+      if (saved.endAge !== undefined) $('#gEndAge').value = saved.endAge;
+      if (saved.ret !== undefined) $('#gReturn').value = saved.ret;
+      if (saved.infl !== undefined) $('#gInflation').value = saved.infl;
+      state.goals = (Array.isArray(saved.goals) && saved.goals.length) ? saved.goals.slice(0, 8) : defaultGoalList($('#gAge').value);
+    } else {
+      state.goals = defaultGoalList($('#gAge').value);
+    }
+    renderGoalRows();
+  }
+
+  /* =========================================================
+     3) 비상금·부채
+     ========================================================= */
+  function defaultDebts() {
+    return [
+      { name: '카드 할부', bal: 600, rate: 12, min: 20 },
+      { name: '신용대출', bal: 2000, rate: 6.5, min: 40 },
+      { name: '자동차 할부', bal: 1200, rate: 4.5, min: 30 }
+    ];
+  }
+  function renderDebtRows() {
+    var box = $('#debtRows');
+    if (!box) return;
+    var html = '';
+    state.debts.forEach(function (d, i) {
+      html += '<div class="debt-row" data-idx="' + i + '">' +
+        '<div class="field"><label for="dName' + i + '">부채 이름</label><input class="inp d-name" id="dName' + i + '" type="text" maxlength="24" value="' + esc(d.name) + '"></div>' +
+        '<div class="field"><label for="dBal' + i + '">잔액(만원)</label><input class="inp d-bal" id="dBal' + i + '" type="number" min="0" step="10" inputmode="numeric" value="' + num(d.bal) + '"></div>' +
+        '<div class="field"><label for="dRate' + i + '">연 금리(%)</label><input class="inp d-rate" id="dRate' + i + '" type="number" min="0" max="60" step="0.1" inputmode="decimal" value="' + num(d.rate) + '"></div>' +
+        '<div class="field"><label for="dMin' + i + '">월 최소(만원)</label><input class="inp d-min" id="dMin' + i + '" type="number" min="0" step="5" inputmode="numeric" value="' + num(d.min) + '"></div>' +
+        '<button type="button" class="rm-btn" data-rm-debt="' + i + '" aria-label="' + esc(d.name) + ' 부채 삭제">✕</button>' +
+        '</div>';
+    });
+    box.innerHTML = html;
+  }
+  function syncDebtsFromDom() {
+    var out = [];
+    $$('#debtRows .debt-row').forEach(function (row) {
+      out.push({
+        name: ($('.d-name', row) ? $('.d-name', row).value : '').slice(0, 24),
+        bal: Math.max(num($('.d-bal', row) ? $('.d-bal', row).value : 0), 0),
+        rate: clamp(num($('.d-rate', row) ? $('.d-rate', row).value : 0), 0, 60),
+        min: Math.max(num($('.d-min', row) ? $('.d-min', row).value : 0), 0)
+      });
+    });
+    state.debts = out.slice(0, 8);
+  }
+  function saveDebtState() {
+    save(LS.debts, { list: state.debts, extra: num($('#extraPay').value) });
+  }
+
+  function simulateDebts(debts, extra, order) {
+    var list = [];
+    debts.forEach(function (d) {
+      if (num(d.bal) > 0.01) {
+        list.push({ name: d.name || '부채', bal: num(d.bal), rate: Math.max(num(d.rate), 0), origMin: Math.max(num(d.min), 0) });
+      }
+    });
+    if (!list.length) return { months: 0, interest: 0, paid: 0, principal: 0, ok: true, empty: true };
+    var principal = 0, originalTotalMin = 0;
+    list.forEach(function (d) { principal += d.bal; originalTotalMin += d.origMin; });
+    var interest = 0, months = 0, impossible = false, done = false;
+    while (months < 600) {
+      var anyLeft = false;
+      list.forEach(function (d) { if (d.bal > 0.01) anyLeft = true; });
+      if (!anyLeft) { done = true; break; }
+      months++;
+      var startTotal = 0;
+      list.forEach(function (d) { startTotal += d.bal; });
+      list.forEach(function (d) {
+        if (d.bal > 0.01) {
+          var it = d.bal * d.rate / 1200;
+          d.bal += it;
+          interest += it;
+        }
+      });
+      var budget = originalTotalMin + Math.max(extra, 0);
+      var paidMin = 0;
+      list.forEach(function (d) {
+        if (d.bal > 0.01 && d.origMin > 0) {
+          var p = Math.min(d.origMin, d.bal);
+          d.bal -= p;
+          paidMin += p;
+        }
+      });
+      var left = budget - paidMin;
+      var active = [];
+      list.forEach(function (d) { if (d.bal > 0.01) active.push(d); });
+      if (order === 'snowball') active.sort(function (a, b) { return a.bal - b.bal; });
+      else active.sort(function (a, b) { return b.rate - a.rate || a.bal - b.bal; });
+      active.forEach(function (d) {
+        if (left > 0.0001) {
+          var p = Math.min(left, d.bal);
+          d.bal -= p;
+          left -= p;
+        }
+      });
+      var afterTotal = 0, stillLeft = false;
+      list.forEach(function (d) { afterTotal += d.bal; if (d.bal > 0.01) stillLeft = true; });
+      if (!stillLeft) { done = true; break; }
+      if (afterTotal >= startTotal - 0.0001) { impossible = true; break; }
+    }
+    return { months: months, interest: interest, paid: principal + interest, principal: principal, ok: done && !impossible, empty: false };
+  }
+
+  function drawDebtChart(full, snow, ava) {
+    var box = $('#debtChart');
+    if (!box) return;
+    if (full.empty) { box.innerHTML = ''; return; }
+    var W = 690, H = 168, L = 136, R = 96;
+    var maxI = Math.max(full.interest, snow.interest, ava.interest, 1);
+    var barMax = W - L - R;
+    var rows = [
+      { label: '최소 납부만', v: full.interest, color: '#B7A98C', ok: full.ok },
+      { label: '눈덩이(소액 우선)', v: snow.interest, color: '#B08A45', ok: snow.ok },
+      { label: '눈사태(고금리 우선)', v: ava.interest, color: '#146C52', ok: ava.ok }
+    ];
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="상환 방식별 총 이자 비교 막대 차트">';
+    rows.forEach(function (r, i) {
+      var y = 18 + i * 48;
+      var w = r.ok ? Math.max(4, r.v / maxI * barMax) : barMax;
+      svg += '<text x="' + (L - 10) + '" y="' + (y + 21) + '" text-anchor="end" font-size="12" font-weight="800" fill="#14213A">' + r.label + '</text>';
+      svg += '<rect x="' + L + '" y="' + y + '" width="' + barMax + '" height="28" rx="9" fill="#F4EEE1"/>';
+      svg += '<rect x="' + L + '" y="' + y + '" width="' + w.toFixed(1) + '" height="28" rx="9" fill="' + r.color + '"/>';
+      svg += '<text x="' + (L + Math.min(w + 8, barMax - 4)) + '" y="' + (y + 19) + '" font-size="12" font-weight="800" fill="' + (r.ok && w + 8 > barMax - 40 ? '#FFFFFF' : '#0F1E38') + '" text-anchor="' + (r.ok && w + 8 > barMax - 40 ? 'end' : 'start') + '">' + (r.ok ? nfmt(r.v) + '만원' : '상환 어려움') + '</text>';
+    });
+    svg += '</svg>';
+    box.innerHTML = svg;
+  }
+
+  function updateDebt() {
+    syncDebtsFromDom();
+    saveDebtState();
+    var extra = Math.max(num($('#extraPay').value), 0);
+    var debts = state.debts;
+    var hasDebt = debts.some(function (d) { return num(d.bal) > 0.01; });
+    var note = $('#debtNote'), banner = $('#debtSaveBanner'), strats = $('#debtStrats');
+    if (!hasDebt) {
+      if (note) note.textContent = '등록된 부채가 없습니다. 부채 건전성 영역은 100점 상태예요.';
+      if (banner) { banner.hidden = true; banner.innerHTML = ''; }
+      if (strats) strats.innerHTML = '';
+      var cb = $('#debtChart'); if (cb) cb.innerHTML = '';
+      var msg0 = $('#debtMsg'); if (msg0) msg0.textContent = '부채를 추가하면 눈덩이·눈사태 상환 비교가 시작됩니다.';
+      state.debtData = null;
+      return;
+    }
+    var full = simulateDebts(debts, 0, 'avalanche');
+    var snow = simulateDebts(debts, extra, 'snowball');
+    var ava = simulateDebts(debts, extra, 'avalanche');
+    state.debtData = { full: full, snow: snow, ava: ava, extra: extra };
+    var principal = full.principal;
+    if (note) note.textContent = '부채 ' + debts.filter(function (d) { return num(d.bal) > 0.01; }).length + '건 · 원금 합계 ' + won(principal) + ' · 월 추가 상환 ' + won(extra) + ' 기준';
+    var bestKey = null;
+    var candidates = [];
+    if (full.ok) candidates.push({ key: 'full', v: full.interest });
+    if (snow.ok) candidates.push({ key: 'snow', v: snow.interest });
+    if (ava.ok) candidates.push({ key: 'ava', v: ava.interest });
+    if (candidates.length) {
+      candidates.sort(function (a, b) { return a.v - b.v; });
+      bestKey = candidates[0].key;
+    }
+    function card(key, title, sub, sim) {
+      var best = key === bestKey && (snow.ok || ava.ok) && !(key === 'full' && extra > 0 && false);
+      if (key === 'full' && candidates.length > 1) best = false;
+      return '<div class="strat-card' + (best ? ' is-best' : '') + '">' +
+        (best ? '<span class="strat-best-badge">최저 이자</span>' : '') +
+        '<div class="strat-name">' + title + '</div><div class="strat-sub">' + sub + '</div>' +
+        '<div class="strat-big">' + (sim.ok ? fmtMonths(sim.months) : '상환 어려움') + '</div>' +
+        '<div class="strat-meta">총 이자 <b>' + nfmt(sim.interest) + '만원</b><br>원금+이자 ' + won(sim.paid) + (sim.ok ? '' : '<br>최소 상환액으로 이자를 감당하지 못해요') + '</div>' +
+        '</div>';
+    }
+    if (strats) strats.innerHTML =
+      card('full', '① 최소 납부만', '추가 상환 없이 최소 상환액만', full) +
+      card('snow', '② 눈덩이', '소액 잔액부터 우선 상환', snow) +
+      card('ava', '③ 눈사태', '고금리부터 우선 상환', ava);
+
+    if (banner) {
+      banner.hidden = false;
+      if (!full.ok) {
+        banner.innerHTML = '<b>주의.</b> 최소 상환액만으로는 이자가 늘어 상환이 어려운 부채가 있어요. 월 추가 상환액을 늘리거나, 상환 기간을 조정해 다시 계산해 보세요.';
+      } else if (extra <= 0) {
+        banner.innerHTML = '월 추가 상환액을 입력하면 <b>눈덩이·눈사태</b> 방식의 이자 절감액과 단축 기간을 비교해 드립니다.';
+      } else if (ava.ok) {
+        var saveA = Math.max(full.interest - ava.interest, 0);
+        var saveS = snow.ok ? Math.max(full.interest - snow.interest, 0) : null;
+        var monA = Math.max(full.months - ava.months, 0);
+        banner.innerHTML = '월 추가 상환 ' + won(extra) + ' 기준, <b>눈사태(고금리 우선)</b>가 최소 납부만 할 때보다 총 이자 약 <b>' + nfmt(saveA) + '만원</b>을 줄이고 <b>' + fmtMonths(monA) + '</b> 빨리 끝낼 수 있어요(가정 기준).' + (saveS != null ? ' 눈덩이(소액 잔액 우선)는 약 ' + nfmt(saveS) + '만원 절감.' : '');
+      } else {
+        banner.innerHTML = '눈사태 방식으로도 최소 상환액이 부족해요. 월 추가 상환액을 늘려 보세요.';
+      }
+    }
+    drawDebtChart(full, snow, ava);
+    var msg = $('#debtMsg');
+    if (msg) msg.textContent = '실제 이자·수수료는 금융회사 계산 방식에 따라 다를 수 있습니다.';
+  }
+
+  function updateEfd() {
+    var exp = Math.max(num($('#efdExpense').value), 1);
+    var cash = Math.max(num($('#efdCash').value), 0);
+    var monthly = Math.max(num($('#efdMonthly').value), 0);
+    var tm = num($('#efdTarget').value) || 6;
+    save(LS.efd, { expense: num($('#efdExpense').value), cash: num($('#efdCash').value), monthly: num($('#efdMonthly').value), target: tm });
+    var targetAmt = exp * tm;
+    var gap = Math.max(targetAmt - cash, 0);
+    var months = gap <= 0 ? 0 : (monthly > 0 ? Math.ceil(gap / monthly) : null);
+    var pct = clamp(cash / targetAmt * 100, 0, 100);
+    var elT = $('#efdTargetAmt'), elG = $('#efdGap'), elN = $('#efdNeed'), bar = $('#efdBar'), barW = $('#efdBarWrap'), msg = $('#efdMsg');
+    if (elT) elT.textContent = won(targetAmt);
+    if (elG) { elG.textContent = gap > 0 ? won(gap) : '충족 ✓'; elG.className = 'k-val ' + (gap > 0 ? 'is-bad' : 'is-good'); }
+    if (elN) { elN.textContent = gap <= 0 ? '이미 달성' : (months != null ? fmtMonths(months) : '저축 여력 필요'); elN.className = 'k-val ' + (gap <= 0 ? 'is-good' : ''); }
+    if (bar) bar.style.width = pct.toFixed(1) + '%';
+    if (barW) barW.setAttribute('aria-valuenow', Math.round(pct));
+    if (msg) {
+      if (gap <= 0) msg.textContent = '목표 비상금을 채웠어요. 다음으로 부채 상환과 다른 목표 저축을 점검해 보세요.';
+      else if (monthly <= 0) msg.textContent = '월 저축 여력을 입력하면 목표까지 도달 예상 개월을 계산합니다.';
+      else msg.textContent = '매월 ' + won(monthly) + ' 저축 가정 시 약 ' + fmtMonths(months) + ' 후 목표 비상금에 도달할 수 있어요(참고 예시).';
+    }
+    state.efdData = { targetAmt: targetAmt, gap: gap, months: months, pct: pct, tm: tm };
+  }
+
+  function initDebtState() {
+    var saved = load(LS.debts, null);
+    if (saved && typeof saved === 'object') {
+      state.debts = (Array.isArray(saved.list) && saved.list.length) ? saved.list.slice(0, 8) : defaultDebts();
+      if (saved.extra !== undefined) $('#extraPay').value = saved.extra;
+    } else {
+      state.debts = defaultDebts();
+    }
+    renderDebtRows();
+    var se = load(LS.efd, null);
+    if (se && typeof se === 'object') {
+      if (se.expense !== undefined) $('#efdExpense').value = se.expense;
+      if (se.cash !== undefined) $('#efdCash').value = se.cash;
+      if (se.monthly !== undefined) $('#efdMonthly').value = se.monthly;
+      if (se.target !== undefined) $('#efdTarget').value = String(se.target);
+    }
+  }
+
+  /* =========================================================
+     4) 3층 연금
+     ========================================================= */
+  function fvAnnuity(pv, monthly, annualRate, years) {
+    var n = Math.max(years, 0);
+    var growth = Math.pow(1 + annualRate, n);
+    var ann = annualRate > 0 ? (growth - 1) / annualRate : n;
+    return pv * growth + monthly * 12 * ann;
+  }
+  function updatePension() {
+    var age = clamp(num($('#pAge').value) || 50, 19, 90);
+    var retire = clamp(num($('#pRetire').value) || 65, 20, 95);
+    var years = clamp(retire - age, 0, 50);
+    var rate = num($('#pRate').value) / 100;
+    var yearsDraw = num($('#pYears').value) || 25;
+    var nps = Math.max(num($('#pNps').value), 0);
+    var retA = Math.max(num($('#pRetAssets').value), 0), retM = Math.max(num($('#pRetMonthly').value), 0);
+    var prvA = Math.max(num($('#pPrvAssets').value), 0), prvM = Math.max(num($('#pPrvMonthly').value), 0);
+    var rv = $('#pRateVal'); if (rv) rv.textContent = (rate * 100).toFixed(1) + '%';
+    save(LS.pension, { age: num($('#pAge').value), retire: num($('#pRetire').value), years: yearsDraw, rate: num($('#pRate').value), nps: nps, retAssets: retA, retMonthly: retM, prvAssets: prvA, prvMonthly: prvM });
+
+    var fvRet = fvAnnuity(retA, retM, rate, years);
+    var fvPrv = fvAnnuity(prvA, prvM, rate, years);
+    var drawMonths = yearsDraw * 12;
+    var mNps = nps;
+    var mRet = fvRet / drawMonths;
+    var mPrv = fvPrv / drawMonths;
+    var totalM = mNps + mRet + mPrv;
+
+    var kp = $('#pensionKpis');
+    if (kp) {
+      kp.innerHTML =
+        '<div class="kpi"><span class="k-lbl">1층 공적연금 · 월</span><span class="k-val">' + won(mNps) + '</span><span class="hint">입력한 예상 수령액 기준</span></div>' +
+        '<div class="kpi"><span class="k-lbl">2층 퇴직연금 · 적립 ' + won(fvRet) + '</span><span class="k-val">월 ' + won(mRet) + '</span><span class="hint">' + years + '년 납입·복리 후 ' + yearsDraw + '년 분할</span></div>' +
+        '<div class="kpi"><span class="k-lbl">3층 개인연금 · 적립 ' + won(fvPrv) + '</span><span class="k-val">월 ' + won(mPrv) + '</span><span class="hint">' + years + '년 납입·복리 후 ' + yearsDraw + '년 분할</span></div>';
+    }
+    var tb = $('#pensionTotalBanner');
+    if (tb) {
+      tb.innerHTML = '은퇴 후 예상 월 연금 합계 <b>' + won(totalM) + '</b> · 2·3층 예상 적립금 합계 <b>' + won(fvRet + fvPrv) + '</b> (연 ' + won(totalM * 12) + ')';
+    }
+    // donut
+    var dn = $('#pensionDonut');
+    var lg = $('#pensionLegend');
+    var vals = [
+      { label: '1층 공적연금', v: mNps, color: '#B08A45' },
+      { label: '2층 퇴직연금', v: mRet, color: '#1B3255' },
+      { label: '3층 개인연금', v: mPrv, color: '#146C52' }
+    ];
+    if (dn && lg) {
+      var C = 2 * Math.PI * 58;
+      var svg = '<svg viewBox="0 0 156 156" role="img" aria-label="3층 연금 월 예상 수령액 구성 도넛 차트">';
+      svg += '<circle cx="78" cy="78" r="58" fill="none" stroke="#F1EADD" stroke-width="20"/>';
+      if (totalM > 0) {
+        var offset = 0;
+        vals.forEach(function (x) {
+          var share = x.v / totalM;
+          if (share <= 0) return;
+          var len = share * C;
+          svg += '<circle cx="78" cy="78" r="58" fill="none" stroke="' + x.color + '" stroke-width="20" stroke-dasharray="' + len.toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 78 78)"/>';
+          offset += len;
+        });
+      }
+      svg += '<text x="78" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5E6A7D">월 예상 합계</text>';
+      svg += '<text x="78" y="93" text-anchor="middle" font-size="15" font-weight="800" fill="#0F1E38">' + won(totalM).replace('원', '') + '</text>';
+      svg += '</svg>';
+      dn.innerHTML = svg;
+      var lh = '';
+      vals.forEach(function (x) {
+        var share = totalM > 0 ? Math.round(x.v / totalM * 100) : 0;
+        lh += '<div class="legend-item"><span class="legend-dot" style="background:' + x.color + '"></span>' + x.label + ' <b>' + won(x.v) + ' · ' + share + '%</b></div>';
+      });
+      lg.innerHTML = lh;
+    }
+    var sub = $('#pensionSub');
+    if (sub) sub.textContent = '현재 ' + age + '세 → 은퇴 ' + retire + '세 (' + years + '년 납입 가정) · 가정 연 수익률 ' + (rate * 100).toFixed(1) + '% · 수령 ' + yearsDraw + '년 단순 분할';
+    var pm = $('#pensionMsg');
+    if (pm) pm.textContent = totalM > 0 ? '모든 금액은 입력값과 가정에 따른 참고 예시이며, 공식 수령액이 아닙니다.' : '금액을 입력하면 예상 결과가 표시됩니다.';
+    state.pensionData = { mNps: mNps, mRet: mRet, mPrv: mPrv, totalM: totalM, fvRet: fvRet, fvPrv: fvPrv, years: years, rate: rate, yearsDraw: yearsDraw, age: age, retire: retire };
+  }
+  function initPensionState() {
+    var sp = load(LS.pension, null);
+    if (sp && typeof sp === 'object') {
+      var map = { age: 'pAge', retire: 'pRetire', years: 'pYears', rate: 'pRate', nps: 'pNps', retAssets: 'pRetAssets', retMonthly: 'pRetMonthly', prvAssets: 'pPrvAssets', prvMonthly: 'pPrvMonthly' };
+      Object.keys(map).forEach(function (k) {
+        var el = document.getElementById(map[k]);
+        if (el && sp[k] !== undefined) el.value = String(sp[k]);
+      });
+    }
+  }
+
+  /* =========================================================
+     5) 스냅샷 · 리포트
+     ========================================================= */
+  function buildReportData() {
+    var d = readDiag();
+    var c = computeDiag(d);
+    var g = computeGoals();
+    var gd = state.goalData || g;
+    var debt = state.debtData || null;
+    var efd = state.efdData || null;
+    var pen = state.pensionData || null;
+    var goalOk = 0, goalShort = 0, goalTotal = 0;
+    g.results.forEach(function (x) { goalTotal += x.amount; if (x.inRange) { if (x.ok) goalOk++; else goalShort++; } });
+    return {
+      when: new Date().toISOString(),
+      diag: d, comp: c,
+      goals: { list: g.results, ok: goalOk, short: goalShort, total: goalTotal, age: g.age, monthly: g.monthly, r: g.r, infl: g.infl, lastAge: g.lastAge },
+      debt: debt,
+      efd: efd,
+      pension: pen
+    };
+  }
+
+  function snapFromReport(rd, label) {
+    var weakStr = rd.comp.weak.map(function (w) { return w.short + ' ' + w.score + '점'; }).join(', ');
+    return {
+      id: String(Date.now()) + '-' + Math.floor(Math.random() * 1000),
+      label: label,
+      date: rd.when,
+      total: rd.comp.total,
+      grade: rd.comp.grade.label,
+      areas: rd.comp.areas,
+      weak: weakStr,
+      inputs: rd.diag,
+      goalsSummary: '목표 ' + rd.goals.list.length + '개 · 달성 ' + rd.goals.ok + ' · 부족 ' + rd.goals.short + ' · 오늘 가치 합계 ' + won(rd.goals.total),
+      debtSummary: rd.debt ? ('부채 ' + rd.debt.full.principal.toFixed(0) + '만원 · 추가 월 ' + rd.debt.extra + '만원 · 눈사태 이자 ' + nfmt(rd.debt.ava.interest) + '만원') : '부채 없음',
+      pensionSummary: rd.pension ? ('월 예상 합계 ' + won(rd.pension.totalM)) : '—'
+    };
+  }
+
+  function saveSnapshot(fromDiagBtn) {
+    var labelEl = $('#snapLabel');
+    var label = (labelEl && labelEl.value.trim()) ? labelEl.value.trim().slice(0, 40) : defaultSnapLabel();
+    var rd = buildReportData();
+    var snap = snapFromReport(rd, label);
+    state.snaps.unshift(snap);
+    if (state.snaps.length > MAX_SNAPS) state.snaps = state.snaps.slice(0, MAX_SNAPS);
+    save(LS.snaps, state.snaps);
+    renderSnaps();
+    renderReportPreview();
+    var sm = $('#snapMsg');
+    if (sm) { sm.style.color = ''; sm.textContent = '스냅샷 「' + label + '」을 저장했습니다. (총 ' + state.snaps.length + '개)'; }
+    var dm = $('#diagMsg');
+    if (dm) { dm.style.color = ''; dm.textContent = '스냅샷 「' + label + '」을 저장했습니다. 6번 기록·리포트에서 확인·내보내기 할 수 있어요.'; }
+    if (fromDiagBtn && sm) sm.textContent = '스냅샷 「' + label + '」을 저장했습니다. 6번 기록·리포트 탭에서 확인할 수 있어요.';
+  }
+
+  function renderSnaps() {
+    var box = $('#snapList');
+    var cnt = $('#snapCount');
+    if (cnt) cnt.textContent = String(state.snaps.length) + '건';
+    if (!box) return;
+    if (!state.snaps.length) {
+      box.innerHTML = '<div class="snap-empty">아직 저장된 스냅샷이 없습니다.<br>1 재무건강검진의 <b>[이번 진단 스냅샷 저장]</b> 또는 위 <b>[현재 진단 스냅샷 저장]</b>을 눌러 보세요.</div>';
+      return;
+    }
+    var html = '';
+    state.snaps.forEach(function (s, i) {
+      var dateTxt = fmtDateTime(s.date);
+      html += '<div class="snap-item">' +
+        '<div class="snap-score"><strong>' + num(s.total) + '</strong><span>/100</span></div>' +
+        '<div class="snap-body"><div class="snap-title">' + esc(s.label) + '</div><div class="snap-meta">' + esc(dateTxt) + ' · ' + esc(s.grade) + '<br>취약: ' + esc(s.weak) + '<br>영역: 현금흐름 ' + s.areas.cash + ' · 비상금 ' + s.areas.emergency + ' · 부채 ' + s.areas.debt + ' · 보장 ' + s.areas.protection + ' · 은퇴 ' + s.areas.retirement + ' · 자산균형 ' + s.areas.balance + '</div></div>' +
+        '<div class="snap-actions"><button type="button" class="btn btn-sm" data-snap-load="' + s.id + '">불러오기</button><button type="button" class="btn btn-sm btn-danger-ghost" data-snap-del="' + s.id + '">' + (state.pendingSnapDel === s.id ? '정말 삭제?' : '삭제') + '</button></div>' +
+        '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function renderReportPreview() {
+    var box = $('#reportPreview');
+    if (!box) return;
+    var rd = buildReportData();
+    function areaStr(areas) {
+      return '현금흐름 ' + areas.cash + ' · 비상자금 ' + areas.emergency + ' · 부채 ' + areas.debt + ' · 보장 ' + areas.protection + ' · 은퇴 ' + areas.retirement + ' · 자산균형 ' + areas.balance;
+    }
+    var weakTxt = rd.comp.weak.map(function (w) { return w.short + ' ' + w.score + '점'; }).join(' / ');
+    var goalTxt = '목표 ' + rd.goals.list.length + '개 · 달성 ' + rd.goals.ok + ' · 부족 ' + rd.goals.short + ' · 오늘 가치 합계 ' + won(rd.goals.total);
+    var debtTxt = rd.debt ? ('부채 ' + won(rd.debt.full.principal) + ' · 월 추가 ' + won(rd.debt.extra) + ' · 눈사태 이자 ' + nfmt(rd.debt.ava.interest) + '만원 (최소만 ' + nfmt(rd.debt.full.interest) + '만원)') : '등록 부채 없음 (또는 입력 대기)';
+    var efdTxt = rd.efd ? ('목표 ' + won(rd.efd.targetAmt) + ' · ' + (rd.efd.gap > 0 ? '부족 ' + won(rd.efd.gap) : '충족') + (rd.efd.months != null && rd.efd.gap > 0 ? ' · 도달 ' + fmtMonths(rd.efd.months) : '')) : '—';
+    var penTxt = rd.pension ? ('월 예상 합계 ' + won(rd.pension.totalM) + ' (1층 ' + won(rd.pension.mNps) + ' · 2층 ' + won(rd.pension.mRet) + ' · 3층 ' + won(rd.pension.mPrv) + ')') : '—';
+    box.innerHTML =
+      '<div class="rp-block"><b>종합 점수</b><strong>' + rd.comp.total + '점 · ' + esc(rd.comp.grade.label) + '</strong><br>' + areaStr(rd.comp.areas) + '</div>' +
+      '<div class="rp-block"><b>취약 TOP 3</b><strong>' + esc(weakTxt) + '</strong><br>취약 영역부터 우선 보완하세요.</div>' +
+      '<div class="rp-block"><b>인생 목표</b>' + esc(goalTxt) + '</div>' +
+      '<div class="rp-block"><b>비상금</b>' + esc(efdTxt) + '<br><b style="display:inline">부채</b> ' + esc(debtTxt) + '</div>' +
+      '<div class="rp-block"><b>3층 연금</b>' + esc(penTxt) + '</div>' +
+      '<div class="rp-block"><b>저장 스냅샷</b><strong>' + state.snaps.length + '건</strong>' + (state.snaps.length ? ' · 최근 ' + esc(fmtDateTime(state.snaps[0].date)) : '') + '<br>입력값은 이 브라우저에만 저장됩니다.</div>';
+  }
+
+  function legalLine() {
+    return '자산아틀리에는 교육·자가진단·목표 시뮬레이션·로드맵 도구입니다. 개별 종목·금융상품의 매수·매도를 추천하거나 수익률을 보장하지 않으며, 유료 투자자문·일임을 제공하지 않으며 공인 전문가(CFP·AFPK·공인중개사·세무사 등)의 자문이나 공식 기관 안내를 대신하지 않습니다. 모든 수치는 입력값과 가정에 따른 참고 예시입니다.';
+  }
+
+  function buildTxtReport() {
+    var rd = buildReportData();
+    var L = [];
+    L.push('자산아틀리에 (Asset Atelier) — 재무건강 리포트');
+    L.push('생성일: ' + fmtDateTime(rd.when));
+    L.push('');
+    L.push('[법적 안내]');
+    L.push(legalLine());
+    L.push('');
+    L.push('■ 종합 점수: ' + rd.comp.total + '점 / 100 · ' + rd.comp.grade.label);
+    L.push('  · ' + rd.comp.grade.desc);
+    L.push('');
+    L.push('■ 6대 영역 점수');
+    rd.comp.all.forEach(function (a) { L.push('  - ' + a.name + ': ' + a.score + '점'); });
+    L.push('');
+    L.push('■ 취약 TOP 3');
+    rd.comp.weak.forEach(function (w, i) { L.push('  ' + (i + 1) + '. ' + w.name + ' (' + w.score + '점) — ' + TIPS[w.key]); });
+    L.push('');
+    L.push('■ 인생 목표 시뮬레이션 (가정 연 수익률 ' + (rd.goals.r * 100).toFixed(1) + '%, 물가상승률 ' + (rd.goals.infl * 100).toFixed(1) + '%, 월 저축 ' + won(rd.goals.monthly) + ')');
+    rd.goals.list.forEach(function (x) {
+      if (!x.inRange) { L.push('  - ' + x.name + ' (' + x.age + '세): 시점 확인 필요'); return; }
+      L.push('  - ' + x.name + ' (' + x.age + '세, ' + x.years + '년 후): 물가반영 목표 ' + won(x.targetFuture) + ' / 예상 자산 ' + won(x.projBal) + ' → ' + (x.ok ? '달성 가능' : '부족 ' + won(x.shortfall)));
+    });
+    L.push('');
+    L.push('■ 비상금·부채');
+    if (rd.efd) L.push('  - 비상금 목표 ' + won(rd.efd.targetAmt) + ', 부족 ' + (rd.efd.gap > 0 ? won(rd.efd.gap) : '없음') + (rd.efd.months != null && rd.efd.gap > 0 ? ', 도달 예상 ' + fmtMonths(rd.efd.months) : ''));
+    if (rd.debt) {
+      L.push('  - 원금 합계 ' + won(rd.debt.full.principal) + ', 월 추가 상환 ' + won(rd.debt.extra));
+      L.push('  - 최소 납부만: ' + (rd.debt.full.ok ? fmtMonths(rd.debt.full.months) : '상환 어려움') + ' / 총 이자 ' + nfmt(rd.debt.full.interest) + '만원');
+      L.push('  - 눈덩이(소액 우선): ' + (rd.debt.snow.ok ? fmtMonths(rd.debt.snow.months) : '상환 어려움') + ' / 총 이자 ' + nfmt(rd.debt.snow.interest) + '만원');
+      L.push('  - 눈사태(고금리 우선): ' + (rd.debt.ava.ok ? fmtMonths(rd.debt.ava.months) : '상환 어려움') + ' / 총 이자 ' + nfmt(rd.debt.ava.interest) + '만원');
+    } else { L.push('  - 등록된 부채 없음'); }
+    L.push('');
+    L.push('■ 3층 연금 기초 계산 (참고 예시)');
+    if (rd.pension) {
+      L.push('  - 1층 공적연금(국민연금) 월 ' + won(rd.pension.mNps));
+      L.push('  - 2층 퇴직연금 적립 ' + won(rd.pension.fvRet) + ' → 월 ' + won(rd.pension.mRet));
+      L.push('  - 3층 개인연금 적립 ' + won(rd.pension.fvPrv) + ' → 월 ' + won(rd.pension.mPrv));
+      L.push('  - 월 예상 합계 ' + won(rd.pension.totalM) + ' (' + rd.pension.yearsDraw + '년 단순 분할, 가정 수익률 ' + (rd.pension.rate * 100).toFixed(1) + '%)');
+    }
+    L.push('');
+    L.push('저장된 스냅샷: ' + state.snaps.length + '건');
+    L.push('');
+    L.push('※ ' + legalLine());
+    return L.join('\r\n');
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function buildCsvReport() {
+    var rd = buildReportData();
+    var rows = [];
+    rows.push(['구분', '항목', '값', '비고']);
+    rows.push(['기본', '생성일', fmtDateTime(rd.when), '']);
+    rows.push(['진단', '종합 점수', rd.comp.total, '100점 만점']);
+    rows.push(['진단', '등급', rd.comp.grade.label, '']);
+    rd.comp.all.forEach(function (a) { rows.push(['진단', a.name, a.score, '6대 영역 점수']); });
+    rows.push(['진단', '취약 TOP 3', rd.comp.weak.map(function (w) { return w.short + ' ' + w.score; }).join(' / '), '']);
+    rows.push(['목표', '가정 연 수익률', (rd.goals.r * 100).toFixed(1) + '%', '가정 수치']);
+    rows.push(['목표', '가정 물가상승률', (rd.goals.infl * 100).toFixed(1) + '%', '가정 수치']);
+    rows.push(['목표', '월 저축액', rd.goals.monthly, '만원']);
+    rd.goals.list.forEach(function (x) {
+      rows.push(['목표', x.name, x.inRange ? (x.ok ? '달성 가능' : '부족 ' + Math.round(x.shortfall) + '만원') : '시점 확인 필요', x.age + '세, 물가반영 목표 ' + Math.round(x.targetFuture) + '만원, 예상 자산 ' + (x.projBal != null ? Math.round(x.projBal) : '-') + '만원']);
+    });
+    if (rd.efd) {
+      rows.push(['비상금', '목표 비상금', Math.round(rd.efd.targetAmt), '만원']);
+      rows.push(['비상금', '부족액', Math.round(rd.efd.gap), '만원']);
+      rows.push(['비상금', '도달 예상 개월', rd.efd.months == null ? '-' : rd.efd.months, '참고 예시']);
+    }
+    if (rd.debt) {
+      rows.push(['부채', '원금 합계', Math.round(rd.debt.full.principal), '만원']);
+      rows.push(['부채', '월 추가 상환액', rd.debt.extra, '만원']);
+      rows.push(['부채', '최소 납부만 총 이자', Math.round(rd.debt.full.interest), rd.debt.full.ok ? fmtMonths(rd.debt.full.months) : '상환 어려움']);
+      rows.push(['부채', '눈덩이 총 이자', Math.round(rd.debt.snow.interest), rd.debt.snow.ok ? fmtMonths(rd.debt.snow.months) : '상환 어려움']);
+      rows.push(['부채', '눈사태 총 이자', Math.round(rd.debt.ava.interest), rd.debt.ava.ok ? fmtMonths(rd.debt.ava.months) : '상환 어려움']);
+    }
+    if (rd.pension) {
+      rows.push(['연금', '1층 공적연금 월 예상', Math.round(rd.pension.mNps), '만원']);
+      rows.push(['연금', '2층 퇴직연금 월 예상', Math.round(rd.pension.mRet), '적립 ' + Math.round(rd.pension.fvRet) + '만원']);
+      rows.push(['연금', '3층 개인연금 월 예상', Math.round(rd.pension.mPrv), '적립 ' + Math.round(rd.pension.fvPrv) + '만원']);
+      rows.push(['연금', '월 예상 합계', Math.round(rd.pension.totalM), '참고 예시']);
+    }
+    rows.push(['안내', '법적 고지', legalLine(), '']);
+    return '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+  }
+
+  function reportBodyHtml(rd) {
+    function row(a, b) { return '<tr><th>' + esc(a) + '</th><td>' + esc(b) + '</td></tr>'; }
+    var h = '';
+    h += '<div class="pr-head"><div class="pr-brand">자산아틀리에 (Asset Atelier)</div><div class="pr-sub">재무건강 리포트 · 생성일 ' + esc(fmtDateTime(rd.when)) + '</div></div>';
+    h += '<div class="pr-legal">' + esc(legalLine()) + ' 이 리포트는 입력값과 가정에 따른 참고 자료이며, 최종 실행은 공인 전문가·공식 기관에서 확인하세요.</div>';
+    h += '<div class="pr-score"><strong>' + rd.comp.total + '</strong><div><b>' + esc(rd.comp.grade.label) + '</b><br>' + esc(rd.comp.grade.desc) + '</div></div>';
+    h += '<h2>1. 6대 영역 재무건강 점수</h2><table><thead><tr><th>영역</th><th>점수(100점)</th><th>비중</th></tr></thead><tbody>';
+    rd.comp.all.forEach(function (a) { h += '<tr><td>' + esc(a.name) + '</td><td>' + a.score + '</td><td>' + Math.round(AREAS.find(function (x) { return x.key === a.key; }).weight * 100) + '%</td></tr>'; });
+    h += '</tbody></table>';
+    h += '<h2>2. 취약 TOP 3 · 우선 보완 영역</h2><table><tbody>';
+    rd.comp.weak.forEach(function (w, i) { h += row((i + 1) + '. ' + w.name + ' (' + w.score + '점)', TIPS[w.key]); });
+    h += '</tbody></table>';
+    h += '<h2>3. 인생 목표 시뮬레이션</h2>';
+    h += '<p style="font-size:9.4pt;margin:0 0 6px">현재 ' + rd.goals.age + '세 · 월 저축 ' + esc(won(rd.goals.monthly)) + ' · 가정 연 수익률 ' + (rd.goals.r * 100).toFixed(1) + '% · 물가상승률 ' + (rd.goals.infl * 100).toFixed(1) + '% (세금·수수료 미반영 가정 수치)</p>';
+    h += '<table><thead><tr><th>목표</th><th>시점</th><th>물가 반영 목표액</th><th>예상 자산</th><th>판정</th></tr></thead><tbody>';
+    rd.goals.list.forEach(function (x) {
+      h += '<tr><td>' + esc(x.name) + '</td><td>' + x.age + '세' + (x.inRange ? ' (' + x.years + '년 후)' : '') + '</td><td>' + esc(won(x.targetFuture)) + '</td><td>' + (x.projBal != null ? esc(won(x.projBal)) : '—') + '</td><td>' + (x.inRange ? (x.ok ? '달성 가능' : '부족 ' + esc(won(x.shortfall))) : '시점 확인 필요') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    h += '<h2>4. 비상금 · 부채 상환 비교</h2><table><tbody>';
+    if (rd.efd) {
+      h += row('비상금 목표', won(rd.efd.targetAmt) + ' (' + rd.efd.tm + '개월 기준)');
+      h += row('현재 부족액', rd.efd.gap > 0 ? won(rd.efd.gap) : '충족');
+      h += row('도달 예상', rd.efd.months != null && rd.efd.gap > 0 ? fmtMonths(rd.efd.months) : (rd.efd.gap <= 0 ? '이미 달성' : '저축 여력 입력 필요'));
+    }
+    if (rd.debt) {
+      h += row('부채 원금 합계 / 월 추가 상환', won(rd.debt.full.principal) + ' / ' + won(rd.debt.extra));
+      h += row('최소 납부만', (rd.debt.full.ok ? fmtMonths(rd.debt.full.months) : '상환 어려움') + ' · 총 이자 ' + nfmt(rd.debt.full.interest) + '만원');
+      h += row('눈덩이 (소액 잔액 우선)', (rd.debt.snow.ok ? fmtMonths(rd.debt.snow.months) : '상환 어려움') + ' · 총 이자 ' + nfmt(rd.debt.snow.interest) + '만원');
+      h += row('눈사태 (고금리 우선)', (rd.debt.ava.ok ? fmtMonths(rd.debt.ava.months) : '상환 어려움') + ' · 총 이자 ' + nfmt(rd.debt.ava.interest) + '만원');
+    } else { h += row('부채', '등록된 부채 없음'); }
+    h += '</tbody></table>';
+    h += '<h2>5. 3층 연금 기초 계산 (참고 예시)</h2><table><thead><tr><th>층</th><th>내용</th><th>월 예상 수령액</th></tr></thead><tbody>';
+    if (rd.pension) {
+      h += '<tr><td>1층 공적연금</td><td>국민연금 예상 수령액(입력값)</td><td>' + esc(won(rd.pension.mNps)) + '</td></tr>';
+      h += '<tr><td>2층 퇴직연금</td><td>은퇴 시 예상 적립금 ' + esc(won(rd.pension.fvRet)) + '</td><td>' + esc(won(rd.pension.mRet)) + '</td></tr>';
+      h += '<tr><td>3층 개인연금</td><td>은퇴 시 예상 적립금 ' + esc(won(rd.pension.fvPrv)) + '</td><td>' + esc(won(rd.pension.mPrv)) + '</td></tr>';
+      h += '<tr><td><b>합계</b></td><td>' + rd.pension.yearsDraw + '년 단순 분할 · 가정 수익률 ' + (rd.pension.rate * 100).toFixed(1) + '%</td><td><b>' + esc(won(rd.pension.totalM)) + '</b></td></tr>';
+    }
+    h += '</tbody></table>';
+    h += '<div class="pr-foot">저장된 스냅샷: ' + state.snaps.length + '건 · 입력값은 사용자의 브라우저에만 저장됩니다.<br>' + esc(legalLine()) + '</div>';
+    return h;
+  }
+
+  function buildHtmlReport() {
+    var rd = buildReportData();
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>자산아틀리에 재무건강 리포트</title><style>' +
+      'body{margin:0;padding:28px 18px;background:#FAF6EE;color:#14213A;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all}' +
+      '.sheet{max-width:820px;margin:0 auto;background:#fff;border:1px solid #E7DFD0;border-radius:16px;padding:26px 28px;box-shadow:0 12px 32px rgba(15,30,56,.08)}' +
+      '.pr-head{border-bottom:2px solid #0F1E38;padding-bottom:10px;margin-bottom:14px}.pr-brand{font-family:Georgia,serif;font-size:26px;font-weight:700;color:#0F1E38}.pr-sub{font-size:12px;color:#6A5936;margin-top:2px}' +
+      '.pr-legal{font-size:12px;background:#FBF4E4;border:1px solid #EADAB8;padding:9px 11px;border-radius:8px;color:#5A4516;margin-bottom:14px}' +
+      '.pr-score{display:flex;gap:18px;align-items:center;border:1px solid #E7DFD0;border-radius:10px;padding:12px 14px;margin-bottom:12px}.pr-score strong{font-family:Georgia,serif;font-size:42px;color:#0F1E38;line-height:1}' +
+      'h2{font-family:Georgia,"Apple SD Gothic Neo",serif;font-size:17px;color:#0F1E38;margin:18px 0 7px;border-left:4px solid #B08A45;padding-left:9px}' +
+      'table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}th,td{border:1px solid #DCD3C2;padding:6px 8px;text-align:left;vertical-align:top}th{background:#FAF6EE;font-weight:800;color:#0F1E38;white-space:nowrap}' +
+      '.pr-foot{margin-top:18px;padding-top:10px;border-top:1px solid #DCD3C2;font-size:11px;color:#6A5936}' +
+      '@media print{body{background:#fff;padding:0}.sheet{border:0;box-shadow:none;padding:0;max-width:none}}' +
+      '</style></head><body><div class="sheet">' + reportBodyHtml(rd) + '</div></body></html>';
+  }
+
+  function buildPrintReport() {
+    var host = $('#printReport');
+    if (!host) return;
+    var rd = buildReportData();
+    host.innerHTML = reportBodyHtml(rd);
+  }
+
+  function downloadFile(name, content, mime) {
+    try {
+      var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* =========================================================
+     탭 · 글씨 크기 · 설치 · 온보딩
+     ========================================================= */
+  function switchTab(name) {
+    var ok = ['diagnose', 'goals', 'debt', 'pension', 'ecosystem', 'records', 'compare'].indexOf(name) >= 0;
+    if (!ok) return;
+    state.tab = name;
+    $$('.tab').forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    save(LS.tab, name);
+    if (name === 'ecosystem' || name === 'records') renderReportPreview();
+  }
+
+  function initTabs() {
+    $$('.tab').forEach(function (t) {
+      t.addEventListener('click', function () { switchTab(t.getAttribute('data-tab')); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var tabs = $$('.tab');
+        var i = tabs.indexOf(t);
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        if (next) { e.preventDefault(); next.focus(); switchTab(next.getAttribute('data-tab')); }
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var el = e.target.closest('[data-goto]');
+      if (!el) return;
+      e.preventDefault();
+      switchTab(el.getAttribute('data-goto'));
+    });
+  }
+
+  function applyFs(fs) {
+    var large = fs === 'large';
+    document.documentElement.setAttribute('data-fs', large ? 'large' : 'normal');
+    var n = $('#fsNormal'), l = $('#fsLarge');
+    if (n) n.setAttribute('aria-pressed', large ? 'false' : 'true');
+    if (l) l.setAttribute('aria-pressed', large ? 'true' : 'false');
+    save(LS.fs, large ? 'large' : 'normal');
+  }
+  function initFs() {
+    var saved = load(LS.fs, 'normal');
+    applyFs(saved === 'large' ? 'large' : 'normal');
+    var n = $('#fsNormal'), l = $('#fsLarge');
+    if (n) n.addEventListener('click', function () { applyFs('normal'); });
+    if (l) l.addEventListener('click', function () { applyFs('large'); });
+  }
+
+  function openInstallModal() {
+    var m = $('#installModal');
+    if (!m) return;
+    m.hidden = false;
+    var close = $('#btnCloseInstall');
+    if (close) close.focus();
+  }
+  function closeInstallModal() {
+    var m = $('#installModal');
+    if (m) m.hidden = true;
+  }
+  function initInstall() {
+    var btn = $('#btnInstall');
+    if (btn) btn.addEventListener('click', function () {
+      if (state.deferredPrompt) {
+        try {
+          state.deferredPrompt.prompt();
+          var p = state.deferredPrompt;
+          state.deferredPrompt = null;
+          if (p.userChoice && p.userChoice.then) p.userChoice.then(function () {}, function () {});
+        } catch (e) { openInstallModal(); }
+      } else {
+        openInstallModal();
+      }
+    });
+    var close = $('#btnCloseInstall');
+    if (close) close.addEventListener('click', closeInstallModal);
+    var modal = $('#installModal');
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeInstallModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeInstallModal(); });
+    $$('[data-insp]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-insp');
+        $$('[data-insp]').forEach(function (x) { var on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+        [['android', '#inspAndroid'], ['iphone', '#inspIphone'], ['pc', '#inspPc']].forEach(function (pair) {
+          var el = $(pair[1]); if (el) el.hidden = pair[0] !== key;
+        });
+      });
+    });
+    if (window && window.addEventListener) {
+      window.addEventListener('beforeinstallprompt', function (e) {
+        try { e.preventDefault(); } catch (err) {}
+        state.deferredPrompt = e;
+        var note = $('#installNote');
+        if (note) note.textContent = '이 브라우저에서는 [앱 설치]를 누르면 바로 설치 창이 열립니다.';
+      });
+    }
+  }
+
+  function initPgg() {
+    var box = document.getElementById('pgGuideBox');
+    if (!box) return;
+    var btn = box.querySelector('.pgg-toggle');
+    var body = box.querySelector('.pgg-body');
+    if (!btn || !body) return;
+    function apply(collapsed) {
+      box.classList.toggle('pgg-collapsed', collapsed);
+      btn.textContent = collapsed ? '사용법 보기' : '접기';
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      body.setAttribute('aria-hidden', collapsed ? 'true' : 'false');
+    }
+    var saved = null;
+    try { saved = window.localStorage.getItem(LS.pgg); } catch (e) {}
+    apply(saved === '1');
+    btn.addEventListener('click', function () {
+      var next = !box.classList.contains('pgg-collapsed');
+      apply(next);
+      try { window.localStorage.setItem(LS.pgg, next ? '1' : '0'); } catch (e) {}
+    });
+  }
+
+  /* =========================================================
+     이벤트 연결
+     ========================================================= */
+  function initEvents() {
+    var df = $('#diagForm');
+    if (df) {
+      df.addEventListener('input', function () { updateDiag(); });
+      df.addEventListener('change', function () { updateDiag(); });
+    }
+    var btnDiagReset = $('#btnDiagReset');
+    if (btnDiagReset) btnDiagReset.addEventListener('click', function () {
+      applyDiag(DIAG_DEFAULTS);
+      updateDiag();
+      var dm = $('#diagMsg'); if (dm) { dm.style.color = ''; dm.textContent = '기본 예시값으로 되돌렸습니다.'; }
+    });
+    var btnDiagSave = $('#btnDiagSave');
+    if (btnDiagSave) btnDiagSave.addEventListener('click', function () { saveSnapshot(true); });
+
+    // goals
+    ['#gAge', '#gAsset', '#gMonthly', '#gEndAge', '#gReturn', '#gInflation'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) { el.addEventListener('input', updateGoals); el.addEventListener('change', updateGoals); }
+    });
+    var gr = $('#goalRows');
+    if (gr) {
+      gr.addEventListener('input', function () { syncGoalsFromDom(); updateGoals(); });
+      gr.addEventListener('change', function () { syncGoalsFromDom(); updateGoals(); });
+      gr.addEventListener('click', function (e) {
+        if (!e.target.closest) return;
+        var b = e.target.closest('[data-rm-goal]');
+        if (!b) return;
+        syncGoalsFromDom();
+        var idx = parseInt(b.getAttribute('data-rm-goal'), 10);
+        if (isFinite(idx) && state.goals[idx] !== undefined) state.goals.splice(idx, 1);
+        renderGoalRows();
+        updateGoals();
+      });
+    }
+    var addGoal = $('#btnAddGoal');
+    if (addGoal) addGoal.addEventListener('click', function () {
+      syncGoalsFromDom();
+      if (state.goals.length >= 8) {
+        var adv = $('#goalAdvice'); if (adv) { adv.hidden = false; adv.innerHTML = '목표는 최대 8개까지 추가할 수 있어요.'; }
+        return;
+      }
+      var base = clamp(num($('#gAge').value) || 50, 19, 85);
+      state.goals.push({ name: '새 목표', age: clamp(base + 5, base + 1, 100), amount: 1000 });
+      renderGoalRows();
+      updateGoals();
+    });
+    var goalReset = $('#btnGoalReset');
+    if (goalReset) goalReset.addEventListener('click', function () {
+      state.goals = defaultGoalList($('#gAge').value);
+      renderGoalRows();
+      updateGoals();
+    });
+
+    // debt
+    var dr = $('#debtRows');
+    if (dr) {
+      dr.addEventListener('input', updateDebt);
+      dr.addEventListener('change', updateDebt);
+      dr.addEventListener('click', function (e) {
+        if (!e.target.closest) return;
+        var b = e.target.closest('[data-rm-debt]');
+        if (!b) return;
+        syncDebtsFromDom();
+        var idx = parseInt(b.getAttribute('data-rm-debt'), 10);
+        if (isFinite(idx) && state.debts[idx] !== undefined) state.debts.splice(idx, 1);
+        renderDebtRows();
+        updateDebt();
+      });
+    }
+    var addDebt = $('#btnAddDebt');
+    if (addDebt) addDebt.addEventListener('click', function () {
+      syncDebtsFromDom();
+      if (state.debts.length >= 8) {
+        var dm = $('#debtMsg'); if (dm) dm.textContent = '부채는 최대 8건까지 추가할 수 있어요.';
+        return;
+      }
+      state.debts.push({ name: '새 부채', bal: 500, rate: 5, min: 10 });
+      renderDebtRows();
+      updateDebt();
+    });
+    var debtReset = $('#btnDebtReset');
+    if (debtReset) debtReset.addEventListener('click', function () {
+      state.debts = defaultDebts();
+      $('#extraPay').value = 30;
+      renderDebtRows();
+      updateDebt();
+    });
+    var extra = $('#extraPay');
+    if (extra) { extra.addEventListener('input', updateDebt); extra.addEventListener('change', updateDebt); }
+    ['#efdExpense', '#efdCash', '#efdMonthly', '#efdTarget'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) { el.addEventListener('input', updateEfd); el.addEventListener('change', updateEfd); }
+    });
+
+    // pension
+    ['#pAge', '#pRetire', '#pYears', '#pRate', '#pNps', '#pRetAssets', '#pRetMonthly', '#pPrvAssets', '#pPrvMonthly'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) { el.addEventListener('input', updatePension); el.addEventListener('change', updatePension); }
+    });
+
+    // records / snapshots
+    var btnSaveSnap = $('#btnSaveSnap');
+    if (btnSaveSnap) btnSaveSnap.addEventListener('click', function () { saveSnapshot(false); });
+    var btnClear = $('#btnClearSnaps');
+    if (btnClear) btnClear.addEventListener('click', function () {
+      if (!state.snaps.length) {
+        var sm = $('#snapMsg'); if (sm) { sm.style.color = ''; sm.textContent = '삭제할 스냅샷이 없습니다.'; }
+        return;
+      }
+      if (!state.clearSnapsArmed) {
+        state.clearSnapsArmed = true;
+        btnClear.textContent = '정말 전체 삭제?';
+        var sm2 = $('#snapMsg'); if (sm2) { sm2.style.color = '#A94444'; sm2.textContent = '한 번 더 누르면 모든 스냅샷이 삭제됩니다.'; }
+      } else {
+        state.clearSnapsArmed = false;
+        state.snaps = [];
+        state.pendingSnapDel = null;
+        save(LS.snaps, state.snaps);
+        btnClear.textContent = '전체 삭제';
+        renderSnaps();
+        renderReportPreview();
+        var sm3 = $('#snapMsg'); if (sm3) { sm3.style.color = ''; sm3.textContent = '모든 스냅샷을 삭제했습니다.'; }
+      }
+    });
+    var snapList = $('#snapList');
+    if (snapList) snapList.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var loadBtn = e.target.closest('[data-snap-load]');
+      var delBtn = e.target.closest('[data-snap-del]');
+      if (loadBtn) {
+        var id = loadBtn.getAttribute('data-snap-load');
+        var snap = state.snaps.filter(function (s) { return s.id === id; })[0];
+        if (snap && snap.inputs) {
+          applyDiag(snap.inputs);
+          updateDiag();
+          switchTab('diagnose');
+          var dm = $('#diagMsg'); if (dm) { dm.style.color = ''; dm.textContent = '스냅샷 「' + snap.label + '」의 입력값을 불러왔습니다.'; }
+        }
+        return;
+      }
+      if (delBtn) {
+        var did = delBtn.getAttribute('data-snap-del');
+        if (state.pendingSnapDel === did) {
+          state.snaps = state.snaps.filter(function (s) { return s.id !== did; });
+          state.pendingSnapDel = null;
+          save(LS.snaps, state.snaps);
+          renderSnaps();
+          renderReportPreview();
+          var sm = $('#snapMsg'); if (sm) { sm.style.color = ''; sm.textContent = '스냅샷을 삭제했습니다.'; }
+        } else {
+          state.pendingSnapDel = did;
+          renderSnaps();
+        }
+      }
+    });
+
+    // exports
+    var btnExpHtml = $('#btnExpHtml');
+    if (btnExpHtml) btnExpHtml.addEventListener('click', function () {
+      var ok = downloadFile('assetatelier-report-' + stamp() + '.html', buildHtmlReport(), 'text/html;charset=utf-8');
+      var msg = $('#recMsg'); if (msg) { msg.style.color = '#146C52'; msg.textContent = ok ? 'HTML 리포트를 저장했습니다.' : '다운로드를 지원하지 않는 환경입니다.'; }
+    });
+    var btnExpTxt = $('#btnExpTxt');
+    if (btnExpTxt) btnExpTxt.addEventListener('click', function () {
+      var ok = downloadFile('assetatelier-report-' + stamp() + '.txt', '\uFEFF' + buildTxtReport(), 'text/plain;charset=utf-8');
+      var msg = $('#recMsg'); if (msg) { msg.style.color = '#146C52'; msg.textContent = ok ? 'TXT 리포트를 저장했습니다.' : '다운로드를 지원하지 않는 환경입니다.'; }
+    });
+    var btnExpCsv = $('#btnExpCsv');
+    if (btnExpCsv) btnExpCsv.addEventListener('click', function () {
+      var ok = downloadFile('assetatelier-report-' + stamp() + '.csv', buildCsvReport(), 'text/csv;charset=utf-8');
+      var msg = $('#recMsg'); if (msg) { msg.style.color = '#146C52'; msg.textContent = ok ? 'CSV(UTF-8 BOM) 리포트를 저장했습니다.' : '다운로드를 지원하지 않는 환경입니다.'; }
+    });
+    function doPrint() {
+      buildPrintReport();
+      try { window.print(); } catch (e) {}
+    }
+    var btnPrintReport = $('#btnPrintReport');
+    if (btnPrintReport) btnPrintReport.addEventListener('click', doPrint);
+    var btnPrintTop = $('#btnPrintTop');
+    if (btnPrintTop) btnPrintTop.addEventListener('click', doPrint);
+  }
+
+  /* ---------- 서비스워커 등록 ---------- */
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    } catch (e) {}
+  }
+
+  function init() {
+    var savedDiag = load(LS.diag, null);
+    if (savedDiag && typeof savedDiag === 'object') applyDiag(savedDiag);
+    if (!$('#snapLabel').value) $('#snapLabel').value = defaultSnapLabel();
+    state.snaps = load(LS.snaps, []);
+    if (!Array.isArray(state.snaps)) state.snaps = [];
+    initGoalState();
+    initDebtState();
+    initPensionState();
+    initTabs();
+    initFs();
+    initInstall();
+    initPgg();
+    initEvents();
+    updateDiag(true);
+    updateGoals();
+    updateDebt();
+    updateEfd();
+    updatePension();
+    renderSnaps();
+    renderReportPreview();
+    buildPrintReport();
+    registerSW();
+    var savedTab = load(LS.tab, null);
+    if (savedTab && ['diagnose', 'goals', 'debt', 'pension', 'ecosystem', 'records', 'compare'].indexOf(savedTab) >= 0 && savedTab !== 'diagnose') {
+      switchTab(savedTab);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
