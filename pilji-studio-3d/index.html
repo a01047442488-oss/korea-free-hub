@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>필지스튜디오3D — 토지·건축 3D 가설계 스튜디오</title>
+<meta name="description" content="용도지역 21종 법정 건폐율·용적률과 조례값으로 건축 가능 규모를 즉시 계산하고, 드래그로 돌려 보는 3D 건축 매스(스타일 6종), 태양·그림자, 일조권 사선, 공사비 시뮬레이터, 시나리오 비교, 손님 브리핑용 PNG·A4 리포트를 무료로 제공하는 가설계 참고 PWA.">
+<meta name="theme-color" content="#0F233D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="필지스튜디오3D">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+:root{
+  --white:#FFFFFF; --paper:#F8F7F4; --sky:#EAF2FA; --navy:#0F233D; --navy2:#1C3A5C; --navy3:#2A4E77;
+  --gold:#B8934A; --gold2:#D4B06B; --gold-soft:#F1E6CF; --sage:#2F6F5E; --sage-soft:#E3EFEA;
+  --ink:#17212E; --muted:#5F6B7A; --line:#E4E0D6; --line2:#D5D0C4; --danger:#B3412E; --amber:#A8721A;
+  --card:#FFFFFF; --radius:14px;
+  --shadow:0 1px 2px rgba(15,35,61,.05), 0 8px 24px -14px rgba(15,35,61,.18);
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:14px;line-height:1.55;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ============ TOP BAR ============ */
+.topbar{position:sticky;top:0;z-index:60;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:34px;height:34px;border-radius:9px;flex:0 0 auto;box-shadow:0 2px 8px rgba(15,35,61,.22)}
+.brand-txt{min-width:0}
+.brand-txt h1{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--navy);line-height:1.15;white-space:nowrap}
+.brand-txt h1 span{color:var(--gold);font-weight:800}
+.brand-txt p{font-size:10.5px;color:var(--muted);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.chip-free{background:var(--sage-soft);color:var(--sage);border:1px solid #C6DFD5}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid transparent;padding:9px 14px;font-size:13px;font-weight:700;letter-spacing:-.01em;transition:transform .06s ease, background .15s ease, box-shadow .15s ease;background:var(--navy);color:#fff;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(135deg,#C9A45C,#A8833A);color:#fff;box-shadow:0 4px 14px -6px rgba(168,131,58,.65)}
+.btn-gold:hover{background:linear-gradient(135deg,#D4B06B,#B8934A)}
+.btn-navy:hover{background:var(--navy2)}
+.btn-soft{background:#fff;color:var(--navy);border-color:var(--line2)}
+.btn-soft:hover{background:var(--paper)}
+.btn-sm{padding:7px 11px;font-size:12px;border-radius:9px}
+.btn-block{width:100%}
+.link-btn{border:0;background:none;color:var(--gold);font-size:12px;font-weight:700;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+
+/* ============ LAYOUT (DESKTOP) ============ */
+.layout{display:grid;grid-template-columns:344px minmax(0,1fr) 340px;grid-template-areas:"controls viewer dash" "scen scen scen" "market market market" "export export export" "guide guide guide";align-items:start}
+.panel{background:var(--white);overflow-y:auto;scrollbar-width:thin}
+.controls{grid-area:controls;height:calc(100vh - 56px);border-right:1px solid var(--line);padding:16px 16px 28px}
+.dash{grid-area:dash;height:calc(100vh - 56px);border-left:1px solid var(--line);padding:16px 16px 28px;background:linear-gradient(180deg,#FFFFFF 0%,#FBFAF7 100%)}
+.viewer{grid-area:viewer;position:relative;height:calc(100vh - 56px);min-height:480px;background:var(--sky);overflow:hidden}
+#viewer.release{position:relative;top:0;height:auto}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.panel-head h2{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.panel-head h2::before{content:"";width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.live-dot{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--sage);background:var(--sage-soft);border-radius:999px;padding:3px 8px}
+
+.grp{padding:14px 0 4px;border-top:1px solid var(--line)}
+.grp:first-of-type{border-top:0;padding-top:0}
+.grp h3{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.grp h3 small{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px}
+.fld{display:block;margin-bottom:10px}
+.fld>span{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.fld>span b{color:var(--navy);font-weight:800;font-size:12px}
+select,input[type=number],input[type=text]{width:100%;border:1px solid var(--line2);border-radius:9px;padding:8px 10px;background:#fff;font-size:13px;font-weight:600;color:var(--navy);appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold) 60%,var(--line2) 60%)}
+input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--gold);margin-top:-6.5px;box-shadow:0 2px 6px rgba(15,35,61,.22)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--gold);box-shadow:0 2px 6px rgba(15,35,61,.22)}
+.unit-in{position:relative}
+.unit-in input{padding-right:40px}
+.unit-in em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;font-weight:700;color:var(--muted);pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tog{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:var(--navy);padding:6px 0;cursor:pointer}
+.tog input{position:absolute;opacity:0;pointer-events:none}
+.tog span{position:relative;padding-left:38px;line-height:1.4}
+.tog span::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:30px;height:18px;border-radius:99px;background:var(--line2);transition:background .15s}
+.tog span::after{content:"";position:absolute;left:2px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,35,61,.3);transition:left .15s}
+.tog input:checked+span::before{background:var(--sage)}
+.tog input:checked+span::after{left:14px}
+.tog input:focus-visible+span::before{outline:2px solid var(--gold);outline-offset:2px}
+
+.style-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.style-btn{border:1px solid var(--line2);background:#fff;border-radius:11px;padding:9px 9px 8px;text-align:left;transition:border-color .15s, box-shadow .15s, background .15s}
+.style-btn strong{display:block;font-size:12.5px;font-weight:800;color:var(--navy);line-height:1.25}
+.style-btn small{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3}
+.style-btn .sw{display:block;width:100%;height:4px;border-radius:99px;margin-bottom:6px;background:var(--line)}
+.style-btn[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,#FFFDF8,#FBF5E9);box-shadow:0 0 0 1px var(--gold), 0 6px 14px -10px rgba(184,147,74,.7)}
+.style-btn[aria-pressed=true] .sw{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+
+/* ============ VIEWER ============ */
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.viewer canvas:active{cursor:grabbing}
+.v-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.view-presets{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+.vp{border:1px solid rgba(15,35,61,.14);background:rgba(255,255,255,.88);backdrop-filter:blur(6px);color:var(--navy);font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px -4px rgba(15,35,61,.25)}
+.vp:hover{background:#fff}
+.vp.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.v-badges{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.vbadge{background:rgba(15,35,61,.82);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px);white-space:nowrap}
+.vbadge.gold{background:rgba(184,147,74,.94)}
+.v-zoom{position:absolute;right:12px;bottom:64px;display:flex;flex-direction:column;gap:6px}
+.v-zoom button{width:36px;height:36px;border-radius:10px;border:1px solid rgba(15,35,61,.14);background:rgba(255,255,255,.9);color:var(--navy);font-size:18px;font-weight:700;line-height:1;box-shadow:0 2px 8px -4px rgba(15,35,61,.25);display:flex;align-items:center;justify-content:center}
+.v-zoom button:hover{background:#fff}
+.v-sun{position:absolute;left:12px;right:60px;bottom:12px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border:1px solid rgba(15,35,61,.1);border-radius:12px;padding:7px 12px;box-shadow:0 4px 16px -10px rgba(15,35,61,.3);max-width:420px}
+.v-sun label{font-size:11px;font-weight:800;color:var(--navy);white-space:nowrap}
+.v-sun input{flex:1;min-width:0}
+.v-sun output{font-size:12px;font-weight:800;color:var(--gold);min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.v-hint{position:absolute;bottom:16px;right:12px;font-size:10px;color:rgba(15,35,61,.55);background:rgba(255,255,255,.65);padding:3px 8px;border-radius:99px;pointer-events:none;display:none}
+@media (min-width:1081px){.v-hint{display:none}}
+
+/* ============ DASHBOARD ============ */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.kpi span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.kpi strong{display:block;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);font-weight:600}
+.gauge{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:var(--shadow);margin-bottom:10px}
+.gauge-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.gauge-top b{color:var(--navy);font-size:12.5px;font-variant-numeric:tabular-nums}
+.bar{height:9px;border-radius:99px;background:#EEEAE1;overflow:hidden;margin-bottom:10px;position:relative}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3E8A74,var(--sage));transition:width .25s ease, background .2s}
+.bar.warn i{background:linear-gradient(90deg,#D9A441,#B07A1E)}
+.bar.over i{background:linear-gradient(90deg,#D0604B,var(--danger))}
+.status{margin:0;font-size:12px;font-weight:800;border-radius:9px;padding:7px 10px;text-align:center}
+.status.ok{background:var(--sage-soft);color:var(--sage)}
+.status.warn{background:#FBF1DC;color:var(--amber)}
+.status.over{background:#FBE5DF;color:var(--danger)}
+.warns{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.warns:empty{display:none}
+.warn-item{font-size:11.5px;line-height:1.5;border-radius:9px;padding:7px 10px;background:#FBF1DC;color:#7A520F;border:1px solid #F0DDB3;font-weight:600}
+.warn-item.over{background:#FBE5DF;color:#8A2F1F;border-color:#EFC7BC}
+.warn-item.info{background:var(--sky);color:var(--navy2);border-color:#CFE0F0}
+.fact-table{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin-bottom:12px}
+.fact-row{display:flex;justify-content:space-between;gap:10px;padding:7px 11px;font-size:11.5px;border-top:1px solid var(--line)}
+.fact-row:first-child{border-top:0}
+.fact-row span{color:var(--muted);font-weight:600;white-space:nowrap}
+.fact-row b{color:var(--navy);font-weight:700;text-align:right}
+.cost .unit-in{margin-bottom:8px}
+.cost-total{display:flex;justify-content:space-between;align-items:baseline;background:linear-gradient(135deg,#0F233D,#1C3A5C);color:#fff;border-radius:11px;padding:10px 12px}
+.cost-total span{font-size:11px;font-weight:700;opacity:.8}
+.cost-total strong{font-size:17px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* ============ LOWER SECTIONS ============ */
+.sec{grid-column:1/-1;padding:34px 24px;border-top:1px solid var(--line);background:var(--paper)}
+.sec.scen{grid-area:scen;background:linear-gradient(180deg,#F8F7F4,#FFFFFF)}
+.sec.market{grid-area:market;background:#FFFFFF}
+.sec.export{grid-area:export;background:linear-gradient(180deg,#F8F7F4,#F1F5F8)}
+.sec.guide{grid-area:guide;background:#FFFFFF;padding-bottom:48px}
+.sec-inner{max-width:1180px;margin:0 auto}
+.sec-head{margin-bottom:18px}
+.sec-kicker{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
+.sec-head h2{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.3}
+.sec-head p{font-size:13px;color:var(--muted);margin-top:6px;max-width:760px;line-height:1.65}
+
+/* scenarios */
+.scn-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.scn-actions .hint{margin:0}
+.scn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.scn-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.scn-card.empty{border-style:dashed;background:#FCFBF8}
+.scn-thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(180deg,#EAF2FA,#F8F7F4);border-bottom:1px solid var(--line)}
+.scn-thumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scn-slot{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -4px rgba(15,35,61,.5)}
+.scn-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.scn-body h3{font-size:14px;font-weight:800;color:var(--navy);line-height:1.3}
+.scn-body .scn-sub{font-size:11px;color:var(--muted);margin-top:-4px}
+.scn-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:11.5px}
+.scn-metrics div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed var(--line);padding:2px 0}
+.scn-metrics span{color:var(--muted);font-weight:600}
+.scn-metrics b{color:var(--navy);font-variant-numeric:tabular-nums}
+.scn-empty-txt{padding:26px 16px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.scn-btns{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.scn-btns .btn{flex:1}
+
+/* market */
+.mkt-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mkt-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mkt-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.mkt-card.dom{border-top:3px solid var(--gold)}
+.mkt-card.glb{border-top:3px solid var(--navy3)}
+.mkt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mkt-top h3{font-size:14px;font-weight:800;color:var(--navy);line-height:1.3}
+.mkt-top h3 small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.mkt-tag{font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;flex:0 0 auto}
+.mkt-tag.dom{background:var(--gold-soft);color:#7A5A17}
+.mkt-tag.glb{background:var(--sky);color:var(--navy2)}
+.mkt-row{font-size:12px;line-height:1.6;color:#33404F}
+.mkt-row b{display:block;font-size:10.5px;color:var(--muted);font-weight:800;letter-spacing:.03em;margin-bottom:1px}
+.mkt-row.price b{color:var(--sage)}
+.mkt-row.price{color:var(--navy)}
+.mkt-row.gap b{color:var(--gold)}
+.mkt-ours{margin-top:16px;background:linear-gradient(135deg,#0F233D 0%,#1C3A5C 70%,#2A4E77 100%);border-radius:18px;padding:20px 22px;color:#fff;box-shadow:0 18px 40px -22px rgba(15,35,61,.6);position:relative;overflow:hidden}
+.mkt-ours::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(184,147,74,.35),transparent 70%)}
+.mkt-ours h3{font-size:17px;font-weight:800;margin-bottom:8px;letter-spacing:-.01em}
+.mkt-ours ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 18px}
+.mkt-ours li{font-size:12.5px;line-height:1.55;padding-left:20px;position:relative;color:#E9EEF4}
+.mkt-ours li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold2);font-weight:800}
+.mkt-ours li.no::before{content:"△";color:#E8B86A}
+.mkt-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+/* export */
+.exp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.exp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.exp-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,#FFF8E9,#F1E6CF);border:1px solid #EADFC8}
+.exp-card h3{font-size:15px;font-weight:800;color:var(--navy)}
+.exp-card p{font-size:12px;color:var(--muted);line-height:1.6;flex:1}
+.install-strip{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.install-strip p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.install-strip strong{display:block;font-size:14px;color:var(--navy);margin-bottom:2px}
+
+/* guide */
+.notice{border-radius:16px;padding:16px 18px;background:linear-gradient(135deg,#FFF9EC,#FDF3DC);border:1px solid #EBD9B0;display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.notice .ico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.notice h3{font-size:14px;font-weight:800;color:#6C4E11;margin-bottom:4px}
+.notice p{font-size:12.5px;line-height:1.7;color:#5E4A1F}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.g-card h3{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.g-card h3::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--sage)}
+.g-card p,.g-card li{font-size:12px;color:#3B4756;line-height:1.7}
+.g-card ul{margin:0;padding-left:16px}
+.g-card .sun-table{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.g-card .sun-table div{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:11.5px;font-weight:700;color:var(--navy)}
+.g-card .sun-table div span{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.zone-law{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:14px}
+.zone-law h3{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.zone-law-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.zl-item{display:flex;justify-content:space-between;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:11px}
+.zl-item span{color:var(--ink);font-weight:700}
+.zl-item b{color:var(--sage);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.eum-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--sky);border:1px solid #D3E2F0;border-radius:16px;padding:16px 18px}
+.eum-box p{font-size:12.5px;color:var(--navy2);line-height:1.6;max-width:720px}
+.eum-box strong{display:block;font-size:14px;color:var(--navy);margin-bottom:2px}
+.eum-link{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 16px;border-radius:10px;white-space:nowrap}
+.eum-link:hover{background:var(--navy2)}
+
+/* footer */
+.foot{grid-column:1/-1;background:var(--navy);color:#C9D4E2;padding:20px 24px;font-size:11.5px;line-height:1.7;text-align:center}
+.foot b{color:#fff}
+
+/* tabbar (mobile) */
+.tabbar{display:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(15,35,61,.45);backdrop-filter:blur(3px);padding:0}
+.modal.on{display:flex}
+.modal-card{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 20px 26px;box-shadow:0 -20px 50px -20px rgba(15,35,61,.5);max-height:88vh;overflow-y:auto}
+.modal-card h3{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.modal-card>p{font-size:12px;color:var(--muted);margin-bottom:12px}
+.inst-step{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:12.5px;color:#33404F;line-height:1.55}
+.inst-step b{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--sage-soft);color:var(--sage);font-size:12px;display:flex;align-items:center;justify-content:center}
+.inst-step strong{display:block;color:var(--navy);font-size:12.5px}
+.modal-card .btn{margin-top:14px}
+@media (min-width:901px){.modal{align-items:center;padding:24px}.modal-card{border-radius:20px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 12px 30px -12px rgba(15,35,61,.6);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:120;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ TABLET ============ */
+@media (max-width:1320px) and (min-width:1081px){
+  .layout{grid-template-columns:300px minmax(0,1fr) 300px}
+  .panel{padding-left:13px;padding-right:13px}
+}
+/* ============ MOBILE ============ */
+@media (max-width:1080px){
+  body{font-size:13.5px}
+  .topbar{height:52px;padding:0 12px}
+  .brand-txt p{display:none}
+  .brand-txt h1{font-size:16px}
+  .brand .logo{width:30px;height:30px}
+  .chip-free{display:none}
+  .btn-gold{padding:7px 12px;font-size:12px}
+  .layout{display:flex;flex-direction:column}
+  .viewer{order:1;position:relative;height:44vh;min-height:290px;max-height:440px;width:100%}
+  .tabbar{display:flex;order:2;position:sticky;top:52px;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:6px 6px 0;gap:2px}
+  .tab{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:11.5px;font-weight:700;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
+  .tab i{font-style:normal;font-size:14px;line-height:1.1}
+  .tab[aria-selected=true]{color:var(--navy);border-bottom-color:var(--gold)}
+  .panel,.sec{position:static;height:auto;max-height:none;overflow:visible;border:0;order:3;display:none;padding:16px 14px 26px}
+  .panel{background:var(--white)}
+  .panel.tab-on,.sec.tab-on{display:block}
+  .sec{padding:18px 14px 28px}
+  .sec-head h2{font-size:19px}
+  .sec-head p{font-size:12.5px}
+  .foot{order:4}
+  .v-hint{display:none}
+  .v-top{top:8px;left:8px;right:8px}
+  .vp{padding:5px 8px;font-size:10.5px}
+  .vbadge{font-size:9.5px;padding:4px 8px}
+  .v-zoom{right:8px;bottom:58px}
+  .v-zoom button{width:34px;height:34px}
+  .v-sun{left:8px;right:52px;bottom:8px;padding:5px 10px;gap:8px}
+  .v-sun label{font-size:10px}
+  .scn-grid,.exp-grid{grid-template-columns:1fr}
+  .guide-grid{grid-template-columns:1fr}
+  .mkt-card-grid{grid-template-columns:1fr}
+  .scn-actions .btn{flex:1 1 auto}
+  .kpi strong{font-size:18px}
+  .sec-inner{max-width:none}
+  .mkt-ours{padding:18px 16px}
+}
+@media (max-width:380px){
+  .tab{font-size:10.5px}
+  .vp{padding:4px 7px;font-size:10px}
+}
+/* print */
+@media print{
+  .topbar,.viewer,.tabbar,.panel,.sec.export,.sec.guide{display:none!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0F233D"/><circle cx="36.5" cy="11.5" r="5" fill="#E2C276"/><path d="M9 31.5 20 26l10 5.5v9L20 46 9 40.5z" fill="#2F6F5E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M30 31.5 20 26v14.5l10-5.5z" fill="#2C547E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M20 21l10 5.5L20 32l-10-5.5z" fill="#D4B06B" transform="translate(0,-5) scale(.92) translate(2 2)"/></svg>
+    <div class="brand-txt">
+      <h1>필지스튜디오<span>3D</span></h1>
+      <p>PILJI STUDIO 3D · 토지·건축 3D 가설계 스튜디오</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="chip chip-free">무료 · 수수료 0원</span>
+    <button id="btnInstall" class="btn btn-gold" type="button" aria-label="앱 설치 안내 열기">📲 앱 설치</button>
+  </div>
+</header>
+
+<div class="tabbar" role="tablist" aria-label="패널 선택" id="tabbar">
+  <button class="tab" role="tab" type="button" data-tabbtn="design" aria-selected="true"><i>📐</i>설계</button>
+  <button class="tab" role="tab" type="button" data-tabbtn="metrics" aria-selected="false"><i>📊</i>지표</button>
+  <button class="tab" role="tab" type="button" data-tabbtn="compare" aria-selected="false"><i>⚖️</i>비교</button>
+  <button class="tab" role="tab" type="button" data-tabbtn="export" aria-selected="false"><i>📤</i>내보내기</button>
+  <button class="tab" role="tab" type="button" data-tabbtn="guide" aria-selected="false"><i>ℹ️</i>안내</button>
+</div>
+
+<div class="layout" id="layout">
+
+  <!-- ===================== 3D VIEWER ===================== -->
+  <section id="viewer" class="viewer" aria-label="인터랙티브 3D 가설계 뷰어">
+    <canvas id="scene" aria-label="3D 건축 매스 캔버스 — 드래그하여 회전"></canvas>
+    <div class="v-top">
+      <div class="view-presets" role="group" aria-label="시점 프리셋 4종">
+        <button class="vp active" type="button" data-view="sw">남서 조감</button>
+        <button class="vp" type="button" data-view="se">남동 조감</button>
+        <button class="vp" type="button" data-view="front">정면 입면</button>
+        <button class="vp" type="button" data-view="plan">평면 배치도</button>
+      </div>
+      <div class="v-badges">
+        <span id="badgeStyle" class="vbadge gold">카페</span>
+        <span id="badgeHeight" class="vbadge">높이 0m</span>
+      </div>
+    </div>
+    <div class="v-zoom" role="group" aria-label="확대 축소">
+      <button id="btnZoomIn" type="button" aria-label="확대">+</button>
+      <button id="btnZoomOut" type="button" aria-label="축소">−</button>
+      <button id="btnReset" type="button" aria-label="시점 초기화" title="시점 초기화">⟲</button>
+    </div>
+    <div class="v-sun">
+      <label for="sunTime">☀ 태양 시각</label>
+      <input id="sunTime" type="range" min="8" max="18" step="0.25" value="13" aria-label="태양 시각 08시부터 18시">
+      <output id="sunOut" for="sunTime">13:00</output>
+    </div>
+    <div class="v-hint">드래그 회전 · 휠 확대</div>
+  </section>
+
+  <!-- ===================== CONTROLS ===================== -->
+  <aside id="panelControls" class="panel controls" data-tab="design" aria-label="설계 조건">
+    <div class="panel-head">
+      <h2>설계 조건</h2>
+      <button id="btnResetAll" class="link-btn" type="button">기본값으로</button>
+    </div>
+
+    <div class="grp">
+      <h3>① 용도지역 <small>국토계획법 시행령 제84·85조</small></h3>
+      <select id="zoneSelect" aria-label="용도지역 21종 선택"></select>
+      <p id="zoneInfo" class="hint"></p>
+      <div class="row2" style="margin-top:10px">
+        <label class="fld"><span>조례 건폐율 (%)</span><div class="unit-in"><input id="ordBcr" type="number" min="5" max="90" step="1" inputmode="numeric"><em>%</em></div></label>
+        <label class="fld"><span>조례 용적률 (%)</span><div class="unit-in"><input id="ordFar" type="number" min="50" max="1500" step="10" inputmode="numeric"><em>%</em></div></label>
+      </div>
+      <label class="fld"><span>조례 건폐율 조정</span><input id="ordBcrR" type="range" min="5" max="90" step="1"></label>
+      <label class="fld"><span>조례 용적률 조정</span><input id="ordFarR" type="range" min="50" max="1500" step="10"></label>
+      <p class="hint">지자체 도시계획조례가 법정 상한보다 낮게 정한 경우 그 값을 입력하세요. 실제 적용값은 토지이음·해당 지자체 조례로 확인합니다.</p>
+    </div>
+
+    <div class="grp">
+      <h3>② 대지 조건</h3>
+      <div class="row2">
+        <label class="fld"><span>대지면적</span><div class="unit-in"><input id="areaM2" type="number" min="60" max="50000" step="1" inputmode="numeric"><em>㎡</em></div></label>
+        <label class="fld"><span>평 (환산)</span><div class="unit-in"><input id="areaPyeong" type="number" min="18" max="15125" step="0.1" inputmode="decimal"><em>평</em></div></label>
+      </div>
+      <label class="fld"><span>가로 : 세로 비율 <b id="ratioOut">1.0 : 1</b></span><input id="ratio" type="range" min="0.4" max="2.5" step="0.05" value="1"></label>
+      <label class="fld"><span>도로 접면 폭 <b id="roadOut">8m</b></span><input id="roadW" type="range" min="4" max="30" step="1" value="8"></label>
+      <label class="fld"><span>인접대지 이격거리 <b id="setbackOut">1.0m</b></span><input id="setback" type="range" min="0" max="5" step="0.5" value="1"></label>
+      <p class="hint" id="dimsHint"></p>
+    </div>
+
+    <div class="grp">
+      <h3>③ 건축 스타일 <small>6종 실시간 3D 형태 전환</small></h3>
+      <div id="styleGrid" class="style-grid" role="group" aria-label="건축 스타일 6종"></div>
+    </div>
+
+    <div class="grp">
+      <h3>④ 규모 계획</h3>
+      <label class="fld"><span>계획 건폐율 <b id="planBcrOut">50%</b></span><input id="planBcr" type="range" min="10" max="90" step="1"></label>
+      <label class="fld"><span>층수 <b id="floorsOut">2층</b></span><input id="floors" type="range" min="1" max="20" step="1"></label>
+      <label class="fld"><span>층고 <b id="floorHOut">3.4m</b></span><input id="floorH" type="range" min="2.6" max="4.5" step="0.1" value="3.4"></label>
+      <button id="btnAutoFloors" class="btn btn-soft btn-sm btn-block" type="button">용적률 한도까지 층수 자동 맞춤</button>
+    </div>
+
+    <div class="grp">
+      <h3>⑤ 비교·표시 옵션</h3>
+      <label class="tog"><input id="optLegal" type="checkbox" checked><span>법정 최대 볼륨 (반투명 점선 와이어)</span></label>
+      <label class="tog"><input id="optSunLaw" type="checkbox" checked><span>정북 일조권 사선 제한 (2026.11.12 시행)</span></label>
+      <label class="tog"><input id="optParking" type="checkbox" checked><span>주차 구획 표시</span></label>
+    </div>
+  </aside>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <aside id="panelDash" class="panel dash" data-tab="metrics" aria-label="실시간 건축 개요 대시보드">
+    <div class="panel-head">
+      <h2>실시간 건축 개요</h2>
+      <span class="live-dot">LIVE</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><span>연면적</span><strong id="kpiGfa">0㎡</strong><em id="kpiGfaP">0평</em></div>
+      <div class="kpi"><span>건축면적</span><strong id="kpiBldg">0㎡</strong><em id="kpiBldgP">0평</em></div>
+      <div class="kpi"><span>최고 높이</span><strong id="kpiHeight">0m</strong><em id="kpiFloorsTxt">0층</em></div>
+      <div class="kpi"><span>권장 주차</span><strong id="kpiPark">0대</strong><em>개략 참고치</em></div>
+    </div>
+
+    <div class="gauge">
+      <div class="gauge-top"><span>건폐율</span><b id="gBcrTxt">0% / 0%</b></div>
+      <div class="bar" id="gBcrBarWrap"><i id="gBcrBar"></i></div>
+      <div class="gauge-top"><span>용적률</span><b id="gFarTxt">0% / 0%</b></div>
+      <div class="bar" id="gFarBarWrap"><i id="gFarBar"></i></div>
+      <p id="gStatus" class="status ok">한도 이내 — 안전</p>
+    </div>
+
+    <div id="warnList" class="warns"></div>
+
+    <div class="fact-table" id="factTable">
+      <div class="fact-row"><span>용도지역</span><b id="fZone">—</b></div>
+      <div class="fact-row"><span>법정 상한 (시행령)</span><b id="fLegal">—</b></div>
+      <div class="fact-row"><span>적용 조례값</span><b id="fOrd">—</b></div>
+      <div class="fact-row"><span>대지 가로 × 세로</span><b id="fDims">—</b></div>
+      <div class="fact-row"><span>대지면적</span><b id="fArea">—</b></div>
+      <div class="fact-row"><span>도로 접면 폭</span><b id="fRoad">—</b></div>
+      <div class="fact-row"><span>층별 면적</span><b id="fFloors">—</b></div>
+      <div class="fact-row"><span>일조권 사선</span><b id="fSunLaw">—</b></div>
+      <div class="fact-row"><span>예상 최고 높이</span><b id="fHeight">—</b></div>
+    </div>
+
+    <div class="grp cost">
+      <h3>개략 공사비 시뮬레이터</h3>
+      <label class="fld"><span>평당 단가 (직접 수정)</span><div class="unit-in"><input id="costPerPyeong" type="number" min="100" max="3000" step="10" inputmode="numeric"><em>만원/평</em></div></label>
+      <div class="cost-total"><span>예상 공사비</span><strong id="costTotal">—</strong></div>
+      <p class="hint">건축 유형별 기본 단가는 <b>참고 추정치</b>입니다. 지역·구조·마감·토목 조건에 따라 크게 달라지며 견적이 아닙니다.</p>
+    </div>
+  </aside>
+
+  <!-- ===================== SCENARIOS ===================== -->
+  <section id="secScenarios" class="sec scen" data-tab="compare" aria-label="시나리오 A B C 비교">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-kicker">SCENARIO A · B · C</span>
+        <h2>같은 땅에 여러 안을 저장해 나란히 비교</h2>
+        <p>카페 · 상가주택 · 펜션 등 다른 안을 A/B/C에 저장해 연면적·건폐율·용적률·높이·공사비를 나란히 비교하세요. 저장 내용은 이 브라우저(localStorage)에만 남고 어디에도 전송되지 않습니다.</p>
+      </div>
+      <div class="scn-actions">
+        <button class="btn btn-navy btn-sm" type="button" data-save="A">현재 안 → A 저장</button>
+        <button class="btn btn-navy btn-sm" type="button" data-save="B">현재 안 → B 저장</button>
+        <button class="btn btn-navy btn-sm" type="button" data-save="C">현재 안 → C 저장</button>
+        <span class="hint">저장 후 다른 조건을 바꿔 두 번째 안을 저장해 보세요.</span>
+      </div>
+      <div class="scn-grid" id="scnGrid">
+        <article class="scn-card" data-slot="A">
+          <div class="scn-thumb"><canvas data-scncanvas="A"></canvas><span class="scn-slot">A</span></div>
+          <div class="scn-body"></div>
+        </article>
+        <article class="scn-card" data-slot="B">
+          <div class="scn-thumb"><canvas data-scncanvas="B"></canvas><span class="scn-slot">B</span></div>
+          <div class="scn-body"></div>
+        </article>
+        <article class="scn-card" data-slot="C">
+          <div class="scn-thumb"><canvas data-scncanvas="C"></canvas><span class="scn-slot">C</span></div>
+          <div class="scn-body"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MARKET RESEARCH ===================== -->
+  <section id="secMarket" class="sec market" data-tab="compare" aria-label="국내 글로벌 플랫폼 비교">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-kicker">MARKET RESEARCH · 국내 + 글로벌 11</span>
+        <h2>국내·글로벌 건축 가설계 플랫폼 비교</h2>
+        <p>토지·건축 가설계와 규모 검토 플랫폼 11곳의 공개 기능·요금·아쉬운 점을 2026년 12월 20일 공개 페이지 기준으로 정리했습니다. 가격과 기능은 수시로 바뀌므로 결제 전 공식 사이트에서 확인하세요. 공개되지 않은 가격은 ‘공개 미확인’으로 표기했습니다.</p>
+      </div>
+      <div class="mkt-legend">
+        <span class="chip mkt-tag dom">국내 6</span>
+        <span class="chip mkt-tag glb">글로벌 5</span>
+        <span class="hint" style="margin:0">표기는 공개 자료를 요약한 참고 정보이며 각 서비스의 공식 설명이 우선합니다.</span>
+      </div>
+      <div class="mkt-card-grid" id="marketGrid"></div>
+
+      <div class="mkt-ours">
+        <h3>필지스튜디오3D가 다르게 하는 것</h3>
+        <ul>
+          <li>회원가입·설치·API 키 없이 브라우저에서 바로, 인터넷이 없어도(PWA 오프라인) 동작 — 비용 0원</li>
+          <li>일반인·공인중개사 상담용: 용도지역 21종 프리셋 + 조례값 직접 수정 + 드래그 3D 매스 즉시 확인</li>
+          <li>건축 스타일 6종(카페·단독주택·펜션·근린생활시설·다가구·상가주택)을 실시간 3D 형태로 전환</li>
+          <li>시간대별 태양·그림자, 정북 일조권 사선, 법정 최대 볼륨 와이어를 한 화면에서 비교</li>
+          <li>손님 브리핑용 3D 조감도 PNG · A4 가설계 요약 리포트 · 텍스트 요약을 클릭 한 번에 내보내기</li>
+          <li class="no">한계: 법정 상한 기반 개략 가설계 참고 도구 — 지구단위계획·정밀 일조·구조·설비 설계는 건축사 검토 필요</li>
+        </ul>
+      </div>
+      <p class="mkt-note">근거: 각 서비스 공개 요금·기능 페이지(landbook.net, flexity.app, buildit.co.kr, sketch.howbuild.com, archifit.kr, archhomeai.com, testfit.io, autodesk.com/forma, giraffe.build, maket.ai) 및 공개 자료(2026-12-20 확인). 국토계획법 시행령 제84조·제85조, 건축법 제61조(법률 제21880호, 2026.11.12 시행).</p>
+    </div>
+  </section>
+
+  <!-- ===================== EXPORT ===================== -->
+  <section id="secExport" class="sec export" data-tab="export" aria-label="결과 내보내기">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-kicker">EXPORT · 손님 브리핑용</span>
+        <h2>3D 조감도와 상담용 리포트 내보내기</h2>
+        <p>지금 보고 있는 시점 그대로 고해상도 이미지를 저장하거나, 인쇄에 바로 붙일 수 있는 A4 리포트를 내려받고, 텍스트 요약을 복사해 문자·메신저로 보내세요.</p>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <div class="exp-ico">🖼️</div>
+          <h3>3D 조감도 PNG 저장</h3>
+          <p>현재 시점의 3D 화면을 고해상도(1600×1000) PNG로 저장합니다. 하단에 “필지스튜디오3D · 가설계 참고용” 워터마크가 들어갑니다.</p>
+          <button class="btn btn-navy btn-block" id="btnPng" type="button">조감도 PNG 저장</button>
+        </div>
+        <div class="exp-card">
+          <div class="exp-ico">📄</div>
+          <h3>A4 가설계 요약 리포트 (.html)</h3>
+          <p>대지 정보·적용 법규·층별 면적표·공사비·유의사항을 A4 인쇄에 맞춘 HTML 파일로 내려받습니다. 브라우저에서 열어 Ctrl+P로 인쇄하거나 PDF로 저장하세요. 조감도 이미지가 함께 들어갑니다.</p>
+          <button class="btn btn-navy btn-block" id="btnReport" type="button">A4 리포트 다운로드</button>
+        </div>
+        <div class="exp-card">
+          <div class="exp-ico">📋</div>
+          <h3>텍스트 요약 복사</h3>
+          <p>용도지역·규모·건폐율·용적률·높이·주차·개략 공사비를 정리한 짧은 글을 복사해 손님에게 문자·메신저로 보낼 수 있습니다.</p>
+          <button class="btn btn-navy btn-block" id="btnCopy" type="button">텍스트 요약 복사</button>
+        </div>
+      </div>
+      <div class="install-strip">
+        <p><strong>폰 홈 화면에 앱처럼 설치하세요</strong>한 번 열어 두면 인터넷이 없어도 3D 가설계가 열립니다. 설치 방법은 버튼을 눌러 확인하세요.</p>
+        <button class="btn btn-gold" id="btnInstall2" type="button">📲 앱 설치 안내</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GUIDE ===================== -->
+  <section id="secGuide" class="sec guide" data-tab="guide" aria-label="가설계 한계와 법령 안내">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-kicker">GUIDE · 꼭 확인하세요</span>
+        <h2>가설계 vs 실시설계 — 정직한 안내</h2>
+      </div>
+
+      <div class="notice">
+        <div class="ico">!</div>
+        <div>
+          <h3>가설계 참고 도구 안내</h3>
+          <p>본 도구는 상담·기획·규모 검토용 3D 가설계 참고 도구이며, 실제 건축 인허가·시공용 도면(구조·설비·정밀 일조권·지구단위계획·지자체 세부 조례)은 반드시 건축사사무소 검토 및 건축사 날인이 필요합니다. 화면의 모든 수치는 공개 법령의 법정 상한과 입력값으로 계산한 개략값입니다.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="g-card">
+          <h3>정북 일조권 사선 제한 (2026.11.12 시행)</h3>
+          <p>전용주거지역·일반주거지역 안에서 건축물은 정북방향 인접 대지경계선으로부터 아래 거리 이상을 띄어야 합니다(건축법 제61조 제1항, 법률 제21880호 2026.11.12 시행).</p>
+          <div class="sun-table">
+            <div><span>높이 10m 이하 부분</span>1.5m 이상</div>
+            <div><span>높이 10m 초과 17m 이하</span>5m 이상</div>
+            <div><span>높이 17m 초과 부분</span>높이의 1/2 이상</div>
+            <div><span>2층 이하 &amp; 높이 8m 이하</span>조례로 면제 가능</div>
+          </div>
+          <ul>
+            <li>실제 거리는 이 범위 안에서 해당 지방자치단체 건축조례가 정하는 거리를 따릅니다.</li>
+            <li>정북 인접 대지가 주거지역이 아닌 경우, 지구단위계획구역 안 도로 접함 등 예외 조건이 있습니다(시행령 제86조).</li>
+            <li>상업지역·녹지지역 등에는 적용되지 않으므로, 본 도구에서도 전용·일반주거지역일 때만 사선을 반영합니다.</li>
+          </ul>
+        </div>
+        <div class="g-card">
+          <h3>건폐율·용적률은 이렇게 계산합니다</h3>
+          <ul>
+            <li>건축면적 = 건축물의 수평투영면적 (본 도구는 층별 최대 바닥면적으로 개략 계산)</li>
+            <li>건폐율 = 건축면적 ÷ 대지면적 × 100</li>
+            <li>연면적 = 지상 각 층 바닥면적의 합계 (지하층·주차용 면적 제외 기준이 있으나 본 도구는 단순 계산)</li>
+            <li>용적률 = 연면적 ÷ 대지면적 × 100</li>
+            <li>1평 = 3.305785㎡</li>
+            <li>법정 상한은 국토계획법 시행령 제84조(건폐율)·제85조(용적률)이며, 실제 한도는 시·군 도시계획조례가 그 범위 안에서 정합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="zone-law">
+        <h3>용도지역 21종 법정 상한 (국토계획법 시행령 제84조·제85조)</h3>
+        <div class="zone-law-grid" id="zoneLawGrid"></div>
+        <p class="hint">시행령 기준 건폐율 상한과 용적률 범위입니다. 방화지구·취락지구·지구단위계획·조례 특례가 겹치면 다른 기준이 적용됩니다.</p>
+      </div>
+
+      <div class="eum-box">
+        <p><strong>공식 토지 정보는 토지이음에서 확인하세요</strong>이 땅의 용도지역·용도지구·행위제한은 국토교통부 토지이음(eum.go.kr)에서 주소로 무료 열람할 수 있고, 제출용 토지이용계획확인서는 정부24·시·군·구청에서 발급합니다.</p>
+        <a class="eum-link" href="https://www.eum.go.kr" target="_blank" rel="noopener noreferrer">토지이음 열기 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>필지스튜디오3D (Pilji Studio 3D)</b> · 상담·기획용 3D 가설계 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
+    법령 기준: 국토계획법 시행령 제84·85조, 건축법 제61조(2026.11.12 시행) · 실제 인허가·시공은 건축사 검토가 필요합니다.
+  </footer>
+</div>
+
+<!-- ===================== INSTALL MODAL ===================== -->
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="modal-card">
+    <h3 id="installTitle">📲 필지스튜디오3D 앱으로 설치하기</h3>
+    <p>홈 화면에 설치하면 주소창 없이 앱처럼 열리고, 인터넷이 없어도 3D 가설계가 동작합니다.</p>
+    <div class="inst-step"><b>1</b><div><strong>Android · Chrome</strong>오른쪽 위 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’</div></div>
+    <div class="inst-step"><b>2</b><div><strong>iPhone · Safari</strong>아래 공유 버튼 → ‘홈 화면에 추가’</div></div>
+    <div class="inst-step"><b>3</b><div><strong>PC · Chrome / Edge</strong>주소창 오른쪽의 설치 아이콘 또는 메뉴 → ‘필지스튜디오3D 설치’</div></div>
+    <button class="btn btn-navy btn-block" id="btnModalClose" type="button">확인했어요</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   필지스튜디오3D (Pilji Studio 3D) — core: data, state, metrics, UI
+   외부 요청 0 · 순수 바닐라 JS · Canvas 2D 3D 렌더러 포함
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var PY = 3.305785;                 // 1평 = 3.305785㎡
+  var LS_KEY = 'piljistudio3d.v1';
+
+  /* ---------- 용도지역 21종 — 국토계획법 시행령 제84조(건폐율)·제85조(용적률) ---------- */
+  var ZONES = [
+    { id: 'r1p', group: '전용주거', name: '제1종전용주거지역', bcr: 50, farMin: 50, farMax: 100 },
+    { id: 'r2p', group: '전용주거', name: '제2종전용주거지역', bcr: 50, farMin: 50, farMax: 150 },
+    { id: 'r1g', group: '일반주거', name: '제1종일반주거지역', bcr: 60, farMin: 100, farMax: 200 },
+    { id: 'r2g', group: '일반주거', name: '제2종일반주거지역', bcr: 60, farMin: 100, farMax: 250 },
+    { id: 'r3g', group: '일반주거', name: '제3종일반주거지역', bcr: 50, farMin: 100, farMax: 300 },
+    { id: 'semi', group: '일반주거', name: '준주거지역', bcr: 70, farMin: 200, farMax: 500 },
+    { id: 'c1', group: '상업', name: '중심상업지역', bcr: 90, farMin: 200, farMax: 1500 },
+    { id: 'c2', group: '상업', name: '일반상업지역', bcr: 80, farMin: 200, farMax: 1300 },
+    { id: 'c3', group: '상업', name: '근린상업지역', bcr: 70, farMin: 200, farMax: 900 },
+    { id: 'c4', group: '상업', name: '유통상업지역', bcr: 80, farMin: 200, farMax: 1100 },
+    { id: 'i1', group: '공업', name: '전용공업지역', bcr: 70, farMin: 150, farMax: 300 },
+    { id: 'i2', group: '공업', name: '일반공업지역', bcr: 70, farMin: 150, farMax: 350 },
+    { id: 'i3', group: '공업', name: '준공업지역', bcr: 70, farMin: 150, farMax: 400 },
+    { id: 'g1', group: '녹지', name: '보전녹지지역', bcr: 20, farMin: 50, farMax: 80 },
+    { id: 'g2', group: '녹지', name: '생산녹지지역', bcr: 20, farMin: 50, farMax: 100 },
+    { id: 'g3', group: '녹지', name: '자연녹지지역', bcr: 20, farMin: 50, farMax: 100 },
+    { id: 'm1', group: '관리', name: '보전관리지역', bcr: 20, farMin: 50, farMax: 80 },
+    { id: 'm2', group: '관리', name: '생산관리지역', bcr: 20, farMin: 50, farMax: 80 },
+    { id: 'm3', group: '관리', name: '계획관리지역', bcr: 40, farMin: 50, farMax: 100 },
+    { id: 'f1', group: '농림', name: '농림지역', bcr: 20, farMin: 50, farMax: 80 },
+    { id: 'n1', group: '자연환경보전', name: '자연환경보전지역', bcr: 20, farMin: 50, farMax: 80 }
+  ];
+  var ZONE_MAP = {};
+  ZONES.forEach(function (z) { ZONE_MAP[z.id] = z; });
+
+  /* ---------- 건축 스타일 6종 ---------- */
+  var STYLES = {
+    cafe: { key: 'cafe', name: '카페', tag: '마당·테라스·통유리', roof: 'flat', roofH: 0.35, cost: 620, parkDiv: 80, defFloors: 1, defFloorH: 4.2, twoBlock: false, maxBays: 3, sw: 'linear-gradient(90deg,#D4B06B,#B8934A)' },
+    house: { key: 'house', name: '단독주택', tag: '박공지붕·정원', roof: 'gable', roofH: 0, cost: 560, parkDiv: 100, defFloors: 2, defFloorH: 3.0, twoBlock: false, maxBays: 3, sw: 'linear-gradient(90deg,#3E8A74,#2F6F5E)' },
+    pension: { key: 'pension', name: '펜션·숙박', tag: '분동·데크·주차', roof: 'flat', roofH: 0.85, cost: 610, parkDiv: 70, defFloors: 3, defFloorH: 3.2, twoBlock: true, maxBays: 4, sw: 'linear-gradient(90deg,#2A4E77,#0F233D)' },
+    neigh: { key: 'neigh', name: '근린생활시설', tag: '1층 상가·필로티', roof: 'flat', roofH: 0.85, cost: 660, parkDiv: 70, defFloors: 3, defFloorH: 3.8, twoBlock: false, maxBays: 6, sw: 'linear-gradient(90deg,#D4B06B 0%,#D4B06B 48%,#2F6F5E 48%,#2F6F5E 100%)' },
+    multi: { key: 'multi', name: '다가구·원룸', tag: '발코니·주차', roof: 'flat', roofH: 0.85, cost: 530, parkDiv: 55, defFloors: 4, defFloorH: 2.9, twoBlock: false, maxBays: 6, sw: 'linear-gradient(90deg,#2A4E77 0%,#2A4E77 55%,#D4B06B 55%,#D4B06B 100%)' },
+    mixed: { key: 'mixed', name: '상가주택', tag: '1층 상가+상층 주거', roof: 'flat', roofH: 0.85, cost: 610, parkDiv: 65, defFloors: 4, defFloorH: 3.3, twoBlock: false, maxBays: 6, sw: 'linear-gradient(90deg,#0F233D 0%,#0F233D 50%,#B8934A 50%,#B8934A 100%)' }
+  };
+  var STYLE_KEYS = ['cafe', 'house', 'pension', 'neigh', 'multi', 'mixed'];
+
+  /* ---------- 시점 프리셋 4종 ---------- */
+  var VIEWS = {
+    sw: { yaw: -42, pitch: 28, zoom: 1 },
+    se: { yaw: 42, pitch: 28, zoom: 1 },
+    front: { yaw: 0, pitch: 5, zoom: 1.08 },
+    plan: { yaw: 0, pitch: 87, zoom: 1.05 }
+  };
+
+  /* ---------- 시장 조사 데이터 (2026-12-20 공개 페이지 확인) ---------- */
+  var MARKET = [
+    { name: '랜드북', sub: 'Landbook · 스페이스워크', origin: 'dom', country: '국내',
+      feat: '지도 위 AI 대화로 도시·건축 조건과 지구단위계획·결정도·고시 원문 확인, 3D 지형, 규모 검토 보고서',
+      price: 'Free 0원 / Plus 월 89,000원 / Pro 월 259,000원 / Enterprise 월 389,000원(1인·부가세 별도)',
+      gap: '전문 실무자 중심 유료 구독 구조, 요금제별 사용량 제한' },
+    { name: '플렉시티', sub: 'Flexity · 에디트콜렉티브', origin: 'dom', country: '국내',
+      feat: 'AI 자동 기획설계, 최대 47개 건축물 용도 조합, 3D 기획설계안, 사업성(수익률·비례율) 분석, 법규 판정',
+      price: '스탠다드 19,800원/건(1,500㎡ 미만) · 프로 66,000원/건(70% 할인가, 정가 220,000원) · 프라임 별도 문의',
+      gap: '건별 과금, 지원 면적·용도 범위 제한, 개발·정비사업 실무 중심' },
+    { name: '빌드잇', sub: 'BUILDIT · 텐일레븐', origin: 'dom', country: '국내',
+      feat: 'AI 공동주택 배치 설계, 일조·조망 분석, 3D 편집(빌드잇 디자이너), CAD 도면·예상 공사견적 보고서',
+      price: '공개 미확인 (도입 문의)',
+      gap: '대형 건설사·정비사업 B2B 라이선스 중심, 공개 체험 없음' },
+    { name: '하우빌드 스케치', sub: 'Howbuild Sketch', origin: 'dom', country: '국내',
+      feat: '무료 3D 규모 검토, 조례상 건폐율·용적률 기반 예상 세대수·주차 대수·예상 공사비, 평면 배치 예시',
+      price: '무료 (베타 서비스)',
+      gap: '베타: 지구단위계획구역 등 미반영, 단층 단독주택 등 일부 유형 미지원' },
+    { name: '아키핏', sub: 'ArchiFit', origin: 'dom', country: '국내',
+      feat: '주소로 조례까지 찾아 근거 조문이 붙은 규모 검토, 보고서(PDF·Excel·한글), 규정 체크리스트, 3D 지형',
+      price: '무료 (기본 검토는 로그인 없이, 보고서는 로그인 후 무료)',
+      gap: '조례 기준 256개 시군구 지원, 법규·규모 검토 중심으로 디자인 조감·스타일 시각화는 별도' },
+    { name: 'ArchHomeAI', sub: 'B3 ArchHomeAI', origin: 'dom', country: '국내(한국어 지원)',
+      feat: '2D 평면도 → 3D 모델 → AI 실사 렌더링, DXF·IFC·PDF 내보내기, 워크스루',
+      price: '2D·3D·내보내기 무료 · AI 렌더·영상은 크레딧 유료(가입 시 무료 5크레딧, 렌더 2~10크레딧)',
+      gap: '평면·실내 시각화 중심, 대지 법규·용적률 검토 기능 없음' },
+    { name: 'TestFit', sub: '미국', origin: 'glb', country: '미국',
+      feat: '부지 계획·주차 자동 배치, 생성형 설계, 사업성(Pro Forma), 물량 산출, CAD·SketchUp 내보내기',
+      price: 'Urban Planner $75/월 · Parking Solver $195/월 · Site Solver 연 $15,000~(조직) · Portfolio 연 $20,000~',
+      gap: '미국 중심 데이터·코드, 팀 단위 고가 구독, 한국 법규 미반영' },
+    { name: 'Autodesk Forma', sub: '구 Spacemaker', origin: 'glb', country: '글로벌',
+      feat: '3D 메스·사이트 자동화, 일조·바람·소음·탄소 분석, 팀 공유 워크스페이스, Revit 연계',
+      price: '공식 페이지 시작가 월 $59~85(표기 혼재) · FAQ 기준 월 $85, 연 $700',
+      gap: '고급 환경 분석 중심·학습량 큼, 한국 용도지역·조례 미반영' },
+    { name: 'Giraffe', sub: '호주·미국', origin: 'glb', country: '호주·미국',
+      feat: '지도 기반 3D 매스·일조·그림자, 재무 타당성 모델(IRR·현금흐름), Excel 내보내기',
+      price: 'Core $45/사용자·월 · Teams $1,500/사용자·연 · Enterprise 문의',
+      gap: '호주·미국 데이터 중심, 스프레드시트형 재무 모델 입력 필요' },
+    { name: 'Maket', sub: '캐나다', origin: 'glb', country: '캐나다',
+      feat: 'AI 평면도 생성·편집, 다층 평면, 실내 렌더링, PDF·DXF 내보내기',
+      price: 'Free(30크레딧) · Homeowner $20/월 · Pro $100/월 · Scale 문의',
+      gap: '평면·인테리어 중심, 대지·법규·용적률 검토 없음' },
+    { name: 'Delve', sub: 'Sidewalk Labs → Google Earth', origin: 'glb', country: '미국',
+      feat: '생성형 도시·부지 설계, 규제 기반 배치, 태양광·일조 분석 (Google Earth로 기능 통합)',
+      price: '공개 미확인 (Google Earth 유료 기능으로 통합)',
+      gap: '공개 자료 기준 2026년 5월 Delve 서비스 종료 후 Google Earth로 이전, 접근 제한' }
+  ];
+
+  /* ---------- 기본 상태 ---------- */
+  function defaultState() {
+    var S = STYLES.cafe, Z = ZONE_MAP.r2g;
+    return {
+      zone: 'r2g', ordBcr: Z.bcr, ordFar: Z.farMax,
+      area: 400, ratio: 1.0, roadW: 8, setback: 1,
+      style: 'cafe', planBcr: 50, floors: S.defFloors, floorH: S.defFloorH,
+      time: 13,
+      optLegal: true, optSunLaw: true, optParking: true,
+      costRate: S.cost,
+      cam: { yaw: VIEWS.sw.yaw, pitch: VIEWS.sw.pitch, zoom: VIEWS.sw.zoom }
+    };
+  }
+
+  var state = defaultState();
+  var snaps = { A: null, B: null, C: null };
+  var Mcur = null;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function num(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function one(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function fmtMoney(manwon) {
+    if (!isFinite(manwon) || manwon <= 0) return '—';
+    if (manwon >= 10000) return '약 ' + (manwon / 10000).toFixed(2) + '억 원';
+    return '약 ' + num(manwon) + '만원';
+  }
+  function dateStamp() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+  function dateKo() {
+    var d = new Date();
+    return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate();
+  }
+
+  /* ---------- 지속 저장 (localStorage) ---------- */
+  function persist() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({ v: 1, state: state, snaps: snaps }));
+    } catch (e) { /* 저장 공간이 없어도 앱은 동작 */ }
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (!data || data.v !== 1) return;
+      if (data.state) {
+        var d = defaultState();
+        Object.keys(d).forEach(function (k) { if (typeof data.state[k] !== 'undefined') d[k] = data.state[k]; });
+        if (!ZONE_MAP[d.zone]) d.zone = 'r2g';
+        if (!STYLES[d.style]) d.style = 'cafe';
+        if (!d.cam) d.cam = { yaw: VIEWS.sw.yaw, pitch: VIEWS.sw.pitch, zoom: VIEWS.sw.zoom };
+        state = d;
+      }
+      if (data.snaps) {
+        ['A', 'B', 'C'].forEach(function (s) {
+          var sn = data.snaps[s];
+          if (sn && sn.state && STYLES[sn.state.style] && ZONE_MAP[sn.state.zone]) snaps[s] = sn;
+        });
+      }
+    } catch (e) { /* 손상된 저장값은 무시 */ }
+  }
+
+  /* =====================================================================
+     실시간 규모 산출
+     ===================================================================== */
+  function computeMetrics(st) {
+    var zone = ZONE_MAP[st.zone], style = STYLES[st.style];
+    var A = st.area;
+    var W = Math.sqrt(A * st.ratio);      // 가로 (동–서)
+    var D = Math.sqrt(A / st.ratio);      // 세로 (남–북)
+    var sb = st.setback;
+    var availW = Math.max(4, W - 2 * sb);
+    var frontYard = Math.min(8.4, Math.max(3.0, D * 0.34));
+    var ys = -D / 2 + frontYard;
+    var availD = Math.max(3, (D / 2 - sb) - ys);
+    var targetFoot = A * st.planBcr / 100;
+    var bw = Math.min(availW, Math.max(Math.sqrt(targetFoot * 1.4), targetFoot / availD));
+    bw = Math.max(3, bw);
+    var bd = targetFoot / bw, footClipped = false;
+    if (bd > availD) { bd = availD; footClipped = true; }
+    var x0 = -bw / 2, x1 = bw / 2, yn = ys + bd;
+    var sunLawActive = !!st.optSunLaw && (zone.group === '전용주거' || zone.group === '일반주거');
+    var fh = st.floorH;
+    var dReq = function (z) { return z <= 10 ? 1.5 : (z <= 17 ? 5 : z / 2); };
+    var allowedYn = function (z) { return sunLawActive ? Math.min(yn, D / 2 - dReq(z)) : yn; };
+
+    var blockDefs;
+    if (style.twoBlock && bw >= 9) {
+      var gap = Math.max(1.2, Math.min(2.0, bw * 0.07));
+      var xm = x0 + (bw - gap) * 0.56;
+      blockDefs = [
+        { x0: x0, x1: xm, floors: st.floors },
+        { x0: xm + gap, x1: x1, floors: Math.max(1, st.floors - 1) }
+      ];
+    } else {
+      blockDefs = [{ x0: x0, x1: x1, floors: st.floors }];
+    }
+
+    var blocks = [], clipped = 0, stopped = 0, gfa = 0, footArea = 0, topZ = 0, maxFloors = 0;
+    for (var bi = 0; bi < blockDefs.length; bi++) {
+      var def = blockDefs[bi];
+      var b = { x0: def.x0, x1: def.x1, w: def.x1 - def.x0, segs: [] };
+      for (var i = 0; i < def.floors; i++) {
+        var z0 = i * fh, z1 = (i + 1) * fh;
+        var yTop = allowedYn(z1);
+        var depth = yTop - ys;
+        if (depth < 1.5) { stopped += (def.floors - i); break; }
+        var seg = { i: i, x0: def.x0, x1: def.x1, z0: z0, z1: z1, yn: yTop, depth: depth, area: (def.x1 - def.x0) * depth };
+        if (depth < bd - 0.02) clipped++;
+        b.segs.push(seg);
+        gfa += seg.area;
+        if (seg.area > footArea) footArea = seg.area;
+        if (z1 > topZ) topZ = z1;
+        if (i + 1 > maxFloors) maxFloors = i + 1;
+      }
+      blocks.push(b);
+    }
+    var builtFloors = maxFloors;
+    var bcrActual = footArea / A * 100;
+    var farActual = gfa / A * 100;
+    var rh = style.roof === 'gable' ? Math.min(3.2, bd * 0.36) : (style.roofH || 0.9);
+    var height = topZ > 0 ? topZ + rh : 0;
+
+    /* 층별 면적 */
+    var floorAreas = [];
+    for (var fi = 0; fi < builtFloors; fi++) {
+      var fa = 0;
+      blocks.forEach(function (bb) { bb.segs.forEach(function (s) { if (s.i === fi) fa += s.area; }); });
+      floorAreas.push(fa);
+    }
+
+    /* 법정 최대 볼륨 (조례 건폐율·용적률 기준 단순 매스) */
+    var targetLegal = A * st.ordBcr / 100;
+    var lbw = Math.min(availW, Math.max(Math.sqrt(targetLegal * 1.4), targetLegal / availD));
+    lbw = Math.max(3, lbw);
+    var lbd = Math.min(availD, targetLegal / lbw);
+    var legalH = lbd > 0 ? (A * st.ordFar / 100) / (lbw * lbd) * fh : 0;
+    var legal = { x0: -lbw / 2, x1: lbw / 2, bd: lbd, ys: ys, H: legalH };
+
+    /* 권장 주차(개략 참고치)와 표시 구획 */
+    var parkCount = gfa > 0 ? Math.ceil(gfa / style.parkDiv) : 0;
+    var bayW = 2.45;
+    var bayD = Math.min(5.0, frontYard * 0.52);
+    var canPark = bayD >= 2.8;
+    var maxByWidth = Math.floor(Math.min(availW, bw + 8) / bayW);
+    var nBays = canPark ? Math.max(0, Math.min(maxByWidth, style.maxBays, parkCount)) : 0;
+    var parking = { n: nBays, x0: -availW / 2, x1: -availW / 2 + nBays * bayW, y0: -D / 2 + 0.45, y1: -D / 2 + 0.45 + bayD, bayW: bayW, bayD: bayD };
+
+    /* 공사비 */
+    var cost = gfa / PY * st.costRate; // 만원
+
+    /* 경고·안내 */
+    var warns = [];
+    if (bcrActual > st.ordBcr + 0.05) warns.push({ level: 'over', text: '건폐율 ' + one(bcrActual) + '% — 한도 ' + st.ordBcr + '% 초과. 계획 건폐율을 낮춰 주세요.' });
+    if (farActual > st.ordFar + 0.05) warns.push({ level: 'over', text: '용적률 ' + one(farActual) + '% — 한도 ' + st.ordFar + '% 초과. 층수를 줄이거나 계획 건폐율을 낮춰 주세요.' });
+    if (clipped > 0) warns.push({ level: 'warn', text: '정북 일조권 사선으로 ' + clipped + '개 층의 북측이 후퇴했습니다(사선 안쪽만 반영).' });
+    if (stopped > 0) warns.push({ level: 'warn', text: '일조권 사선 제한으로 ' + stopped + '개 층은 지을 수 없어 반영하지 않았습니다.' });
+    if (footClipped) warns.push({ level: 'warn', text: '대지 깊이(이격거리 포함)가 부족해 건축면적이 계획 건폐율보다 작아졌습니다.' });
+    if (st.optSunLaw && !sunLawActive) warns.push({ level: 'info', text: '일조권 사선 규정은 전용·일반주거지역에만 적용됩니다 (현재: ' + zone.name + ').' });
+    if (builtFloors === 0) warns.push({ level: 'over', text: '이격거리와 일조권 제한 안에서 건물을 배치할 공간이 부족합니다. 이격거리·대지면적을 조정해 보세요.' });
+
+    var r1 = bcrActual / st.ordBcr, r2 = farActual / st.ordFar;
+    var status = 'ok', statusTxt = '한도 이내 — 안전';
+    if (r1 > 1.0005 || r2 > 1.0005 || builtFloors === 0) { status = 'over'; statusTxt = '한도 초과 — 설계 조정 필요'; }
+    else if (r1 > 0.9 || r2 > 0.9) { status = 'warn'; statusTxt = '한도에 근접 — 여유를 확인하세요'; }
+
+    return {
+      zone: zone, style: style, A: A, W: W, D: D, sb: sb, roadW: st.roadW, availW: availW, availD: availD,
+      frontYard: frontYard, ys: ys, bw: bw, bd: bd, x0: x0, x1: x1, yn: yn, footClipped: footClipped,
+      sunLawActive: sunLawActive, blocks: blocks, segs: (function () { var a = []; blocks.forEach(function (b) { b.segs.forEach(function (s) { a.push(s); }); }); return a; })(),
+      builtFloors: builtFloors, clippedFloors: clipped, stoppedFloors: stopped, gfa: gfa, footArea: footArea,
+      bcrActual: bcrActual, farActual: farActual, floorAreas: floorAreas, topZ: topZ,
+      height: height, roofH: rh, legal: legal, parking: parking, parkCount: parkCount, parkDiv: style.parkDiv,
+      cost: cost, costRate: st.costRate, warns: warns, status: status, statusTxt: statusTxt,
+      span: Math.max(W + 12, D + st.roadW + 10, Math.max(height, st.optLegal ? legalH : height) * 1.15 + 8, 26)
+    };
+  }
+
+  function floorAreaText(M) {
+    if (!M.floorAreas.length) return '—';
+    if (M.floorAreas.length <= 4) return M.floorAreas.map(function (a, i) { return (i + 1) + '층 ' + Math.round(a) + '㎡'; }).join(' · ');
+    return '1층 ' + Math.round(M.floorAreas[0]) + '㎡ · 2~' + M.floorAreas.length + '층 각 ' + Math.round(M.floorAreas[1]) + '㎡';
+  }
+
+  /* ---------- 텍스트 요약 ---------- */
+  function buildSummaryText(M) {
+    var st = state, L = [];
+    L.push('【필지스튜디오3D 가설계 요약】');
+    L.push('· 건축 스타일: ' + M.style.name + ' (' + M.style.tag + ')');
+    L.push('· 용도지역: ' + M.zone.name + ' — 법정 상한 건폐율 ' + M.zone.bcr + '% / 용적률 ' + M.zone.farMin + '~' + M.zone.farMax + '%');
+    L.push('· 적용 조례값: 건폐율 ' + st.ordBcr + '% / 용적률 ' + st.ordFar + '%');
+    L.push('· 대지: ' + Math.round(M.A) + '㎡ (' + one(M.A / PY) + '평), ' + one(M.W) + 'm × ' + one(M.D) + 'm, 도로 접면 ' + st.roadW + 'm');
+    L.push('· 계획: 지상 ' + M.builtFloors + '층, 층고 ' + st.floorH + 'm, 최고 높이 ' + one(M.height) + 'm');
+    L.push('· 건축면적: ' + Math.round(M.footArea) + '㎡ (' + one(M.footArea / PY) + '평) → 건폐율 ' + one(M.bcrActual) + '% / 한도 ' + st.ordBcr + '%');
+    L.push('· 연면적: ' + Math.round(M.gfa) + '㎡ (' + one(M.gfa / PY) + '평) → 용적률 ' + one(M.farActual) + '% / 한도 ' + st.ordFar + '%');
+    L.push('· 층별 면적: ' + floorAreaText(M));
+    L.push('· 권장 주차: 약 ' + M.parkCount + '대 (개략 참고치)');
+    L.push('· 예상 공사비: ' + fmtMoney(M.cost) + ' (평당 ' + st.costRate + '만원 기준, 참고 추정치)');
+    L.push('· 일조권 사선: ' + (M.sunLawActive ? '적용(건축법 제61조)' : '미적용 또는 해제'));
+    L.push('※ 본 요약은 상담·기획용 3D 가설계 참고자료이며, 실제 인허가·시공 도면은 건축사사무소 검토와 건축사 날인이 필요합니다.');
+    return L.join('\n');
+  }
+
+  /* =====================================================================
+     DOM 캐시 & 초기 구축
+     ===================================================================== */
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {};
+
+  function buildZoneSelect() {
+    var sel = $('zoneSelect');
+    var groups = {};
+    ZONES.forEach(function (z) { (groups[z.group] = groups[z.group] || []).push(z); });
+    var html = '';
+    Object.keys(groups).forEach(function (g) {
+      html += '<optgroup label="' + esc(g) + '">';
+      groups[g].forEach(function (z) {
+        html += '<option value="' + z.id + '">' + esc(z.name) + ' — 건폐 ' + z.bcr + '% · 용적 ' + z.farMin + '~' + z.farMax + '%</option>';
+      });
+      html += '</optgroup>';
+    });
+    sel.innerHTML = html;
+  }
+
+  function buildStyleGrid() {
+    var grid = $('styleGrid');
+    grid.innerHTML = STYLE_KEYS.map(function (k, i) {
+      var S = STYLES[k];
+      return '<button type="button" class="style-btn" data-style="' + k + '" aria-pressed="false">' +
+        '<span class="sw" style="background:' + S.sw + '"></span>' +
+        '<strong>' + (i + 1) + '. ' + esc(S.name) + '</strong><small>' + esc(S.tag) + '</small></button>';
+    }).join('');
+  }
+
+  function buildZoneLawGrid() {
+    $('zoneLawGrid').innerHTML = ZONES.map(function (z) {
+      return '<div class="zl-item"><span>' + esc(z.name) + '</span><b>' + z.bcr + '% · ' + z.farMin + '~' + z.farMax + '%</b></div>';
+    }).join('');
+  }
+
+  function buildMarketGrid() {
+    $('marketGrid').innerHTML = MARKET.map(function (m) {
+      return '<article class="mkt-card ' + m.origin + '">' +
+        '<div class="mkt-top"><h3>' + esc(m.name) + '<small>' + esc(m.sub) + '</small></h3>' +
+        '<span class="mkt-tag ' + m.origin + '">' + (m.origin === 'dom' ? (m.country === '국내' ? '국내' : '국내 · 한국어 지원') : '글로벌 · ' + esc(m.country)) + '</span></div>' +
+        '<div class="mkt-row"><b>핵심 기능</b>' + esc(m.feat) + '</div>' +
+        '<div class="mkt-row price"><b>요금 (공개 확인)</b>' + esc(m.price) + '</div>' +
+        '<div class="mkt-row gap"><b>아쉬운 점</b>' + esc(m.gap) + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+
+  /* =====================================================================
+     3D 엔진 — Canvas 2D 자체 렌더러 (외부 라이브러리·CDN 없음)
+     ===================================================================== */
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  function norm(a) { var l = Math.sqrt(dot(a, a)) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+
+  function sunVector(hour) {
+    var lat = 36.1 * Math.PI / 180, dec = -5 * Math.PI / 180;
+    var H = (hour - 12) * 15 * Math.PI / 180;
+    var sinAlt = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(H);
+    var alt = Math.asin(clamp(sinAlt, -1, 1));
+    alt = Math.max(alt, 8 * Math.PI / 180);
+    var az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat));
+    return [-Math.sin(az) * Math.cos(alt), -Math.cos(az) * Math.cos(alt), Math.sin(alt)];
+  }
+
+  function makeView(cam, M, w, h) {
+    var yaw = cam.yaw * Math.PI / 180;
+    var pitch = clamp(cam.pitch, 3, 89) * Math.PI / 180;
+    var fov = 30 * Math.PI / 180;
+    var focal = (h * 0.5) / Math.tan(fov / 2);
+    var target = [0, -M.roadW * 0.04, Math.max(M.height * 0.35, M.span * 0.07)];
+    var baseR = M.span * 2.55;
+    var R = baseR / clamp(cam.zoom, 0.4, 4);
+    var camPos = [
+      target[0] + R * Math.cos(pitch) * Math.sin(yaw),
+      target[1] - R * Math.cos(pitch) * Math.cos(yaw),
+      target[2] + R * Math.sin(pitch)
+    ];
+    var f = norm(sub(target, camPos));
+    var r, u;
+    if (pitch > 86 * Math.PI / 180) { r = [1, 0, 0]; u = cross(r, f); }
+    else { r = norm(cross(f, [0, 0, 1])); u = cross(r, f); }
+    function project(p) {
+      var dx = p[0] - camPos[0], dy = p[1] - camPos[1], dz = p[2] - camPos[2];
+      var xv = dx * r[0] + dy * r[1] + dz * r[2];
+      var yv = dx * u[0] + dy * u[1] + dz * u[2];
+      var zv = dx * f[0] + dy * f[1] + dz * f[2];
+      if (zv <= 0.08) return { x: 0, y: 0, z: zv, vis: false, s: 0 };
+      return { x: w / 2 + xv / zv * focal, y: h / 2 - yv / zv * focal, z: zv, vis: true, s: focal / zv };
+    }
+    return { camPos: camPos, project: project, focal: focal, target: target, R: R };
+  }
+
+  function convexHull(pts) {
+    var p = pts.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    if (p.length < 3) return [];
+    var cr = function (o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); };
+    var lower = [], i;
+    for (i = 0; i < p.length; i++) { while (lower.length >= 2 && cr(lower[lower.length - 2], lower[lower.length - 1], p[i]) <= 0) lower.pop(); lower.push(p[i]); }
+    var upper = [];
+    for (i = p.length - 1; i >= 0; i--) { while (upper.length >= 2 && cr(upper[upper.length - 2], upper[upper.length - 1], p[i]) <= 0) upper.pop(); upper.push(p[i]); }
+    lower.pop(); upper.pop();
+    return lower.concat(upper);
+  }
+
+  /* ---------- 건축 자재 색 ---------- */
+  var C = {
+    white: [245, 242, 235], ivory: [238, 232, 220], stone: [213, 207, 195], stoneDark: [188, 182, 170],
+    wood: [180, 136, 96], woodDark: [136, 98, 66], deck: [194, 153, 112], gold: [190, 152, 78],
+    glass: [132, 184, 222], frame: [44, 60, 78], roofSlate: [72, 88, 108], roofFlat: [222, 215, 201],
+    parapet: [238, 233, 222], concrete: [204, 200, 191], trunk: [112, 86, 62], tank: [198, 210, 220],
+    rail: [188, 206, 218]
+  };
+
+  function buildScene(st, M) {
+    var faces = [], trees = [], shadowPts = [];
+    var styleKey = st.style;
+
+    var quad = function (pts, col, o) { faces.push(Object.assign({ pts: pts, col: col }, o || {})); };
+    var pushShadow = function (x0, x1, y0, y1, z0, z1) {
+      shadowPts.push([x0, y0, z0], [x1, y0, z0], [x0, y1, z0], [x1, y1, z0], [x0, y0, z1], [x1, y0, z1], [x0, y1, z1], [x1, y1, z1]);
+    };
+    var box = function (x0, x1, y0, y1, z0, z1, col, o) {
+      o = o || {};
+      faces.push({ pts: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], col: col });
+      faces.push({ pts: [[x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1]], col: col });
+      faces.push({ pts: [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]], col: col });
+      faces.push({ pts: [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], col: col });
+      if (!o.noTop) faces.push({ pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], col: o.topCol || col });
+      if (o.bottom) faces.push({ pts: [[x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0]], col: col });
+      if (o.shadow) pushShadow(x0, x1, y0, y1, z0, z1);
+    };
+
+    function winS(cx, w, zA, zB, y, glassCol) {
+      var fr = 0.1;
+      faces.push({ pts: [[cx - w / 2 - fr, y - 0.02, zA - fr], [cx + w / 2 + fr, y - 0.02, zA - fr], [cx + w / 2 + fr, y - 0.02, zB + fr], [cx - w / 2 - fr, y - 0.02, zB + fr]], col: C.frame });
+      faces.push({ pts: [[cx - w / 2, y - 0.05, zA], [cx + w / 2, y - 0.05, zA], [cx + w / 2, y - 0.05, zB], [cx - w / 2, y - 0.05, zB]], col: glassCol || C.glass, glass: true });
+    }
+    function winSide(side, cy, w, zA, zB, x) {
+      var fr = 0.1;
+      if (side === 'e') {
+        faces.push({ pts: [[x + 0.02, cy - w / 2 - fr, zA - fr], [x + 0.02, cy + w / 2 + fr, zA - fr], [x + 0.02, cy + w / 2 + fr, zB + fr], [x + 0.02, cy - w / 2 - fr, zB + fr]], col: C.frame });
+        faces.push({ pts: [[x + 0.05, cy - w / 2, zA], [x + 0.05, cy + w / 2, zA], [x + 0.05, cy + w / 2, zB], [x + 0.05, cy - w / 2, zB]], col: C.glass, glass: true });
+      } else {
+        faces.push({ pts: [[x - 0.02, cy + w / 2 + fr, zA - fr], [x - 0.02, cy - w / 2 - fr, zA - fr], [x - 0.02, cy - w / 2 - fr, zB + fr], [x - 0.02, cy + w / 2 + fr, zB + fr]], col: C.frame });
+        faces.push({ pts: [[x - 0.05, cy + w / 2, zA], [x - 0.05, cy - w / 2, zA], [x - 0.05, cy - w / 2, zB], [x - 0.05, cy + w / 2, zB]], col: C.glass, glass: true });
+      }
+    }
+    function door(cx, w, zA, zB, y) {
+      faces.push({ pts: [[cx - w / 2 - 0.1, y - 0.02, zA - 0.04], [cx + w / 2 + 0.1, y - 0.02, zA - 0.04], [cx + w / 2 + 0.1, y - 0.02, zB + 0.12], [cx - w / 2 - 0.1, y - 0.02, zB + 0.12]], col: C.frame });
+      faces.push({ pts: [[cx - w / 2, y - 0.05, zA], [cx + w / 2, y - 0.05, zA], [cx + w / 2, y - 0.05, zB], [cx - w / 2, y - 0.05, zB]], col: C.woodDark });
+    }
+    function storefront(xL, xR, zA, zB, y, step) {
+      faces.push({ pts: [[xL - 0.09, y - 0.02, zA - 0.09], [xR + 0.09, y - 0.02, zA - 0.09], [xR + 0.09, y - 0.02, zB + 0.09], [xL - 0.09, y - 0.02, zB + 0.09]], col: C.frame });
+      faces.push({ pts: [[xL, y - 0.05, zA], [xR, y - 0.05, zA], [xR, y - 0.05, zB], [xL, y - 0.05, zB]], col: C.glass, glass: true });
+      var n = Math.max(1, Math.round((xR - xL) / (step || 1.9)));
+      for (var i = 1; i < n; i++) {
+        var mx = xL + (xR - xL) * i / n;
+        faces.push({ pts: [[mx - 0.05, y - 0.07, zA], [mx + 0.05, y - 0.07, zA], [mx + 0.05, y - 0.07, zB], [mx - 0.05, y - 0.07, zB]], col: C.frame });
+      }
+      var tz = zA + (zB - zA) * 0.72;
+      faces.push({ pts: [[xL, y - 0.07, tz - 0.04], [xR, y - 0.07, tz - 0.04], [xR, y - 0.07, tz + 0.04], [xL, y - 0.07, tz + 0.04]], col: C.frame });
+    }
+
+    var ys = M.ys;
+    for (var bi = 0; bi < M.blocks.length; bi++) {
+      var b = M.blocks[bi];
+      for (var si = 0; si < b.segs.length; si++) {
+        var seg = b.segs[si];
+        var isG = seg.i === 0;
+        var wallCol = C.white;
+        if (styleKey === 'mixed' && isG) wallCol = C.stone;
+        if (styleKey === 'neigh' && isG) wallCol = C.stone;
+        if (styleKey === 'multi') wallCol = (seg.i % 2 === 1) ? C.white : C.ivory;
+        var zA = seg.z0, zB = seg.z1, fh = zB - zA;
+        var wW = seg.x1 - seg.x0;
+
+        /* ---- 껍데기 ---- */
+        if (styleKey === 'neigh' && isG) {
+          var inset = Math.min(2.6, seg.depth * 0.45);
+          var yRec = ys + inset;
+          box(seg.x0, seg.x1, yRec, seg.yn, zA, zB, wallCol, { shadow: true, topCol: C.roofFlat });
+          var nCols = Math.max(2, Math.round(wW / 4.5) + 1);
+          for (var k = 0; k < nCols; k++) {
+            var cxk = seg.x0 + 0.3 + (wW - 0.6) * (nCols === 1 ? 0.5 : k / (nCols - 1));
+            box(cxk - 0.2, cxk + 0.2, ys + 0.15, ys + 0.55, 0, zB, C.concrete, { shadow: true });
+          }
+          storefront(seg.x0 + 0.5, seg.x1 - 0.5, zA + 0.28, zB - 0.65, yRec, 2.0);
+        } else {
+          box(seg.x0, seg.x1, ys, seg.yn, zA, zB, wallCol, { shadow: true, topCol: C.roofFlat });
+          if (isG) box(seg.x0 - 0.05, seg.x1 + 0.05, ys - 0.05, seg.yn, 0, 0.32, C.stone, {});
+        }
+        if (seg.z0 > 0.01) {
+          box(seg.x0 - 0.05, seg.x1 + 0.05, ys - 0.05, seg.yn, seg.z0 - 0.07, seg.z0 + 0.07,
+            (styleKey === 'mixed' && seg.i === 1) ? C.gold : C.concrete, {});
+        }
+
+        /* ---- 스타일별 입면 ---- */
+        if (styleKey === 'cafe') {
+          if (isG) {
+            storefront(seg.x0 + 0.55, seg.x1 - 0.55, zA + 0.36, zB - 0.58, ys, 1.8);
+            var axL = seg.x0 + 0.3, axR = seg.x1 - 0.3;
+            quad([[axL, ys - 1.25, zB - 0.74], [axR, ys - 1.25, zB - 0.74], [axR, ys, zB - 0.3], [axL, ys, zB - 0.3]], C.wood, { ds: true });
+            box(axL, axR, ys - 1.31, ys - 1.23, zB - 0.82, zB - 0.68, C.woodDark, {});
+          } else {
+            var nC = Math.max(1, Math.floor(wW / 2.8));
+            for (var c1 = 0; c1 < nC; c1++) {
+              var cx1 = seg.x0 + wW * (c1 + 0.5) / nC;
+              winS(cx1, Math.min(1.8, wW / nC * 0.6), zA + Math.min(1.0, fh * 0.3), zA + Math.min(1.0, fh * 0.3) + Math.min(1.6, fh * 0.48), ys);
+            }
+          }
+        } else if (styleKey === 'house') {
+          var sill = zA + Math.min(0.95, fh * 0.3), wh = Math.min(1.5, fh * 0.46);
+          if (isG) {
+            door((seg.x0 + seg.x1) / 2, 1.1, zA + 0.25, zA + 2.35, ys);
+            box((seg.x0 + seg.x1) / 2 - 1.3, (seg.x0 + seg.x1) / 2 + 1.3, ys - 1.2, ys, 0, 0.28, C.concrete, { shadow: true });
+            if (wW > 6) {
+              winS(seg.x0 + wW * 0.22, Math.min(1.7, wW * 0.2), sill, sill + wh, ys);
+              winS(seg.x1 - wW * 0.22, Math.min(1.7, wW * 0.2), sill, sill + wh, ys);
+            }
+          } else {
+            var nH = Math.max(1, Math.floor(wW / 3));
+            for (var c2 = 0; c2 < nH; c2++) winS(seg.x0 + wW * (c2 + 0.5) / nH, Math.min(1.9, wW / nH * 0.58), sill, sill + wh, ys);
+          }
+        } else if (styleKey === 'pension') {
+          if (isG) {
+            storefront(seg.x0 + 0.5, seg.x1 - 0.5, zA + 0.36, zB - 0.58, ys, 1.7);
+          } else {
+            box(seg.x0 + 0.25, seg.x1 - 0.25, ys - 1.25, ys, zA, zA + 0.18, C.deck, { shadow: true });
+            box(seg.x0 + 0.25, seg.x1 - 0.25, ys - 1.31, ys - 1.23, zA + 0.18, zA + 1.05, C.rail, { shadow: true });
+            var nP = Math.max(1, Math.floor(wW / 3.1));
+            for (var c3 = 0; c3 < nP; c3++) winS(seg.x0 + wW * (c3 + 0.5) / nP, Math.min(1.8, wW / nP * 0.58), zA + 1.05, zA + 1.05 + Math.min(1.6, fh * 0.52), ys);
+          }
+        } else if (styleKey === 'neigh' && !isG) {
+          var sillN = zA + Math.min(0.95, fh * 0.28), whN = Math.min(1.6, fh * 0.46);
+          var nN = Math.max(1, Math.floor(wW / 2.9));
+          for (var c4 = 0; c4 < nN; c4++) winS(seg.x0 + wW * (c4 + 0.5) / nN, Math.min(1.9, wW / nN * 0.58), sillN, sillN + whN, ys);
+          if (seg.i === 1) box(seg.x0 + 0.3, seg.x1 - 0.3, ys - 0.2, ys - 0.02, zA + 0.2, zA + 0.9, C.gold, {});
+        } else if (styleKey === 'multi') {
+          var sillM = zA + Math.min(0.85, fh * 0.26), whM = Math.min(1.45, fh * 0.44);
+          if (isG) {
+            var mcx = (seg.x0 + seg.x1) / 2;
+            door(mcx, 1.15, zA + 0.25, zA + 2.35, ys);
+            box(mcx - 1.5, mcx + 1.5, ys - 1.1, ys, zA + 2.6, zA + 2.85, C.concrete, {});
+            var nM = Math.max(1, Math.floor(wW / 3.4));
+            for (var c5 = 0; c5 < nM; c5++) {
+              var cx5 = seg.x0 + wW * (c5 + 0.5) / nM;
+              if (Math.abs(cx5 - mcx) < 1.9) continue;
+              winS(cx5, Math.min(1.5, wW / nM * 0.5), sillM, sillM + whM, ys);
+            }
+          } else {
+            var nB = Math.max(1, Math.floor(wW / 2.6));
+            for (var c6 = 0; c6 < nB; c6++) {
+              var cx6 = seg.x0 + wW * (c6 + 0.5) / nB;
+              var bwid = wW / nB - 0.35;
+              box(cx6 - bwid / 2, cx6 + bwid / 2, ys - 1.05, ys, zA, zA + 0.16, C.concrete, { shadow: true });
+              box(cx6 - bwid / 2, cx6 + bwid / 2, ys - 1.11, ys - 1.03, zA + 0.16, zA + 1.0, C.rail, {});
+              winS(cx6, Math.min(1.6, bwid * 0.72), zA + 0.78, zA + 0.78 + Math.min(1.55, fh * 0.5), ys);
+            }
+          }
+        } else if (styleKey === 'mixed') {
+          if (isG) {
+            storefront(seg.x0 + 0.55, seg.x1 - 0.55, zA + 0.36, zB - 0.95, ys, 2.0);
+            box(seg.x0 + 0.3, seg.x1 - 0.3, ys - 0.2, ys - 0.02, zB - 0.86, zB - 0.16, C.gold, {});
+            box(seg.x0 - 0.04, seg.x0 + 0.5, ys - 0.1, ys - 0.0, zA + 0.32, zB, C.stoneDark, {});
+            box(seg.x1 - 0.5, seg.x1 + 0.04, ys - 0.1, ys - 0.0, zA + 0.32, zB, C.stoneDark, {});
+          } else {
+            var nX = Math.max(1, Math.floor(wW / 2.9));
+            for (var c7 = 0; c7 < nX; c7++) {
+              var cx7 = seg.x0 + wW * (c7 + 0.5) / nX;
+              winS(cx7, Math.min(1.7, wW / nX * 0.55), zA + 0.95, zA + 0.95 + Math.min(1.55, fh * 0.5), ys);
+              if (seg.i <= 3 && wW / nX > 2.2) {
+                box(cx7 - wW / nX * 0.36, cx7 + wW / nX * 0.36, ys - 0.8, ys, zA, zA + 0.14, C.concrete, { shadow: true });
+                box(cx7 - wW / nX * 0.36, cx7 + wW / nX * 0.36, ys - 0.86, ys - 0.78, zA + 0.14, zA + 0.92, C.rail, {});
+              }
+            }
+          }
+        }
+
+        /* ---- 측면 창 ---- */
+        if (seg.depth >= 5) {
+          var nS = Math.max(1, Math.floor(seg.depth / 3.6));
+          for (var e = 0; e < nS; e++) {
+            var cyw = ys + seg.depth * (e + 0.5) / nS;
+            var ww = Math.min(1.3, seg.depth / nS * 0.45);
+            var sZ = zA + fh * 0.34, sH = Math.min(1.4, fh * 0.44);
+            winSide('e', cyw, ww, sZ, sZ + sH, seg.x1);
+            winSide('w', cyw, ww, sZ, sZ + sH, seg.x0);
+          }
+        }
+      } /* seg */
+
+      /* ---- 지붕 ---- */
+      var topSeg = b.segs[b.segs.length - 1];
+      if (topSeg) {
+        var zt = topSeg.z1, ty0 = ys, ty1 = topSeg.yn;
+        if (styleKey === 'house') {
+          var rh = M.roofH;
+          var rx0 = b.x0 - 0.4, rx1 = b.x1 + 0.4, ry0 = ty0 - 0.4, ry1 = ty1 + 0.4;
+          var rym = (ry0 + ry1) / 2;
+          quad([[rx0, ry1, zt], [rx0, ry0, zt], [rx0, rym, zt + rh]], C.ivory, {});
+          quad([[rx1, ry0, zt], [rx1, ry1, zt], [rx1, rym, zt + rh]], C.ivory, {});
+          quad([[rx0, ry0, zt], [rx1, ry0, zt], [rx1, rym, zt + rh], [rx0, rym, zt + rh]], C.roofSlate, {});
+          quad([[rx1, ry1, zt], [rx0, ry1, zt], [rx0, rym, zt + rh], [rx1, rym, zt + rh]], C.roofSlate, {});
+          box(rx0, rx1, rym - 0.12, rym + 0.12, zt + rh - 0.1, zt + rh + 0.1, C.frame, {});
+          pushShadow(rx0, rx1, ry0, ry1, zt, zt + rh * 0.65);
+          if (b.w > 4) {
+            var chx = b.x0 + b.w * 0.72;
+            box(chx - 0.35, chx + 0.35, rym + 0.35, rym + 0.95, zt + rh * 0.5, zt + rh + 0.75, C.stone, { shadow: true });
+          }
+        } else if (styleKey === 'cafe') {
+          box(b.x0 - 0.22, b.x1 + 0.22, ty0 - 0.22, ty1 + 0.22, zt, zt + M.roofH, C.wood, { topCol: C.roofFlat, shadow: true });
+        } else {
+          var ph = M.roofH;
+          box(b.x0 - 0.07, b.x1 + 0.07, ty0 - 0.07, ty0 + 0.2, zt, zt + ph, C.parapet, { shadow: true });
+          box(b.x0 - 0.07, b.x1 + 0.07, ty1 - 0.2, ty1 + 0.07, zt, zt + ph, C.parapet, { shadow: true });
+          box(b.x0 - 0.07, b.x0 + 0.2, ty0 - 0.07, ty1 + 0.07, zt, zt + ph, C.parapet, { shadow: true });
+          box(b.x1 - 0.2, b.x1 + 0.07, ty0 - 0.07, ty1 + 0.07, zt, zt + ph, C.parapet, { shadow: true });
+          if (styleKey === 'multi') {
+            box(b.x0 + b.w * 0.18, b.x0 + b.w * 0.18 + 1.5, ty1 - 2.2, ty1 - 0.7, zt, zt + 1.5, C.tank, { shadow: true });
+          } else if (styleKey === 'mixed') {
+            box(b.x0 + b.w * 0.62, b.x0 + b.w * 0.62 + 2.2, ty1 - 2.8, ty1 - 0.6, zt, zt + 1.9, C.parapet, { shadow: true });
+          } else if (styleKey === 'neigh') {
+            box(b.x0 + b.w * 0.15, b.x0 + b.w * 0.15 + 2.6, ty1 - 3.0, ty1 - 0.9, zt, zt + 1.7, C.parapet, { shadow: true });
+          } else if (styleKey === 'pension') {
+            box(b.x0 + 0.4, b.x0 + 0.4 + 1.2, ty1 - 2.0, ty1 - 0.8, zt, zt + 1.1, C.tank, { shadow: true });
+          }
+        }
+      }
+    } /* block */
+
+    /* ---- 카페·펜션 전면 데크 ---- */
+    if ((styleKey === 'cafe' || styleKey === 'pension') && M.segs.length) {
+      var s0 = M.segs[0];
+      var parkTop = 0.35;
+      if (M.parking.n > 0) parkTop = (M.parking.y1 - (-M.D / 2)) + 0.35;
+      var deckDepth = Math.min(3.1, M.frontYard - parkTop - 0.35);
+      var deckX0 = Math.max(s0.x0 + 0.35, M.parking.n > 0 ? M.parking.x1 + 0.45 : s0.x0 + 0.35);
+      var deckX1 = bLastRightX(M) - 0.35;
+      if (deckDepth >= 1.7 && deckX1 - deckX0 >= 2.4) {
+        box(deckX0, deckX1, ys - deckDepth, ys, 0, 0.22, C.deck, { shadow: true });
+        if (styleKey === 'cafe') {
+          var nT = Math.min(3, Math.floor((deckX1 - deckX0) / 2.1));
+          for (var ti = 0; ti < nT; ti++) {
+            var tcx = deckX0 + (deckX1 - deckX0) * (ti + 0.5) / nT;
+            var tcy = ys - deckDepth * 0.5;
+            box(tcx - 0.4, tcx + 0.4, tcy - 0.4, tcy + 0.4, 0.22, 0.94, C.woodDark, {});
+          }
+        }
+        box(deckX0, deckX1, ys - deckDepth - 0.06, ys - deckDepth + 0.02, 0.22, 0.95, C.rail, {});
+      }
+    }
+
+    /* ---- 나무 ---- */
+    var W = M.W, D = M.D;
+    var insideBldg = function (x, y) {
+      for (var bb = 0; bb < M.blocks.length; bb++) {
+        var blk = M.blocks[bb];
+        if (!blk.segs.length) continue;
+        var maxY = 0;
+        blk.segs.forEach(function (s) { if (s.yn > maxY) maxY = s.yn; });
+        if (x > blk.x0 - 1.4 && x < blk.x1 + 1.4 && y > ys - 1.5 && y < maxY + 1.0) return true;
+      }
+      return false;
+    };
+    var lawnStyle = (styleKey === 'cafe' || styleKey === 'house' || styleKey === 'pension');
+    /* 가로수 (인도) — 모든 스타일 공통 */
+    var street = lawnStyle
+      ? [[-W * 0.3, -D / 2 - 0.8, 1.12], [W * 0.32, -D / 2 - 0.8, 1.02]]
+      : [[W / 2 + 3.4, -D / 2 - 0.8, 1.12], [-W / 2 - 3.4, -D / 2 - 0.8, 1.05]];
+    street.forEach(function (s) { trees.push({ x: s[0], y: s[1], r: s[2] }); });
+    var cand = lawnStyle ? [
+      [-W / 2 + 1.5, ys - 1.5], [W / 2 - 1.5, ys - 1.7],
+      [-W / 2 + 1.5, D / 2 - 1.6], [W / 2 - 1.5, D / 2 - 1.7],
+      [0, D / 2 - 1.3], [-W / 2 + 1.4, 0.5], [W / 2 - 1.4, 0.5]
+    ] : [];
+    var want = trees.length + (lawnStyle ? 2 : 0);
+    for (var ci = 0; ci < cand.length && trees.length < want; ci++) {
+      var tx = cand[ci][0], ty = cand[ci][1];
+      if (lawnStyle) {
+        tx = clamp(tx, -W / 2 + 1.1, W / 2 - 1.1);
+        ty = clamp(ty, -D / 2 + 1.0, D / 2 - 1.0);
+        if (insideBldg(tx, ty)) continue;
+        if (M.parking.n > 0 && tx > M.parking.x0 - 1.0 && tx < M.parking.x1 + 1.0 && ty < M.parking.y1 + 0.8) continue;
+      }
+      trees.push({ x: tx, y: ty, r: 1.0 + 0.18 * (ci % 2) });
+    }
+
+    return { faces: faces, trees: trees, shadowPts: shadowPts };
+  }
+
+  function bLastRightX(M) { return M.blocks[M.blocks.length - 1].x1; }
+
+  /* ---------- 렌더링 ---------- */
+  function renderScene(ctx, w, h, st, M, cam, opts) {
+    opts = opts || {};
+    var sun = sunVector(st.time);
+    var V = makeView(cam, M, w, h);
+    var proj = V.project;
+
+    var bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#E4EEF9'); bg.addColorStop(0.55, '#F4F8FC'); bg.addColorStop(1, '#FAF8F3');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+    function polyPath(pts3) {
+      var out = [], i;
+      for (i = 0; i < pts3.length; i++) { var q = proj(pts3[i]); if (!q.vis) return null; out.push(q); }
+      ctx.beginPath();
+      ctx.moveTo(out[0].x, out[0].y);
+      for (i = 1; i < out.length; i++) ctx.lineTo(out[i].x, out[i].y);
+      ctx.closePath();
+      return out;
+    }
+    function fill3(pts3, fill, stroke, lw, dash) {
+      if (!polyPath(pts3)) return;
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.stroke(); if (dash) ctx.setLineDash([]); }
+    }
+    function rect3(x0, x1, y0, y1, col, stroke, lw) {
+      fill3([[x0, y0, 0.012], [x1, y0, 0.012], [x1, y1, 0.012], [x0, y1, 0.012]], col, stroke, lw);
+    }
+
+    var W = M.W, D = M.D, rw = st.roadW, ys = M.ys;
+    var E = Math.max(W / 2 + 18, 26);
+
+    /* 땅 · 도로 · 인도 · 대지 */
+    rect3(-E, E, -D / 2 - 1.6 - rw - 3, D / 2 + 15, '#EDF0E8');
+    rect3(-E, E, -D / 2 - 1.6 - rw, -D / 2 - 1.6, '#A9B1BA', 'rgba(15,35,61,.20)', 1);
+    var cyR = -D / 2 - 1.6 - rw / 2;
+    for (var dx = -E + 2; dx < E - 3; dx += 4.4) rect3(dx, dx + 2.2, cyR - 0.11, cyR + 0.11, '#F3F2ED');
+    rect3(-E, E, -D / 2 - 1.6, -D / 2, '#DBD7CC', 'rgba(15,35,61,.14)', 1);
+
+    var lawn = (st.style === 'cafe' || st.style === 'house' || st.style === 'pension');
+    rect3(-W / 2, W / 2, -D / 2, D / 2, lawn ? '#D8E5CF' : '#E9E4D9', 'rgba(47,111,94,.9)', 2);
+
+    var bl0 = M.blocks[0], blN = M.blocks[M.blocks.length - 1];
+    if (lawn) {
+      var px = (M.x0 + M.x1) / 2;
+      if (M.segs.length) {
+        rect3(px - 1.1, px + 1.1, -D / 2, ys, '#E7E2D6');
+        for (var py = -D / 2 + 0.8; py < ys - 0.5; py += 1.7) rect3(px - 0.8, px + 0.8, py, py + 0.85, '#D3CDBF');
+      }
+    } else if (M.segs.length) {
+      rect3(Math.max(-W / 2 + 0.3, bl0.x0 - 1.4), Math.min(W / 2 - 0.3, blN.x1 + 1.4), -D / 2, ys, '#E4DFD3');
+    }
+
+    /* 주차 구획 */
+    if (st.optParking && M.parking.n > 0) {
+      var pk = M.parking;
+      rect3(pk.x0, pk.x1, pk.y0 - 0.05, pk.y1 + 0.12, '#C4C7C9');
+      for (var b2 = 0; b2 <= pk.n; b2++) {
+        var lx = pk.x0 + b2 * pk.bayW;
+        fill3([[lx - 0.06, pk.y0, 0.02], [lx + 0.06, pk.y0, 0.02], [lx + 0.06, pk.y1, 0.02], [lx - 0.06, pk.y1, 0.02]], '#F5F3ED');
+      }
+      fill3([[pk.x0, pk.y1 - 0.06, 0.02], [pk.x1, pk.y1 - 0.06, 0.02], [pk.x1, pk.y1 + 0.06, 0.02], [pk.x0, pk.y1 + 0.06, 0.02]], '#F5F3ED');
+    }
+
+    var scene = buildScene(st, M);
+
+    /* 그림자 */
+    if (sun[2] > 0.03) {
+      var sp2 = scene.shadowPts.map(function (p) {
+        var k = p[2] / sun[2];
+        return [p[0] - sun[0] * k, p[1] - sun[1] * k];
+      });
+      var hull = convexHull(sp2);
+      if (hull.length >= 3) {
+        if (polyPath(hull.map(function (p) { return [p[0], p[1], 0.03]; }))) { ctx.fillStyle = 'rgba(15,35,61,0.17)'; ctx.fill(); }
+      }
+      scene.trees.forEach(function (t) {
+        var k = (t.r * 4.1 * 0.62) / sun[2];
+        var cx = t.x - sun[0] * k, cy = t.y - sun[1] * k, rr = t.r * 1.15;
+        var pts = [];
+        for (var a = 0; a < 12; a++) { var an = a / 12 * Math.PI * 2; pts.push([cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 0.032]); }
+        if (polyPath(pts)) { ctx.fillStyle = 'rgba(15,35,61,0.12)'; ctx.fill(); }
+      });
+    }
+
+    /* 3D 면 수집 */
+    var items = [];
+    function pushFace(pts, col, kind, glass, ds) {
+      var n = [0, 0, 0], i;
+      for (i = 0; i < pts.length; i++) {
+        var a = pts[i], b = pts[(i + 1) % pts.length];
+        n[0] += (a[1] - b[1]) * (a[2] + b[2]);
+        n[1] += (a[2] - b[2]) * (a[0] + b[0]);
+        n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+      }
+      n = norm(n);
+      var cx = 0, cy = 0, cz = 0;
+      for (i = 0; i < pts.length; i++) { cx += pts[i][0]; cy += pts[i][1]; cz += pts[i][2]; }
+      cx /= pts.length; cy /= pts.length; cz /= pts.length;
+      var toCam = [V.camPos[0] - cx, V.camPos[1] - cy, V.camPos[2] - cz];
+      var facing = dot(n, toCam) > 0;
+      if (kind === 'wire') { facing = true; }
+      else if (!facing) { if (ds) { n = [-n[0], -n[1], -n[2]]; facing = true; } else return; }
+      var sp = [], dsum = 0;
+      for (i = 0; i < pts.length; i++) {
+        var q = proj(pts[i]);
+        if (!q.vis) return;
+        sp.push(q); dsum += q.z;
+      }
+      var depth = dsum / pts.length;
+      var fill;
+      if (kind === 'wire') { fill = 'rgba(15,35,61,0.045)'; }
+      else {
+        var nd = Math.max(0, n[0] * sun[0] + n[1] * sun[1] + n[2] * sun[2]);
+        var shade = 0.58 + 0.44 * nd + 0.07 * (n[2] * 0.5 + 0.5);
+        if (glass) shade = Math.min(1.2, shade + 0.14);
+        fill = 'rgb(' + Math.round(Math.min(255, col[0] * shade)) + ',' + Math.round(Math.min(255, col[1] * shade)) + ',' + Math.round(Math.min(255, col[2] * shade)) + ')';
+      }
+      items.push({ kind: 'poly', sp: sp, fill: fill, glass: !!glass, wire: kind === 'wire', depth: depth });
+    }
+
+    for (var f = 0; f < scene.faces.length; f++) {
+      var fc = scene.faces[f];
+      pushFace(fc.pts, fc.col, fc.kind || '', fc.glass, fc.ds);
+    }
+
+    /* 법정 최대 볼륨 와이어 */
+    if (st.optLegal) {
+      var L = M.legal;
+      var lx0 = L.x0, lx1 = L.x1, ly0 = L.ys, ly1 = L.ys + L.bd, lz = L.H;
+      var wf = [
+        [[lx0, ly0, 0], [lx1, ly0, 0], [lx1, ly0, lz], [lx0, ly0, lz]],
+        [[lx1, ly1, 0], [lx0, ly1, 0], [lx0, ly1, lz], [lx1, ly1, lz]],
+        [[lx0, ly1, 0], [lx0, ly0, 0], [lx0, ly0, lz], [lx0, ly1, lz]],
+        [[lx1, ly0, 0], [lx1, ly1, 0], [lx1, ly1, lz], [lx1, ly0, lz]],
+        [[lx0, ly0, lz], [lx1, ly0, lz], [lx1, ly1, lz], [lx0, ly1, lz]]
+      ];
+      for (var wi = 0; wi < wf.length; wi++) pushFace(wf[wi], [15, 35, 61], 'wire', false, true);
+    }
+
+    /* 나무 아이템 */
+    for (var ti2 = 0; ti2 < scene.trees.length; ti2++) {
+      var t = scene.trees[ti2];
+      var bq = proj([t.x, t.y, 0]);
+      if (!bq.vis) continue;
+      items.push({ kind: 'tree', x: t.x, y: t.y, r: t.r, depth: bq.z });
+    }
+
+    items.sort(function (a, b) { return b.depth - a.depth; });
+
+    function drawTree(it) {
+      var base = proj([it.x, it.y, 0]);
+      if (!base.vis) return;
+      var s = base.s;
+      var Ht = it.r * 4.1;
+      var top = proj([it.x, it.y, Ht]);
+      ctx.strokeStyle = 'rgb(112,86,62)';
+      ctx.lineWidth = Math.max(1.4, 0.2 * s);
+      ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y); ctx.stroke();
+      var mid = proj([it.x, it.y, Ht * 0.64]);
+      var rr = it.r * 1.1 * s;
+      var circle = function (x, y, rad, col) {
+        ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, rad), 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+      };
+      circle(mid.x - rr * 0.32, mid.y + rr * 0.28, rr * 0.85, 'rgb(60,116,84)');
+      circle(mid.x + rr * 0.38, mid.y + rr * 0.16, rr * 0.78, 'rgb(78,138,99)');
+      circle(mid.x, mid.y - rr * 0.26, rr * 0.82, 'rgb(104,162,116)');
+    }
+
+    /* 그리기 */
+    ctx.lineJoin = 'round';
+    for (var it2 = 0; it2 < items.length; it2++) {
+      var it = items[it2];
+      if (it.kind === 'tree') { drawTree(it); continue; }
+      ctx.beginPath();
+      ctx.moveTo(it.sp[0].x, it.sp[0].y);
+      for (var k2 = 1; k2 < it.sp.length; k2++) ctx.lineTo(it.sp[k2].x, it.sp[k2].y);
+      ctx.closePath();
+      ctx.fillStyle = it.fill;
+      ctx.fill();
+      if (it.wire) {
+        ctx.setLineDash([Math.max(4, w * 0.007), Math.max(3, w * 0.005)]);
+        ctx.strokeStyle = 'rgba(15,35,61,0.62)';
+        ctx.lineWidth = Math.max(1, w * 0.0016);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        ctx.strokeStyle = it.glass ? 'rgba(255,255,255,0.4)' : 'rgba(15,35,61,0.14)';
+        ctx.lineWidth = Math.max(0.5, w * 0.0007);
+        ctx.stroke();
+      }
+    }
+
+    /* 태양 위치 표시 */
+    if (!opts.thumb) {
+      var sPos = proj([V.target[0] + sun[0] * V.R * 1.25, V.target[1] + sun[1] * V.R * 1.25, V.target[2] + sun[2] * V.R * 1.25]);
+      if (sPos.vis && sPos.x > -40 && sPos.x < w + 40 && sPos.y > -40 && sPos.y < h + 40) {
+        var sr = Math.max(14, Math.max(w, h) * 0.022);
+        var gg = ctx.createRadialGradient(sPos.x, sPos.y, 0, sPos.x, sPos.y, sr * 2.6);
+        gg.addColorStop(0, 'rgba(255,224,150,0.95)');
+        gg.addColorStop(0.35, 'rgba(255,214,120,0.45)');
+        gg.addColorStop(1, 'rgba(255,214,120,0)');
+        ctx.fillStyle = gg;
+        ctx.beginPath(); ctx.arc(sPos.x, sPos.y, sr * 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#F3CE7C';
+        ctx.beginPath(); ctx.arc(sPos.x, sPos.y, sr * 0.55, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    /* 나침반 (북쪽 +y) */
+    if (!opts.thumb) {
+      var c0 = proj([0, 0, 0]);
+      var c1 = proj([0, 6, 0]);
+      if (c0.vis && c1.vis) {
+        var ang = Math.atan2(c1.y - c0.y, c1.x - c0.x);
+        var cx0 = w < 560 ? 27 : w - 30, cy0 = h * 0.52, cr0 = Math.max(15, Math.min(w, h) * 0.032);
+        ctx.beginPath(); ctx.arc(cx0, cy0, cr0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.86)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(15,35,61,0.16)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.save();
+        ctx.translate(cx0, cy0); ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.moveTo(cr0 * 0.72, 0); ctx.lineTo(-cr0 * 0.36, -cr0 * 0.44); ctx.lineTo(-cr0 * 0.14, 0); ctx.lineTo(-cr0 * 0.36, cr0 * 0.44);
+        ctx.closePath();
+        ctx.fillStyle = '#B8934A'; ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = '#0F233D';
+        ctx.font = '700 ' + Math.max(9, cr0 * 0.62) + 'px system-ui,sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('N', cx0 + Math.cos(ang) * cr0 * 1.38, cy0 + Math.sin(ang) * cr0 * 1.38);
+      }
+    }
+
+    /* 내보내기 워터마크 */
+    if (opts.export) {
+      var bandH = Math.max(46, h * 0.06);
+      var gb = ctx.createLinearGradient(0, h - bandH, 0, h);
+      gb.addColorStop(0, 'rgba(15,35,61,0)'); gb.addColorStop(1, 'rgba(15,35,61,0.62)');
+      ctx.fillStyle = gb; ctx.fillRect(0, h - bandH, w, bandH);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'left';
+      ctx.font = '700 ' + Math.round(h * 0.026) + 'px system-ui,sans-serif';
+      ctx.fillText('필지스튜디오3D · 가설계 참고용', w * 0.025, h - h * 0.018);
+      ctx.textAlign = 'right';
+      ctx.font = '600 ' + Math.round(h * 0.022) + 'px system-ui,sans-serif';
+      ctx.fillText(STYLES[st.style].name + ' · ' + ZONE_MAP[st.zone].name + ' · ' + dateKo(), w * 0.975, h - h * 0.018);
+    }
+  }
+
+
+  /* =====================================================================
+     UI 연결 · 이벤트 · 시나리오 · 내보내기 · PWA
+     ===================================================================== */
+  var rafId = 0;
+  var toastTimer = null;
+
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+
+  function requestDraw() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(function () { rafId = 0; drawMain(); });
+  }
+
+  function drawMain() {
+    var cv = $('scene');
+    if (!cv) return;
+    var rect = cv.getBoundingClientRect();
+    var w = Math.max(60, Math.round(rect.width)), h = Math.max(60, Math.round(rect.height));
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!Mcur) Mcur = computeMetrics(state);
+    renderScene(ctx, w, h, state, Mcur, state.cam, { dpr: dpr });
+  }
+
+  function refresh() {
+    Mcur = computeMetrics(state);
+    updateUI(Mcur);
+    requestDraw();
+    persist();
+  }
+
+  function syncControls() {
+    var z = ZONE_MAP[state.zone], S = STYLES[state.style];
+    $('zoneSelect').value = state.zone;
+    $('zoneInfo').textContent = '법정 상한 — 건폐율 ' + z.bcr + '% 이하 · 용적률 ' + z.farMin + '~' + z.farMax + '% (시행령 제84·85조)';
+    $('ordBcrR').min = 5; $('ordBcrR').max = z.bcr; $('ordBcrR').value = state.ordBcr;
+    $('ordFarR').min = z.farMin; $('ordFarR').max = z.farMax; $('ordFarR').value = state.ordFar;
+    $('ordBcr').value = state.ordBcr; $('ordFar').value = state.ordFar;
+    $('areaM2').value = Math.round(state.area);
+    $('areaPyeong').value = (Math.round(state.area / PY * 10) / 10).toFixed(1);
+    $('ratio').value = state.ratio;
+    $('ratioOut').textContent = state.ratio.toFixed(2) + ' : 1';
+    $('roadW').value = state.roadW; $('roadOut').textContent = state.roadW + 'm';
+    $('setback').value = state.setback; $('setbackOut').textContent = one(state.setback) + 'm';
+    var btns = document.querySelectorAll('#styleGrid .style-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-style') === state.style ? 'true' : 'false');
+    var pb = $('planBcr'); pb.max = z.bcr; pb.value = state.planBcr;
+    $('planBcrOut').textContent = state.planBcr + '%';
+    $('floors').value = state.floors; $('floorsOut').textContent = state.floors + '층';
+    $('floorH').value = state.floorH; $('floorHOut').textContent = state.floorH.toFixed(1) + 'm';
+    $('optLegal').checked = !!state.optLegal;
+    $('optSunLaw').checked = !!state.optSunLaw;
+    $('optParking').checked = !!state.optParking;
+    $('sunTime').value = state.time;
+    $('sunOut').textContent = hhmm(state.time);
+    $('costPerPyeong').value = state.costRate;
+  }
+
+  function hhmm(t) {
+    var h = Math.floor(t), m = Math.round((t - h) * 60);
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  function updateUI(M) {
+    var st = state;
+    $('badgeStyle').textContent = M.style.name;
+    $('badgeHeight').textContent = M.builtFloors ? '높이 ' + one(M.height) + 'm · ' + M.builtFloors + '층' : '배치 불가';
+
+    $('kpiGfa').textContent = num(M.gfa) + '㎡';
+    $('kpiGfaP').textContent = one(M.gfa / PY) + '평';
+    $('kpiBldg').textContent = num(M.footArea) + '㎡';
+    $('kpiBldgP').textContent = one(M.footArea / PY) + '평';
+    $('kpiHeight').textContent = one(M.height) + 'm';
+    $('kpiFloorsTxt').textContent = M.builtFloors + '층' + (M.stoppedFloors ? ' (계획 ' + st.floors + '층 중)' : '');
+    $('kpiPark').textContent = M.parkCount + '대';
+
+    var rb = M.bcrActual / st.ordBcr, rf = M.farActual / st.ordFar;
+    $('gBcrTxt').textContent = one(M.bcrActual) + '% / ' + st.ordBcr + '%';
+    $('gFarTxt').textContent = one(M.farActual) + '% / ' + st.ordFar + '%';
+    setBar($('gBcrBarWrap'), $('gBcrBar'), rb);
+    setBar($('gFarBarWrap'), $('gFarBar'), rf);
+    var gs = $('gStatus');
+    gs.className = 'status ' + M.status;
+    gs.textContent = M.statusTxt;
+
+    $('warnList').innerHTML = M.warns.map(function (w) { return '<div class="warn-item ' + w.level + '">' + esc(w.text) + '</div>'; }).join('');
+
+    $('fZone').textContent = M.zone.name;
+    $('fLegal').textContent = '건폐 ' + M.zone.bcr + '% · 용적 ' + M.zone.farMin + '~' + M.zone.farMax + '%';
+    $('fOrd').textContent = '건폐 ' + st.ordBcr + '% · 용적 ' + st.ordFar + '%';
+    $('fDims').textContent = one(M.W) + 'm × ' + one(M.D) + 'm';
+    $('fArea').textContent = num(M.A) + '㎡ (' + one(M.A / PY) + '평)';
+    $('fRoad').textContent = st.roadW + 'm';
+    $('fFloors').textContent = floorAreaText(M);
+    $('fSunLaw').textContent = M.sunLawActive
+      ? (M.clippedFloors ? '적용 — ' + M.clippedFloors + '개 층 북측 후퇴' : '적용 — 제한 없음')
+      : (st.optSunLaw ? '해당 없음 (전용·일반주거만)' : '해제 (미반영)');
+    $('fHeight').textContent = one(M.height) + 'm (' + M.builtFloors + '층 × ' + st.floorH + 'm + 지붕)';
+
+    $('dimsHint').textContent = '대지 ' + one(M.W) + 'm × ' + one(M.D) + 'm · 전면 마당 ' + one(M.frontYard) + 'm · 건물 최대 폭 ' + one(M.availW) + 'm · 깊이 ' + one(M.availD) + 'm';
+
+    $('costTotal').textContent = fmtMoney(M.cost);
+  }
+
+  function setBar(wrap, bar, ratio) {
+    var pct = isFinite(ratio) ? clamp(ratio * 100, 0, 100) : 0;
+    bar.style.width = pct + '%';
+    wrap.className = 'bar' + (ratio > 1.0005 ? ' over' : (ratio > 0.9 ? ' warn' : ''));
+  }
+
+  /* ---------- 상태 변경 도우미 ---------- */
+  function setZone(id) {
+    if (!ZONE_MAP[id]) return;
+    var z = ZONE_MAP[id];
+    state.zone = id;
+    state.ordBcr = z.bcr; state.ordFar = z.farMax;
+    state.planBcr = clamp(Math.min(state.planBcr, z.bcr), 10, z.bcr);
+    syncControls(); refresh();
+  }
+  function setStyle(key) {
+    if (!STYLES[key]) return;
+    var S = STYLES[key];
+    state.style = key;
+    state.costRate = S.cost;
+    state.floors = S.defFloors;
+    state.floorH = S.defFloorH;
+    syncControls(); refresh();
+  }
+  function autoFloors() {
+    var probe = clone(state);
+    var best = 1;
+    for (var n = 1; n <= 20; n++) {
+      probe.floors = n;
+      var M = computeMetrics(probe);
+      if (M.gfa <= 0) break;
+      var lastArea = M.floorAreas[M.floorAreas.length - 1] || 0;
+      if (M.farActual <= state.ordFar + 0.01 && lastArea >= M.footArea * 0.5) best = n; else break;
+    }
+    if (best < 1) best = 1;
+    state.floors = best;
+    syncControls(); refresh();
+    toast('용적률 한도(' + state.ordFar + '%)에 맞춰 ' + best + '층으로 맞췄습니다.');
+  }
+
+  /* ---------- 시나리오 A/B/C ---------- */
+  function scnThumb(sn, canvas) {
+    var st2 = sn.state;
+    var M2 = computeMetrics(st2);
+    var w = 480, h = 300;
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    renderScene(ctx, w, h, st2, M2, { yaw: -42, pitch: 28, zoom: 1.0 }, { dpr: 1, thumb: true });
+  }
+
+  function renderScenarios() {
+    ['A', 'B', 'C'].forEach(function (slot) {
+      var card = document.querySelector('.scn-card[data-slot="' + slot + '"]');
+      if (!card) return;
+      var body = card.querySelector('.scn-body');
+      var canvas = card.querySelector('canvas');
+      var sn = snaps[slot];
+      if (!sn) {
+        card.classList.add('empty');
+        body.innerHTML = '<div class="scn-empty-txt">아직 저장된 안이 없습니다.<br>위의 <b>현재 안 → ' + slot + ' 저장</b> 버튼을 누르면<br>이 칸에 3D 미리보기와 요약이 담깁니다.</div>';
+        var c = canvas.getContext('2d');
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+      card.classList.remove('empty');
+      var M2 = computeMetrics(sn.state);
+      body.innerHTML =
+        '<h3>' + esc(sn.name) + '</h3>' +
+        '<div class="scn-sub">' + esc(sn.when) + ' 저장</div>' +
+        '<div class="scn-metrics">' +
+        '<div><span>연면적</span><b>' + num(M2.gfa) + '㎡</b></div>' +
+        '<div><span>건폐율</span><b>' + one(M2.bcrActual) + '%</b></div>' +
+        '<div><span>용적률</span><b>' + one(M2.farActual) + '%</b></div>' +
+        '<div><span>층수</span><b>' + M2.builtFloors + '층</b></div>' +
+        '<div><span>높이</span><b>' + one(M2.height) + 'm</b></div>' +
+        '<div><span>공사비</span><b>' + fmtMoney(M2.cost) + '</b></div>' +
+        '</div>' +
+        '<div class="scn-btns"><button class="btn btn-soft btn-sm" type="button" data-load="' + slot + '">불러오기</button>' +
+        '<button class="btn btn-soft btn-sm" type="button" data-del="' + slot + '">지우기</button></div>';
+      try { scnThumb(sn, canvas); } catch (e) { /* 미리보기 실패해도 요약은 유지 */ }
+    });
+  }
+
+  function saveScenario(slot) {
+    var S = STYLES[state.style], Z = ZONE_MAP[state.zone];
+    snaps[slot] = {
+      state: clone(state),
+      name: S.name + ' · ' + Z.name.replace('지역', '') + ' ' + num(state.area) + '㎡',
+      when: dateKo()
+    };
+    persist();
+    renderScenarios();
+    toast('시나리오 ' + slot + '에 저장했습니다.');
+  }
+
+  /* ---------- 내보내기 ---------- */
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function snapshotCanvas(w, h, forReport) {
+    var M = computeMetrics(state);
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    var cam = { yaw: state.cam.yaw, pitch: state.cam.pitch, zoom: state.cam.zoom * (forReport ? 1.16 : 1.14) };
+    renderScene(ctx, w, h, state, M, cam, { dpr: 1, export: true });
+    return cv;
+  }
+
+  function exportPng() {
+    var cv = snapshotCanvas(1600, 1000, false);
+    cv.toBlob(function (blob) {
+      if (blob) { downloadBlob(blob, '필지스튜디오3D_조감도_' + dateStamp() + '.png'); toast('3D 조감도 PNG(1600×1000)를 저장했습니다.'); }
+      else toast('이미지 생성에 실패했습니다. 다시 시도해 주세요.');
+    }, 'image/png');
+  }
+
+  function buildReportHtml(M, img) {
+    var st = state;
+    var rows = [
+      ['건축 스타일', M.style.name + ' (' + M.style.tag + ')'],
+      ['용도지역', M.zone.name],
+      ['법정 상한 (시행령 제84·85조)', '건폐율 ' + M.zone.bcr + '% · 용적률 ' + M.zone.farMin + '~' + M.zone.farMax + '%'],
+      ['적용 조례값 (입력)', '건폐율 ' + st.ordBcr + '% · 용적률 ' + st.ordFar + '%'],
+      ['대지면적', num(M.A) + '㎡ (' + one(M.A / PY) + '평)'],
+      ['대지 가로 × 세로', one(M.W) + 'm × ' + one(M.D) + 'm'],
+      ['도로 접면 폭', st.roadW + 'm'],
+      ['인접대지 이격거리', one(st.setback) + 'm'],
+      ['계획 층수 / 층고', M.builtFloors + '층 / ' + st.floorH + 'm'],
+      ['예상 최고 높이', one(M.height) + 'm'],
+      ['건축면적 · 건폐율', num(M.footArea) + '㎡ (' + one(M.footArea / PY) + '평) → ' + one(M.bcrActual) + '% / 한도 ' + st.ordBcr + '%'],
+      ['연면적 · 용적률', num(M.gfa) + '㎡ (' + one(M.gfa / PY) + '평) → ' + one(M.farActual) + '% / 한도 ' + st.ordFar + '%'],
+      ['층별 면적', floorAreaText(M)],
+      ['권장 주차', '약 ' + M.parkCount + '대 (개략 참고치)'],
+      ['예상 공사비', fmtMoney(M.cost) + ' (평당 ' + st.costRate + '만원 기준 · 참고 추정치)'],
+      ['정북 일조권 사선', M.sunLawActive ? '적용 (건축법 제61조, 2026.11.12 시행)' : '미적용'],
+      ['작성일', dateKo()]
+    ];
+    var trs = rows.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    var warns = M.warns.length ? '<h2>확인 사항</h2><ul class="warns">' + M.warns.map(function (w) { return '<li class="' + w.level + '">' + esc(w.text) + '</li>'; }).join('') + '</ul>' : '';
+    return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<title>필지스튜디오3D 가설계 요약 리포트</title><style>' +
+      '@page{size:A4;margin:14mm}' +
+      '*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#17212E;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:11pt;line-height:1.55}' +
+      '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:14mm 13mm 12mm;box-shadow:0 10px 40px -20px rgba(15,35,61,.3)}' +
+      '.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F233D;padding-bottom:8px;margin-bottom:12px}' +
+      '.top h1{margin:0;font-size:17pt;color:#0F233D;letter-spacing:-.02em}.top h1 span{color:#B8934A}' +
+      '.top .sub{font-size:8.5pt;color:#5F6B7A;letter-spacing:.06em}' +
+      '.hero{width:100%;height:auto;border-radius:8px;border:1px solid #E4E0D6;display:block;margin-bottom:12px}' +
+      'h2{font-size:11pt;color:#0F233D;margin:14px 0 6px;padding-left:8px;border-left:4px solid #B8934A;letter-spacing:-.01em}' +
+      'table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #E4E0D6;padding:5px 8px;text-align:left;vertical-align:top}th{width:34%;background:#F8F7F4;color:#5F6B7A;font-weight:700}' +
+      '.warns{margin:0;padding-left:16px;font-size:9.5pt}.warns li{margin-bottom:3px}.warns li.over{color:#8A2F1F}.warns li.warn{color:#7A520F}.warns li.info{color:#1C3A5C}' +
+      '.notice{margin-top:14px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}' +
+      '.foot{margin-top:12px;padding-top:8px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}' +
+      '@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}' +
+      '</style></head><body><div class="sheet">' +
+      '<div class="top"><div><h1>필지스튜디오<span>3D</span> 가설계 요약 리포트</h1><div class="sub">PILJI STUDIO 3D · 고객 상담용 요약</div></div><div class="sub">' + esc(dateKo()) + '</div></div>' +
+      (img ? '<img class="hero" src="' + img + '" alt="3D 가설계 조감도">' : '') +
+      '<h2>건축 개요</h2><table>' + trs + '</table>' + warns +
+      '<div class="notice"><b>가설계 참고 도구 안내 —</b> 본 리포트는 상담·기획·규모 검토용 3D 가설계 참고 자료이며, 실제 건축 인허가·시공용 도면(구조·설비·정밀 일조권·지구단위계획·지자체 세부 조례)은 반드시 건축사사무소 검토 및 건축사 날인이 필요합니다. 적용 법규·조례·토지 정보는 국가법령정보센터와 토지이음(eum.go.kr)에서 다시 확인하세요.</div>' +
+      '<div class="foot"><span>법령 기준: 국토계획법 시행령 제84·85조, 건축법 제61조(2026.11.12 시행) · 1평 = 3.305785㎡</span><span>인쇄: 브라우저 Ctrl+P → 용지 A4</span></div>' +
+      '</div></body></html>';
+  }
+
+  function exportReport() {
+    var M = computeMetrics(state);
+    var cv = snapshotCanvas(1000, 640, true);
+    var img = '';
+    try { img = cv.toDataURL('image/jpeg', 0.84); } catch (e) { img = ''; }
+    var html = buildReportHtml(M, img);
+    downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), '필지스튜디오3D_가설계요약_' + dateStamp() + '.html');
+    toast('A4 가설계 요약 리포트(.html)를 저장했습니다.');
+  }
+
+  function copySummary() {
+    var M = computeMetrics(state);
+    var text = buildSummaryText(M);
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    try { ta.focus(); ta.select(); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) { toast('텍스트 요약을 복사했습니다. 문자·메신저에 붙여넣으세요.'); return; }
+    var box = $('copyFallback');
+    if (!box) {
+      box = document.createElement('textarea');
+      box.id = 'copyFallback';
+      box.style.width = '100%'; box.style.minHeight = '170px'; box.style.marginTop = '10px';
+      box.style.border = '1px solid var(--line2)'; box.style.borderRadius = '10px'; box.style.padding = '10px';
+      box.style.fontSize = '12px'; box.style.lineHeight = '1.6';
+      var card = document.getElementById('btnCopy').parentNode;
+      card.appendChild(box);
+    }
+    box.value = text; box.style.display = 'block'; box.focus(); box.select();
+    toast('복사가 제한되어 텍스트 상자를 열었습니다. 선택된 내용을 복사해 주세요.');
+  }
+
+  /* ---------- 모달·토스트·탭 ---------- */
+  function openInstall() { $('installModal').classList.add('on'); }
+  function closeInstall() { $('installModal').classList.remove('on'); }
+
+  function setTab(name) {
+    var tabs = document.querySelectorAll('#tabbar .tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', tabs[i].getAttribute('data-tabbtn') === name ? 'true' : 'false');
+    var els = document.querySelectorAll('[data-tab]');
+    for (var j = 0; j < els.length; j++) els[j].classList.toggle('tab-on', els[j].getAttribute('data-tab') === name);
+    if (name === 'compare') setTimeout(renderScenarios, 0);
+    requestDraw();
+  }
+
+  function clearPresetActive() {
+    var b = document.querySelectorAll('.view-presets .vp');
+    for (var i = 0; i < b.length; i++) b[i].classList.remove('active');
+  }
+
+  /* ---------- 이벤트 바인딩 ---------- */
+  function bindEvents() {
+    $('zoneSelect').addEventListener('change', function () { setZone(this.value); });
+    $('ordBcrR').addEventListener('input', function () { state.ordBcr = clamp(parseInt(this.value, 10) || 1, 5, ZONE_MAP[state.zone].bcr); syncControls(); refresh(); });
+    $('ordFarR').addEventListener('input', function () { state.ordFar = clamp(parseInt(this.value, 10) || 50, ZONE_MAP[state.zone].farMin, ZONE_MAP[state.zone].farMax); syncControls(); refresh(); });
+    $('ordBcr').addEventListener('change', function () { state.ordBcr = clamp(Math.round(+this.value) || 1, 5, ZONE_MAP[state.zone].bcr); syncControls(); refresh(); });
+    $('ordFar').addEventListener('change', function () { state.ordFar = clamp(Math.round(+this.value) || 50, ZONE_MAP[state.zone].farMin, ZONE_MAP[state.zone].farMax); syncControls(); refresh(); });
+
+    $('areaM2').addEventListener('change', function () { state.area = clamp(Math.round(+this.value) || 400, 60, 50000); syncControls(); refresh(); });
+    $('areaPyeong').addEventListener('change', function () { var p = +this.value; if (isFinite(p) && p > 0) state.area = clamp(Math.round(p * PY), 60, 50000); syncControls(); refresh(); });
+    $('ratio').addEventListener('input', function () { state.ratio = +this.value; syncControls(); refresh(); });
+    $('roadW').addEventListener('input', function () { state.roadW = parseInt(this.value, 10); syncControls(); refresh(); });
+    $('setback').addEventListener('input', function () { state.setback = +this.value; syncControls(); refresh(); });
+
+    $('styleGrid').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.style-btn') : null;
+      if (b) setStyle(b.getAttribute('data-style'));
+    });
+
+    $('planBcr').addEventListener('input', function () { state.planBcr = clamp(parseInt(this.value, 10), 10, ZONE_MAP[state.zone].bcr); syncControls(); refresh(); });
+    $('floors').addEventListener('input', function () { state.floors = parseInt(this.value, 10); syncControls(); refresh(); });
+    $('floorH').addEventListener('input', function () { state.floorH = +this.value; syncControls(); refresh(); });
+    $('btnAutoFloors').addEventListener('click', autoFloors);
+
+    $('optLegal').addEventListener('change', function () { state.optLegal = this.checked; refresh(); });
+    $('optSunLaw').addEventListener('change', function () { state.optSunLaw = this.checked; refresh(); });
+    $('optParking').addEventListener('change', function () { state.optParking = this.checked; refresh(); });
+
+    $('sunTime').addEventListener('input', function () { state.time = +this.value; $('sunOut').textContent = hhmm(state.time); requestDraw(); persist(); });
+
+    $('costPerPyeong').addEventListener('change', function () { state.costRate = clamp(Math.round(+this.value) || 600, 100, 3000); syncControls(); refresh(); });
+
+    $('btnResetAll').addEventListener('click', function () {
+      var d = defaultState();
+      state = d;
+      clearPresetActive();
+      var sw = document.querySelector('.view-presets .vp[data-view="sw"]'); if (sw) sw.classList.add('active');
+      syncControls(); refresh();
+      toast('기본값으로 되돌렸습니다.');
+    });
+
+    /* 시점 프리셋 */
+    document.querySelector('.view-presets').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.vp') : null;
+      if (!b) return;
+      var v = VIEWS[b.getAttribute('data-view')];
+      state.cam.yaw = v.yaw; state.cam.pitch = v.pitch; state.cam.zoom = v.zoom;
+      clearPresetActive(); b.classList.add('active');
+      requestDraw(); persist();
+    });
+    $('btnZoomIn').addEventListener('click', function () { state.cam.zoom = clamp(state.cam.zoom * 1.18, 0.55, 2.8); requestDraw(); });
+    $('btnZoomOut').addEventListener('click', function () { state.cam.zoom = clamp(state.cam.zoom / 1.18, 0.55, 2.8); requestDraw(); });
+    $('btnReset').addEventListener('click', function () {
+      state.cam.yaw = VIEWS.sw.yaw; state.cam.pitch = VIEWS.sw.pitch; state.cam.zoom = VIEWS.sw.zoom;
+      clearPresetActive();
+      var sw = document.querySelector('.view-presets .vp[data-view="sw"]'); if (sw) sw.classList.add('active');
+      requestDraw(); persist();
+    });
+
+    /* 시나리오 */
+    document.querySelectorAll('[data-save]').forEach(function (b) {
+      b.addEventListener('click', function () { saveScenario(b.getAttribute('data-save')); });
+    });
+    $('scnGrid').addEventListener('click', function (e) {
+      var t = e.target;
+      var load = t.closest ? t.closest('[data-load]') : null;
+      var del = t.closest ? t.closest('[data-del]') : null;
+      if (load) {
+        var slot = load.getAttribute('data-load');
+        if (snaps[slot]) {
+          state = clone(snaps[slot].state);
+          if (!state.cam) state.cam = { yaw: VIEWS.sw.yaw, pitch: VIEWS.sw.pitch, zoom: VIEWS.sw.zoom };
+          syncControls(); refresh(); renderScenarios();
+          toast('시나리오 ' + slot + '을(를) 불러왔습니다.');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else if (del) {
+        var s2 = del.getAttribute('data-del');
+        snaps[s2] = null; persist(); renderScenarios(); toast('시나리오 ' + s2 + '을(를) 지웠습니다.');
+      }
+    });
+
+    /* 내보내기 */
+    $('btnPng').addEventListener('click', exportPng);
+    $('btnReport').addEventListener('click', exportReport);
+    $('btnCopy').addEventListener('click', copySummary);
+
+    /* 설치 안내 */
+    $('btnInstall').addEventListener('click', openInstall);
+    $('btnInstall2').addEventListener('click', openInstall);
+    $('btnModalClose').addEventListener('click', closeInstall);
+    $('installModal').addEventListener('click', function (e) { if (e.target === this) closeInstall(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeInstall(); });
+
+    /* 모바일 탭 */
+    $('tabbar').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.tab') : null;
+      if (b) setTab(b.getAttribute('data-tabbtn'));
+    });
+
+    bindCanvas();
+  }
+
+  function pointerDist(map) {
+    var arr = [];
+    map.forEach(function (p) { arr.push(p); });
+    if (arr.length < 2) return 0;
+    return Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+  }
+
+  function bindCanvas() {
+    var cv = $('scene');
+    var pointers = new Map();
+    var lastX = 0, lastY = 0, pinchDist = 0, dragging = false;
+
+    cv.addEventListener('pointerdown', function (e) {
+      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) { dragging = true; lastX = e.clientX; lastY = e.clientY; clearPresetActive(); }
+      else if (pointers.size === 2) { dragging = false; pinchDist = pointerDist(pointers); }
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) {
+        var d = pointerDist(pointers);
+        if (pinchDist > 0 && d > 0) { state.cam.zoom = clamp(state.cam.zoom * d / pinchDist, 0.55, 2.8); pinchDist = d; requestDraw(); }
+        return;
+      }
+      if (!dragging) return;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      state.cam.yaw = state.cam.yaw - dx * 0.42;
+      state.cam.pitch = clamp(state.cam.pitch + dy * 0.28, 3, 88);
+      requestDraw();
+    });
+    function up(e) {
+      pointers.delete(e.pointerId);
+      if (pointers.size === 0) { dragging = false; persist(); }
+      else if (pointers.size === 1) { var p = pointers.values().next().value; lastX = p.x; lastY = p.y; dragging = true; }
+      pinchDist = 0;
+    }
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      state.cam.zoom = clamp(state.cam.zoom * Math.exp(-e.deltaY * 0.0012), 0.55, 2.8);
+      requestDraw(); persist();
+    }, { passive: false });
+
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { requestDraw(); });
+      ro.observe($('viewer'));
+    }
+    window.addEventListener('resize', requestDraw);
+  }
+
+  /* ---------- PWA ---------- */
+  function initPWA() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { /* 로컬 파일 등록 불가 환경은 무시 */ });
+      });
+    }
+  }
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    restore();
+    buildZoneSelect();
+    buildStyleGrid();
+    buildZoneLawGrid();
+    buildMarketGrid();
+    bindEvents();
+    syncControls();
+    Mcur = computeMetrics(state);
+    updateUI(Mcur);
+    setTab('design');
+    renderScenarios();
+    initPWA();
+    requestDraw();
+    /* 첫 프레임 이후 폰트·레이아웃 반영을 위해 한 번 더 */
+    setTimeout(requestDraw, 120);
+  }
+
+  /* 진단용(읽기 전용) 훅 */
+  window.__pilji3d = {
+    state: function () { return state; },
+    metrics: function () { return Mcur; },
+    view: function () { return makeView(state.cam, computeMetrics(state), 800, 600); },
+    compute: computeMetrics,
+    buildScene: buildScene
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+})();
+
+</script>
+</body>
+</html>
