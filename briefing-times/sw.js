@@ -1,7 +1,7 @@
 /* 브리핑타임즈 (Briefing Times) — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'briefing-times-shell-v1';
+var CACHE_NAME = 'briefing-times-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',
