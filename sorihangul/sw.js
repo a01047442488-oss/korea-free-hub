@@ -1,8 +1,8 @@
-/* 소리한글 (SoriHangul) — 오프라인 셸 캐시 서비스워커 (sorihangul-shell-v1)
+/* 소리한글 (SoriHangul) — 오프라인 셸 캐시 서비스워커 (sorihangul-shell-v2)
    외부 요청 없음: 같은 출처의 앱 셸 파일만 캐시합니다. */
 'use strict';
 
-var CACHE_NAME = 'sorihangul-shell-v1';
+var CACHE_NAME = 'sorihangul-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',

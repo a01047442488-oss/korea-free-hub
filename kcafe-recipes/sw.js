@@ -1,7 +1,7 @@
 /* K-Bite Guide (K-카페·편의점 꿀조합) — lightweight offline shell service worker */
 'use strict';
 
-var CACHE_NAME = 'kbiteguide-shell-v1';
+var CACHE_NAME = 'kbiteguide-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',

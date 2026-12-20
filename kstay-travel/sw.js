@@ -1,7 +1,7 @@
 /* K-Stay Travel — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'kstaytravel-shell-v1';
+var CACHE_NAME = 'kstaytravel-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',

@@ -1,7 +1,7 @@
-/* K-Name Studio — 오프라인 셸 캐시 서비스워커 (knamestudio-shell-v1) */
+/* K-Name Studio — 오프라인 셸 캐시 서비스워커 (knamestudio-shell-v2) */
 'use strict';
 
-var CACHE_NAME = 'knamestudio-shell-v1';
+var CACHE_NAME = 'knamestudio-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',
