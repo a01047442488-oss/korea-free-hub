@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>필지가설계3D v4.0 — 공사비 10단계 견적기·견적서 감별기·토지이음 자동 인식 3D 가설계 스튜디오</title>
-<meta name="description" content="필지가설계3D v4.0 — 주소·지번, 건축 스타일 6종, 규모 계획 딱 3가지만 고르면 용도지역 21종 법정 건폐율·용적률과 9개 지자체 도시계획조례를 근거 조항·원문 링크와 함께 자동 반영해 3D 건축 매스(스타일 6종), 태양·그림자, 일조권 사선, A/B/C 비교, PNG·A4 리포트를 무료로 제공하고, 현재 연면적에 바로 적용되는 공사비 10단계 사양 견적기(참고 추정치·BOM CSV·HTML 견적 참고표)와 시공사 견적서 감별기(일식·누락 공종·과다/저가 신호등·확인 질문 리스트)를 더한 오프라인 PWA 웹앱. 토지이음 결과 텍스트 스마트 자동 인식 지원.">
+<title>필지가설계3D v5.0 — 건축사무소급 정밀 3D 도면·CAD 치수선·평면 배치도·공사비 10단계 견적기</title>
+<meta name="description" content="필지가설계3D v5.0 — 주소·지번, 건축 스타일 6종, 규모 계획 딱 3가지만 고르면 용도지역 21종 법정 건폐율·용적률과 9개 지자체 도시계획조례를 근거 조항·원문 링크와 함께 자동 반영해 건축 CG 감성의 정밀 3D 조감도(다층 창호·발코니·캐노피·옥상 설비·외장 패턴·시간대 하늘·노을 점등 창호·도로·보도·가로등·차량·조경수)를 보여 주고, CAD 치수선·평면 배치도·CAD 선도면·태양·그림자·일조권 사선·A/B/C 비교·PNG/A4 리포트·공사비 10단계 사양 견적기(참고 추정치·BOM CSV·HTML 견적 참고표)·시공사 견적서 감별기를 무료로 제공하는 오프라인 PWA 웹앱. 토지이음 결과 텍스트 스마트 자동 인식 지원.">
 <meta name="theme-color" content="#0F233D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -660,6 +660,21 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .ct-total>strong{font-size:22px}
 }
 
+/* ============ v5.0 · 정밀 도면 뷰어 · 치수선 토글 ============ */
+.v-left{display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none;min-width:0}
+.v-left .view-presets,.v-toolrow{pointer-events:auto}
+.v-toolrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vp-dim{display:inline-flex;align-items:center;gap:4px;border-color:rgba(184,147,74,.45);color:var(--navy)}
+.vp-dim.active{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:0 4px 12px -6px rgba(184,147,74,.75)}
+.vp-dim[aria-pressed="false"]{background:rgba(255,255,255,.82);color:var(--muted);border-color:rgba(15,35,61,.14);box-shadow:none}
+@media (max-width:1080px){
+  .viewer.plan-mode{height:62vh;max-height:560px}
+  .v-left{gap:5px}
+  .vp-dim{padding:4px 8px;font-size:10.5px}
+}
+@media (max-width:380px){
+  .vp-dim{padding:3px 6px;font-size:9.5px}
+}
 /* print */
 @media print{
   .topbar,.viewer,.tabbar,.panel,.sec.export,.sec.guide,.pgg-wrap{display:none!important}
@@ -673,7 +688,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0F233D"/><circle cx="36.5" cy="11.5" r="5" fill="#E2C276"/><path d="M9 31.5 20 26l10 5.5v9L20 46 9 40.5z" fill="#2F6F5E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M30 31.5 20 26v14.5l10-5.5z" fill="#2C547E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M20 21l10 5.5L20 32l-10-5.5z" fill="#D4B06B" transform="translate(0,-5) scale(.92) translate(2 2)"/></svg>
     <div class="brand-txt">
       <h1>필지가설계<span>3D</span></h1>
-      <p>PILJI STUDIO 3D v4.0 · 3D 가설계 · 공사비 10단계 견적 · 견적서 감별</p>
+      <p>PILJI STUDIO 3D v5.0 · 정밀 3D 도면 · CAD 치수선 · 평면 배치도 · 견적</p>
     </div>
   </div>
   <div class="top-actions">
@@ -684,11 +699,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 <!-- ===== 다모아0원 온보딩 안내 카드 (pgGuideBox · pgg-*) ===== -->
 <div class="pgg-wrap">
-<section id="pgGuideBox" class="pgg" data-pgg-folder="pilji-studio-3d" aria-label="필지가설계3D v4.0 처음 사용 안내">
+<section id="pgGuideBox" class="pgg" data-pgg-folder="pilji-studio-3d" aria-label="필지가설계3D v5.0 처음 사용 안내">
   <div class="pgg-head">
     <div class="pgg-head-txt">
-      <span class="pgg-kicker">처음 오셨나요? · 필지가설계3D v4.0 1분 안내</span>
-      <h2 class="pgg-title">주소·지번, 스타일, 규모 3가지만 고르면 3D 가설계 — 공사비 10단계 견적·견적서 감별까지</h2>
+      <span class="pgg-kicker">처음 오셨나요? · 필지가설계3D v5.0 1분 안내</span>
+      <h2 class="pgg-title">주소·지번, 스타일, 규모 3가지만 고르면 건축사무소급 정밀 3D 도면 — CAD 치수선·평면 배치도·견적까지</h2>
     </div>
     <button type="button" class="pgg-toggle" id="pgGuideToggle" aria-expanded="true" aria-controls="pgGuideBody">접기</button>
   </div>
@@ -696,7 +711,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="pgg-grid">
       <section class="pgg-block">
         <h3 class="pgg-h"><span class="pgg-chip">1</span>이 플랫폼은?</h3>
-        <p class="pgg-p">필지가설계3D v4.0은 <strong>3단계 간편 입력</strong>만으로 용도지역 21종의 법정 건폐율·용적률과 <strong>9개 지자체(서울·부산·대구·인천·제주·수원·성남·포항·경주) 도시계획조례</strong>를 자동 반영해 3D 가설계를 보여 주는 무료 웹 앱이에요. 주소·지번에 지자체 키워드를 넣으면 조례가 <strong>자동 적용</strong>되고, 토지이음 화면을 복사해 붙여넣으면 <strong>용도지역·대지면적을 스마트 자동 인식</strong>해요. 건축 스타일 6종 3D 매스, 태양·그림자, 정북 일조권 사선(2026.11.12 시행), 공사비 시뮬레이터, <strong>A/B/C안 한눈에 비교</strong>, 손님 브리핑용 3D PNG·A4 리포트까지 한 화면에서 쓰고, 모든 계산은 이 브라우저 안에서만 처리돼요. <strong>v4.0 신규:</strong> 현재 연면적·스타일에 바로 연동되는 <strong>공사비 10단계 사양 견적기</strong>(Lv.1 인허가 최소 충족~Lv.10 최고급 하이엔드, 공종별 사양·참고 단가·±12% 범위·VAT 토글·BOM CSV·HTML 견적 참고표)와 <strong>시공사 견적서 감별기</strong>(‘일식’ 뭉뚱그리기·누락 공종·과다/저가 신호등·업체에 보낼 확인 질문 리스트 복사)를 더했어요.</p>
+        <p class="pgg-p">필지가설계3D v5.0은 <strong>3단계 간편 입력</strong>만으로 용도지역 21종의 법정 건폐율·용적률과 <strong>9개 지자체(서울·부산·대구·인천·제주·수원·성남·포항·경주) 도시계획조례</strong>를 자동 반영해 3D 가설계를 보여 주는 무료 웹 앱이에요. 주소·지번에 지자체 키워드를 넣으면 조례가 <strong>자동 적용</strong>되고, 토지이음 화면을 복사해 붙여넣으면 <strong>용도지역·대지면적을 스마트 자동 인식</strong>해요. 건축 스타일 6종 3D 매스, 태양·그림자, 정북 일조권 사선(2026.11.12 시행), 공사비 시뮬레이터, <strong>A/B/C안 한눈에 비교</strong>, 손님 브리핑용 3D PNG·A4 리포트까지 한 화면에서 쓰고, 모든 계산은 이 브라우저 안에서만 처리돼요. <strong>v5.0 신규:</strong> 다층 창호·멀리언·반사광·커튼·창턱, 층간 슬래브 띠·옥상 파라펫·두겁·옥탑·HVAC·태양광·루프탑 데크·미니 풀, 입체 발코니·캐노피·양개 유리문·스트라이프 어닝·외장 줄눈 패턴까지 살린 <strong>건축 CG 감성 정밀 3D 외관</strong>(스타일 6종 개성화), 시간대별 하늘·노을 골든아워·저녁 점등 창호, 도로·연석·보도·횡단보도·가로등·주차 번호판·3D 차량·다층 조경수·생울타리, <strong>CAD 치수선 토글</strong>(대지 가로·세로·전면/측면 이격·건물 높이), 건축사사무소 스타일 <strong>평면 배치도</strong>(대지 경계·이격선 점선·지붕 해칭·계단실/출입구 화살표·주차 구획 번호·조경 해칭·방위표·스케일 바·요약 스탬프)와 <strong>CAD 선도면</strong>(외곽선·창호·치수선·층고 보조선)을 더했어요. <strong>v4.0 기능:</strong> 현재 연면적·스타일에 바로 연동되는 <strong>공사비 10단계 사양 견적기</strong>(Lv.1 인허가 최소 충족~Lv.10 최고급 하이엔드, 공종별 사양·참고 단가·±12% 범위·VAT 토글·BOM CSV·HTML 견적 참고표)와 <strong>시공사 견적서 감별기</strong>(‘일식’ 뭉뚱그리기·누락 공종·과다/저가 신호등·업체에 보낼 확인 질문 리스트 복사)를 더했어요.</p>
       </section>
       <section class="pgg-block">
         <h3 class="pgg-h"><span class="pgg-chip">2</span>따라 하기 (3단계)</h3>
@@ -705,7 +720,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
           <li><span class="pgg-num">2</span><span><strong>② 건축 스타일</strong> 6종(카페·단독주택·펜션·근린생활시설·다가구·상가주택) 중 하나를 탭하면 3D 건물 형태가 바로 바뀌어요.</span></li>
           <li><span class="pgg-num">3</span><span><strong>③ 규모 계획</strong>에서 <strong>목표 활용 타입</strong>(알짜 최대형·균형 임대형·쾌적 마당형)을 고르고 희망 층수·대지면적을 확인하세요. 3D 화면, 건폐율·용적률 게이지, 공사비가 실시간으로 갱신돼요.</span></li>
           <li><span class="pgg-num">4</span><span>용도지역 수동 변경·지자체 조례 선택·이격거리·일조권 같은 세부 값은 <strong>⚙️ 용도지역·조례·세부 설계 직접 조정</strong>을 펼쳐 언제든 바꿀 수 있고, 마음에 드는 안은 <strong>A/B/C 저장</strong>으로 나란히 비교한 뒤 <strong>내보내기</strong>에서 PNG·A4 리포트·텍스트 요약으로 받으세요.</span></li>
-          <li><span class="pgg-num">5</span><span><strong>💰 견적</strong>(PC는 아래 <strong>공사비 10단계 견적기·견적서 감별기</strong> 섹션)에서 지금 연면적 기준 <strong>Lv.1~Lv.10 사양별 참고 공사비</strong>를 확인하고 BOM CSV·HTML 견적 참고표를 받아 보세요. 시공사 견적서를 받았다면 텍스트를 붙여넣거나 12개 공종 금액을 입력해 <strong>[견적서 감별하기]</strong>를 누르면 일식·누락·과다/저가 신호등과 <strong>확인 질문 리스트</strong>가 만들어져요.</span></li>
+          <li><span class="pgg-num">5</span><span><strong>📐 도면</strong> 3D 뷰 위쪽 <strong>남서 조감·남동 조감·정면 입면·평면 배치도·CAD 선도면</strong> 버튼으로 시점과 도면 모드를 바꾸고, <strong>📐 치수선 표시</strong> 토글로 대지 가로·세로, 전면·측면 이격거리, 건물 높이 치수선을 켜고 끌 수 있어요. <strong>☀ 태양 시각</strong>을 08~18시로 움직이면 아침·낮·노을 하늘과 저녁 창문 불빛이 함께 바뀝니다.</span></li>
+          <li><span class="pgg-num">6</span><span><strong>💰 견적</strong>(PC는 아래 <strong>공사비 10단계 견적기·견적서 감별기</strong> 섹션)에서 지금 연면적 기준 <strong>Lv.1~Lv.10 사양별 참고 공사비</strong>를 확인하고 BOM CSV·HTML 견적 참고표를 받아 보세요. 시공사 견적서를 받았다면 텍스트를 붙여넣거나 12개 공종 금액을 입력해 <strong>[견적서 감별하기]</strong>를 누르면 일식·누락·과다/저가 신호등과 <strong>확인 질문 리스트</strong>가 만들어져요.</span></li>
         </ol>
       </section>
       <section class="pgg-block">
@@ -768,11 +784,17 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <section id="viewer" class="viewer" aria-label="인터랙티브 3D 가설계 뷰어">
     <canvas id="scene" aria-label="3D 건축 매스 캔버스 — 드래그하여 회전"></canvas>
     <div class="v-top">
-      <div class="view-presets" role="group" aria-label="시점 프리셋 4종">
-        <button class="vp active" type="button" data-view="sw">남서 조감</button>
-        <button class="vp" type="button" data-view="se">남동 조감</button>
-        <button class="vp" type="button" data-view="front">정면 입면</button>
-        <button class="vp" type="button" data-view="plan">평면 배치도</button>
+      <div class="v-left">
+        <div class="view-presets" role="group" aria-label="시점·도면 프리셋 5종">
+          <button class="vp active" type="button" data-view="sw">남서 조감</button>
+          <button class="vp" type="button" data-view="se">남동 조감</button>
+          <button class="vp" type="button" data-view="front">정면 입면</button>
+          <button class="vp" type="button" data-view="plan">평면 배치도</button>
+          <button class="vp" type="button" data-view="cad">CAD 선도면</button>
+        </div>
+        <div class="v-toolrow">
+          <button id="btnDim" class="vp vp-dim active" type="button" aria-pressed="true" title="CAD 치수선 표시 ON/OFF — 대지 가로·세로 · 이격거리 · 건물 높이">📐 치수선 표시</button>
+        </div>
       </div>
       <div class="v-badges">
         <span id="badgeStyle" class="vbadge gold">카페</span>
@@ -789,7 +811,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <input id="sunTime" type="range" min="8" max="18" step="0.25" value="13" aria-label="태양 시각 08시부터 18시">
       <output id="sunOut" for="sunTime">13:00</output>
     </div>
-    <div class="v-hint">드래그 회전 · 휠 확대</div>
+    <div class="v-hint">드래그 회전 · 휠 확대 · 평면/CAD 도면 모드</div>
   </section>
 
   <!-- ===================== CONTROLS ===================== -->
@@ -803,7 +825,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="quick-mode" id="quickMode" aria-label="3단계 간편 입력">
       <div class="qm-head">
         <span class="qm-kicker">3단계 간편 설계</span>
-        <span class="qm-badge">v4.0 · 95% 자동</span>
+        <span class="qm-badge">v5.0 · 95% 자동</span>
       </div>
 
       <!-- ① 주소·지번 -->
@@ -1222,6 +1244,17 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
           </ul>
         </div>
         <div class="g-card">
+          <h3>정밀 3D 도면·CAD 치수선·평면 배치도 (v5.0)</h3>
+          <ul>
+            <li><strong>건축 CG 감성 정밀 3D 외관</strong>: 다층 창호(짙은 프레임 + 수직·수평 멀리언 + 대각선 유리 반사광 + 실내 커튼 + 돌출 창턱 + 상부 음영), 층간 슬래브 띠(belt course), 옥상 파라펫·두겁(coping)·방수 슬래브 테두리, 옥탑·HVAC 실외기(팬 그릴)·태양광 패널·물탱크·루프탑 우드 데크·유리 난간·미니 풀, 입체 발코니(유리 난간·금속 핸드레일·깊은 음영), 출입구 캐노피·양개 유리문·계단, 외벽 재질 줄눈(수평·수직·우드 슬랫·징크·벽돌) 패턴을 스타일 6종(카페·단독주택·펜션·근린생활시설·다가구·상가주택)에 맞게 그립니다.</li>
+            <li><strong>시간대 하늘(08~18시)</strong>: 맑은 아침·선명한 낮·따뜻한 노을 골든아워 그라데이션과 지평선 언덕·구름, 16~18시 창문·상점 실내 점등과 가로등 불빛. 도로·연석·보도블록·점선 차선·횡단보도·가로등·볼라드·주차 구획 번호·3D 차량 자동 배치·다층 잎 클러스터 조경수·생울타리·낮은 담장까지 표현합니다.</li>
+            <li><strong>CAD 치수선 토글(기본 ON)</strong>: 3D·CAD 뷰에서 대지 가로·세로(m), 전면·측면 이격거리, 건물 총높이(m)·층수, 도로 폭을 반투명 라벨·틱 마크·연장선으로 표시합니다. <b>📐 치수선 표시</b> 버튼으로 켜고 끕니다.</li>
+            <li><strong>평면 배치도</strong>(건축사사무소 배치도 스타일): 대지 경계선(굵은 실선), 건축선/이격선(점선), 1층 외벽선·지붕 평면 해칭, 옥탑·설비·루프탑 풀, 코어(계단실)·출입구 화살표, 주차 구획 번호·차량, 조경 해칭·조경수 기호, 도로명·폭·횡단보도, 방위표, 그래픽 스케일 바(0~m), 건폐율·대지면적 요약 스탬프를 그립니다.</li>
+            <li><strong>CAD 선도면</strong>: 옅은 청사진 용지 위 외곽선·창호·치수선·층고 보조선(GL·1F·2F·R 레벨 마커)이 선명하게 강조되는 모던 트레이싱 도면 보기입니다.</li>
+            <li>1600×1000 <strong>PNG 저장</strong>에도 현재 도면 모드·치수선·시간대 하늘이 그대로 고화질 출력됩니다. 모든 도면은 상담·기획용 <b>가설계 참고도면</b>이며 실시설계·인허가 도면이 아닙니다.</li>
+          </ul>
+        </div>
+        <div class="g-card">
           <h3>공사비 10단계 견적기·견적서 감별기 (v4.0)</h3>
           <ul>
             <li><strong>공사비 10단계 사양 견적기</strong>: 현재 입력된 대지면적·연면적·건축 스타일을 그대로 받아 Lv.1(인허가 최소 충족)~Lv.10(최고급 하이엔드)까지 8개 공종(구조·골조 / 외장재 / 단열·창호 / 내장·바닥·천장 / 설비·냉난방 / 전기·조명 / 소방·인허가·감리 / 간접비·예비비)의 대표 사양과 참고 단가(원/㎡·만원/평), 예상 금액 ±12% 범위, VAT 별도/포함 합계, Lv.1·Lv.5·Lv.10 비교, BOM CSV·HTML 견적 참고표를 제공합니다.</li>
@@ -1256,7 +1289,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </section>
 
   <footer class="foot">
-    <b>필지가설계3D (Pilji Studio 3D)</b> v4.0 · 상담·기획용 3D 가설계·공사비 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
+    <b>필지가설계3D (Pilji Studio 3D)</b> v5.0 · 상담·기획용 정밀 3D 도면·CAD 치수선·공사비 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
     법령 기준: 국토계획법 시행령 제84·85조, 건축법 제61조(2026.11.12 시행) · 실제 인허가·시공은 건축사 검토가 필요합니다.
   </footer>
 </div>
@@ -1437,7 +1470,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     sw: { yaw: -42, pitch: 28, zoom: 1 },
     se: { yaw: 42, pitch: 28, zoom: 1 },
     front: { yaw: 0, pitch: 5, zoom: 1.08 },
-    plan: { yaw: 0, pitch: 87, zoom: 1.05 }
+    plan: { yaw: 0, pitch: 87, zoom: 1.05 },
+    cad: { yaw: -42, pitch: 26, zoom: 1.0 }
   };
 
   /* ---------- 시장 조사 데이터 (2026-12-20 공개 페이지 확인) ---------- */
@@ -1500,6 +1534,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       optLegal: true, optSunLaw: true, optParking: true,
       costRate: S.cost,
       costLevel: 5, costVat: false,
+      optDim: true, viewKey: 'sw',
       cam: { yaw: VIEWS.sw.yaw, pitch: VIEWS.sw.pitch, zoom: VIEWS.sw.zoom }
     };
   }
@@ -1554,6 +1589,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
         if (!d.cam) d.cam = { yaw: VIEWS.sw.yaw, pitch: VIEWS.sw.pitch, zoom: VIEWS.sw.zoom };
         d.costLevel = clamp(parseInt(d.costLevel, 10) || 5, 1, 10);
         d.costVat = !!d.costVat;
+        if (!VIEWS[d.viewKey]) d.viewKey = 'sw';
+        d.optDim = d.optDim !== false;
         state = d;
       }
       if (data.snaps) {
@@ -2212,7 +2249,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 
   /* =====================================================================
-     3D 엔진 — Canvas 2D 자체 렌더러 (외부 라이브러리·CDN 없음)
+     3D 엔진 v5.0 — Canvas 2D 자체 렌더러 (외부 라이브러리·CDN·외부 이미지 0건)
+     · 건축 CG 감성 외관 디테일(다층 창호·발코니·캐노피·옥상 설비·외장 패턴)
+     · 시간대(08~18시) 하늘·노을·점등 창호
+     · CAD 치수선 · 평면 배치도 · CAD 선도면
      ===================================================================== */
   function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
   function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
@@ -2235,7 +2275,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     var fov = 30 * Math.PI / 180;
     var focal = (h * 0.5) / Math.tan(fov / 2);
     var target = [0, -M.roadW * 0.04, Math.max(M.height * 0.35, M.span * 0.07)];
-    var baseR = M.span * 2.55;
+    var baseR = M.span * 2.2;
     var R = baseR / clamp(cam.zoom, 0.4, 4);
     var camPos = [
       target[0] + R * Math.cos(pitch) * Math.sin(yaw),
@@ -2269,383 +2309,1471 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     return lower.concat(upper);
   }
 
-  /* ---------- 건축 자재 색 ---------- */
+  /* ---------- v5.0 색 유틸 · 시간대 하늘 팔레트 ---------- */
+  function mixRgb(a, b, t) {
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  }
+  function rgbCss(c, a) {
+    return 'rgba(' + Math.round(clamp(c[0], 0, 255)) + ',' + Math.round(clamp(c[1], 0, 255)) + ',' + Math.round(clamp(c[2], 0, 255)) + ',' + (a == null ? 1 : a) + ')';
+  }
+  function hash01(n) {
+    var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  function skyInfo(hour) {
+    var day = { top: [138, 188, 238], mid: [205, 229, 250], low: [246, 244, 237] };
+    var morn = { top: [176, 211, 241], mid: [228, 241, 252], low: [255, 246, 230] };
+    var eve = { top: [106, 130, 180], mid: [236, 174, 122], low: [255, 226, 176] };
+    var e = clamp((hour - 15.2) / 2.8, 0, 1);
+    e = e * e * (3 - 2 * e);
+    var m = clamp((9.2 - hour) / 1.2, 0, 1);
+    var top = mixRgb(day.top, eve.top, e); top = mixRgb(top, morn.top, m);
+    var mid = mixRgb(day.mid, eve.mid, e); mid = mixRgb(mid, morn.mid, m);
+    var low = mixRgb(day.low, eve.low, e); low = mixRgb(low, morn.low, m);
+    var lit = clamp((hour - 15.6) / 2.1, 0, 1);       // 16시~18시 창호 점등
+    var eveAmt = clamp((hour - 15.4) / 2.6, 0, 1);
+    return {
+      top: top, mid: mid, low: low, eve: eveAmt, lit: lit,
+      hillA: mixRgb([172, 194, 210], [150, 140, 168], e),
+      hillB: mixRgb([200, 216, 228], [188, 168, 176], e),
+      cloud: mixRgb([255, 255, 255], [255, 208, 176], e),
+      sunCol: mixRgb([255, 228, 152], [255, 176, 104], e),
+      sunCore: mixRgb([255, 240, 196], [255, 214, 150], e),
+      tint: mixRgb([1, 1, 1], [1.07, 0.96, 0.86], e)
+    };
+  }
+
+  /* ---------- v5.0 건축 자재 색 팔레트 ---------- */
   var C = {
-    white: [245, 242, 235], ivory: [238, 232, 220], stone: [213, 207, 195], stoneDark: [188, 182, 170],
-    wood: [180, 136, 96], woodDark: [136, 98, 66], deck: [194, 153, 112], gold: [190, 152, 78],
-    glass: [132, 184, 222], frame: [44, 60, 78], roofSlate: [72, 88, 108], roofFlat: [222, 215, 201],
-    parapet: [238, 233, 222], concrete: [204, 200, 191], trunk: [112, 86, 62], tank: [198, 210, 220],
-    rail: [188, 206, 218]
+    white: [246, 243, 236], ivory: [240, 234, 222], cream: [244, 238, 226], stone: [214, 208, 196], stoneDark: [170, 165, 155],
+    brick: [172, 102, 82], brickDark: [140, 80, 64], wood: [180, 138, 96], woodDark: [126, 90, 60],
+    deck: [196, 156, 114], deckDark: [168, 130, 92], gold: [190, 152, 78], goldDark: [150, 116, 52],
+    navy: [24, 48, 78], navyLight: [46, 82, 120], frame: [54, 66, 80], frameDark: [38, 46, 56], bronze: [96, 78, 58],
+    roofSlate: [74, 86, 104], roofDark: [56, 68, 86], roofFlat: [212, 207, 196], membrane: [200, 198, 189],
+    parapet: [238, 234, 224], coping: [249, 247, 241], concrete: [206, 202, 193], concreteDark: [176, 172, 163],
+    glass: [150, 196, 230], trunk: [106, 80, 56], tank: [202, 212, 220], rail: [70, 82, 96], steel: [122, 132, 144],
+    black: [42, 46, 52], asphalt: [146, 155, 165], curb: [203, 205, 206], sidewalk: [226, 221, 210],
+    hedge: [76, 124, 84], hedgeLight: [118, 158, 110], hedgeDark: [56, 98, 66], lawn: [207, 224, 194],
+    paving: [232, 227, 215], water: [116, 186, 214], solar: [38, 62, 96], hvac: [214, 218, 222],
+    grass: [196, 216, 182], farLand: [230, 235, 226],
+    cars: [[201, 209, 216], [246, 246, 244], [52, 72, 98], [146, 156, 168], [112, 128, 148], [186, 78, 66], [236, 228, 212]]
   };
 
   function buildScene(st, M) {
-    var faces = [], trees = [], shadowPts = [];
     var styleKey = st.style;
+    var sky = skyInfo(st.time);
+    var litF = sky.lit;
+    var W = M.W, D = M.D, ys = M.ys, roadW = st.roadW;
+    var lawn = (styleKey === 'cafe' || styleKey === 'house' || styleKey === 'pension');
+    var faces = [], trees = [], flats = [], flatLines = [], flatStrokes = [], labels2d = [], shadowGroups = [], lamps = [];
+    var bldShadow = [];
 
-    var quad = function (pts, col, o) { faces.push(Object.assign({ pts: pts, col: col }, o || {})); };
-    var pushShadow = function (x0, x1, y0, y1, z0, z1) {
-      shadowPts.push([x0, y0, z0], [x1, y0, z0], [x0, y1, z0], [x1, y1, z0], [x0, y0, z1], [x1, y0, z1], [x0, y1, z1], [x1, y1, z1]);
-    };
-    var box = function (x0, x1, y0, y1, z0, z1, col, o) {
+    /* ---------------- 기본 프리미티브 ---------------- */
+    function addFace(pts, col, o) {
       o = o || {};
-      faces.push({ pts: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], col: col });
-      faces.push({ pts: [[x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1]], col: col });
-      faces.push({ pts: [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]], col: col });
-      faces.push({ pts: [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], col: col });
-      if (!o.noTop) faces.push({ pts: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], col: o.topCol || col });
-      if (o.bottom) faces.push({ pts: [[x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0]], col: col });
+      var f = { pts: pts, col: col, ds: !!o.ds, glass: !!o.glass, lit: !!o.lit, kind: o.kind || '', lines3: o.lines3 || null, noStroke: !!o.noStroke };
+      faces.push(f);
+      return f;
+    }
+    function quad(p1, p2, p3, p4, col, o) { return addFace([p1, p2, p3, p4], col, o); }
+    function pushShadow(x0, x1, y0, y1, z0, z1) {
+      bldShadow.push([x0, y0, z0], [x1, y0, z0], [x0, y1, z0], [x1, y1, z0], [x0, y0, z1], [x1, y0, z1], [x0, y1, z1], [x1, y1, z1]);
+    }
+    function box(x0, x1, y0, y1, z0, z1, col, o) {
+      o = o || {};
+      var f = {};
+      f.top = addFace([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], o.topCol || col, o.topO || {});
+      f.s = addFace([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], col, o);
+      f.n = addFace([[x1, y1, z0], [x0, y1, z0], [x0, y1, z1], [x1, y1, z1]], col, o);
+      f.w = addFace([[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]], col, o);
+      f.e = addFace([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], col, o);
+      if (o.bottom) f.b = addFace([[x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0]], col, o);
       if (o.shadow) pushShadow(x0, x1, y0, y1, z0, z1);
-    };
-
-    function winS(cx, w, zA, zB, y, glassCol) {
-      var fr = 0.1;
-      faces.push({ pts: [[cx - w / 2 - fr, y - 0.02, zA - fr], [cx + w / 2 + fr, y - 0.02, zA - fr], [cx + w / 2 + fr, y - 0.02, zB + fr], [cx - w / 2 - fr, y - 0.02, zB + fr]], col: C.frame });
-      faces.push({ pts: [[cx - w / 2, y - 0.05, zA], [cx + w / 2, y - 0.05, zA], [cx + w / 2, y - 0.05, zB], [cx - w / 2, y - 0.05, zB]], col: glassCol || C.glass, glass: true });
+      return f;
     }
-    function winSide(side, cy, w, zA, zB, x) {
-      var fr = 0.1;
-      if (side === 'e') {
-        faces.push({ pts: [[x + 0.02, cy - w / 2 - fr, zA - fr], [x + 0.02, cy + w / 2 + fr, zA - fr], [x + 0.02, cy + w / 2 + fr, zB + fr], [x + 0.02, cy - w / 2 - fr, zB + fr]], col: C.frame });
-        faces.push({ pts: [[x + 0.05, cy - w / 2, zA], [x + 0.05, cy + w / 2, zA], [x + 0.05, cy + w / 2, zB], [x + 0.05, cy - w / 2, zB]], col: C.glass, glass: true });
+    function mapP(side, plane, u, d, z) {
+      if (side === 'S') return [u, plane - d, z];
+      if (side === 'N') return [u, plane + d, z];
+      if (side === 'E') return [plane + d, u, z];
+      return [plane - d, u, z];
+    }
+    function faceQuad(side, plane, u0, u1, z0, z1, d, col, o) {
+      return addFace([mapP(side, plane, u0, d, z0), mapP(side, plane, u1, d, z0), mapP(side, plane, u1, d, z1), mapP(side, plane, u0, d, z1)], col, o);
+    }
+    function sideBox(side, plane, u0, u1, z0, z1, d0, d1, col, o) {
+      if (side === 'S') return box(u0, u1, plane - d1, plane - d0, z0, z1, col, o);
+      if (side === 'N') return box(u0, u1, plane + d0, plane + d1, z0, z1, col, o);
+      if (side === 'E') return box(plane + d0, plane + d1, u0, u1, z0, z1, col, o);
+      return box(plane - d1, plane - d0, u0, u1, z0, z1, col, o);
+    }
+
+    /* ---------------- 다층 입체 창호 ---------------- */
+    function addWindow(side, plane, c, w, a, b, o) {
+      o = o || {};
+      var dep = o.dep == null ? 0.05 : o.dep;
+      var frameCol = o.frameCol || C.frame;
+      var hw = w / 2;
+      var P = function (u, d, z) { return mapP(side, plane, c + u, d, z); };
+      // 외부 프레임(짙은 알루미늄/브론즈)
+      quad(P(-hw - 0.12, dep, a - 0.12), P(hw + 0.12, dep, a - 0.12), P(hw + 0.12, dep, b + 0.12), P(-hw - 0.12, dep, b + 0.12), frameCol, { ds: true, noStroke: true });
+      // 유리 + 시간대 점등
+      var isLit = false;
+      if (litF > 0.05 && !o.noLit) {
+        var seed = Math.abs(c * 13.7) + Math.abs(a * 7.31) + Math.abs(plane * 3.3) + side.charCodeAt(0) * 57.3 + (o.salt || 0);
+        isLit = hash01(seed) < (0.22 + 0.62 * litF);
+      }
+      var g = quad(P(-hw, dep + 0.015, a), P(hw, dep + 0.015, a), P(hw, dep + 0.015, b), P(-hw, dep + 0.015, b), o.glassCol || C.glass, { ds: true, glass: true, lit: isLit, noStroke: true });
+      // 대각선 유리 반사광
+      var gh = b - a, gl = [];
+      for (var ri = 0; ri < 2; ri++) {
+        var ux = -hw + w * (0.10 + 0.36 * ri);
+        gl.push({ a: P(ux, dep + 0.02, a), b: P(Math.min(hw, ux + gh * 0.55), dep + 0.02, b), col: 'rgba(255,255,255,0.22)', lw: 0.0052 });
+        gl.push({ a: P(ux + w * 0.07, dep + 0.02, a), b: P(Math.min(hw, ux + w * 0.07 + gh * 0.55), dep + 0.02, b), col: 'rgba(255,255,255,0.11)', lw: 0.0022 });
+      }
+      gl.push({ a: P(-hw, dep + 0.02, a + gh * 0.24), b: P(hw, dep + 0.02, a + gh * 0.24), col: 'rgba(255,255,255,0.10)', lw: 0.0024 });
+      g.lines3 = gl;
+      // 실내 커튼(은은한 좌우 커튼)
+      if (!o.noCurtain) {
+        var cw = w * 0.15;
+        var cCol = isLit ? [255, 244, 216, 0.44] : [252, 250, 244, 0.30];
+        quad(P(-hw, dep + 0.03, a), P(-hw + cw, dep + 0.03, a), P(-hw + cw, dep + 0.03, b), P(-hw, dep + 0.03, b), cCol, { ds: true, noStroke: true });
+        quad(P(hw - cw, dep + 0.03, a), P(hw, dep + 0.03, a), P(hw, dep + 0.03, b), P(hw - cw, dep + 0.03, b), cCol, { ds: true, noStroke: true });
+      }
+      // 수직·수평 멀리언
+      var mw = o.mw || 0.045;
+      var nV = o.mv == null ? (w >= 1.5 ? 1 : 0) : o.mv;
+      for (var vi = 1; vi <= nV; vi++) {
+        var mu = -hw + w * vi / (nV + 1);
+        quad(P(mu - mw / 2, dep + 0.045, a), P(mu + mw / 2, dep + 0.045, a), P(mu + mw / 2, dep + 0.045, b), P(mu - mw / 2, dep + 0.045, b), frameCol, { ds: true, noStroke: true });
+      }
+      if (o.mh !== 0 && gh > 0.95) {
+        var mz = a + gh * (o.mh || 0.68);
+        quad(P(-hw, dep + 0.045, mz - mw / 2), P(hw, dep + 0.045, mz - mw / 2), P(hw, dep + 0.045, mz + mw / 2), P(-hw, dep + 0.045, mz + mw / 2), frameCol, { ds: true, noStroke: true });
+      }
+      // 돌출 창턱
+      if (o.sill !== false) {
+        sideBox(side, plane, c - hw - 0.22, c + hw + 0.22, a - 0.17, a - 0.03, -0.02, 0.16, o.sillCol || C.concrete, { topCol: o.sillTop || C.white });
+      }
+      // 상부 음영
+      quad(P(-hw - 0.12, dep + 0.002, b + 0.12), P(hw + 0.12, dep + 0.002, b + 0.12), P(hw + 0.12, dep + 0.002, b + 0.32), P(-hw - 0.12, dep + 0.002, b + 0.32), [15, 35, 61, 0.10], { ds: true, noStroke: true });
+      return g;
+    }
+
+    /* ---------------- 1층 통유리 커튼월 (상가·카페·로비) ---------------- */
+    function addStorefront(side, plane, uL, uR, z0, z1, o) {
+      o = o || {};
+      var frameCol = o.frameCol || C.frameDark;
+      var Q = function (u0, u1, za, zb, d, col, opt) { return faceQuad(side, plane, u0, u1, za, zb, d, col, opt || { ds: true, noStroke: true }); };
+      // 외곽 프레임
+      Q(uL - 0.12, uR + 0.12, z0 - 0.14, z1 + 0.14, 0.05, frameCol);
+      // 유리
+      var isLit = litF > 0.05 || o.forceLit;
+      var g = Q(uL, uR, z0, z1, 0.07, o.glassCol || C.glass, { ds: true, glass: true, lit: isLit, noStroke: true });
+      // 반사광 + 실내 실루엣
+      var gl = [], span = uR - uL, hh = z1 - z0;
+      for (var i = 0; i < 5; i++) {
+        var u0 = uL + span * (0.05 + i * 0.17);
+        var wband = span * 0.032;
+        gl.push({ a: mapP(side, plane, u0, 0.075, z0), b: mapP(side, plane, Math.min(uR, u0 + hh * 0.62), 0.075, z1), col: 'rgba(255,255,255,0.20)', lw: 0.0062 });
+        gl.push({ a: mapP(side, plane, u0 + wband, 0.075, z0), b: mapP(side, plane, Math.min(uR, u0 + wband + hh * 0.62), 0.075, z1), col: 'rgba(255,255,255,0.10)', lw: 0.0024 });
+      }
+      // 실내 카운터·집기 실루엣
+      gl.push({ a: mapP(side, plane, uL, 0.075, z0 + hh * 0.28), b: mapP(side, plane, uR, 0.075, z0 + hh * 0.28), col: 'rgba(20,40,62,0.16)', lw: 0.005 });
+      gl.push({ a: mapP(side, plane, uL + span * 0.55, 0.075, z0 + hh * 0.28), b: mapP(side, plane, uL + span * 0.55, 0.075, z0 + hh * 0.62), col: 'rgba(20,40,62,0.14)', lw: 0.004 });
+      // 펜던트 조명 점(점등 시)
+      if (litF > 0.15) {
+        for (var pi = 0; pi < 3; pi++) {
+          var pu = uL + span * (0.18 + pi * 0.3);
+          gl.push({ a: mapP(side, plane, pu, 0.076, z0 + hh * 0.72), b: mapP(side, plane, pu, 0.076, z0 + hh * 0.86), col: 'rgba(255,236,170,0.85)', lw: 0.009 });
+        }
+      }
+      g.lines3 = gl;
+      // 멀리언
+      var step = o.step || 1.75;
+      var n = Math.max(1, Math.round(span / step));
+      for (var k = 0; k <= n; k++) {
+        var u = uL + span * k / n;
+        var mw = (k === 0 || k === n) ? 0.11 : 0.055;
+        Q(u - mw, u + mw, z0, z1, 0.09, frameCol);
+      }
+      // 상부 트랜섬
+      var tz = z0 + hh * (o.transom || 0.76);
+      Q(uL, uR, tz - 0.035, tz + 0.035, 0.09, frameCol);
+      return g;
+    }
+
+    /* ---------------- 양개 유리 출입문 ---------------- */
+    function addGlassDoor(side, plane, c, w, z0, z1, o) {
+      o = o || {};
+      var frameCol = o.frameCol || C.frameDark;
+      var P = function (u, d, z) { return mapP(side, plane, c + u, d, z); };
+      quad(P(-w / 2 - 0.13, 0.06, z0 - 0.05), P(w / 2 + 0.13, 0.06, z0 - 0.05), P(w / 2 + 0.13, 0.06, z1 + 0.13), P(-w / 2 - 0.13, 0.06, z1 + 0.13), frameCol, { ds: true, noStroke: true });
+      var isLit = litF > 0.05 || o.forceLit;
+      [-1, 1].forEach(function (sgn) {
+        var u0 = sgn < 0 ? -w / 2 : 0.035, u1 = sgn < 0 ? -0.035 : w / 2;
+        var g = quad(P(u0, 0.075, z0), P(u1, 0.075, z0), P(u1, 0.075, z1), P(u0, 0.075, z1), o.glassCol || C.glass, { ds: true, glass: true, lit: isLit, noStroke: true });
+        var gl = [];
+        gl.push({ a: P(u0 + (u1 - u0) * 0.2, 0.08, z0), b: P(u1 - (u1 - u0) * 0.1, 0.08, z1), col: 'rgba(255,255,255,0.20)', lw: 0.005 });
+        g.lines3 = gl;
+        // 손잡이(스테인리스 바)
+        var hu = sgn < 0 ? -0.1 : 0.065;
+        quad(P(hu, 0.1, z0 + 0.95), P(hu + sgn * -0.02 + 0.035, 0.1, z0 + 0.95), P(hu + sgn * -0.02 + 0.035, 0.1, z0 + 1.4), P(hu, 0.1, z0 + 1.4), C.steel, { ds: true, noStroke: true });
+      });
+      // 중앙 스타일
+      quad(P(-0.035, 0.095, z0), P(0.035, 0.095, z0), P(0.035, 0.095, z1), P(-0.035, 0.095, z1), frameCol, { ds: true, noStroke: true });
+      // 문턱·계단
+      sideBox(side, plane, c - w / 2 - 0.28, c + w / 2 + 0.28, 0, 0.14, 0, 0.62, C.concrete, { topCol: [224, 220, 211] });
+      sideBox(side, plane, c - w / 2 - 0.42, c + w / 2 + 0.42, 0, 0.07, 0.62, 1.0, C.concrete, { topCol: [220, 216, 207] });
+    }
+
+    /* ---------------- 캐노피 ---------------- */
+    function addCanopy(side, plane, c, w, z, depth, col, o) {
+      o = o || {};
+      sideBox(side, plane, c - w / 2, c + w / 2, z, z + 0.15, 0, depth, col, { topCol: o.topCol || col });
+      // 앞 파스시아
+      faceQuad(side, plane, c - w / 2, c + w / 2, z - 0.03, z + 0.16, depth + 0.012, o.fascia || C.gold, { ds: true, noStroke: true });
+      // 양면 지지대
+      sideBox(side, plane, c - w / 2 + 0.1, c - w / 2 + 0.2, z - 0.5, z, 0, depth * 0.85, C.steel, { noStroke: true });
+      sideBox(side, plane, c + w / 2 - 0.2, c + w / 2 - 0.1, z - 0.5, z, 0, depth * 0.85, C.steel, { noStroke: true });
+    }
+
+    /* ---------------- 입체 발코니 (유리 난간 + 금속 핸드레일) ---------------- */
+    function addBalcony(side, plane, c, w, zF, o) {
+      o = o || {};
+      var dep = o.depth || 0.85;
+      var railH = o.railH || 1.02;
+      var slabCol = o.slabCol || C.white;
+      sideBox(side, plane, c - w / 2, c + w / 2, zF, zF + 0.16, 0, dep, slabCol, { topCol: o.floorCol || slabCol });
+      // 앞 파스시아
+      faceQuad(side, plane, c - w / 2, c + w / 2, zF - 0.02, zF + 0.18, dep + 0.012, o.fasciaCol || C.concrete, { ds: true, noStroke: true });
+      // 벽면 깊은 음영
+      faceQuad(side, plane, c - w / 2 + 0.04, c + w / 2 - 0.04, zF + 0.16, zF + 0.98, 0.045, [15, 35, 61, 0.10], { ds: true, noStroke: true });
+      // 브래킷
+      sideBox(side, plane, c - w / 2 + 0.08, c - w / 2 + 0.22, zF - 0.26, zF, 0, dep * 0.8, slabCol, { noStroke: true });
+      sideBox(side, plane, c + w / 2 - 0.22, c + w / 2 - 0.08, zF - 0.26, zF, 0, dep * 0.8, slabCol, { noStroke: true });
+      var gcol = o.glassCol || [206, 228, 242, 0.52];
+      // 유리 난간
+      faceQuad(side, plane, c - w / 2 + 0.04, c + w / 2 - 0.04, zF + 0.16, zF + 0.16 + railH, dep - 0.04, gcol, { ds: true, noStroke: true });
+      // 반사선
+      var rl = [], nR = Math.max(2, Math.round((w - 0.1) / 0.9));
+      for (var r = 1; r < nR; r++) { var ru = c - w / 2 + 0.04 + (w - 0.08) * r / nR; rl.push({ a: mapP(side, plane, ru, dep - 0.045, zF + 0.16), b: mapP(side, plane, ru, dep - 0.045, zF + 0.16 + railH), col: 'rgba(255,255,255,0.35)', lw: 0.0016 }); }
+      // 핸드레일
+      var hr = sideBox(side, plane, c - w / 2, c + w / 2, zF + 0.16 + railH - 0.05, zF + 0.16 + railH + 0.03, dep - 0.09, dep, C.rail, { topCol: C.steel, noStroke: true });
+      if (hr.s) hr.s.lines3 = rl;
+      // 포스트
+      var nP = Math.max(2, Math.round(w / 1.15));
+      for (var k = 0; k <= nP; k++) {
+        var u = c - w / 2 + w * k / nP;
+        sideBox(side, plane, u - 0.028, u + 0.028, zF + 0.16, zF + 0.16 + railH, dep - 0.075, dep - 0.03, C.rail, { noStroke: true });
+      }
+      // 측면 유리
+      var a3 = mapP(side, plane, c - w / 2 + 0.05, 0.02, zF + 0.16), b3 = mapP(side, plane, c - w / 2 + 0.05, dep - 0.05, zF + 0.16);
+      addFace([a3, b3, [b3[0], b3[1], b3[2] + railH], [a3[0], a3[1], a3[2] + railH]], gcol, { ds: true, noStroke: true });
+      var a4 = mapP(side, plane, c + w / 2 - 0.05, 0.02, zF + 0.16), b4 = mapP(side, plane, c + w / 2 - 0.05, dep - 0.05, zF + 0.16);
+      addFace([a4, b4, [b4[0], b4[1], b4[2] + railH], [a4[0], a4[1], a4[2] + railH]], gcol, { ds: true, noStroke: true });
+    }
+
+    /* ---------------- 간판 ---------------- */
+    function addSign(side, plane, u0, u1, z0, z1, col, o) {
+      o = o || {};
+      sideBox(side, plane, u0, u1, z0, z1, 0.02, 0.18, col, { topCol: col });
+      var f = faceQuad(side, plane, u0 + 0.12, u1 - 0.12, z0 + 0.08, z1 - 0.08, 0.185, col, { ds: true, noStroke: true });
+      var zc = (z0 + z1) / 2, bars = [], span = u1 - u0;
+      var colTxt = o.textCol || 'rgba(255,255,255,0.92)';
+      bars.push({ a: mapP(side, plane, u0 + span * 0.10, 0.19, zc), b: mapP(side, plane, u0 + span * 0.40, 0.19, zc), col: colTxt, lw: 0.0105 });
+      bars.push({ a: mapP(side, plane, u0 + span * 0.45, 0.19, zc), b: mapP(side, plane, u0 + span * 0.74, 0.19, zc), col: 'rgba(255,255,255,0.62)', lw: 0.0075 });
+      bars.push({ a: mapP(side, plane, u0 + span * 0.80, 0.19, zc), b: mapP(side, plane, u0 + span * 0.90, 0.19, zc), col: o.accent || 'rgba(212,176,107,0.95)', lw: 0.0105 });
+      f.lines3 = bars;
+    }
+
+    /* ---------------- 스트라이프 어닝 ---------------- */
+    function addAwning(side, plane, u0, u1, zTop, o) {
+      o = o || {};
+      var depth = o.depth || 1.25, drop = o.drop || 0.5;
+      var colA = o.colA || [47, 111, 94], colB = o.colB || [244, 238, 224];
+      var zBot = zTop - drop;
+      var n = Math.max(3, Math.round((u1 - u0) / 0.55));
+      for (var k = 0; k < n; k++) {
+        var a = u0 + (u1 - u0) * k / n, b2 = u0 + (u1 - u0) * (k + 1) / n;
+        var c = k % 2 === 0 ? colA : colB;
+        if (o.solid) c = colA;
+        addFace([mapP(side, plane, a, 0.06, zTop), mapP(side, plane, b2, 0.06, zTop), mapP(side, plane, b2, depth, zBot), mapP(side, plane, a, depth, zBot)], c, { ds: true, noStroke: true });
+        addFace([mapP(side, plane, a, depth, zBot), mapP(side, plane, b2, depth, zBot), mapP(side, plane, b2, depth, zBot - 0.2), mapP(side, plane, a, depth, zBot - 0.2)], mixRgb(c, [20, 30, 40], 0.10), { ds: true, noStroke: true });
+      }
+      // 지지 암
+      sideBox(side, plane, u0 + 0.15, u0 + 0.22, zBot + 0.02, zBot + 0.08, 0, depth * 0.95, C.rail, { noStroke: true });
+      sideBox(side, plane, u1 - 0.22, u1 - 0.15, zBot + 0.02, zBot + 0.08, 0, depth * 0.95, C.rail, { noStroke: true });
+      sideBox(side, plane, u0 + 0.15, u0 + 0.22, zBot + 0.26, zBot + 0.32, 0, depth * 0.98, C.rail, { noStroke: true });
+      sideBox(side, plane, u1 - 0.22, u1 - 0.15, zBot + 0.26, zBot + 0.32, 0, depth * 0.98, C.rail, { noStroke: true });
+    }
+
+    /* ---------------- 옥상 설비 ---------------- */
+    function addHVAC(x, y, z, w) {
+      w = w || 1.05;
+      var h = 0.72, d = 0.8;
+      var b = box(x - w / 2, x + w / 2, y - d / 2, y + d / 2, z, z + h, C.hvac, { topCol: C.steel });
+      var topL = [];
+      for (var i = -1; i <= 1; i++) topL.push({ a: [x + i * w * 0.28, y - d * 0.36, z + h + 0.006], b: [x + i * w * 0.28, y + d * 0.36, z + h + 0.006], col: 'rgba(15,35,61,0.25)', lw: 0.0022 });
+      b.top.lines3 = topL;
+      var segs = [], cx = x - w * 0.16, cz = z + h * 0.5, rr = 0.2;
+      var prev = null;
+      for (var k = 0; k <= 12; k++) {
+        var an = k / 12 * Math.PI * 2;
+        var pt = [cx + Math.cos(an) * rr, y - d / 2 - 0.012, cz + Math.sin(an) * rr];
+        if (prev) segs.push({ a: prev, b: pt, col: 'rgba(15,35,61,0.45)', lw: 0.0022 });
+        prev = pt;
+      }
+      for (var k3 = 0; k3 < 3; k3++) {
+        var a3r = k3 / 3 * Math.PI;
+        segs.push({ a: [cx - Math.cos(a3r) * rr * 0.78, y - d / 2 - 0.012, cz - Math.sin(a3r) * rr * 0.78], b: [cx + Math.cos(a3r) * rr * 0.78, y - d / 2 - 0.012, cz + Math.sin(a3r) * rr * 0.78], col: 'rgba(15,35,61,0.35)', lw: 0.002 });
+      }
+      for (var lv = 0; lv < 4; lv++) segs.push({ a: [x + w * 0.1, y - d / 2 - 0.012, z + 0.14 + lv * 0.13], b: [x + w * 0.42, y - d / 2 - 0.012, z + 0.14 + lv * 0.13], col: 'rgba(15,35,61,0.30)', lw: 0.0022 });
+      b.s.lines3 = segs;
+      pushShadow(x - w / 2, x + w / 2, y - d / 2, y + d / 2, z, z + h);
+    }
+
+    function addSolar(x0, x1, yS, z) {
+      var n = Math.max(1, Math.floor((x1 - x0) / 2.1));
+      var pw = (x1 - x0 - (n - 1) * 0.14) / n;
+      for (var k = 0; k < n; k++) {
+        var px0 = x0 + k * (pw + 0.14), px1 = px0 + pw;
+        var yN = yS + 1.15, zS = z + 0.22, zN = z + 0.52;
+        var f = quad([px0, yS, zS], [px1, yS, zS], [px1, yN, zN], [px0, yN, zN], C.solar, { ds: true, noStroke: true });
+        var gl = [];
+        for (var gx = 1; gx < 4; gx++) { var xg = px0 + pw * gx / 4; gl.push({ a: [xg, yS, zS + 0.01], b: [xg, yN, zN + 0.01], col: 'rgba(190,214,240,0.35)', lw: 0.0018 }); }
+        for (var gz = 1; gz < 3; gz++) { var t = gz / 3; gl.push({ a: [px0, yS + (yN - yS) * t, zS + (zN - zS) * t + 0.01], b: [px1, yS + (yN - yS) * t, zS + (zN - zS) * t + 0.01], col: 'rgba(190,214,240,0.35)', lw: 0.0018 }); }
+        f.lines3 = gl;
+        box(px0 + 0.1, px0 + 0.2, yS + 0.3, yS + 0.45, z, zS - 0.02, C.steel, {});
+        box(px1 - 0.2, px1 - 0.1, yS + 0.3, yS + 0.45, z, zS - 0.02, C.steel, {});
+        box(px0 + 0.1, px0 + 0.2, yN - 0.4, yN - 0.25, z, zN - 0.05, C.steel, {});
+        box(px1 - 0.2, px1 - 0.1, yN - 0.4, yN - 0.25, z, zN - 0.05, C.steel, {});
+      }
+    }
+
+    function addDeck(x0, x1, y0, y1, z, thick) {
+      thick = thick || 0.2;
+      var b = box(x0, x1, y0, y1, z - thick, z, C.deck, { topCol: C.deck, shadow: true });
+      var lines = [];
+      for (var yy = y0 + 0.32; yy < y1 - 0.15; yy += 0.34) lines.push({ a: [x0 + 0.02, yy, z + 0.006], b: [x1 - 0.02, yy, z + 0.006], col: 'rgba(92,62,36,0.28)', lw: 0.0016 });
+      b.top.lines3 = lines;
+      var fl = [];
+      for (var xx = x0 + 0.3; xx < x1 - 0.15; xx += 0.34) fl.push({ a: [xx, y0 - 0.006, z - thick + 0.02], b: [xx, y0 - 0.006, z - 0.02], col: 'rgba(80,54,30,0.30)', lw: 0.0016 });
+      b.s.lines3 = fl;
+    }
+
+    function addTableSet(x, y, z, o) {
+      o = o || {};
+      box(x - 0.42, x + 0.42, y - 0.42, y + 0.42, z + 0.68, z + 0.74, o.topCol || C.white, { topCol: o.topCol || C.white });
+      box(x - 0.05, x + 0.05, y - 0.05, y + 0.05, z, z + 0.68, C.steel, {});
+      var seats = [[-0.68, 0], [0.68, 0], [0, -0.68], [0, 0.68]];
+      seats.forEach(function (s2) {
+        var cx2 = x + s2[0], cy2 = y + s2[1];
+        box(cx2 - 0.19, cx2 + 0.19, cy2 - 0.19, cy2 + 0.19, z + 0.36, z + 0.42, C.woodDark, { topCol: C.wood });
+        box(cx2 - 0.04, cx2 + 0.04, cy2 - 0.04, cy2 + 0.04, z, z + 0.36, C.steel, {});
+        if (s2[0] !== 0) box(cx2 + (s2[0] > 0 ? 0.16 : -0.22), cx2 + (s2[0] > 0 ? 0.22 : -0.16), cy2 - 0.19, cy2 + 0.19, z + 0.42, z + 0.82, C.woodDark, { topCol: C.woodDark });
+        else box(cx2 - 0.19, cx2 + 0.19, cy2 + (s2[1] > 0 ? 0.16 : -0.22), cy2 + (s2[1] > 0 ? 0.22 : -0.16), z + 0.42, z + 0.82, C.woodDark, { topCol: C.woodDark });
+      });
+    }
+
+    function addParasol(x, y, z, o) {
+      o = o || {};
+      var rad = o.r || 1.12, topZ = z + (o.h || 2.3);
+      box(x - 0.035, x + 0.035, y - 0.035, y + 0.035, z, topZ, C.woodDark, {});
+      var apex = [x, y, topZ + 0.26];
+      var corners = [[x - rad, y - rad, topZ], [x + rad, y - rad, topZ], [x + rad, y + rad, topZ], [x - rad, y + rad, topZ]];
+      var cols = o.cols || [[244, 238, 224], [47, 111, 94]];
+      for (var k = 0; k < 4; k++) {
+        addFace([corners[k], corners[(k + 1) % 4], apex], cols[k % 2], { ds: true, noStroke: true });
+        addFace([corners[k], corners[(k + 1) % 4], [corners[(k + 1) % 4][0], corners[(k + 1) % 4][1], topZ - 0.12], [corners[k][0], corners[k][1], topZ - 0.12]], mixRgb(cols[k % 2], [20, 30, 40], 0.12), { ds: true, noStroke: true });
+      }
+      shadowGroups.push([[x - rad, y - rad, 0.02], [x + rad, y - rad, 0.02], [x + rad, y + rad, 0.02], [x - rad, y + rad, 0.02]]);
+    }
+
+    function addCar(cx, cy, colIdx) {
+      var col = C.cars[colIdx % C.cars.length];
+      var cw = 1.72, cl = 4.15;
+      var x0 = cx - cw / 2, x1 = cx + cw / 2, y0 = cy - cl / 2, y1 = cy + cl / 2;
+      [[x0 + 0.02, y0 + 0.55], [x1 - 0.2, y0 + 0.55], [x0 + 0.02, y1 - 1.1], [x1 - 0.2, y1 - 1.1]].forEach(function (w2) {
+        box(w2[0], w2[0] + 0.18, w2[1], w2[1] + 0.62, 0, 0.6, C.black, {});
+      });
+      box(x0 + 0.06, x1 - 0.06, y0, y1, 0.3, 0.82, col, { topCol: col });
+      var cy0 = y0 + cl * 0.22, cy1 = y1 - cl * 0.2;
+      box(x0 + 0.16, x1 - 0.16, cy0, cy1, 0.82, 1.32, col, { topCol: mixRgb(col, [255, 255, 255], 0.25) });
+      addFace([[x0 + 0.18, cy0 - 0.01, 0.86], [x1 - 0.18, cy0 - 0.01, 0.86], [x1 - 0.19, cy0 + 0.2, 1.27], [x0 + 0.19, cy0 + 0.2, 1.27]], [42, 62, 86], { ds: true, noStroke: true });
+      addFace([[x1 - 0.18, cy1 + 0.01, 0.86], [x0 + 0.18, cy1 + 0.01, 0.86], [x0 + 0.19, cy1 - 0.16, 1.27], [x1 - 0.19, cy1 - 0.16, 1.27]], [42, 62, 86], { ds: true, noStroke: true });
+      addFace([[x0 + 0.15, cy0 + 0.22, 0.9], [x0 + 0.15, cy1 - 0.2, 0.9], [x0 + 0.15, cy1 - 0.24, 1.24], [x0 + 0.15, cy0 + 0.26, 1.24]], [48, 68, 92], { ds: true, noStroke: true });
+      addFace([[x1 - 0.15, cy1 - 0.2, 0.9], [x1 - 0.15, cy0 + 0.22, 0.9], [x1 - 0.15, cy0 + 0.26, 1.24], [x1 - 0.15, cy1 - 0.24, 1.24]], [48, 68, 92], { ds: true, noStroke: true });
+      addFace([[x0 + 0.22, y0 - 0.012, 0.6], [x0 + 0.55, y0 - 0.012, 0.6], [x0 + 0.55, y0 - 0.012, 0.72], [x0 + 0.22, y0 - 0.012, 0.72]], [250, 244, 220], { ds: true, noStroke: true });
+      addFace([[x1 - 0.55, y0 - 0.012, 0.6], [x1 - 0.22, y0 - 0.012, 0.6], [x1 - 0.22, y0 - 0.012, 0.72], [x1 - 0.55, y0 - 0.012, 0.72]], [250, 244, 220], { ds: true, noStroke: true });
+      shadowGroups.push([[x0, y0, 0.02], [x1, y0, 0.02], [x1, y1, 0.02], [x0, y1, 0.02]]);
+    }
+
+    function addLamp(x, y) {
+      var px = x, py = y;
+      box(px - 0.09, px + 0.09, py - 0.09, py + 0.09, 0, 5.4, C.steel, { topCol: C.rail });
+      box(px - 0.07, px + 0.07, py - 1.5, py, 5.25, 5.39, C.steel, {});
+      box(px - 0.24, px + 0.24, py - 1.75, py - 1.2, 5.18, 5.28, C.rail, { topCol: C.steel });
+      addFace([[px - 0.2, py - 1.7, 5.172], [px + 0.2, py - 1.7, 5.172], [px + 0.2, py - 1.25, 5.172], [px - 0.2, py - 1.25, 5.172]], [255, 236, 190], { ds: true, noStroke: true });
+      lamps.push({ x: px, y: py - 1.47, z: 5.15 });
+    }
+
+    function addBollard(x, y) {
+      box(x - 0.09, x + 0.09, y - 0.09, y + 0.09, 0, 0.72, C.rail, { topCol: C.gold });
+    }
+
+    function addHedge(x0, x1, y0, y1, h) {
+      h = h || 0.62;
+      var b = box(x0, x1, y0, y1, 0, h, C.hedge, { topCol: C.hedgeLight });
+      var ll = [];
+      var horiz = (x1 - x0) >= (y1 - y0);
+      var n = Math.max(2, Math.round((horiz ? (x1 - x0) : (y1 - y0)) / 0.55));
+      for (var k = 0; k < n; k++) {
+        var t = (k + 0.5) / n;
+        if (horiz) { var lx = x0 + (x1 - x0) * t; ll.push({ a: [lx, y0 - 0.005, 0.14 + (k % 3) * 0.13], b: [lx + 0.06, y0 - 0.005, 0.34 + (k % 2) * 0.16], col: 'rgba(30,68,40,0.28)', lw: 0.0018 }); }
+        else { var ly = y0 + (y1 - y0) * t; ll.push({ a: [x0 - 0.005, ly, 0.14 + (k % 3) * 0.13], b: [x0 - 0.005, ly + 0.06, 0.34 + (k % 2) * 0.16], col: 'rgba(30,68,40,0.28)', lw: 0.0018 }); }
+      }
+      b.s.lines3 = ll;
+    }
+
+    function addParapet(x0, x1, yF, yB, zt, ph) {
+      var t = 0.2;
+      box(x0 - 0.05, x1 + 0.05, yF - 0.05, yF + t, zt, zt + ph, C.parapet, { topCol: C.coping, shadow: true });
+      box(x0 - 0.05, x1 + 0.05, yB - t, yB + 0.05, zt, zt + ph, C.parapet, { topCol: C.coping });
+      box(x0 - 0.05, x0 + t, yF + t, yB - t, zt, zt + ph, C.parapet, { topCol: C.coping });
+      box(x1 - t, x1 + 0.05, yF + t, yB - t, zt, zt + ph, C.parapet, { topCol: C.coping });
+      // 두겁(coping) 캡
+      var cz0 = zt + ph, cz1 = zt + ph + 0.08;
+      box(x0 - 0.1, x1 + 0.1, yF - 0.1, yF + t + 0.03, cz0, cz1, C.coping, { topCol: [252, 250, 246] });
+      box(x0 - 0.1, x1 + 0.1, yB - t - 0.03, yB + 0.1, cz0, cz1, C.coping, { topCol: [252, 250, 246] });
+      box(x0 - 0.1, x0 + t + 0.03, yF + t, yB - t, cz0, cz1, C.coping, { topCol: [252, 250, 246] });
+      box(x1 - t - 0.03, x1 + 0.1, yF + t, yB - t, cz0, cz1, C.coping, { topCol: [252, 250, 246] });
+    }
+
+    function addRoofMembrane(topFace, x0, x1, yF, yB, zt) {
+      if (!topFace) return;
+      var gl = [];
+      for (var gx = x0 + 1.5; gx < x1 - 0.4; gx += 1.5) gl.push({ a: [gx, yF + 0.24, zt + 0.006], b: [gx, yB - 0.24, zt + 0.006], col: 'rgba(15,35,61,0.10)', lw: 0.0014 });
+      for (var gy = yF + 1.6; gy < yB - 0.4; gy += 1.6) gl.push({ a: [x0 + 0.24, gy, zt + 0.006], b: [x1 - 0.24, gy, zt + 0.006], col: 'rgba(15,35,61,0.10)', lw: 0.0014 });
+      // 배수구
+      gl.push({ a: [x0 + 0.6, yF + 0.62, zt + 0.008], b: [x0 + 1.0, yF + 0.62, zt + 0.008], col: 'rgba(15,35,61,0.45)', lw: 0.004 });
+      gl.push({ a: [x1 - 1.0, yB - 0.62, zt + 0.008], b: [x1 - 0.6, yB - 0.62, zt + 0.008], col: 'rgba(15,35,61,0.45)', lw: 0.004 });
+      topFace.lines3 = gl;
+    }
+
+    /* =========================================================
+       1) 대지 · 도로 · 보도 · 주차장 (ground flats)
+       ========================================================= */
+    var E = Math.max(W * 2 + 24, 70);
+    var roadS = -D / 2 - 1.6 - roadW, roadN = -D / 2 - 1.6;
+    function flat(pts, col, o) { o = o || {}; flats.push({ pts: pts, col: col, stroke: o.stroke || null, lw: o.lw || 0.002, z: o.z == null ? 0.008 : o.z }); }
+    function gline(x1, y1, x2, y2, col, lw, dash) { flatLines.push({ x1: x1, y1: y1, x2: x2, y2: y2, col: col, lw: lw || 0.0016, dash: dash || null }); }
+
+    flat([[-E, roadS - 14], [E, roadS - 14], [E, D / 2 + 17], [-E, D / 2 + 17]], C.farLand, { z: 0.004 });
+    // 이웃 대지 맥락
+    flat([[-E, -D / 2], [-W / 2 - 3.2, -D / 2], [-W / 2 - 3.2, D / 2 + 7], [-E, D / 2 + 7]], [226, 230, 221], { z: 0.006, stroke: 'rgba(47,111,94,0.20)', lw: 0.0016 });
+    flat([[W / 2 + 3.2, -D / 2], [E, -D / 2], [E, D / 2 + 7], [W / 2 + 3.2, D / 2 + 7]], [226, 230, 221], { z: 0.006, stroke: 'rgba(47,111,94,0.20)', lw: 0.0016 });
+    flat([[-W / 2 - 3.2, D / 2], [W / 2 + 3.2, D / 2], [W / 2 + 3.2, D / 2 + 7], [-W / 2 - 3.2, D / 2 + 7]], [226, 230, 221], { z: 0.006, stroke: 'rgba(47,111,94,0.20)', lw: 0.0016 });
+    // 도로
+    flat([[-E, roadS], [E, roadS], [E, roadN], [-E, roadN]], C.asphalt, { z: 0.008 });
+    gline(-E, roadS + 0.3, E, roadS + 0.3, 'rgba(240,240,234,0.55)', 0.0022);
+    gline(-E, roadN - 0.3, E, roadN - 0.3, 'rgba(240,240,234,0.55)', 0.0022);
+    var cyR = (roadS + roadN) / 2;
+    var cwX = -W / 2 - 5.2;
+    for (var dx = -E + 2; dx < E - 3; dx += 4.6) {
+      if (dx + 2.3 > cwX - 2.2 && dx < cwX + 2.2) continue;
+      gline(dx, cyR, dx + 2.3, cyR, 'rgba(247,245,238,0.9)', 0.0055);
+    }
+    for (var cwy = roadS + 0.75; cwy < roadN - 0.65; cwy += 0.95) {
+      flat([[cwX - 1.5, cwy], [cwX + 1.5, cwy], [cwX + 1.5, cwy + 0.5], [cwX - 1.5, cwy + 0.5]], [242, 241, 236], { z: 0.011 });
+    }
+    // 보도
+    flat([[-E, roadN], [E, roadN], [E, -D / 2], [-E, -D / 2]], C.sidewalk, { z: 0.012 });
+    for (var sx = -E + 1; sx < E; sx += 1.25) gline(sx, roadN + 0.25, sx, -D / 2 - 0.02, 'rgba(15,35,61,0.07)', 0.0012);
+    gline(-E, roadN + 0.82, E, roadN + 0.82, 'rgba(15,35,61,0.06)', 0.0012);
+    // 연석
+    box(-E, E, roadN, roadN + 0.22, 0, 0.13, C.curb, { topCol: [226, 228, 228] });
+
+    // 대지 경계
+    flat([[-W / 2, -D / 2], [W / 2, -D / 2], [W / 2, D / 2], [-W / 2, D / 2]], lawn ? C.lawn : C.paving, { z: 0.013 });
+    // 대지 1m 격자
+    for (var gx = Math.ceil(-W / 2); gx <= W / 2; gx += 1) gline(gx, -D / 2, gx, D / 2, 'rgba(15,35,61,0.045)', 0.001);
+    for (var gy = Math.ceil(-D / 2); gy <= D / 2; gy += 1) gline(-W / 2, gy, W / 2, gy, 'rgba(15,35,61,0.045)', 0.001);
+
+    // 대지 경계선(굵은 실선) — flatLines 뒤에 그림
+    flatStrokes.push({ pts: [[-W / 2, -D / 2], [W / 2, -D / 2], [W / 2, D / 2], [-W / 2, D / 2]], col: 'rgba(47,111,94,0.92)', lw: 0.0044, close: true });
+
+    /* 주차장 */
+    var pk = M.parking;
+    var hasPark = st.optParking && pk.n > 0;
+    if (hasPark) {
+      flat([[pk.x0, pk.y0], [pk.x1, pk.y0], [pk.x1, pk.y1], [pk.x0, pk.y1]], [203, 206, 208], { z: 0.02, stroke: 'rgba(15,35,61,0.18)', lw: 0.0018 });
+      // 진입로 (도로 → 주차장)
+      flat([[pk.x0 - 0.25, roadN + 0.22], [pk.x1 + 0.25, roadN + 0.22], [pk.x1 + 0.25, pk.y0], [pk.x0 - 0.25, pk.y0]], [214, 216, 217], { z: 0.019 });
+      for (var b2 = 0; b2 <= pk.n; b2++) {
+        var lx = pk.x0 + b2 * pk.bayW;
+        gline(lx, pk.y0 + 0.08, lx, pk.y1 - 0.05, 'rgba(248,247,242,0.95)', 0.0042);
+      }
+      gline(pk.x0, pk.y1 - 0.05, pk.x1, pk.y1 - 0.05, 'rgba(248,247,242,0.95)', 0.0042);
+      // 주차 구획 번호
+      for (var bn = 0; bn < pk.n; bn++) {
+        labels2d.push({ x: pk.x0 + (bn + 0.5) * pk.bayW, y: Math.max(pk.y0 - 0.36, roadN + 0.5), z: 0.03, text: String(bn + 1), size: 0.016, cls: 'bay' });
+      }
+      // 차량 자동 배치
+      for (var ci = 0; ci < pk.n; ci++) {
+        addCar(pk.x0 + (ci + 0.5) * pk.bayW, (pk.y0 + pk.y1) / 2 + 0.1, ci * 3 + (bn || 0));
+      }
+    }
+
+    // 보행 진입로 (모든 스타일 공통) — 앞마당 포장
+    var blk0 = M.blocks[0];
+    var entGuid = (M.blocks[0].x0 + M.blocks[0].x1) / 2;
+    if (styleKey === 'multi') entGuid = clamp(entGuid - M.blocks[0].w * 0.10, M.blocks[0].x0 + 1.6, M.blocks[0].x1 - 2.4);
+    var pathS = -D / 2;
+    if (hasPark && entGuid > pk.x0 - 0.7 && entGuid < pk.x1 + 0.7) pathS = pk.y1;
+    if (pathS < ys - 0.3) {
+      if (lawn) {
+        // 디딤돌
+        for (var py = pathS + 0.55; py < ys - 0.25; py += 0.95) flat([[entGuid - 0.55, py], [entGuid + 0.55, py], [entGuid + 0.55, py + 0.58], [entGuid - 0.55, py + 0.58]], [224, 219, 207], { z: 0.022, stroke: 'rgba(15,35,61,0.16)', lw: 0.0014 });
       } else {
-        faces.push({ pts: [[x - 0.02, cy + w / 2 + fr, zA - fr], [x - 0.02, cy - w / 2 - fr, zA - fr], [x - 0.02, cy - w / 2 - fr, zB + fr], [x - 0.02, cy + w / 2 + fr, zB + fr]], col: C.frame });
-        faces.push({ pts: [[x - 0.05, cy + w / 2, zA], [x - 0.05, cy - w / 2, zA], [x - 0.05, cy - w / 2, zB], [x - 0.05, cy + w / 2, zB]], col: C.glass, glass: true });
+        flat([[entGuid - 0.95, pathS], [entGuid + 0.95, pathS], [entGuid + 0.95, ys], [entGuid - 0.95, ys]], [223, 218, 206], { z: 0.021, stroke: 'rgba(15,35,61,0.14)', lw: 0.0016 });
       }
-    }
-    function door(cx, w, zA, zB, y) {
-      faces.push({ pts: [[cx - w / 2 - 0.1, y - 0.02, zA - 0.04], [cx + w / 2 + 0.1, y - 0.02, zA - 0.04], [cx + w / 2 + 0.1, y - 0.02, zB + 0.12], [cx - w / 2 - 0.1, y - 0.02, zB + 0.12]], col: C.frame });
-      faces.push({ pts: [[cx - w / 2, y - 0.05, zA], [cx + w / 2, y - 0.05, zA], [cx + w / 2, y - 0.05, zB], [cx - w / 2, y - 0.05, zB]], col: C.woodDark });
-    }
-    function storefront(xL, xR, zA, zB, y, step) {
-      faces.push({ pts: [[xL - 0.09, y - 0.02, zA - 0.09], [xR + 0.09, y - 0.02, zA - 0.09], [xR + 0.09, y - 0.02, zB + 0.09], [xL - 0.09, y - 0.02, zB + 0.09]], col: C.frame });
-      faces.push({ pts: [[xL, y - 0.05, zA], [xR, y - 0.05, zA], [xR, y - 0.05, zB], [xL, y - 0.05, zB]], col: C.glass, glass: true });
-      var n = Math.max(1, Math.round((xR - xL) / (step || 1.9)));
-      for (var i = 1; i < n; i++) {
-        var mx = xL + (xR - xL) * i / n;
-        faces.push({ pts: [[mx - 0.05, y - 0.07, zA], [mx + 0.05, y - 0.07, zA], [mx + 0.05, y - 0.07, zB], [mx - 0.05, y - 0.07, zB]], col: C.frame });
-      }
-      var tz = zA + (zB - zA) * 0.72;
-      faces.push({ pts: [[xL, y - 0.07, tz - 0.04], [xR, y - 0.07, tz - 0.04], [xR, y - 0.07, tz + 0.04], [xL, y - 0.07, tz + 0.04]], col: C.frame });
     }
 
-    var ys = M.ys;
+    // 가로등 · 볼라드 · 가로수
+    addLamp(W / 2 + 1.6, roadN + 0.55);
+    addLamp(-W / 2 - 6.6, roadN + 0.55);
+    addBollard(-W / 2 - 0.4, roadN + 0.42); addBollard(-W / 2 + 0.6, roadN + 0.42);
+    addBollard(W / 2 - 0.6, roadN + 0.42); addBollard(W / 2 + 0.4, roadN + 0.42);
+    addBollard(W / 2 + 1.0, roadN + 0.42);
+
+    // 공통 생울타리 / 담장 (대지 경계)
+    if (lawn) {
+      addHedge(-W / 2 + 0.12, -W / 2 + 0.56, -D / 2 + 0.5, D / 2 - 0.25, 0.52);
+      addHedge(W / 2 - 0.56, W / 2 - 0.12, -D / 2 + 0.5, D / 2 - 0.25, 0.52);
+      addHedge(-W / 2 + 0.56, W / 2 - 0.56, D / 2 - 0.52, D / 2 - 0.12, 0.58);
+      // 앞쪽 경계 낮은 생울타리 (진입로 양옆)
+      var fxL0 = -W / 2 + 0.56, fxL1 = Math.min(entGuid - 1.2, hasPark ? pk.x0 - 0.35 : entGuid - 1.2);
+      if (fxL1 - fxL0 > 0.8) addHedge(fxL0, fxL1, -D / 2 + 0.08, -D / 2 + 0.4, 0.44);
+      var fxR0 = Math.max(entGuid + 1.2, hasPark ? pk.x1 + 0.35 : entGuid + 1.2), fxR1 = W / 2 - 0.56;
+      if (fxR1 - fxR0 > 0.8) addHedge(fxR0, fxR1, -D / 2 + 0.08, -D / 2 + 0.4, 0.44);
+    } else {
+      // 도시형: 낮은 콘크리트 담장 + 생울타리
+      var wallCol = [216, 212, 202];
+      box(-W / 2 + 0.1, -W / 2 + 0.34, -D / 2 + 0.35, D / 2 - 0.15, 0, 0.42, wallCol, { topCol: C.coping });
+      box(W / 2 - 0.34, W / 2 - 0.1, -D / 2 + 0.35, D / 2 - 0.15, 0, 0.42, wallCol, { topCol: C.coping });
+      box(-W / 2 + 0.34, W / 2 - 0.34, D / 2 - 0.34, D / 2 - 0.1, 0, 0.52, wallCol, { topCol: C.coping });
+      addHedge(-W / 2 + 0.14, -W / 2 + 0.52, D / 2 - 2.8, D / 2 - 0.6, 0.5);
+      addHedge(W / 2 - 0.52, W / 2 - 0.14, D / 2 - 2.8, D / 2 - 0.6, 0.5);
+      // 옥상 녹지? 대신 앞쪽 경계 낮은 담 (진입로 양옆)
+      var fwL1 = Math.min(entGuid - 1.2, hasPark ? pk.x0 - 0.35 : entGuid - 1.2);
+      if (fwL1 - (-W / 2 + 0.34) > 0.9) box(-W / 2 + 0.34, fwL1, -D / 2 + 0.06, -D / 2 + 0.3, 0, 0.36, wallCol, { topCol: C.coping });
+      var fwR0 = Math.max(entGuid + 1.2, hasPark ? pk.x1 + 0.35 : entGuid + 1.2);
+      if (W / 2 - 0.34 - fwR0 > 0.9) box(fwR0, W / 2 - 0.34, -D / 2 + 0.06, -D / 2 + 0.3, 0, 0.36, wallCol, { topCol: C.coping });
+    }
+
+    /* =========================================================
+       2) 건물 본체 (스타일 6종)
+       ========================================================= */
+    var bLast = M.blocks[M.blocks.length - 1];
     for (var bi = 0; bi < M.blocks.length; bi++) {
       var b = M.blocks[bi];
+      if (!b.segs.length) continue;
+      var x0 = b.x0, x1 = b.x1, wW = b.w;
+      var topSeg = b.segs[b.segs.length - 1];
+      var zt = topSeg.z1;
+      var yF = ys;
+
       for (var si = 0; si < b.segs.length; si++) {
         var seg = b.segs[si];
         var isG = seg.i === 0;
-        var wallCol = C.white;
-        if (styleKey === 'mixed' && isG) wallCol = C.stone;
-        if (styleKey === 'neigh' && isG) wallCol = C.stone;
-        if (styleKey === 'multi') wallCol = (seg.i % 2 === 1) ? C.white : C.ivory;
-        var zA = seg.z0, zB = seg.z1, fh = zB - zA;
-        var wW = seg.x1 - seg.x0;
+        var z0 = seg.z0, z1 = seg.z1, fh = z1 - z0;
+        var yN = seg.yn, depth = seg.depth;
+        var isTopSeg = si === b.segs.length - 1;
 
-        /* ---- 껍데기 ---- */
+        var wallCol = C.cream;
+        if (styleKey === 'multi') wallCol = (seg.i % 2 === 1) ? C.ivory : C.cream;
+        else if (styleKey === 'mixed') wallCol = isG ? [214, 208, 196] : C.brick;
+        else if (styleKey === 'neigh') wallCol = isG ? [224, 219, 207] : C.ivory;
+        else if (styleKey === 'house') wallCol = C.cream;
+        else if (styleKey === 'pension') wallCol = C.white;
+        else wallCol = C.cream;
+
+        var topCol = (styleKey === 'house' && isTopSeg) ? C.roofSlate : C.membrane;
+        var wallBox = null;
+
+        /* --- 1) 근린생활시설 1층: 필로티 + 후퇴 통유리 --- */
         if (styleKey === 'neigh' && isG) {
-          var inset = Math.min(2.6, seg.depth * 0.45);
-          var yRec = ys + inset;
-          box(seg.x0, seg.x1, yRec, seg.yn, zA, zB, wallCol, { shadow: true, topCol: C.roofFlat });
-          var nCols = Math.max(2, Math.round(wW / 4.5) + 1);
-          for (var k = 0; k < nCols; k++) {
-            var cxk = seg.x0 + 0.3 + (wW - 0.6) * (nCols === 1 ? 0.5 : k / (nCols - 1));
-            box(cxk - 0.2, cxk + 0.2, ys + 0.15, ys + 0.55, 0, zB, C.concrete, { shadow: true });
+          var insetP = Math.min(1.85, depth * 0.36);
+          var yRec = ys + insetP;
+          box(x0, x1, yRec, yN, z0, z1, wallCol, { topCol: C.membrane, shadow: true });
+          // 천장(2층 바닥 밑면)
+          addFace([[x0, ys, z1 - 0.005], [x0, yRec, z1 - 0.005], [x1, yRec, z1 - 0.005], [x1, ys, z1 - 0.005]], [232, 228, 218], { ds: true, noStroke: true });
+          // 피로티 기둥
+          var nCol = Math.max(2, Math.round(wW / 4.4) + 1);
+          for (var kc = 0; kc < nCol; kc++) {
+            var cxk = x0 + 0.25 + (wW - 0.5) * kc / (nCol - 1);
+            box(cxk - 0.21, cxk + 0.21, ys + 0.02, ys + 0.44, 0, z1, [206, 200, 188], { topCol: [224, 220, 211], shadow: true });
           }
-          storefront(seg.x0 + 0.5, seg.x1 - 0.5, zA + 0.28, zB - 0.65, yRec, 2.0);
+          // 후퇴 상점 통유리
+          addStorefront('S', yRec, x0 + 0.55, x1 - 0.55, z0 + 0.42, Math.min(z1 - 0.72, 3.05), { step: 1.95 });
+          // 하부 플린스
+          box(x0 + 0.4, x1 - 0.4, yRec - 0.09, yRec + 0.02, 0, 0.42, C.stoneDark, { topCol: C.stone });
+          // 1층 바닥 포장(후퇴부)
+          flat([[x0 + 0.3, ys], [x1 - 0.3, ys], [x1 - 0.3, yRec], [x0 + 0.3, yRec]], [212, 208, 198], { z: 0.017 });
+          // 간판 띠 (1층 상부)
+          var sgW = Math.min(wW * 0.62, 7.2);
+          addSign('S', ys, (x0 + x1) / 2 - sgW / 2, (x0 + x1) / 2 + sgW / 2, z1 - 0.96, z1 - 0.12, C.navy);
+          // 캐노피
+          addCanopy('S', ys, (x0 + x1) / 2, Math.min(wW - 0.5, 5.2), z1 - 1.02, 0.75, C.ivory, { fascia: C.gold });
         } else {
-          box(seg.x0, seg.x1, ys, seg.yn, zA, zB, wallCol, { shadow: true, topCol: C.roofFlat });
-          if (isG) box(seg.x0 - 0.05, seg.x1 + 0.05, ys - 0.05, seg.yn, 0, 0.32, C.stone, {});
-        }
-        if (seg.z0 > 0.01) {
-          box(seg.x0 - 0.05, seg.x1 + 0.05, ys - 0.05, seg.yn, seg.z0 - 0.07, seg.z0 + 0.07,
-            (styleKey === 'mixed' && seg.i === 1) ? C.gold : C.concrete, {});
+          wallBox = box(x0, x1, yF, yN, z0, z1, wallCol, { topCol: topCol, shadow: true });
         }
 
-        /* ---- 스타일별 입면 ---- */
+        /* --- 2) 층간 슬래브 띠 (belt course) --- */
+        if (seg.i > 0) {
+          var bandCol = styleKey === 'mixed' ? (seg.i === 1 ? C.gold : C.concrete) : (styleKey === 'house' ? C.ivory : C.concrete);
+          box(x0 - 0.08, x1 + 0.08, ys - 0.08, yN + 0.08, z0 - 0.06, z0 + 0.1, bandCol, { topCol: C.coping });
+          // 띠 아래 그림자
+          faceQuad('S', ys, x0, x1, z0 - 0.24, z0 - 0.08, 0.012, [15, 35, 61, 0.10], { ds: true, noStroke: true });
+        }
+        /* 1층 하부 플린스 (라운지·주거 스타일) */
+        if (isG && (styleKey === 'multi' || styleKey === 'cafe' || styleKey === 'house' || styleKey === 'pension' || styleKey === 'mixed')) {
+          box(x0 - 0.04, x1 + 0.04, ys - 0.04, yN + 0.04, 0, 0.5, styleKey === 'multi' ? C.stone : (styleKey === 'mixed' ? C.stoneDark : C.concrete), { topCol: C.stone });
+        }
+
+        /* =============== 스타일별 입면 (남측 정면) =============== */
         if (styleKey === 'cafe') {
           if (isG) {
-            storefront(seg.x0 + 0.55, seg.x1 - 0.55, zA + 0.36, zB - 0.58, ys, 1.8);
-            var axL = seg.x0 + 0.3, axR = seg.x1 - 0.3;
-            quad([[axL, ys - 1.25, zB - 0.74], [axR, ys - 1.25, zB - 0.74], [axR, ys, zB - 0.3], [axL, ys, zB - 0.3]], C.wood, { ds: true });
-            box(axL, axR, ys - 1.31, ys - 1.23, zB - 0.82, zB - 0.68, C.woodDark, {});
+            var sl0 = x1 - Math.min(2.3, wW * 0.2), sl1 = x1 - 0.2;
+            var gx0 = x0 + 0.55, gx1 = Math.min(x1 - 0.55, sl0 - 0.28);
+            addStorefront('S', ys, gx0, gx1, 0.42, Math.min(z1 - 0.85, 3.02), { step: 1.12, frameCol: C.frameDark });
+            // 폴딩 도어 강조 레일
+            sideBox('S', ys, gx0, gx1, Math.min(z1 - 0.85, 3.02) - 0.01, Math.min(z1 - 0.85, 3.02) + 0.07, 0.06, 0.12, C.frameDark, { noStroke: true });
+            // 우드 슬랫 포인트 월 (우측 1/4)
+            box(sl0, sl1, ys - 0.06, ys, 0.5, z1 - 0.82, C.wood, {});
+            for (var slk = 0; slk < 12; slk++) faceQuad('S', ys - 0.062, sl0 + 0.1 + (sl1 - sl0 - 0.2) * slk / 11 - 0.018, sl0 + 0.1 + (sl1 - sl0 - 0.2) * slk / 11 + 0.018, 0.55, z1 - 0.88, 0.004, C.woodDark, { ds: true, noStroke: true });
+            // 스트라이프 어닝
+            addAwning('S', ys, x0 + 0.3, x1 - 0.3, Math.min(z1 - 0.30, 3.38), { depth: 1.35, drop: 0.5, colA: [47, 111, 94], colB: [244, 238, 224] });
+            // 어닝 위 간판
+            var csgW = Math.min(wW * 0.42, 4.6);
+            addSign('S', ys, (x0 + x1) / 2 - csgW / 2, (x0 + x1) / 2 + csgW / 2, z1 - 0.7 + 0.0, z1 - 0.05, C.navy, { accent: 'rgba(212,176,107,0.95)' });
+            // 전면 우드 데크 + 테이블·파라솔
+            var deckD = Math.min(3.0, Math.max(1.6, (ys - (-D / 2)) - 0.9));
+            var deckX1 = x1 - 0.2;
+            var deckX0 = hasPark ? Math.max(x0 + 1.2, pk.x1 + 0.4) : x0 + 0.2;
+            if (deckX1 - deckX0 > 2.6) {
+              addDeck(deckX0, deckX1, ys - deckD, ys - 0.05, 0.24, 0.22);
+              var nT = Math.max(1, Math.min(3, Math.floor((deckX1 - deckX0) / 2.35)));
+              for (var ti = 0; ti < nT; ti++) {
+                var tcx = deckX0 + (deckX1 - deckX0) * (ti + 0.5) / nT;
+                addTableSet(tcx, ys - deckD * 0.52, 0.24, {});
+                if (ti % 2 === 0 && deckD > 2.0) addParasol(tcx, ys - deckD * 0.52, 0.24, { r: 1.12, h: 2.25 });
+              }
+              // 데크 화분
+              box(deckX1 - 0.65, deckX1 - 0.25, ys - deckD + 0.15, ys - deckD + 0.6, 0.24, 0.68, C.woodDark, { topCol: C.hedge });
+              trees.push({ x: deckX1 - 0.45, y: ys - deckD + 0.37, r: 0.42, kind: 'pot' });
+            }
           } else {
-            var nC = Math.max(1, Math.floor(wW / 2.8));
+            // 상층: 우드 프레임 큰 창 + 목재 루버
+            var nC = Math.max(1, Math.floor(wW / 2.9));
             for (var c1 = 0; c1 < nC; c1++) {
-              var cx1 = seg.x0 + wW * (c1 + 0.5) / nC;
-              winS(cx1, Math.min(1.8, wW / nC * 0.6), zA + Math.min(1.0, fh * 0.3), zA + Math.min(1.0, fh * 0.3) + Math.min(1.6, fh * 0.48), ys);
+              var cxc = x0 + wW * (c1 + 0.5) / nC;
+              addWindow('S', ys, cxc, Math.min(2.0, wW / nC * 0.62), z0 + 0.95, z0 + 0.95 + Math.min(1.75, fh * 0.56), { frameCol: C.woodDark, sillCol: C.concrete });
+              if (c1 % 2 === 1) addBalcony('S', ys, cxc, Math.min(2.2, wW / nC * 0.74), z0, { depth: 0.72, slabCol: C.deck, floorCol: C.deck, railH: 0.98 });
+            }
+            // 수직 우드 루버 포인트
+            var lvx0 = x0 + 0.35, lvx1 = x0 + 0.35 + Math.min(1.4, wW * 0.12);
+            for (var lk = 0; lk < 5; lk++) {
+              var lx0 = lvx0 + (lvx1 - lvx0) * lk / 4;
+              box(lx0 - 0.045, lx0 + 0.045, ys - 0.24, ys, z0 + 0.1, z1 - 0.1, C.wood, { topCol: C.wood });
             }
           }
         } else if (styleKey === 'house') {
-          var sill = zA + Math.min(0.95, fh * 0.3), wh = Math.min(1.5, fh * 0.46);
+          var sillH = z0 + Math.min(0.95, fh * 0.3), whH = Math.min(1.5, fh * 0.46);
           if (isG) {
-            door((seg.x0 + seg.x1) / 2, 1.1, zA + 0.25, zA + 2.35, ys);
-            box((seg.x0 + seg.x1) / 2 - 1.3, (seg.x0 + seg.x1) / 2 + 1.3, ys - 1.2, ys, 0, 0.28, C.concrete, { shadow: true });
-            if (wW > 6) {
-              winS(seg.x0 + wW * 0.22, Math.min(1.7, wW * 0.2), sill, sill + wh, ys);
-              winS(seg.x1 - wW * 0.22, Math.min(1.7, wW * 0.2), sill, sill + wh, ys);
+            // 출입구 + 우드 포치 퍼걸러
+            var hdx = (x0 + x1) / 2;
+            addGlassDoor('S', ys, hdx, 1.18, 0.16, 2.3, { frameCol: C.woodDark });
+            addCanopy('S', ys, hdx, 2.9, 2.55, 1.25, C.wood, { fascia: C.woodDark, topCol: C.wood });
+            // 퍼걸러 상부 슬랫
+            var pg0 = hdx - 1.7, pg1 = hdx + 1.7;
+            box(pg0, pg0 + 0.12, ys - 1.35, ys, 0, 2.62, C.woodDark, { topCol: C.woodDark });
+            box(pg1 - 0.12, pg1, ys - 1.35, ys, 0, 2.62, C.woodDark, { topCol: C.woodDark });
+            box(pg0, pg1, ys - 1.42, ys - 1.3, 2.62, 2.74, C.woodDark, { topCol: C.wood });
+            for (var pgk = 0; pgk < 7; pgk++) {
+              var pgx = pg0 + (pg1 - pg0) * (pgk + 0.5) / 7;
+              box(pgx - 0.035, pgx + 0.035, ys - 1.38, ys, 2.74, 2.84, C.wood, { topCol: C.wood });
+            }
+            // 창호
+            if (wW > 6.2) {
+              addWindow('S', ys, x0 + wW * 0.2, Math.min(1.75, wW * 0.2), sillH, sillH + whH, { frameCol: C.frame, mv: 1 });
+              addWindow('S', ys, x1 - wW * 0.2, Math.min(1.75, wW * 0.2), sillH, sillH + whH, { frameCol: C.frame, mv: 1 });
+            } else {
+              addWindow('S', ys, x0 + wW * 0.25, 1.4, sillH, sillH + whH, { frameCol: C.frame, mv: 1 });
+            }
+            // 우드 사이딩 포인트 (좌측)
+            var swx0 = x0 + 0.12, swx1 = Math.min(x0 + 0.12 + wW * 0.16, hdx - 1.7);
+            if (swx1 - swx0 > 0.7) {
+              faceQuad('S', ys, swx0, swx1, 0.55, z1 - 0.05, 0.055, C.wood, { ds: true, noStroke: true });
+              for (var hsl = 0; hsl < 9; hsl++) {
+                var hz = 0.62 + (z1 - 0.75) * hsl / 8;
+                quad([swx0 + 0.04, ys - 0.06, hz - 0.015], [swx1 - 0.04, ys - 0.06, hz - 0.015], [swx1 - 0.04, ys - 0.06, hz + 0.015], [swx0 + 0.04, ys - 0.06, hz + 0.015], [96, 68, 44, 0.45], { ds: true, noStroke: true });
+              }
             }
           } else {
-            var nH = Math.max(1, Math.floor(wW / 3));
-            for (var c2 = 0; c2 < nH; c2++) winS(seg.x0 + wW * (c2 + 0.5) / nH, Math.min(1.9, wW / nH * 0.58), sill, sill + wh, ys);
+            var nH = Math.max(1, Math.floor(wW / 3.1));
+            for (var c2 = 0; c2 < nH; c2++) {
+              var cxh = x0 + wW * (c2 + 0.5) / nH;
+              addWindow('S', ys, cxh, Math.min(1.9, wW / nH * 0.58), sillH, sillH + whH, { frameCol: C.frame, mv: 1 });
+            }
+            // 작은 우드 발코니
+            if (wW > 7) addBalcony('S', ys, x1 - wW * 0.22, 2.2, z0, { depth: 0.8, slabCol: C.deck, floorCol: C.deck });
           }
         } else if (styleKey === 'pension') {
           if (isG) {
-            storefront(seg.x0 + 0.5, seg.x1 - 0.5, zA + 0.36, zB - 0.58, ys, 1.7);
+            addStorefront('S', ys, x0 + 0.6, x1 - 0.6, 0.42, Math.min(z1 - 0.78, 2.95), { step: 1.85, frameCol: C.frameDark });
+            // 로비 출입문
+            addGlassDoor('S', ys, (x0 + x1) / 2, 1.5, 0.16, 2.35, { frameCol: C.frameDark });
+            addCanopy('S', ys, (x0 + x1) / 2, 2.6, 2.62, 1.15, C.white, { fascia: C.woodDark });
           } else {
-            box(seg.x0 + 0.25, seg.x1 - 0.25, ys - 1.25, ys, zA, zA + 0.18, C.deck, { shadow: true });
-            box(seg.x0 + 0.25, seg.x1 - 0.25, ys - 1.31, ys - 1.23, zA + 0.18, zA + 1.05, C.rail, { shadow: true });
-            var nP = Math.max(1, Math.floor(wW / 3.1));
-            for (var c3 = 0; c3 < nP; c3++) winS(seg.x0 + wW * (c3 + 0.5) / nP, Math.min(1.8, wW / nP * 0.58), zA + 1.05, zA + 1.05 + Math.min(1.6, fh * 0.52), ys);
-          }
-        } else if (styleKey === 'neigh' && !isG) {
-          var sillN = zA + Math.min(0.95, fh * 0.28), whN = Math.min(1.6, fh * 0.46);
-          var nN = Math.max(1, Math.floor(wW / 2.9));
-          for (var c4 = 0; c4 < nN; c4++) winS(seg.x0 + wW * (c4 + 0.5) / nN, Math.min(1.9, wW / nN * 0.58), sillN, sillN + whN, ys);
-          if (seg.i === 1) box(seg.x0 + 0.3, seg.x1 - 0.3, ys - 0.2, ys - 0.02, zA + 0.2, zA + 0.9, C.gold, {});
-        } else if (styleKey === 'multi') {
-          var sillM = zA + Math.min(0.85, fh * 0.26), whM = Math.min(1.45, fh * 0.44);
-          if (isG) {
-            var mcx = (seg.x0 + seg.x1) / 2;
-            door(mcx, 1.15, zA + 0.25, zA + 2.35, ys);
-            box(mcx - 1.5, mcx + 1.5, ys - 1.1, ys, zA + 2.6, zA + 2.85, C.concrete, {});
-            var nM = Math.max(1, Math.floor(wW / 3.4));
-            for (var c5 = 0; c5 < nM; c5++) {
-              var cx5 = seg.x0 + wW * (c5 + 0.5) / nM;
-              if (Math.abs(cx5 - mcx) < 1.9) continue;
-              winS(cx5, Math.min(1.5, wW / nM * 0.5), sillM, sillM + whM, ys);
+            // 전면 발코니(가로 전체) + 와이드 통창
+            var bd0 = x0 + 0.3, bd1 = x1 - 0.3;
+            addBalcony('S', ys, (bd0 + bd1) / 2, bd1 - bd0, z0, { depth: 0.92, slabCol: C.white, floorCol: C.deck, railH: 1.04 });
+            var nP = Math.max(1, Math.round(wW / 3.2));
+            for (var c3 = 0; c3 < nP; c3++) {
+              var cxp = x0 + wW * (c3 + 0.5) / nP;
+              addWindow('S', ys, cxp, Math.min(2.35, wW / nP * 0.7), z0 + 0.18, Math.min(z1 - 0.52, z0 + 2.35), { frameCol: C.frame, mv: 2, mh: 0.74 });
             }
+            // 목재 루버 핀 (브리즈 솔레이유) — 우측 1/3
+            var finW = Math.min(2.6, wW * 0.26);
+            var finX0 = x1 - finW - 0.35;
+            // 핀은 창 사이가 아닌 상층에만 배치(창 가림 최소화): 벽면 앞 0.3m 돌출
+            var finSegs = 9;
+            for (var fk = 0; fk < finSegs; fk++) {
+              var fx = finX0 + finW * fk / (finSegs - 1);
+              box(fx - 0.045, fx + 0.045, ys - 0.34, ys - 0.02, z0 + 0.15, z1 - 0.15, C.wood, { topCol: C.wood });
+            }
+          }
+        } else if (styleKey === 'neigh') {
+          if (!isG) {
+            var sillN = z0 + Math.min(0.92, fh * 0.28), whN = Math.min(1.65, fh * 0.46);
+            var nN = Math.max(1, Math.floor(wW / 2.9));
+            for (var c4 = 0; c4 < nN; c4++) {
+              var cxn = x0 + wW * (c4 + 0.5) / nN;
+              addWindow('S', ys, cxn, Math.min(1.9, wW / nN * 0.58), sillN, sillN + whN, { frameCol: C.frame, mv: 1 });
+              // 창 위 미니 차양 슬래브
+              sideBox('S', ys, cxn - Math.min(1.05, wW / nN * 0.33), cxn + Math.min(1.05, wW / nN * 0.33), sillN + whN + 0.28, sillN + whN + 0.38, 0, 0.42, C.white, { topCol: C.coping });
+            }
+            // 수직 피어 띠
+            faceQuad('S', ys, x0 + 0.3, x0 + 0.55, z0 + 0.1, z1 - 0.1, 0.055, C.white, { ds: true, noStroke: true });
+            faceQuad('S', ys, x1 - 0.55, x1 - 0.3, z0 + 0.1, z1 - 0.1, 0.055, C.white, { ds: true, noStroke: true });
+          }
+        } else if (styleKey === 'multi') {
+          var coreW = clamp(wW * 0.12, 0.95, 1.35);
+          var coreX = x1 - 0.72 - coreW / 2;
+          // 계단실 수직 장창 코어 (전 층 공통)
+          addWindow('S', ys, coreX, coreW - 0.36, z0 + 0.55, z1 - 0.32, { frameCol: C.frameDark, mv: 0, mh: 0.46, noCurtain: true, glassCol: [172, 206, 226] });
+          sideBox('S', ys, coreX - coreW / 2 - 0.08, coreX - coreW / 2 + 0.01, z0 + 0.2, z1 - 0.2, 0, 0.085, C.frameDark, { noStroke: true });
+          sideBox('S', ys, coreX + coreW / 2 - 0.01, coreX + coreW / 2 + 0.08, z0 + 0.2, z1 - 0.2, 0, 0.085, C.frameDark, { noStroke: true });
+          var leftX0 = x0 + 0.3, rightX1 = coreX - coreW / 2 - 0.32;
+          var spanM = Math.max(1.2, rightX1 - leftX0);
+          if (isG) {
+            var entX = clamp((x0 + x1) / 2 - wW * 0.10, x0 + 1.5, rightX1 - 1.5);
+            addGlassDoor('S', ys, entX, 1.28, 0.16, 2.28, { frameCol: C.frameDark });
+            addCanopy('S', ys, entX, 3.3, 2.58, 1.1, C.white, { fascia: C.gold });
+            // 우편함 + 인터폰
+            for (var mb = 0; mb < 3; mb++) {
+              box(entX + 0.95 + mb * 0.33, entX + 1.24 + mb * 0.33, ys - 0.14, ys - 0.02, 0.95, 1.2, C.steel, { topCol: C.hvac });
+              box(entX + 0.95 + mb * 0.33, entX + 1.24 + mb * 0.33, ys - 0.14, ys - 0.02, 1.27, 1.52, C.steel, { topCol: C.hvac });
+            }
+            // 1층 측면 창
+            if (entX - 1.6 - leftX0 > 1.6) addWindow('S', ys, (leftX0 + entX - 1.6) / 2, Math.min(1.5, entX - 1.6 - leftX0 - 0.4), 1.2, 2.05, { frameCol: C.frame, mv: 1 });
+            if (rightX1 - (entX + 1.9) > 1.3) addWindow('S', ys, (entX + 1.9 + rightX1) / 2, Math.min(1.5, rightX1 - entX - 2.2), 1.2, 2.05, { frameCol: C.frame, mv: 1 });
           } else {
-            var nB = Math.max(1, Math.floor(wW / 2.6));
+            var nB = Math.max(1, Math.round(spanM / 2.55));
             for (var c6 = 0; c6 < nB; c6++) {
-              var cx6 = seg.x0 + wW * (c6 + 0.5) / nB;
-              var bwid = wW / nB - 0.35;
-              box(cx6 - bwid / 2, cx6 + bwid / 2, ys - 1.05, ys, zA, zA + 0.16, C.concrete, { shadow: true });
-              box(cx6 - bwid / 2, cx6 + bwid / 2, ys - 1.11, ys - 1.03, zA + 0.16, zA + 1.0, C.rail, {});
-              winS(cx6, Math.min(1.6, bwid * 0.72), zA + 0.78, zA + 0.78 + Math.min(1.55, fh * 0.5), ys);
+              var cx6 = leftX0 + spanM * (c6 + 0.5) / nB;
+              var bwid = spanM / nB - 0.28;
+              addBalcony('S', ys, cx6, bwid, z0, { depth: 0.85, slabCol: C.white });
+              addWindow('S', ys, cx6, Math.min(1.72, bwid * 0.7), z0 + 0.2, Math.min(z1 - 0.45, z0 + 2.16), { frameCol: C.frame, mv: 1 });
             }
           }
         } else if (styleKey === 'mixed') {
           if (isG) {
-            storefront(seg.x0 + 0.55, seg.x1 - 0.55, zA + 0.36, zB - 0.95, ys, 2.0);
-            box(seg.x0 + 0.3, seg.x1 - 0.3, ys - 0.2, ys - 0.02, zB - 0.86, zB - 0.16, C.gold, {});
-            box(seg.x0 - 0.04, seg.x0 + 0.5, ys - 0.1, ys - 0.0, zA + 0.32, zB, C.stoneDark, {});
-            box(seg.x1 - 0.5, seg.x1 + 0.04, ys - 0.1, ys - 0.0, zA + 0.32, zB, C.stoneDark, {});
+            addStorefront('S', ys, x0 + 0.6, x1 - 2.45, 0.4, Math.min(z1 - 0.95, 2.95), { step: 2.0, frameCol: C.frameDark });
+            addGlassDoor('S', ys, x1 - 1.35, 1.05, 0.16, 2.2, { frameCol: C.frameDark });
+            // 골드 간판 띠
+            var msgW = Math.min(wW * 0.58, 6.4);
+            addSign('S', ys, (x0 + x1) / 2 - msgW / 2 - 0.9, (x0 + x1) / 2 + msgW / 2 - 0.9, z1 - 0.9, z1 - 0.1, C.navy);
+            // 어닝 (상점 앞)
+            addAwning('S', ys, x0 + 0.55, x1 - 2.55, Math.min(z1 - 0.5, 3.3), { depth: 1.05, drop: 0.42, colA: [36, 54, 76], colB: [36, 54, 76], solid: true });
+            // 석재 코너 피어
+            box(x0 - 0.07, x0 + 0.34, ys - 0.07, ys + 0.06, 0, z1 - 0.02, C.stoneDark, { topCol: C.stone });
+            box(x1 - 0.34, x1 + 0.07, ys - 0.07, ys + 0.06, 0, z1 - 0.02, C.stoneDark, { topCol: C.stone });
           } else {
-            var nX = Math.max(1, Math.floor(wW / 2.9));
+            var sillX = z0 + 0.95, whX = Math.min(1.6, fh * 0.5);
+            var nX = Math.max(1, Math.floor(wW / 2.95));
             for (var c7 = 0; c7 < nX; c7++) {
-              var cx7 = seg.x0 + wW * (c7 + 0.5) / nX;
-              winS(cx7, Math.min(1.7, wW / nX * 0.55), zA + 0.95, zA + 0.95 + Math.min(1.55, fh * 0.5), ys);
-              if (seg.i <= 3 && wW / nX > 2.2) {
-                box(cx7 - wW / nX * 0.36, cx7 + wW / nX * 0.36, ys - 0.8, ys, zA, zA + 0.14, C.concrete, { shadow: true });
-                box(cx7 - wW / nX * 0.36, cx7 + wW / nX * 0.36, ys - 0.86, ys - 0.78, zA + 0.14, zA + 0.92, C.rail, {});
-              }
+              var cx7 = x0 + wW * (c7 + 0.5) / nX;
+              addWindow('S', ys, cx7, Math.min(1.72, wW / nX * 0.56), sillX, sillX + whX, { frameCol: C.frame, mv: 1 });
+              if (seg.i <= 3 && wW / nX > 2.2) addBalcony('S', ys, cx7, Math.min(1.95, wW / nX * 0.68), z0, { depth: 0.72, slabCol: C.white, railH: 0.96 });
             }
           }
         }
 
-        /* ---- 측면 창 ---- */
-        if (seg.depth >= 5) {
-          var nS = Math.max(1, Math.floor(seg.depth / 3.6));
+        /* =============== 측면 창호 (동/서) =============== */
+        if (depth >= 5) {
+          var nS = Math.max(1, Math.floor(depth / 3.8));
           for (var e = 0; e < nS; e++) {
-            var cyw = ys + seg.depth * (e + 0.5) / nS;
-            var ww = Math.min(1.3, seg.depth / nS * 0.45);
-            var sZ = zA + fh * 0.34, sH = Math.min(1.4, fh * 0.44);
-            winSide('e', cyw, ww, sZ, sZ + sH, seg.x1);
-            winSide('w', cyw, ww, sZ, sZ + sH, seg.x0);
+            var cyw = ys + depth * (e + 0.5) / nS;
+            var wwS = Math.min(1.3, depth / nS * 0.45);
+            var sZ = z0 + fh * 0.34, sH = Math.min(1.4, fh * 0.44);
+            addWindow('E', x1, cyw, wwS, sZ, sZ + sH, { frameCol: C.frame, mv: 0 });
+            addWindow('W', x0, cyw, wwS, sZ, sZ + sH, { frameCol: C.frame, mv: 0 });
           }
         }
-      } /* seg */
 
-      /* ---- 지붕 ---- */
-      var topSeg = b.segs[b.segs.length - 1];
-      if (topSeg) {
-        var zt = topSeg.z1, ty0 = ys, ty1 = topSeg.yn;
-        if (styleKey === 'house') {
-          var rh = M.roofH;
-          var rx0 = b.x0 - 0.4, rx1 = b.x1 + 0.4, ry0 = ty0 - 0.4, ry1 = ty1 + 0.4;
-          var rym = (ry0 + ry1) / 2;
-          quad([[rx0, ry1, zt], [rx0, ry0, zt], [rx0, rym, zt + rh]], C.ivory, {});
-          quad([[rx1, ry0, zt], [rx1, ry1, zt], [rx1, rym, zt + rh]], C.ivory, {});
-          quad([[rx0, ry0, zt], [rx1, ry0, zt], [rx1, rym, zt + rh], [rx0, rym, zt + rh]], C.roofSlate, {});
-          quad([[rx1, ry1, zt], [rx0, ry1, zt], [rx0, rym, zt + rh], [rx1, rym, zt + rh]], C.roofSlate, {});
-          box(rx0, rx1, rym - 0.12, rym + 0.12, zt + rh - 0.1, zt + rh + 0.1, C.frame, {});
-          pushShadow(rx0, rx1, ry0, ry1, zt, zt + rh * 0.65);
-          if (b.w > 4) {
-            var chx = b.x0 + b.w * 0.72;
-            box(chx - 0.35, chx + 0.35, rym + 0.35, rym + 0.95, zt + rh * 0.5, zt + rh + 0.75, C.stone, { shadow: true });
+        /* =============== 벽면 외장 질감 (프로시저럴 줄눈) =============== */
+        if (wallBox && wallBox.s) {
+          var sl = wallBox.s.lines3 || [];
+          if (styleKey === 'multi') {
+            for (var jz = z0 + 0.9; jz < z1 - 0.15; jz += 0.9) sl.push({ a: [x0 + 0.06, ys - 0.012, jz], b: [x1 - 0.06, ys - 0.012, jz], col: 'rgba(15,35,61,0.10)', lw: 0.0013 });
+          } else if (styleKey === 'neigh' && !isG) {
+            for (var nz = z0 + 1.0; nz < z1 - 0.2; nz += 1.0) sl.push({ a: [x0 + 0.06, ys - 0.012, nz], b: [x1 - 0.06, ys - 0.012, nz], col: 'rgba(15,35,61,0.09)', lw: 0.0013 });
+            for (var nvx = x0 + 1.4; nvx < x1 - 0.5; nvx += 1.4) sl.push({ a: [nvx, ys - 0.012, z0 + 0.15], b: [nvx, ys - 0.012, z1 - 0.15], col: 'rgba(15,35,61,0.07)', lw: 0.0012 });
+          } else if (styleKey === 'pension') {
+            for (var pz = z0 + 0.65; pz < z1 - 0.2; pz += 0.33) sl.push({ a: [x0 + 0.05, ys - 0.012, pz], b: [x1 - 0.05, ys - 0.012, pz], col: 'rgba(120,90,60,0.13)', lw: 0.0012 });
+          } else if (styleKey === 'mixed' && !isG) {
+            for (var mz = z0 + 0.44; mz < z1 - 0.2; mz += 0.44) sl.push({ a: [x0 + 0.05, ys - 0.012, mz], b: [x1 - 0.05, ys - 0.012, mz], col: 'rgba(80,44,34,0.20)', lw: 0.0013 });
+          } else if (styleKey === 'house') {
+            for (var hz2 = z0 + 0.5; hz2 < z1 - 0.2; hz2 += 0.5) sl.push({ a: [x0 + 0.05, ys - 0.012, hz2], b: [x1 - 0.05, ys - 0.012, hz2], col: 'rgba(15,35,61,0.08)', lw: 0.0012 });
+          }
+          wallBox.s.lines3 = sl;
+        }
+      } /* seg loop */
+
+      /* =============== 지붕 (블록별) =============== */
+      var yNTop = topSeg.yn;
+      if (styleKey === 'house') {
+        var rh = M.roofH, ov = 0.5;
+        var rx0 = x0 - 0.14, rx1 = x1 + 0.14, ry0 = ys - ov, ry1 = yNTop + ov;
+        var rym = (ry0 + ry1) / 2, zr = zt + rh;
+        // 박공 벽면 (양 끝)
+        addFace([[x0, ys, zt], [x0, yNTop, zt], [x0, rym, zr]], wallCol, { ds: true, noStroke: true });
+        addFace([[x1, yNTop, zt], [x1, ys, zt], [x1, rym, zr]], wallCol, { ds: true, noStroke: true });
+        // 경사 지붕면
+        var rs = quad([rx0, ry0, zt], [rx1, ry0, zt], [rx1, rym, zr], [rx0, rym, zr], C.roofSlate, { ds: true });
+        var rn = quad([rx1, ry1, zt], [rx0, ry1, zt], [rx0, rym, zr], [rx1, rym, zr], C.roofDark, { ds: true });
+        var tl1 = [], tl2 = [];
+        for (var tr = 1; tr <= 3; tr++) {
+          var tf = tr / 4;
+          tl1.push({ a: [rx0, ry0 + (rym - ry0) * tf, zt + rh * tf + 0.012], b: [rx1, ry0 + (rym - ry0) * tf, zt + rh * tf + 0.012], col: 'rgba(20,30,44,0.22)', lw: 0.0016 });
+          tl2.push({ a: [rx1, ry1 - (ry1 - rym) * tf, zt + rh * tf + 0.012], b: [rx0, ry1 - (ry1 - rym) * tf, zt + rh * tf + 0.012], col: 'rgba(20,30,44,0.22)', lw: 0.0016 });
+        }
+        for (var tcx2 = rx0 + 1.2; tcx2 < rx1 - 0.4; tcx2 += 1.2) {
+          tl1.push({ a: [tcx2, ry0, zt + 0.01], b: [tcx2, rym, zr + 0.01], col: 'rgba(255,255,255,0.07)', lw: 0.0012 });
+          tl2.push({ a: [tcx2, ry1, zt + 0.01], b: [tcx2, rym, zr + 0.01], col: 'rgba(255,255,255,0.07)', lw: 0.0012 });
+        }
+        rs.lines3 = tl1; rn.lines3 = tl2;
+        // 용마루 캡
+        box(rx0 - 0.03, rx1 + 0.03, rym - 0.1, rym + 0.1, zr - 0.02, zr + 0.1, C.roofDark, { topCol: C.roofSlate });
+        // 처마 파스시아
+        addFace([[rx0, ry0, zt - 0.16], [rx1, ry0, zt - 0.16], [rx1, ry0, zt + 0.02], [rx0, ry0, zt + 0.02]], C.ivory, { ds: true, noStroke: true });
+        addFace([[rx0, ry1, zt - 0.16], [rx1, ry1, zt - 0.16], [rx1, ry1, zt + 0.02], [rx0, ry1, zt + 0.02]], C.ivory, { ds: true, noStroke: true });
+        // 처마 그림자 (벽면 상단)
+        faceQuad('S', ys, x0, x1, zt - 0.5, zt, 0.016, [15, 35, 61, 0.18], { ds: true, noStroke: true });
+        faceQuad('E', x1, ys, yNTop, zt - 0.36, zt, 0.016, [15, 35, 61, 0.12], { ds: true, noStroke: true });
+        faceQuad('W', x0, ys, yNTop, zt - 0.36, zt, 0.016, [15, 35, 61, 0.12], { ds: true, noStroke: true });
+        // 굴뚝
+        var chx = x0 + wW * 0.74, chy = rym + 0.5;
+        box(chx - 0.38, chx + 0.38, chy - 0.38, chy + 0.38, zt + rh * 0.25, zr + 0.72, C.stone, { topCol: C.stoneDark, shadow: true });
+        box(chx - 0.48, chx + 0.48, chy - 0.48, chy + 0.48, zr + 0.72, zr + 0.86, C.stoneDark, { topCol: C.concreteDark });
+        box(chx - 0.24, chx + 0.24, chy - 0.24, chy + 0.24, zr + 0.86, zr + 0.92, C.black, {});
+        // 지붕 위 환기 루버
+        box(x0 + wW * 0.2, x0 + wW * 0.2 + 0.7, rym + 0.9, rym + 1.25, zt + rh * 0.34, zt + rh * 0.34 + 0.36, C.steel, { topCol: C.rail });
+        // 우드 테라스 + 정원
+        var trX0 = Math.max(x0 - 0.4, entGuid - 2.2), trX1 = Math.min(x1 + 0.4, entGuid + 2.2);
+        if (trX1 - trX0 > 2.4 && ys - (-D / 2) > 2.2) addDeck(trX0, trX1, ys - 1.25, ys - 0.02, 0.2, 0.18);
+        pushShadow(x0 - 0.14, x1 + 0.14, ry0, ry1, zt, zr);
+      } else {
+        /* 평지붕: 파라펫 + 두겁 + 방수 슬래브 테두리 + 옥상 설비 */
+        var ph = M.roofH || 0.85;
+        // 옥상 방수면(상층 박스 top)은 이미 box topCol=membrane 로 생성됨
+        addParapet(x0, x1, ys, yNTop, zt, ph);
+        // 옥상 방수 슬래브 테두리(물끊기 홈)
+        box(x0 + 0.22, x1 - 0.22, ys + 0.22, yNTop - 0.22, zt - 0.02, zt + 0.03, [188, 186, 177], {});
+
+        if (styleKey === 'multi') {
+          // 계단실 옥탑
+          var cW2 = 2.0, cX = Math.min(x1 - cW2 - 0.35, Math.max(x0 + 0.4, x1 - 0.72 - cW2 / 2));
+          box(cX, cX + cW2, ys + 0.55, ys + 0.55 + 1.7, zt, zt + 2.15, C.ivory, { topCol: C.membrane, shadow: true });
+          box(cX - 0.14, cX + cW2 + 0.14, ys + 0.41, ys + 0.55 + 1.84, zt + 2.15, zt + 2.29, C.coping, { topCol: C.coping });
+          // 옥탑 문
+          quad([cX + 0.55, ys + 0.55 - 0.02, zt], [cX + 1.45, ys + 0.55 - 0.02, zt], [cX + 1.45, ys + 0.55 - 0.02, zt + 1.85], [cX + 0.55, ys + 0.55 - 0.02, zt + 1.85], C.steel, { ds: true, noStroke: true });
+          quad([cX + 0.62, ys + 0.55 - 0.03, zt + 0.08], [cX + 1.38, ys + 0.55 - 0.03, zt + 0.08], [cX + 1.38, ys + 0.55 - 0.03, zt + 1.77], [cX + 0.62, ys + 0.55 - 0.03, zt + 1.77], C.frameDark, { ds: true, noStroke: true });
+          // 옥상 설비
+          addHVAC(x0 + 1.35, ys + 1.55, zt, 1.1);
+          addHVAC(x0 + 2.55, ys + 1.55, zt, 1.1);
+          if (wW > 7.5) addSolar(x0 + 0.6, Math.min(x1 - 0.5, x0 + 6.6), yNTop - 1.55, zt + 0.02);
+          // 물탱크
+          var tkx = x0 + wW * 0.24;
+          box(tkx - 0.55, tkx + 0.55, yNTop - 2.4, yNTop - 1.3, zt, zt + 1.35, C.tank, { topCol: C.white, shadow: true });
+          for (var tb = 1; tb <= 3; tb++) faceQuad('S', yNTop - 2.4, tkx - 0.55, tkx + 0.55, zt + 0.25 + tb * 0.28, zt + 0.31 + tb * 0.28, 0.014, 'rgba(15,35,61,0.18)', { ds: true, noStroke: true });
+        } else if (styleKey === 'mixed') {
+          // 옥탑 + 테라스 난간
+          box(x0 + 0.6, x0 + 2.7, ys + 0.55, ys + 2.3, zt, zt + 2.1, C.ivory, { topCol: C.membrane, shadow: true });
+          box(x0 + 0.46, x0 + 2.84, ys + 0.41, ys + 2.44, zt + 2.1, zt + 2.24, C.coping, { topCol: C.coping });
+          quad([x0 + 1.0, ys + 0.53, zt], [x0 + 1.9, ys + 0.53, zt], [x0 + 1.9, ys + 0.53, zt + 1.82], [x0 + 1.0, ys + 0.53, zt + 1.82], C.steel, { ds: true, noStroke: true });
+          addHVAC(x1 - 1.6, ys + 1.5, zt, 1.1);
+          addHVAC(x1 - 2.9, ys + 1.5, zt, 1.1);
+          if (wW > 7.5) addSolar(x0 + 3.4, Math.min(x1 - 0.6, x0 + 8.6), yNTop - 1.6, zt + 0.02);
+        } else if (styleKey === 'neigh') {
+          // 옥상 간판 프레임
+          var bw2 = Math.min(wW * 0.6, 7.6);
+          var bsx = (x0 + x1) / 2 - bw2 / 2;
+          box(bsx + 0.3, bsx + 0.45, ys + 0.4, ys + 0.58, zt + ph, zt + ph + 2.1, C.steel, { topCol: C.steel });
+          box(bsx + bw2 - 0.45, bsx + bw2 - 0.3, ys + 0.4, ys + 0.58, zt + ph, zt + ph + 2.1, C.steel, { topCol: C.steel });
+          addSign('S', ys + 0.36, bsx, bsx + bw2, zt + ph + 0.65, zt + ph + 1.95, C.navy, { accent: 'rgba(212,176,107,0.95)' });
+          // 옥탑 + 설비
+          box(x1 - 3.4, x1 - 1.2, ys + 1.1, ys + 2.9, zt, zt + 2.05, C.ivory, { topCol: C.membrane, shadow: true });
+          box(x1 - 3.54, x1 - 1.06, ys + 0.96, ys + 3.04, zt + 2.05, zt + 2.19, C.coping, { topCol: C.coping });
+          addHVAC(x0 + 1.5, ys + 1.5, zt, 1.15);
+          addHVAC(x0 + 2.8, ys + 1.5, zt, 1.15);
+          if (wW > 8) addSolar(x0 + 0.6, Math.min(x0 + 7.2, x1 - 4.2), yNTop - 1.55, zt + 0.02);
+        } else if (styleKey === 'pension') {
+          // 루프탑 데크 + 미니 풀 + 유리 난간 (주 블록)
+          if (bi === 0 && wW > 5.5) {
+            var rdX0 = x0 + 0.35, rdX1 = x1 - 0.35, rdY0 = ys + 0.45, rdY1 = yNTop - 0.35;
+            if (rdX1 - rdX0 > 3 && rdY1 - rdY0 > 3) {
+              addDeck(rdX0, rdX0 + (rdX1 - rdX0) * 0.55, rdY0, rdY1, zt + 0.26, 0.14);
+              // 미니 풀
+              var plx0 = rdX0 + (rdX1 - rdX0) * 0.6, plx1 = rdX1 - 0.15, ply0 = rdY0 + 0.3, ply1 = rdY1 - 0.35;
+              if (plx1 - plx0 > 1.8 && ply1 - ply0 > 1.3) {
+                var poolF = box(plx0, plx1, ply0, ply1, zt + 0.02, zt + 0.5, C.white, { topCol: C.water, shadow: true });
+                var wl = [];
+                for (var ww2 = 1; ww2 <= 3; ww2++) { var wy = ply0 + (ply1 - ply0) * ww2 / 4; wl.push({ a: [plx0 + 0.12, wy + Math.sin(ww2) * 0.12, zt + 0.512], b: [plx1 - 0.12, wy + Math.cos(ww2) * 0.12, zt + 0.512], col: 'rgba(255,255,255,0.45)', lw: 0.0018 }); }
+                poolF.top.lines3 = wl;
+              }
+              // 유리 난간 (앞·옆)
+              quad([rdX0, ys + 0.35, zt + 0.3], [rdX1, ys + 0.35, zt + 0.3], [rdX1, ys + 0.35, zt + 1.3], [rdX0, ys + 0.35, zt + 1.3], [206, 228, 242, 0.5], { ds: true, noStroke: true });
+              addFace([[rdX0, ys + 0.35, zt + 0.3], [rdX0, ys + 0.35, zt + 1.3], [rdX0, yNTop - 0.35, zt + 1.3], [rdX0, yNTop - 0.35, zt + 0.3]], [206, 228, 242, 0.5], { ds: true, noStroke: true });
+              addFace([[rdX1, ys + 0.35, zt + 0.3], [rdX1, yNTop - 0.35, zt + 0.3], [rdX1, yNTop - 0.35, zt + 1.3], [rdX1, ys + 0.35, zt + 1.3]], [206, 228, 242, 0.5], { ds: true, noStroke: true });
+              // 난간 핸드레일
+              box(rdX0, rdX1, ys + 0.31, ys + 0.39, zt + 1.3, zt + 1.37, C.rail, { topCol: C.steel });
+              box(rdX0 - 0.04, rdX0 + 0.04, ys + 0.35, yNTop - 0.35, zt + 1.3, zt + 1.37, C.rail, { topCol: C.steel });
+              box(rdX1 - 0.04, rdX1 + 0.04, ys + 0.35, yNTop - 0.35, zt + 1.3, zt + 1.37, C.rail, { topCol: C.steel });
+              // 선베드 2개
+              box(rdX0 + 0.5, rdX0 + 1.4, rdY0 + 1.0, rdY0 + 1.6, zt + 0.26, zt + 0.5, C.white, { topCol: C.hvac });
+              box(rdX0 + 0.5, rdX0 + 1.4, rdY0 + 1.85, rdY0 + 2.45, zt + 0.26, zt + 0.5, C.white, { topCol: C.hvac });
+              addParasol(rdX0 + 1.0, rdY0 + 0.55, zt + 0.26, { r: 0.95, h: 1.95, cols: [[244, 238, 224], [190, 152, 78]] });
+            }
+          } else {
+            // 보조 블록: 물탱크 + 장비
+            box(x0 + 1.0, x0 + 2.2, ys + 1.0, ys + 2.1, zt, zt + 1.15, C.tank, { topCol: C.white, shadow: true });
+            addHVAC(x1 - 1.3, ys + 1.25, zt, 1.0);
           }
         } else if (styleKey === 'cafe') {
-          box(b.x0 - 0.22, b.x1 + 0.22, ty0 - 0.22, ty1 + 0.22, zt, zt + M.roofH, C.wood, { topCol: C.roofFlat, shadow: true });
-        } else {
-          var ph = M.roofH;
-          box(b.x0 - 0.07, b.x1 + 0.07, ty0 - 0.07, ty0 + 0.2, zt, zt + ph, C.parapet, { shadow: true });
-          box(b.x0 - 0.07, b.x1 + 0.07, ty1 - 0.2, ty1 + 0.07, zt, zt + ph, C.parapet, { shadow: true });
-          box(b.x0 - 0.07, b.x0 + 0.2, ty0 - 0.07, ty1 + 0.07, zt, zt + ph, C.parapet, { shadow: true });
-          box(b.x1 - 0.2, b.x1 + 0.07, ty0 - 0.07, ty1 + 0.07, zt, zt + ph, C.parapet, { shadow: true });
-          if (styleKey === 'multi') {
-            box(b.x0 + b.w * 0.18, b.x0 + b.w * 0.18 + 1.5, ty1 - 2.2, ty1 - 0.7, zt, zt + 1.5, C.tank, { shadow: true });
-          } else if (styleKey === 'mixed') {
-            box(b.x0 + b.w * 0.62, b.x0 + b.w * 0.62 + 2.2, ty1 - 2.8, ty1 - 0.6, zt, zt + 1.9, C.parapet, { shadow: true });
-          } else if (styleKey === 'neigh') {
-            box(b.x0 + b.w * 0.15, b.x0 + b.w * 0.15 + 2.6, ty1 - 3.0, ty1 - 0.9, zt, zt + 1.7, C.parapet, { shadow: true });
-          } else if (styleKey === 'pension') {
-            box(b.x0 + 0.4, b.x0 + 0.4 + 1.2, ty1 - 2.0, ty1 - 0.8, zt, zt + 1.1, C.tank, { shadow: true });
+          // 루프 가든 플랜터 + 설비
+          var fpx = x0 + 0.5;
+          for (var fp = 0; fp < Math.min(3, Math.floor(wW / 3)); fp++) {
+            var fbx = fpx + fp * (wW - 1.4) / Math.max(1, Math.min(3, Math.floor(wW / 3)));
+            box(fbx, fbx + 1.2, ys + 0.5, ys + 1.0, zt, zt + 0.5, C.woodDark, { topCol: C.hedge });
           }
+          if (wW > 6) addHVAC(x1 - 1.8, ys + 1.75, zt, 1.0);
+          if (wW > 8) addSolar(x0 + 0.5, Math.min(x0 + 5.6, x1 - 2.6), yNTop - 1.5, zt + 0.02);
         }
       }
-    } /* block */
+    } /* block loop */
 
-    /* ---- 카페·펜션 전면 데크 ---- */
-    if ((styleKey === 'cafe' || styleKey === 'pension') && M.segs.length) {
-      var s0 = M.segs[0];
-      var parkTop = 0.35;
-      if (M.parking.n > 0) parkTop = (M.parking.y1 - (-M.D / 2)) + 0.35;
-      var deckDepth = Math.min(3.1, M.frontYard - parkTop - 0.35);
-      var deckX0 = Math.max(s0.x0 + 0.35, M.parking.n > 0 ? M.parking.x1 + 0.45 : s0.x0 + 0.35);
-      var deckX1 = bLastRightX(M) - 0.35;
-      if (deckDepth >= 1.7 && deckX1 - deckX0 >= 2.4) {
-        box(deckX0, deckX1, ys - deckDepth, ys, 0, 0.22, C.deck, { shadow: true });
-        if (styleKey === 'cafe') {
-          var nT = Math.min(3, Math.floor((deckX1 - deckX0) / 2.1));
-          for (var ti = 0; ti < nT; ti++) {
-            var tcx = deckX0 + (deckX1 - deckX0) * (ti + 0.5) / nT;
-            var tcy = ys - deckDepth * 0.5;
-            box(tcx - 0.4, tcx + 0.4, tcy - 0.4, tcy + 0.4, 0.22, 0.94, C.woodDark, {});
-          }
-        }
-        box(deckX0, deckX1, ys - deckDepth - 0.06, ys - deckDepth + 0.02, 0.22, 0.95, C.rail, {});
+    /* 펜션 분동 연결 유리 코어 */
+    if (styleKey === 'pension' && M.blocks.length > 1 && M.blocks[1].segs.length) {
+      var bA = M.blocks[0], bB = M.blocks[1];
+      var gap0 = bA.x1, gap1 = bB.x0;
+      if (gap1 - gap0 > 0.6) {
+        var hB = bB.segs[bB.segs.length - 1].z1;
+        box(gap0 - 0.03, gap1 + 0.03, ys + 0.2, ys + 0.2 + Math.min(bB.segs[0].depth * 0.62, 4.2), 0, hB + 0.55, C.ivory, { topCol: C.membrane, shadow: true });
+        addWindow('S', ys + 0.2, (gap0 + gap1) / 2, Math.max(0.5, gap1 - gap0 - 0.4), 0.5, hB + 0.3, { frameCol: C.frameDark, mv: 0, mh: 0.5, noCurtain: true, glassCol: [176, 208, 228] });
+        box(gap0 - 0.1, gap1 + 0.1, ys + 0.1, ys + 0.2 + Math.min(bB.segs[0].depth * 0.62, 4.2) + 0.1, hB + 0.55, hB + 0.63, C.coping, { topCol: C.coping });
       }
     }
 
-    /* ---- 나무 ---- */
-    var W = M.W, D = M.D;
+    /* 펜션 전면 데크 */
+    if ((styleKey === 'cafe' || styleKey === 'pension') && M.blocks.length) {
+      // 카페 데크는 1층 코드에서 처리. 펜션은 광장형 데크 + 테이블.
+      if (styleKey === 'pension') {
+        var s0 = M.blocks[0].segs[0] || M.segs[0];
+        var dX0 = hasPark ? Math.max(M.blocks[0].x0 + 0.6, pk.x1 + 0.45) : M.blocks[0].x0 + 0.4;
+        var dX1 = bLast.x1 - 0.35;
+        var dDepth = Math.min(2.6, (ys - (-D / 2)) - 0.6 - (hasPark ? (pk.y1 - (-D / 2)) : 0));
+        if (dDepth >= 1.4 && dX1 - dX0 > 2.4) {
+          addDeck(dX0, dX1, ys - dDepth, ys - 0.05, 0.23, 0.21);
+          var nPT = Math.max(1, Math.min(2, Math.floor((dX1 - dX0) / 3.0)));
+          for (var pti = 0; pti < nPT; pti++) {
+            var ptcx = dX0 + (dX1 - dX0) * (pti + 0.5) / nPT;
+            addTableSet(ptcx, ys - dDepth * 0.5, 0.23, {});
+            if (pti === 0) addParasol(ptcx, ys - dDepth * 0.5, 0.23, { r: 1.1, h: 2.2, cols: [[244, 238, 224], [190, 152, 78]] });
+          }
+        }
+      }
+    }
+
+    /* ---- 나무 (가로수 + 정원수) ---- */
     var insideBldg = function (x, y) {
       for (var bb = 0; bb < M.blocks.length; bb++) {
         var blk = M.blocks[bb];
         if (!blk.segs.length) continue;
         var maxY = 0;
         blk.segs.forEach(function (s) { if (s.yn > maxY) maxY = s.yn; });
-        if (x > blk.x0 - 1.4 && x < blk.x1 + 1.4 && y > ys - 1.5 && y < maxY + 1.0) return true;
+        if (x > blk.x0 - 1.3 && x < blk.x1 + 1.3 && y > ys - 1.6 && y < maxY + 0.9) return true;
       }
       return false;
     };
-    var lawnStyle = (styleKey === 'cafe' || styleKey === 'house' || styleKey === 'pension');
-    /* 가로수 (인도) — 모든 스타일 공통 */
-    var street = lawnStyle
-      ? [[-W * 0.3, -D / 2 - 0.8, 1.12], [W * 0.32, -D / 2 - 0.8, 1.02]]
-      : [[W / 2 + 3.4, -D / 2 - 0.8, 1.12], [-W / 2 - 3.4, -D / 2 - 0.8, 1.05]];
-    street.forEach(function (s) { trees.push({ x: s[0], y: s[1], r: s[2] }); });
-    var cand = lawnStyle ? [
-      [-W / 2 + 1.5, ys - 1.5], [W / 2 - 1.5, ys - 1.7],
+    var street = lawn ? [[-W * 0.3, -D / 2 - 0.82, 1.12], [W * 0.32, -D / 2 - 0.82, 1.02]]
+      : [[W / 2 + 3.2, -D / 2 - 0.82, 1.1], [-W / 2 - 3.6, -D / 2 - 0.82, 1.04]];
+    street.forEach(function (s) { trees.push({ x: s[0], y: s[1], r: s[2], kind: 'street' }); });
+    var cand = lawn ? [
+      [-W / 2 + 1.5, ys - 1.6], [W / 2 - 1.5, ys - 1.7],
       [-W / 2 + 1.5, D / 2 - 1.6], [W / 2 - 1.5, D / 2 - 1.7],
-      [0, D / 2 - 1.3], [-W / 2 + 1.4, 0.5], [W / 2 - 1.4, 0.5]
-    ] : [];
-    var want = trees.length + (lawnStyle ? 2 : 0);
-    for (var ci = 0; ci < cand.length && trees.length < want; ci++) {
-      var tx = cand[ci][0], ty = cand[ci][1];
-      if (lawnStyle) {
-        tx = clamp(tx, -W / 2 + 1.1, W / 2 - 1.1);
-        ty = clamp(ty, -D / 2 + 1.0, D / 2 - 1.0);
-        if (insideBldg(tx, ty)) continue;
-        if (M.parking.n > 0 && tx > M.parking.x0 - 1.0 && tx < M.parking.x1 + 1.0 && ty < M.parking.y1 + 0.8) continue;
-      }
-      trees.push({ x: tx, y: ty, r: 1.0 + 0.18 * (ci % 2) });
+      [0, D / 2 - 1.4], [-W / 2 + 1.4, 0.5], [W / 2 - 1.4, 0.5]
+    ] : [
+      [-W / 2 + 1.3, D / 2 - 1.3], [W / 2 - 1.3, D / 2 - 1.3], [W / 2 - 1.3, ys - 1.2]
+    ];
+    var want = trees.length + (lawn ? 2 : 1);
+    for (var ci2 = 0; ci2 < cand.length && trees.length < want; ci2++) {
+      var tx = cand[ci2][0], ty2 = cand[ci2][1];
+      tx = clamp(tx, -W / 2 + 1.05, W / 2 - 1.05);
+      ty2 = clamp(ty2, -D / 2 + 1.0, D / 2 - 1.0);
+      if (insideBldg(tx, ty2)) continue;
+      if (hasPark && tx > pk.x0 - 1.0 && tx < pk.x1 + 1.0 && ty2 < pk.y1 + 0.8) continue;
+      trees.push({ x: tx, y: ty2, r: 0.95 + 0.2 * (ci2 % 2), kind: 'garden' });
     }
 
-    return { faces: faces, trees: trees, shadowPts: shadowPts };
+    /* ---- 그림자 그룹 ---- */
+    if (bldShadow.length) shadowGroups.unshift(bldShadow);
+    return { faces: faces, trees: trees, flats: flats, flatLines: flatLines, flatStrokes: flatStrokes, labels2d: labels2d, shadowGroups: shadowGroups, lamps: lamps, decoLines: [] };
   }
 
-  function bLastRightX(M) { return M.blocks[M.blocks.length - 1].x1; }
+  function viewModeOf(st) {
+    return st.viewKey === 'plan' ? 'plan' : (st.viewKey === 'cad' ? 'cad' : '3d');
+  }
 
-  /* ---------- 렌더링 ---------- */
+  /* ---------- 하늘 지평선 · 구름 ---------- */
+  function drawHorizon(ctx, w, h, V, sky) {
+    var dx = V.target[0] - V.camPos[0], dy = V.target[1] - V.camPos[1];
+    var l = Math.sqrt(dx * dx + dy * dy) || 1; dx /= l; dy /= l;
+    var q = V.project([V.camPos[0] + dx * 4000, V.camPos[1] + dy * 4000, 0]);
+    if (!q.vis) return;
+    var hy = q.y;
+    if (hy < -h * 0.4 || hy > h * 1.6) return;
+    var seed = 3.1;
+    function hills(col, amp, base) {
+      ctx.beginPath(); ctx.moveTo(0, h);
+      for (var x = 0; x <= w; x += Math.max(8, w / 32)) {
+        var yy = hy + base - amp * (0.5 + 0.32 * Math.sin(x * 0.012 + seed) + 0.18 * Math.sin(x * 0.029 + seed * 2.3));
+        ctx.lineTo(x, yy);
+      }
+      ctx.lineTo(w, h); ctx.closePath();
+      ctx.fillStyle = rgbCss(col); ctx.fill();
+    }
+    hills(mixRgb(sky.hillB, sky.low, 0.42), h * 0.05, h * 0.02);
+    hills(mixRgb(sky.hillA, sky.low, 0.30), h * 0.03, h * 0.028);
+  }
+  function drawClouds(ctx, w, h, sky) {
+    ctx.save();
+    for (var i = 0; i < 4; i++) {
+      var cx = w * (0.14 + 0.24 * i) + Math.sin(i * 3.3) * w * 0.04;
+      var cy = h * (0.09 + 0.045 * ((i * 2) % 3));
+      var rx = w * (0.075 + 0.022 * (i % 2)), ry = rx * 0.28;
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rx);
+      g.addColorStop(0, rgbCss(sky.cloud, 0.66)); g.addColorStop(0.6, rgbCss(sky.cloud, 0.30)); g.addColorStop(1, rgbCss(sky.cloud, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  /* ---------- 나무 렌더링 (다층 잎 클러스터 + 곡선 줄기) ---------- */
+  function drawTreeItem(ctx, it, V, w, cad, sky) {
+    var t = it.t;
+    var base = V.project([t.x, t.y, 0]);
+    if (!base.vis) return;
+    var s = base.s;
+    var Ht = t.r * 4.2;
+    var top = V.project([t.x, t.y, Ht]);
+    if (!top.vis) return;
+    var seed = Math.abs(t.x * 3.7 + t.y * 5.1) + 1.3;
+    var stemX = base.x + (hash01(seed) - 0.5) * 0.35 * s;
+    if (cad) {
+      ctx.strokeStyle = 'rgba(18,52,88,0.85)'; ctx.lineWidth = Math.max(0.9, 0.065 * s); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.quadraticCurveTo(stemX, (base.y + top.y) / 2, top.x, top.y); ctx.stroke();
+      var c0 = V.project([t.x, t.y, Ht * 0.72]);
+      if (!c0.vis) return;
+      var rr = t.r * 1.0 * s;
+      ctx.fillStyle = 'rgba(232,242,232,0.85)';
+      ctx.strokeStyle = 'rgba(18,52,88,0.80)'; ctx.lineWidth = Math.max(0.8, 0.052 * s);
+      [[-0.3, 0.22, 0.82], [0.35, 0.1, 0.74], [0, -0.3, 0.78]].forEach(function (cl) {
+        ctx.beginPath(); ctx.arc(c0.x + rr * cl[0], c0.y + rr * cl[1], rr * cl[2], 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+      return;
+    }
+    // 곡선 줄기
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = sky.eve > 0.5 ? 'rgb(78,60,46)' : 'rgb(104,78,54)';
+    ctx.lineWidth = Math.max(1.4, 0.19 * s);
+    ctx.beginPath(); ctx.moveTo(base.x, base.y);
+    ctx.quadraticCurveTo(stemX, base.y - (base.y - top.y) * 0.45, top.x, top.y);
+    ctx.stroke();
+    // 가지
+    var mid = V.project([t.x, t.y, Ht * 0.55]);
+    if (mid.vis) {
+      ctx.lineWidth = Math.max(1, 0.085 * s);
+      ctx.beginPath(); ctx.moveTo(mid.x, mid.y); ctx.lineTo(mid.x - 0.55 * s * t.r, mid.y - 0.26 * s * t.r); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mid.x, mid.y); ctx.lineTo(mid.x + 0.5 * s * t.r, mid.y - 0.3 * s * t.r); ctx.stroke();
+    }
+    // 잎 클러스터
+    var cx0 = V.project([t.x, t.y, Ht * 0.7]);
+    if (!cx0.vis) return;
+    var rr0 = t.r * 1.16 * s;
+    var dark = sky.eve > 0.4;
+    var c1 = dark ? 'rgb(44,86,62)' : 'rgb(56,110,78)';
+    var c2 = dark ? 'rgb(62,108,76)' : 'rgb(78,136,96)';
+    var c3 = dark ? 'rgb(86,132,90)' : 'rgb(112,166,116)';
+    for (var k = 0; k < 7; k++) {
+      var an = hash01(seed + k * 7.3) * Math.PI * 2;
+      var rad = rr0 * (0.12 + 0.52 * hash01(seed + k * 3.1));
+      var bx = cx0.x + Math.cos(an) * rad * 1.05;
+      var by = cx0.y + Math.sin(an) * rad * 0.72 - rr0 * 0.1;
+      var cr = rr0 * (0.34 + 0.2 * hash01(seed + k * 1.7));
+      var lightK = hash01(seed + k * 9.1);
+      ctx.beginPath(); ctx.arc(bx, by + cr * 0.22, cr, 0, Math.PI * 2); ctx.fillStyle = c1; ctx.fill();
+      ctx.beginPath(); ctx.arc(bx + cr * 0.12, by - cr * 0.06, cr * 0.8, 0, Math.PI * 2); ctx.fillStyle = lightK > 0.5 ? c2 : c1; ctx.fill();
+      ctx.beginPath(); ctx.arc(bx + cr * 0.22, by - cr * 0.2, cr * 0.52, 0, Math.PI * 2); ctx.fillStyle = lightK > 0.35 ? c3 : c2; ctx.fill();
+    }
+    for (var hk = 0; hk < 4; hk++) {
+      var han = hash01(seed + hk * 13.7) * Math.PI * 2;
+      var hr = rr0 * (0.2 + 0.4 * hash01(seed + hk * 4.3));
+      ctx.beginPath(); ctx.arc(cx0.x + Math.cos(han) * hr, cx0.y + Math.sin(han) * hr * 0.7 - rr0 * 0.25, Math.max(1, rr0 * 0.12), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(190,222,168,0.62)'; ctx.fill();
+    }
+  }
+
+  /* ---------- CAD 치수선 (3D · CAD 모드 공용) ---------- */
+  function drawDims3D(ctx, w, h, st, M, V, o) {
+    o = o || {};
+    var proj = V.project;
+    var cad = !!o.cad;
+    var colLine = cad ? 'rgba(15,76,129,0.95)' : 'rgba(20,52,84,0.84)';
+    var colExt = cad ? 'rgba(15,76,129,0.42)' : 'rgba(20,52,84,0.36)';
+    var colTxt = cad ? '#0F4C81' : '#173E63';
+    var bg = cad ? 'rgba(250,253,255,0.96)' : 'rgba(255,255,255,0.90)';
+    var fs = Math.max(9.5, Math.round(w * (cad ? 0.0122 : 0.0110)));
+    var lw = Math.max(1, w * 0.0013);
+    var fontStr = '700 ' + fs + 'px system-ui,-apple-system,"Segoe UI",sans-serif';
+    var placed = o.placed || [];
+    function overlap(a, b) { return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y); }
+
+    function lineTo(a3, b3, col, lwv, dash) {
+      var a = proj(a3), b = proj(b3);
+      if (!a.vis || !b.vis) return null;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = col; ctx.lineWidth = lwv || lw;
+      if (dash) ctx.setLineDash(dash);
+      ctx.stroke(); ctx.setLineDash([]);
+      return { a: a, b: b };
+    }
+    function label(txt, cx2, cy2, opt) {
+      opt = opt || {};
+      ctx.font = fontStr;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var tw = ctx.measureText(txt).width;
+      var ph = fs + 9, pw = tw + 15;
+      var tries = [0, -1.35 * ph, 1.35 * ph, -2.7 * ph, 2.7 * ph];
+      for (var ti = 0; ti < tries.length; ti++) {
+        var px = clamp(cx2 - pw / 2, 6, Math.max(6, w - pw - 6));
+        var pyc = clamp(cy2 + tries[ti], ph / 2 + 6, h - ph / 2 - 6);
+        var rc = { x: px, y: pyc - ph / 2, w: pw, h: ph };
+        var hit = false;
+        for (var k = 0; k < placed.length; k++) { if (overlap(rc, placed[k])) { hit = true; break; } }
+        if (hit) continue;
+        placed.push(rc);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(rc.x, rc.y, pw, ph, 6); else ctx.rect(rc.x, rc.y, pw, ph);
+        ctx.fillStyle = bg; ctx.fill();
+        ctx.strokeStyle = cad ? 'rgba(15,76,129,0.38)' : 'rgba(20,52,84,0.22)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = colTxt; ctx.fillText(txt, rc.x + pw / 2, pyc + 0.5);
+        return { x: rc.x, y: rc.y, w: pw, h: ph, drawn: true };
+      }
+      return null;
+    }
+    function dim(a3, b3, txt, opt) {
+      opt = opt || {};
+      var s = lineTo(a3, b3, colLine, lw);
+      if (!s) return;
+      var dx = s.b.x - s.a.x, dy = s.b.y - s.a.y;
+      var L = Math.sqrt(dx * dx + dy * dy) || 1; dx /= L; dy /= L;
+      var tx = (-dy + dx) * 0.7071, ty = (dx + dy) * 0.7071;
+      var tk = Math.max(4.5, fs * 0.42);
+      [s.a, s.b].forEach(function (p) {
+        ctx.beginPath(); ctx.moveTo(p.x - tx * tk, p.y - ty * tk); ctx.lineTo(p.x + tx * tk, p.y + ty * tk);
+        ctx.strokeStyle = colLine; ctx.lineWidth = lw * 1.3; ctx.stroke();
+      });
+      if (opt.fromA) lineTo(opt.fromA, a3, colExt, 1, [4, 3]);
+      if (opt.fromB) lineTo(opt.fromB, b3, colExt, 1, [4, 3]);
+      ctx.font = fontStr;
+      var tw = ctx.measureText(txt).width;
+      var tt = opt.t == null ? 0.5 : opt.t;
+      var mx = s.a.x + (s.b.x - s.a.x) * tt, my = s.a.y + (s.b.y - s.a.y) * tt;
+      if (opt.side === 'right') mx += tw / 2 + 16;
+      else if (opt.side === 'left') mx -= tw / 2 + 16;
+      else if (opt.side === 'top') my -= fs * 1.25;
+      else if (opt.side === 'bottom') my += fs * 1.25;
+      label(txt, mx, my, opt);
+    }
+
+    var W = M.W, D = M.D, ys = M.ys, x0 = M.x0, x1 = M.x1;
+    var gz = 0.05;
+    // 1) 대지 가로 (남측)
+    dim([-W / 2, -D / 2 - 0.42, gz], [W / 2, -D / 2 - 0.42, gz], '대지 가로 ' + one(W) + 'm', {
+      side: 'bottom', fromA: [-W / 2, -D / 2, gz], fromB: [W / 2, -D / 2, gz]
+    });
+    // 2) 대지 세로 (동측)
+    dim([W / 2 + 0.55, -D / 2, gz], [W / 2 + 0.55, D / 2, gz], '대지 세로 ' + one(D) + 'm', {
+      side: 'right', t: 0.26, fromA: [W / 2, -D / 2, gz], fromB: [W / 2, D / 2, gz]
+    });
+    // 3) 건물 높이
+    var hx = x1 + 0.34, hy = ys - 0.34;
+    dim([hx, hy, 0], [hx, hy, M.height], 'H ' + one(M.height) + 'm · ' + M.builtFloors + '층', {
+      side: 'right', t: 0.55, fromA: [x1, ys, 0], fromB: [x1, ys, M.height]
+    });
+    // 4) 전면 이격 (대지 남측 경계 → 건물 전면)
+    dim([-W / 2 - 0.8, -D / 2, gz], [-W / 2 - 0.8, ys, gz], '전면 ' + one(M.frontYard) + 'm', {
+      side: 'left', t: 0.5, fromA: [-W / 2, -D / 2, gz], fromB: [x0, ys, gz]
+    });
+    // 5) 측면 이격 (대지 서측 경계 → 건물 서측)
+    dim([-W / 2, ys - 0.55, gz], [x0, ys - 0.55, gz], '측면 ' + one(x0 + W / 2) + 'm', {
+      side: 'bottom', t: 0.5, fromA: [-W / 2, ys, gz], fromB: [x0, ys, gz]
+    });
+    // 6) 도로 폭 라벨
+    var rq = proj([-W / 2 - 1.2, -D / 2 - 1.6 - st.roadW / 2, 0.06]);
+    if (rq.vis && rq.x > 0 && rq.x < w && rq.y > 0 && rq.y < h) label('도로 ' + st.roadW + 'm', rq.x, rq.y, {});
+  }
+
+  /* ---------- CAD 선도면: 층고 보조선 ---------- */
+  function drawLevels3D(ctx, w, h, st, M, V, placed) {
+    var proj = V.project;
+    var col = 'rgba(15,76,129,0.60)';
+    var fs = Math.max(8.5, Math.round(w * 0.0104));
+    var segs = M.blocks[0].segs;
+    if (!segs.length) return;
+    placed = placed || [];
+    function overlap(a, b) { return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y); }
+    var levels = [{ z: 0, txt: 'GL ±0.0' }];
+    for (var i = 0; i < segs.length; i++) {
+      var z = segs[i].z1;
+      var isTop = i === segs.length - 1;
+      if (isTop) {
+        levels.push({ z: z, txt: (i + 1) + 'F +' + one(z) + 'm' + (M.style.roof === 'gable' ? ' (처마)' : '') });
+        levels.push({ z: M.height, txt: 'R +' + one(M.height) + 'm' });
+      } else {
+        levels.push({ z: z, txt: (i + 1) + 'F +' + one(z) + 'm' });
+      }
+    }
+    var xL = -M.W / 2 - 0.2, xR = M.x1 + 0.6, yy = M.ys;
+    var lastY = 1e9;
+    ctx.font = '700 ' + fs + 'px system-ui,sans-serif';
+    for (var k = levels.length - 1; k >= 0; k--) {
+      var lv = levels[k];
+      var a = proj([xL, yy, lv.z]), b = proj([xR + 1.4, yy, lv.z]);
+      if (!a.vis || !b.vis) continue;
+      var keep = (k === levels.length - 1) || Math.abs(b.y - lastY) > fs * 1.55;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = col; ctx.lineWidth = 1;
+      ctx.setLineDash([Math.max(4, fs * 0.55), 3, 1.5, 3]);
+      ctx.stroke(); ctx.setLineDash([]);
+      if (!keep) continue;
+      lastY = b.y;
+      // 레벨 마커
+      ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - fs * 0.62, b.y - fs * 0.46); ctx.lineTo(b.x - fs * 0.62, b.y + fs * 0.46); ctx.closePath();
+      ctx.fillStyle = '#0F4C81'; ctx.fill();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      var tw = ctx.measureText(lv.txt).width;
+      var tx = b.x + 6;
+      if (tx + tw + 12 > w - 6) { tx = b.x - tw - 16; }
+      var lrc = { x: tx - 3, y: b.y - fs * 0.72, w: tw + 10, h: fs * 1.44 };
+      if (lrc.x < 4) lrc.x = 4;
+      var blocked = false;
+      for (var pk2 = 0; pk2 < placed.length; pk2++) { if (overlap(lrc, placed[pk2])) { blocked = true; break; } }
+      if (blocked) continue;
+      placed.push(lrc);
+      ctx.fillStyle = 'rgba(250,253,255,0.94)';
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lrc.x, lrc.y, lrc.w, lrc.h, 4); else ctx.rect(lrc.x, lrc.y, lrc.w, lrc.h); ctx.fill();
+      ctx.fillStyle = '#0F4C81'; ctx.fillText(lv.txt, lrc.x + 5, b.y + 0.5);
+    }
+  }
+
+  /* ---------- 나침반 ---------- */
+  function drawCompass(ctx, w, h, V, cad) {
+    var c0 = V.project([0, 0, 0]);
+    var c1 = V.project([0, 6, 0]);
+    if (!c0.vis || !c1.vis) return;
+    var ang = Math.atan2(c1.y - c0.y, c1.x - c0.x);
+    var cx0 = w < 560 ? Math.max(26, w * 0.07) : w - Math.max(30, w * 0.03), cy0 = h * 0.52;
+    var cr0 = Math.max(15, Math.min(w, h) * 0.032);
+    ctx.beginPath(); ctx.arc(cx0, cy0, cr0, 0, Math.PI * 2);
+    ctx.fillStyle = cad ? 'rgba(250,253,255,0.92)' : 'rgba(255,255,255,0.86)'; ctx.fill();
+    ctx.strokeStyle = cad ? 'rgba(15,76,129,0.45)' : 'rgba(15,35,61,0.16)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.save();
+    ctx.translate(cx0, cy0); ctx.rotate(ang);
+    ctx.beginPath();
+    ctx.moveTo(cr0 * 0.72, 0); ctx.lineTo(-cr0 * 0.36, -cr0 * 0.44); ctx.lineTo(-cr0 * 0.14, 0); ctx.lineTo(-cr0 * 0.36, cr0 * 0.44);
+    ctx.closePath();
+    ctx.fillStyle = cad ? '#0F4C81' : '#B8934A'; ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = cad ? '#0F4C81' : '#0F233D';
+    ctx.font = '700 ' + Math.max(9, cr0 * 0.62) + 'px system-ui,sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('N', cx0 + Math.cos(ang) * cr0 * 1.38, cy0 + Math.sin(ang) * cr0 * 1.38);
+  }
+
+  /* ---------- 내보내기 워터마크 밴드 ---------- */
+  function drawExportBand(ctx, w, h, st, mode) {
+    var jibunTxt = String(st.jibun || '').trim();
+    var regTxt = regionLabel(st);
+    var bandH = Math.max(jibunTxt ? 78 : 46, h * (jibunTxt ? 0.085 : 0.06));
+    var gb = ctx.createLinearGradient(0, h - bandH, 0, h);
+    gb.addColorStop(0, 'rgba(15,35,61,0)'); gb.addColorStop(1, 'rgba(15,35,61,0.70)');
+    ctx.fillStyle = gb; ctx.fillRect(0, h - bandH, w, bandH);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.font = '700 ' + Math.round(h * 0.026) + 'px system-ui,sans-serif';
+    var modeTxt = mode === 'plan' ? '평면 배치도' : (mode === 'cad' ? 'CAD 선도면' : '3D 조감도');
+    ctx.fillText('필지가설계3D v5.0 · ' + modeTxt + ' · 가설계 참고용', w * 0.025, h - h * 0.018);
+    ctx.textAlign = 'right';
+    ctx.font = '600 ' + Math.round(h * 0.022) + 'px system-ui,sans-serif';
+    ctx.fillText(STYLES[st.style].name + ' · ' + ZONE_MAP[st.zone].name + ' · ' + regTxt + ' · ' + dateKo(), w * 0.975, h - h * 0.018);
+    if (jibunTxt) {
+      ctx.textAlign = 'left';
+      ctx.font = '700 ' + Math.round(h * 0.020) + 'px system-ui,sans-serif';
+      ctx.fillText('지번: ' + jibunTxt, w * 0.025, h - h * 0.052);
+    }
+  }
+
+  /* ---------- 메인 씬 렌더 ---------- */
   function renderScene(ctx, w, h, st, M, cam, opts) {
     opts = opts || {};
+    var mode = opts.thumb ? '3d' : (opts.mode || viewModeOf(st));
+    if (mode === 'plan') { renderPlan(ctx, w, h, st, M, opts); return; }
+    var cad = mode === 'cad';
     var sun = sunVector(st.time);
+    var sky = skyInfo(st.time);
     var V = makeView(cam, M, w, h);
     var proj = V.project;
+    var scene = buildScene(st, M);
 
-    var bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#E4EEF9'); bg.addColorStop(0.55, '#F4F8FC'); bg.addColorStop(1, '#FAF8F3');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-
-    function polyPath(pts3) {
-      var out = [], i;
-      for (i = 0; i < pts3.length; i++) { var q = proj(pts3[i]); if (!q.vis) return null; out.push(q); }
-      ctx.beginPath();
-      ctx.moveTo(out[0].x, out[0].y);
-      for (i = 1; i < out.length; i++) ctx.lineTo(out[i].x, out[i].y);
-      ctx.closePath();
+    function pathOf(pts3) {
+      var out = [], i, q;
+      for (i = 0; i < pts3.length; i++) { q = proj(pts3[i]); if (!q.vis) return null; out.push(q); }
       return out;
     }
-    function fill3(pts3, fill, stroke, lw, dash) {
-      if (!polyPath(pts3)) return;
+    function fillPoly(sp, fill, stroke, lw, dash) {
+      ctx.beginPath();
+      ctx.moveTo(sp[0].x, sp[0].y);
+      for (var i = 1; i < sp.length; i++) ctx.lineTo(sp[i].x, sp[i].y);
+      ctx.closePath();
       if (fill) { ctx.fillStyle = fill; ctx.fill(); }
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.stroke(); if (dash) ctx.setLineDash([]); }
     }
-    function rect3(x0, x1, y0, y1, col, stroke, lw) {
-      fill3([[x0, y0, 0.012], [x1, y0, 0.012], [x1, y1, 0.012], [x0, y1, 0.012]], col, stroke, lw);
+
+    /* ---------- 배경 ---------- */
+    if (cad) {
+      ctx.fillStyle = '#F7FAFD'; ctx.fillRect(0, 0, w, h);
+      var gs = Math.max(18, w * 0.022);
+      ctx.strokeStyle = 'rgba(28,90,150,0.06)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (var gx = (w % gs) / 2; gx < w; gx += gs) { ctx.moveTo(gx, 0); ctx.lineTo(gx, h); }
+      for (var gy = (h % gs) / 2; gy < h; gy += gs) { ctx.moveTo(0, gy); ctx.lineTo(w, gy); }
+      ctx.stroke();
+      var fm = Math.max(8, w * 0.008);
+      ctx.strokeStyle = 'rgba(20,60,100,0.35)'; ctx.lineWidth = 1.2;
+      ctx.strokeRect(fm, fm, w - fm * 2, h - fm * 2);
+    } else {
+      var bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, rgbCss(sky.top)); bg.addColorStop(0.5, rgbCss(sky.mid)); bg.addColorStop(0.78, rgbCss(sky.low)); bg.addColorStop(1, rgbCss(sky.low));
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+      drawHorizon(ctx, w, h, V, sky);
+      if (!opts.thumb) drawClouds(ctx, w, h, sky);
     }
 
-    var W = M.W, D = M.D, rw = st.roadW, ys = M.ys;
-    var E = Math.max(W / 2 + 18, 26);
-
-    /* 땅 · 도로 · 인도 · 대지 */
-    rect3(-E, E, -D / 2 - 1.6 - rw - 3, D / 2 + 15, '#EDF0E8');
-    rect3(-E, E, -D / 2 - 1.6 - rw, -D / 2 - 1.6, '#A9B1BA', 'rgba(15,35,61,.20)', 1);
-    var cyR = -D / 2 - 1.6 - rw / 2;
-    for (var dx = -E + 2; dx < E - 3; dx += 4.4) rect3(dx, dx + 2.2, cyR - 0.11, cyR + 0.11, '#F3F2ED');
-    rect3(-E, E, -D / 2 - 1.6, -D / 2, '#DBD7CC', 'rgba(15,35,61,.14)', 1);
-
-    var lawn = (st.style === 'cafe' || st.style === 'house' || st.style === 'pension');
-    rect3(-W / 2, W / 2, -D / 2, D / 2, lawn ? '#D8E5CF' : '#E9E4D9', 'rgba(47,111,94,.9)', 2);
-
-    var bl0 = M.blocks[0], blN = M.blocks[M.blocks.length - 1];
-    if (lawn) {
-      var px = (M.x0 + M.x1) / 2;
-      if (M.segs.length) {
-        rect3(px - 1.1, px + 1.1, -D / 2, ys, '#E7E2D6');
-        for (var py = -D / 2 + 0.8; py < ys - 0.5; py += 1.7) rect3(px - 0.8, px + 0.8, py, py + 0.85, '#D3CDBF');
+    /* ---------- 지면 flats ---------- */
+    for (var fi = 0; fi < scene.flats.length; fi++) {
+      var fl = scene.flats[fi];
+      var pts3 = fl.pts.map(function (p) { return [p[0], p[1], fl.z]; });
+      var sp = pathOf(pts3);
+      if (!sp) continue;
+      var fillCss;
+      if (typeof fl.col === 'string') fillCss = fl.col;
+      else fillCss = rgbCss(cad ? mixRgb(fl.col, [250, 253, 255], 0.82) : fl.col);
+      ctx.beginPath(); ctx.moveTo(sp[0].x, sp[0].y);
+      for (var fk = 1; fk < sp.length; fk++) ctx.lineTo(sp[fk].x, sp[fk].y);
+      ctx.closePath();
+      ctx.fillStyle = fillCss; ctx.fill();
+      if (fl.stroke) {
+        ctx.strokeStyle = cad ? 'rgba(20,60,100,0.50)' : fl.stroke;
+        ctx.lineWidth = Math.max(0.8, fl.lw * w); ctx.stroke();
       }
-    } else if (M.segs.length) {
-      rect3(Math.max(-W / 2 + 0.3, bl0.x0 - 1.4), Math.min(W / 2 - 0.3, blN.x1 + 1.4), -D / 2, ys, '#E4DFD3');
+    }
+    for (var li = 0; li < scene.flatLines.length; li++) {
+      var ln = scene.flatLines[li];
+      var la = proj([ln.x1, ln.y1, 0.012]), lb = proj([ln.x2, ln.y2, 0.012]);
+      if (!la.vis || !lb.vis) continue;
+      ctx.beginPath(); ctx.moveTo(la.x, la.y); ctx.lineTo(lb.x, lb.y);
+      ctx.strokeStyle = cad ? 'rgba(20,60,100,0.42)' : ln.col;
+      ctx.lineWidth = Math.max(0.7, ln.lw * w);
+      ctx.stroke();
+    }
+    for (var sti = 0; sti < scene.flatStrokes.length; sti++) {
+      var fst = scene.flatStrokes[sti];
+      var sp6 = pathOf(fst.pts.map(function (p) { return [p[0], p[1], 0.014]; }));
+      if (!sp6) continue;
+      ctx.beginPath(); ctx.moveTo(sp6[0].x, sp6[0].y);
+      for (var sk2 = 1; sk2 < sp6.length; sk2++) ctx.lineTo(sp6[sk2].x, sp6[sk2].y);
+      ctx.closePath();
+      ctx.strokeStyle = cad ? 'rgba(18,48,84,0.92)' : fst.col;
+      ctx.lineWidth = Math.max(1.2, fst.lw * w); ctx.lineJoin = 'round'; ctx.stroke();
     }
 
-    /* 주차 구획 */
-    if (st.optParking && M.parking.n > 0) {
-      var pk = M.parking;
-      rect3(pk.x0, pk.x1, pk.y0 - 0.05, pk.y1 + 0.12, '#C4C7C9');
-      for (var b2 = 0; b2 <= pk.n; b2++) {
-        var lx = pk.x0 + b2 * pk.bayW;
-        fill3([[lx - 0.06, pk.y0, 0.02], [lx + 0.06, pk.y0, 0.02], [lx + 0.06, pk.y1, 0.02], [lx - 0.06, pk.y1, 0.02]], '#F5F3ED');
+    /* ---------- 부드러운 지면 그림자 ---------- */
+    if (!cad) {
+      var shA = 0.07 + 0.11 * clamp(sun[2], 0, 1);
+      if (sun[2] > 0.03) {
+        for (var gi = 0; gi < scene.shadowGroups.length; gi++) {
+          var grp = scene.shadowGroups[gi];
+          var sp2 = grp.map(function (p) { var k = p[2] / sun[2]; return [p[0] - sun[0] * k, p[1] - sun[1] * k]; });
+          var hull = convexHull(sp2);
+          if (hull.length >= 3) {
+            var hp = pathOf(hull.map(function (p) { return [p[0], p[1], 0.03]; }));
+            if (hp) fillPoly(hp, 'rgba(15,35,61,' + shA.toFixed(3) + ')');
+          }
+        }
+        scene.trees.forEach(function (t) {
+          var k = (t.r * 4.0 * 0.6) / sun[2];
+          var cx = t.x - sun[0] * k, cy = t.y - sun[1] * k, rr = t.r * 1.15;
+          var pts = [];
+          for (var a2 = 0; a2 < 12; a2++) { var an = a2 / 12 * Math.PI * 2; pts.push([cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 0.032]); }
+          var tp = pathOf(pts);
+          if (tp) fillPoly(tp, 'rgba(15,35,61,0.11)');
+        });
       }
-      fill3([[pk.x0, pk.y1 - 0.06, 0.02], [pk.x1, pk.y1 - 0.06, 0.02], [pk.x1, pk.y1 + 0.06, 0.02], [pk.x0, pk.y1 + 0.06, 0.02]], '#F5F3ED');
     }
 
-    var scene = buildScene(st, M);
-
-    /* 그림자 */
-    if (sun[2] > 0.03) {
-      var sp2 = scene.shadowPts.map(function (p) {
-        var k = p[2] / sun[2];
-        return [p[0] - sun[0] * k, p[1] - sun[1] * k];
-      });
-      var hull = convexHull(sp2);
-      if (hull.length >= 3) {
-        if (polyPath(hull.map(function (p) { return [p[0], p[1], 0.03]; }))) { ctx.fillStyle = 'rgba(15,35,61,0.17)'; ctx.fill(); }
-      }
-      scene.trees.forEach(function (t) {
-        var k = (t.r * 4.1 * 0.62) / sun[2];
-        var cx = t.x - sun[0] * k, cy = t.y - sun[1] * k, rr = t.r * 1.15;
-        var pts = [];
-        for (var a = 0; a < 12; a++) { var an = a / 12 * Math.PI * 2; pts.push([cx + Math.cos(an) * rr, cy + Math.sin(an) * rr, 0.032]); }
-        if (polyPath(pts)) { ctx.fillStyle = 'rgba(15,35,61,0.12)'; ctx.fill(); }
-      });
-    }
-
-    /* 3D 면 수집 */
+    /* ---------- 3D 면 수집 ---------- */
     var items = [];
-    function pushFace(pts, col, kind, glass, ds) {
-      var n = [0, 0, 0], i;
+    var lightTint = sky.tint;
+    function pushFace(fc) {
+      var pts = fc.pts, col = fc.col, i;
+      var n = [0, 0, 0];
       for (i = 0; i < pts.length; i++) {
         var a = pts[i], b = pts[(i + 1) % pts.length];
         n[0] += (a[1] - b[1]) * (a[2] + b[2]);
@@ -2656,164 +3784,622 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       var cx = 0, cy = 0, cz = 0;
       for (i = 0; i < pts.length; i++) { cx += pts[i][0]; cy += pts[i][1]; cz += pts[i][2]; }
       cx /= pts.length; cy /= pts.length; cz /= pts.length;
-      var toCam = [V.camPos[0] - cx, V.camPos[1] - cy, V.camPos[2] - cz];
-      var facing = dot(n, toCam) > 0;
-      if (kind === 'wire') { facing = true; }
-      else if (!facing) { if (ds) { n = [-n[0], -n[1], -n[2]]; facing = true; } else return; }
-      var sp = [], dsum = 0;
-      for (i = 0; i < pts.length; i++) {
-        var q = proj(pts[i]);
-        if (!q.vis) return;
-        sp.push(q); dsum += q.z;
-      }
+      var facing = dot(n, [V.camPos[0] - cx, V.camPos[1] - cy, V.camPos[2] - cz]) > 0;
+      if (fc.kind === 'wire') facing = true;
+      else if (!facing) { if (fc.ds) { n = [-n[0], -n[1], -n[2]]; facing = true; } else return; }
+      var sp = [], dsum = 0, q;
+      for (i = 0; i < pts.length; i++) { q = proj(pts[i]); if (!q.vis) return; sp.push(q); dsum += q.z; }
       var depth = dsum / pts.length;
-      var fill;
-      if (kind === 'wire') { fill = 'rgba(15,35,61,0.045)'; }
-      else {
-        var nd = Math.max(0, n[0] * sun[0] + n[1] * sun[1] + n[2] * sun[2]);
-        var shade = 0.58 + 0.44 * nd + 0.07 * (n[2] * 0.5 + 0.5);
-        if (glass) shade = Math.min(1.2, shade + 0.14);
-        fill = 'rgb(' + Math.round(Math.min(255, col[0] * shade)) + ',' + Math.round(Math.min(255, col[1] * shade)) + ',' + Math.round(Math.min(255, col[2] * shade)) + ')';
+      var r = col[0], g = col[1], b = col[2], alpha = col.length > 3 ? col[3] : 1;
+      var nd = Math.max(0, dot(n, sun));
+      var fill = null, glass = fc.glass, lit = fc.lit, wire = fc.kind === 'wire';
+      if (wire) {
+        fill = cad ? 'rgba(30,90,150,0.05)' : 'rgba(15,35,61,0.045)';
+      } else if (glass) {
+        fill = null;
+      } else if (cad) {
+        var kc = 0.64 + 0.24 * nd + 0.06 * (n[2] * 0.5 + 0.5);
+        var wq = 1 - kc * 0.78;
+        fill = rgbCss([255 - (255 - r) * wq, 255 - (255 - g) * wq, 255 - (255 - b) * wq], alpha);
+      } else {
+        var shade = 0.58 + 0.42 * nd + 0.08 * (n[2] * 0.5 + 0.5);
+        fill = rgbCss([Math.min(255, r * shade * lightTint[0]), Math.min(255, g * shade * lightTint[1]), Math.min(255, b * shade * lightTint[2])], alpha);
       }
-      items.push({ kind: 'poly', sp: sp, fill: fill, glass: !!glass, wire: kind === 'wire', depth: depth });
+      items.push({ kind: 'poly', sp: sp, fill: fill, glass: glass, lit: lit, wire: wire, alpha: alpha, noStroke: fc.noStroke, lines3: fc.lines3, depth: depth });
     }
-
-    for (var f = 0; f < scene.faces.length; f++) {
-      var fc = scene.faces[f];
-      pushFace(fc.pts, fc.col, fc.kind || '', fc.glass, fc.ds);
-    }
-
-    /* 법정 최대 볼륨 와이어 */
-    if (st.optLegal) {
-      var L = M.legal;
-      var lx0 = L.x0, lx1 = L.x1, ly0 = L.ys, ly1 = L.ys + L.bd, lz = L.H;
-      var wf = [
-        [[lx0, ly0, 0], [lx1, ly0, 0], [lx1, ly0, lz], [lx0, ly0, lz]],
-        [[lx1, ly1, 0], [lx0, ly1, 0], [lx0, ly1, lz], [lx1, ly1, lz]],
-        [[lx0, ly1, 0], [lx0, ly0, 0], [lx0, ly0, lz], [lx0, ly1, lz]],
-        [[lx1, ly0, 0], [lx1, ly1, 0], [lx1, ly1, lz], [lx1, ly0, lz]],
-        [[lx0, ly0, lz], [lx1, ly0, lz], [lx1, ly1, lz], [lx0, ly1, lz]]
-      ];
-      for (var wi = 0; wi < wf.length; wi++) pushFace(wf[wi], [15, 35, 61], 'wire', false, true);
-    }
+    for (var f4 = 0; f4 < scene.faces.length; f4++) pushFace(scene.faces[f4]);
 
     /* 나무 아이템 */
     for (var ti2 = 0; ti2 < scene.trees.length; ti2++) {
-      var t = scene.trees[ti2];
-      var bq = proj([t.x, t.y, 0]);
+      var tr = scene.trees[ti2];
+      var bq = proj([tr.x, tr.y, 0]);
       if (!bq.vis) continue;
-      items.push({ kind: 'tree', x: t.x, y: t.y, r: t.r, depth: bq.z });
+      items.push({ kind: 'tree', t: tr, depth: bq.z + 0.01 });
+    }
+    /* 지면 라벨(주차 번호) */
+    for (var lb2 = 0; lb2 < scene.labels2d.length; lb2++) {
+      var l2 = scene.labels2d[lb2];
+      var lq = proj([l2.x, l2.y, l2.z == null ? 0.03 : l2.z]);
+      if (!lq.vis) continue;
+      items.push({ kind: 'label', q: lq, text: l2.text, size: l2.size, depth: lq.z - 0.001 });
     }
 
     items.sort(function (a, b) { return b.depth - a.depth; });
 
-    function drawTree(it) {
-      var base = proj([it.x, it.y, 0]);
-      if (!base.vis) return;
-      var s = base.s;
-      var Ht = it.r * 4.1;
-      var top = proj([it.x, it.y, Ht]);
-      ctx.strokeStyle = 'rgb(112,86,62)';
-      ctx.lineWidth = Math.max(1.4, 0.2 * s);
-      ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y); ctx.stroke();
-      var mid = proj([it.x, it.y, Ht * 0.64]);
-      var rr = it.r * 1.1 * s;
-      var circle = function (x, y, rad, col) {
-        ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, rad), 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
-      };
-      circle(mid.x - rr * 0.32, mid.y + rr * 0.28, rr * 0.85, 'rgb(60,116,84)');
-      circle(mid.x + rr * 0.38, mid.y + rr * 0.16, rr * 0.78, 'rgb(78,138,99)');
-      circle(mid.x, mid.y - rr * 0.26, rr * 0.82, 'rgb(104,162,116)');
-    }
-
-    /* 그리기 */
     ctx.lineJoin = 'round';
-    for (var it2 = 0; it2 < items.length; it2++) {
-      var it = items[it2];
-      if (it.kind === 'tree') { drawTree(it); continue; }
+    for (var ii = 0; ii < items.length; ii++) {
+      var it = items[ii];
+      if (it.kind === 'tree') { drawTreeItem(ctx, it, V, w, cad, sky); continue; }
+      if (it.kind === 'label') {
+        var fsb = Math.max(8, Math.round(it.size * w));
+        ctx.beginPath(); ctx.arc(it.q.x, it.q.y, fsb * 0.82, 0, Math.PI * 2);
+        ctx.fillStyle = cad ? 'rgba(250,253,255,0.95)' : 'rgba(255,255,255,0.88)'; ctx.fill();
+        ctx.strokeStyle = cad ? '#0F4C81' : 'rgba(20,52,84,0.75)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = cad ? '#0F4C81' : '#173E63';
+        ctx.font = '800 ' + fsb + 'px system-ui,sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(it.text, it.q.x, it.q.y + 0.5);
+        continue;
+      }
       ctx.beginPath();
       ctx.moveTo(it.sp[0].x, it.sp[0].y);
       for (var k2 = 1; k2 < it.sp.length; k2++) ctx.lineTo(it.sp[k2].x, it.sp[k2].y);
       ctx.closePath();
-      ctx.fillStyle = it.fill;
-      ctx.fill();
-      if (it.wire) {
+      if (it.glass) {
+        if (cad) { ctx.fillStyle = it.lit ? '#EDF5FC' : '#DFEEFB'; ctx.fill(); }
+        else {
+          var minY = 1e9, maxY = -1e9;
+          for (var gy2 = 0; gy2 < it.sp.length; gy2++) { minY = Math.min(minY, it.sp[gy2].y); maxY = Math.max(maxY, it.sp[gy2].y); }
+          var gg = ctx.createLinearGradient(0, minY, 0, Math.max(minY + 1, maxY));
+          if (it.lit) { gg.addColorStop(0, '#FFF3CE'); gg.addColorStop(0.5, '#FFD88E'); gg.addColorStop(1, '#E8A659'); }
+          else if (sky.eve > 0.2) { gg.addColorStop(0, '#809EC6'); gg.addColorStop(0.55, '#5C7CA8'); gg.addColorStop(1, '#3F5E8A'); }
+          else { gg.addColorStop(0, '#CDE7FA'); gg.addColorStop(0.45, '#93C3E8'); gg.addColorStop(1, '#5F94C0'); }
+          ctx.fillStyle = gg; ctx.fill();
+        }
+      } else { ctx.fillStyle = it.fill || '#cccccc'; ctx.fill(); }
+
+      if (it.lines3 && it.lines3.length) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(it.sp[0].x, it.sp[0].y);
+        for (var k3 = 1; k3 < it.sp.length; k3++) ctx.lineTo(it.sp[k3].x, it.sp[k3].y);
+        ctx.closePath(); ctx.clip();
+        for (var l3 = 0; l3 < it.lines3.length; l3++) {
+          var sg = it.lines3[l3];
+          var p1 = proj(sg.a), p2 = proj(sg.b);
+          if (!p1.vis || !p2.vis) continue;
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+          var scol = sg.col;
+          if (cad && scol.indexOf('rgba(255') === 0) scol = 'rgba(20,60,100,0.20)';
+          ctx.strokeStyle = scol;
+          ctx.lineWidth = Math.max(0.7, (sg.lw || 0.0015) * w);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      if (cad) {
+        if (it.wire) {
+          ctx.setLineDash([Math.max(5, w * 0.008), Math.max(4, w * 0.005)]);
+          ctx.strokeStyle = 'rgba(25,80,140,0.78)'; ctx.lineWidth = Math.max(1, w * 0.0016); ctx.stroke(); ctx.setLineDash([]);
+        } else if (it.alpha >= 0.99) {
+          ctx.strokeStyle = 'rgba(18,52,88,0.82)'; ctx.lineWidth = Math.max(0.85, w * 0.0011); ctx.stroke();
+        }
+      } else if (it.wire) {
         ctx.setLineDash([Math.max(4, w * 0.007), Math.max(3, w * 0.005)]);
-        ctx.strokeStyle = 'rgba(15,35,61,0.62)';
-        ctx.lineWidth = Math.max(1, w * 0.0016);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      } else {
-        ctx.strokeStyle = it.glass ? 'rgba(255,255,255,0.4)' : 'rgba(15,35,61,0.14)';
-        ctx.lineWidth = Math.max(0.5, w * 0.0007);
-        ctx.stroke();
+        ctx.strokeStyle = 'rgba(15,35,61,0.62)'; ctx.lineWidth = Math.max(1, w * 0.0016); ctx.stroke(); ctx.setLineDash([]);
+      } else if (!it.noStroke) {
+        ctx.strokeStyle = it.glass ? 'rgba(255,255,255,0.35)' : 'rgba(15,35,61,0.13)';
+        ctx.lineWidth = Math.max(0.5, w * 0.0007); ctx.stroke();
       }
     }
 
-    /* 태양 위치 표시 */
-    if (!opts.thumb) {
+    /* ---------- 가로등 불빛 (저녁) ---------- */
+    if (!cad && sky.eve > 0.18 && !opts.thumb) {
+      scene.lamps.forEach(function (lp) {
+        var q = proj([lp.x, lp.y, lp.z]);
+        if (!q.vis) return;
+        var r = Math.max(18, q.s * 1.6);
+        var gr = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, r);
+        gr.addColorStop(0, 'rgba(255,222,150,' + (0.55 * sky.eve).toFixed(2) + ')');
+        gr.addColorStop(1, 'rgba(255,222,150,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(q.x, q.y, r, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    /* ---------- 태양 위치 표시 ---------- */
+    if (!cad && !opts.thumb) {
       var sPos = proj([V.target[0] + sun[0] * V.R * 1.25, V.target[1] + sun[1] * V.R * 1.25, V.target[2] + sun[2] * V.R * 1.25]);
       if (sPos.vis && sPos.x > -40 && sPos.x < w + 40 && sPos.y > -40 && sPos.y < h + 40) {
         var sr = Math.max(14, Math.max(w, h) * 0.022);
-        var gg = ctx.createRadialGradient(sPos.x, sPos.y, 0, sPos.x, sPos.y, sr * 2.6);
-        gg.addColorStop(0, 'rgba(255,224,150,0.95)');
-        gg.addColorStop(0.35, 'rgba(255,214,120,0.45)');
-        gg.addColorStop(1, 'rgba(255,214,120,0)');
-        ctx.fillStyle = gg;
-        ctx.beginPath(); ctx.arc(sPos.x, sPos.y, sr * 2.6, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#F3CE7C';
+        var gg2 = ctx.createRadialGradient(sPos.x, sPos.y, 0, sPos.x, sPos.y, sr * 2.8);
+        gg2.addColorStop(0, rgbCss(sky.sunCol, 0.95));
+        gg2.addColorStop(0.35, rgbCss(sky.sunCol, 0.42));
+        gg2.addColorStop(1, rgbCss(sky.sunCol, 0));
+        ctx.fillStyle = gg2;
+        ctx.beginPath(); ctx.arc(sPos.x, sPos.y, sr * 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = rgbCss(sky.sunCore);
         ctx.beginPath(); ctx.arc(sPos.x, sPos.y, sr * 0.55, 0, Math.PI * 2); ctx.fill();
       }
     }
 
-    /* 나침반 (북쪽 +y) */
+    /* ---------- CAD 치수선 · 층고 보조선 ---------- */
     if (!opts.thumb) {
-      var c0 = proj([0, 0, 0]);
-      var c1 = proj([0, 6, 0]);
-      if (c0.vis && c1.vis) {
-        var ang = Math.atan2(c1.y - c0.y, c1.x - c0.x);
-        var cx0 = w < 560 ? 27 : w - 30, cy0 = h * 0.52, cr0 = Math.max(15, Math.min(w, h) * 0.032);
-        ctx.beginPath(); ctx.arc(cx0, cy0, cr0, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,0.86)'; ctx.fill();
-        ctx.strokeStyle = 'rgba(15,35,61,0.16)'; ctx.lineWidth = 1; ctx.stroke();
-        ctx.save();
-        ctx.translate(cx0, cy0); ctx.rotate(ang);
-        ctx.beginPath();
-        ctx.moveTo(cr0 * 0.72, 0); ctx.lineTo(-cr0 * 0.36, -cr0 * 0.44); ctx.lineTo(-cr0 * 0.14, 0); ctx.lineTo(-cr0 * 0.36, cr0 * 0.44);
-        ctx.closePath();
-        ctx.fillStyle = '#B8934A'; ctx.fill();
-        ctx.restore();
-        ctx.fillStyle = '#0F233D';
-        ctx.font = '700 ' + Math.max(9, cr0 * 0.62) + 'px system-ui,sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('N', cx0 + Math.cos(ang) * cr0 * 1.38, cy0 + Math.sin(ang) * cr0 * 1.38);
-      }
+      var placedRects = [];
+      if (cad) drawLevels3D(ctx, w, h, st, M, V, placedRects);
+      if (st.optDim !== false) drawDims3D(ctx, w, h, st, M, V, { cad: cad, placed: placedRects });
     }
 
-    /* 내보내기 워터마크 (v2.0: 지역 조례·지번 반영) */
-    if (opts.export) {
-      var jibunTxt = String(st.jibun || '').trim();
-      var regTxt = regionLabel(st);
-      var bandH = Math.max(jibunTxt ? 78 : 46, h * (jibunTxt ? 0.085 : 0.06));
-      var gb = ctx.createLinearGradient(0, h - bandH, 0, h);
-      gb.addColorStop(0, 'rgba(15,35,61,0)'); gb.addColorStop(1, 'rgba(15,35,61,0.68)');
-      ctx.fillStyle = gb; ctx.fillRect(0, h - bandH, w, bandH);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.textBaseline = 'alphabetic';
-      ctx.textAlign = 'left';
-      ctx.font = '700 ' + Math.round(h * 0.026) + 'px system-ui,sans-serif';
-      ctx.fillText('필지가설계3D · 가설계 참고용', w * 0.025, h - h * 0.018);
-      ctx.textAlign = 'right';
-      ctx.font = '600 ' + Math.round(h * 0.022) + 'px system-ui,sans-serif';
-      ctx.fillText(STYLES[st.style].name + ' · ' + ZONE_MAP[st.zone].name + ' · ' + regTxt + ' · ' + dateKo(), w * 0.975, h - h * 0.018);
-      if (jibunTxt) {
-        ctx.textAlign = 'left';
-        ctx.font = '700 ' + Math.round(h * 0.020) + 'px system-ui,sans-serif';
-        ctx.fillText('지번: ' + jibunTxt, w * 0.025, h - h * 0.052);
-      }
+    /* ---------- 나침반 ---------- */
+    if (!opts.thumb) drawCompass(ctx, w, h, V, cad);
+
+    /* ---------- CAD 선도면 타이틀 스탬프 ---------- */
+    if (cad && !opts.thumb) {
+      var tf = Math.max(9.5, Math.round(w * 0.0118));
+      var ty = w < 700 ? 104 : 78;
+      ctx.font = '800 ' + tf + 'px system-ui,sans-serif';
+      var titleTxt = 'CAD 선도면 · PILJI STUDIO 3D v5.0';
+      var tw1 = ctx.measureText(titleTxt).width;
+      ctx.fillStyle = 'rgba(250,253,255,0.92)';
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(14, ty, tw1 + 22, tf + 14, 7); else ctx.rect(14, ty, tw1 + 22, tf + 14); ctx.fill();
+      ctx.strokeStyle = 'rgba(15,76,129,0.45)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#0F4C81'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(titleTxt, 25, ty + (tf + 14) / 2 + 0.5);
     }
+
+    /* ---------- 내보내기 워터마크 ---------- */
+    if (opts.export) drawExportBand(ctx, w, h, st, mode);
   }
 
+  /* =====================================================================
+     평면 배치도 (건축사사무소 배치도 스타일 · 2D 벡터)
+     ===================================================================== */
+  function renderPlan(ctx, w, h, st, M, opts) {
+    opts = opts || {};
+    var styleKey = st.style;
+    var W = M.W, D = M.D, ys = M.ys, x0 = M.x0, x1 = M.x1, roadW = st.roadW;
+    var lawn = (styleKey === 'cafe' || styleKey === 'house' || styleKey === 'pension');
+    var scene = buildScene(st, M);
+    var pk = M.parking;
+    var hasPark = st.optParking && pk.n > 0;
+    var small = w < 700;
+    var fs = Math.max(9.5, Math.min(13, w * 0.0105));
+    var fontF = function (sz, wt) { return (wt || 700) + ' ' + sz + 'px system-ui,-apple-system,"Segoe UI",sans-serif'; };
+
+    /* ---------- 월드 → 화면 ---------- */
+    var vx0 = -W / 2 - 2.4, vx1 = W / 2 + 4.8;
+    var vy0 = -D / 2 - 1.6 - roadW - 1.5, vy1 = D / 2 + 2.6;
+    var mT = opts.export ? 38 : (small ? 116 : 74), mB = opts.export ? 32 : (small ? 56 : 118), mX = opts.export ? 40 : (small ? 10 : 24);
+    var scale = Math.min((w - mX * 2) / (vx1 - vx0), (h - mT - mB) / (vy1 - vy0));
+    if (!(scale > 0)) scale = 1;
+    var ox = w / 2 - ((vx0 + vx1) / 2) * scale;
+    var oy = mT + (h - mT - mB) / 2 + ((vy0 + vy1) / 2) * scale;
+    function X(x) { return ox + x * scale; }
+    function Y(y) { return oy - y * scale; }
+
+    /* ---------- 기본 그리기 헬퍼 ---------- */
+    function rpath(xa, ya, xb, yb) { ctx.beginPath(); ctx.rect(Math.min(X(xa), X(xb)), Math.min(Y(ya), Y(yb)), Math.abs(X(xb) - X(xa)), Math.abs(Y(yb) - Y(ya))); }
+    function wrect(xa, ya, xb, yb, fill, stroke, lw, dash) {
+      rpath(xa, ya, xb, yb);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.stroke(); if (dash) ctx.setLineDash([]); }
+    }
+    function wline(xa, ya, xb, yb, col, lw, dash) {
+      ctx.beginPath(); ctx.moveTo(X(xa), Y(ya)); ctx.lineTo(X(xb), Y(yb));
+      ctx.strokeStyle = col; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.stroke(); if (dash) ctx.setLineDash([]);
+    }
+    function pill(txt, cx2, cy2, size, opt) {
+      opt = opt || {};
+      ctx.font = fontF(size, opt.wt || 700);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var tw = ctx.measureText(txt).width, ph = size + 8, pw = tw + 12;
+      var px = cx2 - pw / 2, py = cy2 - ph / 2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(px, py, pw, ph, 5); else ctx.rect(px, py, pw, ph);
+      ctx.fillStyle = opt.bg || 'rgba(255,255,255,0.92)'; ctx.fill();
+      if (opt.border !== false) { ctx.strokeStyle = opt.bd || 'rgba(15,35,61,0.22)'; ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.fillStyle = opt.col || '#173E63'; ctx.fillText(txt, cx2, cy2 + 0.5);
+    }
+    function hatchRect(xa, ya, xb, yb, gapPx, col, lw, ang) {
+      var sx0 = Math.min(X(xa), X(xb)), sx1 = Math.max(X(xa), X(xb));
+      var sy0 = Math.min(Y(ya), Y(yb)), sy1 = Math.max(Y(ya), Y(yb));
+      ctx.save();
+      ctx.beginPath(); ctx.rect(sx0, sy0, sx1 - sx0, sy1 - sy0); ctx.clip();
+      ctx.strokeStyle = col; ctx.lineWidth = lw || 1;
+      var step = gapPx, diag = (sx1 - sx0) + (sy1 - sy0);
+      ctx.beginPath();
+      if (ang === 'v') { for (var gx = sx0 + step; gx < sx1; gx += step) { ctx.moveTo(gx, sy0); ctx.lineTo(gx, sy1); } }
+      else { for (var d = -diag; d < diag; d += step) { ctx.moveTo(sx0 + d, sy1); ctx.lineTo(sx0 + d + (sy1 - sy0), sy0); } }
+      ctx.stroke();
+      ctx.restore();
+    }
+    function dimP(a, b, txt, opt) {
+      opt = opt || {};
+      var ax = X(a[0]), ay = Y(a[1]), bx = X(b[0]), by = Y(b[1]);
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+      ctx.strokeStyle = '#0F4C81'; ctx.lineWidth = 1.15; ctx.stroke();
+      var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy) || 1; dx /= L; dy /= L;
+      var tx = (-dy + dx) * 0.7071, ty = (dx + dy) * 0.7071, tk = Math.max(4, fs * 0.42);
+      [[ax, ay], [bx, by]].forEach(function (p) {
+        ctx.beginPath(); ctx.moveTo(p[0] - tx * tk, p[1] - ty * tk); ctx.lineTo(p[0] + tx * tk, p[1] + ty * tk);
+        ctx.strokeStyle = '#0F4C81'; ctx.lineWidth = 1.4; ctx.stroke();
+      });
+      if (opt.extA) wline(opt.extA[0], opt.extA[1], a[0], a[1], 'rgba(15,76,129,0.42)', 1, [4, 3]);
+      if (opt.extB) wline(opt.extB[0], opt.extB[1], b[0], b[1], 'rgba(15,76,129,0.42)', 1, [4, 3]);
+      var tt = opt.t == null ? 0.5 : opt.t;
+      var mx = ax + (bx - ax) * tt + (opt.ox || 0), my = ay + (by - ay) * tt + (opt.oy || 0);
+      ctx.font = fontF(fs, 800);
+      var tw = ctx.measureText(txt).width;
+      if (opt.side === 'right') mx += tw / 2 + 14;
+      else if (opt.side === 'left') mx -= tw / 2 + 14;
+      else if (opt.side === 'top') my -= fs * 1.15;
+      else if (opt.side === 'bottom') my += fs * 1.15;
+      mx = clamp(mx, tw / 2 + 8, w - tw / 2 - 8);
+      my = clamp(my, fs + 6, h - fs - 6);
+      pill(txt, mx, my, fs, { col: '#0F4C81', bg: 'rgba(250,253,255,0.95)', bd: 'rgba(15,76,129,0.35)' });
+    }
+
+    /* ---------- 배경 ---------- */
+    ctx.fillStyle = '#FBFCFD'; ctx.fillRect(0, 0, w, h);
+
+    /* ---------- 도로 (남측) ---------- */
+    var roadN = -D / 2 - 1.6, roadS = roadN - roadW;
+    wrect(-W / 2 - 30, roadS, W / 2 + 30, roadN, '#E7EAEE', null);
+    wline(-W / 2 - 30, roadS, W / 2 + 30, roadS, 'rgba(15,35,61,0.28)', 1.2);
+    // 중앙 점선
+    var cyR = (roadS + roadN) / 2;
+    for (var dx2 = -W / 2 - 8; dx2 < W / 2 + 8; dx2 += 2.6) {
+      if (dx2 + 1.4 > W / 2 + 1.8 && dx2 < W / 2 + 4.5) continue;
+      wline(dx2, cyR, dx2 + 1.4, cyR, 'rgba(90,100,112,0.65)', 1.5);
+    }
+    // 횡단보도
+    var cwpX0 = W / 2 + 1.9, cwpX1 = W / 2 + 4.3;
+    for (var cwy2 = roadS + 0.55; cwy2 < roadN - 0.55; cwy2 += 0.95) {
+      wrect(cwpX0, cwy2, cwpX1, cwy2 + 0.5, 'rgba(255,255,255,0.95)', 'rgba(90,100,112,0.35)', 0.8);
+    }
+    // 도로명·폭
+    ctx.font = fontF(fs, 700);
+    var rlTxt = '도로 ' + one(roadW) + 'm · 왕복 2차선';
+    var rlw = ctx.measureText(rlTxt).width + 12;
+    var rlx = clamp(X(small ? W / 2 + 3.0 : -W / 2 + 1.6), rlw / 2 + 8, w - rlw / 2 - 8);
+    pill(rlTxt, rlx, Y(cyR), fs, { col: '#3E4C5C', bg: 'rgba(251,252,253,0.95)', bd: 'rgba(15,35,61,0.18)' });
+
+    /* ---------- 보도 · 연석 ---------- */
+    wrect(-W / 2 - 30, -D / 2, W / 2 + 30, roadN, '#F2EFE8', null);
+    wline(-W / 2 - 30, roadN, W / 2 + 30, roadN, '#9AA1A8', 2.4);
+    for (var sj = -W / 2 - 6; sj < W / 2 + 8; sj += 1.25) wline(sj, roadN + 0.05, sj, -D / 2, 'rgba(15,35,61,0.08)', 1);
+
+    /* ---------- 이웃 대지 (맥락) ---------- */
+    wrect(-W / 2 - 2.4, -D / 2, -W / 2 - 1.5, D / 2 + 2.2, null, 'rgba(47,111,94,0.35)', 1.2, [5, 4]);
+    wrect(W / 2 + 0.7, -D / 2, W / 2 + 4.8, D / 2 + 2.2, null, 'rgba(47,111,94,0.35)', 1.2, [5, 4]);
+    wrect(-W / 2 - 2.4, D / 2 + 0.45, W / 2 + 4.8, D / 2 + 2.6, null, 'rgba(47,111,94,0.35)', 1.2, [5, 4]);
+    pill('인접 대지', X(W / 2 + 2.9), Y(D / 2 + 1.5), Math.max(8.5, fs * 0.82), { col: 'rgba(47,111,94,0.85)', bg: 'rgba(251,252,253,0.9)', bd: 'rgba(47,111,94,0.25)', wt: 700 });
+    pill('인접 대지', X(-W / 2 - 1.95), Y(D / 2 + 1.5), Math.max(8.5, fs * 0.82), { col: 'rgba(47,111,94,0.85)', bg: 'rgba(251,252,253,0.9)', bd: 'rgba(47,111,94,0.25)', wt: 700 });
+
+    /* ---------- 대지 ---------- */
+    wrect(-W / 2, -D / 2, W / 2, D / 2, lawn ? '#E8F1DF' : '#F2EEE4', null);
+    // 1m 격자
+    for (var gx = Math.ceil(-W / 2); gx <= W / 2; gx += 1) wline(gx, -D / 2, gx, D / 2, 'rgba(15,35,61,0.045)', 1);
+    for (var gy = Math.ceil(-D / 2); gy <= D / 2; gy += 1) wline(-W / 2, gy, W / 2, gy, 'rgba(15,35,61,0.045)', 1);
+
+    // 진입로/주차
+    var entX = (M.blocks[0].x0 + M.blocks[0].x1) / 2;
+    if (styleKey === 'multi') entX = clamp(entX - M.blocks[0].w * 0.10, M.blocks[0].x0 + 1.5, M.blocks[0].x1 - 2.4);
+
+    // 앞마당 비주차 포장 / 보행로
+    var pathS = -D / 2;
+    if (hasPark) {
+      wrect(pk.x0, pk.y0, pk.x1, pk.y1, '#E1E4E6', 'rgba(15,35,61,0.30)', 1.4);
+      wrect(pk.x0 - 0.25, -D / 2, pk.x1 + 0.25, pk.y0, '#E6E8E9', null);
+      // 구획선
+      for (var b2 = 0; b2 <= pk.n; b2++) { var lx = pk.x0 + b2 * pk.bayW; wline(lx, pk.y0 + 0.05, lx, pk.y1 - 0.05, '#59636E', 1.2); }
+      wline(pk.x0, pk.y1 - 0.05, pk.x1, pk.y1 - 0.05, '#59636E', 1.2);
+      // 차량 실루엣 + 번호
+      for (var ci = 0; ci < pk.n; ci++) {
+        var bcx = pk.x0 + (ci + 0.5) * pk.bayW, bcy = (pk.y0 + pk.y1) / 2 + 0.1;
+        var cwP = 0.82, clP = Math.min(2.05, pk.bayD * 0.44);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(X(bcx - cwP), Y(bcy + clP), cwP * 2 * scale, clP * 2 * scale, 5); else ctx.rect(X(bcx - cwP), Y(bcy + clP), cwP * 2 * scale, clP * 2 * scale);
+        ctx.fillStyle = 'rgba(190,198,206,0.75)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(70,84,98,0.75)'; ctx.lineWidth = 1; ctx.stroke();
+        // 앞유리
+        wline(bcx - cwP + 0.15, bcy + clP * 0.42, bcx + cwP - 0.15, bcy + clP * 0.42, 'rgba(70,84,98,0.6)', 1);
+        // 번호
+        pill(String(ci + 1), X(bcx), Y(pk.y1 - 0.48), Math.max(8.5, fs * 0.86), { col: '#173E63', bg: 'rgba(255,255,255,0.95)', bd: 'rgba(15,35,61,0.25)' });
+      }
+      if (entX > pk.x0 - 0.7 && entX < pk.x1 + 0.7) pathS = pk.y1;
+    }
+    if (pathS < ys - 0.3) {
+      wrect(entX - 0.7, pathS, entX + 0.7, ys, lawn ? 'rgba(226,220,206,0.85)' : '#E9E4D9', 'rgba(15,35,61,0.14)', 1);
+      if (lawn) for (var py2 = pathS + 0.5; py2 < ys - 0.2; py2 += 0.85) wrect(entX - 0.5, py2, entX + 0.5, py2 + 0.5, '#EFEADF', 'rgba(15,35,61,0.15)', 0.8);
+    }
+
+    /* ---------- 조경 (잔디 해칭 · 생울타리) ---------- */
+    if (lawn) {
+      // 잔디 텍스처
+      var tuftRects = [[-W / 2, -D / 2, W / 2, ys]];
+      ctx.strokeStyle = 'rgba(70,120,78,0.35)'; ctx.lineWidth = 1;
+      for (var tx3 = -W / 2 + 0.4; tx3 < W / 2 - 0.3; tx3 += 0.7) {
+        for (var ty3 = -D / 2 + 0.4; ty3 < D / 2 - 0.3; ty3 += 0.7) {
+          if (tx3 > M.blocks[0].x0 - 1.0 && tx3 < bLastX(M) + 1.0 && ty3 > ys - 1.2 && ty3 < D / 2 - 0.5) continue;
+          if (hasPark && tx3 > pk.x0 - 0.5 && tx3 < pk.x1 + 0.5 && ty3 < pk.y1 + 0.4) continue;
+          if (Math.abs(tx3 - entX) < 1.0 && ty3 < ys) continue;
+          var hsh = hash01(tx3 * 7.1 + ty3 * 3.3);
+          if (hsh < 0.45) continue;
+          var sx3 = X(tx3 + (hsh - 0.5) * 0.3), sy3 = Y(ty3);
+          ctx.beginPath(); ctx.moveTo(sx3 - 2.5, sy3); ctx.lineTo(sx3, sy3 - 3.5); ctx.lineTo(sx3 + 2.5, sy3); ctx.stroke();
+        }
+      }
+      // 생울타리 띠
+      wrect(-W / 2 + 0.1, -D / 2 + 0.5, -W / 2 + 0.56, D / 2 - 0.25, 'rgba(96,148,102,0.85)', 'rgba(40,86,52,0.65)', 1);
+      wrect(W / 2 - 0.56, -D / 2 + 0.5, W / 2 - 0.1, D / 2 - 0.25, 'rgba(96,148,102,0.85)', 'rgba(40,86,52,0.65)', 1);
+      wrect(-W / 2 + 0.56, D / 2 - 0.52, W / 2 - 0.56, D / 2 - 0.1, 'rgba(96,148,102,0.85)', 'rgba(40,86,52,0.65)', 1);
+    } else {
+      // 낮은 담 + 생울타리
+      wline(-W / 2 + 0.22, -D / 2 + 0.35, -W / 2 + 0.22, D / 2 - 0.15, '#9AA0A6', 3);
+      wline(W / 2 - 0.22, -D / 2 + 0.35, W / 2 - 0.22, D / 2 - 0.15, '#9AA0A6', 3);
+      wline(-W / 2 + 0.34, D / 2 - 0.22, W / 2 - 0.34, D / 2 - 0.22, '#9AA0A6', 3);
+      wrect(-W / 2 + 0.14, D / 2 - 2.8, -W / 2 + 0.52, D / 2 - 0.6, 'rgba(96,148,102,0.85)', 'rgba(40,86,52,0.65)', 1);
+      wrect(W / 2 - 0.52, D / 2 - 2.8, W / 2 - 0.14, D / 2 - 0.6, 'rgba(96,148,102,0.85)', 'rgba(40,86,52,0.65)', 1);
+    }
+
+    /* ---------- 데크 ---------- */
+    var lastXR = M.blocks[M.blocks.length - 1].x1;
+    if (styleKey === 'cafe' || styleKey === 'pension' || styleKey === 'house') {
+      var dk = null;
+      if (styleKey === 'house') {
+        dk = [Math.max(x0 - 0.4, entX - 2.2), ys - 1.25, Math.min(x1 + 0.4, entX + 2.2), ys - 0.02];
+      } else if (styleKey === 'cafe') {
+        var dD = Math.min(3.0, Math.max(1.6, (ys + D / 2) - 0.9));
+        var dX0 = hasPark ? Math.max(x0 + 1.2, pk.x1 + 0.4) : x0 + 0.2;
+        dk = [dX0, ys - dD, x1 - 0.2, ys - 0.05];
+      } else {
+        var dD2 = Math.min(2.6, (ys + D / 2) - 0.6 - (hasPark ? (pk.y1 + D / 2) : 0));
+        var dX02 = hasPark ? Math.max(x0 + 0.6, pk.x1 + 0.45) : x0 + 0.4;
+        dk = [dX02, ys - dD2, lastXR - 0.35, ys - 0.05];
+      }
+      if (dk && dk[2] - dk[0] > 1.5 && dk[3] - dk[1] > 1.0) {
+        wrect(dk[0], dk[1], dk[2], dk[3], 'rgba(214,180,140,0.85)', 'rgba(112,78,48,0.7)', 1.2);
+        for (var ply = dk[1] + 0.34; ply < dk[3]; ply += 0.34) wline(dk[0] + 0.05, ply, dk[2] - 0.05, ply, 'rgba(112,78,48,0.35)', 1);
+        // 야외 테이블 (원)
+        if (styleKey === 'cafe' || styleKey === 'pension') {
+          var nt = Math.max(1, Math.min(3, Math.floor((dk[2] - dk[0]) / 2.35)));
+          for (var t2 = 0; t2 < nt; t2++) {
+            var tcx3 = dk[0] + (dk[2] - dk[0]) * (t2 + 0.5) / nt, tcy3 = (dk[1] + dk[3]) / 2;
+            ctx.beginPath(); ctx.arc(X(tcx3), Y(tcy3), Math.max(4, 0.45 * scale), 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(70,60,48,0.65)'; ctx.lineWidth = 1; ctx.stroke();
+            [[-0.68, 0], [0.68, 0], [0, -0.68], [0, 0.68]].forEach(function (s3) {
+              ctx.beginPath(); ctx.arc(X(tcx3 + s3[0]), Y(tcy3 + s3[1]), Math.max(2.5, 0.19 * scale), 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(150,110,74,0.85)'; ctx.fill();
+            });
+          }
+        }
+      }
+    }
+
+    /* ---------- 이격선 · 건축선 (점선) ---------- */
+    var sb = st.setback;
+    wrect(-W / 2 + sb, -D / 2 + sb, W / 2 - sb, D / 2 - sb, null, 'rgba(184,147,74,0.95)', 1.5, [7, 4]);
+    pill('이격선 ' + one(sb) + 'm', X(-W / 2 + sb + 0.8), Y(D / 2 - sb - 0.45), Math.max(8.5, fs * 0.82), { col: '#8A6724', bg: 'rgba(255,250,240,0.92)', bd: 'rgba(184,147,74,0.4)' });
+
+    /* ---------- 법정 최대 볼륨 (참고) ---------- */
+    if (st.optLegal && M.legal && M.legal.bd > 0.5) {
+      var lg = M.legal;
+      wrect(lg.x0, lg.ys, lg.x1, lg.ys + lg.bd, null, 'rgba(42,110,166,0.75)', 1.2, [4, 3]);
+      pill('법정 최대 볼륨', X(lg.x1) - 4, Y(lg.ys + lg.bd) - 9, Math.max(8.5, fs * 0.82), { col: '#2A6EA6', bg: 'rgba(244,250,255,0.92)', bd: 'rgba(42,110,166,0.35)' });
+    }
+
+    /* ---------- 건물 지붕 평면 ---------- */
+    for (var bi = 0; bi < M.blocks.length; bi++) {
+      var b = M.blocks[bi];
+      if (!b.segs.length) continue;
+      var gseg = b.segs[0], tseg = b.segs[b.segs.length - 1];
+      var bx0 = b.x0, bx1 = b.x1;
+      // 1층 바닥(건축면적) 외곽
+      wrect(bx0, ys, bx1, gseg.yn, '#F0EBDD', 'rgba(15,35,61,0.55)', 1.4, [5, 3]);
+      if (Math.abs(gseg.yn - tseg.yn) > 0.05) {
+        // 상층 후퇴(일조권) 차이 표시
+        pill('1층 외벽선', X((bx0 + bx1) / 2), Y(gseg.yn) - 8, Math.max(8, fs * 0.78), { col: 'rgba(60,74,92,0.9)', bg: 'rgba(255,255,255,0.86)', bd: 'rgba(15,35,61,0.18)' });
+      }
+      if (styleKey === 'house') {
+        // 박공 지붕 평면
+        var ov2 = 0.5;
+        wrect(bx0 - 0.14, ys - ov2, bx1 + 0.14, tseg.yn + ov2, '#E2E6EC', null);
+        hatchRect(bx0 - 0.14, ys - ov2, bx1 + 0.14, tseg.yn + ov2, 9, 'rgba(90,104,124,0.32)', 1);
+        wrect(bx0 - 0.14, ys - ov2, bx1 + 0.14, tseg.yn + ov2, null, '#1C3A5C', 2.3);
+        var rym2 = (ys - ov2 + tseg.yn + ov2) / 2;
+        wline(bx0 - 0.14, rym2, bx1 + 0.14, rym2, '#1C3A5C', 2.2, [9, 4, 2, 4]);
+        // 경사 화살표
+        [[bx0 + (bx1 - bx0) * 0.28, 1], [bx0 + (bx1 - bx0) * 0.72, 1]].forEach(function (ar) {
+          var ax3 = X(ar[0]), ay3 = Y(rym2);
+          [1, -1].forEach(function (sg) {
+            ctx.beginPath();
+            ctx.moveTo(ax3, ay3 + sg * 3); ctx.lineTo(ax3, ay3 + sg * (0.8 * scale)); ctx.lineTo(ax3 - 4, ay3 + sg * (0.8 * scale - 7)); ctx.lineTo(ax3 + 4, ay3 + sg * (0.8 * scale - 7)); ctx.closePath();
+            ctx.fillStyle = 'rgba(28,58,92,0.65)'; ctx.fill();
+          });
+        });
+        // 굴뚝
+        var chx2 = bx0 + (bx1 - bx0) * 0.74, chy2 = rym2 + 0.5;
+        wrect(chx2 - 0.38, chy2 - 0.38, chx2 + 0.38, chy2 + 0.38, '#D6D0C4', '#1C3A5C', 1.5);
+      } else {
+        // 평지붕 해칭 + 파라펫
+        wrect(bx0, ys, bx1, tseg.yn, '#EDE7D8', null);
+        hatchRect(bx0, ys, bx1, tseg.yn, 7, 'rgba(128,112,82,0.35)', 1);
+        wrect(bx0, ys, bx1, tseg.yn, null, '#1C3A5C', 2.4);
+        wrect(bx0 + 0.22, ys + 0.22, bx1 - 0.22, tseg.yn - 0.22, null, 'rgba(28,58,92,0.45)', 1);
+        // 옥상 설비 표현
+        var eqY = ys + 1.4;
+        if (bx1 - bx0 > 6) {
+          wrect(bx0 + 0.7, eqY - 0.4, bx0 + 1.8, eqY + 0.4, '#F7F9FB', 'rgba(28,58,92,0.65)', 1.2);
+          wrect(bx0 + 2.1, eqY - 0.4, bx0 + 3.2, eqY + 0.4, '#F7F9FB', 'rgba(28,58,92,0.65)', 1.2);
+        }
+        if (styleKey === 'multi' || styleKey === 'mixed' || styleKey === 'neigh') {
+          var pX0 = styleKey === 'multi' ? bx1 - 2.7 : bx0 + 0.65, pX1 = pX0 + 2.1;
+          wrect(pX0, ys + 0.6, pX1, ys + 2.3, '#F5F2E9', 'rgba(28,58,92,0.7)', 1.3);
+          hatchRect(pX0, ys + 0.6, pX1, ys + 2.3, 5, 'rgba(28,58,92,0.22)', 1);
+          pill('옥탑', X((pX0 + pX1) / 2), Y(ys + 1.45), Math.max(7.5, fs * 0.74), { col: '#1C3A5C', bg: 'rgba(255,255,255,0.88)', bd: 'rgba(15,35,61,0.2)' });
+        }
+        if (styleKey === 'pension' && bi === 0 && bx1 - bx0 > 6) {
+          wrect(bx1 - 3.6, tseg.yn - 3.2, bx1 - 0.7, tseg.yn - 0.8, '#CFEBF4', 'rgba(28,58,92,0.65)', 1.2);
+          pill('미니 풀', X(bx1 - 2.15), Y(tseg.yn - 2.0), Math.max(7.5, fs * 0.74), { col: '#2A6EA6', bg: 'rgba(255,255,255,0.86)', bd: 'rgba(42,110,166,0.3)' });
+        }
+        if (styleKey === 'multi' || styleKey === 'mixed' || styleKey === 'pension') {
+          // 발코니 외곽선 (상층)
+          if (M.builtFloors >= 2) {
+            wrect(bx0 + 0.3, ys - 0.85, bx1 - 0.3, ys, null, 'rgba(28,58,92,0.55)', 1.1, [4, 3]);
+            pill('발코니', X(bx0 + 1.0), Y(ys - 0.42), Math.max(7.5, fs * 0.74), { col: 'rgba(40,60,86,0.9)', bg: 'rgba(255,255,255,0.86)', bd: 'rgba(15,35,61,0.18)' });
+          }
+        }
+      }
+    }
+    // 펜션 분동 연결 코어
+    if (styleKey === 'pension' && M.blocks.length > 1) {
+      var bA2 = M.blocks[0], bB2 = M.blocks[1];
+      if (bB2 && bB2.segs && bB2.segs.length) wrect(bA2.x1 - 0.03, ys + 0.2, bB2.x0 + 0.03, ys + 0.2 + Math.min(bB2.segs[0].depth * 0.62, 4.2), '#F3EFE4', '#1C3A5C', 1.6);
+    }
+
+    /* ---------- 코어 · 출입구 화살표 ---------- */
+    // 계단실(다가구)
+    if (styleKey === 'multi') {
+      var coreW2 = clamp(M.blocks[0].w * 0.12, 0.95, 1.35);
+      var coreX2 = M.blocks[0].x1 - 0.72 - coreW2 / 2;
+      wrect(coreX2 - coreW2 / 2, ys + 0.3, coreX2 + coreW2 / 2, ys + 2.2, 'rgba(234,242,250,0.9)', '#1C3A5C', 1.3);
+      pill('계단실', X(coreX2), Y(ys + 1.25), Math.max(7.5, fs * 0.74), { col: '#1C3A5C', bg: 'rgba(255,255,255,0.85)', bd: 'rgba(15,35,61,0.2)' });
+    }
+    // 출입구 화살표
+    var arrowY = ys - 0.62;
+    (function () {
+      var ax4 = X(entX), ay4 = Y(arrowY);
+      ctx.beginPath();
+      ctx.moveTo(ax4, ay4 - 10); ctx.lineTo(ax4 - 6.5, ay4 + 3); ctx.lineTo(ax4 + 6.5, ay4 + 3); ctx.closePath();
+      ctx.fillStyle = '#B8934A'; ctx.fill();
+      ctx.strokeStyle = 'rgba(90,66,20,0.8)'; ctx.lineWidth = 1; ctx.stroke();
+      pill('출입구', ax4, ay4 + fs + 8, Math.max(8, fs * 0.82), { col: '#6B4E18', bg: 'rgba(255,251,242,0.94)', bd: 'rgba(184,147,74,0.45)' });
+    })();
+
+    /* ---------- 조경수 (평면 기호) ---------- */
+    scene.trees.forEach(function (t) {
+      var tx4 = X(t.x), ty4 = Y(t.y), rr = Math.max(7, t.r * 1.15 * scale);
+      // 그림자 원
+      ctx.beginPath(); ctx.arc(tx4 + rr * 0.35, ty4 + rr * 0.25, rr * 0.95, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(15,35,61,0.10)'; ctx.fill();
+      // 수관 (3겹)
+      ctx.beginPath(); ctx.arc(tx4 - rr * 0.28, ty4 + rr * 0.18, rr * 0.82, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(118,164,116,0.95)'; ctx.fill(); ctx.strokeStyle = 'rgba(44,92,58,0.75)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(tx4 + rr * 0.32, ty4 + rr * 0.05, rr * 0.72, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(140,182,132,0.95)'; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(tx4, ty4 - rr * 0.28, rr * 0.66, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(164,200,150,0.95)'; ctx.fill(); ctx.stroke();
+      // 중심점
+      ctx.beginPath(); ctx.arc(tx4, ty4, Math.max(1.5, rr * 0.12), 0, Math.PI * 2); ctx.fillStyle = '#2F5C3A'; ctx.fill();
+    });
+
+    /* ---------- 대지 경계선 (굵은 실선) ---------- */
+    ctx.beginPath(); ctx.rect(X(-W / 2), Y(D / 2), W * scale, D * scale);
+    ctx.strokeStyle = '#0F233D'; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.strokeStyle = 'rgba(15,35,61,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(X(-W / 2) - 3, Y(D / 2) - 3, W * scale + 6, D * scale + 6);
+
+    /* ---------- 치수선 ---------- */
+    // 1) 대지 가로
+    dimP([-W / 2, -D / 2 - 0.95], [W / 2, -D / 2 - 0.95], '대지 가로 ' + one(W) + 'm', {
+      extA: [-W / 2, -D / 2], extB: [W / 2, -D / 2], oy: -fs * 1.2
+    });
+    // 2) 대지 세로
+    dimP([W / 2 + 0.95, -D / 2], [W / 2 + 0.95, D / 2], '대지 세로 ' + one(D) + 'm', {
+      extA: [W / 2, -D / 2], extB: [W / 2, D / 2], side: 'right'
+    });
+    // 3) 건물 가로 (지붕 윗변)
+    var tseg0 = M.blocks[0].segs[M.blocks[0].segs.length - 1];
+    var roofN = tseg0.yn + (styleKey === 'house' ? 0.5 : 0);
+    dimP([x0, roofN + 0.5], [x1, roofN + 0.5], '건물 가로 ' + one(x1 - x0) + 'm', {
+      extA: [x0, roofN], extB: [x1, roofN], side: 'top'
+    });
+    // 4) 건물 세로 (동측)
+    dimP([x1 + 0.45, ys], [x1 + 0.45, tseg0.yn], '건물 세로 ' + one(tseg0.yn - ys) + 'm', {
+      extA: [x1, ys], extB: [x1, tseg0.yn], side: 'right', t: small ? 0.16 : 0.5
+    });
+    // 5) 전면 이격 (대지 남측 → 건물 전면)
+    dimP([-W / 2 - 0.42, -D / 2], [-W / 2 - 0.42, ys], '전면 ' + one(ys + D / 2) + 'm', {
+      extA: [-W / 2, -D / 2], extB: [x0, ys], side: 'left'
+    });
+    // 6) 측면 이격
+    dimP([-W / 2, ys + 0.3], [x0, ys + 0.3], '측면 ' + one(x0 + W / 2) + 'm', {
+      extA: [-W / 2, ys], extB: [x0, ys], side: 'bottom'
+    });
+
+    /* ---------- 방위표 ---------- */
+    (function () {
+      var nx = w - (small ? 24 : 32), ny = small ? 84 : 78, nr = small ? 15 : 18;
+      ctx.beginPath(); ctx.arc(nx, ny, nr, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(15,35,61,0.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(nx, ny - nr * 0.72); ctx.lineTo(nx - nr * 0.38, ny + nr * 0.46); ctx.lineTo(nx, ny + nr * 0.2); ctx.lineTo(nx + nr * 0.38, ny + nr * 0.46); ctx.closePath();
+      ctx.fillStyle = '#0F233D'; ctx.fill();
+      ctx.fillStyle = '#0F233D'; ctx.font = fontF(Math.max(9, nr * 0.68), 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('N', nx, ny - nr * 1.36);
+    })();
+
+    /* ---------- 요약 스탬프 + 그래픽 스케일 바 ---------- */
+    (function () {
+      var sfs = small ? Math.max(8.8, w * 0.0235) : Math.max(9.5, Math.min(11.5, w * 0.0082));
+      var lh = sfs * 1.5;
+      var lines = small ? [
+        '평면 배치도 · PILJI STUDIO 3D v5.0',
+        '대지 ' + areaNum(M.A) + '㎡(' + one(M.A / PY) + '평) · ' + M.style.name + ' · ' + M.zone.name.replace('지역', '') + ' · ' + M.builtFloors + '층 H' + one(M.height) + 'm',
+        '건폐율 ' + one(M.bcrActual) + '%/' + st.ordBcr + '% · 용적률 ' + one(M.farActual) + '%/' + st.ordFar + '% · 건축 ' + num(M.footArea) + '㎡ · 연면적 ' + num(M.gfa) + '㎡'
+      ] : [
+        '평면 배치도 · PILJI STUDIO 3D v5.0',
+        '대지 ' + areaNum(M.A) + '㎡ (' + one(M.A / PY) + '평) · ' + M.style.name + ' · ' + M.zone.name + ' · ' + regionLabel(st),
+        '건폐율 ' + one(M.bcrActual) + '% / 한도 ' + st.ordBcr + '% · 용적률 ' + one(M.farActual) + '% / 한도 ' + st.ordFar + '%',
+        '건축면적 ' + num(M.footArea) + '㎡ · 연면적 ' + num(M.gfa) + '㎡ · ' + M.builtFloors + '층 · 높이 ' + one(M.height) + 'm'
+      ];
+      ctx.font = fontF(sfs, 700);
+      var maxW = 0;
+      for (var i = 0; i < lines.length; i++) maxW = Math.max(maxW, ctx.measureText(lines[i]).width);
+      // 스케일 바 길이
+      var cands = [1, 2, 5, 10, 20, 50];
+      var barLen = 1, barPx = 0;
+      var maxBar = small ? Math.min(84, w * 0.24) : 150;
+      for (var ci2 = 0; ci2 < cands.length; ci2++) { if (cands[ci2] * scale <= maxBar) { barLen = cands[ci2]; barPx = cands[ci2] * scale; } }
+      var boxW = Math.max(maxW + 20, barPx + 96);
+      boxW = Math.min(boxW, w - 20);
+      var boxH = lines.length * lh + 26 + (small ? 6 : 8);
+      var bx3 = small ? 8 : 14;
+      var by3 = h - (opts.export ? 76 : (small ? 44 : 58)) - boxH;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bx3, by3, boxW, boxH, 9); else ctx.rect(bx3, by3, boxW, boxH);
+      ctx.fillStyle = 'rgba(255,255,255,0.93)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(15,35,61,0.28)'; ctx.lineWidth = 1.1; ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      for (var li2 = 0; li2 < lines.length; li2++) {
+        ctx.font = fontF(li2 === 0 ? sfs : sfs * 0.96, li2 === 0 ? 800 : 600);
+        ctx.fillStyle = li2 === 0 ? '#0F233D' : '#2C3E55';
+        ctx.fillText(lines[li2], bx3 + 10, by3 + 8 + li2 * lh + lh * 0.35);
+      }
+      // 스케일 바
+      var sbY = by3 + lines.length * lh + 12;
+      var sbX = bx3 + 10;
+      ctx.font = fontF(Math.max(8, sfs * 0.86), 700);
+      var segs2 = 2;
+      for (var sg2 = 0; sg2 < segs2; sg2++) {
+        var sx0 = sbX + barPx * sg2 / segs2, sw2 = barPx / segs2;
+        ctx.beginPath(); ctx.rect(sx0, sbY, sw2, 5.5);
+        ctx.fillStyle = sg2 % 2 === 0 ? '#0F233D' : '#FFFFFF'; ctx.fill();
+        ctx.strokeStyle = '#0F233D'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      ctx.fillStyle = '#0F233D'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('0', sbX - 1, sbY + 15);
+      ctx.textAlign = 'center';
+      ctx.fillText(one(barLen / 2).replace('.0', ''), sbX + barPx / 2, sbY + 15);
+      ctx.textAlign = 'left';
+      ctx.fillText(String(barLen) + 'm', sbX + barPx + 5, sbY + 15);
+      // 축척 텍스트
+      ctx.textAlign = 'right'; ctx.fillStyle = '#4A5A6E';
+      ctx.fillText('1m = ' + (Math.round(scale * 10) / 10) + 'px', bx3 + boxW - 10, sbY + 15);
+    })();
+
+    if (opts.export) drawExportBand(ctx, w, h, st, 'plan');
+  }
+  function bLastX(M) { return M.blocks[M.blocks.length - 1].x1; }
 
   /* =====================================================================
      UI 연결 · 이벤트 · 시나리오 · 내보내기 · PWA
@@ -2890,6 +4476,26 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     var pbtns = document.querySelectorAll('#presetRow .preset-btn');
     for (var pi = 0; pi < pbtns.length; pi++) pbtns[pi].setAttribute('aria-pressed', pbtns[pi].getAttribute('data-preset') === state.preset ? 'true' : 'false');
     updateRegionUI();
+    syncViewUI();
+    syncDimUI();
+  }
+
+  function syncViewUI() {
+    var key = state.viewKey || 'sw';
+    var bs = document.querySelectorAll('.view-presets .vp');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i].getAttribute('data-view') === key);
+    var vw = $('viewer');
+    if (vw) vw.classList.toggle('plan-mode', key === 'plan');
+    var cv = $('scene');
+    if (cv) cv.style.cursor = key === 'plan' ? 'default' : 'grab';
+  }
+
+  function syncDimUI() {
+    var b = $('btnDim');
+    if (!b) return;
+    var on = state.optDim !== false;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('active', on);
   }
 
   function hhmm(t) {
@@ -3022,7 +4628,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     var w = 480, h = 300;
     canvas.width = w; canvas.height = h;
     var ctx = canvas.getContext('2d');
-    renderScene(ctx, w, h, st2, M2, { yaw: -42, pitch: 28, zoom: 1.0 }, { dpr: 1, thumb: true });
+    renderScene(ctx, w, h, st2, M2, { yaw: -42, pitch: 28, zoom: 1.0 }, { dpr: 1, thumb: true, mode: '3d' });
   }
 
   function scnBar(label, val, lim) {
@@ -3138,7 +4744,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     cv.width = w; cv.height = h;
     var ctx = cv.getContext('2d');
     var cam = { yaw: state.cam.yaw, pitch: state.cam.pitch, zoom: state.cam.zoom * (forReport ? 1.16 : 1.14) };
-    renderScene(ctx, w, h, state, M, cam, { dpr: 1, export: true });
+    renderScene(ctx, w, h, state, M, cam, { dpr: 1, export: true, mode: viewModeOf(state) });
     return cv;
   }
 
@@ -3416,7 +5022,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     rows.push(['VAT', '부가세 10%', '', '', '', r2(c.vatWon), '', ''].map(q).join(','));
     rows.push(['총액', c.vat ? '총액(VAT 포함)' : '총액(VAT 별도)', '', '', '', r2(c.totalWon), r2(c.loWon), r2(c.hiWon)].map(q).join(','));
     var head = [
-      '# 필지가설계3D v4.0 — 공사비 10단계 사양 견적기 (참고 추정치 · 공개 단가 범위 기반 · 견적서 아님)',
+      '# 필지가설계3D v5.0 — 공사비 10단계 사양 견적기 (참고 추정치 · 공개 단가 범위 기반 · 견적서 아님)',
       '# 작성일: ' + dateKo(),
       '# 건축 스타일: ' + M.style.name + ' / 용도지역: ' + M.zone.name,
       '# 대지면적: ' + areaNum(M.A) + '㎡ (' + one(M.A / PY) + '평) / 연면적: ' + num(M.gfa) + '㎡ (' + one(M.gfa / PY) + '평) / ' + M.builtFloors + '층',
@@ -3455,7 +5061,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       '.warn{margin-top:12px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}' +
       '.foot{margin-top:10px;padding-top:7px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A}' +
       '@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}</style></head><body><div class="sheet">' +
-      '<div class="top"><div><h1>필지가설계<span>3D</span> 공사비 10단계 견적 참고표</h1><div class="sub">PILJI STUDIO 3D v4.0 · 참고 추정치</div></div><div class="sub">' + esc(dateKo()) + '</div></div>' +
+      '<div class="top"><div><h1>필지가설계<span>3D</span> 공사비 10단계 견적 참고표</h1><div class="sub">PILJI STUDIO 3D v5.0 · 참고 추정치</div></div><div class="sub">' + esc(dateKo()) + '</div></div>' +
       '<table class="meta"><tr><th>사양 레벨</th><td><b>Lv.' + c.lv + ' ' + esc(c.name) + '</b> — ' + esc(c.desc) + '</td></tr>' +
       '<tr><th>건축 스타일 · 용도지역</th><td>' + esc(M.style.name) + ' · ' + esc(M.zone.name) + '</td></tr>' +
       '<tr><th>대지면적 · 연면적</th><td>대지 ' + areaNum(M.A) + '㎡ (' + one(M.A / PY) + '평) · 연면적 ' + num(M.gfa) + '㎡ (' + one(M.gfa / PY) + '평) · ' + M.builtFloors + '층</td></tr>' +
@@ -3470,7 +5076,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       '<div><span>Lv.10 하이엔드</span><b>' + fmtMan(t10) + '</b></div></div>' +
       '<p style="font-size:9pt;color:#5F6B7A;margin-top:6px">선택 Lv.' + c.lv + ' 기준 — Lv.1 대비 ' + deltaTxt(ts - t1, t1) + ' · Lv.5 대비 ' + deltaTxt(ts - t5, t5) + ' · Lv.10 대비 ' + deltaTxt(ts - t10, t10) + '</p>' +
       '<div class="warn"><b>⚠ 참고 추정치 · 공개 단가 범위 기반 — 견적서가 아닙니다</b><br>이 표는 공개된 건축 공사비 단가 범위를 바탕으로 계산한 참고 추정치(±12% 범위)이며, 특정 시공사의 실제 견적이나 법정 확정 금액이 아닙니다. 지역·구조·토목·현장 조건에 따라 크게 달라집니다. <b>저가 견적은 부실시공·추가금 위험</b>이 있으므로, 최종 계약 전 <b>시공사 2~3곳의 실견적과 일위대가·내역서 비교</b>가 필수입니다.</div>' +
-      '<div class="foot">필지가설계3D (Pilji Studio 3D) v4.0 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리됩니다.</div>' +
+      '<div class="foot">필지가설계3D (Pilji Studio 3D) v5.0 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리됩니다.</div>' +
       '</div></body></html>';
   }
   function downloadCostHtml() {
@@ -4005,26 +5611,33 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       var d = defaultState();
       state = d;
       clearPresetActive();
-      var sw = document.querySelector('.view-presets .vp[data-view="sw"]'); if (sw) sw.classList.add('active');
       syncControls(); refresh();
       toast('기본값으로 되돌렸습니다.');
     });
 
-    /* 시점 프리셋 */
+    /* 시점·도면 프리셋 (남서/남동/정면/평면 배치도/CAD 선도면) */
     document.querySelector('.view-presets').addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.vp') : null;
       if (!b) return;
-      var v = VIEWS[b.getAttribute('data-view')];
-      state.cam.yaw = v.yaw; state.cam.pitch = v.pitch; state.cam.zoom = v.zoom;
-      clearPresetActive(); b.classList.add('active');
+      var key = b.getAttribute('data-view');
+      var v = VIEWS[key];
+      if (!v) return;
+      state.viewKey = key;
+      if (key !== 'plan') { state.cam.yaw = v.yaw; state.cam.pitch = v.pitch; state.cam.zoom = v.zoom; }
+      syncViewUI();
       requestDraw(); persist();
     });
-    $('btnZoomIn').addEventListener('click', function () { state.cam.zoom = clamp(state.cam.zoom * 1.18, 0.55, 2.8); requestDraw(); });
-    $('btnZoomOut').addEventListener('click', function () { state.cam.zoom = clamp(state.cam.zoom / 1.18, 0.55, 2.8); requestDraw(); });
+    $('btnDim').addEventListener('click', function () {
+      state.optDim = state.optDim === false;
+      syncDimUI(); requestDraw(); persist();
+      toast(state.optDim ? 'CAD 치수선을 표시합니다.' : 'CAD 치수선을 숨겼습니다.');
+    });
+    $('btnZoomIn').addEventListener('click', function () { if (state.viewKey === 'plan') return; state.cam.zoom = clamp(state.cam.zoom * 1.18, 0.55, 2.8); requestDraw(); });
+    $('btnZoomOut').addEventListener('click', function () { if (state.viewKey === 'plan') return; state.cam.zoom = clamp(state.cam.zoom / 1.18, 0.55, 2.8); requestDraw(); });
     $('btnReset').addEventListener('click', function () {
+      state.viewKey = 'sw';
       state.cam.yaw = VIEWS.sw.yaw; state.cam.pitch = VIEWS.sw.pitch; state.cam.zoom = VIEWS.sw.zoom;
-      clearPresetActive();
-      var sw = document.querySelector('.view-presets .vp[data-view="sw"]'); if (sw) sw.classList.add('active');
+      syncViewUI();
       requestDraw(); persist();
     });
 
@@ -4044,6 +5657,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
           state.costLevel = clamp(parseInt(keepCL, 10) || 5, 1, 10);
           state.costVat = !!keepCV;
           if (!state.cam) state.cam = { yaw: VIEWS.sw.yaw, pitch: VIEWS.sw.pitch, zoom: VIEWS.sw.zoom };
+          if (!VIEWS[state.viewKey]) state.viewKey = 'sw';
+          if (state.optDim === undefined) state.optDim = true;
           if (!REGION_MAP[state.region]) state.region = 'legal';
           if (typeof state.jibun !== 'string') state.jibun = '';
           syncControls(); refresh(); renderScenarios();
@@ -4092,12 +5707,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     cv.addEventListener('pointerdown', function (e) {
       try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 1) { dragging = true; lastX = e.clientX; lastY = e.clientY; clearPresetActive(); }
-      else if (pointers.size === 2) { dragging = false; pinchDist = pointerDist(pointers); }
+      if (pointers.size === 1) { if (state.viewKey === 'plan') { dragging = false; return; } dragging = true; lastX = e.clientX; lastY = e.clientY; clearPresetActive(); }
+      else if (pointers.size === 2) { dragging = false; if (state.viewKey === 'plan') return; pinchDist = pointerDist(pointers); }
     });
     cv.addEventListener('pointermove', function (e) {
       if (!pointers.has(e.pointerId)) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (state.viewKey === 'plan') return;
       if (pointers.size === 2) {
         var d = pointerDist(pointers);
         if (pinchDist > 0 && d > 0) { state.cam.zoom = clamp(state.cam.zoom * d / pinchDist, 0.55, 2.8); pinchDist = d; requestDraw(); }
@@ -4120,6 +5736,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     cv.addEventListener('pointercancel', up);
     cv.addEventListener('wheel', function (e) {
       e.preventDefault();
+      if (state.viewKey === 'plan') return;
       state.cam.zoom = clamp(state.cam.zoom * Math.exp(-e.deltaY * 0.0012), 0.55, 2.8);
       requestDraw(); persist();
     }, { passive: false });
@@ -4170,6 +5787,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     view: function () { return makeView(state.cam, computeMetrics(state), 800, 600); },
     compute: computeMetrics,
     buildScene: buildScene,
+    viewMode: function () { return viewModeOf(state); },
+    viewKey: function () { return state.viewKey; },
+    skyInfo: skyInfo,
+    renderPlanTo: function (w2, h2, o2) { var c = document.createElement('canvas'); c.width = w2; c.height = h2; renderScene(c.getContext('2d'), w2, h2, state, computeMetrics(state), state.cam, o2 || {}); return c; },
     regions: REGIONS,
     basis: function () { return currentBasis(); },
     summary: function () { return buildSummaryText(computeMetrics(state)); },
