@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>K-Glow Med &amp; Shop — K-뷰티 · K-의료관광 · K-쇼핑 가이드</title>
+<meta name="description" content="K-Glow Med &amp; Shop: K-뷰티·K-의료관광·K-쇼핑을 위한 무료 웹앱(PWA). 피부 타입별 스킨케어 루틴 빌더, 화장품 성분 한↔영 사전 30종, K-의료관광 안전 체크리스트, 면세·텍스리펀드·예산 계산기, 병원·약국 큰 글씨 회화 카드, 한국 의류·신발 사이즈 변환기와 K-쇼핑 체크리스트를 설치 없이 무료로 제공합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0F2540">
+<meta property="og:title" content="K-Glow Med &amp; Shop — K-뷰티 · K-의료관광 · K-쇼핑 가이드">
+<meta property="og:description" content="스킨케어 루틴 빌더, 성분 한↔영 사전, 의료관광 안전 체크리스트, 텍스리펀드·예산 계산기, 병원 회화 카드, 사이즈 변환과 K-쇼핑 체크리스트를 한곳에서.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K-Glow Med">
+<style>
+/* K-Glow Med & Shop — K-뷰티 · K-의료관광 · K-쇼핑
+   밝고 청결한 럭셔리 뷰티·메디컬 톤: 순백 · 로즈/아이보리 · 소프트 민트 · 딥 네이비 · 샴페인 골드 */
+:root {
+  --white: #FFFFFF;
+  --ivory: #FFF9FA;
+  --rose: #C96F86;
+  --rose-2: #E7A6B5;
+  --rose-bg: #FFF0F3;
+  --mint: #EFFAF7;
+  --mint-2: #D9F1EA;
+  --mint-ink: #1E6B58;
+  --navy: #0F2540;
+  --navy-2: #1C3A5E;
+  --navy-3: #2B527D;
+  --gold: #B89352;
+  --gold-2: #96773E;
+  --gold-bg: #F8F2E7;
+  --gold-line: #E7D8BD;
+  --ink: #1B2A3A;
+  --muted: #5E6E80;
+  --line: #ECE5E8;
+  --line-2: #DDD5D9;
+  --green: #1E7A54;
+  --green-bg: #E7F3EC;
+  --amber: #8B5C0A;
+  --amber-bg: #FBF2DC;
+  --red: #A9453A;
+  --red-bg: #F8E7E3;
+  --shadow-xs: 0 1px 2px rgba(15, 37, 64, .05);
+  --shadow-sm: 0 1px 2px rgba(15, 37, 64, .04), 0 8px 22px rgba(15, 37, 64, .05);
+  --shadow: 0 2px 4px rgba(15, 37, 64, .04), 0 16px 40px rgba(15, 37, 64, .08);
+  --shadow-lg: 0 2px 6px rgba(15, 37, 64, .05), 0 28px 64px rgba(15, 37, 64, .13);
+  --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Segoe UI", sans-serif;
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 520px at 8% -8%, rgba(231, 166, 181, .22) 0%, rgba(231, 166, 181, 0) 62%),
+    radial-gradient(1000px 520px at 94% -6%, rgba(185, 232, 219, .45) 0%, rgba(185, 232, 219, 0) 60%),
+    var(--white);
+  font-size: 16px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: var(--navy-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+h1, h2, h3, h4 { line-height: 1.28; letter-spacing: -0.03em; margin: 0; color: var(--navy); }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+body.modal-open { overflow: hidden; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 10px; z-index: 100; }
+.skip-link:focus { left: 12px; }
+
+/* ============ Header ============ */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 70px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 40px; height: 40px; border-radius: 13px; flex: none;
+  background: linear-gradient(140deg, #FFF4F6 0%, #F5E3D2 55%, #D9B57E 100%);
+  border: 1px solid var(--gold-line);
+  display: grid; place-items: center;
+  color: var(--navy); font-weight: 800; font-size: 19px; letter-spacing: -0.04em;
+  box-shadow: var(--shadow-xs);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.brand-text b { font-size: 16.5px; letter-spacing: -0.03em; color: var(--navy); white-space: nowrap; }
+.brand-text small { font-size: 11.5px; color: var(--gold-2); font-weight: 700; letter-spacing: 0.01em; }
+.header-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.lang-toggle { display: inline-flex; background: var(--ivory); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; gap: 2px; }
+.lang-btn { border: 0; background: transparent; border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; flex: none; }
+.lang-btn[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: var(--shadow-xs); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  border-radius: 999px; border: 1px solid transparent; font-weight: 800;
+  font-size: 14px; padding: 11px 20px; text-decoration: none; line-height: 1.2;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-gold { background: linear-gradient(135deg, #C9A566 0%, #B89352 55%, #9E7D42 100%); color: #fff; box-shadow: 0 8px 20px rgba(184, 147, 82, .28); }
+.btn-navy { background: var(--navy); color: #fff; box-shadow: 0 8px 20px rgba(15, 37, 64, .18); }
+.btn-outline { background: #fff; border-color: var(--line-2); color: var(--navy); }
+.btn-tint { background: var(--rose-bg); border-color: #F3D3DB; color: var(--navy); }
+.btn-mint { background: var(--mint); border-color: var(--mint-2); color: var(--mint-ink); }
+.btn-sm { padding: 8px 14px; font-size: 12.5px; }
+.header-install { padding: 9px 16px; font-size: 13px; }
+
+/* ============ Hero ============ */
+.hero { padding: 46px 0 26px; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 30px; align-items: center; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px; background: var(--mint); border: 1px solid var(--mint-2);
+  color: var(--mint-ink); border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 800; margin-bottom: 16px;
+}
+.hero h1 { font-size: clamp(30px, 4.3vw, 50px); letter-spacing: -0.045em; line-height: 1.14; margin-bottom: 16px; }
+.hero h1 .hl { color: transparent; background: linear-gradient(100deg, #B89352 0%, #C96F86 85%); -webkit-background-clip: text; background-clip: text; }
+.hero-lead { color: var(--muted); font-size: 16px; line-height: 1.75; max-width: 640px; margin-bottom: 22px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 700; color: var(--navy-2); box-shadow: var(--shadow-xs); }
+.hero-panel {
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFF9FA 48%, #EFFAF7 100%);
+  border: 1px solid var(--line); border-radius: 28px; padding: 22px; box-shadow: var(--shadow);
+}
+.hero-panel h2 { font-size: 15px; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.hero-panel h2 span { color: var(--gold-2); font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+.hero-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.hero-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--ink); line-height: 1.5; }
+.hero-list li i { flex: none; width: 26px; height: 26px; border-radius: 9px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; font-size: 13px; }
+.hero-list li b { color: var(--navy); font-weight: 800; }
+.hero-note { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-2); font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* ============ Disclaimer strip ============ */
+.notice-strip {
+  margin: 4px 0 18px; display: flex; gap: 10px; align-items: flex-start;
+  background: var(--gold-bg); border: 1px solid var(--gold-line); border-radius: 16px; padding: 12px 16px;
+  font-size: 12.5px; color: #5B4A2B; line-height: 1.6;
+}
+.notice-strip b { color: #7A5E26; }
+.notice-strip svg { flex: none; margin-top: 2px; }
+
+/* ============ Tabs ============ */
+.tabbar-wrap { position: sticky; top: var(--hdr-h, 70px); z-index: 30; background: rgba(255, 255, 255, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tabbar { display: flex; gap: 8px; overflow-x: auto; padding: 12px 28px; max-width: 1180px; margin: 0 auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.tab-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+  background: #fff; color: var(--navy-2); border-radius: 999px; padding: 10px 17px;
+  font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.tab-btn:hover { border-color: var(--gold-line); }
+.tab-btn[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 8px 18px rgba(15, 37, 64, .18); }
+.tab-btn .tab-ico { font-size: 15px; }
+
+/* ============ Panels ============ */
+.panel { padding: 26px 0 44px; animation: fadeUp .28s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.panel-head { margin-bottom: 18px; }
+.eyebrow { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 6px; }
+.panel-head h2 { font-size: clamp(23px, 3vw, 32px); letter-spacing: -0.04em; margin-bottom: 8px; }
+.panel-head p { color: var(--muted); font-size: 14.5px; line-height: 1.7; max-width: 780px; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); }
+.card + .card, .grid-2 + .card, .card + .grid-2, .grid-2 + .grid-2, .grid-3 + .card, .card + .grid-3 { margin-top: 16px; }
+.card-soft { background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.card-mint { background: var(--mint); border: 1px solid var(--mint-2); border-radius: var(--radius); padding: 20px; }
+.card-gold { background: var(--gold-bg); border: 1px solid var(--gold-line); border-radius: var(--radius); padding: 20px; }
+.card h3 { font-size: 17px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; letter-spacing: -0.03em; }
+.card h4 { font-size: 14.5px; margin-bottom: 8px; letter-spacing: -0.02em; }
+.card-sub { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+.hint { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-2 > .card, .grid-3 > .card { margin-top: 0 !important; }
+.grid-2 + .grid-2, .grid-2 + .card, .card + .grid-2, .grid-3 + .card, .card + .grid-3, .grid-2 + .grid-3 { margin-top: 16px; }
+
+.tag { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; line-height: 1.4; }
+.tag-rose { background: var(--rose-bg); color: #9A4A60; border: 1px solid #F2D2DA; }
+.tag-mint { background: var(--mint); color: var(--mint-ink); border: 1px solid var(--mint-2); }
+.tag-gold { background: var(--gold-bg); color: #7A5E26; border: 1px solid var(--gold-line); }
+.tag-navy { background: #EEF3F9; color: var(--navy-2); border: 1px solid #D9E4F0; }
+.tag-red { background: var(--red-bg); color: var(--red); border: 1px solid #EFCFC9; }
+
+/* chips select */
+.chip-label { font-size: 12.5px; font-weight: 800; color: var(--navy-2); margin: 14px 0 8px; display: flex; align-items: center; gap: 6px; }
+.chip-label:first-child { margin-top: 0; }
+.chip-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+.pick {
+  display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid var(--line-2); background: #fff;
+  color: var(--navy-2); border-radius: 14px; padding: 10px 15px; font-size: 13.5px; font-weight: 800;
+  transition: all .15s ease; text-align: left;
+}
+.pick small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.2; }
+.pick:hover { border-color: var(--gold); }
+.pick[aria-pressed="true"] { background: linear-gradient(140deg, #FFF6F8 0%, #FBF1E3 100%); border-color: var(--gold); color: var(--navy); box-shadow: 0 6px 16px rgba(184, 147, 82, .16); }
+.pick[aria-pressed="true"] small { color: var(--gold-2); }
+
+/* progress */
+.progress-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.progress { flex: 1; height: 10px; background: #F1ECEE; border-radius: 999px; overflow: hidden; }
+.progress > span { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--rose-2) 0%, var(--gold) 100%); transition: width .3s ease; }
+.progress-num { font-size: 12.5px; font-weight: 800; color: var(--navy-2); white-space: nowrap; }
+
+/* checklist */
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.check-item { display: flex; gap: 11px; align-items: flex-start; padding: 11px 13px; border: 1px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.check-item:hover { border-color: var(--gold-line); }
+.check-item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check-box { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--line-2); background: #fff; display: grid; place-items: center; margin-top: 1px; transition: all .15s ease; }
+.check-box svg { opacity: 0; transform: scale(.6); transition: all .15s ease; }
+.check-item input:checked + .check-box { background: var(--navy); border-color: var(--navy); }
+.check-item input:checked + .check-box svg { opacity: 1; transform: scale(1); }
+.check-item input:focus-visible + .check-box { outline: 2px solid var(--gold); outline-offset: 2px; }
+.check-text { font-size: 13.5px; line-height: 1.55; color: var(--ink); }
+.check-item:has(input:checked) { background: var(--ivory); }
+.check-item:has(input:checked) .check-text { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(94, 110, 128, .45); }
+
+/* routine steps */
+.step-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--ivory); border: 1px solid var(--line); border-radius: 15px; }
+.step-num { flex: none; width: 28px; height: 28px; border-radius: 10px; background: #fff; border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: var(--gold-2); }
+.step-body { min-width: 0; }
+.step-title { font-size: 14px; font-weight: 800; color: var(--navy); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 3px; }
+.step-desc { font-size: 13px; color: var(--ink); line-height: 1.55; }
+.step-desc b { color: var(--navy-2); }
+.step-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.step-tags .tag { font-size: 10.5px; padding: 3px 8px; }
+
+/* ingredient cards */
+.search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.input, .select {
+  width: 100%; border: 1.5px solid var(--line-2); background: #fff; border-radius: 13px;
+  padding: 11px 14px; font-size: 14px; color: var(--navy); font-weight: 600;
+}
+.input:focus, .select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 147, 82, .16); }
+.select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gold-2) 50%), linear-gradient(135deg, var(--gold-2) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; padding-right: 38px; }
+.search-wrap { position: relative; flex: 1 1 260px; min-width: 0; }
+.search-wrap .input { padding-left: 42px; }
+.search-wrap svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.field-label { display: block; font-size: 12px; font-weight: 800; color: var(--navy-2); margin-bottom: 6px; }
+.field { min-width: 0; }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+
+.filter-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.fchip { border: 1px solid var(--line-2); background: #fff; color: var(--navy-2); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; }
+.fchip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.ing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+.ing-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 17px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 7px; }
+.ing-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ing-name { font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.3; }
+.ing-en { font-size: 12px; color: var(--gold-2); font-weight: 700; line-height: 1.35; }
+.ing-inci { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.ing-summary { font-size: 13px; line-height: 1.55; color: var(--ink); }
+.ing-caution { font-size: 12px; line-height: 1.55; color: #7A4A42; background: #FCF4F2; border: 1px solid #F3E0DC; border-radius: 11px; padding: 8px 10px; }
+.ing-pairs { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+.ing-pair { font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+.ing-pair b { color: var(--mint-ink); font-weight: 800; }
+.ing-pair.warn b { color: var(--red); }
+.empty-state { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 13.5px; border: 1px dashed var(--line-2); border-radius: 18px; margin-top: 14px; background: var(--ivory); }
+
+/* tabs-in-card */
+.seg { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.seg button { border: 1px solid var(--line-2); background: #fff; color: var(--navy-2); border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; }
+.seg button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* emergency strip */
+.emergency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.emergency { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; }
+.emergency b { display: block; font-size: 20px; color: var(--navy); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 3px; }
+.emergency b em { font-style: normal; font-size: 12px; color: var(--rose); margin-left: 4px; }
+.emergency span { font-size: 12px; color: var(--muted); line-height: 1.5; display: block; }
+
+/* calculator */
+.result-hero { background: linear-gradient(150deg, #FFF9FA 0%, #FFFFFF 45%, #EFFAF7 100%); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+.result-big { font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: var(--navy); letter-spacing: -0.04em; line-height: 1.15; }
+.result-big small { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.kv { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; }
+.kv span { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.kv b { display: block; font-size: 15px; color: var(--navy); letter-spacing: -0.02em; line-height: 1.35; }
+.kv em { display: block; font-style: normal; font-size: 11.5px; color: var(--gold-2); font-weight: 700; margin-top: 2px; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; margin-top: 12px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 520px; }
+table.tbl th, table.tbl td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.tbl th { background: var(--ivory); color: var(--navy-2); font-weight: 800; font-size: 12px; white-space: nowrap; }
+table.tbl tr:last-child td { border-bottom: 0; }
+table.tbl tr.is-current td { background: #FFF7EA; font-weight: 800; color: var(--navy); }
+table.tbl td.num, table.tbl th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tbl-caption { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+
+.copy-area { margin-top: 12px; }
+.copy-box { margin-top: 10px; border: 1px dashed var(--line-2); border-radius: 14px; padding: 12px; background: var(--ivory); font-size: 12px; color: var(--muted); line-height: 1.6; }
+.copy-box textarea { width: 100%; border: 0; background: transparent; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--navy-2); resize: vertical; min-height: 128px; line-height: 1.55; }
+.copy-box textarea:focus { outline: none; }
+.copy-status { font-size: 12px; font-weight: 800; color: var(--mint-ink); margin-top: 8px; min-height: 18px; }
+
+/* phrase cards */
+.phrase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+.phrase-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px; }
+.phrase-card .tag { align-self: flex-start; }
+.phrase-ko { font-size: clamp(22px, 2.3vw, 28px); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.32; margin-top: 2px; }
+.phrase-en { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.phrase-rom { font-size: 12px; color: var(--gold-2); font-weight: 700; letter-spacing: 0.01em; }
+.phrase-actions { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.speech-status { font-size: 11.5px; color: var(--muted); min-height: 16px; }
+
+/* modal */
+.modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(15, 37, 64, .46); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.modal-card { position: relative; width: 100%; max-width: 540px; max-height: min(90vh, 900px); overflow-y: auto; background: #fff; border-radius: 26px; padding: 26px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+.modal-card.small { max-width: 500px; }
+.modal-card.big { max-width: 760px; text-align: center; padding: 30px 26px 26px; }
+.modal-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--navy); }
+.modal-close:hover { background: var(--ivory); }
+.modal-badge { width: 56px; height: 56px; border-radius: 18px; margin: 0 auto 12px; background: linear-gradient(140deg, #FFF4F6, #F5E3D2); border: 1px solid var(--gold-line); display: grid; place-items: center; font-size: 26px; }
+.modal-card h3 { text-align: center; font-size: 20px; margin-bottom: 6px; }
+.modal-card .modal-lead { text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.install-tabs { display: flex; gap: 8px; margin: 14px 0 12px; flex-wrap: wrap; justify-content: center; }
+.install-tab { border: 1px solid var(--line-2); background: #fff; border-radius: 999px; padding: 8px 15px; font-size: 12.5px; font-weight: 800; color: var(--navy-2); }
+.install-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.install-panel { background: var(--ivory); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.install-panel ol { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 10px; }
+.install-panel li { counter-increment: step; position: relative; padding-left: 33px; font-size: 13px; line-height: 1.55; color: var(--ink); }
+.install-panel li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; }
+.install-panel li b { color: var(--navy); font-weight: 800; }
+.install-foot { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.install-status { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--navy-2); background: var(--gold-bg); border: 1px solid var(--gold-line); border-radius: 12px; padding: 10px 13px; line-height: 1.5; }
+.install-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; justify-content: center; }
+
+.phrase-big { font-size: clamp(38px, 7.6vw, 72px); font-weight: 800; color: var(--navy); letter-spacing: -0.04em; line-height: 1.2; margin: 12px 0; word-break: keep-all; }
+.phrase-big-en { font-size: clamp(15px, 2.4vw, 19px); color: var(--muted); line-height: 1.55; margin-bottom: 6px; }
+.phrase-big-rom { font-size: 13px; color: var(--gold-2); font-weight: 700; margin-bottom: 16px; }
+.phrase-big-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+/* shop */
+.size-cats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.size-result { background: linear-gradient(150deg, #FFF9FA 0%, #FFFFFF 50%, #EFFAF7 100%); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-top: 14px; }
+.size-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; }
+.size-cell { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+.size-cell span { display: block; font-size: 11px; font-weight: 800; color: var(--gold-2); letter-spacing: .04em; text-transform: uppercase; }
+.size-cell b { display: block; font-size: 20px; color: var(--navy); letter-spacing: -0.02em; line-height: 1.3; }
+.size-cell em { display: block; font-style: normal; font-size: 11px; color: var(--muted); }
+.shop-cat-panel { background: var(--ivory); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.flight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tip-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tip-list li { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.55; color: var(--ink); }
+.tip-list li i { flex: none; font-style: normal; width: 20px; height: 20px; border-radius: 7px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; font-size: 11px; margin-top: 1px; }
+
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.compare-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.compare-card.gold { border-color: var(--gold-line); background: linear-gradient(160deg, #FFFCF6, #fff); }
+.compare-card.mint { border-color: var(--mint-2); background: linear-gradient(160deg, #F5FCFA, #fff); }
+.compare-card h4 { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 15.5px; }
+.compare-card > p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.steps { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.55; }
+.steps li .n { flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
+.steps li b { color: var(--navy); font-weight: 800; }
+
+.footer { border-top: 1px solid var(--line); background: var(--ivory); padding: 28px 0 40px; margin-top: 10px; }
+.footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.footer p { font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 760px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; font-weight: 700; }
+.footer-links a { color: var(--navy-2); }
+
+/* responsive */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-panel { order: 2; }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .tabbar { padding: 10px 16px; }
+  .header-inner { min-height: 52px; padding-top: 7px; padding-bottom: 7px; flex-wrap: nowrap; gap: 8px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand-text { min-width: 0; overflow: hidden; }
+  .brand-text b, .brand-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-text b { font-size: 13.5px; }
+  .brand-text small { font-size: 9.5px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 15px; border-radius: 10px; }
+  .header-actions { gap: 6px; flex-wrap: nowrap; }
+  .header-install { padding: 7px 10px; font-size: 11.5px; }
+  .lang-btn { padding: 5px 8px; font-size: 11.5px; }
+  .hero { padding: 28px 0 16px; }
+  .hero-lead { font-size: 14.5px; }
+  .grid-2, .grid-3, .compare-grid, .flight-grid { grid-template-columns: 1fr; }
+  .card, .card-soft, .card-mint, .card-gold { padding: 16px; border-radius: 18px; }
+  .modal-card { padding: 22px 16px; border-radius: 20px; }
+  .ing-grid { grid-template-columns: 1fr; }
+  .phrase-grid { grid-template-columns: 1fr; }
+  .btn { padding: 10px 16px; font-size: 13px; }
+  .panel { padding: 20px 0 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* flow chain (routine) */
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; font-weight: 800; color: var(--navy-2); margin-bottom: 12px; }
+.flow .sep { color: var(--gold); font-weight: 800; }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skipLink">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="K-Glow Med &amp; Shop">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-text">
+        <b>K-Glow Med &amp; Shop</b>
+        <small data-i18n="brandSub">K-뷰티 · K-의료관광 · K-쇼핑</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language / 언어">
+        <button class="lang-btn" id="langEn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" id="langKo" type="button" data-lang="ko" aria-pressed="true">한국어</button>
+      </div>
+      <button class="btn btn-gold header-install" id="installBtnTop" type="button" data-i18n="installBtn">📲 앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top" aria-hidden="true"></span>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div>
+          <span class="hero-badge" data-i18n="heroBadge">✦ 정보 제공용 · 의료 진단·치료 대체 아님</span>
+          <h1 id="heroTitle" data-i18n="heroTitle">K-뷰티 · K-의료관광 · K-쇼핑<br><span class="hl">한 번에 준비하는 똑똑한 가이드</span></h1>
+          <p class="hero-lead" data-i18n="heroLead">피부 타입별 스킨케어 루틴, K-뷰티 성분 한↔영 사전, 의료관광 안전 체크리스트, 면세·텍스리펀드·예산 계산기, 병원·약국 회화 카드, 한국 사이즈 변환과 K-쇼핑 체크리스트까지 — 설치 없이 브라우저에서 무료로, 내 언어로.</p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" id="installBtnHero" type="button" data-i18n="installBtn">📲 앱 설치</button>
+            <button class="btn btn-outline" id="heroGoPhrases" type="button" data-i18n="heroCtaPhrases">🗣️ 회화 카드 바로 보기</button>
+          </div>
+          <div class="hero-chips">
+            <span class="hero-chip" data-i18n="heroChip1">🧴 6가지 도구</span>
+            <span class="hero-chip" data-i18n="heroChip2">🧪 30개 성분 사전</span>
+            <span class="hero-chip" data-i18n="heroChip3">🛍️ 사이즈 변환기</span>
+            <span class="hero-chip" data-i18n="heroChip4">🔒 로그인 없음 · 기기 저장</span>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <h2 data-i18n="heroPanelTitle">한눈에 보기 <span data-i18n="heroPanelTag">6 TOOLS</span></h2>
+          <ul class="hero-list">
+            <li><i aria-hidden="true">🧴</i><span data-i18n="heroList1"><b>루틴 빌더</b> — 피부 타입·고민에 맞춘 아침/저녁 루틴</span></li>
+            <li><i aria-hidden="true">🧪</i><span data-i18n="heroList2"><b>성분 사전</b> — K-뷰티 성분 한↔영 검색과 궁합 가이드</span></li>
+            <li><i aria-hidden="true">🏥</i><span data-i18n="heroList3"><b>의료관광 안전</b> — 분야별 방문 전 체크리스트와 진행률</span></li>
+            <li><i aria-hidden="true">🧾</i><span data-i18n="heroList4"><b>텍스리펀드·예산</b> — 예상 환급 참고액과 예산 계산</span></li>
+            <li><i aria-hidden="true">🗣️</i><span data-i18n="heroList5"><b>회화 카드</b> — 큰 글씨 한국어 카드 + 발음 듣기</span></li>
+            <li><i aria-hidden="true">🛍️</i><span data-i18n="heroList6"><b>K-쇼핑</b> — 의류·신발 사이즈 변환, 쇼핑 체크리스트, 환급 비교</span></li>
+          </ul>
+          <p class="hero-note" data-i18n="heroNote">모든 계산·체크는 내 기기 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="notice-strip" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#96773E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v5M12 16.5h.01"/></svg>
+      <span data-i18n="noticeStrip"><b>정보 제공용 안내입니다.</b> 의료·시술 관련 내용은 의료 진단·치료를 대체할 수 없습니다. 방문 전 보건복지부 「외국인환자 유치 의료기관」 등록 여부와 전문의에게 공식 확인을 권장합니다.</span>
+    </div>
+  </div>
+
+  <div class="tabbar-wrap">
+    <nav class="tabbar" role="tablist" aria-label="Tools / 도구">
+      <button class="tab-btn" id="tab-routine" type="button" role="tab" aria-selected="true" aria-controls="panel-routine" data-tab="routine"><span class="tab-ico" aria-hidden="true">🧴</span><span data-i18n="tabRoutine">루틴 빌더</span></button>
+      <button class="tab-btn" id="tab-ingredients" type="button" role="tab" aria-selected="false" aria-controls="panel-ingredients" data-tab="ingredients"><span class="tab-ico" aria-hidden="true">🧪</span><span data-i18n="tabIngredients">성분 사전</span></button>
+      <button class="tab-btn" id="tab-medical" type="button" role="tab" aria-selected="false" aria-controls="panel-medical" data-tab="medical"><span class="tab-ico" aria-hidden="true">🏥</span><span data-i18n="tabMedical">의료관광 안전</span></button>
+      <button class="tab-btn" id="tab-tax" type="button" role="tab" aria-selected="false" aria-controls="panel-tax" data-tab="tax"><span class="tab-ico" aria-hidden="true">🧾</span><span data-i18n="tabTax">텍스리펀드·예산</span></button>
+      <button class="tab-btn" id="tab-phrases" type="button" role="tab" aria-selected="false" aria-controls="panel-phrases" data-tab="phrases"><span class="tab-ico" aria-hidden="true">🗣️</span><span data-i18n="tabPhrases">회화 카드</span></button>
+      <button class="tab-btn" id="tab-shop" type="button" role="tab" aria-selected="false" aria-controls="panel-shop" data-tab="shop"><span class="tab-ico" aria-hidden="true">🛍️</span><span data-i18n="tabShop">K-쇼핑</span></button>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <section class="panel" id="panel-routine" role="tabpanel" aria-labelledby="tab-routine">
+      <div class="panel-head">
+        <span class="eyebrow" data-i18n="p1eyebrow">01 · Routine Builder</span>
+        <h2 data-i18n="p1title">내 피부 타입 루틴 빌더</h2>
+        <p data-i18n="p1lead">피부 타입과 고민을 고르면 아침·저녁 스킨케어 루틴 단계, 추천 성분, 주의 성분, 체크리스트를 바로 만들어 드립니다. 일반적인 화장품 사용 안내이며, 피부 질환이 의심되면 피부과 전문의와 상담하세요.</p>
+      </div>
+      <div id="routineBody"></div>
+    </section>
+
+    <section class="panel" id="panel-ingredients" role="tabpanel" aria-labelledby="tab-ingredients" hidden>
+      <div class="panel-head">
+        <span class="eyebrow" data-i18n="p2eyebrow">02 · Ingredient Dictionary</span>
+        <h2 data-i18n="p2title">화장품 성분 한↔영 사전</h2>
+        <p data-i18n="p2lead">K-뷰티 제품에서 자주 만나는 핵심 성분 30개를 한국어·영어·INCI 이름으로 검색하고, 효능·주의사항·궁합 조합을 확인하세요. 성분 정보는 일반적인 참고 자료이며 제품별 농도·제형에 따라 달라질 수 있습니다.</p>
+      </div>
+      <div id="ingredientsBody"></div>
+    </section>
+
+    <section class="panel" id="panel-medical" role="tabpanel" aria-labelledby="tab-medical" hidden>
+      <div class="panel-head">
+        <span class="eyebrow" data-i18n="p3eyebrow">03 · K-Medical Tourism Safety</span>
+        <h2 data-i18n="p3title">K-의료관광 안전 체크리스트</h2>
+        <p data-i18n="p3lead">피부과·치과·건강검진·한의원·안과·성형외과 방문 전 꼭 확인해야 할 항목을 분야별로 정리했습니다. 체크 상태는 이 기기에 저장됩니다. 이 안내는 정보 제공용이며 의료 진단·치료를 대체하지 않습니다.</p>
+      </div>
+      <div id="medicalBody"></div>
+    </section>
+
+    <section class="panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" hidden>
+      <div class="panel-head">
+        <span class="eyebrow" data-i18n="p4eyebrow">04 · Tax Refund &amp; Budget</span>
+        <h2 data-i18n="p4title">면세·텍스리펀드·예산 계산기</h2>
+        <p data-i18n="p4lead">구매 금액(KRW)으로 예상 부가세 환급 참고액과 실질 지출을 계산하고, 통화를 환산해 보세요. 환율은 실시간이 아닌 참고용 기준값(수동 조정 가능)이며, 실제 환급액은 매장·환급대행사 수수료·정책에 따라 달라집니다.</p>
+      </div>
+      <div id="taxBody"></div>
+    </section>
+
+    <section class="panel" id="panel-phrases" role="tabpanel" aria-labelledby="tab-phrases" hidden>
+      <div class="panel-head">
+        <span class="eyebrow" data-i18n="p5eyebrow">05 · Phrase Cards</span>
+        <h2 data-i18n="p5title">병원·약국 소통 회화 카드</h2>
+        <p data-i18n="p5lead">한국어가 어려울 때 화면을 크게 보여 주세요. 증상·알레르기·마취·민감피부·영수증 요청 등 12개 표현을 큰 한국어 글씨로 보고, 발음을 들을 수 있습니다.</p>
+      </div>
+      <div id="phrasesBody"></div>
+    </section>
+
+    <section class="panel" id="panel-shop" role="tabpanel" aria-labelledby="tab-shop" hidden>
+      <div class="panel-head">
+        <span class="eyebrow" data-i18n="p6eyebrow">06 · K-Shopping Guide</span>
+        <h2 data-i18n="p6title">K-쇼핑 도우미 — 사이즈 변환·체크리스트·환급 비교</h2>
+        <p data-i18n="p6lead">한국 의류·신발 사이즈를 US·EU·JP로 바로 바꿔 보고, 카테고리별 쇼핑 체크리스트와 기내 반입·위탁수하물 팁, 즉시환급과 공항 사후환급 3단계 절차를 비교해 보세요. 특정 브랜드를 추천하거나 비방하지 않는 중립 안내입니다.</p>
+      </div>
+      <div id="shopBody"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p data-i18n="footerText"><b>K-Glow Med &amp; Shop</b> — K-뷰티 · K-의료관광 · K-쇼핑 가이드. 이 웹앱은 일반 정보 제공용이며 의료 진단·치료·법률·세무 자문이 아닙니다. 의료·시술은 공식 등록 의료기관과 전문의에게, 세금·환급은 국세청·환급대행사·매장에 확인하세요. 계산 결과와 환율은 참고용 추정치입니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.medicalkorea.or.kr" target="_blank" rel="noopener noreferrer" data-i18n="footerLink1">외국인환자 유치 통합정보시스템</a>
+      <a href="https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=248765" target="_blank" rel="noopener noreferrer" data-i18n="footerLink2">VISITKOREA 세금환급 안내(영문)</a>
+      <a href="../" data-i18n="footerLink3">다모아0원 허브로</a>
+    </div>
+  </div>
+</footer>
+
+<!-- 설치 안내 모달 -->
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal-card small" role="dialog" aria-modal="true" aria-labelledby="installTitle" tabindex="-1">
+    <button class="modal-close" id="installClose" type="button" aria-label="닫기 / Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-badge" aria-hidden="true">📲</div>
+    <h3 id="installTitle" data-i18n="installTitle">K-Glow Med &amp; Shop 홈 화면에 설치하기</h3>
+    <p class="modal-lead" data-i18n="installLead">한 번 설치하면 브라우저 주소창 없이 앱처럼 열 수 있습니다. 인터넷이 잠시 끊겨도 기본 화면은 열립니다.</p>
+    <div class="install-status" id="installStatus" hidden></div>
+    <div class="install-tabs" role="tablist" aria-label="기기별 설치 안내 / Install by device">
+      <button class="install-tab" id="tabAndroid" type="button" role="tab" aria-selected="true" aria-controls="panelAndroid">Android</button>
+      <button class="install-tab" id="tabIphone" type="button" role="tab" aria-selected="false" aria-controls="panelIphone">iPhone</button>
+      <button class="install-tab" id="tabPc" type="button" role="tab" aria-selected="false" aria-controls="panelPc" data-i18n="installTabPc">PC 브라우저</button>
+    </div>
+    <div class="install-panel" id="panelAndroid" role="tabpanel" aria-labelledby="tabAndroid">
+      <ol>
+        <li data-i18n-html="installAndroid1"><b>Chrome</b>에서 이 페이지를 엽니다.</li>
+        <li data-i18n-html="installAndroid2">오른쪽 위 <b>⋮ 메뉴</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.</li>
+        <li data-i18n-html="installAndroid3"><b>설치</b>를 확인하면 홈 화면에 아이콘이 생깁니다.</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="panelIphone" role="tabpanel" aria-labelledby="tabIphone" hidden>
+      <ol>
+        <li data-i18n-html="installIphone1"><b>Safari</b>에서 이 페이지를 엽니다.</li>
+        <li data-i18n-html="installIphone2">아래쪽 <b>공유</b> 버튼(□↑) → <b>홈 화면에 추가</b>를 누릅니다.</li>
+        <li data-i18n-html="installIphone3">오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="panelPc" role="tabpanel" aria-labelledby="tabPc" hidden>
+      <ol>
+        <li data-i18n-html="installPc1"><b>Chrome · Edge</b> 주소창 오른쪽 설치 아이콘(⊕/모니터)을 누릅니다.</li>
+        <li data-i18n-html="installPc2">또는 브라우저 메뉴 → <b>앱으로 설치</b> / <b>앱 저장</b>을 선택합니다.</li>
+        <li data-i18n-html="installPc3"><b>설치</b>를 누르면 독립 창과 바로가기가 만들어집니다.</li>
+      </ol>
+    </div>
+    <div class="install-foot" data-i18n="installFoot">이 브라우저가 설치 창을 바로 띄울 수 있으면 아래 [지금 설치하기] 버튼이 나타납니다. 버튼이 없으면 위 순서대로 홈 화면에 추가해 주세요. (기기·브라우저 버전에 따라 메뉴 이름이 조금 다를 수 있습니다.)</div>
+    <div class="install-actions">
+      <button class="btn btn-gold" id="installPromptBtn" type="button" hidden data-i18n="installPromptBtn">지금 설치하기</button>
+      <button class="btn btn-outline" id="installCloseBtn" type="button" data-i18n="installCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 큰 글씨 회화 카드 모달 -->
+<div class="modal-backdrop" id="phraseModal" hidden>
+  <div class="modal-card big" role="dialog" aria-modal="true" aria-labelledby="phraseBigKo" tabindex="-1">
+    <button class="modal-close" id="phraseClose" type="button" aria-label="닫기 / Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-badge" aria-hidden="true">🗣️</div>
+    <div id="phraseBigCat"></div>
+    <p class="phrase-big" id="phraseBigKo" lang="ko"></p>
+    <p class="phrase-big-en" id="phraseBigEn"></p>
+    <p class="phrase-big-rom" id="phraseBigRom"></p>
+    <div class="phrase-big-actions">
+      <button class="btn btn-navy" id="phraseBigPlay" type="button" data-i18n="phrasePlay">🔊 한국어 발음 듣기</button>
+      <button class="btn btn-outline" id="phraseBigClose" type="button" data-i18n="installCloseBtn">닫기</button>
+    </div>
+    <p class="speech-status" id="phraseBigStatus" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   K-Glow Med & Shop — K-뷰티 · K-의료관광 · K-쇼핑
+   단일 파일 PWA · 외부 요청 0 · 개인정보 수집 0 · localStorage 전용
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function L(ko, en) { return { ko: ko, en: en }; }
+
+  var STORAGE_KEY = 'kglowmed.v1';
+
+  /* ---------------- 정적 UI 문자열 ---------------- */
+  var STR = {
+    skipLink: L('본문으로 건너뛰기', 'Skip to content'),
+    brandSub: L('K-뷰티 · K-의료관광 · K-쇼핑', 'K-Beauty · K-Medical Tourism · K-Shopping'),
+    installBtn: L('📲 앱 설치', '📲 Install App'),
+    heroBadge: L('✦ 정보 제공용 · 의료 진단·치료 대체 아님', '✦ For information only · Not medical advice'),
+    heroTitle: L('K-뷰티 · K-의료관광 · K-쇼핑<br><span class="hl">한 번에 준비하는 똑똑한 가이드</span>', 'K-Beauty · K-Medical Tourism · K-Shopping<br><span class="hl">Your smart all-in-one guide</span>'),
+    heroLead: L('피부 타입별 스킨케어 루틴, K-뷰티 성분 한↔영 사전, 의료관광 안전 체크리스트, 면세·텍스리펀드·예산 계산기, 병원·약국 회화 카드, 한국 사이즈 변환과 K-쇼핑 체크리스트까지 — 설치 없이 브라우저에서 무료로, 내 언어로.', 'From a skin-type routine builder and a Korean↔English K-beauty ingredient dictionary to medical-tourism safety checklists, a tax refund & budget calculator, clinic phrase cards, Korean size conversion and K-shopping checklists — free in your browser, in your language, no install required.'),
+    heroCtaPhrases: L('🗣️ 회화 카드 바로 보기', '🗣️ Open phrase cards'),
+    heroChip1: L('🧴 6가지 도구', '🧴 6 tools'),
+    heroChip2: L('🧪 30개 성분 사전', '🧪 30-ingredient dictionary'),
+    heroChip3: L('🛍️ 사이즈 변환기', '🛍️ Size converter'),
+    heroChip4: L('🔒 로그인 없음 · 기기 저장', '🔒 No login · Saved on device'),
+    heroPanelTitle: L('한눈에 보기 <span>6 TOOLS</span>', 'At a glance <span>6 TOOLS</span>'),
+    heroList1: L('<b>루틴 빌더</b> — 피부 타입·고민에 맞춘 아침/저녁 루틴', '<b>Routine builder</b> — AM/PM routine for your skin type and concerns'),
+    heroList2: L('<b>성분 사전</b> — K-뷰티 성분 한↔영 검색과 궁합 가이드', '<b>Ingredient dictionary</b> — Korean↔English search with pairing guide'),
+    heroList3: L('<b>의료관광 안전</b> — 분야별 방문 전 체크리스트와 진행률', '<b>Medical safety</b> — pre-visit checklists by field with progress'),
+    heroList4: L('<b>텍스리펀드·예산</b> — 예상 환급 참고액과 예산 계산', '<b>Tax & budget</b> — estimated refund reference and budget math'),
+    heroList5: L('<b>회화 카드</b> — 큰 글씨 한국어 카드 + 발음 듣기', '<b>Phrase cards</b> — large Korean text + pronunciation audio'),
+    heroList6: L('<b>K-쇼핑</b> — 의류·신발 사이즈 변환, 쇼핑 체크리스트, 환급 비교', '<b>K-Shopping</b> — clothing/shoe size conversion, checklists, refund comparison'),
+    heroNote: L('모든 계산·체크는 내 기기 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.', 'Every calculation and check is stored only in your browser (localStorage) — never sent to a server.'),
+    noticeStrip: L('<b>정보 제공용 안내입니다.</b> 의료·시술 관련 내용은 의료 진단·치료를 대체할 수 없습니다. 방문 전 보건복지부 「외국인환자 유치 의료기관」 등록 여부와 전문의에게 공식 확인을 권장합니다.', '<b>For information only.</b> Medical and procedure content cannot replace diagnosis or treatment. Before visiting, confirm via official channels that the clinic is registered with Korea’s Ministry of Health and Welfare as a foreign-patient-attracting institution, and consult a specialist.'),
+    tabRoutine: L('루틴 빌더', 'Routine Builder'),
+    tabIngredients: L('성분 사전', 'Ingredients'),
+    tabMedical: L('의료관광 안전', 'Medical Safety'),
+    tabTax: L('텍스리펀드·예산', 'Tax & Budget'),
+    tabPhrases: L('회화 카드', 'Phrase Cards'),
+    tabShop: L('K-쇼핑', 'K-Shopping'),
+    p1eyebrow: L('01 · ROUTINE BUILDER', '01 · ROUTINE BUILDER'),
+    p1title: L('내 피부 타입 루틴 빌더', 'My Skin Type Routine Builder'),
+    p1lead: L('피부 타입과 고민을 고르면 아침·저녁 스킨케어 루틴 단계, 추천 성분, 주의 성분, 체크리스트를 바로 만들어 드립니다. 일반적인 화장품 사용 안내이며, 피부 질환이 의심되면 피부과 전문의와 상담하세요.', 'Choose your skin type and concerns to build an AM/PM skincare routine with recommended ingredients, ingredients to watch, and a checklist. General cosmetic guidance only — see a dermatologist if you suspect a skin condition.'),
+    p2eyebrow: L('02 · INGREDIENT DICTIONARY', '02 · INGREDIENT DICTIONARY'),
+    p2title: L('화장품 성분 한↔영 사전', 'Korean↔English Ingredient Dictionary'),
+    p2lead: L('K-뷰티 제품에서 자주 만나는 핵심 성분 30개를 한국어·영어·INCI 이름으로 검색하고, 효능·주의사항·궁합 조합을 확인하세요. 성분 정보는 일반적인 참고 자료이며 제품별 농도·제형에 따라 달라질 수 있습니다.', 'Search 30 key K-beauty ingredients by Korean, English or INCI name, and check what they do, cautions and pairing advice. General reference only — effects vary by concentration and formula.'),
+    p3eyebrow: L('03 · K-MEDICAL TOURISM SAFETY', '03 · K-MEDICAL TOURISM SAFETY'),
+    p3title: L('K-의료관광 안전 체크리스트', 'K-Medical Tourism Safety Checklist'),
+    p3lead: L('피부과·치과·건강검진·한의원·안과·성형외과 방문 전 꼭 확인해야 할 항목을 분야별로 정리했습니다. 체크 상태는 이 기기에 저장됩니다. 이 안내는 정보 제공용이며 의료 진단·치료를 대체하지 않습니다.', 'Field-by-field checks to complete before visiting a dermatology, dental, health screening, Korean medicine, ophthalmology or plastic surgery clinic. Checks are saved on this device. For information only — not a substitute for diagnosis or treatment.'),
+    p4eyebrow: L('04 · TAX REFUND & BUDGET', '04 · TAX REFUND & BUDGET'),
+    p4title: L('면세·텍스리펀드·예산 계산기', 'Tax Refund & Budget Calculator'),
+    p4lead: L('구매 금액(KRW)으로 예상 부가세 환급 참고액과 실질 지출을 계산하고, 통화를 환산해 보세요. 환율은 실시간이 아닌 참고용 기준값(수동 조정 가능)이며, 실제 환급액은 매장·환급대행사 수수료·정책에 따라 달라집니다.', 'Estimate your VAT refund reference amount and net cost from a purchase amount (KRW), and convert currencies. Exchange rates are manual reference values, not live; actual refunds vary by store, operator fees and policy.'),
+    p5eyebrow: L('05 · PHRASE CARDS', '05 · PHRASE CARDS'),
+    p5title: L('병원·약국 소통 회화 카드', 'Clinic & Pharmacy Phrase Cards'),
+    p5lead: L('한국어가 어려울 때 화면을 크게 보여 주세요. 증상·알레르기·마취·민감피부·영수증 요청 등 12개 표현을 큰 한국어 글씨로 보고, 발음을 들을 수 있습니다.', 'When Korean is hard, show the screen up close. Twelve expressions — symptoms, allergy, anesthesia, sensitive skin, receipts and more — in large Korean text with pronunciation audio.'),
+    p6eyebrow: L('06 · K-SHOPPING GUIDE', '06 · K-SHOPPING GUIDE'),
+    p6title: L('K-쇼핑 도우미 — 사이즈 변환·체크리스트·환급 비교', 'K-Shopping Guide — Size Converter, Checklists & Refund Comparison'),
+    p6lead: L('한국 의류·신발 사이즈를 US·EU·JP로 바로 바꿔 보고, 카테고리별 쇼핑 체크리스트와 기내 반입·위탁수하물 팁, 즉시환급과 공항 사후환급 3단계 절차를 비교해 보세요. 특정 브랜드를 추천하거나 비방하지 않는 중립 안내입니다.', 'Convert Korean clothing and shoe sizes to US, EU and JP, use category shopping checklists with carry-on/checked-baggage tips, and compare immediate vs airport tax refund steps. A neutral guide with no brand endorsements or criticism.'),
+    footerText: L('<b>K-Glow Med &amp; Shop</b> — K-뷰티 · K-의료관광 · K-쇼핑 가이드. 이 웹앱은 일반 정보 제공용이며 의료 진단·치료·법률·세무 자문이 아닙니다. 의료·시술은 공식 등록 의료기관과 전문의에게, 세금·환급은 국세청·환급대행사·매장에 확인하세요. 계산 결과와 환율은 참고용 추정치입니다.', '<b>K-Glow Med &amp; Shop</b> — K-Beauty · K-Medical Tourism · K-Shopping guide. This web app is general information, not medical, legal or tax advice. Confirm medical care with officially registered clinics and specialists, and tax/refunds with the tax authority, refund operators or the store. Calculations and rates are reference estimates.'),
+    footerLink1: L('외국인환자 유치 통합정보시스템', 'Medical Korea (official portal)'),
+    footerLink2: L('VISITKOREA 세금환급 안내(영문)', 'VISITKOREA tax refund guide (EN)'),
+    footerLink3: L('다모아0원 허브로', 'Back to Damoa0won hub'),
+    installTitle: L('K-Glow Med &amp; Shop 홈 화면에 설치하기', 'Install K-Glow Med &amp; Shop to your home screen'),
+    installLead: L('한 번 설치하면 주소창 없이 앱처럼 열 수 있습니다. 인터넷이 잠시 끊겨도 기본 화면은 열립니다.', 'Install once and open it like an app without the address bar. The basic shell still opens if the connection drops briefly.'),
+    installTabPc: L('PC 브라우저', 'PC browser'),
+    installAndroid1: L('<b>Chrome</b>에서 이 페이지를 엽니다.', 'Open this page in <b>Chrome</b>.'),
+    installAndroid2: L('오른쪽 위 <b>⋮ 메뉴</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.', 'Tap the <b>⋮ menu</b> at top right → <b>Install app</b> or <b>Add to Home screen</b>.'),
+    installAndroid3: L('<b>설치</b>를 확인하면 홈 화면에 아이콘이 생깁니다.', 'Confirm <b>Install</b> and the icon appears on your home screen.'),
+    installIphone1: L('<b>Safari</b>에서 이 페이지를 엽니다.', 'Open this page in <b>Safari</b>.'),
+    installIphone2: L('아래쪽 <b>공유</b> 버튼(□↑) → <b>홈 화면에 추가</b>를 누릅니다.', 'Tap the <b>Share</b> button (□↑) at the bottom → <b>Add to Home Screen</b>.'),
+    installIphone3: L('오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.', 'Tap <b>Add</b> at top right and the icon appears on your home screen.'),
+    installPc1: L('<b>Chrome · Edge</b> 주소창 오른쪽 설치 아이콘(⊕/모니터)을 누릅니다.', 'Click the install icon (⊕/monitor) at the right of the <b>Chrome · Edge</b> address bar.'),
+    installPc2: L('또는 브라우저 메뉴 → <b>앱으로 설치</b> / <b>앱 저장</b>을 선택합니다.', 'Or open the browser menu → <b>Install app</b> / <b>Save app</b>.'),
+    installPc3: L('<b>설치</b>를 누르면 독립 창과 바로가기가 만들어집니다.', 'Click <b>Install</b> to create a standalone window and shortcut.'),
+    installFoot: L('이 브라우저가 설치 창을 바로 띄울 수 있으면 아래 [지금 설치하기] 버튼이 나타납니다. 버튼이 없으면 위 순서대로 홈 화면에 추가해 주세요. (기기·브라우저 버전에 따라 메뉴 이름이 조금 다를 수 있습니다.)', 'If this browser can show an install prompt, an [Install now] button appears below. If not, follow the steps above to add it to your home screen. (Menu names may differ slightly by device and browser version.)'),
+    installPromptBtn: L('지금 설치하기', 'Install now'),
+    installCloseBtn: L('닫기', 'Close'),
+    instStandalone: L('지금 이미 앱처럼(독립 창) 열려 있습니다. 홈 화면에 아이콘이 없다면 브라우저 메뉴의 [홈 화면에 추가]를 이용해 주세요.', 'You are already viewing it like an app (standalone). If there is no home-screen icon, use [Add to Home screen] in the browser menu.'),
+    instReady: L('이 브라우저는 설치 창을 바로 띄울 수 있습니다. 아래 [지금 설치하기] 버튼을 눌러 주세요.', 'This browser can show the install prompt now. Press [Install now] below.'),
+    instDone: L('설치가 완료되었습니다. 홈 화면의 K-Glow Med 아이콘으로 열어 보세요.', 'Installed. Open it from the K-Glow Med icon on your home screen.'),
+    phrasePlay: L('🔊 한국어 발음 듣기', '🔊 Listen in Korean'),
+    speechPlaying: L('🔊 한국어 발음을 재생합니다…', '🔊 Playing Korean pronunciation…'),
+    speechUnsupported: L('이 기기에서는 음성 재생을 지원하지 않습니다. 로마자 표기를 참고하세요.', 'Speech playback is not supported on this device. Use the romanization instead.'),
+    copiedMsg: L('클립보드에 복사했습니다. (복사가 안 되면 아래 상자를 길게 눌러 직접 복사하세요.)', 'Copied to clipboard. (If not, press and hold the box below to copy manually.)'),
+    copyFallback: L('자동 복사가 차단되었습니다. 아래 상자의 글을 직접 선택해 복사하세요.', 'Automatic copy was blocked. Select the text in the box below and copy it.'),
+    copyBtn: L('📋 결과 요약 복사', '📋 Copy summary')
+  };
+
+  /* ---------------- 카테고리 ---------------- */
+  var CATS = [
+    { id: 'all', ko: '전체', en: 'All' },
+    { id: 'hydrate', ko: '보습', en: 'Hydration' },
+    { id: 'soothe', ko: '진정', en: 'Soothing' },
+    { id: 'bright', ko: '미백', en: 'Brightening' },
+    { id: 'acne', ko: '트러블·각질', en: 'Blemish & Exfoliation' },
+    { id: 'firm', ko: '탄력', en: 'Firming' },
+    { id: 'sun', ko: '자외선 차단', en: 'Sun Protection' },
+    { id: 'antioxidant', ko: '항산화', en: 'Antioxidant' },
+    { id: 'caution', ko: '주의 성분', en: 'Use with Care' }
+  ];
+  var CAT_TAG = { hydrate: 'tag-navy', soothe: 'tag-mint', bright: 'tag-rose', acne: 'tag-gold', firm: 'tag-rose', sun: 'tag-gold', antioxidant: 'tag-mint', caution: 'tag-red' };
+  function catById(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i]; return CATS[0]; }
+
+  /* ---------------- 성분 30종 ---------------- */
+  var INGREDIENTS = [
+    { id: 'niacinamide', kr: '나이아신아마이드', en: 'Niacinamide', inci: 'Niacinamide', cat: 'bright',
+      summary: L('피부 장벽을 돕고 톤을 정돈하는 비타민 B3. 미백·피지 조절·보습에 두루 쓰이며 다른 성분과 배합이 쉽습니다.', 'Vitamin B3 that supports the skin barrier and evens tone. Used for brightening, oil control and hydration; pairs easily with other actives.'),
+      caution: L('고농도(10% 이상)는 붉어짐·따가움을 줄 수 있어 낮은 농도부터 시작하세요.', 'High concentrations (10%+) may cause redness or stinging — start low.'),
+      good: ['ha', 'ceramide', 'tocopherol'], avoid: ['vitc'] },
+    { id: 'vitc', kr: '비타민C (아스코빅애씨드)', en: 'Vitamin C (Ascorbic Acid)', inci: 'Ascorbic Acid', cat: 'bright',
+      summary: L('항산화·미백 성분. 자외선으로 인한 피부 손상을 줄이고 색소 침착 완화를 돕습니다.', 'Antioxidant brightener that helps reduce UV-induced damage and calms hyperpigmentation.'),
+      caution: L('공기·빛에 약해 변색되면 효능이 떨어집니다. 따가우면 격일로 낮은 농도부터 사용하세요.', 'Easily oxidized by air and light (brown color = less effective). Use every other day at low strength if it stings.'),
+      good: ['tocopherol', 'ha'], avoid: ['niacinamide', 'aha', 'bha', 'retinol'] },
+    { id: 'arbutin', kr: '알부틴', en: 'Arbutin', inci: 'Arbutin', cat: 'bright',
+      summary: L('곰돌이풀에서 유래한 미백 성분. 멜라닌 생성을 억제하는 데 도움을 줍니다.', 'Bearberry-derived brightener that helps inhibit melanin production.'),
+      caution: L('민감피부는 패치 테스트 후 사용하고, 임신·수유 중에는 전문가와 상담하세요.', 'Patch test if sensitive; consult a professional during pregnancy or breastfeeding.'),
+      good: ['niacinamide', 'ha'], avoid: ['aha', 'bha'] },
+    { id: 'tranexamic', kr: '트라넥사믹애씨드', en: 'Tranexamic Acid', inci: 'Tranexamic Acid', cat: 'bright',
+      summary: L('기미·색소 침착 완화를 돕는 미백 성분으로 최근 K-뷰티 세럼에 많이 쓰입니다.', 'Brightening ingredient used in many K-beauty serums for pigmentation and melasma care.'),
+      caution: L('의약품 외용제와 농도가 다를 수 있으니 제품 표기를 확인하고, 고농도를 피부과 상담 없이 장기 사용하지 마세요.', 'Cosmetic levels differ from prescription creams — check the label and avoid long-term high-strength use without a dermatologist’s advice.'),
+      good: ['niacinamide', 'ha'], avoid: ['aha', 'bha'] },
+    { id: 'centella', kr: '병풀추출물', en: 'Centella Asiatica Extract (Cica)', inci: 'Centella Asiatica Extract', cat: 'soothe',
+      summary: L('진정·보습에 널리 쓰이는 식물성 성분. 붉어짐과 자극받은 피부에 도움을 주며 K-뷰티의 대표 성분입니다.', 'Plant ingredient widely used for soothing and hydration; a K-beauty staple for redness and stressed skin.'),
+      caution: L('드물게 접촉성 피부염이 있을 수 있습니다. 알레르기 이력이 있으면 패치 테스트를 하세요.', 'Rare contact allergy possible; patch test if you have an allergy history.'),
+      good: ['panthenol', 'madecassoside', 'ceramide'], avoid: [] },
+    { id: 'madecassoside', kr: '마데카소사이드', en: 'Madecassoside', inci: 'Madecassoside', cat: 'soothe',
+      summary: L('병풀에서 분리한 진정 성분. 피부 장벽 회복과 붉어짐 완화를 돕습니다.', 'Soothing compound isolated from centella; supports barrier recovery and reduces redness.'),
+      caution: L('상처가 있는 부위에는 자극이 될 수 있으니 상처가 아문 뒤 사용하세요.', 'May sting on open cuts — wait until wounds are closed.'),
+      good: ['centella', 'panthenol', 'ceramide'], avoid: ['aha', 'bha'] },
+    { id: 'panthenol', kr: '판테놀', en: 'Panthenol', inci: 'Panthenol', cat: 'soothe',
+      summary: L('비타민 B5. 보습과 진정을 동시에 돕고 피부 장벽을 강화합니다.', 'Vitamin B5 — hydrates, soothes and reinforces the skin barrier.'),
+      caution: L('대체로 순하지만 고농도 제품은 끈적일 수 있습니다.', 'Generally gentle; high concentrations may feel sticky.'),
+      good: ['centella', 'ceramide', 'ha'], avoid: [] },
+    { id: 'allantoin', kr: '알란토인', en: 'Allantoin', inci: 'Allantoin', cat: 'soothe',
+      summary: L('자극받은 피부를 진정시키고 각질을 부드럽게 하는 데 도움을 줍니다.', 'Helps calm irritated skin and soften rough flakes.'),
+      caution: L('일반적으로 순하나 처음 사용 시 패치 테스트를 권장합니다.', 'Usually gentle; patch test on first use.'),
+      good: ['panthenol', 'centella', 'ha'], avoid: [] },
+    { id: 'teatree', kr: '티트리잎오일', en: 'Tea Tree Leaf Oil', inci: 'Melaleuca Alternifolia (Tea Tree) Leaf Oil', cat: 'acne',
+      summary: L('트러블 부위 진정과 피지 조절에 쓰이는 에센셜 오일.', 'Essential oil used for blemish-prone skin and oil control.'),
+      caution: L('에센셜 오일이므로 민감피부에는 자극이 될 수 있고, 원액을 그대로 바르지 마세요.', 'As an essential oil it can irritate sensitive skin — never apply undiluted.'),
+      good: ['centella', 'niacinamide'], avoid: ['aha', 'bha', 'retinol'] },
+    { id: 'bha', kr: '살리실릭애씨드 (BHA)', en: 'Salicylic Acid (BHA)', inci: 'Salicylic Acid', cat: 'acne',
+      summary: L('모공 속 피지를 녹여 트러블·블랙헤드 케어에 도움을 주는 지용성 산.', 'Oil-soluble acid that helps clear pore congestion, blackheads and blemishes.'),
+      caution: L('임신·수유 중에는 사용 전 전문가와 상담하고, 자외선 차단을 철저히 하세요. 같은 날 다른 산·레티놀과 겹치지 마세요.', 'Consult a professional if pregnant or breastfeeding; use sunscreen daily and avoid layering with other acids or retinol on the same night.'),
+      good: ['niacinamide', 'centella', 'panthenol'], avoid: ['retinol', 'aha', 'lactic'] },
+    { id: 'azelaic', kr: '아젤라익애씨드', en: 'Azelaic Acid', inci: 'Azelaic Acid', cat: 'acne',
+      summary: L('트러블과 붉은 자국, 톤 정돈에 도움을 주는 성분. 국내에서는 의약품 성분으로 쓰이기도 합니다.', 'Helps with blemishes, redness and uneven tone; also used in prescription products in Korea.'),
+      caution: L('따가움·각질 들뜸이 흔하므로 소량부터. 의약품 제품은 의사·약사 안내를 따르세요.', 'Tingling and flaking are common — start small. Follow a doctor or pharmacist’s advice for medicinal products.'),
+      good: ['niacinamide', 'ha'], avoid: ['aha', 'bha', 'retinol'] },
+    { id: 'aha', kr: '글라이콜릭애씨드 (AHA)', en: 'Glycolic Acid (AHA)', inci: 'Glycolic Acid', cat: 'acne',
+      summary: L('죽은 각질을 제거해 피부결과 톤을 정돈하는 수용성 산. 농도가 높을수록 자극이 큽니다.', 'Water-soluble acid that removes dead skin for smoother texture and brighter tone; higher strength means more irritation.'),
+      caution: L('자외선에 민감해지므로 아침 선크림 필수. 주 1~2회부터, 레티놀·BHA와 같은 날 사용하지 마세요.', 'Skin becomes sun-sensitive — sunscreen is a must. Start 1–2 nights a week and do not combine with retinol or BHA the same night.'),
+      good: ['panthenol', 'ha', 'ceramide'], avoid: ['retinol', 'bha', 'lactic'] },
+    { id: 'lactic', kr: '락틱애씨드 (AHA)', en: 'Lactic Acid (AHA)', inci: 'Lactic Acid', cat: 'acne',
+      summary: L('글라이콜릭보다 순한 편인 AHA로 각질 정돈과 보습을 함께 돕습니다.', 'A gentler AHA than glycolic; exfoliates while helping retain moisture.'),
+      caution: L('따가움이 있으면 사용을 줄이고, 자외선 차단을 철저히 하세요.', 'Reduce use if it stings and use sunscreen diligently.'),
+      good: ['ha', 'panthenol'], avoid: ['retinol', 'bha', 'aha'] },
+    { id: 'retinol', kr: '레티놀', en: 'Retinol', inci: 'Retinol', cat: 'firm',
+      summary: L('비타민A 유도체. 주름·탄력·트러블 케어의 대표 활성 성분입니다.', 'Vitamin A derivative — a leading active for fine lines, firmness and blemishes.'),
+      caution: L('저녁에만 사용하고 아침에는 선크림 필수. 임신·수유 중에는 사용 전 전문가와 상담하세요. 자극이 있으면 주 2~3회부터 천천히 늘리세요.', 'PM only and always sunscreen in the morning. Consult a professional if pregnant or breastfeeding. Start 2–3 nights a week if irritated.'),
+      good: ['ceramide', 'panthenol', 'ha'], avoid: ['aha', 'bha', 'lactic', 'azelaic', 'vitc'] },
+    { id: 'bakuchiol', kr: '바쿠치올', en: 'Bakuchiol', inci: 'Bakuchiol', cat: 'firm',
+      summary: L('식물 유래 성분으로 레티놀과 비슷한 탄력·톤 케어를 돕는 대안 성분. 비타민A가 아닙니다.', 'Plant-derived alternative for firmness and tone care with a retinol-like role; not a vitamin A.'),
+      caution: L('레티놀보다 순하지만 처음에는 자극 여부를 확인하세요. 임신·수유 중 사용은 전문가와 상담하세요.', 'Gentler than retinol but check for irritation at first; consult a professional if pregnant or breastfeeding.'),
+      good: ['squalane', 'peptide', 'ha'], avoid: ['aha', 'bha'] },
+    { id: 'adenosine', kr: '아데노신', en: 'Adenosine', inci: 'Adenosine', cat: 'firm',
+      summary: L('주름 개선 기능성 성분으로 알려진 성분. 탄력 크림·세럼에 자주 쓰입니다.', 'Known functional ingredient for wrinkle care, common in firming creams and serums.'),
+      caution: L('대체로 순하지만 붉어짐이 생기면 중단하세요.', 'Generally gentle; stop if redness appears.'),
+      good: ['peptide', 'niacinamide', 'ha'], avoid: [] },
+    { id: 'peptide', kr: '펩타이드 (팔미토일펜타펩타이드-4)', en: 'Peptide (Palmitoyl Pentapeptide-4)', inci: 'Palmitoyl Pentapeptide-4', cat: 'firm',
+      summary: L('피부 탄력과 주름 완화를 돕는 아미노산 결합체.', 'Chain of amino acids that supports firmness and helps soften fine lines.'),
+      caution: L('산성 제품과 같이 쓰면 효과가 떨어질 수 있어 사용 단계를 나누는 것이 좋습니다.', 'May lose efficacy when mixed with acidic products — layer separately.'),
+      good: ['adenosine', 'ha', 'niacinamide'], avoid: ['aha', 'bha', 'vitc'] },
+    { id: 'ha', kr: '히알루론산', en: 'Hyaluronic Acid', inci: 'Sodium Hyaluronate', cat: 'hydrate',
+      summary: L('물을 끌어당겨 피부를 촉촉하게 만드는 보습 성분. 크기(분자량)에 따라 느낌이 다릅니다.', 'Humectant that draws in water to keep skin hydrated; feel varies by molecular weight.'),
+      caution: L('건조한 환경에서는 바른 뒤 반드시 크림으로 덮어 수분 증발을 막으세요.', 'In dry air, always seal with a moisturizer to prevent water loss.'),
+      good: ['ceramide', 'squalane', 'niacinamide'], avoid: [] },
+    { id: 'ceramide', kr: '세라마이드', en: 'Ceramide NP', inci: 'Ceramide NP', cat: 'hydrate',
+      summary: L('피부 장벽을 구성하는 지질 성분. 수분 손실을 막고 건조·민감 피부를 돕습니다.', 'Barrier lipid that reduces water loss and supports dry, sensitive skin.'),
+      caution: L('대체로 순하며, 지성 피부는 가벼운 제형을 선택하세요.', 'Usually gentle; oily skin may prefer a lighter formula.'),
+      good: ['niacinamide', 'ha', 'panthenol'], avoid: [] },
+    { id: 'squalane', kr: '스쿠알란', en: 'Squalane', inci: 'Squalane', cat: 'hydrate',
+      summary: L('피부 지질과 비슷한 가벼운 오일로 보습과 부드러움을 줍니다.', 'Lightweight oil similar to skin lipids for softness and moisture.'),
+      caution: L('오일이므로 트러블이 잦은 피부는 소량부터 사용하세요.', 'An oil — start with a small amount if you are blemish-prone.'),
+      good: ['ha', 'ceramide', 'retinol'], avoid: [] },
+    { id: 'betaglucan', kr: '베타글루칸', en: 'Beta-Glucan', inci: 'Beta-Glucan', cat: 'hydrate',
+      summary: L('보습과 진정에 도움을 주는 다당류 성분. 히알루론산처럼 수분을 끌어당깁니다.', 'Polysaccharide that hydrates and soothes, drawing water like hyaluronic acid.'),
+      caution: L('대체로 순하며 알레르기 이력이 있으면 패치 테스트를 하세요.', 'Generally gentle; patch test if you have allergies.'),
+      good: ['ha', 'panthenol', 'centella'], avoid: [] },
+    { id: 'shea', kr: '시어버터', en: 'Shea Butter', inci: 'Butyrospermum Parkii (Shea) Butter', cat: 'hydrate',
+      summary: L('풍부한 보습막을 만드는 식물성 버터. 건조한 피부와 손·발에 좋습니다.', 'Rich plant butter that seals in moisture — good for dry skin, hands and feet.'),
+      caution: L('무거운 편이라 지성·트러블 피부는 얼굴 사용을 주의하세요.', 'Heavy texture — use with care on oily or blemish-prone facial skin.'),
+      good: ['ceramide', 'squalane'], avoid: [] },
+    { id: 'collagen', kr: '콜라겐 (가수분해콜라겐)', en: 'Hydrolyzed Collagen', inci: 'Hydrolyzed Collagen', cat: 'hydrate',
+      summary: L('보습과 피부결을 돕는 단백질 유래 성분. 분자 크기가 커 바른 콜라겐이 그대로 흡수되지는 않습니다.', 'Protein-derived humectant for moisture and texture; large molecules do not absorb as intact collagen.'),
+      caution: L('알레르기 이력이 있으면 성분을 확인하고 패치 테스트를 하세요.', 'Check ingredients and patch test if you have allergies.'),
+      good: ['ha', 'niacinamide', 'panthenol'], avoid: [] },
+    { id: 'zinc', kr: '징크옥사이드', en: 'Zinc Oxide', inci: 'Zinc Oxide', cat: 'sun',
+      summary: L('자외선을 반사·차단하는 무기 자외선 차단 성분. 민감피부·유아용 선크림에 많이 쓰입니다.', 'Mineral UV filter that reflects and scatters UV; common in sensitive-skin and baby sunscreens.'),
+      caution: L('백탁 현상이 있을 수 있으며, 대부분 모공 막힘이 적지만 제형에 따라 다릅니다.', 'May leave a white cast; generally less pore-clogging, though formulas vary.'),
+      good: ['titanium', 'tocopherol', 'niacinamide'], avoid: [] },
+    { id: 'titanium', kr: '티타늄디옥사이드', en: 'Titanium Dioxide', inci: 'Titanium Dioxide', cat: 'sun',
+      summary: L('무기 자외선 차단 성분. 자외선B·일부 A를 차단하며 순한 편입니다.', 'Mineral UV filter blocking UVB and some UVA; generally gentle.'),
+      caution: L('백탁이 생길 수 있으니 피부톤에 맞게 소량씩 펴 바르세요.', 'May leave a white cast — apply in thin layers to match your skin tone.'),
+      good: ['zinc', 'tocopherol'], avoid: [] },
+    { id: 'greentea', kr: '녹차추출물', en: 'Green Tea Extract', inci: 'Camellia Sinensis Leaf Extract', cat: 'antioxidant',
+      summary: L('항산화·진정에 도움을 주는 추출물. 피지 조절 제품에도 자주 쓰입니다.', 'Antioxidant and soothing extract, common in oil-control products too.'),
+      caution: L('드물게 알레르기가 있으니 처음엔 패치 테스트를 하세요.', 'Rare allergy possible — patch test at first.'),
+      good: ['niacinamide', 'panthenol', 'ha'], avoid: [] },
+    { id: 'tocopherol', kr: '토코페롤 (비타민E)', en: 'Tocopherol (Vitamin E)', inci: 'Tocopherol', cat: 'antioxidant',
+      summary: L('항산화와 보습을 돕고, 비타민C와 함께 쓰면 시너지를 주는 경우가 많습니다.', 'Antioxidant and moisturizing vitamin that often complements vitamin C.'),
+      caution: L('고농도 오일 제품은 트러블 피부에 맞지 않을 수 있습니다.', 'High-strength oil formulas may not suit blemish-prone skin.'),
+      good: ['vitc', 'zinc', 'ceramide'], avoid: [] },
+    { id: 'ginseng', kr: '인삼추출물', en: 'Ginseng Root Extract', inci: 'Panax Ginseng Root Extract', cat: 'antioxidant',
+      summary: L('활력·탄력 케어에 쓰이는 전통 식물 성분. 항산화와 피부 톤 정돈에 도움을 줍니다.', 'Traditional botanical for vitality and firmness; supports antioxidant care and tone.'),
+      caution: L('자극이 느껴지면 중단하고, 한약 복용 중이면 전문가와 상담하세요.', 'Stop if irritated; consult a professional if you take herbal medicine.'),
+      good: ['niacinamide', 'peptide', 'ha'], avoid: [] },
+    { id: 'alcohol', kr: '에탄올 (알코올데나트)', en: 'Alcohol Denat.', inci: 'Alcohol Denat.', cat: 'caution',
+      summary: L('제형을 가볍게 하고 빠르게 건조시키는 용매. 지성 피부 제품에 많지만 건조·민감 피부에는 자극이 될 수 있습니다.', 'Solvent that gives a light, quick-dry finish; common in oily-skin formulas but may irritate dry or sensitive skin.'),
+      caution: L('민감·건조 피부는 성분표 상단에 있는 제품을 피하고, 따가우면 즉시 중단하세요.', 'Sensitive or dry skin should avoid products where it is listed near the top; stop if it stings.'),
+      good: [], avoid: [] },
+    { id: 'fragrance', kr: '향료 (프래그런스)', en: 'Fragrance (Parfum)', inci: 'Fragrance (Parfum)', cat: 'caution',
+      summary: L('향을 더하는 성분. 대부분 문제없지만 민감 피부에서는 알레르기·자극의 흔한 원인입니다.', 'Adds scent; fine for most people but a common cause of allergy or irritation in sensitive skin.'),
+      caution: L('민감피부·아토피가 있으면 무향(fragrance-free) 제품을 우선하고 패치 테스트를 하세요.', 'With sensitive or atopic skin, prefer fragrance-free products and patch test.'),
+      good: [], avoid: [] }
+  ];
+  function ingById(id) { for (var i = 0; i < INGREDIENTS.length; i++) if (INGREDIENTS[i].id === id) return INGREDIENTS[i]; return null; }
+  function ingName(id) { var it = ingById(id); return it ? pick(it) : id; }
+
+  /* ---------------- 성분 궁합 가이드 ---------------- */
+  var GOOD_COMBOS = [
+    { title: L('나이아신아마이드 + 히알루론산', 'Niacinamide + Hyaluronic Acid'), desc: L('톤 정돈과 수분 보습을 함께. 아침·저녁 모두 부담이 적습니다.', 'Evens tone while hydrating; gentle for both AM and PM.') },
+    { title: L('비타민C + 토코페롤 (아침)', 'Vitamin C + Tocopherol (AM)'), desc: L('항산화 시너지. 아침에 바르고 자외선 차단제를 덧바르세요.', 'Antioxidant synergy; apply in the morning and layer sunscreen.') },
+    { title: L('레티놀 + 세라마이드·판테놀', 'Retinol + Ceramide / Panthenol'), desc: L('레티놀 자극을 줄이고 장벽을 보호합니다.', 'Buffers retinol irritation and supports the barrier.') },
+    { title: L('병풀·마데카소사이드 + 판테놀', 'Centella / Madecassoside + Panthenol'), desc: L('붉어짐·자극받은 피부를 위한 진정 조합.', 'Soothing combo for redness and stressed skin.') },
+    { title: L('아데노신 + 펩타이드', 'Adenosine + Peptide'), desc: L('탄력·주름 케어를 위한 저녁 세럼 조합.', 'Evening serum combo for firmness and fine lines.') },
+    { title: L('히알루론산 + 스쿠알란/세라마이드', 'Hyaluronic Acid + Squalane / Ceramide'), desc: L('수분을 끌어당긴 뒤 오일·크림으로 덮어 증발을 막습니다.', 'Draw in water, then seal with oil or cream to lock it in.') }
+  ];
+  var AVOID_COMBOS = [
+    { title: L('레티놀 + AHA/BHA', 'Retinol + AHA/BHA'), desc: L('같은 저녁에 겹치면 자극이 커집니다. 다른 날로 나누거나 레티놀을 먼저 적응시키세요.', 'Layering on the same night increases irritation; alternate nights or build retinol tolerance first.') },
+    { title: L('순수 비타민C + 고농도 나이아신아마이드', 'Pure Vitamin C + high-strength Niacinamide'), desc: L('자극이 생기면 한쪽은 아침, 다른 쪽은 저녁으로 나누세요.', 'If irritated, split them: one AM, the other PM.') },
+    { title: L('AHA/BHA + 스크럽·클렌저 브러시', 'AHA/BHA + scrub or cleansing brush'), desc: L('각질 제거가 겹치면 피부 장벽이 손상될 수 있습니다.', 'Over-exfoliation can damage the skin barrier.') },
+    { title: L('레티놀·산 + 왁싱·레이저 시술 직후', 'Retinol/acids right after waxing or laser'), desc: L('시술 후에는 피부과 안내에 따라 자극 성분을 잠시 멈추세요.', 'After in-clinic treatments, pause actives as your practitioner advises.') }
+  ];
+  var ORDER_TIPS = [
+    L('아침: 클렌저 → 토너 → 세럼 → 크림 → 선크림 (가장 마지막)', 'AM: cleanser → toner → serum → cream → sunscreen (always last)'),
+    L('저녁: 클렌저(1·2차) → 토너/각질 케어 → 세럼 → 크림', 'PM: cleanser (1st/2nd) → toner or exfoliation → serum → cream'),
+    L('질감이 가벼운 제품부터 묽은 순서대로 바르고, 레티놀·산은 저녁에만 사용합니다.', 'Apply from lightest to richest texture; retinol and acids are for the evening only.'),
+    L('새 제품은 한 번에 하나씩 추가해 자극 원인을 찾기 쉽게 하세요.', 'Add one new product at a time to spot irritation easily.')
+  ];
+
+  /* ---------------- 루틴 빌더 데이터 ---------------- */
+  var SKINS = [
+    { id: 'dry', ko: '건성', en: 'Dry', ico: '💧', desc: L('당김·각질·푸석함', 'Tight, flaky, rough') },
+    { id: 'oily', ko: '지성', en: 'Oily', ico: '✨', desc: L('번들거림·넓은 모공', 'Shine, visible pores') },
+    { id: 'combo', ko: '복합성', en: 'Combination', ico: '🌗', desc: L('T존 유분·볼 건조', 'Oily T-zone, dry cheeks') },
+    { id: 'sensitive', ko: '민감성', en: 'Sensitive', ico: '🌷', desc: L('쉽게 붉어짐·따가움', 'Easily red or stinging') }
+  ];
+  var CONCERNS = [
+    { id: 'hydrate', ko: '보습', en: 'Hydration', ico: '💧' },
+    { id: 'soothe', ko: '진정', en: 'Soothing', ico: '🍃' },
+    { id: 'bright', ko: '미백·톤', en: 'Brightening', ico: '✨' },
+    { id: 'acne', ko: '트러블', en: 'Blemishes', ico: '🫧' },
+    { id: 'firm', ko: '탄력', en: 'Firming', ico: '🌿' }
+  ];
+  var ROUTINE_CHECKS = [
+    L('아침 마지막 단계로 선크림(SPF30/PA+++ 이상)을 바른다', 'I apply sunscreen (SPF30/PA+++ or higher) as the last AM step'),
+    L('새 제품은 팔 안쪽에 24시간 패치 테스트를 한다', 'I patch test new products on the inner arm for 24 hours'),
+    L('레티놀·각질 케어(산)는 저녁에만, 주 2~3회부터 시작한다', 'Retinol and acids are PM only, starting 2–3 nights a week'),
+    L('성분표·유통기한을 확인하고 개봉 후 기한 내 사용한다', 'I check the ingredient list and expiry and use within the period after opening'),
+    L('붉어짐·따가움이 3일 이상 지속되면 사용을 멈추고 전문가와 상담한다', 'I stop and consult a professional if redness or stinging lasts 3+ days')
+  ];
+
+  /* ---------------- 의료관광 체크리스트 데이터 ---------------- */
+  var MED_FIELDS = [
+    { id: 'derm', ko: '피부과', en: 'Dermatology', ico: '✨' },
+    { id: 'dental', ko: '치과', en: 'Dental', ico: '🦷' },
+    { id: 'checkup', ko: '건강검진', en: 'Health Screening', ico: '🩺' },
+    { id: 'km', ko: '한의원', en: 'Korean Medicine', ico: '🌿' },
+    { id: 'eye', ko: '안과', en: 'Ophthalmology', ico: '👁️' },
+    { id: 'plastic', ko: '성형외과', en: 'Plastic Surgery', ico: '💎' }
+  ];
+  var MED_COMMON = [
+    L('보건복지부 「외국인환자 유치 의료기관」 등록 여부를 공식 경로에서 확인했다', 'I confirmed via official channels that the clinic is registered with Korea’s MOHW as a foreign-patient-attracting institution'),
+    L('진료할 전문의 자격·경력을 상담 전에 확인했다', 'I checked the specialist’s credentials and experience before the consultation'),
+    L('통역(외국어) 가능 여부와 추가 비용을 미리 확인했다', 'I checked in advance whether interpretation is available and its cost'),
+    L('진료·시술 비용과 추가 비용을 서면 견적(영수증 포함)으로 받았다', 'I received a written estimate of the procedure and any extra costs (receipt included)'),
+    L('부작용·회복 기간·재방문 일정을 구체적으로 설명받았다', 'Side effects, recovery time and follow-up schedule were explained in detail'),
+    L('계약서·동의서의 한국어/영어 사본을 받았다', 'I received Korean/English copies of the contract and consent forms'),
+    L('영수증과 진료확인서(영문) 발급 가능 여부를 확인했다', 'I confirmed that a receipt and an English medical certificate can be issued'),
+    L('여행자 보험의 보장 범위(미용·시술 제외 여부)를 확인했다', 'I checked what my travel insurance covers (and whether cosmetic procedures are excluded)'),
+    L('브로커·에이전트 소개비(수수료)가 별도로 있는지 확인했다', 'I checked whether a broker or agent fee applies separately'),
+    L('긴급 연락처(119 응급, 1339 감염병 상담, 1345 외국인 통역)를 저장했다', 'I saved emergency contacts (119, 1339 health hotline, 1345 foreigner interpretation)'),
+    L('지인 추천·온라인 후기만으로 결정하지 않고 공식 정보를 대조했다', 'I did not decide from referrals or reviews alone — I cross-checked official information'),
+    L('시술·검사 전 금기 사항(임신·수유·복용 약·알레르기)을 의료진에게 알렸다', 'I told the medical staff about contraindications (pregnancy, breastfeeding, medications, allergies)')
+  ];
+  var MED_SPECIFIC = {
+    derm: [
+      L('사용 예정 장비·약품(필러·보툴리눔톡신 등)의 국내 허가 여부와 정품 여부를 확인했다', 'I checked that the devices and injectables (fillers, botulinum toxin, etc.) are approved in Korea and genuine'),
+      L('시술자가 전문의인지, 시술 경력과 부작용 대응 체계를 확인했다', 'I checked that the practitioner is a specialist, their experience, and how they handle side effects'),
+      L('흉터·켈로이드·아토피 등 피부 이력과 최근 시술 이력을 알렸다', 'I shared my skin history (scars, keloids, atopy) and recent procedures'),
+      L('시술 후 자외선 차단·회복 기간·귀국 후 경과 관찰 계획을 확인했다', 'I confirmed the aftercare plan: sun protection, recovery time and follow-up after returning home')
+    ],
+    dental: [
+      L('임플란트·크라운·교정 재료와 제조국, 보증 기간을 확인했다', 'I checked the materials (implant, crown, orthodontics), country of manufacture and warranty period'),
+      L('치료 기간과 총 내원 횟수(체류 일정에 맞는지)를 확인했다', 'I confirmed the treatment duration and number of visits fit my stay'),
+      L('치료 전후 X-ray·CT 사본을 받기로 했다', 'I arranged to receive copies of pre- and post-treatment X-rays/CT scans'),
+      L('귀국 후 재진·사후 관리 방법과 비용을 확인했다', 'I confirmed follow-up care and costs after returning home')
+    ],
+    checkup: [
+      L('검진 전 금식 시간과 복용 중인 약·생리 여부를 알렸다', 'I shared my fasting window, medications and whether I have my period'),
+      L('검진 항목(내시경·CT 등)과 추가 비용 발생 조건을 확인했다', 'I confirmed the screening items (endoscopy, CT, etc.) and when extra costs apply'),
+      L('결과지 영문 발급과 결과 해석 상담 가능 여부를 확인했다', 'I confirmed English reports and a results-consultation are available'),
+      L('이상 소견 시 후속 진료·결과 전달 방법을 확인했다', 'I confirmed how abnormal findings and follow-up care are handled and delivered')
+    ],
+    km: [
+      L('침·부항 시술자 자격과 일회용 바늘 사용 여부를 확인했다', 'I checked the practitioner’s credentials and that disposable needles are used'),
+      L('한약 성분과 복용 중인 다른 약의 상호작용을 알렸다', 'I shared the herbal medicine ingredients and any interactions with my current medications'),
+      L('알레르기·임신·수유 여부 등 시술 금기 사항을 알렸다', 'I told them about allergies, pregnancy or breastfeeding and other contraindications'),
+      L('치료 기간과 약 복용 방법(복용량·시기)을 확인했다', 'I confirmed the treatment duration and how to take the medicine (dose and timing)')
+    ],
+    eye: [
+      L('수술 전 검사(각막 두께·시력 등)와 전문의 상담을 받았다', 'I received pre-operative tests (corneal thickness, vision, etc.) and a specialist consultation'),
+      L('수술 후 운전·비행 가능 시점과 회복 기간을 확인했다', 'I confirmed when I can drive or fly after surgery and the recovery period'),
+      L('경과 관찰 일정과 귀국 후 재진·보증(재수술) 조건을 확인했다', 'I confirmed follow-up visits, overseas aftercare and warranty/re-treatment terms'),
+      L('과거 안과 질환·렌즈 착용 이력을 의료진에게 알렸다', 'I shared my eye-history and contact lens use with the medical staff')
+    ],
+    plastic: [
+      L('성형외과 전문의 자격과 마취과 전문의·마취 전 검사 여부를 확인했다', 'I checked the surgeon is a board-certified plastic surgeon and that an anesthesiologist and pre-anesthesia tests are included'),
+      L('수술 부위·방법·흉터·회복 기간을 상담에서 구체적으로 확인했다', 'I confirmed the area, method, scarring and recovery time in the consultation'),
+      L('귀국 가능 시점(실밥 제거·비행 가능 시기)을 확인했다', 'I confirmed when I can fly home (suture removal and flight clearance)'),
+      L('계약·환불·재수술 규정과 수술 전후 사진 촬영 동의를 확인했다', 'I checked the contract, refund and revision terms and consent for before/after photos')
+    ]
+  };
+  var MED_FIELD_LABELS = {
+    derm: L('피부과', 'Dermatology'), dental: L('치과', 'Dental'), checkup: L('건강검진', 'Health Screening'),
+    km: L('한의원', 'Korean Medicine'), eye: L('안과', 'Ophthalmology'), plastic: L('성형외과', 'Plastic Surgery')
+  };
+  var EMERGENCY = [
+    { num: '119', label: L('응급', 'Emergency'), desc: L('응급구조·구급·화재 (24시간)', 'Ambulance, rescue & fire (24h)') },
+    { num: '1339', label: L('질병관리', 'KDCA'), desc: L('질병관리청 감염병·보건 상담 (24시간)', 'Infectious disease & health consultation (24h)') },
+    { num: '1345', label: L('외국인 통역', 'Interpretation'), desc: L('법무부 외국인종합안내센터 — 20개 언어 통역·상담', 'MoJ Foreigner Information Center — 20 languages') },
+    { num: '1670-2545', label: L('의료분쟁', 'Medical dispute'), desc: L('한국의료분쟁조정중재원 상담', 'Korea Medical Dispute Mediation & Arbitration Agency') }
+  ];
+
+  /* ---------------- 텍스리펀드 데이터 ---------------- */
+  var CURRENCIES = [
+    { code: 'USD', symbol: '$', unit: 1, perLabel: L('1 USD', '1 USD'), defaultRate: 1380, decimals: 2 },
+    { code: 'JPY', symbol: '¥', unit: 100, perLabel: L('100 JPY', '100 JPY'), defaultRate: 900, decimals: 0 },
+    { code: 'EUR', symbol: '€', unit: 1, perLabel: L('1 EUR', '1 EUR'), defaultRate: 1490, decimals: 2 },
+    { code: 'CNY', symbol: 'CN¥', unit: 1, perLabel: L('1 CNY', '1 CNY'), defaultRate: 190, decimals: 2 }
+  ];
+  function curByCode(c) { for (var i = 0; i < CURRENCIES.length; i++) if (CURRENCIES[i].code === c) return CURRENCIES[i]; return CURRENCIES[0]; }
+  var REFUND_BRACKETS = [
+    { min: 0, max: 15000, rate: 0, range: L('15,000원 미만', 'Under KRW 15,000'), note: L('최소 구매금액 미달(일반 기준 1회 15,000원 이상)', 'Below minimum (KRW 15,000+ per transaction, general rule)') },
+    { min: 15000, max: 50000, rate: 0.055, range: L('15,000 ~ 49,999원', 'KRW 15,000 – 49,999'), note: L('즉시환급 가능', 'Immediate refund eligible') },
+    { min: 50000, max: 100000, rate: 0.060, range: L('50,000 ~ 99,999원', 'KRW 50,000 – 99,999'), note: L('즉시환급 가능', 'Immediate refund eligible') },
+    { min: 100000, max: 200000, rate: 0.063, range: L('100,000 ~ 199,999원', 'KRW 100,000 – 199,999'), note: L('즉시환급 가능', 'Immediate refund eligible') },
+    { min: 200000, max: 500000, rate: 0.064, range: L('200,000 ~ 499,999원', 'KRW 200,000 – 499,999'), note: L('즉시환급 가능', 'Immediate refund eligible') },
+    { min: 500000, max: 1000000, rate: 0.065, range: L('500,000 ~ 999,999원', 'KRW 500,000 – 999,999'), note: L('즉시환급 가능 (1인 누적 500만원 이하)', 'Immediate refund eligible (within KRW 5M per person)') },
+    { min: 1000000, max: Infinity, rate: 0.065, range: L('1,000,000원 이상', 'KRW 1,000,000+'), note: L('즉시환급 불가(1회 100만원 미만) → 공항·시내 사후환급', 'Not eligible for immediate refund (must be under KRW 1M) → airport/downtown refund') }
+  ];
+  function bracketOf(amount) {
+    for (var i = 0; i < REFUND_BRACKETS.length; i++) {
+      if (amount >= REFUND_BRACKETS[i].min && amount < REFUND_BRACKETS[i].max) return REFUND_BRACKETS[i];
+    }
+    return REFUND_BRACKETS[REFUND_BRACKETS.length - 1];
+  }
+
+  /* ---------------- 회화 카드 12종 ---------------- */
+  var PHRASES = [
+    { id: 'p1', cat: L('증상', 'Symptom'), ko: '두통이 있고 열이 나요.', en: 'I have a headache and a fever.', rom: 'du-tong-i it-go yeol-i na-yo' },
+    { id: 'p2', cat: L('증상', 'Symptom'), ko: '배가 아프고 설사를 해요.', en: 'I have a stomach ache and diarrhea.', rom: 'bae-ga a-peu-go seol-sa-reul hae-yo' },
+    { id: 'p3', cat: L('알레르기', 'Allergy'), ko: '저는 페니실린에 알레르기가 있어요.', en: 'I am allergic to penicillin.', rom: 'jeo-neun pe-ni-sil-lin-e al-le-reu-gi-ga it-eo-yo' },
+    { id: 'p4', cat: L('임신·수유', 'Pregnancy'), ko: '임신 중이거나 수유 중이에요.', en: 'I am pregnant or breastfeeding.', rom: 'im-sin jung-i-geo-na su-yu jung-i-e-yo' },
+    { id: 'p5', cat: L('마취', 'Anesthesia'), ko: '마취가 필요하면 꼭 설명해 주세요.', en: 'If anesthesia is needed, please explain it to me.', rom: 'ma-chwi-ga pil-yo-ha-myeon kkok seol-myeong-hae ju-se-yo' },
+    { id: 'p6', cat: L('피부', 'Skin'), ko: '피부가 민감해서 자극이 적은 제품을 원해요.', en: 'My skin is sensitive — I would like a gentle product.', rom: 'pi-bu-ga min-gam-hae-seo ja-geuk-i jeok-eun je-pum-eul won-hae-yo' },
+    { id: 'p7', cat: L('약국', 'Pharmacy'), ko: '이 약은 어떻게 복용하나요?', en: 'How do I take this medicine?', rom: 'i yak-eun eo-tteo-ke bok-yong-ha-na-yo' },
+    { id: 'p8', cat: L('약국', 'Pharmacy'), ko: '부작용이 있으면 어떻게 하나요?', en: 'What should I do if I have side effects?', rom: 'bu-jak-yong-i it-eu-myeon eo-tteo-ke ha-na-yo' },
+    { id: 'p9', cat: L('서류', 'Documents'), ko: '영수증과 영문 진료확인서를 받을 수 있나요?', en: 'Could I get a receipt and an English medical certificate?', rom: 'yeong-su-jeung-gwa yeong-mun jin-ryo-hwak-in-seo-reul bat-eul su it-na-yo' },
+    { id: 'p10', cat: L('통역', 'Interpretation'), ko: '영어 통역이 가능하신가요?', en: 'Is English interpretation available?', rom: 'yeong-eo tong-yeok-i ga-neung-ha-sin-ga-yo' },
+    { id: 'p11', cat: L('비용', 'Cost'), ko: '치료에 얼마나 걸리고 비용은 얼마인가요?', en: 'How long does it take and how much does it cost?', rom: 'chi-ryo-e eol-ma-na geol-li-go bi-yong-eun eol-ma-in-ga-yo' },
+    { id: 'p12', cat: L('예약', 'Appointment'), ko: '예약 없이 오늘 진료받을 수 있나요?', en: 'Can I be seen today without an appointment?', rom: 'ye-yeok eop-si o-neul jin-ryo-bat-eul su it-na-yo' }
+  ];
+
+  /* ---------------- K-쇼핑 : 사이즈 데이터 ---------------- */
+  var SIZE_SETS = {
+    wtop: { label: L('여성 상의', 'Women — Tops'), unit: L('KR 호칭', 'KR size'), note: L('가슴둘레 참고(cm)', 'Bust reference (cm)'), rows: [
+      { kr: '44', fit: 'XS', us: '0–2', eu: '34–36', jp: '5–7', cm: '75–80cm' },
+      { kr: '55', fit: 'S', us: '4–6', eu: '38', jp: '9–11', cm: '80–85cm' },
+      { kr: '66', fit: 'M', us: '8–10', eu: '40–42', jp: '13–15', cm: '85–90cm' },
+      { kr: '77', fit: 'L', us: '12', eu: '44', jp: '17–19', cm: '90–95cm' },
+      { kr: '88', fit: 'XL', us: '14–16', eu: '46–48', jp: '21–23', cm: '95–100cm' }
+    ]},
+    wbottom: { label: L('여성 하의', 'Women — Bottoms'), unit: L('KR 호칭', 'KR size'), note: L('허리둘레 참고', 'Waist reference'), rows: [
+      { kr: '44', fit: 'XS', us: '24–25', eu: '34–36', jp: '5–7', cm: '63–66cm (25–26in)' },
+      { kr: '55', fit: 'S', us: '26–27', eu: '38', jp: '9–11', cm: '67–70cm (26–28in)' },
+      { kr: '66', fit: 'M', us: '28–29', eu: '40–42', jp: '13–15', cm: '71–74cm (28–29in)' },
+      { kr: '77', fit: 'L', us: '30–31', eu: '44', jp: '17–19', cm: '75–79cm (30–31in)' },
+      { kr: '88', fit: 'XL', us: '32–33', eu: '46–48', jp: '21–23', cm: '80–85cm (32–33in)' }
+    ]},
+    mtop: { label: L('남성 상의', 'Men — Tops'), unit: L('KR 호칭', 'KR size'), note: L('가슴둘레 참고', 'Chest reference'), rows: [
+      { kr: '90', fit: 'XS–S', us: '34–36', eu: '44–46', jp: 'S–M', cm: '90–95cm' },
+      { kr: '95', fit: 'S–M', us: '36–38', eu: '46–48', jp: 'M', cm: '95–100cm' },
+      { kr: '100', fit: 'M–L', us: '38–40', eu: '50', jp: 'L', cm: '100–105cm' },
+      { kr: '105', fit: 'L–XL', us: '40–42', eu: '52', jp: 'XL', cm: '105–110cm' },
+      { kr: '110', fit: 'XL–XXL', us: '42–44', eu: '54', jp: 'XXL', cm: '110–115cm' }
+    ]},
+    mbottom: { label: L('남성 하의', 'Men — Bottoms'), unit: L('KR 인치', 'KR waist (in)'), note: L('허리둘레 참고', 'Waist reference'), rows: [
+      { kr: '28', fit: 'S', us: '28', eu: '44', jp: 'S', cm: '71–74cm' },
+      { kr: '30', fit: 'M', us: '30', eu: '46', jp: 'M', cm: '76–79cm' },
+      { kr: '32', fit: 'L', us: '32', eu: '48', jp: 'L', cm: '81–84cm' },
+      { kr: '34', fit: 'XL', us: '34', eu: '50', jp: 'XL', cm: '86–89cm' },
+      { kr: '36', fit: 'XXL', us: '36', eu: '52', jp: 'XXL', cm: '91–95cm' },
+      { kr: '38', fit: '3XL', us: '38', eu: '54', jp: '3XL', cm: '96–100cm' }
+    ]},
+    wshoe: { label: L('여성 신발', 'Women — Shoes'), unit: L('KR 발길이(mm)', 'KR foot length (mm)'), note: L('발길이', 'Foot length'), rows: [
+      { kr: '220', fit: '', us: '5', eu: '35', jp: '22', cm: '22cm' },
+      { kr: '225', fit: '', us: '5.5', eu: '36', jp: '22.5', cm: '22.5cm' },
+      { kr: '230', fit: '', us: '6', eu: '36.5–37', jp: '23', cm: '23cm' },
+      { kr: '235', fit: '', us: '6.5', eu: '37.5', jp: '23.5', cm: '23.5cm' },
+      { kr: '240', fit: '', us: '7', eu: '38', jp: '24', cm: '24cm' },
+      { kr: '245', fit: '', us: '7.5', eu: '38.5–39', jp: '24.5', cm: '24.5cm' },
+      { kr: '250', fit: '', us: '8', eu: '39.5', jp: '25', cm: '25cm' },
+      { kr: '255', fit: '', us: '8.5', eu: '40', jp: '25.5', cm: '25.5cm' },
+      { kr: '260', fit: '', us: '9', eu: '41', jp: '26', cm: '26cm' }
+    ]},
+    mshoe: { label: L('남성 신발', 'Men — Shoes'), unit: L('KR 발길이(mm)', 'KR foot length (mm)'), note: L('발길이', 'Foot length'), rows: [
+      { kr: '240', fit: '', us: '6', eu: '38.5–39', jp: '24', cm: '24cm' },
+      { kr: '245', fit: '', us: '6.5', eu: '39.5', jp: '24.5', cm: '24.5cm' },
+      { kr: '250', fit: '', us: '7', eu: '40', jp: '25', cm: '25cm' },
+      { kr: '255', fit: '', us: '7.5', eu: '41', jp: '25.5', cm: '25.5cm' },
+      { kr: '260', fit: '', us: '8', eu: '41.5', jp: '26', cm: '26cm' },
+      { kr: '265', fit: '', us: '8.5', eu: '42', jp: '26.5', cm: '26.5cm' },
+      { kr: '270', fit: '', us: '9', eu: '42.5–43', jp: '27', cm: '27cm' },
+      { kr: '275', fit: '', us: '9.5', eu: '43.5', jp: '27.5', cm: '27.5cm' },
+      { kr: '280', fit: '', us: '10', eu: '44', jp: '28', cm: '28cm' },
+      { kr: '285', fit: '', us: '10.5', eu: '44.5', jp: '28.5', cm: '28.5cm' },
+      { kr: '290', fit: '', us: '11', eu: '45', jp: '29', cm: '29cm' }
+    ]}
+  };
+  var SIZE_ORDER = ['wtop', 'wbottom', 'mtop', 'mbottom', 'wshoe', 'mshoe'];
+
+  var SHOP_CATS = [
+    { id: 'skincare', ko: '스킨케어', en: 'Skincare', ico: '🧴', items: [
+      L('성분표(INCI)와 사용법을 확인 — 민감피부는 향료·알코올 표기 확인', 'Check the INCI list and directions — sensitive skin: watch for fragrance and alcohol'),
+      L('여행용 소용량(100ml 이하) 우선, 기내 반입 기준 확인', 'Prefer travel sizes (100ml or less) and check carry-on rules'),
+      L('매장별 텍스리펀드(사후면세) 가능 여부 확인', 'Check which stores offer tax refunds (tax-free shops)'),
+      L('한국 한정 기획세트·증정품 구성 확인', 'Check Korea-exclusive sets and gifts with purchase'),
+      L('사용 전 팔 안쪽 패치 테스트, 개봉 후 유통기한 확인', 'Patch test on the inner arm before use; check the expiry after opening'),
+      L('피부 시술 전후에는 자극 성분(레티놀·산) 제품 사용 주의', 'Around skin procedures, pause actives like retinol and acids')
+    ]},
+    { id: 'fashion', ko: '패션/잡화', en: 'Fashion & Accessories', ico: '👗', items: [
+      L('브랜드·제조사별 실측 사이즈표 확인 (사이즈 변환기는 참고용)', 'Check the brand’s actual measurements (the size converter is a reference)'),
+      L('신발은 발볼·발길이(cm) 실측 후 여유분 0.5~1cm', 'Measure foot width and length (cm) and allow 0.5–1cm of room'),
+      L('자국 반입 면세 한도(예: 미국 USD 800 기준, 국가별 상이) 확인', 'Check your home country’s duty-free allowance (e.g., USD 800 for the US; varies by country)'),
+      L('교환·환불 규정과 영수증 보관', 'Check exchange/refund rules and keep receipts'),
+      L('가죽·모피 등 동식물성 제품은 반입 국가 검역 규정 확인', 'Check quarantine rules at home for leather, fur and other animal/plant products')
+    ]},
+    { id: 'kfood', ko: 'K-푸드/과자', en: 'K-Food & Snacks', ico: '🍜', items: [
+      L('액체·젤·페이스트류 100ml 초과 시 위탁수하물', 'Liquids, gels and pastes over 100ml go in checked baggage'),
+      L('육류·가공육(육포 등)은 반입 국가 검역 규정 확인', 'Meat and processed meat (jerky, etc.): check destination import rules'),
+      L('라면·과자 등 부피 큰 제품은 위탁 무게 한도 확인', 'Bulky items like ramen and snacks: check checked-baggage weight limits'),
+      L('김치·장류 등 냄새·누액 주의 제품은 밀봉 포장', 'Kimchi, sauces and strong-smelling items: seal tightly'),
+      L('유통기한과 알레르기 유발 성분 표기 확인', 'Check expiry dates and allergen labels')
+    ]},
+    { id: 'traditional', ko: '전통 기념품', en: 'Traditional Souvenirs', ico: '🏮', items: [
+      L('전통 공예품·한복·부채 등 재질과 반입 제한 여부 확인 (목재·동식물성)', 'Check materials and import limits for crafts, hanbok, fans (wood, animal/plant materials)'),
+      L('인삼·홍삼 제품은 국가별 반입 규정 확인', 'Ginseng and red ginseng: check destination import rules'),
+      L('포장·충격 방지, 파손 시 여행자 보험 확인', 'Pack with shock protection; check travel insurance for breakage'),
+      L('가격표·영수증 받기, 관광지 가격 비교', 'Get a price tag and receipt; compare prices in tourist areas'),
+      L('문화재로 지정된 유물·골동품 구매 주의 (반출 금지)', 'Avoid buying designated cultural properties or antiques (export prohibited)')
+    ]},
+    { id: 'stationery', ko: '문구/소품', en: 'Stationery & Goods', ico: '✒️', items: [
+      L('K-문구·캐릭터 굿즈는 한정판·품절이 잦으니 매장 재고 확인', 'K-stationery and character goods sell out often — check store stock'),
+      L('잉크·화장품류(젤펜 등)는 기내 반입 가능하나 액체류 기준 확인', 'Inks and gels (gel pens, etc.) are allowed in carry-on but follow liquid rules'),
+      L('전자 소품·보조배터리는 기내 반입 규칙 확인', 'Check carry-on rules for electronic goods and power banks'),
+      L('포장 부피로 위탁 수하물 무게 초과 주의', 'Watch checked-baggage weight — packaging adds bulk'),
+      L('환불·교환 규정과 영수증 보관', 'Check refund/exchange rules and keep receipts')
+    ]}
+  ];
+  var FLIGHT_TIPS_CARRY = [
+    L('액체·에어로졸·젤: 1개 용기 100ml 이하, 1인 1L 투명 지퍼백에 담아 꺼내기 쉽게', 'Liquids, aerosols, gels: each container 100ml or less, all in one clear 1L zip bag, easy to remove'),
+    L('보조배터리·리튬배터리는 기내 반입만 가능(위탁 불가), 정격 표기 확인', 'Power banks and lithium batteries: carry-on only (never checked), with capacity markings'),
+    L('면세품 보안봉투(STM)는 목적지 도착 전까지 개봉하지 않기', 'Do not open duty-free tamper-evident bags before arrival')
+  ];
+  var FLIGHT_TIPS_CHECK = [
+    L('100ml 초과 액체·스프레이는 위탁수하물로, 인화성 표시 확인', 'Liquids over 100ml and sprays go in checked baggage; check flammable symbols'),
+    L('가위·칼 등 날카로운 물건은 위탁, 항공사 규정 확인', 'Scissors and knives go in checked bags; check airline rules'),
+    L('육류·가공품(육포 등)은 목적지 국가 반입 규정 확인', 'Meat and processed meat (jerky, etc.): check destination import rules')
+  ];
+  var FLIGHT_CHECKS = [
+    L('액체류 100ml 이하 기준 확인 (기내/위탁 구분)', 'Checked the 100ml liquid rule (carry-on vs checked)'),
+    L('보조배터리 기내 반입 준비 (위탁 금지)', 'Power bank packed for carry-on (never checked)'),
+    L('면세품 보안봉투·영수증 보관', 'Kept duty-free sealed bag and receipts'),
+    L('위탁수하물 무게·개수 항공사 규정 확인', 'Checked the airline’s checked-bag weight and piece limits'),
+    L('반입 금지·검역 품목(육류·씨앗·식물 등) 확인', 'Checked prohibited items and quarantine (meat, seeds, plants, etc.)')
+  ];
+  var REFUND_COMPARE = {
+    immediate: {
+      title: L('⚡ 즉시환급 (매장에서 바로)', '⚡ Immediate refund (at the store)'),
+      lead: L('매장에서 여권을 제시하면 세액을 뺀 가격으로 바로 결제합니다.', 'Show your passport at the store and pay the price with tax already deducted.'),
+      steps: [
+        L('<b>여권 제시</b> — 즉시환급 가능 매장인지 확인 (1회 100만원 미만, 1인 누적 500만원 이하)', '<b>Show your passport</b> — confirm the store offers immediate refund (under KRW 1M per transaction, KRW 5M total per person)'),
+        L('<b>세액 차감 결제</b> — 환급 수수료를 뺀 금액으로 바로 결제', '<b>Pay net of tax</b> — checkout ends up deducting the VAT minus the operator fee'),
+        L('<b>출국</b> — 구매 물품·영수증을 미사용 상태로 소지, 세관 요청 시 제시', '<b>Departure</b> — keep goods unused with receipts; present them if customs asks')
+      ],
+      tags: [L('최소 15,000원 이상', 'Min. KRW 15,000'), L('1회 100만원 미만', 'Under KRW 1M per purchase'), L('1인 누적 500만원 이하', 'Up to KRW 5M per person')]
+    },
+    airport: {
+      title: L('🛫 사후환급 (공항·시내 환급창구)', '🛫 General refund (airport / downtown counters)'),
+      lead: L('세금을 포함해 결제한 뒤, 환급전표를 받아 출국 시 세관 확인 후 돌려받습니다.', 'Pay the tax-inclusive price, get a refund voucher, then claim it after customs check at departure.'),
+      steps: [
+        L('<b>구매·전표 수령</b> — 여권 제시 후 환급전표(영수증) 받기 (1회 15,000원 이상)', '<b>Purchase & voucher</b> — show your passport and get the refund voucher (purchase KRW 15,000+)'),
+        L('<b>세관 반출 확인</b> — 출국 당일 물품·전표를 세관에 제시하거나 무인 반출확인기기 이용', '<b>Customs export check</b> — show goods and voucher to customs at departure or use a self-service kiosk'),
+        L('<b>환급 수령</b> — 환급 창구·키오스크에서 현금·카드·계좌로 수령 (출국 시간 여유 필요)', '<b>Collect the refund</b> — at a refund counter or kiosk (cash, card or account); allow extra time')
+      ],
+      tags: [L('최소 15,000원 이상', 'Min. KRW 15,000'), L('시내 환급 1회 600만원 이하', 'Downtown: up to KRW 6M per purchase'), L('출국 시 세관 확인 필요', 'Customs check at departure')]
+    }
+  };
+
+  /* ---------------- 유틸 ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function pick(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[state.lang] || o.ko || o.en || ''; }
+  function t(k) { var v = STR[k]; return v ? pick(v) : k; }
+  function L2(ko, en) { return state.lang === 'ko' ? ko : en; }
+  function ingLabel(it) { return state.lang === 'ko' ? it.kr : it.en; }
+  function ingName(id) { var it = ingById(id); return it ? ingLabel(it) : id; }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function fmtInt(n) { return Math.round(num(n)).toLocaleString('en-US'); }
+  function fmtKRW(n) { return state.lang === 'ko' ? fmtInt(n) + '원' : 'KRW ' + fmtInt(n); }
+  function fmtCur(v, cur) { return cur.symbol + num(v).toLocaleString('en-US', { minimumFractionDigits: cur.decimals, maximumFractionDigits: cur.decimals }); }
+  function phraseById(id) { for (var i = 0; i < PHRASES.length; i++) if (PHRASES[i].id === id) return PHRASES[i]; return null; }
+  function shopCatById(id) { for (var i = 0; i < SHOP_CATS.length; i++) if (SHOP_CATS[i].id === id) return SHOP_CATS[i]; return SHOP_CATS[0]; }
+  function skinById(id) { for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i]; return SKINS[0]; }
+
+  var CHECK_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+
+  /* ---------------- 상태 저장 ---------------- */
+  function defaultState() {
+    return {
+      v: 1,
+      lang: 'ko',
+      routine: { skin: 'combo', concerns: ['hydrate'], checks: {} },
+      medical: { field: 'derm', checks: {} },
+      tax: { amount: 100000, currency: 'USD', rates: { USD: 1380, JPY: 900, EUR: 1490, CNY: 190 }, budget: { shop: 200000, beauty: 150000, food: 100000 } },
+      shop: { cat: 'wtop', sizeIdx: 1, shopCat: 'skincare', checks: {}, flight: {} }
+    };
+  }
+  var state = defaultState();
+  var ui = { ingQuery: '', ingCat: 'all', activeTab: 'routine', lastFocus: null, bigPhraseId: null };
+  var deferredInstall = null;
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      var d = defaultState();
+      if (o.lang === 'en' || o.lang === 'ko') d.lang = o.lang;
+      if (o.routine && typeof o.routine === 'object') {
+        if (o.routine.skin && skinById(o.routine.skin).id === o.routine.skin) d.routine.skin = o.routine.skin;
+        if (Object.prototype.toString.call(o.routine.concerns) === '[object Array]') d.routine.concerns = o.routine.concerns.filter(function (c) { return CONCERNS.some(function (x) { return x.id === c; }); });
+        if (o.routine.checks && typeof o.routine.checks === 'object') d.routine.checks = o.routine.checks;
+      }
+      if (o.medical && typeof o.medical === 'object') {
+        if (o.medical.field && MED_FIELD_LABELS[o.medical.field]) d.medical.field = o.medical.field;
+        if (o.medical.checks && typeof o.medical.checks === 'object') d.medical.checks = o.medical.checks;
+      }
+      if (o.tax && typeof o.tax === 'object') {
+        if (isFinite(Number(o.tax.amount))) d.tax.amount = Math.max(0, Number(o.tax.amount));
+        if (o.tax.currency && curByCode(o.tax.currency).code === o.tax.currency) d.tax.currency = o.tax.currency;
+        if (o.tax.rates && typeof o.tax.rates === 'object') {
+          Object.keys(d.tax.rates).forEach(function (k) { if (isFinite(Number(o.tax.rates[k])) && Number(o.tax.rates[k]) > 0) d.tax.rates[k] = Number(o.tax.rates[k]); });
+        }
+        if (o.tax.budget && typeof o.tax.budget === 'object') {
+          ['shop', 'beauty', 'food'].forEach(function (k) { if (isFinite(Number(o.tax.budget[k]))) d.tax.budget[k] = Math.max(0, Number(o.tax.budget[k])); });
+        }
+      }
+      if (o.shop && typeof o.shop === 'object') {
+        if (o.shop.cat && SIZE_SETS[o.shop.cat]) d.shop.cat = o.shop.cat;
+        if (isFinite(Number(o.shop.sizeIdx))) d.shop.sizeIdx = Math.max(0, Math.floor(Number(o.shop.sizeIdx)));
+        if (o.shop.shopCat && SHOP_CATS.some(function (c) { return c.id === o.shop.shopCat; })) d.shop.shopCat = o.shop.shopCat;
+        if (o.shop.checks && typeof o.shop.checks === 'object') d.shop.checks = o.shop.checks;
+        if (o.shop.flight && typeof o.shop.flight === 'object') d.shop.flight = o.shop.flight;
+      }
+      state = d;
+    } catch (e) { /* 저장값이 손상되면 기본값 사용 */ }
+  }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------------- 정적 문자열 적용 ---------------- */
+  function applyStatic() {
+    document.documentElement.lang = state.lang === 'en' ? 'en' : 'ko';
+    $$('[data-i18n], [data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html');
+      if (STR[k]) el.innerHTML = pick(STR[k]);
+    });
+    var en = $('#langEn'), ko = $('#langKo');
+    if (en) en.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
+    if (ko) ko.setAttribute('aria-pressed', state.lang === 'ko' ? 'true' : 'false');
+  }
+
+  function setLang(lang) {
+    state.lang = (lang === 'en') ? 'en' : 'ko';
+    save();
+    renderAll();
+  }
+
+  /* ============================================================
+     탭 1 · 루틴 빌더
+     ============================================================ */
+  var FLOW_AM = [L('클렌저', 'Cleanser'), L('토너', 'Toner'), L('세럼', 'Serum'), L('크림', 'Cream'), L('선크림', 'Sunscreen')];
+  var FLOW_PM = [L('클렌저', 'Cleanser'), L('토너/각질', 'Toner/Exfoliate'), L('세럼', 'Serum'), L('크림', 'Cream'), L('마무리', 'Finish')];
+
+  function step(nameKo, nameEn, descKo, descEn, tags) { return { name: L(nameKo, nameEn), desc: L(descKo, descEn), tags: tags || [] }; }
+  function flowHtml(list) {
+    return list.map(function (x) { return '<span class="tag tag-navy">' + esc(pick(x)) + '</span>'; }).join('<span class="sep" aria-hidden="true">→</span>');
+  }
+
+  function buildRoutine() {
+    var sk = state.routine.skin;
+    var isSens = sk === 'sensitive', isDry = sk === 'dry', isOily = sk === 'oily';
+    var cs = state.routine.concerns;
+    function has(c) { return cs.indexOf(c) >= 0; }
+    var am = [], pm = [];
+
+    /* --- 아침 --- */
+    var amCl = {
+      dry: L('약산성·보습 클렌저를 미온수로 부드럽게. 아침에는 물세안만 해도 좋습니다.', 'Gentle low-pH hydrating cleanser with lukewarm water. A water-only rinse is fine in the morning.'),
+      oily: L('약산성 젤/폼 클렌저로 T존 중심 30초 이내 세안.', 'Low-pH gel or foam cleanser, focusing on the T-zone for under 30 seconds.'),
+      combo: L('약산성 클렌저로 세안하고 T존만 가볍게 한 번 더 씻어냅니다.', 'Low-pH cleanser, then cleanse the T-zone once more lightly.'),
+      sensitive: L('무향·무알코올 약산성 클렌저, 손으로 부드럽게 30초 이내.', 'Fragrance-free, alcohol-free low-pH cleanser, gently by hand for under 30 seconds.')
+    };
+    var amClTag = { dry: ['panthenol', 'greentea'], oily: ['greentea', 'niacinamide'], combo: ['greentea', 'panthenol'], sensitive: ['panthenol', 'centella'] };
+    am.push(step('클렌저', 'Cleanser', amCl[sk].ko, amCl[sk].en, amClTag[sk]));
+
+    var amTo = {
+      dry: L('히알루론산 토너를 2~3번 레이어링해 촉촉하게.', 'Layer a hyaluronic acid toner 2–3 times for lasting moisture.'),
+      oily: L('오일프리 수분 진정 토너로 산뜻하게 정돈.', 'Oil-free hydrating and soothing toner for a fresh finish.'),
+      combo: L('수분 토너로 전체 정돈 후 T존은 가볍게 한 번 더.', 'Hydrating toner all over, then a light second pass on the T-zone.'),
+      sensitive: L('향료·알코올 없는 진정 토너(병풀·판테놀)로 부드럽게 두드림.', 'Fragrance- and alcohol-free soothing toner (centella, panthenol), patted in gently.')
+    };
+    var amToTag = { dry: ['ha', 'betaglucan'], oily: ['greentea', 'niacinamide'], combo: ['ha', 'niacinamide'], sensitive: ['centella', 'panthenol'] };
+    am.push(step('토너', 'Toner', amTo[sk].ko, amTo[sk].en, amToTag[sk]));
+
+    var amSD = [], amST = [];
+    function pushUnique(arr, s) { if (arr.indexOf(s) < 0) arr.push(s); }
+    function addTag(arr, ids) { ids.forEach(function (id) { if (arr.indexOf(id) < 0) arr.push(id); }); }
+    if (has('bright')) {
+      pushUnique(amSD, L2('아침에는 비타민C(또는 나이아신아마이드) 세럼으로 항산화·톤 케어.', 'Use a vitamin C (or niacinamide) serum in the morning for antioxidants and tone.'));
+      addTag(amST, ['vitc', 'niacinamide', 'tocopherol']);
+    }
+    if (has('acne') || isOily) {
+      if (isSens) { pushUnique(amSD, L2('병풀·판테놀 진정 세럼으로 붉어짐 완화.', 'Use a centella and panthenol serum to calm redness.')); addTag(amST, ['centella', 'panthenol']); }
+      else { pushUnique(amSD, L2('나이아신아마이드 세럼으로 피지·트러블 진정.', 'Use a niacinamide serum for oil and blemish control.')); addTag(amST, ['niacinamide', 'greentea']); }
+    }
+    if (has('soothe') || isSens) {
+      pushUnique(amSD, L2('병풀·판테놀 진정 세럼으로 자극받은 피부 달래기.', 'Soothe stressed skin with a centella and panthenol serum.'));
+      addTag(amST, ['centella', 'panthenol', 'madecassoside']);
+    }
+    if (has('firm')) {
+      pushUnique(amSD, L2('펩타이드·아데노신 세럼으로 탄력 케어.', 'Use a peptide and adenosine serum for firmness.'));
+      addTag(amST, ['peptide', 'adenosine']);
+    }
+    if (has('hydrate') || amSD.length === 0) {
+      pushUnique(amSD, L2('히알루론산·베타글루칸 수분 세럼으로 수분 충전.', 'Hydrate with a hyaluronic acid and beta-glucan serum.'));
+      addTag(amST, ['ha', 'betaglucan']);
+    }
+    am.push(step('세럼', 'Serum', amSD.join(' '), amSD.join(' '), amST));
+
+    var amCr = {
+      dry: L('세라마이드·시어버터 크림을 넉넉히 발라 장벽을 보호.', 'Apply a rich ceramide and shea butter cream generously to protect the barrier.'),
+      oily: L('가벼운 젤·로션 타입(히알루론산·베타글루칸)으로 산뜻하게.', 'Use a light gel or lotion (hyaluronic acid, beta-glucan) for a fresh finish.'),
+      combo: L('수분 크림을 볼 부위에 넉넉히, T존은 가볍게.', 'Apply a hydrating cream generously on the cheeks and lightly on the T-zone.'),
+      sensitive: L('무향 세라마이드·판테놀 크림으로 장벽 보호.', 'Fragrance-free ceramide and panthenol cream to protect the barrier.')
+    };
+    var amCrTag = { dry: ['ceramide', 'shea'], oily: ['ha', 'betaglucan'], combo: ['ceramide', 'ha'], sensitive: ['ceramide', 'panthenol'] };
+    am.push(step('크림', 'Cream', amCr[sk].ko, amCr[sk].en, amCrTag[sk]));
+
+    if (isSens) {
+      am.push(step('선크림', 'Sunscreen', L('SPF30/PA+++ 이상 무기 자외선 차단제(징크·티타늄)를 2손가락 양으로 아침 마지막 단계에. 야외에 오래 있으면 2~3시간마다 덧바르세요.', 'Finish the morning with a mineral sunscreen (zinc, titanium) SPF30/PA+++ or higher, two-finger amount. Reapply every 2–3 hours outdoors.').ko, L('SPF30/PA+++ 이상 무기 자외선 차단제(징크·티타늄)를 2손가락 양으로 아침 마지막 단계에. 야외에 오래 있으면 2~3시간마다 덧바르세요.', 'Finish the morning with a mineral sunscreen (zinc, titanium) SPF30/PA+++ or higher, two-finger amount. Reapply every 2–3 hours outdoors.').en, ['zinc', 'titanium']));
+    } else {
+      am.push(step('선크림', 'Sunscreen', L('SPF30/PA+++ 이상을 2~3손가락 양으로 아침 마지막 단계에. 야외 활동이 많으면 2~3시간마다 덧바르세요.', 'Apply SPF30/PA+++ or higher (two to three fingers) as the last morning step. Reapply every 2–3 hours outdoors.').ko, L('SPF30/PA+++ 이상을 2~3손가락 양으로 아침 마지막 단계에. 야외 활동이 많으면 2~3시간마다 덧바르세요.', 'Apply SPF30/PA+++ or higher (two to three fingers) as the last morning step. Reapply every 2–3 hours outdoors.').en, ['zinc', 'titanium', 'tocopherol']));
+    }
+
+    /* --- 저녁 --- */
+    pm.push(step('클렌저', 'Cleanser', L('메이크업·선크림이 있으면 1차 클렌징(오일·밤) 후 약산성 클렌저로 2차 세안.', 'If you wore makeup or sunscreen, do a first cleanse (oil or balm) then a second with a low-pH cleanser.').ko, L('메이크업·선크림이 있으면 1차 클렌징(오일·밤) 후 약산성 클렌저로 2차 세안.', 'If you wore makeup or sunscreen, do a first cleanse (oil or balm) then a second with a low-pH cleanser.').en, ['greentea', 'panthenol']));
+
+    var pmToD, pmToT;
+    if (has('acne') && !isSens) {
+      pmToD = L2('BHA 세럼·토너를 주 2~3회 저녁에. 사용한 날은 다른 산·레티놀을 겹치지 않습니다.', 'BHA serum or toner 2–3 nights a week. Do not layer other acids or retinol on those nights.');
+      pmToT = ['bha', 'centella'];
+    } else if (has('bright') && !isSens) {
+      pmToD = L2('AHA(락틱) 토너를 주 1~2회 저녁에. 사용 다음 날은 보습과 자외선 차단을 강화하세요.', 'AHA (lactic) toner 1–2 nights a week. Boost hydration and sunscreen the next day.');
+      pmToT = ['lactic', 'panthenol'];
+    } else if (isSens) {
+      pmToD = L2('각질 케어는 생략하거나 전문가 안내 후 주 1회 이하로. 오늘은 진정 토너로 정돈하세요.', 'Skip exfoliation, or keep it to once a week or less after professional advice. Today, just use a soothing toner.');
+      pmToT = ['centella', 'panthenol'];
+    } else {
+      pmToD = L2('진정·수분 토너로 피부결을 정돈.', 'Refine the skin with a soothing, hydrating toner.');
+      pmToT = ['ha', 'greentea'];
+    }
+    pm.push(step('토너 · 각질 케어', 'Toner · Exfoliation', pmToD, pmToD, pmToT));
+
+    var pmSD = [], pmST = [];
+    if (has('firm')) {
+      if (isSens) {
+        pushUnique(pmSD, L2('바쿠치올 세럼으로 탄력 케어(레티놀 대안).', 'Use a bakuchiol serum for firmness (a retinol alternative).'));
+        addTag(pmST, ['bakuchiol', 'squalane']);
+      } else {
+        pushUnique(pmSD, L2('레티놀로 탄력 케어 — 저녁 소량(콩알 크기)로 주 2~3회부터 시작하고, 자극이 적으면 크림 뒤에 바르세요.', 'Retinol for firmness — start with a pea-size amount 2–3 nights a week and buffer over cream if irritated.'));
+        addTag(pmST, ['retinol', 'ceramide']);
+      }
+    }
+    if (has('bright')) {
+      pushUnique(pmSD, L2('나이아신아마이드(또는 트라넥사믹·알부틴) 세럼으로 톤 케어.', 'Use a niacinamide (or tranexamic acid / arbutin) serum for tone care.'));
+      addTag(pmST, ['niacinamide', 'tranexamic', 'arbutin']);
+    }
+    if (has('acne')) {
+      if (isSens) {
+        pushUnique(pmSD, L2('병풀·판테놀 진정 세럼을 트러블 부위에 부드럽게.', 'Gently apply a centella and panthenol serum to blemish areas.'));
+        addTag(pmST, ['centella', 'panthenol']);
+      } else {
+        pushUnique(pmSD, L2('아젤라익애씨드·티트리 제품을 트러블 부위에 국소 도포.', 'Spot-apply azelaic acid or tea tree products to blemishes.'));
+        addTag(pmST, ['azelaic', 'teatree']);
+      }
+    }
+    if (has('soothe')) {
+      pushUnique(pmSD, L2('병풀·마데카소사이드 세럼으로 진정.', 'Calm the skin with a centella and madecassoside serum.'));
+      addTag(pmST, ['centella', 'madecassoside', 'allantoin']);
+    }
+    if (has('hydrate') || pmSD.length === 0) {
+      pushUnique(pmSD, L2('히알루론산·베타글루칸 세럼으로 수분 충전.', 'Replenish moisture with a hyaluronic acid and beta-glucan serum.'));
+      addTag(pmST, ['ha', 'betaglucan']);
+    }
+    pm.push(step('세럼', 'Serum', pmSD.join(' '), pmSD.join(' '), pmST));
+
+    var pmCr = {
+      dry: L('세라마이드·시어버터·스쿠알란 크림으로 두껍게 마무리.', 'Finish with a rich ceramide, shea butter and squalane cream.'),
+      oily: L('가벼운 수분 크림으로 마무리.', 'Finish with a light hydrating cream.'),
+      combo: L('세라마이드 수분 크림으로 부위별 조절.', 'Use a ceramide hydrating cream, adjusting by zone.'),
+      sensitive: L('무향 세라마이드·판테놀 크림으로 장벽 보호.', 'Fragrance-free ceramide and panthenol cream to protect the barrier.')
+    };
+    var pmCrTag = { dry: ['ceramide', 'shea', 'squalane'], oily: ['ha', 'niacinamide'], combo: ['ceramide', 'ha'], sensitive: ['ceramide', 'panthenol'] };
+    pm.push(step('크림', 'Cream', pmCr[sk].ko, pmCr[sk].en, pmCrTag[sk]));
+
+    var pmFinD, pmFinT;
+    if (isDry) {
+      pmFinD = L2('건조한 부위에 슬리핑팩·페이스 오일을 얇게 덧발라 마무리(선택).', 'Optionally seal dry areas with a thin layer of sleeping pack or face oil.');
+      pmFinT = ['squalane', 'shea'];
+    } else if (has('acne') && !isSens) {
+      pmFinD = L2('트러블 부위에 스팟 케어를 국소 도포(선택).', 'Optionally spot-apply blemish care locally.');
+      pmFinT = ['teatree', 'azelaic'];
+    } else if (has('firm') && !isSens) {
+      pmFinD = L2('레티놀 적응 중에는 각질·따가움이 심하면 하루 쉬어 가세요. 베개·이불을 자주 세탁하면 피부 접촉 자극을 줄입니다.', 'While adapting to retinol, take a night off if flaking or stinging is strong. Wash pillowcases often to reduce contact irritation.');
+      pmFinT = ['ceramide', 'panthenol'];
+    } else {
+      pmFinD = L2('립밤 등으로 마무리하고, 베개·이불을 자주 세탁해 피부 접촉을 줄이세요(선택).', 'Optionally finish with lip balm and wash pillowcases often to reduce contact irritation.');
+      pmFinT = ['panthenol'];
+    }
+    pm.push(step('마무리', 'Finish (optional)', pmFinD, pmFinD, pmFinT));
+
+    /* --- 추천 성분 / 주의 성분 --- */
+    var rec = [];
+    am.concat(pm).forEach(function (s) { s.tags.forEach(function (id) { if (rec.indexOf(id) < 0 && ingById(id)) rec.push(id); }); });
+
+    var cautions = [];
+    if (isSens) cautions = ['fragrance', 'alcohol', 'retinol', 'aha', 'teatree'];
+    else if (isDry) cautions = ['alcohol', 'fragrance', 'aha'];
+    else if (isOily) cautions = ['shea', 'fragrance'];
+    else cautions = ['fragrance'];
+
+    return { am: am, pm: pm, rec: rec, cautions: cautions };
+  }
+
+  function stepListHtml(list) {
+    return list.map(function (s, i) {
+      var tags = s.tags.map(function (id) {
+        var it = ingById(id);
+        return it ? '<span class="tag ' + (CAT_TAG[it.cat] || 'tag-navy') + '">' + esc(ingLabel(it)) + '</span>' : '';
+      }).join('');
+      return '<li class="step"><span class="step-num">' + (i + 1) + '</span><div class="step-body"><div class="step-title">' + esc(pick(s.name)) + '</div><div class="step-desc">' + esc(pick(s.desc)) + '</div>' + (tags ? '<div class="step-tags">' + tags + '</div>' : '') + '</div></li>';
+    }).join('');
+  }
+
+  function renderRoutine() {
+    var host = $('#routineBody');
+    if (!host) return;
+    state.lang; /* lang in use below */
+    var r = buildRoutine();
+    var skinHtml = SKINS.map(function (s) {
+      var on = state.routine.skin === s.id;
+      return '<button type="button" class="pick" data-skin="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span aria-hidden="true">' + s.ico + '</span><span>' + esc(state.lang === 'ko' ? s.ko : s.en) + '<small>' + esc(pick(s.desc)) + '</small></span></button>';
+    }).join('');
+    var conHtml = CONCERNS.map(function (c) {
+      var on = state.routine.concerns.indexOf(c.id) >= 0;
+      return '<button type="button" class="pick" data-concern="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span aria-hidden="true">' + c.ico + '</span><span>' + esc(state.lang === 'ko' ? c.ko : c.en) + '</span></button>';
+    }).join('');
+    var recHtml = r.rec.map(function (id) {
+      var it = ingById(id);
+      return '<span class="tag ' + (CAT_TAG[it.cat] || 'tag-navy') + '" style="font-size:12px;padding:6px 11px">' + esc(ingLabel(it)) + '</span>';
+    }).join('');
+    var cautHtml = r.cautions.map(function (id) {
+      var it = ingById(id);
+      if (!it) return '';
+      return '<div class="ing-caution" style="margin-top:8px"><b>' + esc(ingLabel(it)) + '</b> — ' + esc(pick(it.caution)) + '</div>';
+    }).join('');
+
+    var done = 0;
+    ROUTINE_CHECKS.forEach(function (_, i) { if (state.routine.checks['r' + i]) done++; });
+    var pct = Math.round(done / ROUTINE_CHECKS.length * 100);
+    var checksHtml = ROUTINE_CHECKS.map(function (txt, i) {
+      var on = !!state.routine.checks['r' + i];
+      return '<li><label class="check-item"><input type="checkbox" data-routine-check="' + i + '"' + (on ? ' checked' : '') + '><span class="check-box">' + CHECK_SVG + '</span><span class="check-text">' + esc(pick(txt)) + '</span></label></li>';
+    }).join('');
+
+    host.innerHTML =
+      '<div class="card">' +
+        '<h3>① ' + L2('내 피부 타입', 'My skin type') + '</h3>' +
+        '<div class="chip-grid">' + skinHtml + '</div>' +
+        '<div class="chip-label">② ' + L2('피부 고민 (여러 개 선택 가능)', 'Skin concerns (pick one or more)') + '</div>' +
+        '<div class="chip-grid">' + conHtml + '</div>' +
+        '<p class="hint" style="margin-top:12px">' + L2('선택 내용과 체크리스트는 이 기기(localStorage · kglowmed.v1)에 자동 저장됩니다. 일반적인 화장품 사용 안내이며, 피부 질환이 의심되면 피부과 전문의와 상담하세요.', 'Your choices and checklist are saved on this device (localStorage · kglowmed.v1). General cosmetic guidance only — see a dermatologist if you suspect a skin condition.') + '</p>' +
+      '</div>' +
+      '<div class="grid-2" style="margin-top:16px">' +
+        '<div class="card"><h3>☀️ ' + L2('아침 루틴', 'Morning routine') + '</h3><div class="flow">' + flowHtml(FLOW_AM) + '</div><ol class="step-list">' + stepListHtml(r.am) + '</ol></div>' +
+        '<div class="card"><h3>🌙 ' + L2('저녁 루틴', 'Evening routine') + '</h3><div class="flow">' + flowHtml(FLOW_PM) + '</div><ol class="step-list">' + stepListHtml(r.pm) + '</ol></div>' +
+      '</div>' +
+      '<div class="grid-2" style="margin-top:16px">' +
+        '<div class="card"><h3>✨ ' + L2('추천 성분', 'Recommended ingredients') + '</h3><div class="step-tags" style="gap:6px">' + recHtml + '</div><p class="card-sub">' + L2('위 루틴 단계에서 쓰기 좋은 성분입니다. 제품 구매 전 성분표와 농도를 확인하고, 새 제품은 한 번에 하나씩 추가해 보세요.', 'Ingredients that suit the steps above. Check labels and concentrations, and add one new product at a time.') + '</p></div>' +
+        '<div class="card"><h3>⚠️ ' + L2('주의 성분', 'Ingredients to watch') + '</h3>' + cautHtml + '<p class="card-sub">' + L2('같은 날 레티놀과 AHA/BHA를 겹치지 말고, 시술 직후에는 자극 성분을 잠시 멈추세요.', 'Do not layer retinol with AHA/BHA the same night, and pause actives right after in-clinic procedures.') + '</p></div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:16px">' +
+        '<h3>✅ ' + L2('오늘의 루틴 체크리스트', 'Today’s routine checklist') + ' <span class="tag tag-mint">localStorage · kglowmed.v1</span></h3>' +
+        '<div class="progress-row"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div><span class="progress-num">' + done + ' / ' + ROUTINE_CHECKS.length + ' (' + pct + '%)</span></div>' +
+        '<ul class="check-list">' + checksHtml + '</ul>' +
+      '</div>';
+
+    $$('[data-skin]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () { state.routine.skin = this.getAttribute('data-skin'); save(); renderRoutine(); });
+    });
+    $$('[data-concern]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var c = this.getAttribute('data-concern');
+        var arr = state.routine.concerns;
+        var i = arr.indexOf(c);
+        if (i >= 0) arr.splice(i, 1); else arr.push(c);
+        save(); renderRoutine();
+      });
+    });
+    $$('[data-routine-check]', host).forEach(function (cb) {
+      cb.addEventListener('change', function () { state.routine.checks['r' + this.getAttribute('data-routine-check')] = this.checked; save(); renderRoutine(); });
+    });
+  }
+
+  /* ============================================================
+     탭 2 · 성분 사전
+     ============================================================ */
+  function ingMatches(it) {
+    if (ui.ingCat !== 'all' && it.cat !== ui.ingCat) return false;
+    var q = ui.ingQuery.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (it.kr + ' ' + it.en + ' ' + it.inci + ' ' + pick(it.summary)).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
+  function ingCardHtml(it) {
+    var cat = catById(it.cat);
+    var goodNames = it.good.map(ingName).filter(Boolean);
+    var avoidNames = it.avoid.map(ingName).filter(Boolean);
+    var second = state.lang === 'ko' ? it.en : it.kr;
+    return '<article class="ing-card" data-ing="' + it.id + '">' +
+      '<div class="ing-top"><div><div class="ing-name">' + esc(ingLabel(it)) + '</div><div class="ing-en">' + esc(second) + '</div><div class="ing-inci">INCI · ' + esc(it.inci) + '</div></div><span class="tag ' + (CAT_TAG[it.cat] || 'tag-navy') + '">' + esc(pick(cat)) + '</span></div>' +
+      '<p class="ing-summary">' + esc(pick(it.summary)) + '</p>' +
+      '<div class="ing-caution"><b>' + L2('주의', 'Caution') + '</b> · ' + esc(pick(it.caution)) + '</div>' +
+      (goodNames.length ? '<div class="ing-pairs"><div class="ing-pair"><b>✔ ' + L2('함께 좋아요', 'Pairs well') + ':</b> ' + esc(goodNames.join(', ')) + '</div></div>' : '') +
+      (avoidNames.length ? '<div class="ing-pairs"><div class="ing-pair warn"><b>✖ ' + L2('주의 조합', 'Use with care') + ':</b> ' + esc(avoidNames.join(', ')) + '</div></div>' : '') +
+      '</article>';
+  }
+
+  function ingGridHtml() {
+    var list = INGREDIENTS.filter(ingMatches);
+    var grid = list.length ? '<div class="ing-grid">' + list.map(ingCardHtml).join('') + '</div>'
+      : '<div class="empty-state">' + L2('검색 결과가 없습니다. 다른 성분명(한글·영문·INCI)으로 검색해 보세요.', 'No matches. Try another ingredient name (Korean, English or INCI).') + '</div>';
+    return { count: '<b>' + L2(INGREDIENTS.length + '개 중 ' + list.length + '개', list.length + ' of ' + INGREDIENTS.length) + '</b>', grid: grid };
+  }
+
+  function renderIngredients() {
+    var host = $('#ingredientsBody');
+    if (!host) return;
+    var chips = CATS.map(function (c) {
+      return '<button type="button" class="fchip" data-ing-cat="' + c.id + '" aria-pressed="' + (ui.ingCat === c.id ? 'true' : 'false') + '">' + esc(pick(c)) + '</button>';
+    }).join('');
+    host.innerHTML =
+      '<div class="card">' +
+        '<h3>🔎 ' + L2('성분 검색 · 카테고리 필터', 'Search & category filter') + '</h3>' +
+        '<div class="search-row">' +
+          '<div class="search-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="input" id="ingSearch" type="search" autocomplete="off" placeholder="' + esc(L2('성분명 검색 (예: 나이아신아마이드 · niacinamide · Centella)', 'Search (e.g., niacinamide · centella · 병풀)')) + '" value="' + esc(ui.ingQuery) + '" aria-label="' + esc(L2('성분 검색', 'Search ingredients')) + '"></div>' +
+        '</div>' +
+        '<div class="filter-chips" role="group" aria-label="' + esc(L2('성분 카테고리', 'Ingredient category')) + '">' + chips + '</div>' +
+        '<div class="hint" id="ingCount" style="margin-top:12px"></div>' +
+        '<div id="ingGrid"></div>' +
+      '</div>' +
+      '<div class="grid-3" style="margin-top:16px">' +
+        '<div class="card"><h3>🤝 ' + L2('함께 쓰면 좋은 조합', 'Good pairings') + '</h3><ul class="tip-list">' + GOOD_COMBOS.map(function (c) { return '<li><i aria-hidden="true">✓</i><span><b>' + esc(pick(c.title)) + '</b><br>' + esc(pick(c.desc)) + '</span></li>'; }).join('') + '</ul></div>' +
+        '<div class="card"><h3>🚫 ' + L2('같이 쓰면 주의할 조합', 'Pairings to avoid') + '</h3><ul class="tip-list">' + AVOID_COMBOS.map(function (c) { return '<li><i aria-hidden="true">!</i><span><b>' + esc(pick(c.title)) + '</b><br>' + esc(pick(c.desc)) + '</span></li>'; }).join('') + '</ul></div>' +
+        '<div class="card"><h3>🧭 ' + L2('바르는 순서 · 초보자 팁', 'Order & beginner tips') + '</h3><ul class="tip-list">' + ORDER_TIPS.map(function (c, i) { return '<li><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(pick(c)) + '</span></li>'; }).join('') + '</ul></div>' +
+      '</div>' +
+      '<div class="card-gold" style="margin-top:16px"><p class="hint" style="color:#6B5730">' + L2('성분 정보는 일반적인 화장품 참고 자료이며 의학적 진단·치료가 아닙니다. 피부 질환·임신·수유·복용 약이 있다면 의사·약사·피부과 전문의와 상담하세요. 제품별 농도·제형·전성분에 따라 효과와 자극이 달라질 수 있습니다.', 'Ingredient information is general cosmetic reference, not medical diagnosis or treatment. For skin conditions, pregnancy, breastfeeding or medications, consult a doctor, pharmacist or dermatologist. Effects and irritation vary by concentration, formula and full ingredient list.') + '</p></div>';
+
+    function paintGrid() {
+      var r = ingGridHtml();
+      var c = $('#ingCount', host), g = $('#ingGrid', host);
+      if (c) c.innerHTML = r.count;
+      if (g) g.innerHTML = r.grid;
+    }
+    paintGrid();
+
+    var search = $('#ingSearch', host);
+    if (search) search.addEventListener('input', function () { ui.ingQuery = this.value || ''; paintGrid(); });
+    $$('[data-ing-cat]', host).forEach(function (b) {
+      b.addEventListener('click', function () { ui.ingCat = this.getAttribute('data-ing-cat'); renderIngredients(); var s = $('#ingSearch'); if (s) s.focus(); });
+    });
+  }
+
+  /* ============================================================
+     탭 3 · 의료관광 안전 체크리스트
+     ============================================================ */
+  function medItems(field) { return MED_COMMON.concat(MED_SPECIFIC[field] || []); }
+
+  function renderMedical() {
+    var host = $('#medicalBody');
+    if (!host) return;
+    var field = state.medical.field;
+    if (!MED_FIELD_LABELS[field]) field = 'derm';
+    var items = medItems(field);
+    var checks = state.medical.checks[field] || {};
+    var done = 0;
+    items.forEach(function (_, i) { if (checks[i]) done++; });
+    var pct = Math.round(done / items.length * 100);
+
+    var seg = MED_FIELDS.map(function (f) {
+      var on = f.id === field;
+      return '<button type="button" role="tab" data-med-field="' + f.id + '" aria-selected="' + (on ? 'true' : 'false') + '">' + f.ico + ' ' + esc(state.lang === 'ko' ? f.ko : f.en) + '</button>';
+    }).join('');
+
+    var listHtml = items.map(function (txt, i) {
+      var on = !!checks[i];
+      return '<li><label class="check-item"><input type="checkbox" data-med-idx="' + i + '"' + (on ? ' checked' : '') + '><span class="check-box">' + CHECK_SVG + '</span><span class="check-text">' + esc(pick(txt)) + '</span></label></li>';
+    }).join('');
+
+    var emHtml = EMERGENCY.map(function (e) {
+      return '<div class="emergency"><b>' + esc(e.num) + '<em>' + esc(pick(e.label)) + '</em></b><span>' + esc(pick(e.desc)) + '</span></div>';
+    }).join('');
+
+    host.innerHTML =
+      '<div class="card">' +
+        '<h3>🏥 ' + L2('진료 분야 선택', 'Choose a field') + '</h3>' +
+        '<div class="seg" role="tablist" aria-label="' + esc(L2('진료 분야', 'Medical field')) + '">' + seg + '</div>' +
+        '<div class="progress-row"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div><span class="progress-num">' + done + ' / ' + items.length + ' (' + pct + '%)</span><button type="button" class="btn btn-sm btn-outline" id="medReset">' + L2('초기화', 'Reset') + '</button></div>' +
+        '<ul class="check-list">' + listHtml + '</ul>' +
+        '<p class="hint" style="margin-top:12px">' + L2('체크 상태는 이 기기(localStorage · kglowmed.v1)에 분야별로 저장됩니다. 항목은 일반적인 확인 권장 사항이며, 실제 진료 내용은 의료진에게 문의하세요.', 'Checks are saved per field on this device (localStorage · kglowmed.v1). These are general recommended checks — ask your clinic about actual care.') + '</p>' +
+      '</div>' +
+      '<div class="card" style="margin-top:16px">' +
+        '<h3>🚨 ' + L2('긴급 연락처 (한국)', 'Emergency contacts (Korea)') + '</h3>' +
+        '<div class="emergency-grid">' + emHtml + '</div>' +
+      '</div>' +
+      '<div class="card-gold" style="margin-top:16px">' +
+        '<h3>📌 ' + L2('꼭 기억하세요', 'Please remember') + '</h3>' +
+        '<p style="font-size:13.5px;line-height:1.7;color:#5B4A2B">' + L2('이 체크리스트는 정보 제공용이며 의료 진단·치료를 대체하지 않습니다. 방문 전 보건복지부·한국보건산업진흥원의 공식 경로에서 <b>외국인환자 유치 의료기관 등록 여부</b>를 확인하고, 전문의와 직접 상담하세요. 비용·통역·보상 규정은 반드시 서면으로 받으세요.', 'This checklist is for information only and cannot replace diagnosis or treatment. Before visiting, confirm via official Ministry of Health and Welfare / Korea Health Industry Development Institute channels that the clinic is <b>registered as a foreign-patient-attracting institution</b>, and consult the specialist directly. Get costs, interpretation and compensation terms in writing.') + '</p>' +
+        '<p style="margin-top:10px"><a class="btn btn-sm btn-outline" href="https://www.medicalkorea.or.kr" target="_blank" rel="noopener noreferrer">' + L2('공식 포털에서 확인하기 (Medical Korea) ↗', 'Check on the official portal (Medical Korea) ↗') + '</a></p>' +
+      '</div>';
+
+    $$('[data-med-field]', host).forEach(function (b) {
+      b.addEventListener('click', function () { state.medical.field = this.getAttribute('data-med-field'); save(); renderMedical(); });
+    });
+    $$('[data-med-idx]', host).forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var f = state.medical.field;
+        if (!state.medical.checks[f]) state.medical.checks[f] = {};
+        if (this.checked) state.medical.checks[f][this.getAttribute('data-med-idx')] = true;
+        else delete state.medical.checks[f][this.getAttribute('data-med-idx')];
+        save(); renderMedical();
+      });
+    });
+    var reset = $('#medReset', host);
+    if (reset) reset.addEventListener('click', function () { state.medical.checks[state.medical.field] = {}; save(); renderMedical(); });
+  }
+
+  /* ============================================================
+     탭 4 · 텍스리펀드·예산 계산기
+     ============================================================ */
+  function toCurrency(krw, cur, rate) {
+    if (!rate || rate <= 0) return 0;
+    return krw * cur.unit / rate;
+  }
+  function computeTax() {
+    var amount = Math.max(0, num(state.tax.amount));
+    var cur = curByCode(state.tax.currency);
+    var rate = num(state.tax.rates[cur.code]) || cur.defaultRate;
+    var b = bracketOf(amount);
+    var vat = amount * 10 / 110;
+    var refund = Math.round(amount * b.rate / 10) * 10;
+    if (amount < 15000) refund = 0;
+    var net = amount - refund;
+    var budget = state.tax.budget;
+    var budgetTotal = Math.max(0, num(budget.shop)) + Math.max(0, num(budget.beauty)) + Math.max(0, num(budget.food));
+    return {
+      amount: amount, cur: cur, rate: rate, b: b, vat: vat, refund: refund, net: net, budgetTotal: budgetTotal,
+      purchaseCur: toCurrency(amount, cur, rate), refundCur: toCurrency(refund, cur, rate),
+      netCur: toCurrency(net, cur, rate), budgetCur: toCurrency(budgetTotal, cur, rate),
+      budgetNet: Math.max(0, budgetTotal - refund)
+    };
+  }
+
+  function taxStatusText(c) {
+    if (c.amount <= 0) return { txt: L2('구매 금액을 입력하세요.', 'Enter a purchase amount.'), cls: 'tag-navy' };
+    if (c.amount < 15000) return { txt: L2('최소 구매금액(일반 기준 15,000원) 미만 — 환급 대상 아님', 'Below the KRW 15,000 minimum (general rule) — no refund'), cls: 'tag-red' };
+    if (c.amount < 1000000) return { txt: L2('즉시환급 가능 금액대 (일반 기준 1회 100만원 미만)', 'Immediate refund eligible range (under KRW 1M per purchase, general rule)'), cls: 'tag-mint' };
+    return { txt: L2('즉시환급 불가 금액대 — 공항·시내 사후환급 대상 (일반 기준)', 'Above immediate refund limit — use airport/downtown general refund (general rule)'), cls: 'tag-gold' };
+  }
+
+  function buildCopyText() {
+    var c = computeTax();
+    var lines = [];
+    if (state.lang === 'ko') {
+      lines.push('[K-Glow Med & Shop] 텍스리펀드·예산 요약 (참고용)');
+      lines.push('구매 금액: ' + fmtKRW(c.amount) + ' (' + fmtCur(c.purchaseCur, c.cur) + ')');
+      lines.push('포함 부가세 추정(10% 포함 기준): ' + fmtKRW(c.vat));
+      lines.push('예상 환급 참고액: ' + fmtKRW(c.refund) + ' (' + fmtCur(c.refundCur, c.cur) + ')');
+      lines.push('실질 지출 예상: ' + fmtKRW(c.net) + ' (' + fmtCur(c.netCur, c.cur) + ')');
+      lines.push('예산 합계: ' + fmtKRW(c.budgetTotal) + ' / 환급 반영 실질 지출: ' + fmtKRW(c.budgetNet));
+      lines.push('기준 환율: ' + c.cur.perLabel.ko + ' = ' + fmtInt(c.rate) + '원 (수동 참고 환율, 실시간 아님)');
+      lines.push('환급 체크리스트: ① 여권 지참 ② 영수증·환급전표 보관 ③ 구매 물품 미사용 유지 ④ 출국 시 세관 반출 확인 ⑤ 환급 창구·키오스크에서 수령');
+      lines.push('※ 참고용 추정치입니다. 실제 환급액은 매장·환급대행사 수수료·정책에 따라 달라집니다.');
+    } else {
+      lines.push('[K-Glow Med & Shop] Tax refund & budget summary (reference)');
+      lines.push('Purchase: KRW ' + fmtInt(c.amount) + ' (' + fmtCur(c.purchaseCur, c.cur) + ')');
+      lines.push('VAT included (10% estimate): KRW ' + fmtInt(c.vat));
+      lines.push('Estimated refund (reference): KRW ' + fmtInt(c.refund) + ' (' + fmtCur(c.refundCur, c.cur) + ')');
+      lines.push('Estimated net cost: KRW ' + fmtInt(c.net) + ' (' + fmtCur(c.netCur, c.cur) + ')');
+      lines.push('Budget total: KRW ' + fmtInt(c.budgetTotal) + ' / Net after refund: KRW ' + fmtInt(c.budgetNet));
+      lines.push('Rate: ' + c.cur.perLabel.en + ' = KRW ' + fmtInt(c.rate) + ' (manual reference rate, not live)');
+      lines.push('Refund checklist: 1) Passport 2) Keep receipts/vouchers 3) Keep goods unused 4) Customs export check 5) Collect at refund counter/kiosk');
+      lines.push('Note: Reference estimate only. Actual refunds vary by store, operator fees and policy.');
+    }
+    return lines.join('\n');
+  }
+
+  function updateTaxResults() {
+    var c = computeTax();
+    var st = taxStatusText(c);
+
+    var result = $('#taxResult');
+    if (result) {
+      var bigRefund = c.amount < 15000 ? fmtKRW(0) : (state.lang === 'ko' ? '약 ' + fmtKRW(c.refund) : 'approx. ' + fmtKRW(c.refund));
+      result.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px"><span class="field-label" style="margin:0">' + L2('예상 환급 참고액', 'Estimated refund (reference)') + '</span><span class="tag ' + st.cls + '">' + esc(st.txt) + '</span></div>' +
+        '<div class="result-big">' + esc(bigRefund) + '<small>≈ ' + esc(fmtCur(c.refundCur, c.cur)) + '</small></div>' +
+        '<div class="kv-grid">' +
+          '<div class="kv"><span>' + L2('포함 부가세 추정', 'VAT included (est.)') + '</span><b>' + esc(fmtKRW(c.vat)) + '</b><em>' + L2('구매가의 10/110', '10/110 of purchase') + '</em></div>' +
+          '<div class="kv"><span>' + L2('실질 지출 예상', 'Estimated net cost') + '</span><b>' + esc(fmtKRW(c.net)) + '</b><em>' + esc(fmtCur(c.netCur, c.cur)) + '</em></div>' +
+          '<div class="kv"><span>' + L2('구매 금액 환산', 'Purchase in currency') + '</span><b>' + esc(fmtCur(c.purchaseCur, c.cur)) + '</b><em>' + esc(c.cur.perLabel[state.lang] + ' = ' + fmtInt(c.rate) + (state.lang === 'ko' ? '원' : ' KRW')) + '</em></div>' +
+          '<div class="kv"><span>' + L2('참고 환급률', 'Reference refund rate') + '</span><b>' + (c.b.rate * 100).toFixed(1) + '%</b><em>' + esc(pick(c.b.range)) + '</em></div>' +
+        '</div>' +
+        '<p class="card-sub">' + L2('실시간 환율이 아닌 참고용 기준 환율입니다. 실제 환급액은 매장·환급대행사 수수료·정책별로 상이합니다.', 'Manual reference rate, not live. Actual refunds vary by store, refund operator fees and policy.') + '</p>';
+    }
+
+    var table = $('#taxTable');
+    if (table) {
+      var curIdx = REFUND_BRACKETS.indexOf(c.b);
+      var rows = REFUND_BRACKETS.map(function (b, i) {
+        return '<tr' + (i === curIdx ? ' class="is-current"' : '') + '><td>' + esc(pick(b.range)) + '</td><td class="num">' + (b.rate ? '약 ' + (b.rate * 100).toFixed(1) + '%' : '0%') + '</td><td>' + esc(pick(b.note)) + '</td></tr>';
+      }).join('');
+      table.innerHTML = '<table class="tbl"><thead><tr><th>' + L2('구매 금액 구간 (KRW)', 'Purchase bracket (KRW)') + '</th><th class="num">' + L2('참고 환급률', 'Ref. refund rate') + '</th><th>' + L2('비고 (일반 기준)', 'Notes (general rule)') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+
+    var budget = $('#budgetResult');
+    if (budget) {
+      budget.innerHTML =
+        '<div class="kv"><span>' + L2('총 예산', 'Total budget') + '</span><b>' + esc(fmtKRW(c.budgetTotal)) + '</b><em>' + esc(fmtCur(c.budgetCur, c.cur)) + '</em></div>' +
+        '<div class="kv"><span>' + L2('예상 환급 반영 실질 지출', 'Net after estimated refund') + '</span><b>' + esc(fmtKRW(c.budgetNet)) + '</b><em>' + esc(L2('총 예산 − 예상 환급 ' + fmtKRW(c.refund), 'Total − est. refund ' + fmtKRW(c.refund))) + '</em></div>';
+    }
+
+    var copy = $('#copyText');
+    if (copy) copy.value = buildCopyText();
+  }
+
+  function copySummary() {
+    var ta = $('#copyText');
+    var status = $('#copyStatus');
+    if (!ta) return;
+    try { ta.focus(); ta.select(); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (status) status.textContent = ok ? t('copiedMsg') : t('copyFallback');
+    if (!ok) { try { ta.select(); } catch (e) {} }
+  }
+
+  function renderTax() {
+    var host = $('#taxBody');
+    if (!host) return;
+    var cur = curByCode(state.tax.currency);
+    var rate = state.tax.rates[cur.code] || cur.defaultRate;
+    var curOpts = CURRENCIES.map(function (c) {
+      return '<option value="' + c.code + '"' + (c.code === cur.code ? ' selected' : '') + '>' + c.code + ' (' + c.symbol + ')</option>';
+    }).join('');
+    var rateLabel = L2('기준 환율 (' + cur.perLabel.ko + ' → KRW)', 'Reference rate (' + cur.perLabel.en + ' → KRW)');
+
+    host.innerHTML =
+      '<div class="card">' +
+        '<h3>🧾 ' + L2('구매 금액 · 통화 환산', 'Purchase amount & currency') + '</h3>' +
+        '<div class="field-row">' +
+          '<div class="field"><label class="field-label" for="taxAmount">' + L2('구매 금액 (KRW)', 'Purchase amount (KRW)') + '</label><input class="input" id="taxAmount" type="number" inputmode="numeric" min="0" step="1000" value="' + Math.round(num(state.tax.amount)) + '"></div>' +
+          '<div class="field"><label class="field-label" for="taxCur">' + L2('통화', 'Currency') + '</label><select class="select" id="taxCur">' + curOpts + '</select></div>' +
+          '<div class="field"><label class="field-label" for="taxRate" id="taxRateLabel">' + esc(rateLabel) + '</label><input class="input" id="taxRate" type="number" inputmode="decimal" min="1" step="1" value="' + num(rate) + '"></div>' +
+        '</div>' +
+        '<p class="hint" style="margin-top:8px">' + L2('실시간 환율이 아닌 참고용 기본값(USD 1,380 / JPY 100 900 / EUR 1,490 / CNY 1 190)이며 직접 수정해 계산할 수 있습니다.', 'Defaults are manual reference values, not live rates (USD 1,380 / JPY 100 900 / EUR 1,490 / CNY 1 190) — edit them to calculate your own.') + '</p>' +
+        '<div class="result-hero" id="taxResult" style="margin-top:14px"></div>' +
+        '<div class="table-wrap" id="taxTable" style="margin-top:14px"></div>' +
+        '<p class="tbl-caption">' + L2('부가세 10% 포함 가격 기준의 구간별 일반 참고 환급률입니다(부가세의 약 65~70% 수준 가정). 최소 구매금액·즉시환급 한도는 일반 기준이며 실제 적용 가능 여부·한도·수수료는 매장·환급대행사·정책에 따라 달라집니다.', 'Reference refund rates by bracket for tax-inclusive prices (assuming about 65–70% of the 10% VAT). Minimum purchase and immediate-refund limits are general rules; actual eligibility, limits and fees vary by store, operator and policy.') + '</p>' +
+        '<div class="copy-area">' +
+          '<button type="button" class="btn btn-navy" id="copyBtn">' + esc(pick(STR.copyBtn)) + '</button>' +
+          '<div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>' +
+          '<div class="copy-box"><div class="hint" style="margin-bottom:6px">' + L2('아래 상자에서 직접 선택해 복사할 수도 있습니다.', 'You can also select and copy directly from the box below.') + '</div><textarea id="copyText" readonly aria-label="' + esc(L2('결과 요약 텍스트', 'Summary text')) + '"></textarea></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:16px">' +
+        '<h3>💼 ' + L2('여행 예산 계산', 'Travel budget') + '</h3>' +
+        '<div class="field-row">' +
+          '<div class="field"><label class="field-label" for="budShop">' + L2('쇼핑 예산 (KRW)', 'Shopping (KRW)') + '</label><input class="input" id="budShop" type="number" inputmode="numeric" min="0" step="10000" value="' + Math.round(num(state.tax.budget.shop)) + '"></div>' +
+          '<div class="field"><label class="field-label" for="budBeauty">' + L2('뷰티·의료 예산 (KRW)', 'Beauty & medical (KRW)') + '</label><input class="input" id="budBeauty" type="number" inputmode="numeric" min="0" step="10000" value="' + Math.round(num(state.tax.budget.beauty)) + '"></div>' +
+          '<div class="field"><label class="field-label" for="budFood">' + L2('식비·교통 예산 (KRW)', 'Food & transport (KRW)') + '</label><input class="input" id="budFood" type="number" inputmode="numeric" min="0" step="10000" value="' + Math.round(num(state.tax.budget.food)) + '"></div>' +
+        '</div>' +
+        '<div class="kv-grid" id="budgetResult"></div>' +
+        '<p class="hint" style="margin-top:10px">' + L2('예산 합계와 위 구매 금액 기준 예상 환급을 반영한 참고 금액입니다. 실제 환급 수령 시점·수단에 따라 현금 흐름은 달라질 수 있습니다.', 'Reference figures: budget total and the total net of the estimated refund for the purchase above. Cash flow may differ depending on when and how the refund is paid.') + '</p>' +
+      '</div>';
+
+    $('#taxAmount').addEventListener('input', function () {
+      state.tax.amount = Math.max(0, num(this.value)); save(); updateTaxResults();
+    });
+    $('#taxCur').addEventListener('change', function () { state.tax.currency = this.value; save(); renderTax(); });
+    $('#taxRate').addEventListener('input', function () {
+      var v = num(this.value);
+      if (v > 0) { state.tax.rates[state.tax.currency] = v; save(); updateTaxResults(); }
+    });
+    $('#budShop').addEventListener('input', function () { state.tax.budget.shop = Math.max(0, num(this.value)); save(); updateTaxResults(); });
+    $('#budBeauty').addEventListener('input', function () { state.tax.budget.beauty = Math.max(0, num(this.value)); save(); updateTaxResults(); });
+    $('#budFood').addEventListener('input', function () { state.tax.budget.food = Math.max(0, num(this.value)); save(); updateTaxResults(); });
+    $('#copyBtn').addEventListener('click', copySummary);
+
+    updateTaxResults();
+  }
+
+  /* ============================================================
+     탭 5 · 회화 카드 + 한국어 발음
+     ============================================================ */
+  function speakKorean(text, statusEl) {
+    var syn = window.speechSynthesis || window.webkitSpeechSynthesis;
+    if (!syn || typeof window.SpeechSynthesisUtterance === 'undefined') {
+      if (statusEl) statusEl.textContent = t('speechUnsupported');
+      return false;
+    }
+    try {
+      syn.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 0.85;
+      var voices = (typeof syn.getVoices === 'function') ? syn.getVoices() : [];
+      for (var i = 0; i < voices.length; i++) { if (/^ko/i.test(voices[i].lang || '')) { u.voice = voices[i]; break; } }
+      u.onerror = function () { if (statusEl) statusEl.textContent = t('speechUnsupported'); };
+      if (statusEl) statusEl.textContent = t('speechPlaying');
+      syn.speak(u);
+      return true;
+    } catch (e) {
+      if (statusEl) statusEl.textContent = t('speechUnsupported');
+      return false;
+    }
+  }
+
+  function renderPhrases() {
+    var host = $('#phrasesBody');
+    if (!host) return;
+    var cards = PHRASES.map(function (p) {
+      return '<article class="phrase-card" data-phrase="' + p.id + '">' +
+        '<span class="tag tag-gold">' + esc(pick(p.cat)) + '</span>' +
+        '<p class="phrase-ko" lang="ko">' + esc(p.ko) + '</p>' +
+        '<p class="phrase-en" lang="en">' + esc(p.en) + '</p>' +
+        '<p class="phrase-rom">' + esc(p.rom) + '</p>' +
+        '<div class="phrase-actions">' +
+          '<button type="button" class="btn btn-navy btn-sm" data-say="' + p.id + '">' + L2('🔊 발음 듣기', '🔊 Listen') + '</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-big="' + p.id + '">' + L2('🔍 크게 보기', '🔍 Show large') + '</button>' +
+        '</div>' +
+        '<p class="speech-status" data-status="' + p.id + '" role="status" aria-live="polite"></p>' +
+      '</article>';
+    }).join('');
+
+    host.innerHTML =
+      '<div class="card-mint" style="margin-bottom:16px"><p style="font-size:13.5px;line-height:1.65;color:var(--mint-ink)">' + L2('💡 <b>사용 방법</b> — 카드의 [크게 보기]를 누르면 큰 한국어 문장이 화면에 뜹니다. 한국어가 어려운 상황에서 화면을 보여 주고, [발음 듣기]로 소리를 들려줄 수 있습니다. 응급 상황에는 119에 연락하세요.', '💡 <b>How to use</b> — Press [Show large] to display the Korean sentence in big type you can show to staff. Use [Listen] for Korean pronunciation. In an emergency call 119.') + '</p></div>' +
+      '<div class="phrase-grid">' + cards + '</div>';
+
+    $$('[data-say]', host).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = this.getAttribute('data-say');
+        var p = phraseById(id);
+        var st = host.querySelector('[data-status="' + id + '"]');
+        if (p) speakKorean(p.ko, st);
+      });
+    });
+    $$('[data-big]', host).forEach(function (b) {
+      b.addEventListener('click', function () { openPhraseModal(this.getAttribute('data-big')); });
+    });
+  }
+
+  function openPhraseModal(id) {
+    var p = phraseById(id);
+    if (!p) return;
+    ui.bigPhraseId = id;
+    ui.lastFocus = document.activeElement;
+    var catEl = $('#phraseBigCat');
+    if (catEl) catEl.innerHTML = '<span class="tag tag-gold">' + esc(pick(p.cat)) + '</span>';
+    var ko = $('#phraseBigKo'); if (ko) ko.textContent = p.ko;
+    var en = $('#phraseBigEn'); if (en) en.textContent = p.en;
+    var rom = $('#phraseBigRom'); if (rom) rom.textContent = p.rom;
+    var st = $('#phraseBigStatus'); if (st) st.textContent = '';
+    var m = $('#phraseModal');
+    if (m) { m.hidden = false; document.body.classList.add('modal-open'); }
+    var cb = $('#phraseClose'); if (cb) cb.focus();
+  }
+  function closePhraseModal() {
+    var m = $('#phraseModal');
+    if (!m || m.hidden) return;
+    m.hidden = true;
+    var im = $('#installModal');
+    if (!im || im.hidden) document.body.classList.remove('modal-open');
+    ui.bigPhraseId = null;
+    if (ui.lastFocus && typeof ui.lastFocus.focus === 'function') { try { ui.lastFocus.focus(); } catch (e) {} }
+  }
+
+  /* ============================================================
+     탭 6 · K-쇼핑
+     ============================================================ */
+  var COMPARE_ROWS = [
+    { k: L('받는 시점', 'When you get it'), a: L('매장 결제 시 바로 차감', 'Deducted at checkout in the store'), b: L('출국 세관 확인 후 환급 창구에서', 'After customs check at departure, at a refund counter') },
+    { k: L('최소 구매 금액', 'Minimum purchase'), a: L('15,000원 이상 (일반 기준)', 'KRW 15,000+ (general rule)'), b: L('15,000원 이상 (일반 기준)', 'KRW 15,000+ (general rule)') },
+    { k: L('한도 (일반 기준)', 'Limits (general rule)'), a: L('1회 100만원 미만, 1인 누적 500만원 이하', 'Under KRW 1M per purchase; up to KRW 5M per person'), b: L('시내 환급 1회 600만원 이하, 공항은 최소 금액 충족 시', 'Downtown: up to KRW 6M per purchase; airport: purchase meets minimum') },
+    { k: L('준비물', 'What to bring'), a: L('여권', 'Passport'), b: L('여권, 환급전표(영수증), 구매 물품', 'Passport, refund voucher (receipt), purchased goods') },
+    { k: L('주의', 'Watch out'), a: L('미사용 물품 소지, 세관 요청 시 제시', 'Keep goods unused; present them if customs asks'), b: L('출국 시간 여유 확보, 세관 반출 확인 필수', 'Allow extra time at the airport; customs export check is required') }
+  ];
+
+  function renderSizeResult() {
+    var set = SIZE_SETS[state.shop.cat] || SIZE_SETS.wtop;
+    var idx = Math.min(Math.max(0, Math.floor(num(state.shop.sizeIdx))), set.rows.length - 1);
+    state.shop.sizeIdx = idx;
+    var row = set.rows[idx];
+    var res = $('#sizeResult'), tbl = $('#sizeTable');
+    if (res) {
+      res.innerHTML =
+        '<div class="hint" style="margin-bottom:10px;font-weight:800;color:var(--navy-2)">' + esc(pick(set.label)) + ' · ' + esc(pick(set.unit)) + ' <b>' + esc(row.kr) + '</b>' + (row.fit ? ' (' + esc(row.fit) + ')' : '') + '</div>' +
+        '<div class="size-result-grid">' +
+          '<div class="size-cell"><span>KR</span><b>' + esc(row.kr) + '</b>' + (row.fit ? '<em>' + esc(row.fit) + '</em>' : '') + '</div>' +
+          '<div class="size-cell"><span>US</span><b>' + esc(row.us) + '</b></div>' +
+          '<div class="size-cell"><span>EU</span><b>' + esc(row.eu) + '</b></div>' +
+          '<div class="size-cell"><span>JP</span><b>' + esc(row.jp) + '</b></div>' +
+        '</div>' +
+        '<p class="hint" style="margin-top:10px">📐 ' + esc(pick(set.note)) + ': <b>' + esc(row.cm) + '</b></p>';
+    }
+    if (tbl) {
+      var rows = set.rows.map(function (r, i) {
+        return '<tr' + (i === idx ? ' class="is-current"' : '') + '><td><b>' + esc(r.kr) + '</b></td><td>' + esc(r.fit || '–') + '</td><td>' + esc(r.us) + '</td><td>' + esc(r.eu) + '</td><td>' + esc(r.jp) + '</td><td>' + esc(r.cm) + '</td></tr>';
+      }).join('');
+      tbl.innerHTML = '<table class="tbl"><thead><tr><th>' + L2('한국(KR)', 'Korea (KR)') + '</th><th>' + L2('핏', 'Fit') + '</th><th>US</th><th>EU</th><th>JP</th><th>' + L2('참고', 'Ref.') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+  }
+
+  function updateShopCatProgress() {
+    var sc = state.shop.shopCat;
+    var cat = shopCatById(sc);
+    var checks = state.shop.checks[sc] || {};
+    var done = 0;
+    cat.items.forEach(function (_, i) { if (checks[i]) done++; });
+    var pct = Math.round(done / cat.items.length * 100);
+    var bar = $('#shopProgressBar'); var numEl = $('#shopProgressNum');
+    if (bar) { bar.style.width = pct + '%'; var wrap = bar.parentNode; if (wrap) wrap.setAttribute('aria-valuenow', pct); }
+    if (numEl) numEl.textContent = done + ' / ' + cat.items.length + ' (' + pct + '%)';
+  }
+  function updateFlightProgress() {
+    var done = 0;
+    FLIGHT_CHECKS.forEach(function (_, i) { if (state.shop.flight['f' + i]) done++; });
+    var pct = Math.round(done / FLIGHT_CHECKS.length * 100);
+    var bar = $('#flightProgressBar'); var numEl = $('#flightProgressNum');
+    if (bar) { bar.style.width = pct + '%'; var wrap = bar.parentNode; if (wrap) wrap.setAttribute('aria-valuenow', pct); }
+    if (numEl) numEl.textContent = done + ' / ' + FLIGHT_CHECKS.length + ' (' + pct + '%)';
+  }
+
+  function renderShop() {
+    var host = $('#shopBody');
+    if (!host) return;
+    var catKey = SIZE_SETS[state.shop.cat] ? state.shop.cat : 'wtop';
+    state.shop.cat = catKey;
+    var set = SIZE_SETS[catKey];
+
+    var catBtns = SIZE_ORDER.map(function (k) {
+      return '<button type="button" class="fchip" data-size-cat="' + k + '" aria-pressed="' + (k === catKey ? 'true' : 'false') + '">' + esc(pick(SIZE_SETS[k].label)) + '</button>';
+    }).join('');
+    var sizeOpts = set.rows.map(function (r, i) {
+      return '<option value="' + i + '"' + (i === state.shop.sizeIdx ? ' selected' : '') + '>' + esc(r.kr) + (r.fit ? ' (' + esc(r.fit) + ')' : '') + '</option>';
+    }).join('');
+
+    /* 쇼핑 카테고리 체크리스트 */
+    var scId = state.shop.shopCat;
+    if (!SHOP_CATS.some(function (c) { return c.id === scId; })) scId = 'skincare';
+    state.shop.shopCat = scId;
+    var sc = shopCatById(scId);
+    var scChecks = state.shop.checks[scId] || {};
+    var scSeg = SHOP_CATS.map(function (c) {
+      return '<button type="button" role="tab" data-shop-cat="' + c.id + '" aria-selected="' + (c.id === scId ? 'true' : 'false') + '">' + c.ico + ' ' + esc(pick(c)) + '</button>';
+    }).join('');
+    var scDone = 0;
+    sc.items.forEach(function (_, i) { if (scChecks[i]) scDone++; });
+    var scPct = Math.round(scDone / sc.items.length * 100);
+    var scList = sc.items.map(function (txt, i) {
+      var on = !!scChecks[i];
+      return '<li><label class="check-item"><input type="checkbox" data-shop-idx="' + i + '"' + (on ? ' checked' : '') + '><span class="check-box">' + CHECK_SVG + '</span><span class="check-text">' + esc(pick(txt)) + '</span></label></li>';
+    }).join('');
+
+    /* 기내/위탁 체크 */
+    var flDone = 0;
+    FLIGHT_CHECKS.forEach(function (_, i) { if (state.shop.flight['f' + i]) flDone++; });
+    var flPct = Math.round(flDone / FLIGHT_CHECKS.length * 100);
+    var flList = FLIGHT_CHECKS.map(function (txt, i) {
+      var on = !!state.shop.flight['f' + i];
+      return '<li><label class="check-item"><input type="checkbox" data-flight-idx="' + i + '"' + (on ? ' checked' : '') + '><span class="check-box">' + CHECK_SVG + '</span><span class="check-text">' + esc(pick(txt)) + '</span></label></li>';
+    }).join('');
+
+    /* 환급 비교 */
+    function compareCard(c, cls, icon) {
+      return '<div class="compare-card ' + cls + '">' +
+        '<h4>' + esc(pick(c.title)) + '</h4><p>' + esc(pick(c.lead)) + '</p>' +
+        '<ol class="steps">' + c.steps.map(function (s, i) { return '<li><span class="n">' + (i + 1) + '</span><span>' + esc(pick(s)) + '</span></li>'; }).join('') + '</ol>' +
+        '<div class="step-tags" style="margin-top:10px">' + c.tags.map(function (x) { return '<span class="tag tag-navy">' + esc(pick(x)) + '</span>'; }).join('') + '</div>' +
+      '</div>';
+    }
+    var compareRows = COMPARE_ROWS.map(function (r) {
+      return '<tr><th scope="row">' + esc(pick(r.k)) + '</th><td>' + esc(pick(r.a)) + '</td><td>' + esc(pick(r.b)) + '</td></tr>';
+    }).join('');
+
+    host.innerHTML =
+      /* 1. 사이즈 변환기 */
+      '<div class="card">' +
+        '<h3>📏 ' + L2('한국 의류·신발 사이즈 변환기', 'Korean clothing & shoe size converter') + '</h3>' +
+        '<div class="size-cats" role="group" aria-label="' + esc(L2('사이즈 종류', 'Size category')) + '">' + catBtns + '</div>' +
+        '<div class="field-row">' +
+          '<div class="field" style="max-width:300px"><label class="field-label" for="sizeSelect">' + esc(pick(set.unit)) + '</label><select class="select" id="sizeSelect">' + sizeOpts + '</select></div>' +
+        '</div>' +
+        '<div class="size-result" id="sizeResult"></div>' +
+        '<div class="table-wrap" id="sizeTable"></div>' +
+        '<p class="tbl-caption">' + L2('KR 사이즈를 US·EU·JP로 바꿔 보는 참고 표입니다. 브랜드·제조사별 실측 차이가 크므로 구매 전 상세 사이즈표를 꼭 확인하세요. 신발은 발길이(cm)와 발볼을 함께 재고 0.5~1cm 여유를 두는 것이 좋습니다.', 'A reference table converting KR sizes to US, EU and JP. Actual measurements vary widely by brand — always check the product’s size chart. For shoes, measure foot length (cm) and width and allow 0.5–1cm of room.') + '</p>' +
+      '</div>' +
+
+      /* 2. 카테고리 체크리스트 */
+      '<div class="card" style="margin-top:16px">' +
+        '<h3>🛍️ ' + L2('외국인 K-쇼핑 카테고리 체크리스트', 'K-shopping checklist by category') + '</h3>' +
+        '<div class="seg" role="tablist" aria-label="' + esc(L2('쇼핑 카테고리', 'Shopping category')) + '">' + scSeg + '</div>' +
+        '<div class="progress-row"><div class="progress" id="shopProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + scPct + '"><span id="shopProgressBar" style="width:' + scPct + '%"></span></div><span class="progress-num" id="shopProgressNum">' + scDone + ' / ' + sc.items.length + ' (' + scPct + '%)</span></div>' +
+        '<div class="shop-cat-panel"><ul class="check-list">' + scList + '</ul></div>' +
+        '<p class="hint" style="margin-top:12px">' + L2('체크 내용은 이 기기(localStorage · kglowmed.v1)에 카테고리별로 저장됩니다. 특정 브랜드 추천·비방이 아닌 일반 쇼핑 체크 항목입니다.', 'Checks are saved per category on this device (localStorage · kglowmed.v1). These are general shopping checks, not brand endorsements or criticism.') + '</p>' +
+      '</div>' +
+
+      /* 3. 기내/위탁 팁 */
+      '<div class="card" style="margin-top:16px">' +
+        '<h3>✈️ ' + L2('기내 반입 · 위탁수하물 체크', 'Carry-on & checked baggage check') + '</h3>' +
+        '<div class="grid-2">' +
+          '<div class="card-mint"><h4>🎒 ' + L2('기내 반입 (Carry-on)', 'Carry-on') + '</h4><ul class="tip-list">' + FLIGHT_TIPS_CARRY.map(function (x) { return '<li><i aria-hidden="true">🎒</i><span>' + esc(pick(x)) + '</span></li>'; }).join('') + '</ul></div>' +
+          '<div class="card-soft"><h4>🧳 ' + L2('위탁수하물 (Checked)', 'Checked baggage') + '</h4><ul class="tip-list">' + FLIGHT_TIPS_CHECK.map(function (x) { return '<li><i aria-hidden="true">🧳</i><span>' + esc(pick(x)) + '</span></li>'; }).join('') + '</ul></div>' +
+        '</div>' +
+        '<div class="progress-row" style="margin-top:16px"><div class="progress" id="flightProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + flPct + '"><span id="flightProgressBar" style="width:' + flPct + '%"></span></div><span class="progress-num" id="flightProgressNum">' + flDone + ' / ' + FLIGHT_CHECKS.length + ' (' + flPct + '%)</span></div>' +
+        '<ul class="check-list">' + flList + '</ul>' +
+        '<p class="hint" style="margin-top:12px">' + L2('액체류 100ml 기준과 위탁 규정은 항공사·공항·국가별로 다를 수 있으니 출국 전 항공사 안내를 확인하세요.', 'The 100ml liquid rule and baggage rules vary by airline, airport and country — check your airline’s guidance before departure.') + '</p>' +
+      '</div>' +
+
+      /* 4. 즉시환급 vs 사후환급 */
+      '<div class="card" style="margin-top:16px">' +
+        '<h3>💳 ' + L2('즉시환급 vs 사후환급(공항) — 3단계 비교', 'Immediate vs airport refund — 3-step comparison') + '</h3>' +
+        '<div class="compare-grid">' +
+          compareCard(REFUND_COMPARE.immediate, 'gold') +
+          compareCard(REFUND_COMPARE.airport, 'mint') +
+        '</div>' +
+        '<div class="table-wrap" style="margin-top:14px"><table class="tbl"><thead><tr><th>' + L2('항목', 'Item') + '</th><th>⚡ ' + L2('즉시환급', 'Immediate refund') + '</th><th>🛫 ' + L2('사후환급 (공항)', 'General refund (airport)') + '</th></tr></thead><tbody>' + compareRows + '</tbody></table></div>' +
+        '<p class="tbl-caption">' + L2('위 내용은 일반 기준 정리이며 실제 적용 가능 여부·한도·수수료는 매장·환급대행사·정책에 따라 상이합니다. 환급 전 미사용 물품과 영수증을 보관하고, 최신 기준은 국세청·환급대행사·매장 안내를 확인하세요.', 'General rules only — actual eligibility, limits and fees vary by store, refund operator and policy. Keep goods unused with receipts, and check the latest rules with the tax authority, operator or store.') + '</p>' +
+      '</div>';
+
+    $$('[data-size-cat]', host).forEach(function (b) {
+      b.addEventListener('click', function () { state.shop.cat = this.getAttribute('data-size-cat'); state.shop.sizeIdx = 0; if (state.shop.cat === 'wtop' || state.shop.cat === 'wbottom' || state.shop.cat === 'mtop') state.shop.sizeIdx = 1; save(); renderShop(); });
+    });
+    var sel = $('#sizeSelect', host);
+    if (sel) sel.addEventListener('change', function () { state.shop.sizeIdx = Number(this.value) || 0; save(); renderSizeResult(); });
+    $$('[data-shop-cat]', host).forEach(function (b) {
+      b.addEventListener('click', function () { state.shop.shopCat = this.getAttribute('data-shop-cat'); save(); renderShop(); });
+    });
+    $$('[data-shop-idx]', host).forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var c = state.shop.shopCat;
+        if (!state.shop.checks[c]) state.shop.checks[c] = {};
+        if (this.checked) state.shop.checks[c][this.getAttribute('data-shop-idx')] = true;
+        else delete state.shop.checks[c][this.getAttribute('data-shop-idx')];
+        save(); updateShopCatProgress();
+      });
+    });
+    $$('[data-flight-idx]', host).forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var k = 'f' + this.getAttribute('data-flight-idx');
+        if (this.checked) state.shop.flight[k] = true; else delete state.shop.flight[k];
+        save(); updateFlightProgress();
+      });
+    });
+
+    renderSizeResult();
+  }
+
+  /* ============================================================
+     설치 안내 모달
+     ============================================================ */
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function updateInstallUI() {
+    var btn = $('#installPromptBtn');
+    var status = $('#installStatus');
+    if (btn) btn.hidden = !deferredInstall;
+    if (status) {
+      if (isStandalone()) { status.hidden = false; status.textContent = t('instStandalone'); }
+      else if (deferredInstall) { status.hidden = false; status.textContent = t('instReady'); }
+      else { status.hidden = true; status.textContent = ''; }
+    }
+  }
+  function setInstallTab(tab) {
+    var map = { android: ['#tabAndroid', '#panelAndroid'], iphone: ['#tabIphone', '#panelIphone'], pc: ['#tabPc', '#panelPc'] };
+    Object.keys(map).forEach(function (k) {
+      var tb = $(map[k][0]), pn = $(map[k][1]);
+      if (tb) tb.setAttribute('aria-selected', k === tab ? 'true' : 'false');
+      if (pn) pn.hidden = (k !== tab);
+    });
+  }
+  function openInstall() {
+    if (deferredInstall && !isStandalone()) {
+      try {
+        var p = deferredInstall['prompt']();
+        if (p && typeof p.then === 'function') { p.then(function () { deferredInstall = null; updateInstallUI(); }).catch(function () {}); }
+        else { deferredInstall = null; updateInstallUI(); }
+        return;
+      } catch (e) { /* 설치 창을 못 열면 아래 안내 모달로 이어서 안내 */ }
+    }
+    var modal = $('#installModal');
+    ui.lastFocus = document.activeElement;
+    updateInstallUI();
+    var isIphone = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+    setInstallTab(isIphone ? 'iphone' : 'android');
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    var cb = $('#installClose');
+    if (cb) cb.focus();
+  }
+  function closeInstall() {
+    var modal = $('#installModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    var pm = $('#phraseModal');
+    if (!pm || pm.hidden) document.body.classList.remove('modal-open');
+    if (ui.lastFocus && typeof ui.lastFocus.focus === 'function') { try { ui.lastFocus.focus(); } catch (e) {} }
+  }
+
+  /* ============================================================
+     탭 전환 · 언어 · 초기화
+     ============================================================ */
+  function setTab(tab, opts) {
+    if (!document.getElementById('panel-' + tab)) tab = 'routine';
+    ui.activeTab = tab;
+    $$('.tab-btn').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    $$('.panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + tab; });
+    if (!opts || !opts.noScroll) {
+      var panel = document.getElementById('panel-' + tab);
+      if (panel) {
+        var hdr = document.querySelector('.site-header');
+        var tb = document.querySelector('.tabbar-wrap');
+        var offset = (hdr ? hdr.offsetHeight : 70) + (tb ? tb.offsetHeight : 54) + 6;
+        var y = panel.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo(0, Math.max(0, y));
+      }
+    }
+  }
+
+  function syncHeaderOffset() {
+    var hdr = document.querySelector('.site-header');
+    if (hdr) document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+  }
+
+  function renderAll() {
+    applyStatic();
+    renderRoutine();
+    renderIngredients();
+    renderMedical();
+    renderTax();
+    renderPhrases();
+    renderShop();
+    updateInstallUI();
+  }
+
+  function bindGlobal() {
+    $$('.tab-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(this.getAttribute('data-tab')); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var tabs = $$('.tab-btn');
+        var i = tabs.indexOf(this);
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        if (next) { setTab(next.getAttribute('data-tab')); next.focus(); }
+      });
+    });
+    var en = $('#langEn'), ko = $('#langKo');
+    if (en) en.addEventListener('click', function () { setLang('en'); });
+    if (ko) ko.addEventListener('click', function () { setLang('ko'); });
+    ['#installBtnTop', '#installBtnHero'].forEach(function (sel) {
+      var el = $(sel); if (el) el.addEventListener('click', openInstall);
+    });
+    var heroGo = $('#heroGoPhrases');
+    if (heroGo) heroGo.addEventListener('click', function () { setTab('phrases'); });
+
+    var installModal = $('#installModal');
+    if (installModal) {
+      installModal.addEventListener('click', function (e) { if (e.target === installModal) closeInstall(); });
+      var ic = $('#installClose'); if (ic) ic.addEventListener('click', closeInstall);
+      var icb = $('#installCloseBtn'); if (icb) icb.addEventListener('click', closeInstall);
+      var ipb = $('#installPromptBtn'); if (ipb) ipb.addEventListener('click', openInstall);
+      ['#tabAndroid', '#tabIphone', '#tabPc'].forEach(function (sel) {
+        var el = $(sel);
+        if (el) el.addEventListener('click', function () { setInstallTab(this.id === 'tabIphone' ? 'iphone' : (this.id === 'tabPc' ? 'pc' : 'android')); });
+      });
+    }
+    var phraseModal = $('#phraseModal');
+    if (phraseModal) {
+      phraseModal.addEventListener('click', function (e) { if (e.target === phraseModal) closePhraseModal(); });
+      var pc = $('#phraseClose'); if (pc) pc.addEventListener('click', closePhraseModal);
+      var pcb = $('#phraseBigClose'); if (pcb) pcb.addEventListener('click', closePhraseModal);
+      var pbp = $('#phraseBigPlay'); if (pbp) pbp.addEventListener('click', function () { if (ui.bigPhraseId) { var p = phraseById(ui.bigPhraseId); if (p) speakKorean(p.ko, $('#phraseBigStatus')); } });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (installModal && !installModal.hidden) closeInstall();
+        if (phraseModal && !phraseModal.hidden) closePhraseModal();
+      }
+    });
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      updateInstallUI();
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      var s = $('#installStatus');
+      if (s) { s.hidden = false; s.textContent = t('instDone'); }
+      updateInstallUI();
+      var modal = $('#installModal');
+      if (modal && !modal.hidden && s) { s.hidden = false; s.textContent = t('instDone'); }
+    });
+  }
+
+  function init() {
+    loadState();
+    bindGlobal();
+    renderAll();
+    syncHeaderOffset();
+    window.addEventListener('resize', syncHeaderOffset);
+    setTab(ui.activeTab || 'routine', { noScroll: true });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
