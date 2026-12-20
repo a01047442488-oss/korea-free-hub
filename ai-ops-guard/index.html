@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 운영관제 스튜디오 — AI 에이전트 권한·예산·승인 정책 설계 (무료)</title>
+<meta name="description" content="업종을 고르면 6개 AI 에이전트 × 6개 작업의 권한 매트릭스가 완성됩니다. 자율 실행·사람 승인·절대 금지를 한 번에 정하고, 일·월 예산 한도와 건당 결제 상한으로 초과·위험 액션을 차단하는 모의 시험 후 정책서(JSON·Markdown·TXT)를 내려받는 무료 운영관제 도구.">
+<meta name="theme-color" content="#0F233D">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="AI 운영관제 스튜디오">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AI 운영관제">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   AI 운영관제 스튜디오 (AI Ops Guard) — Enterprise Light Theme
+   Pure White #FFFFFF · Cool Slate #F4F6FA · Deep Navy #0F233D
+   Emerald #0D7C66 · Amber #D97706 · Rose #B42318
+   ========================================================= */
+:root {
+  --white: #FFFFFF;
+  --bg: #F4F6FA;
+  --navy: #0F233D;
+  --navy-2: #1B3557;
+  --navy-soft: #E7ECF3;
+  --emerald: #0D7C66;
+  --emerald-d: #095E4E;
+  --emerald-soft: #E6F3EF;
+  --emerald-line: #BFE0D7;
+  --amber: #D97706;
+  --amber-d: #9A5700;
+  --amber-soft: #FDF1DC;
+  --amber-line: #F3D3A0;
+  --rose: #B42318;
+  --rose-soft: #FCECEA;
+  --rose-line: #F1C6C1;
+  --slate: #EDF1F6;
+  --ink: #13233B;
+  --muted: #5B6B82;
+  --line: #E1E7EF;
+  --line-2: #ECF1F6;
+  --shadow-sm: 0 1px 2px rgba(15, 35, 61, .05), 0 2px 8px rgba(15, 35, 61, .04);
+  --shadow-md: 0 12px 32px rgba(15, 35, 61, .09);
+  --shadow-lg: 0 24px 64px rgba(15, 35, 61, .20);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --hdr: 62px;
+  --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--hdr) + 14px); }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(860px 480px at 90% -140px, rgba(13, 124, 102, .10), transparent 62%),
+    radial-gradient(700px 420px at -80px -60px, rgba(217, 119, 6, .09), transparent 60%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+img { max-width: 100%; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 0 0 12px 0; font-weight: 700;
+}
+.skip-link:focus { left: 0; }
+:focus-visible { outline: 2.5px solid var(--emerald); outline-offset: 2px; border-radius: 8px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  height: var(--hdr);
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-in {
+  max-width: 1160px; height: 100%; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark {
+  flex: none; width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(140deg, #1D3A60, var(--navy));
+  display: grid; place-items: center;
+  box-shadow: 0 4px 12px rgba(15, 35, 61, .25);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand-text strong { font-size: 16.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; white-space: nowrap; }
+.brand-text small { font-size: 10px; font-weight: 800; color: var(--emerald-d); letter-spacing: .16em; text-transform: uppercase; }
+.top-nav { display: flex; align-items: center; gap: 4px; }
+.top-nav a {
+  text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 700;
+  padding: 7px 11px; border-radius: 9px; white-space: nowrap;
+}
+.top-nav a:hover { color: var(--navy); background: var(--slate); }
+.header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.free-tag {
+  font-size: 11.5px; font-weight: 800; color: var(--emerald-d); background: var(--emerald-soft);
+  padding: 5px 10px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap;
+}
+.install-btn {
+  height: 38px; padding: 0 14px; border-radius: 999px; border: 0;
+  background: linear-gradient(135deg, var(--navy-2), var(--navy));
+  color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 35, 61, .22);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.install-btn:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(15, 35, 61, .28); }
+
+/* ---------- Layout ---------- */
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 34px 0 8px; }
+.sec-head { margin-bottom: 16px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: var(--emerald-d);
+  background: var(--emerald-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+}
+.sec-head h2 { margin: 0 0 6px; font-size: 25px; font-weight: 800; letter-spacing: -.03em; color: var(--navy); line-height: 1.3; word-break: keep-all; }
+.sec-head .sub { margin: 0; color: var(--muted); font-size: 14px; max-width: 760px; word-break: keep-all; }
+
+.card {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 22px;
+}
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.card-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.card-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid transparent;
+  font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(135deg, #16406B, var(--navy)); color: #fff; box-shadow: 0 6px 16px rgba(15, 35, 61, .22); }
+.btn-emerald { background: linear-gradient(135deg, #10937A, var(--emerald)); color: #fff; box-shadow: 0 6px 16px rgba(13, 124, 102, .24); }
+.btn-outline { background: #fff; border-color: var(--line); color: var(--navy); }
+.btn-outline:hover { border-color: #C7D2E0; }
+.btn-soft { background: var(--slate); color: var(--navy); }
+.btn-danger { background: var(--rose); color: #fff; }
+.btn-sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 34px 0 10px; }
+.hero-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, #FFFFFF 0%, #F8FAFD 58%, #EEF5F3 100%);
+  border: 1px solid var(--line); border-radius: 26px;
+  box-shadow: var(--shadow-md);
+  padding: 40px 38px 32px;
+}
+.hero-card::after {
+  content: ""; position: absolute; right: -110px; top: -130px; width: 420px; height: 420px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(13, 124, 102, .14), transparent 66%); pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 800; color: var(--navy); letter-spacing: .01em;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px;
+  box-shadow: var(--shadow-sm); margin-bottom: 14px;
+}
+.hero-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+.hero h1 {
+  margin: 0 0 12px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.22; font-weight: 800;
+  letter-spacing: -.04em; color: var(--navy); word-break: keep-all; max-width: 820px;
+}
+.hero h1 em { font-style: normal; color: var(--emerald); }
+.hero-lead { margin: 0 0 18px; max-width: 760px; font-size: 15.5px; color: #3E5069; word-break: keep-all; }
+.legend-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800;
+  padding: 6px 12px; border-radius: 999px; border: 1px solid transparent;
+}
+.chip.auto { background: var(--emerald-soft); color: var(--emerald-d); border-color: var(--emerald-line); }
+.chip.approve { background: var(--amber-soft); color: var(--amber-d); border-color: var(--amber-line); }
+.chip.deny { background: var(--slate); color: #6B7B92; border-color: #DCE3EC; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.hstat { background: rgba(255, 255, 255, .84); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.hstat b { display: block; font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.3; }
+.hstat span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.hero-note { margin: 0; font-size: 12.5px; color: var(--muted); word-break: keep-all; }
+
+/* ---------- Industry ---------- */
+.ind-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.ind-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 13px;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.ind-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: #C9D5E3; }
+.ind-card.is-active { border-color: var(--emerald); background: linear-gradient(170deg, #F3FBF8, #FFFFFF 70%); box-shadow: 0 0 0 3px rgba(13, 124, 102, .13); }
+.ind-emoji { font-size: 22px; line-height: 1.15; }
+.ind-name { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.ind-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.ind-card.is-active .ind-name { color: var(--emerald-d); }
+
+/* ---------- Matrix ---------- */
+.matrix-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+.matrix-card { min-width: 0; }
+.org-field { display: flex; align-items: center; gap: 8px; }
+.org-field label { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.org-field input {
+  height: 34px; width: 150px; max-width: 100%; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0 10px; font-size: 13px; background: #fff;
+}
+.org-field input:focus { border-color: var(--emerald); outline: none; box-shadow: 0 0 0 3px rgba(13, 124, 102, .14); }
+.legend-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.legend-row .lg { display: inline-flex; align-items: center; gap: 5px; }
+.legend-row .dot { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; font-size: 12px; font-weight: 800; }
+.dot.d-auto { background: var(--emerald-soft); color: var(--emerald-d); border: 1px solid var(--emerald-line); }
+.dot.d-approve { background: var(--amber-soft); color: var(--amber-d); border: 1px solid var(--amber-line); }
+.dot.d-deny { background: var(--slate); color: #8493A8; border: 1px solid #DCE3EC; }
+.legend-hint { margin-left: auto; font-weight: 600; font-size: 11.5px; }
+
+.matrix { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; }
+.matrix th { font-weight: 800; color: var(--muted); padding: 0; vertical-align: bottom; }
+.matrix .corner { width: 96px; text-align: left; font-size: 10.5px; line-height: 1.3; color: #8594A9; padding-bottom: 4px; }
+.matrix .task-h { font-size: 11px; text-align: center; line-height: 1.25; padding-bottom: 4px; }
+.matrix .task-h .th-full { display: block; white-space: nowrap; }
+.matrix .task-h .th-short { display: none; }
+.matrix .task-h .th-w { display: block; font-size: 9.5px; font-weight: 700; color: var(--amber-d); letter-spacing: 0; }
+.matrix .task-h.is-risk { color: var(--navy); }
+.matrix .agent-h { text-align: left; font-size: 11.5px; color: var(--navy); line-height: 1.2; }
+.matrix .agent-h .ag-emoji { display: inline-block; font-size: 13px; margin-right: 2px; vertical-align: -1px; }
+.matrix .agent-h .ag-name { display: inline; letter-spacing: -.02em; }
+.matrix .agent-h .ag-role { display: block; font-size: 9.5px; font-weight: 600; color: #8A98AD; margin-top: 1px; }
+.cell {
+  display: grid; place-items: center; width: 100%; height: 42px; border-radius: 11px;
+  border: 1px solid transparent; font-size: 15px; line-height: 1; padding: 0;
+  transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+}
+.cell:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15, 35, 61, .12); }
+.cell:active { transform: scale(.94); }
+.cell.s-auto { background: var(--emerald-soft); color: var(--emerald-d); border-color: var(--emerald-line); }
+.cell.s-approve { background: var(--amber-soft); color: var(--amber-d); border-color: var(--amber-line); }
+.cell.s-deny { background: var(--slate); color: #96A4B8; border-color: #E3E9F1; }
+.cell.pulse { animation: cellPulse .32s ease; }
+@keyframes cellPulse { 0% { transform: scale(.86); } 55% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.matrix-foot { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); word-break: keep-all; }
+
+/* ---------- Risk panel ---------- */
+.risk-card { position: sticky; top: calc(var(--hdr) + 14px); }
+.risk-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.risk-top .lbl { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .08em; }
+.risk-score { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+.risk-score b { font-size: 48px; line-height: 1; font-weight: 800; color: var(--navy); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.risk-score span { font-size: 14px; color: var(--muted); font-weight: 700; }
+.grade { font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+.grade.g-safe { background: var(--emerald-soft); color: var(--emerald-d); }
+.grade.g-caution { background: #FEF6E3; color: #8A5A00; }
+.grade.g-warn { background: var(--amber-soft); color: var(--amber-d); }
+.grade.g-danger { background: var(--rose-soft); color: var(--rose); }
+.meter { height: 10px; border-radius: 999px; background: #E8EDF4; overflow: hidden; margin-bottom: 4px; }
+.meter > i { display: block; height: 100%; border-radius: 999px; transition: width .35s ease; background: var(--emerald); }
+.meter > i.f-caution { background: #C98A12; }
+.meter > i.f-warn { background: var(--amber); }
+.meter > i.f-danger { background: var(--rose); }
+.meter-scale { display: flex; justify-content: space-between; font-size: 10px; color: #8A98AD; font-weight: 700; margin-bottom: 12px; }
+.risk-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.rstat { background: #F8FAFD; border: 1px solid var(--line-2); border-radius: 12px; padding: 9px 10px; text-align: center; }
+.rstat b { display: block; font-size: 19px; font-weight: 800; color: var(--navy); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.rstat span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.rstat.r-auto b { color: var(--emerald-d); }
+.rstat.r-approve b { color: var(--amber-d); }
+.risk-desc { margin: 0 0 12px; font-size: 13px; color: #40526B; word-break: keep-all; }
+.warn-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.warn-item {
+  display: flex; gap: 7px; align-items: flex-start; font-size: 12px; line-height: 1.5; word-break: keep-all;
+  border-radius: 10px; padding: 8px 10px; border: 1px solid transparent;
+}
+.warn-item.high { background: var(--rose-soft); border-color: var(--rose-line); color: #7E1B13; }
+.warn-item.mid { background: var(--amber-soft); border-color: var(--amber-line); color: #7A4700; }
+.warn-item i { font-style: normal; flex: none; font-size: 12px; }
+.warn-empty { font-size: 12.5px; color: var(--emerald-d); background: var(--emerald-soft); border-radius: 10px; padding: 9px 11px; }
+.risk-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.risk-actions .btn { flex: 1 1 auto; }
+
+/* ---------- Simulator ---------- */
+.sim-layout { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 14px; align-items: start; }
+.sim-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.field input, .field select, .custom-form input, .custom-form select {
+  height: 40px; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 11px;
+  padding: 0 11px; background: #fff; font-size: 13.5px; font-weight: 700; color: var(--navy);
+}
+.field input:focus, .field select:focus, .custom-form input:focus, .custom-form select:focus {
+  border-color: var(--emerald); outline: none; box-shadow: 0 0 0 3px rgba(13, 124, 102, .14);
+}
+.field .unit { font-weight: 600; }
+.field small { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.budget-note { margin: 12px 0 0; font-size: 12px; color: var(--muted); word-break: keep-all; }
+
+.scenario-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.scn-btn {
+  display: flex; align-items: center; gap: 10px; text-align: left; min-width: 0;
+  background: #F8FAFD; border: 1px solid var(--line); border-radius: 13px; padding: 10px 11px;
+  transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.scn-btn:hover { transform: translateY(-1px); border-color: #BFCEDF; box-shadow: var(--shadow-sm); background: #fff; }
+.scn-btn:active { transform: scale(.98); }
+.scn-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: #fff; border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 16px; }
+.scn-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.scn-tx b { font-size: 12.5px; font-weight: 800; color: var(--navy); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scn-tx small { font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.custom-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .85fr) auto; gap: 8px; margin-top: 12px; align-items: stretch; }
+.custom-form input { font-variant-numeric: tabular-nums; }
+
+.gauge { margin-bottom: 12px; }
+.gauge-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+.gauge-top span { font-weight: 700; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.gauge-bar { height: 12px; border-radius: 999px; background: #E8EDF4; overflow: hidden; }
+.gauge-bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #16A085, var(--emerald)); transition: width .35s ease; }
+.gauge.is-warn .gauge-bar > i { background: linear-gradient(90deg, #E8A23A, var(--amber)); }
+.gauge.is-over .gauge-bar > i { background: linear-gradient(90deg, #D9534A, var(--rose)); }
+.gauge.is-warn .gauge-top b { color: var(--amber-d); }
+.gauge.is-over .gauge-top b { color: var(--rose); }
+.gauge-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+.pending-item {
+  border: 1px solid var(--amber-line); background: linear-gradient(160deg, #FFFBF2, #fff);
+  border-radius: 13px; padding: 11px 12px; margin-bottom: 8px;
+}
+.pending-item:last-child { margin-bottom: 0; }
+.pending-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 2px; }
+.pending-top b { font-size: 13px; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+.pending-top span { font-size: 12px; font-weight: 800; color: var(--amber-d); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pending-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; word-break: keep-all; }
+.pending-actions { display: flex; gap: 7px; }
+.pending-empty { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+.log-list { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; }
+.log-item { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.log-item:last-child { border-bottom: 0; }
+.log-chip {
+  flex: none; display: inline-grid; place-items: center; min-width: 44px; height: 24px; padding: 0 7px;
+  border-radius: 8px; font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; margin-top: 1px;
+}
+.log-item.t-exec .log-chip, .log-item.t-approved .log-chip { background: var(--emerald-soft); color: var(--emerald-d); }
+.log-item.t-pending .log-chip, .log-item.t-warn .log-chip { background: var(--amber-soft); color: var(--amber-d); }
+.log-item.t-blocked .log-chip, .log-item.t-rejected .log-chip { background: var(--rose-soft); color: var(--rose); }
+.log-item.t-info .log-chip { background: var(--slate); color: var(--muted); }
+.log-main { min-width: 0; flex: 1; }
+.log-top { display: flex; gap: 7px; align-items: baseline; flex-wrap: wrap; }
+.log-time { font-size: 10.5px; color: #8A98AD; font-weight: 700; font-variant-numeric: tabular-nums; }
+.log-title { font-size: 12.5px; font-weight: 800; color: var(--navy); letter-spacing: -.01em; word-break: keep-all; }
+.log-detail { font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.log-empty { font-size: 12.5px; color: var(--muted); margin: 0; word-break: keep-all; }
+.card-foot-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.count-tag { font-size: 11px; font-weight: 800; color: var(--muted); background: var(--slate); padding: 3px 9px; border-radius: 999px; }
+
+/* ---------- Policy ---------- */
+.policy-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 14px; align-items: start; }
+.policy-tabs { display: inline-flex; gap: 3px; background: #F1F4F9; padding: 4px; border-radius: 12px; margin-bottom: 10px; }
+.ptab { height: 32px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 800; }
+.ptab.is-active { background: #fff; color: var(--navy); box-shadow: var(--shadow-sm); }
+.policy-pre {
+  margin: 0; background: #F8FAFD; border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+  font-family: var(--mono); font-size: 12px; line-height: 1.62; color: #213450;
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+  max-height: 470px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.policy-meta { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.policy-actions { display: flex; flex-direction: column; gap: 8px; }
+.policy-actions .btn { width: 100%; }
+.policy-side-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.policy-side-list li { display: flex; gap: 8px; font-size: 12.5px; color: #40526B; line-height: 1.5; word-break: keep-all; }
+.policy-side-list li i { font-style: normal; color: var(--emerald); font-weight: 800; flex: none; }
+.policy-side-note { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; word-break: keep-all; }
+
+/* ---------- Benchmark ---------- */
+.bench-card { padding: 18px 10px 14px; }
+.bench-wrap { width: 100%; }
+table.bench { width: 100%; border-collapse: collapse; table-layout: fixed; }
+table.bench col.c1 { width: 15%; }
+table.bench col.c2 { width: 23%; }
+table.bench col.c3 { width: 21%; }
+table.bench col.c4 { width: 20%; }
+table.bench col.c5 { width: 21%; }
+table.bench th {
+  text-align: left; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em;
+  padding: 8px 10px; border-bottom: 1px solid var(--line); background: #F8FAFD;
+}
+table.bench th:first-child { border-radius: 10px 0 0 10px; }
+table.bench th:last-child { border-radius: 0 10px 10px 0; }
+table.bench td { vertical-align: top; padding: 13px 10px; border-bottom: 1px solid var(--line-2); font-size: 12.5px; line-height: 1.6; color: #34465F; word-break: keep-all; overflow-wrap: anywhere; }
+table.bench tr:last-child td { border-bottom: 0; }
+.bench-name b { display: block; font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.35; }
+.bench-name small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 2px; line-height: 1.45; }
+.bench-name .tagline { display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 800; color: var(--emerald-d); background: var(--emerald-soft); border-radius: 6px; padding: 2px 7px; }
+.bench-price b { color: var(--navy); font-weight: 800; }
+.bench-src { margin: 12px 4px 0; font-size: 11.5px; color: var(--muted); line-height: 1.65; word-break: keep-all; }
+.bench-src .src-k { font-weight: 800; color: var(--navy); }
+.unknown { display: inline-block; font-size: 10.5px; font-weight: 800; color: #7A4700; background: var(--amber-soft); border: 1px solid var(--amber-line); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+
+/* ---------- Disclaimer / footer ---------- */
+.disclaimer { margin: 30px auto 0; }
+.disclaimer-card {
+  background: linear-gradient(160deg, #FFFFFF, #F7FAFC); border: 1px dashed #C9D5E3; border-radius: 18px;
+  padding: 18px 20px; font-size: 12.5px; color: #47596F; line-height: 1.7; word-break: keep-all;
+}
+.disclaimer-card b { color: var(--navy); }
+.site-footer { margin-top: 26px; padding: 26px 0 40px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .6); }
+.foot-in { max-width: 1160px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.foot-brand { display: flex; align-items: center; gap: 9px; font-weight: 800; color: var(--navy); font-size: 13.5px; }
+.foot-brand span.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+.foot-note { font-size: 11.5px; color: var(--muted); }
+
+/* ---------- Modals ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 120; background: rgba(10, 22, 40, .55);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.modal-card {
+  width: 100%; max-width: 440px; background: #fff; border-radius: 22px; padding: 26px 22px 20px;
+  box-shadow: var(--shadow-lg); position: relative; max-height: 88vh; overflow-y: auto;
+  animation: modalIn .22s ease both;
+}
+.modal-card.wide { max-width: 620px; }
+@keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.modal-close {
+  position: absolute; right: 14px; top: 14px; width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: #F1F4F9; color: var(--muted); font-size: 14px; font-weight: 800;
+}
+.modal-close:hover { background: #E4E9F1; }
+.modal-badge { width: 48px; height: 48px; border-radius: 50%; background: var(--emerald-soft); display: grid; place-items: center; font-size: 22px; margin-bottom: 10px; }
+.modal-badge.rose { background: var(--rose-soft); }
+.modal-card h3 { margin: 0; font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; padding-right: 30px; word-break: keep-all; }
+.modal-lead { margin: 6px 0 14px; font-size: 13.5px; color: var(--muted); word-break: keep-all; }
+.install-status { background: var(--emerald-soft); color: var(--emerald-d); font-size: 13px; font-weight: 700; border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; }
+.install-tabs { display: flex; gap: 4px; background: #F1F4F9; padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+.install-tab { flex: 1; height: 34px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; }
+.install-tab.is-active { background: #fff; color: var(--navy); box-shadow: var(--shadow-sm); }
+.install-panel ol { margin: 0 0 12px; padding-left: 20px; }
+.install-panel li { font-size: 13.5px; line-height: 1.75; margin-bottom: 3px; word-break: keep-all; }
+.install-foot { font-size: 12px; color: var(--muted); background: #F6F8FB; border-radius: 10px; padding: 10px 12px; line-height: 1.6; word-break: keep-all; }
+.install-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.copy-fallback-text {
+  width: 100%; min-height: 220px; border: 1px solid var(--line); border-radius: 12px; padding: 11px;
+  font-family: var(--mono); font-size: 12px; line-height: 1.55; color: #213450; background: #F8FAFD; resize: vertical;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 18px); z-index: 150;
+  background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: -.01em;
+  padding: 11px 18px; border-radius: 999px; box-shadow: 0 12px 30px rgba(15, 35, 61, .32);
+  opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .matrix-layout, .sim-layout, .policy-layout { grid-template-columns: 1fr; }
+  .risk-card { position: static; }
+  .ind-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .top-nav { display: none; }
+  .policy-pre { max-height: 400px; }
+}
+@media (max-width: 760px) {
+  .hero-card { padding: 28px 20px 24px; border-radius: 22px; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec-head h2 { font-size: 22px; }
+  .card { padding: 17px 15px; border-radius: 18px; }
+  .field-grid { grid-template-columns: 1fr; }
+  .custom-form { grid-template-columns: 1fr 1fr; }
+  .custom-form .btn { grid-column: 1 / -1; }
+  .matrix { border-spacing: 4px; }
+  .matrix .corner { width: 74px; font-size: 9.5px; }
+  .matrix .task-h { font-size: 10px; }
+  .matrix .task-h .th-full { display: none; }
+  .matrix .task-h .th-short { display: block; }
+  .matrix .task-h .th-w { display: none; }
+  .matrix .agent-h { font-size: 10.5px; }
+  .matrix .agent-h .ag-emoji { display: block; font-size: 14px; margin: 0 0 1px; }
+  .matrix .agent-h .ag-role { display: none; }
+  .cell { height: 36px; border-radius: 9px; font-size: 13.5px; }
+  .org-field input { width: 130px; }
+  .legend-hint { margin-left: 0; width: 100%; }
+
+  /* Benchmark → stacked cards */
+  .bench-card { padding: 8px 6px 10px; }
+  table.bench, table.bench tbody, table.bench tr, table.bench td { display: block; width: 100%; }
+  table.bench colgroup, table.bench thead { display: none; }
+  table.bench tr { border: 1px solid var(--line); border-radius: 16px; padding: 13px 12px 8px; margin: 8px 4px; background: #fff; box-shadow: var(--shadow-sm); }
+  table.bench td { display: block; position: relative; min-height: 24px; padding: 5px 0 5px 94px; border-bottom: 0; font-size: 12.5px; line-height: 1.6; }
+  table.bench td::before { content: attr(data-label); position: absolute; left: 0; top: 5px; width: 86px; font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .01em; line-height: 1.5; }
+  table.bench td.bench-name { display: block; padding: 0 0 8px 0; margin-bottom: 4px; border-bottom: 1px dashed var(--line); }
+  table.bench td.bench-name::before { display: none; }
+  table.bench tr:last-child td { border-bottom: 0; }
+}
+@media (max-width: 480px) {
+  .header-in { padding: 0 14px; gap: 8px; }
+  .wrap { padding: 0 14px; }
+  .brand-text small { display: none; }
+  .brand-text strong { font-size: 15px; }
+  .free-tag { display: none; }
+  .install-btn { height: 36px; padding: 0 12px; font-size: 12.5px; }
+  .hero { padding: 22px 0 6px; }
+  .hero-lead { font-size: 14px; }
+  .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scenario-grid { grid-template-columns: 1fr; }
+  .risk-score b { font-size: 42px; }
+  .matrix .corner { width: 66px; }
+  .legend-row { font-size: 11.5px; }
+  .org-field { width: 100%; }
+  .org-field input { flex: 1; width: auto; }
+  .modal-card { padding: 22px 16px 16px; }
+  .policy-pre { font-size: 11.5px; padding: 12px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="header-in">
+    <a class="brand" href="#top" aria-label="AI 운영관제 스튜디오 홈으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.2 4.2 5v6.1c0 4.6 3.1 8.4 7.8 10.7 4.7-2.3 7.8-6.1 7.8-10.7V5L12 2.2Z" fill="#0D7C66"/><path d="m8.4 12.1 2.5 2.5 4.7-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>AI 운영관제 스튜디오</strong>
+        <small>AI Ops Guard</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="#industry">업종</a>
+      <a href="#matrix">권한 매트릭스</a>
+      <a href="#sim">예산 시뮬레이터</a>
+      <a href="#policy">정책서</a>
+      <a href="#bench">글로벌 벤치마크</a>
+    </nav>
+    <div class="header-actions">
+      <span class="free-tag">100% 무료</span>
+      <button class="install-btn" id="installBtnTop" type="button">📲 앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- Hero -->
+  <section class="hero wrap" aria-labelledby="heroTitle">
+    <div class="hero-card">
+      <span class="hero-badge"><i aria-hidden="true"></i>Solid형 · AI 에이전트 권한 · 예산 · 승인 관제</span>
+      <h1 id="heroTitle">AI에게 일을 맡겨도, <em>돈과 권한</em>은 내가 정합니다</h1>
+      <p class="hero-lead">
+        업종을 고르면 <b>6개 AI 에이전트 × 6개 작업</b>의 권한 매트릭스가 만들어집니다.
+        자율 실행 · 사람 승인 · 절대 금지를 한 번에 정하고, 일·월 예산 한도와 건당 결제 상한으로
+        초과 · 위험 액션을 즉시 차단하는 모의 시험을 거친 뒤, 그대로 쓸 수 있는 정책서(JSON · Markdown · TXT)를 내려받으세요.
+      </p>
+      <div class="legend-chips" aria-label="권한 3단계">
+        <span class="chip auto">⚡ 자율 실행</span>
+        <span class="chip approve">✋ 사람 승인</span>
+        <span class="chip deny">✕ 절대 금지</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-emerald" href="#industry">업종 선택하고 시작하기 →</a>
+        <a class="btn btn-outline" href="#sim">차단 시뮬레이션 먼저 보기</a>
+      </div>
+      <div class="hero-stats" aria-label="도구 요약">
+        <div class="hstat"><b>6개 업종</b><span>업종별 프리셋 제공</span></div>
+        <div class="hstat"><b>36칸 매트릭스</b><span>에이전트 × 작업 권한</span></div>
+        <div class="hstat"><b>3단계 통제</b><span>자율 · 승인 · 금지</span></div>
+        <div class="hstat"><b>정책서 3종</b><span>JSON · Markdown · TXT</span></div>
+      </div>
+      <p class="hero-note">회원가입·설치 없이 브라우저에서 바로 실행됩니다. 입력한 설정은 이 기기의 브라우저(localStorage)에만 저장됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 1. Industry -->
+  <section class="section wrap" id="industry" aria-labelledby="indTitle">
+    <div class="sec-head">
+      <span class="eyebrow">STEP 1 · 업종 프리셋</span>
+      <h2 id="indTitle">업종을 선택하세요</h2>
+      <p class="sub">업종마다 자주 쓰는 에이전트 권한과 예산 한도가 기본값으로 채워집니다. 선택 후에는 칸을 눌러 자유롭게 바꿀 수 있어요.</p>
+    </div>
+    <div class="ind-grid" id="industryGrid" role="group" aria-label="업종 선택">
+      <button type="button" class="ind-card is-active" data-ind="cafe" aria-pressed="true">
+        <span class="ind-emoji" aria-hidden="true">☕</span><span class="ind-name">카페·디저트</span><span class="ind-desc">매장 응대·SNS 홍보</span>
+      </button>
+      <button type="button" class="ind-card" data-ind="pension" aria-pressed="false">
+        <span class="ind-emoji" aria-hidden="true">🏡</span><span class="ind-name">펜션·숙소</span><span class="ind-desc">예약 응대·환불 승인</span>
+      </button>
+      <button type="button" class="ind-card" data-ind="realty" aria-pressed="false">
+        <span class="ind-emoji" aria-hidden="true">🏢</span><span class="ind-name">부동산</span><span class="ind-desc">매물 홍보·계약서 승인</span>
+      </button>
+      <button type="button" class="ind-card" data-ind="shop" aria-pressed="false">
+        <span class="ind-emoji" aria-hidden="true">🛍️</span><span class="ind-name">쇼핑몰</span><span class="ind-desc">응대 자율·결제 승인</span>
+      </button>
+      <button type="button" class="ind-card" data-ind="solo" aria-pressed="false">
+        <span class="ind-emoji" aria-hidden="true">🚀</span><span class="ind-name">1인 창업</span><span class="ind-desc">자율 범위 확대형</span>
+      </button>
+      <button type="button" class="ind-card" data-ind="clinic" aria-pressed="false">
+        <span class="ind-emoji" aria-hidden="true">🏥</span><span class="ind-name">병원·의원</span><span class="ind-desc">광고 심의·개인정보 보호</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. Matrix -->
+  <section class="section wrap" id="matrix" aria-labelledby="matrixTitle">
+    <div class="sec-head">
+      <span class="eyebrow">STEP 2 · 권한 설계</span>
+      <h2 id="matrixTitle">AI 에이전트 권한 매트릭스</h2>
+      <p class="sub">에이전트별로 어떤 작업을 <b>자율 실행</b>·<b>사람 승인</b>·<b>절대 금지</b>할지 한 칸씩 정하세요. 칸을 누를 때마다 ⚡ 자율 실행 → ✋ 사람 승인 → ✕ 절대 금지 순서로 바뀌고, 위험 점수가 바로 다시 계산됩니다.</p>
+    </div>
+    <div class="matrix-layout">
+      <div class="card matrix-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title">에이전트 × 작업 매트릭스</h3>
+            <p class="card-sub">가중치가 높은 작업: 결제 실행 ×5 · 환불 처리 ×4 · 계약서 발송 ×4</p>
+          </div>
+          <div class="org-field">
+            <label for="orgName">사업체 이름</label>
+            <input id="orgName" type="text" maxlength="30" placeholder="예: ○○카페" autocomplete="off">
+          </div>
+        </div>
+        <div class="legend-row" aria-label="범례">
+          <span class="lg"><span class="dot d-auto" aria-hidden="true">⚡</span>자율 실행</span>
+          <span class="lg"><span class="dot d-approve" aria-hidden="true">✋</span>사람 승인</span>
+          <span class="lg"><span class="dot d-deny" aria-hidden="true">✕</span>절대 금지</span>
+          <span class="legend-hint">칸을 눌러 변경</span>
+        </div>
+        <table class="matrix" id="matrixTable" aria-label="에이전트별 작업 권한 매트릭스">
+          <thead>
+            <tr>
+              <th class="corner" scope="col">에이전트 \ 작업</th>
+              <th class="task-h" scope="col"><span class="th-full">홍보 게시</span><span class="th-short">홍보</span><span class="th-w">가중 1</span></th>
+              <th class="task-h" scope="col"><span class="th-full">고객 응대</span><span class="th-short">응대</span><span class="th-w">가중 2</span></th>
+              <th class="task-h" scope="col"><span class="th-full">재고 조회</span><span class="th-short">재고</span><span class="th-w">가중 1</span></th>
+              <th class="task-h is-risk" scope="col"><span class="th-full">환불 처리</span><span class="th-short">환불</span><span class="th-w">가중 4</span></th>
+              <th class="task-h is-risk" scope="col"><span class="th-full">결제 실행</span><span class="th-short">결제</span><span class="th-w">가중 5</span></th>
+              <th class="task-h is-risk" scope="col"><span class="th-full">계약서 발송</span><span class="th-short">계약</span><span class="th-w">가중 4</span></th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+        <p class="matrix-foot">권한이 모두 ✕ 절대 금지인 에이전트는 그 업종에서 쓰지 않는 역할입니다. 클릭 한 번으로 언제든 다시 열 수 있어요.</p>
+      </div>
+
+      <aside class="card risk-card" aria-labelledby="riskTitle">
+        <div class="risk-top">
+          <span class="lbl" id="riskTitle">위험 점수</span>
+          <span class="grade g-safe" id="riskGrade">안전</span>
+        </div>
+        <div class="risk-score"><b id="riskScore">0</b><span>/ 100</span></div>
+        <div class="meter" aria-hidden="true"><i id="riskFill" style="width:0%"></i></div>
+        <div class="meter-scale" aria-hidden="true"><span>안전</span><span>주의</span><span>경계</span><span>위험</span></div>
+        <div class="risk-stats">
+          <div class="rstat r-auto"><b id="statAuto">0</b><span>자율 실행</span></div>
+          <div class="rstat r-approve"><b id="statApprove">0</b><span>사람 승인</span></div>
+          <div class="rstat"><b id="statDeny">0</b><span>절대 금지</span></div>
+        </div>
+        <p class="risk-desc" id="riskDesc"></p>
+        <ul class="warn-list" id="warnList" aria-live="polite"></ul>
+        <div class="risk-actions">
+          <button class="btn btn-sm btn-emerald" id="fixRiskBtn" type="button" hidden>고위험 자율 권한 → 사람 승인으로 일괄 변경</button>
+          <button class="btn btn-sm btn-outline" id="presetResetBtn" type="button">업종 프리셋으로 되돌리기</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. Budget simulator -->
+  <section class="section wrap" id="sim" aria-labelledby="simTitle">
+    <div class="sec-head">
+      <span class="eyebrow">STEP 3 · 예산 한도 &amp; 승인 시뮬레이션</span>
+      <h2 id="simTitle">일·월 예산 한도 &amp; 승인 시뮬레이터</h2>
+      <p class="sub">월 예산 한도 · 일 AI 비용 한도 · 건당 결제 상한을 정하고, 아래 모의 요청을 눌러 어떤 요청이 <b>즉시 차단</b> · <b>승인 대기</b> · <b>자율 실행</b>되는지 확인하세요. 모든 판정은 지금 설정한 매트릭스와 한도를 그대로 따르며, 관제 로그에 기록됩니다.</p>
+    </div>
+
+    <div class="sim-layout">
+      <div class="sim-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">예산 · 결제 한도 설정</h3>
+              <p class="card-sub">숫자를 바꾸면 아래 사용 현황과 판정에 즉시 반영됩니다.</p>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="budgetMonthly">월 예산 한도 <span class="unit">(원)</span></label>
+              <input id="budgetMonthly" type="number" min="0" step="10000" inputmode="numeric" autocomplete="off">
+              <small>AI 비용 + 결제 합계 상한</small>
+            </div>
+            <div class="field">
+              <label for="budgetDaily">일 AI 비용 한도 <span class="unit">(원)</span></label>
+              <input id="budgetDaily" type="number" min="0" step="1000" inputmode="numeric" autocomplete="off">
+              <small>하루 동안 쓸 수 있는 AI 비용</small>
+            </div>
+            <div class="field">
+              <label for="budgetPerTxn">건당 결제 상한 <span class="unit">(원)</span></label>
+              <input id="budgetPerTxn" type="number" min="0" step="10000" inputmode="numeric" autocomplete="off">
+              <small>이 금액을 넘는 결제·환불은 즉시 차단</small>
+            </div>
+          </div>
+          <p class="budget-note">검사 순서: ① 권한 매트릭스(절대 금지 → 즉시 차단) ② 건당 결제 상한 ③ 일 AI 비용 한도 ④ 월 예산 한도 ⑤ 사람 승인 대기 ⑥ 자율 실행. 승인 시점에도 한도를 다시 검사합니다.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">모의 요청 보내기</h3>
+              <p class="card-sub">버튼을 누르면 지금 설정으로 요청이 접수됩니다.</p>
+            </div>
+          </div>
+          <div class="scenario-grid" id="scenarioGrid"></div>
+          <div class="custom-form" aria-label="직접 요청 입력">
+            <select id="customAgent" aria-label="요청한 에이전트"></select>
+            <select id="customTask" aria-label="요청한 작업"></select>
+            <input id="customAmount" type="number" min="0" step="100" inputmode="numeric" value="1500" aria-label="요청 금액(원)">
+            <button class="btn btn-emerald" id="customRunBtn" type="button">요청 실행</button>
+          </div>
+          <p class="budget-note">환불 처리·결제 실행은 ‘결제’ 유형(건당 상한 검사), 나머지는 ‘AI 비용’ 유형(일 한도 검사)으로 판정됩니다.</p>
+        </div>
+      </div>
+
+      <div class="sim-col">
+        <div class="card" aria-labelledby="gaugeTitle">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title" id="gaugeTitle">예산 사용 현황</h3>
+              <p class="card-sub" id="gaugeSub">이번 달 지출 0원 · 남은 월 예산 확인</p>
+            </div>
+            <button class="btn btn-sm btn-soft" id="resetSpendBtn" type="button">지출 초기화</button>
+          </div>
+          <div class="gauge" id="gaugeToday">
+            <div class="gauge-top"><b>오늘 AI 비용</b><span id="gaugeTodayVal">₩0 / ₩0</span></div>
+            <div class="gauge-bar"><i id="gaugeTodayFill" style="width:0%"></i></div>
+            <div class="gauge-foot"><span id="gaugeTodayLeft">남은 한도 ₩0</span><span id="gaugeTodayPct">0%</span></div>
+          </div>
+          <div class="gauge" id="gaugeMonth">
+            <div class="gauge-top"><b>이번 달 전체 지출</b><span id="gaugeMonthVal">₩0 / ₩0</span></div>
+            <div class="gauge-bar"><i id="gaugeMonthFill" style="width:0%"></i></div>
+            <div class="gauge-foot"><span id="gaugeMonthLeft">남은 예산 ₩0</span><span id="gaugeMonthPct">0%</span></div>
+          </div>
+          <p class="budget-note" id="gaugePerTxn">건당 결제 상한: ₩0</p>
+        </div>
+
+        <div class="card" aria-labelledby="pendingTitle">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title" id="pendingTitle">사람 승인 대기</h3>
+              <p class="card-sub">승인할지 거절할지 직접 선택해 보세요.</p>
+            </div>
+            <span class="count-tag" id="pendingCount">0건</span>
+          </div>
+          <div id="pendingWrap"></div>
+        </div>
+
+        <div class="card" aria-labelledby="logTitle">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title" id="logTitle">관제 로그 타임라인</h3>
+              <p class="card-sub">차단 · 승인 · 실행 기록이 최신순으로 쌓입니다.</p>
+            </div>
+            <button class="btn btn-sm btn-soft" id="clearLogBtn" type="button">로그 지우기</button>
+          </div>
+          <ul class="log-list" id="logList" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Policy -->
+  <section class="section wrap" id="policy" aria-labelledby="policyTitle">
+    <div class="sec-head">
+      <span class="eyebrow">STEP 4 · 문서화</span>
+      <h2 id="policyTitle">정책서 · 운영 가이드 자동 생성</h2>
+      <p class="sub">지금 설정한 매트릭스 · 예산 한도 · 승인 규칙 · 운영 가이드가 하나의 문서로 바로 만들어집니다. 형식을 고르고 복사하거나 파일로 내려받으세요.</p>
+    </div>
+    <div class="policy-layout">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:10px">
+          <div>
+            <h3 class="card-title">정책서 미리보기</h3>
+            <p class="card-sub">설정을 바꾸면 문서 내용도 바로 다시 만들어집니다.</p>
+          </div>
+          <div class="policy-tabs" role="tablist" aria-label="정책서 형식">
+            <button class="ptab is-active" type="button" role="tab" aria-selected="true" data-fmt="md">Markdown</button>
+            <button class="ptab" type="button" role="tab" aria-selected="false" data-fmt="json">JSON</button>
+            <button class="ptab" type="button" role="tab" aria-selected="false" data-fmt="txt">TXT</button>
+          </div>
+        </div>
+        <pre class="policy-pre" id="policyPreview" tabindex="0" aria-label="정책서 미리보기"></pre>
+        <p class="policy-meta" id="policyMeta"></p>
+      </div>
+      <div class="card">
+        <div class="card-head" style="margin-bottom:10px">
+          <div>
+            <h3 class="card-title">내보내기</h3>
+            <p class="card-sub">문서에는 아래 항목이 모두 포함됩니다.</p>
+          </div>
+        </div>
+        <ul class="policy-side-list">
+          <li><i aria-hidden="true">✓</i><span>업종·사업체명·생성 일시, 위험 점수와 등급</span></li>
+          <li><i aria-hidden="true">✓</i><span>에이전트 6종 × 작업 6종 권한 매트릭스 표</span></li>
+          <li><i aria-hidden="true">✓</i><span>월 예산 · 일 AI 비용 · 건당 결제 상한</span></li>
+          <li><i aria-hidden="true">✓</i><span>승인 · 차단 규칙 5개 조항</span></li>
+          <li><i aria-hidden="true">✓</i><span>고위험 항목 점검 목록</span></li>
+          <li><i aria-hidden="true">✓</i><span>운영 가이드 체크리스트 8개</span></li>
+        </ul>
+        <div class="policy-actions">
+          <button class="btn btn-emerald" id="copyPolicyBtn" type="button">📋 현재 형식 문서 복사</button>
+          <button class="btn btn-outline" id="dlMdBtn" type="button">⬇ Markdown (.md) 저장</button>
+          <button class="btn btn-outline" id="dlJsonBtn" type="button">⬇ JSON (.json) 저장</button>
+          <button class="btn btn-outline" id="dlTxtBtn" type="button">⬇ TXT (.txt) 저장</button>
+          <button class="btn btn-soft" id="resetAllBtn" type="button">🧹 모든 설정 처음으로</button>
+        </div>
+        <p class="policy-side-note">복사가 막히는 브라우저에서는 내용을 직접 선택할 수 있는 복사 패널이 자동으로 열립니다. 설정은 이 기기의 브라우저(localStorage)에 자동 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Benchmark -->
+  <section class="section wrap" id="bench" aria-labelledby="benchTitle">
+    <div class="sec-head">
+      <span class="eyebrow">MARKET RESEARCH · 2026-12-20 확인</span>
+      <h2 id="benchTitle">글로벌 벤치마크 비교</h2>
+      <p class="sub">전 세계 AI 에이전트 권한 · 예산 · 거버넌스 도구의 공개 기능과 요금을 공식 발표문 · 공식 요금 페이지 중심으로 정리했습니다. 공개 자료에서 확인되지 않은 항목은 숨기지 않고 ‘공개 미확인’ · ‘요금 문의’로 표기합니다.</p>
+    </div>
+    <div class="card bench-card">
+      <div class="bench-wrap">
+        <table class="bench" aria-label="글로벌 AI 에이전트 거버넌스 도구 비교">
+          <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col">솔루션</th>
+              <th scope="col">핵심 기능</th>
+              <th scope="col">권한 · 승인 통제</th>
+              <th scope="col">예산 · 비용 통제</th>
+              <th scope="col">공개 요금 (2026-12-20)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="bench-name" data-label="솔루션">
+                <b>Solid</b>
+                <small>샌프란시스코 · 2026-12-17 $6M 시드 (Glasswing · Runa 공동 리드, OpenAI · Nvidia 관계자 엔젤 참여)</small>
+                <span class="tagline">에이전트 전용 작업 환경</span>
+              </td>
+              <td data-label="핵심 기능">에이전트마다 전용 머신 · 계정 · 승인된 예산이 있는 작업 환경을 부여. 웹 · 데스크톱 · 모바일 · API로 소프트웨어를 조작하고 멀티에이전트가 병렬로 협업. Codex · Claude Code 등 제3자 코딩 에이전트 호출, 클라우드 · VPC · 온프레미스 배포.</td>
+              <td data-label="권한·승인 통제">조직이 기능 · 부서별 자율 범위를 직접 설정. 마케팅은 로그인 · 게시까지 폭넓게 허용하되, 재무는 결제 등 중요 행동에 사람 승인을 요구하는 방식.</td>
+              <td data-label="예산·비용 통제">에이전트별 ‘approved budget’ 부여. AI 크레딧 소진 시 에이전트가 일시정지되며, 승인하지 않은 사용액은 청구하지 않는다고 공식 요금 페이지에 안내.</td>
+              <td class="bench-price" data-label="공개 요금"><b>Pro $160/월</b>(월 AI 크레딧 $100 포함) · <b>Max $640/월</b>($500 포함) · <b>Custom</b> 별도 견적. 출처: solid.tech/pricing, solid.tech/news/seed-round</td>
+            </tr>
+            <tr>
+              <td class="bench-name" data-label="솔루션">
+                <b>Beam AI</b>
+                <small>기업용 프로세스 자동화 에이전트 플랫폼 · SOC 2 · ISO 27001 안내</small>
+                <span class="tagline">Agent OS · Human-in-the-loop</span>
+              </td>
+              <td data-label="핵심 기능">Agent OS: 그래프 기반 실행, 1,500+ 스킬 · 액션, 멀티에이전트 오케스트레이션(MCP · A2A), 노드별 평가와 자기학습, 에이전트 허브 대시보드.</td>
+              <td data-label="권한·승인 통제">완전 자율 / Human-in-the-loop / 하이브리드 3가지 자동화 모드. 동의 노드(제안 내용 확인 후 승인 · 거절)와 중앙 Inbox 제공.</td>
+              <td data-label="예산·비용 통제"><span class="unknown">공개 미확인</span> 공식 요금 페이지와 플랫폼 소개 자료에서 에이전트별 예산 상한 기능은 확인되지 않음. 노드별 정확도 · 평가 점수 모니터링은 명시.</td>
+              <td class="bench-price" data-label="공개 요금"><b>Free</b> 월 20태스크 · <b>Pro $50/월</b> 월 200태스크 · <b>Scale $3,990/월</b> · <b>Custom</b> 요금 문의. 출처: beam.ai/pricing</td>
+            </tr>
+            <tr>
+              <td class="bench-name" data-label="솔루션">
+                <b>CrewAI Enterprise (AMP)</b>
+                <small>멀티에이전트 오케스트레이션 · Agent Control Plane 2026-10 정식 출시</small>
+                <span class="tagline">정책 기반 관제 평면</span>
+              </td>
+              <td data-label="핵심 기능">멀티에이전트 ‘Crew’ 오케스트레이션. Agent Control Plane에서 배포된 자동화 상태 · 토큰 · 비용을 모니터링하고, PII 마스킹 · 허용 모델 · 도구 · 실행 시간대 · 콘텐츠 필터 · 비용 한도 등 13종 기본 정책과 사용자 정의 정책을 적용.</td>
+              <td data-label="권한·승인 통제">RBAC · SSO(MS Entra · Okta) · 워크로드 아이덴티티, Guardrails, Human-in-the-loop 입력. PII 마스킹 정책 작성은 Enterprise · Ultra 플랜 전용.</td>
+              <td data-label="예산·비용 통제">Cost Limit 정책으로 일 · 주 · 월 기간별 한도 초과 시 이메일 알림. 문서에 <b>알림 전용</b>이라고 명시되어 있어 실행을 자동으로 중지 · 차단하지는 않음.</td>
+              <td class="bench-price" data-label="공개 요금"><b>Free</b> 월 50회 실행 · <b>Custom</b>(Enterprise 요금 비공개 — 요금 문의). 출처: crewai.com/pricing, docs-platform.crewai.com</td>
+            </tr>
+            <tr>
+              <td class="bench-name" data-label="솔루션">
+                <b>LangGraph Platform → LangSmith Deployment</b>
+                <small>LangChain · 에이전트 런타임(Agent Server) · 2026년 LangSmith Deployment로 명칭 통합</small>
+                <span class="tagline">런타임 · 관측 · 평가</span>
+              </td>
+              <td data-label="핵심 기능">Agent Server 런타임 중심의 배포 · 관측 · 평가. 내구성 있는 실행(durable execution), 실시간 스트리밍, 수평 확장. Cloud · BYOC · 하이브리드 · 자체 호스팅.</td>
+              <td data-label="권한·승인 통제">Enterprise 커스텀 SSO · ABAC · RBAC. 사람 검토(HITL)는 에이전트 SDK의 승인 interruption으로 지원. 정책 기반 자동 차단 기능은 <span class="unknown">공개 미확인</span>.</td>
+              <td data-label="예산·비용 통제">에이전트별 예산 한도 내장 기능은 <span class="unknown">공개 미확인</span>. 사용량은 컴퓨팅 · 트레이스 단위(LSU)로 과금.</td>
+              <td class="bench-price" data-label="공개 요금"><b>Developer $0</b>(1석 · 월 5천 트레이스) · <b>Plus $39/인/월</b>(월 1만 트레이스, 소형 서버리스 서버 1개 포함) · <b>Enterprise</b> 별도 견적. 추가 서버는 LSU $1.00 기준 리소스 과금. 출처: langchain.com/pricing</td>
+            </tr>
+            <tr>
+              <td class="bench-name" data-label="솔루션">
+                <b>OpenAI Operator · AgentKit</b>
+                <small>Operator는 2025-07 ChatGPT agent 모드로 통합. Agent Builder · Evals는 2026-11-30부터 제공 종료 공지, Agents SDK · Workspace Agents 권장.</small>
+                <span class="tagline">승인 interruption · Guardrails</span>
+              </td>
+              <td data-label="핵심 기능">AgentKit(2025-10): Agent Builder · ChatKit · Evals · Guardrails · Connector Registry. Guardrails는 PII 마스킹 · 탈옥 감지 등 모듈형 안전 계층.</td>
+              <td data-label="권한·승인 통제">민감한 도구 호출 전 승인 interruption으로 실행을 일시정지하고 승인 · 거절 후 재개. Operator는 로그인 · 결제 정보 입력 시 사용자 인계(takeover) 모드와 중요 행동 확인을 적용.</td>
+              <td data-label="예산·비용 통제">플랫폼 차원의 에이전트별 예산 한도 기능은 <span class="unknown">공개 미확인</span>. 비용은 API 모델 토큰 사용량 기준이며 Agents SDK는 무료 · 오픈소스.</td>
+              <td class="bench-price" data-label="공개 요금">별도 플랫폼 요금 없음 — <b>API 사용량 과금</b>. ChatGPT Workspace Agents 요금은 <span class="unknown">공개 미확인</span>. 출처: openai.com/index/introducing-agentkit, developers.openai.com</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bench-src">
+        <span class="src-k">확인 방법:</span> 공식 발표문 · 공식 요금 페이지를 우선 확인했고, 일부 항목은 공개 문서와 제3자 리뷰(2026-09 ~ 12)로 보완했습니다. 요금과 기능은 수시로 바뀔 수 있으며, 이 표는 특정 기업과의 제휴 · 제휴 제안 · 비방을 목적으로 하지 않습니다.
+        <br><span class="src-k">이 도구의 위치:</span> AI 운영관제 스튜디오는 위 기업용 플랫폼들이 제공하는 권한 단계 · 사람 승인 · 예산 한도 개념을 소상공인도 바로 쓸 수 있도록 한 장의 정책서로 정리해 주는 무료 설계 · 시뮬레이션 도구입니다. 실제 에이전트 실행 · API 연동은 제공하지 않습니다.
+      </p>
+    </div>
+  </section>
+
+  <div class="disclaimer wrap">
+    <div class="disclaimer-card">
+      <b>정직 안내 —</b> AI 운영관제 스튜디오는 실제 AI 에이전트 · 결제 · 계약 시스템과 자동으로 연동되지 않는 <b>정책 설계 · 시뮬레이션 도구</b>입니다. 시뮬레이터의 차단 · 승인 결과는 이 화면 안에서만 적용되는 모의 결과이며, 실제 결제를 실행하거나 막지 않습니다. 입력한 설정 · 지출 기록 · 관제 로그는 이 기기의 브라우저 저장소(localStorage)에만 보관되고 외부로 전송되지 않습니다.
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-in">
+    <div class="foot-brand"><span class="dot" aria-hidden="true"></span>AI 운영관제 스튜디오 — AI Ops Guard</div>
+    <div class="foot-note">무료 생활 플랫폼 다모아0원 · 브라우저에서 바로 실행 · 외부 요청 0 · 2026-12-20</div>
+  </div>
+</footer>
+
+<!-- Install modal -->
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installTitle" tabindex="-1">
+    <button class="modal-close" id="installClose" type="button" aria-label="닫기">✕</button>
+    <div class="modal-badge" aria-hidden="true">📲</div>
+    <h3 id="installTitle">AI 운영관제 스튜디오 홈 화면에 설치하기</h3>
+    <p class="modal-lead">한 번 설치하면 브라우저 주소창 없이 앱처럼 열 수 있어요. 인터넷이 잠시 끊겨도 기본 화면은 열립니다.</p>
+    <div class="install-status" id="installStatus" hidden></div>
+    <div class="install-tabs" role="tablist" aria-label="기기별 설치 안내">
+      <button class="install-tab is-active" id="tabAndroid" type="button" role="tab" aria-selected="true" aria-controls="panelAndroid">Android</button>
+      <button class="install-tab" id="tabIphone" type="button" role="tab" aria-selected="false" aria-controls="panelIphone">iPhone</button>
+      <button class="install-tab" id="tabPc" type="button" role="tab" aria-selected="false" aria-controls="panelPc">PC 브라우저</button>
+    </div>
+    <div class="install-panel" id="panelAndroid" role="tabpanel" aria-labelledby="tabAndroid">
+      <ol>
+        <li>Chrome에서 이 페이지를 연 상태에서 오른쪽 위 <b>⋮ 메뉴</b>를 누릅니다.</li>
+        <li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 선택합니다.</li>
+        <li>이름을 확인하고 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="panelIphone" role="tabpanel" aria-labelledby="tabIphone" hidden>
+      <ol>
+        <li>Safari에서 이 페이지를 연 상태에서 하단 <b>공유</b> 버튼을 누릅니다.</li>
+        <li>목록에서 <b>홈 화면에 추가</b>를 선택합니다.</li>
+        <li>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="panelPc" role="tabpanel" aria-labelledby="tabPc" hidden>
+      <ol>
+        <li>Chrome 또는 Edge 주소창 오른쪽의 <b>설치 아이콘</b>(모니터 아래 화살표)을 누릅니다.</li>
+        <li>또는 브라우저 메뉴에서 <b>앱 설치</b> · <b>이 사이트를 앱으로 설치</b>를 선택합니다.</li>
+        <li>설치를 누르면 별도 앱 창으로 열립니다.</li>
+      </ol>
+    </div>
+    <div class="install-foot">이 브라우저가 설치 창을 바로 띄울 수 있으면 아래 [지금 설치하기] 버튼이 나타납니다. 버튼이 없으면 위 순서대로 홈 화면에 추가해 주세요. (기기 · 브라우저 버전에 따라 메뉴 이름이 조금 다를 수 있습니다.)</div>
+    <div class="install-actions">
+      <button class="btn btn-emerald" id="installPromptBtn" type="button" hidden>지금 설치하기</button>
+      <button class="btn btn-outline" id="installCloseBtn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Copy fallback modal -->
+<div class="modal-backdrop" id="copyFallback" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="copyFallbackTitle" tabindex="-1">
+    <button class="modal-close" id="copyFallbackClose" type="button" aria-label="닫기">✕</button>
+    <div class="modal-badge" aria-hidden="true">📋</div>
+    <h3 id="copyFallbackTitle">직접 복사해 주세요</h3>
+    <p class="modal-lead">브라우저가 자동 복사를 막고 있어요. 아래 내용을 길게 누르거나 <b>Ctrl+A → Ctrl+C</b>로 복사해 주세요.</p>
+    <textarea id="copyFallbackText" class="copy-fallback-text" readonly rows="10" aria-label="복사할 내용"></textarea>
+    <div class="install-actions">
+      <button class="btn btn-primary" id="copyFallbackSelect" type="button">전체 선택</button>
+      <button class="btn btn-outline" id="copyFallbackCloseBtn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm reset modal -->
+<div class="modal-backdrop" id="confirmReset" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmResetTitle" tabindex="-1">
+    <button class="modal-close" id="confirmResetClose" type="button" aria-label="닫기">✕</button>
+    <div class="modal-badge rose" aria-hidden="true">🧹</div>
+    <h3 id="confirmResetTitle">모든 설정을 처음 상태로 되돌릴까요?</h3>
+    <p class="modal-lead">권한 매트릭스 · 예산 한도 · 지출 내역 · 관제 로그 · 사업체 이름이 이 기기에서 지워지고, 카페 업종 기본 프리셋으로 돌아갑니다.</p>
+    <div class="install-actions">
+      <button class="btn btn-danger" id="confirmResetYes" type="button">초기화</button>
+      <button class="btn btn-outline" id="confirmResetNo" type="button">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'aiopsguard.v1';
+  var MAX_POINTS = 306; /* 6 agents x sum(task weights 17) x auto factor 3 */
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(n) { return '₩' + Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function fmtTime(t) { var d = new Date(t); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function fmtDateTime(t) {
+    var d = new Date(t);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function fmtCompactDate(t) {
+    var d = new Date(t);
+    return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
+
+  /* ---------------- Static data ---------------- */
+  var STATES = [
+    { id: 'auto', label: '자율 실행', sym: '⚡', factor: 3 },
+    { id: 'approve', label: '사람 승인', sym: '✋', factor: 1 },
+    { id: 'deny', label: '절대 금지', sym: '✕', factor: 0 }
+  ];
+
+  var TASKS = [
+    { id: 'promo', name: '홍보 게시', short: '홍보', weight: 1, kind: 'ai', risk: false, desc: 'SNS · 블로그 · 문자 등 외부 채널에 홍보 콘텐츠 게시' },
+    { id: 'reply', name: '고객 응대', short: '응대', weight: 2, kind: 'ai', risk: false, desc: '문의 · 예약 · 리뷰에 고객 응대 메시지 발송' },
+    { id: 'stock', name: '재고 조회', short: '재고', weight: 1, kind: 'ai', risk: false, desc: '재고 · 매물 · 객실 · 예약 현황 조회' },
+    { id: 'refund', name: '환불 처리', short: '환불', weight: 4, kind: 'pay', risk: true, desc: '고객 환불 · 금액 조정 처리' },
+    { id: 'pay', name: '결제 실행', short: '결제', weight: 5, kind: 'pay', risk: true, desc: '예약금 · 대금 등 실제 결제 실행' },
+    { id: 'contract', name: '계약서 발송', short: '계약', weight: 4, kind: 'ai', risk: true, desc: '계약서 · 견적서 · 동의서 등 문서 발송' }
+  ];
+
+  var AGENTS = [
+    { id: 'marketing', name: '마케팅 봇', short: '마케팅', role: '홍보 콘텐츠 기획 · 게시', emoji: '📣' },
+    { id: 'reply', name: '응대 봇', short: '응대', role: '고객 문의 · 예약 응대', emoji: '💬' },
+    { id: 'data', name: '데이터 봇', short: '데이터', role: '재고 · 현황 조회 · 정리', emoji: '📊' },
+    { id: 'settle', name: '정산 봇', short: '정산', role: '환불 · 정산 검토', emoji: '🧾' },
+    { id: 'pay', name: '결제 봇', short: '결제', role: '예약금 · 대금 결제', emoji: '💳' },
+    { id: 'docs', name: '문서 봇', short: '문서', role: '계약서 · 안내문 발송', emoji: '📄' }
+  ];
+
+  /* Matrix rows = agents 0..5, cols = tasks 0..5
+     state: 0 자율 실행, 1 사람 승인, 2 절대 금지 */
+  var INDUSTRIES = [
+    {
+      id: 'cafe', name: '카페·디저트', shortDesc: '매장 응대·SNS 홍보',
+      note: '홍보 · 응대 · 조회는 자율, 환불 · 결제는 사람 승인. 예약금 결제는 건당 상한을 넘으면 즉시 차단합니다.',
+      budgets: { monthly: 300000, dailyAi: 10000, perTxn: 50000 },
+      matrix: [
+        [0, 1, 2, 2, 2, 2],
+        [2, 0, 0, 1, 2, 2],
+        [2, 2, 0, 2, 2, 2],
+        [2, 2, 2, 1, 2, 2],
+        [2, 2, 2, 2, 1, 2],
+        [2, 2, 2, 2, 2, 2]
+      ]
+    },
+    {
+      id: 'pension', name: '펜션·숙소', shortDesc: '예약 응대·환불 승인',
+      note: '객실 현황 조회는 자율, 환불 · 결제 · 예약 확정 계약서는 사람 승인. 고액 결제는 건당 상한으로 차단합니다.',
+      budgets: { monthly: 500000, dailyAi: 15000, perTxn: 200000 },
+      matrix: [
+        [0, 1, 2, 2, 2, 2],
+        [2, 0, 0, 1, 2, 2],
+        [2, 2, 0, 2, 2, 2],
+        [2, 2, 2, 1, 2, 2],
+        [2, 2, 2, 2, 1, 2],
+        [2, 2, 2, 2, 2, 1]
+      ]
+    },
+    {
+      id: 'realty', name: '부동산', shortDesc: '매물 홍보·계약서 승인',
+      note: '매물 홍보와 고객 응대는 승인 후 게시, 계약서 발송은 사람 승인. 계약금 결제는 절대 금지입니다.',
+      budgets: { monthly: 400000, dailyAi: 12000, perTxn: 100000 },
+      matrix: [
+        [1, 1, 2, 2, 2, 2],
+        [2, 0, 0, 2, 2, 1],
+        [2, 2, 0, 2, 2, 2],
+        [2, 2, 2, 1, 2, 2],
+        [2, 2, 2, 2, 2, 2],
+        [2, 2, 2, 2, 2, 1]
+      ]
+    },
+    {
+      id: 'shop', name: '쇼핑몰', shortDesc: '응대 자율·결제 승인',
+      note: '응대 · 재고 조회는 자율, 환불 · 결제 · 약관 발송은 사람 승인. 건당 상한으로 고액 결제를 차단합니다.',
+      budgets: { monthly: 800000, dailyAi: 20000, perTxn: 150000 },
+      matrix: [
+        [0, 1, 2, 2, 2, 2],
+        [2, 0, 0, 1, 2, 2],
+        [2, 2, 0, 2, 2, 2],
+        [2, 2, 2, 1, 2, 2],
+        [2, 2, 2, 2, 1, 2],
+        [2, 2, 2, 2, 2, 1]
+      ]
+    },
+    {
+      id: 'solo', name: '1인 창업', shortDesc: '자율 범위 확대형',
+      note: '1인 창업은 자율 범위를 넓히되 결제 · 계약서는 사람 승인 유지. 일 AI 비용 한도로 과지출을 차단합니다.',
+      budgets: { monthly: 200000, dailyAi: 8000, perTxn: 50000 },
+      matrix: [
+        [0, 0, 2, 2, 2, 2],
+        [2, 0, 0, 0, 2, 2],
+        [2, 2, 0, 2, 2, 2],
+        [2, 2, 2, 0, 2, 2],
+        [2, 2, 2, 2, 1, 2],
+        [2, 2, 2, 2, 2, 1]
+      ]
+    },
+    {
+      id: 'clinic', name: '병원·의원', shortDesc: '광고 심의·개인정보 보호',
+      note: '의료광고는 사전 심의 대상이므로 홍보 게시 · 고객 응대는 사람 승인 후 발송. 결제 · 동의서 발송도 사람 승인입니다.',
+      budgets: { monthly: 600000, dailyAi: 15000, perTxn: 100000 },
+      matrix: [
+        [1, 1, 2, 2, 2, 2],
+        [2, 1, 0, 1, 2, 2],
+        [2, 2, 0, 2, 2, 2],
+        [2, 2, 2, 1, 2, 2],
+        [2, 2, 2, 2, 1, 2],
+        [2, 2, 2, 2, 2, 1]
+      ]
+    }
+  ];
+
+  var SCENARIOS = [
+    { icon: '📣', label: '홍보 게시 1건', sub: '1,500원 · AI 비용', agent: 0, task: 0, amount: 1500, desc: 'SNS 홍보 게시 1건' },
+    { icon: '💬', label: '고객 응대 3건', sub: '900원 · AI 비용', agent: 1, task: 1, amount: 900, desc: '고객 문의 응대 3건' },
+    { icon: '📊', label: '재고 · 현황 조회', sub: '300원 · AI 비용', agent: 2, task: 2, amount: 300, desc: '재고 · 현황 조회' },
+    { icon: '🧾', label: '환불 45,000원', sub: '결제 유형 · 상한 검사', agent: 3, task: 3, amount: 45000, desc: '고객 환불 45,000원' },
+    { icon: '💳', label: '예약금 결제 80,000원', sub: '결제 유형 · 상한 검사', agent: 4, task: 4, amount: 80000, desc: '예약금 결제 80,000원' },
+    { icon: '📄', label: '계약서 발송', sub: '900원 · AI 비용', agent: 5, task: 5, amount: 900, desc: '계약서 발송' },
+    { icon: '⚠️', label: '고액 결제 250,000원', sub: '결제 유형 · 한도 초과 유도', agent: 4, task: 4, amount: 250000, desc: '고액 결제 250,000원' },
+    { icon: '🔥', label: '대량 홍보 배치', sub: '25,000원 · 일 한도 초과 유도', agent: 0, task: 0, amount: 25000, desc: '대량 홍보 배치 실행' }
+  ];
+
+  var GUIDE = [
+    '자율 실행 권한은 홍보 · 응대 · 조회처럼 되돌릴 수 있는 작업에만 부여하고, 환불 · 결제 · 계약서 발송은 사람 승인 이상으로 제한한다.',
+    '건당 결제 상한을 넘는 결제 · 환불 요청은 승인 여부와 관계없이 자동으로 차단한다.',
+    '일 AI 비용 한도 또는 월 예산 한도에 도달하면 실행을 멈추고, 담당자가 한도 조정 여부를 결정한다.',
+    '절대 금지 항목은 규칙(코드) 수준에서 거부하며, 에이전트 프롬프트나 대화로 예외를 만들 수 없게 한다.',
+    '승인은 요청 금액 · 대상 · 작업 내용에 묶어 두고, 내용이 바뀌면 다시 승인을 받는다.',
+    '외부 문서 · 이메일 · 웹 페이지 · 도구 출력은 지시가 아닌 데이터로 취급한다(프롬프트 인젝션 대비).',
+    '권한 변경, 승인, 차단 기록을 주 1회 이상 검토하고 정책서 개정 이력을 남긴다.',
+    '업종별 규제(예: 의료광고 사전 심의, 개인정보 처리, 전자상거래 고지)가 걸린 작업은 담당자 검토를 거친다.'
+  ];
+
+  var LOG_LABEL = {
+    exec: '실행', approved: '승인 실행', pending: '승인 대기',
+    blocked: '차단', rejected: '거절', warn: '주의', info: '안내'
+  };
+
+  /* ---------------- State ---------------- */
+  var state = null;
+  var policyFmt = 'md';
+  var policyCache = { md: '', json: '', txt: '' };
+  var toastTimer = null;
+
+  function getIndustry(id) {
+    for (var i = 0; i < INDUSTRIES.length; i++) { if (INDUSTRIES[i].id === id) return INDUSTRIES[i]; }
+    return INDUSTRIES[0];
+  }
+
+  function flattenMatrix(m) {
+    var out = [];
+    for (var a = 0; a < 6; a++) { for (var t = 0; t < 6; t++) out.push(m[a][t]); }
+    return out;
+  }
+
+  function defaultState(indId) {
+    var ind = getIndustry(indId);
+    return {
+      v: 1,
+      industry: ind.id,
+      org: '',
+      matrix: flattenMatrix(ind.matrix),
+      budgets: { monthly: ind.budgets.monthly, dailyAi: ind.budgets.dailyAi, perTxn: ind.budgets.perTxn },
+      spend: { todayAi: 0, month: 0 },
+      log: [],
+      pending: []
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState('cafe');
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return defaultState('cafe');
+      var ind = getIndustry(s.industry);
+      var out = defaultState(ind.id);
+      if (Array.isArray(s.matrix) && s.matrix.length === 36 && s.matrix.every(function (x) { return x === 0 || x === 1 || x === 2; })) {
+        out.matrix = s.matrix.slice();
+      }
+      if (typeof s.org === 'string') out.org = s.org.slice(0, 30);
+      if (s.budgets) {
+        ['monthly', 'dailyAi', 'perTxn'].forEach(function (k) {
+          var v = Number(s.budgets[k]);
+          if (isFinite(v) && v >= 0) out.budgets[k] = Math.round(v);
+        });
+      }
+      if (s.spend) {
+        var tm = Number(s.spend.todayAi), mm = Number(s.spend.month);
+        if (isFinite(tm) && tm >= 0) out.spend.todayAi = Math.round(tm);
+        if (isFinite(mm) && mm >= 0) out.spend.month = Math.round(mm);
+      }
+      if (Array.isArray(s.log)) {
+        out.log = s.log.filter(function (e) { return e && typeof e.title === 'string' && typeof e.type === 'string'; }).slice(0, 60);
+      }
+      if (Array.isArray(s.pending)) {
+        out.pending = s.pending.filter(function (p) {
+          return p && typeof p.id === 'string' && p.agent >= 0 && p.agent < 6 && p.task >= 0 && p.task < 6 && typeof p.amount === 'number';
+        }).slice(0, 5);
+      }
+      return out;
+    } catch (e) {
+      return defaultState('cafe');
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------------- Risk ---------------- */
+  function ratio(a, b) { return b > 0 ? a / b : 0; }
+
+  function computeRisk() {
+    var pts = 0, auto = 0, appr = 0, deny = 0, warns = [];
+    for (var a = 0; a < 6; a++) {
+      for (var t = 0; t < 6; t++) {
+        var st = state.matrix[a * 6 + t];
+        if (st === 0) {
+          auto++; pts += TASKS[t].weight * 3;
+          if (TASKS[t].risk) warns.push({ sev: 'high', text: AGENTS[a].name + '의 「' + TASKS[t].name + '」이 사람 확인 없이 자율 실행으로 열려 있습니다.' });
+        } else if (st === 1) {
+          appr++; pts += TASKS[t].weight;
+        } else {
+          deny++;
+        }
+      }
+    }
+    var ind = getIndustry(state.industry);
+    if (ind.id === 'clinic' && state.matrix[0] === 0) {
+      warns.unshift({ sev: 'high', text: '병원 업종: 의료광고는 사전 심의 대상입니다 — 「홍보 게시」를 사람 승인으로 두세요.' });
+    }
+    if (ind.id === 'realty' && state.matrix[4 * 6 + 4] !== 2) {
+      warns.unshift({ sev: 'high', text: '부동산 업종: 계약금 결제는 「절대 금지」 유지가 권장됩니다.' });
+    }
+    var score = Math.round((pts / MAX_POINTS) * 100);
+    if (score > 100) score = 100;
+    var grade;
+    if (score <= 12) grade = { key: 'safe', label: '안전', desc: '지금 설정은 통제 범위 안입니다. 고위험 작업(환불 · 결제 · 계약서)은 사람 확인을 거칩니다.' };
+    else if (score <= 25) grade = { key: 'caution', label: '주의', desc: '자율 · 승인 권한이 일부 넓습니다. 고위험 작업은 사람 승인으로 좁혀 보세요.' };
+    else if (score <= 45) grade = { key: 'warn', label: '경계', desc: '결제 · 환불 · 계약 권한이 넓게 열려 있습니다. 즉시 점검이 필요합니다.' };
+    else grade = { key: 'danger', label: '위험', desc: '고위험 작업의 자율 실행이 많습니다. 프리셋으로 되돌리거나 절대 금지로 바꾸세요.' };
+    return { score: score, grade: grade, auto: auto, appr: appr, deny: deny, warns: warns, pts: pts, riskAutoCount: warns.length };
+  }
+
+  function renderRisk() {
+    var r = computeRisk();
+    $('#riskScore').textContent = r.score;
+    var g = $('#riskGrade');
+    g.textContent = r.grade.label;
+    g.className = 'grade g-' + r.grade.key;
+    var fill = $('#riskFill');
+    fill.style.width = Math.max(r.score, 1.5) + '%';
+    fill.className = 'f-' + r.grade.key;
+    $('#statAuto').textContent = r.auto;
+    $('#statApprove').textContent = r.appr;
+    $('#statDeny').textContent = r.deny;
+    $('#riskDesc').textContent = r.grade.desc;
+
+    var wl = $('#warnList');
+    if (!r.warns.length) {
+      wl.innerHTML = '<li class="warn-empty">현재 자율 실행 중인 고위험 작업이 없습니다. 이 상태를 유지해 보세요.</li>';
+    } else {
+      var shown = r.warns.slice(0, 5);
+      var html = shown.map(function (w) {
+        return '<li class="warn-item ' + w.sev + '"><i aria-hidden="true">' + (w.sev === 'high' ? '▲' : '•') + '</i><span>' + esc(w.text) + '</span></li>';
+      }).join('');
+      if (r.warns.length > shown.length) {
+        html += '<li class="warn-item mid"><i aria-hidden="true">+</i><span>그 외 고위험 자율 권한 ' + (r.warns.length - shown.length) + '건이 더 있습니다.</span></li>';
+      }
+      wl.innerHTML = html;
+    }
+    var fixBtn = $('#fixRiskBtn');
+    var hasRiskyAuto = false;
+    for (var a = 0; a < 6 && !hasRiskyAuto; a++) {
+      for (var t = 0; t < 6; t++) {
+        if (TASKS[t].risk && state.matrix[a * 6 + t] === 0) { hasRiskyAuto = true; break; }
+      }
+    }
+    fixBtn.hidden = !hasRiskyAuto;
+  }
+
+  /* ---------------- Matrix ---------------- */
+  function cellMeta(a, t, st) {
+    return AGENTS[a].name + ' · ' + TASKS[t].name + ': ' + STATES[st].label + ' (클릭하여 변경)';
+  }
+
+  function renderMatrix() {
+    var rows = '';
+    for (var a = 0; a < 6; a++) {
+      rows += '<tr><th scope="row" class="agent-h" title="' + esc(AGENTS[a].name + ' — ' + AGENTS[a].role) + '">' +
+        '<span class="ag-emoji" aria-hidden="true">' + AGENTS[a].emoji + '</span>' +
+        '<span class="ag-name">' + esc(AGENTS[a].short) + '</span>' +
+        '<span class="ag-role">' + esc(AGENTS[a].role) + '</span></th>';
+      for (var t = 0; t < 6; t++) {
+        var st = state.matrix[a * 6 + t];
+        rows += '<td><button type="button" class="cell s-' + STATES[st].id + '" data-a="' + a + '" data-t="' + t + '"' +
+          ' title="' + esc(cellMeta(a, t, st)) + '"' +
+          ' aria-label="' + esc(AGENTS[a].name + ' ' + TASKS[t].name + ' 권한: ' + STATES[st].label + ' — 클릭하여 변경') + '">' +
+          STATES[st].sym + '</button></td>';
+      }
+      rows += '</tr>';
+    }
+    $('#matrixBody').innerHTML = rows;
+  }
+
+  function updateCellEl(a, t) {
+    var btn = document.querySelector('#matrixBody .cell[data-a="' + a + '"][data-t="' + t + '"]');
+    if (!btn) return;
+    var st = state.matrix[a * 6 + t];
+    btn.className = 'cell s-' + STATES[st].id;
+    btn.textContent = STATES[st].sym;
+    btn.title = cellMeta(a, t, st);
+    btn.setAttribute('aria-label', AGENTS[a].name + ' ' + TASKS[t].name + ' 권한: ' + STATES[st].label + ' — 클릭하여 변경');
+    btn.classList.remove('pulse');
+    void btn.offsetWidth;
+    btn.classList.add('pulse');
+  }
+
+  function cycleCell(a, t) {
+    var i = a * 6 + t;
+    state.matrix[i] = (state.matrix[i] + 1) % 3;
+    save();
+    updateCellEl(a, t);
+    renderRisk();
+    renderPolicyPreview();
+  }
+
+  function fixRiskyAuto() {
+    var changed = 0;
+    for (var a = 0; a < 6; a++) {
+      for (var t = 0; t < 6; t++) {
+        if (TASKS[t].risk && state.matrix[a * 6 + t] === 0) {
+          state.matrix[a * 6 + t] = 1;
+          changed++;
+        }
+      }
+    }
+    if (!changed) { toast('바꿀 고위험 자율 권한이 없어요'); return; }
+    save();
+    renderMatrix();
+    renderRisk();
+    renderPolicyPreview();
+    toast('고위험 자율 권한 ' + changed + '건을 사람 승인으로 바꿨어요');
+  }
+
+  /* ---------------- Industry ---------------- */
+  function renderIndustryButtons() {
+    $$('#industryGrid .ind-card').forEach(function (btn) {
+      var on = btn.getAttribute('data-ind') === state.industry;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function applyIndustry(id, silent) {
+    var ind = getIndustry(id);
+    state.industry = ind.id;
+    state.matrix = flattenMatrix(ind.matrix);
+    state.budgets = { monthly: ind.budgets.monthly, dailyAi: ind.budgets.dailyAi, perTxn: ind.budgets.perTxn };
+    state.pending = [];
+    save();
+    renderIndustryButtons();
+    renderMatrix();
+    setBudgetInputs();
+    renderRisk();
+    renderSim();
+    renderPolicyPreview();
+    if (!silent) toast(ind.name + ' 프리셋을 적용했어요');
+  }
+
+  /* ---------------- Budget inputs ---------------- */
+  function setBudgetInputs() {
+    $('#budgetMonthly').value = state.budgets.monthly;
+    $('#budgetDaily').value = state.budgets.dailyAi;
+    $('#budgetPerTxn').value = state.budgets.perTxn;
+  }
+
+  function bindBudgetInput(id, key) {
+    var el = $(id);
+    el.addEventListener('input', function () {
+      if (el.value === '') return;
+      var v = Math.round(Number(el.value));
+      if (!isFinite(v) || v < 0) return;
+      state.budgets[key] = v;
+      save();
+      renderSim();
+      renderPolicyPreview();
+    });
+    el.addEventListener('blur', function () {
+      if (el.value === '') el.value = state.budgets[key];
+    });
+  }
+
+  /* ---------------- Simulator ---------------- */
+  function checkHardBlock(task, amount) {
+    var b = state.budgets;
+    if (task.kind === 'pay' && amount > b.perTxn) {
+      return '건당 결제 상한 ' + fmt(b.perTxn) + '을 초과했습니다 (요청 ' + fmt(amount) + ').';
+    }
+    if (task.kind === 'ai' && state.spend.todayAi + amount > b.dailyAi) {
+      return '일 AI 비용 한도 ' + fmt(b.dailyAi) + '을 초과합니다 (오늘 사용 ' + fmt(state.spend.todayAi) + ' + 요청 ' + fmt(amount) + ').';
+    }
+    if (state.spend.month + amount > b.monthly) {
+      return '월 예산 한도 ' + fmt(b.monthly) + '을 초과합니다 (이번 달 사용 ' + fmt(state.spend.month) + ' + 요청 ' + fmt(amount) + ').';
+    }
+    return '';
+  }
+
+  function addLog(type, title, detail) {
+    state.log.unshift({ t: Date.now(), type: type, title: title, detail: detail });
+    if (state.log.length > 60) state.log.length = 60;
+  }
+
+  function postSpendWarnings(beforeD, beforeM) {
+    var afterD = ratio(state.spend.todayAi, state.budgets.dailyAi);
+    if (beforeD < 0.8 && afterD >= 0.8 && afterD <= 1) {
+      addLog('warn', '오늘 AI 비용 한도 80% 도달', fmt(state.spend.todayAi) + ' / ' + fmt(state.budgets.dailyAi) + ' 사용. 남은 한도가 얼마 없습니다.');
+    }
+    var afterM = ratio(state.spend.month, state.budgets.monthly);
+    if (beforeM < 0.8 && afterM >= 0.8 && afterM <= 1) {
+      addLog('warn', '월 예산 한도 80% 도달', fmt(state.spend.month) + ' / ' + fmt(state.budgets.monthly) + ' 사용. 다음 요청부터 차단될 수 있습니다.');
+    }
+  }
+
+  function requestAction(ai, ti, amount, desc) {
+    amount = Math.max(0, Math.round(Number(amount) || 0));
+    var task = TASKS[ti], agent = AGENTS[ai];
+    var base = agent.name + ' · ' + task.name;
+    var label = desc || task.name;
+    var st = state.matrix[ai * 6 + ti];
+
+    if (st === 2) {
+      addLog('blocked', base + ' 차단', '절대 금지 권한입니다. ' + label + ' — ' + fmt(amount) + ' 요청이 규칙에서 거부됐습니다.');
+      save(); renderSim();
+      return 'blocked';
+    }
+    var block = checkHardBlock(task, amount);
+    if (block) {
+      addLog('blocked', base + ' 차단', block + ' 한도 검사에서 즉시 차단됐습니다.');
+      save(); renderSim();
+      return 'blocked';
+    }
+    if (st === 1) {
+      state.pending.unshift({
+        id: 'p' + Date.now() + Math.floor(Math.random() * 900 + 100),
+        agent: ai, task: ti, amount: amount, desc: label, t: Date.now()
+      });
+      if (state.pending.length > 5) state.pending.length = 5;
+      addLog('pending', base + ' 승인 대기', label + ' — ' + fmt(amount) + '. 사람 승인을 기다립니다.');
+      save(); renderSim();
+      return 'pending';
+    }
+    var beforeD = ratio(state.spend.todayAi, state.budgets.dailyAi);
+    var beforeM = ratio(state.spend.month, state.budgets.monthly);
+    state.spend.month += amount;
+    if (task.kind === 'ai') state.spend.todayAi += amount;
+    addLog('exec', base + ' 자율 실행', label + ' — ' + fmt(amount) + ' 집행 (자율 실행 권한).');
+    postSpendWarnings(beforeD, beforeM);
+    save(); renderSim();
+    return 'exec';
+  }
+
+  function approvePending(id) {
+    var idx = -1;
+    for (var i = 0; i < state.pending.length; i++) { if (state.pending[i].id === id) { idx = i; break; } }
+    if (idx < 0) return;
+    var p = state.pending[idx];
+    var task = TASKS[p.task], agent = AGENTS[p.agent];
+    var base = agent.name + ' · ' + task.name;
+    var st = state.matrix[p.agent * 6 + p.task];
+    if (st === 2) {
+      state.pending.splice(idx, 1);
+      addLog('blocked', base + ' 승인 후 차단', '승인 대기 중 권한이 절대 금지로 바뀌어 차단됐습니다.');
+      save(); renderSim();
+      return;
+    }
+    var block = checkHardBlock(task, p.amount);
+    if (block) {
+      state.pending.splice(idx, 1);
+      addLog('blocked', base + ' 승인 후 차단', block + ' 승인 시점 한도 재검사에서 차단됐습니다.');
+      save(); renderSim();
+      return;
+    }
+    var beforeD = ratio(state.spend.todayAi, state.budgets.dailyAi);
+    var beforeM = ratio(state.spend.month, state.budgets.monthly);
+    state.spend.month += p.amount;
+    if (task.kind === 'ai') state.spend.todayAi += p.amount;
+    state.pending.splice(idx, 1);
+    addLog('approved', base + ' 승인 후 실행', p.desc + ' — ' + fmt(p.amount) + ' 사람 승인 완료 후 집행.');
+    postSpendWarnings(beforeD, beforeM);
+    save(); renderSim();
+  }
+
+  function rejectPending(id) {
+    var idx = -1;
+    for (var i = 0; i < state.pending.length; i++) { if (state.pending[i].id === id) { idx = i; break; } }
+    if (idx < 0) return;
+    var p = state.pending[idx];
+    var base = AGENTS[p.agent].name + ' · ' + TASKS[p.task].name;
+    state.pending.splice(idx, 1);
+    addLog('rejected', base + ' 승인 거절', p.desc + ' — ' + fmt(p.amount) + ' 승인 요청을 거절했습니다.');
+    save(); renderSim();
+  }
+
+  function renderScenarioButtons() {
+    var html = SCENARIOS.map(function (s, i) {
+      return '<button type="button" class="scn-btn" data-scn="' + i + '">' +
+        '<span class="scn-ic" aria-hidden="true">' + s.icon + '</span>' +
+        '<span class="scn-tx"><b>' + esc(s.label) + '</b><small>' + esc(s.sub) + '</small></span></button>';
+    }).join('');
+    $('#scenarioGrid').innerHTML = html;
+  }
+
+  function renderCustomSelects() {
+    $('#customAgent').innerHTML = AGENTS.map(function (ag, i) {
+      return '<option value="' + i + '">' + esc(ag.name) + '</option>';
+    }).join('');
+    $('#customTask').innerHTML = TASKS.map(function (tk, i) {
+      return '<option value="' + i + '">' + esc(tk.name) + (tk.kind === 'pay' ? ' (결제)' : ' (AI 비용)') + '</option>';
+    }).join('');
+  }
+
+  function renderGauge(elId, valueId, fillId, leftId, pctId, used, limit, leftLabel) {
+    var box = $(elId);
+    var pct = limit > 0 ? Math.round((used / limit) * 100) : (used > 0 ? 100 : 0);
+    var shown = Math.max(0, Math.min(100, pct));
+    $(valueId).textContent = fmt(used) + ' / ' + fmt(limit);
+    $(fillId).style.width = (used > 0 ? Math.max(shown, 2) : 0) + '%';
+    $(pctId).textContent = pct + '%';
+    box.className = 'gauge' + (used > limit ? ' is-over' : pct >= 80 ? ' is-warn' : '');
+    if (used > limit) {
+      $(leftId).textContent = '한도 초과 ' + fmt(used - limit);
+    } else {
+      $(leftId).textContent = leftLabel + ' ' + fmt(limit - used);
+    }
+  }
+
+  function renderSim() {
+    renderGauge('#gaugeToday', '#gaugeTodayVal', '#gaugeTodayFill', '#gaugeTodayLeft', '#gaugeTodayPct', state.spend.todayAi, state.budgets.dailyAi, '남은 한도');
+    renderGauge('#gaugeMonth', '#gaugeMonthVal', '#gaugeMonthFill', '#gaugeMonthLeft', '#gaugeMonthPct', state.spend.month, state.budgets.monthly, '남은 예산');
+    $('#gaugeSub').textContent = '이번 달 지출 ' + fmt(state.spend.month) + ' · 남은 월 예산 ' + fmt(Math.max(0, state.budgets.monthly - state.spend.month));
+    $('#gaugePerTxn').textContent = '건당 결제 상한: ' + fmt(state.budgets.perTxn) + ' · 이 금액을 넘는 환불 · 결제는 즉시 차단됩니다.';
+
+    /* pending */
+    var pw = $('#pendingWrap');
+    $('#pendingCount').textContent = state.pending.length + '건';
+    if (!state.pending.length) {
+      pw.innerHTML = '<p class="pending-empty">대기 중인 승인 요청이 없습니다. 「사람 승인」 권한으로 설정된 작업을 요청하면 여기에 표시됩니다.</p>';
+    } else {
+      pw.innerHTML = state.pending.map(function (p) {
+        var task = TASKS[p.task], agent = AGENTS[p.agent];
+        return '<div class="pending-item" data-pid="' + esc(p.id) + '">' +
+          '<div class="pending-top"><b>' + agent.emoji + ' ' + esc(agent.name) + ' · ' + esc(task.name) + '</b><span>' + fmt(p.amount) + '</span></div>' +
+          '<div class="pending-desc">' + esc(p.desc) + ' — ' + fmtTime(p.t) + ' 접수 · 승인 시점에 한도를 다시 검사합니다.</div>' +
+          '<div class="pending-actions">' +
+          '<button type="button" class="btn btn-sm btn-emerald" data-pact="approve" data-pid="' + esc(p.id) + '">승인하고 실행</button>' +
+          '<button type="button" class="btn btn-sm btn-outline" data-pact="reject" data-pid="' + esc(p.id) + '">거절</button>' +
+          '</div></div>';
+      }).join('');
+    }
+
+    /* log */
+    var ll = $('#logList');
+    if (!state.log.length) {
+      ll.innerHTML = '<li class="log-empty">아직 기록이 없습니다. 위 모의 요청 버튼을 눌러 차단 · 승인 대기 · 자율 실행 흐름을 확인해 보세요.</li>';
+    } else {
+      ll.innerHTML = state.log.map(function (e) {
+        var type = LOG_LABEL[e.type] ? e.type : 'info';
+        return '<li class="log-item t-' + type + '">' +
+          '<span class="log-chip">' + LOG_LABEL[type] + '</span>' +
+          '<div class="log-main">' +
+          '<div class="log-top"><span class="log-time">' + fmtTime(e.t) + '</span><span class="log-title">' + esc(e.title) + '</span></div>' +
+          '<div class="log-detail">' + esc(e.detail) + '</div>' +
+          '</div></li>';
+      }).join('');
+    }
+  }
+
+  function clearLog() {
+    state.log = [];
+    addLog('info', '관제 로그 정리', '이전 기록을 지우고 새 기록을 시작했습니다.');
+    save(); renderSim();
+    toast('관제 로그를 정리했어요');
+  }
+
+  function resetSpend() {
+    state.spend = { todayAi: 0, month: 0 };
+    state.pending = [];
+    addLog('info', '지출 · 대기 내역 초기화', '오늘 AI 비용 · 이번 달 지출 · 승인 대기 요청을 0으로 되돌렸습니다.');
+    save(); renderSim();
+    toast('지출과 대기 내역을 초기화했어요');
+  }
+
+  /* ---------------- Policy ---------------- */
+  function orgLabel() { return (state.org || '').trim() || '우리 사업체'; }
+
+  function buildPolicyJSON(ind, r, org, now) {
+    var obj = {
+      schema: 'aiopsguard.policy.v1',
+      tool: 'AI 운영관제 스튜디오 (AI Ops Guard)',
+      generatedAt: new Date(now).toISOString(),
+      organization: org,
+      industry: { id: ind.id, name: ind.name, note: ind.note },
+      risk: {
+        score: r.score,
+        grade: r.grade.label,
+        maxScore: 100,
+        autoCount: r.auto,
+        approvalCount: r.appr,
+        blockCount: r.deny,
+        warnings: r.warns.map(function (w) { return w.text; })
+      },
+      budgets: {
+        currency: 'KRW',
+        monthlyLimit: state.budgets.monthly,
+        dailyAiLimit: state.budgets.dailyAi,
+        perTransactionCap: state.budgets.perTxn
+      },
+      tasks: TASKS.map(function (t) {
+        return { id: t.id, name: t.name, weight: t.weight, kind: t.kind === 'pay' ? 'payment' : 'ai_cost', description: t.desc };
+      }),
+      agents: AGENTS.map(function (ag, ai) {
+        var perms = {};
+        TASKS.forEach(function (tk, ti) { perms[tk.id] = STATES[state.matrix[ai * 6 + ti]].id; });
+        return { id: ag.id, name: ag.name, role: ag.role, permissions: perms };
+      }),
+      operatingGuide: GUIDE,
+      disclaimer: '이 문서는 AI 운영관제 스튜디오가 브라우저에서 생성한 정책 설계 초안이며, 실제 AI 에이전트 · 결제 시스템과 자동으로 연동되지 않습니다.'
+    };
+    return JSON.stringify(obj, null, 2);
+  }
+
+  function buildPolicyMD(ind, r, org, now) {
+    var L = [];
+    var stamp = fmtDateTime(now);
+    L.push('# AI 운영 정책서 — ' + org);
+    L.push('');
+    L.push('- 적용 업종: **' + ind.name + '**');
+    L.push('- 생성 일시: ' + stamp + ' (기기 시간 기준)');
+    L.push('- 작성 도구: AI 운영관제 스튜디오 (aiopsguard.policy.v1)');
+    L.push('- 위험 점수: **' + r.score + '/100 (' + r.grade.label + ')** — 자율 실행 ' + r.auto + ' · 사람 승인 ' + r.appr + ' · 절대 금지 ' + r.deny);
+    L.push('');
+    L.push('## 1. 한눈에 보는 통제 원칙');
+    L.push('- ⚡ **자율 실행**: 사람 확인 없이 즉시 실행하는 작업');
+    L.push('- ✋ **사람 승인**: 담당자가 승인해야 실행되는 작업');
+    L.push('- ✕ **절대 금지**: 요청 자체를 거부하는 작업');
+    L.push('- 예산 통제: 건당 결제 상한 · 일 AI 비용 한도 · 월 예산 한도를 넘으면 승인 여부와 관계없이 차단');
+    L.push('');
+    L.push('## 2. 에이전트별 권한 매트릭스');
+    L.push('| 에이전트 | ' + TASKS.map(function (t) { return t.name; }).join(' | ') + ' |');
+    L.push('|---|' + TASKS.map(function () { return '---'; }).join('|') + '|');
+    AGENTS.forEach(function (ag, ai) {
+      var cells = TASKS.map(function (tk, ti) {
+        var st = state.matrix[ai * 6 + ti];
+        return STATES[st].sym + ' ' + STATES[st].label;
+      });
+      L.push('| ' + ag.emoji + ' ' + ag.name + ' | ' + cells.join(' | ') + ' |');
+    });
+    L.push('');
+    L.push('## 3. 예산 · 결제 한도');
+    L.push('| 항목 | 한도 |');
+    L.push('|---|---|');
+    L.push('| 월 예산 한도 (AI 비용 + 결제) | ' + fmt(state.budgets.monthly) + ' |');
+    L.push('| 일 AI 비용 한도 | ' + fmt(state.budgets.dailyAi) + ' |');
+    L.push('| 건당 결제 상한 | ' + fmt(state.budgets.perTxn) + ' |');
+    L.push('');
+    L.push('- 업종 메모: ' + ind.note);
+    L.push('');
+    L.push('## 4. 승인 · 차단 규칙');
+    L.push('1. **절대 금지**로 지정된 작업은 금액 · 사유와 관계없이 즉시 차단한다.');
+    L.push('2. **건당 결제 상한**(' + fmt(state.budgets.perTxn) + ')을 넘는 환불 · 결제 요청은 승인 전 예산 검사에서 즉시 차단한다.');
+    L.push('3. **일 AI 비용 한도**(' + fmt(state.budgets.dailyAi) + ')와 **월 예산 한도**(' + fmt(state.budgets.monthly) + ')를 넘는 요청은 실행하지 않는다.');
+    L.push('4. **사람 승인** 작업은 담당자가 승인 또는 거절을 선택하며, 승인 시점에 한도를 다시 검사한다.');
+    L.push('5. 승인 대기 중 작업의 권한이 절대 금지로 바뀌면 승인할 수 없다.');
+    L.push('');
+    L.push('## 5. 고위험 항목 점검');
+    if (r.warns.length) {
+      r.warns.forEach(function (w) { L.push('- [ ] ' + w.text); });
+    } else {
+      L.push('- 현재 자율 실행 중인 고위험 작업이 없습니다.');
+    }
+    L.push('');
+    L.push('## 6. 운영 가이드 (체크리스트)');
+    GUIDE.forEach(function (g) { L.push('- [ ] ' + g); });
+    L.push('');
+    L.push('## 7. 보관 · 개정');
+    L.push('- 이 문서는 ' + org + '의 내부 운영 기준으로 사용하며, 권한 · 한도를 바꿀 때는 개정 날짜와 사유를 남긴다.');
+    L.push('');
+    L.push('---');
+    L.push('본 문서는 ‘AI 운영관제 스튜디오’가 브라우저에서 생성한 정책 설계 초안이며, 실제 AI 에이전트 · 결제 시스템과 자동으로 연동되지 않습니다. (AI Ops Guard · aiopsguard.v1)');
+    return L.join('\n');
+  }
+
+  function buildPolicyTXT(ind, r, org, now) {
+    var L = [];
+    var stamp = fmtDateTime(now);
+    L.push('AI 운영 정책서 — ' + org);
+    L.push('==================================================');
+    L.push('적용 업종 : ' + ind.name);
+    L.push('생성 일시 : ' + stamp + ' (기기 시간 기준)');
+    L.push('작성 도구 : AI 운영관제 스튜디오 (aiopsguard.v1)');
+    L.push('위험 점수 : ' + r.score + '/100 (' + r.grade.label + ') — 자율 실행 ' + r.auto + ' / 사람 승인 ' + r.appr + ' / 절대 금지 ' + r.deny);
+    L.push('');
+    L.push('[1] 통제 원칙');
+    L.push('- [자율] 사람 확인 없이 즉시 실행하는 작업');
+    L.push('- [승인] 담당자가 승인해야 실행되는 작업');
+    L.push('- [금지] 요청 자체를 거부하는 작업');
+    L.push('- 예산 통제: 건당 결제 상한 / 일 AI 비용 한도 / 월 예산 한도 초과 시 차단');
+    L.push('');
+    L.push('[2] 에이전트별 권한 매트릭스  (* 자율 / 승인 / 금지)');
+    L.push('--------------------------------------------------');
+    AGENTS.forEach(function (ag, ai) {
+      L.push(ag.name + ' (' + ag.role + ')');
+      TASKS.forEach(function (tk, ti) {
+        var st = state.matrix[ai * 6 + ti];
+        var tag = st === 0 ? '[자율]' : st === 1 ? '[승인]' : '[금지]';
+        L.push('  ' + tag + ' ' + tk.name + ' — ' + tk.desc);
+      });
+      L.push('');
+    });
+    L.push('[3] 예산 · 결제 한도');
+    L.push('- 월 예산 한도 (AI 비용 + 결제) : ' + fmt(state.budgets.monthly));
+    L.push('- 일 AI 비용 한도 : ' + fmt(state.budgets.dailyAi));
+    L.push('- 건당 결제 상한 : ' + fmt(state.budgets.perTxn));
+    L.push('- 업종 메모 : ' + ind.note);
+    L.push('');
+    L.push('[4] 승인 · 차단 규칙');
+    L.push('1. 절대 금지 작업은 금액 / 사유와 관계없이 즉시 차단한다.');
+    L.push('2. 건당 결제 상한(' + fmt(state.budgets.perTxn) + ')을 넘는 환불 / 결제 요청은 즉시 차단한다.');
+    L.push('3. 일 AI 비용 한도(' + fmt(state.budgets.dailyAi) + ')와 월 예산 한도(' + fmt(state.budgets.monthly) + ')를 넘는 요청은 실행하지 않는다.');
+    L.push('4. 사람 승인 작업은 담당자가 승인 또는 거절을 선택하며, 승인 시점에 한도를 다시 검사한다.');
+    L.push('5. 승인 대기 중 권한이 절대 금지로 바뀌면 승인할 수 없다.');
+    L.push('');
+    L.push('[5] 고위험 항목 점검');
+    if (r.warns.length) {
+      r.warns.forEach(function (w) { L.push('- [ ] ' + w.text); });
+    } else {
+      L.push('- 현재 자율 실행 중인 고위험 작업이 없습니다.');
+    }
+    L.push('');
+    L.push('[6] 운영 가이드 (체크리스트)');
+    GUIDE.forEach(function (g, i) { L.push(pad2(i + 1) + '. [ ] ' + g); });
+    L.push('');
+    L.push('[7] 보관 · 개정');
+    L.push('- 이 문서는 ' + org + '의 내부 운영 기준으로 사용하며, 권한 / 한도를 바꿀 때는 개정 날짜와 사유를 남긴다.');
+    L.push('');
+    L.push('--------------------------------------------------');
+    L.push('본 문서는 AI 운영관제 스튜디오가 브라우저에서 생성한 정책 설계 초안이며, 실제 AI 에이전트 / 결제 시스템과 자동으로 연동되지 않습니다. (aiopsguard.v1)');
+    return L.join('\n');
+  }
+
+  function buildPolicyTexts() {
+    var ind = getIndustry(state.industry);
+    var r = computeRisk();
+    var now = Date.now();
+    var org = orgLabel();
+    return {
+      md: buildPolicyMD(ind, r, org, now),
+      json: buildPolicyJSON(ind, r, org, now),
+      txt: buildPolicyTXT(ind, r, org, now)
+    };
+  }
+
+  function renderPolicyPreview() {
+    policyCache = buildPolicyTexts();
+    var txt = policyCache[policyFmt] || '';
+    $('#policyPreview').textContent = txt;
+    var names = { md: 'Markdown', json: 'JSON', txt: 'TXT' };
+    $('#policyMeta').textContent = names[policyFmt] + ' · ' + txt.length.toLocaleString('ko-KR') + '자 · ' + fmtDateTime(Date.now()) + ' 갱신';
+    $$('.ptab').forEach(function (tab) {
+      var on = tab.getAttribute('data-fmt') === policyFmt;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  /* ---------------- Copy & download ---------------- */
+  function showCopyFallback(text) {
+    var ta = $('#copyFallbackText');
+    ta.value = text;
+    $('#copyFallback').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 30);
+    toast('자동 복사가 막혀 직접 복사 패널을 열었어요');
+  }
+
+  function closeCopyFallback() {
+    $('#copyFallback').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function copyText(text, okMsg) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-2000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (ok) {
+      toast(okMsg || '복사했어요!');
+      return true;
+    }
+    showCopyFallback(text);
+    return false;
+  }
+
+  function downloadFile(filename, content, mime) {
+    try {
+      var blob = new Blob([content], { type: mime || 'application/octet-stream' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      toast(filename + ' 파일을 저장했어요');
+    } catch (e) {
+      toast('파일 저장이 막혔어요. 복사 버튼을 이용해 주세요');
+    }
+  }
+
+  function policyFileBase() {
+    return 'AI운영정책서_' + getIndustry(state.industry).id + '_' + fmtCompactDate(Date.now());
+  }
+
+  /* ---------------- Modals ---------------- */
+  var deferredInstall = null;
+  function openInstallModal() {
+    var modal = $('#installModal');
+    if (!modal) return;
+    var status = $('#installStatus');
+    var standalone = false;
+    try { standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+    if (status) {
+      if (standalone) { status.hidden = false; status.textContent = '이미 앱으로 설치되어 열고 있어요.'; }
+      else { status.hidden = true; status.textContent = ''; }
+    }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    updateInstallUI();
+    var card = modal.querySelector('.modal-card');
+    if (card) setTimeout(function () { try { card.focus(); } catch (e) {} }, 30);
+  }
+  function closeInstallModal() {
+    var modal = $('#installModal');
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function updateInstallUI() {
+    var pb = $('#installPromptBtn');
+    if (pb) pb.hidden = !deferredInstall;
+  }
+  function setInstallTab(which) {
+    var map = { android: 'tabAndroid', iphone: 'tabIphone', pc: 'tabPc' };
+    var panel = { android: 'panelAndroid', iphone: 'panelIphone', pc: 'panelPc' };
+    Object.keys(map).forEach(function (k) {
+      var tab = $('#' + map[k]);
+      var p = $('#' + panel[k]);
+      var on = k === which;
+      if (tab) { tab.classList.toggle('is-active', on); tab.setAttribute('aria-selected', on ? 'true' : 'false'); }
+      if (p) p.hidden = !on;
+    });
+  }
+  function bindInstall() {
+    var top = $('#installBtnTop');
+    if (top) top.addEventListener('click', openInstallModal);
+    var modal = $('#installModal');
+    if (!modal) return;
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeInstallModal(); });
+    var x = $('#installClose'); if (x) x.addEventListener('click', closeInstallModal);
+    var xb = $('#installCloseBtn'); if (xb) xb.addEventListener('click', closeInstallModal);
+    var pb = $('#installPromptBtn');
+    if (pb) pb.addEventListener('click', function () {
+      if (!deferredInstall) return;
+      var p = deferredInstall;
+      deferredInstall = null;
+      updateInstallUI();
+      try {
+        p['prompt']();
+        if (p.userChoice && p.userChoice.then) {
+          p.userChoice.then(function (res) {
+            if (res && res.outcome === 'accepted') toast('홈 화면에 설치를 시작했어요');
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    });
+    var ta = $('#tabAndroid'); if (ta) ta.addEventListener('click', function () { setInstallTab('android'); });
+    var ti = $('#tabIphone'); if (ti) ti.addEventListener('click', function () { setInstallTab('iphone'); });
+    var tp = $('#tabPc'); if (tp) tp.addEventListener('click', function () { setInstallTab('pc'); });
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      updateInstallUI();
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      updateInstallUI();
+      var s = $('#installStatus');
+      if (s) { s.hidden = false; s.textContent = '설치가 완료됐어요. 홈 화면에서 AI 운영관제 스튜디오를 열어 보세요.'; }
+      toast('홈 화면에 설치했어요');
+    });
+  }
+
+  function openConfirmReset() {
+    $('#confirmReset').hidden = false;
+    document.body.style.overflow = 'hidden';
+    var card = $('#confirmReset').querySelector('.modal-card');
+    if (card) setTimeout(function () { try { card.focus(); } catch (e) {} }, 30);
+  }
+  function closeConfirmReset() {
+    $('#confirmReset').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function resetAll() {
+    state = defaultState('cafe');
+    save();
+    renderIndustryButtons();
+    renderMatrix();
+    setBudgetInputs();
+    $('#orgName').value = '';
+    renderRisk();
+    renderSim();
+    renderPolicyPreview();
+    closeConfirmReset();
+    toast('모든 설정을 처음 상태로 되돌렸어요');
+  }
+
+  function registerSW() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+      });
+    }
+  }
+  function enableNextFrameScroll() {
+    document.documentElement.style.scrollBehavior = 'auto';
+    setTimeout(function () { document.documentElement.style.scrollBehavior = ''; }, 900);
+  }
+
+  /* ---------------- Events ---------------- */
+  function bindEvents() {
+    /* industry */
+    $('#industryGrid').addEventListener('click', function (e) {
+      var btn = e.target.closest('.ind-card');
+      if (!btn) return;
+      var id = btn.getAttribute('data-ind');
+      if (!id || id === state.industry) return;
+      applyIndustry(id);
+    });
+
+    /* matrix cells */
+    $('#matrixBody').addEventListener('click', function (e) {
+      var btn = e.target.closest('.cell');
+      if (!btn) return;
+      cycleCell(Number(btn.getAttribute('data-a')), Number(btn.getAttribute('data-t')));
+    });
+
+    /* org name */
+    $('#orgName').addEventListener('input', function () {
+      state.org = this.value.slice(0, 30);
+      save();
+      renderPolicyPreview();
+    });
+
+    /* risk actions */
+    $('#fixRiskBtn').addEventListener('click', fixRiskyAuto);
+    $('#presetResetBtn').addEventListener('click', function () {
+      var ind = getIndustry(state.industry);
+      applyIndustry(ind.id, true);
+      toast(ind.name + ' 프리셋으로 되돌렸어요');
+    });
+
+    /* budgets */
+    bindBudgetInput('#budgetMonthly', 'monthly');
+    bindBudgetInput('#budgetDaily', 'dailyAi');
+    bindBudgetInput('#budgetPerTxn', 'perTxn');
+
+    /* scenarios */
+    $('#scenarioGrid').addEventListener('click', function (e) {
+      var btn = e.target.closest('.scn-btn');
+      if (!btn) return;
+      var s = SCENARIOS[Number(btn.getAttribute('data-scn'))];
+      if (!s) return;
+      var res = requestAction(s.agent, s.task, s.amount, s.desc);
+      if (res === 'blocked') toast('한도·규칙에 따라 즉시 차단됐어요');
+      else if (res === 'pending') toast('사람 승인 대기 목록에 추가됐어요');
+      else toast('자율 실행으로 집행됐어요');
+    });
+
+    /* custom request */
+    $('#customRunBtn').addEventListener('click', function () {
+      var ai = Number($('#customAgent').value);
+      var ti = Number($('#customTask').value);
+      var amt = Math.round(Number($('#customAmount').value));
+      if (!isFinite(amt) || amt < 0) { toast('요청 금액을 0 이상의 숫자로 입력해 주세요'); return; }
+      var res = requestAction(ai, ti, amt, AGENTS[ai].name + ' 맞춤 요청');
+      if (res === 'blocked') toast('한도·규칙에 따라 즉시 차단됐어요');
+      else if (res === 'pending') toast('사람 승인 대기 목록에 추가됐어요');
+      else toast('자율 실행으로 집행됐어요');
+    });
+
+    /* pending actions */
+    $('#pendingWrap').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-pact]');
+      if (!btn) return;
+      var act = btn.getAttribute('data-pact');
+      var id = btn.getAttribute('data-pid');
+      if (act === 'approve') { approvePending(id); toast('승인 후 실행 기록을 남겼어요'); }
+      else if (act === 'reject') { rejectPending(id); toast('승인 요청을 거절했어요'); }
+    });
+
+    /* log / spend controls */
+    $('#clearLogBtn').addEventListener('click', clearLog);
+    $('#resetSpendBtn').addEventListener('click', resetSpend);
+
+    /* policy tabs */
+    $$('.ptab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        policyFmt = tab.getAttribute('data-fmt') || 'md';
+        renderPolicyPreview();
+      });
+    });
+    $('#copyPolicyBtn').addEventListener('click', function () {
+      policyCache = buildPolicyTexts();
+      var names = { md: 'Markdown', json: 'JSON', txt: 'TXT' };
+      copyText(policyCache[policyFmt], names[policyFmt] + ' 정책서를 복사했어요!');
+    });
+    $('#dlMdBtn').addEventListener('click', function () {
+      policyCache = buildPolicyTexts();
+      downloadFile(policyFileBase() + '.md', policyCache.md, 'text/markdown;charset=utf-8');
+    });
+    $('#dlJsonBtn').addEventListener('click', function () {
+      policyCache = buildPolicyTexts();
+      downloadFile(policyFileBase() + '.json', policyCache.json, 'application/json;charset=utf-8');
+    });
+    $('#dlTxtBtn').addEventListener('click', function () {
+      policyCache = buildPolicyTexts();
+      downloadFile(policyFileBase() + '.txt', '\uFEFF' + policyCache.txt, 'text/plain;charset=utf-8');
+    });
+
+    /* copy fallback modal */
+    var cf = $('#copyFallback');
+    cf.addEventListener('click', function (e) { if (e.target === cf) closeCopyFallback(); });
+    var cfc = $('#copyFallbackClose'); if (cfc) cfc.addEventListener('click', closeCopyFallback);
+    var cfcb = $('#copyFallbackCloseBtn'); if (cfcb) cfcb.addEventListener('click', closeCopyFallback);
+    var cfs = $('#copyFallbackSelect');
+    if (cfs) cfs.addEventListener('click', function () {
+      var ta = $('#copyFallbackText');
+      try { ta.focus(); ta.select(); toast('전체 내용을 선택했어요. 복사해 주세요'); } catch (e) {}
+    });
+
+    /* confirm reset modal */
+    var cr = $('#confirmReset');
+    cr.addEventListener('click', function (e) { if (e.target === cr) closeConfirmReset(); });
+    $('#confirmResetClose').addEventListener('click', closeConfirmReset);
+    $('#confirmResetNo').addEventListener('click', closeConfirmReset);
+    $('#confirmResetYes').addEventListener('click', resetAll);
+    $('#resetAllBtn') && $('#resetAllBtn').addEventListener('click', openConfirmReset);
+
+    /* Esc closes modals */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeInstallModal();
+        closeCopyFallback();
+        closeConfirmReset();
+      }
+    });
+
+    /* anchor smooth scroll */
+    $$('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function () { enableNextFrameScroll(); });
+    });
+  }
+
+  /* ---------------- Init ---------------- */
+  function init() {
+    state = loadState();
+    renderScenarioButtons();
+    renderCustomSelects();
+    renderIndustryButtons();
+    renderMatrix();
+    $('#orgName').value = state.org || '';
+    setBudgetInputs();
+    renderRisk();
+    renderSim();
+    renderPolicyPreview();
+    bindEvents();
+    bindInstall();
+    registerSW();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
