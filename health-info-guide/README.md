@@ -1,4 +1,4 @@
-# 어느과 갈까 (GwaGuide KR) — 진료과 길잡이·진료 전 1분 문진 준비표
+# 진료첫단추 (GwaGuide KR) — 진료과 길잡이·진료 전 1분 문진 준비표
 
 라이브: https://a01047442488-oss.github.io/korea-free-hub/health-info-guide/
 
@@ -13,7 +13,7 @@
 
 원 추천 영문명 `CareRoute KR`는 미국의 기존 서비스 **CareRoute**(careroute.ai, Healtheja, Inc. —
 증상 트리아지·의료비·청구 협상 앱)와 이름이 겹쳐, 중복 검색 후 클린한 대체 영문명
-**GwaGuide KR**로 교체했습니다. 국내 이름 「어느과 갈까」는 동일한 이름의 서비스를 찾지 못했습니다.
+**GwaGuide KR**로 교체했습니다. 국내 이름은 2026-12-21 「진료첫단추」로 확정했습니다(대학 전공과 이름처럼 들린다는 의견을 반영). 동일한 이름의 서비스는 찾지 못했습니다.
 (참고: 유사 취지의 국내 서비스 「진료나침반/Clinic Compass」·「아파어디가」·「응급똑똑」이 있으며,
 비교 탭에 응급똑똑·아파어디가를 사실대로만 정리했습니다.)
 
@@ -33,7 +33,7 @@
 6. **글로벌·국내 비교** — 2026-12-20 공개 페이지 기준 13개 서비스의 공개 기능·가격 비교.
 
 그 밖에 접이식 온보딩 카드 `#pgGuideBox`, 시니어 글씨 크기 토글(보통/크게), 앱 설치 버튼,
-오프라인 PWA(`careroute-shell-v1`).
+오프라인 PWA(`careroute-shell-v2`).
 
 ## 의료법 안전선
 
@@ -46,7 +46,7 @@
 
 - `index.html` — 단일 페이지 앱 (인라인 CSS/JS, 외부 자산 0)
 - `manifest.webmanifest` — PWA 매니페스트
-- `sw.js` — 오프라인 셸 캐시 (`careroute-shell-v1`)
+- `sw.js` — 오프라인 셸 캐시 (`careroute-shell-v2`)
 - `icons/` — `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (Pillow 생성)
 
 ## 저작권
