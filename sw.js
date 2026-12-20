@@ -1,9 +1,9 @@
-/* 다모아0원 무료 플랫폼 — 서비스 워커 (PWA 오프라인 셸 캐시)
+/* 다모아0원 → 앱부티크 자동 연결(리디렉트) — 서비스 워커 (오프라인 셸 캐시)
    - 문서(HTML): network-first(4초 타임아웃) → 실패 시 캐시된 셸 (업데이트는 항상 우선 반영)
    - 정적 자산(아이콘·매니페스트): 캐시 우선 + 백그라운드 갱신
    - 같은 출처의 등록 범위(scope) 밖 요청·외부 도메인(지도·공공 포털 등)은 가로채지 않는다
    - 바로숙박 0% / 미식한바퀴 PWA 서비스 워커의 깔끔한 규칙을 다모아0원에 맞춰 적용 */
-const VERSION = 'damoa0won-v2';
+const VERSION = 'damoa0won-redirect-v3'; /* 캐시 이름(CACHE_NAME) — 구 허브 캐시 정리 후 리디렉트 즉시 반영 */
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 const SCOPE_PATH = (function () {

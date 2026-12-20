@@ -3,9 +3,9 @@
 수수료 0원·광고비 0원을 목표로 만든 **단독 실행형(standalone) 한국어 웹 앱** 모음입니다. 현재 **1~17위 라이브 플랫폼 17개 + 패밀리 도구 3종(아이템나침반·키워드세공·앱부티크) + 글로벌 K-컬처 5종(소리한글·K-Glow Med & Shop·K-Name Studio·K-Bite Guide·K-Stay Travel) = 총 25개**가 연결되어 있습니다.
 모든 앱은 외부 CDN·외부 스크립트·외부 이미지 요청 없이 **하나의 HTML 파일**로 동작하며, 설치 없이 브라우저에서 바로 열 수 있습니다. 통합 포털은 **설치형 PWA(Progressive Web App)** 로도 동작해 핸드폰 홈 화면에 앱처럼 설치할 수 있습니다.
 
-- 통합 포털(메인): **`korea-free-hub/index.html`** — 「다모아0원 무료 플랫폼 · 대한민국 생활 무료 앱 통합 포털」 (1~17위 + 패밀리 도구 3종 + 글로벌 K-컬처 5종)
-- GitHub Pages 루트 `index.html`도 같은 **다모아0원** 통합 포털 전체 화면을 바로 보여 줍니다 (리디렉트 없음 · 링크만 `./<app>/index.html`로 조정). `web-apps/index.html`에도 동일한 루트 버전을 두었습니다.
-- 시작 방법: `web-apps/korea-free-hub/index.html`을 브라우저로 열면 **통합 검색 + 카테고리 필터**(전체 25 · 동네·여행 5 · 생활·절약 6 · 일자리·지원 2 · 금융·건강 2 · 행사·직거래 2 · 패밀리 도구 3 · 글로벌 K-컬처 5)로 1~17위 앱과 패밀리 도구 3종, 글로벌 K-컬처 5종을 찾아 상대 경로로 이동합니다.
+- **메인 진입점: 「앱부티크 (App Boutique)」** — https://a01047442488-oss.github.io/korea-free-hub/app-boutique/ (개별 실제 라이브 웹앱 24종 + 예시 입점작 5종 = **총 29종** · 12개 언어 i18n · 자체 PWA 캐시 `app-boutique-shell-v5`). 2026-12-20부터 **다모아0원과 앱부티크를 앱부티크 하나로 통합**했습니다. 개별 24개 라이브 앱의 URL은 전부 그대로 유지됩니다.
+- GitHub Pages 루트 `index.html`(https://a01047442488-oss.github.io/korea-free-hub/)과 `korea-free-hub/index.html`은 **앱부티크로 자동 연결(리디렉트)**됩니다(쿼리스트링 `?lang=en`·해시도 그대로 전달, 수동 「앱부티크 바로 열기 →」 버튼 포함). 이전 다모아0원 허브 HTML은 `archive-damoa0won.html`(루트·`korea-free-hub/` 양쪽)로 백업 보관하며 외부 메뉴에는 노출하지 않습니다.
+- 루트 서비스 워커 `sw.js` 캐시 버전을 `damoa0won-redirect-v3`로 올려 구 허브 캐시(`damoa0won-v2`)를 정리하고 리디렉트가 즉시 반영되게 했습니다(앱부티크 자체 PWA `app-boutique-shell-v5`는 그대로 유지).
 - PWA: `manifest.webmanifest` · `sw.js` · `icons/`(icon-192, icon-512, icon-maskable-512, apple-touch-icon, favicon)가 루트와 `korea-free-hub/` 폴더에 동기화되어 있습니다.
 
 ---
@@ -14,13 +14,15 @@
 
 ```
 web-apps/
-├── index.html              # GitHub Pages 루트용 다모아0원 통합 포털 (korea-free-hub/index.html에서 ../ → ./ 로 조정한 동일 화면)
+├── index.html              # GitHub Pages 루트 → 앱부티크(app-boutique/) 자동 리디렉트 (쿼리스트링·해시 전달)
+├── archive-damoa0won.html  # 이전 다모아0원 통합 포털 HTML 백업 (외부 메뉴 비노출 · 안전 보존)
 ├── manifest.webmanifest    # PWA 매니페스트 (name 다모아0원 무료 플랫폼 · short_name 다모아0원 · display standalone · orientation portrait)
-├── sw.js                   # PWA 서비스 워커 (캐시 버전 damoa0won-v2 · HTML network-first 4초 타임아웃 → 셸 캐시 폴백 · 자산 cache-first)
+├── sw.js                   # PWA 서비스 워커 (캐시 버전 damoa0won-redirect-v3 · HTML network-first 4초 타임아웃 → 셸 캐시 폴백 · 자산 cache-first)
 ├── icons/
 │   ├── icon-192.png · icon-512.png · icon-maskable-512.png · apple-touch-icon.png · favicon-32.png · favicon.ico
 ├── korea-free-hub/
-│   ├── index.html          # 다모아0원 무료 플랫폼 (검색·카테고리 필터 · 1~17위 라이브 + 패밀리 도구 3종 + 글로벌 K-컬처 5종 · 4단계 확산 로드맵 · 18~20위 · DB 설계 · PWA 설치 UX)
+│   ├── index.html          # 앱부티크(../app-boutique/) 자동 리디렉트 (이전 허브 HTML은 archive-damoa0won.html로 보관 · 비노출)
+│   ├── archive-damoa0won.html  # 이전 다모아0원 허브 HTML 백업 (외부 메뉴 비노출 · 안전 보존)
 │   ├── manifest.webmanifest · sw.js · icons/   # 허브 폴더에서도 PWA 동작하도록 동기화된 사본
 ├── dongnaenanoom/
 │   └── index.html          # 1위 · 이웃마루 — 포항·경주 특화 무료 직거래·동네생활
@@ -197,6 +199,12 @@ web-apps/
 - 앱부티크에서 다모아0원 허브와 겹치는 **「다모아0원 무료 플랫폼 허브」 카드 1종을 제외**하고, 다모아0원 안의 개별 실제 라이브 웹앱 24종(1~17위 17종 + 패밀리 도구 2종(아이템나침반·키워드세공) + 글로벌 K-컬처 5종)과 예시 입점작 5종, **총 29종**으로 재정리했습니다.
 - 앱부티크 12개 언어 인라인 i18n에서 다모아0원 허브 항목을 삭제하고, 모든 개수 문구를 `실제 라이브 24종 + 예시 입점작 5종 = 총 29종`으로 일괄 통일했습니다(ko·en·ja·zh-CN·zh-TW·es·fr·de·vi·th·id·ar, RTL ar 포함).
 - `app-boutique/sw.js` 캐시 이름을 `app-boutique-shell-v5`로 올리고 `app-boutique/manifest.webmanifest` 설명을 29종 기준으로 갱신했습니다. 허브 `index.html`·`korea-free-hub/index.html`의 앱부티크 카드 문구도 `실제 라이브 24종 개별 입점 · 예시 5종 · 12개 언어`로, `llms.txt`·`README.md`·`db-schema.json`도 29종·v5 기준으로 동기화했습니다(다모아0원 허브 자체와 25개 플랫폼 구성은 그대로).
+
+### 다모아0원 → 앱부티크 통합 리디렉트 기록 (2026-12-20 · 박미영님 확정 "①번 앱부티크로 통합")
+
+- **대표 메인 진입점을 「앱부티크 (App Boutique)」(`app-boutique/`) 하나로 통합**했습니다. 기존에 배포해 둔 블로그·QR·공유 링크가 깨지지 않도록 루트 `index.html`과 `korea-free-hub/index.html`을 가벼운 자동 리디렉트 페이지로 교체했습니다(`<meta http-equiv="refresh">` + `location.replace('./app-boutique/' + location.search + location.hash)` + 수동 「앱부티크 바로 열기 →」 버튼, 하위 폴더 버전은 `../app-boutique/`). `?lang=en` 같은 쿼리스트링과 해시도 그대로 전달됩니다.
+- 이전 다모아0원 통합 포털 HTML(1~17위 + 패밀리 도구 3종 + 글로벌 K-컬처 5종, 총 25개)은 삭제하지 않고 루트 `archive-damoa0won.html`과 `korea-free-hub/archive-damoa0won.html`로 백업 보관했습니다(외부 메뉴 미노출).
+- 루트 `sw.js`와 `korea-free-hub/sw.js`의 캐시 버전을 `damoa0won-redirect-v3`로 올려 기존 허브 캐시(`damoa0won-v2-shell`·`-assets`)를 정리하고 리디렉트가 바로 적용되게 했습니다. 앱부티크 자체 서비스 워커의 `app-boutique-shell-v5`는 그대로 유지됩니다. 개별 라이브 웹앱 24종의 배포 주소는 변경하지 않았습니다.
 
 ### PWA(홈 화면에 앱 설치) 적용 기록
 
