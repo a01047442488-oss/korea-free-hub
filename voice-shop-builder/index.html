@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보이스샵 빌더 — 말 한 줄로 만드는 내 가게 웹앱 (무료)</title>
+<meta name="description" content="가게 이름과 메뉴, 영업시간을 말이나 글로 한 줄 적으면 모바일 매장 웹앱이 3초 만에 완성되는 무료 빌더. 업종 프리셋 5종, 메뉴·예약·지도 카드 편집, 컬러 테마 4종, 독립 HTML 파일 내보내기, 글로벌 AI 빌더 비교까지.">
+<meta name="theme-color" content="#D96B27">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="보이스샵 빌더">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="보이스샵 빌더">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   보이스샵 빌더 (VoiceShop Builder) — Boutique Commerce Theme
+   Pure White #FFFFFF · Warm Ivory #FAF8F4 · Coral Amber #D96B27 · Deep Navy #14263C
+   ========================================================= */
+:root {
+  --white: #FFFFFF;
+  --ivory: #FAF8F4;
+  --coral: #D96B27;
+  --coral-2: #E88A3C;
+  --coral-d: #B8551B;
+  --coral-soft: #FDF0E4;
+  --coral-soft-2: #FBE3CF;
+  --navy: #14263C;
+  --navy-2: #22395A;
+  --navy-soft: #EBF0F6;
+  --gold: #C89B3C;
+  --gold-d: #96711F;
+  --gold-soft: #FBF4E4;
+  --ink: #1B2A3D;
+  --muted: #5F6C7D;
+  --line: #E9E0D5;
+  --line-2: #F2ECE4;
+  --ok: #1E7D5A;
+  --ok-soft: #E7F5EE;
+  --warn: #B4453C;
+  --warn-soft: #FBECEA;
+  --shadow-sm: 0 1px 2px rgba(20, 38, 60, .05), 0 2px 8px rgba(20, 38, 60, .04);
+  --shadow-md: 0 12px 30px rgba(20, 38, 60, .09);
+  --shadow-lg: 0 22px 60px rgba(20, 38, 60, .18);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --hdr: 62px;
+  --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(820px 460px at 92% -140px, rgba(217, 107, 39, .13), transparent 62%),
+    radial-gradient(680px 420px at -80px -60px, rgba(200, 155, 60, .13), transparent 60%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+[hidden] { display: none !important; }
+button, input, textarea, select { font-family: inherit; }
+button { cursor: pointer; }
+img, svg { max-width: 100%; }
+h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 0 0 12px 0; font-weight: 700;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible { outline: 2.5px solid var(--coral); outline-offset: 2px; border-radius: 8px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  height: var(--hdr);
+  background: rgba(255, 255, 255, .93);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-in {
+  max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand-mark {
+  position: relative; flex: none; width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(140deg, var(--coral-2), var(--coral));
+  display: grid; place-items: center;
+  box-shadow: 0 4px 12px rgba(217, 107, 39, .3);
+}
+.brand-mark span { color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .03em; line-height: 1; transform: translateY(-1px); }
+.brand-mark i { position: absolute; right: 5px; bottom: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--coral); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand-text strong { font-size: 16.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; white-space: nowrap; }
+.brand-text small { font-size: 10px; font-weight: 700; color: var(--coral-d); letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.free-tag {
+  font-size: 11.5px; font-weight: 800; color: var(--coral-d); background: var(--coral-soft);
+  padding: 5px 10px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap;
+}
+.install-btn {
+  height: 38px; padding: 0 14px; border-radius: 999px; border: 0;
+  background: linear-gradient(135deg, var(--navy-2), var(--navy)); color: #F6D9A8;
+  font-size: 13px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(20, 38, 60, .22);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.install-btn:hover { transform: translateY(-1px); box-shadow: 0 7px 16px rgba(20, 38, 60, .28); }
+
+/* ---------- Tab bar ---------- */
+.tabbar {
+  position: sticky; top: var(--hdr); z-index: 50;
+  background: rgba(250, 248, 244, .92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.tabbar-in {
+  max-width: 1180px; margin: 0 auto; padding: 8px 20px 10px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+}
+.tab {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0;
+  height: 42px; padding: 0 6px; border: 1px solid transparent; border-radius: 12px;
+  background: transparent; color: var(--muted);
+  font-size: clamp(12px, 2.9vw, 14px); font-weight: 800; letter-spacing: -.01em;
+  white-space: nowrap; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.tab:hover { color: var(--navy); background: rgba(255, 255, 255, .7); }
+.tab.is-active {
+  background: #fff; color: var(--coral-d);
+  border-color: var(--coral-soft-2);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1.5px solid transparent; font-size: 14px; font-weight: 800; letter-spacing: -.01em;
+  text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--coral-2), var(--coral));
+  color: #fff; box-shadow: 0 8px 20px rgba(217, 107, 39, .3);
+}
+.btn-primary:hover { box-shadow: 0 12px 26px rgba(217, 107, 39, .36); }
+.btn-secondary { background: #fff; color: var(--navy); border-color: var(--line); box-shadow: var(--shadow-sm); }
+.btn-secondary:hover { border-color: var(--coral); color: var(--coral-d); }
+.btn-outline { background: #fff; color: var(--coral-d); border-color: var(--coral); }
+.btn-outline:hover { background: var(--coral-soft); }
+.btn-mic { background: var(--coral-soft); color: var(--coral-d); border-color: var(--coral-soft-2); height: 44px; }
+.btn-mic:hover { background: var(--coral-soft-2); }
+.btn-mic.is-listening {
+  background: var(--coral); color: #fff; border-color: var(--coral);
+  animation: pulseRing 1.2s ease-out infinite;
+}
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(217, 107, 39, .45); }
+  100% { box-shadow: 0 0 0 14px rgba(217, 107, 39, 0); }
+}
+.btn-danger-ghost { background: #fff; color: var(--warn); border-color: #EBC7C3; }
+.btn-danger-ghost:hover { background: var(--warn-soft); }
+.btn-danger-ghost.is-armed { background: var(--warn); color: #fff; border-color: var(--warn); }
+.btn-lg { height: 50px; padding: 0 24px; font-size: 15px; }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 20px;
+}
+.card + .card { margin-top: 16px; }
+.card-title {
+  margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--navy);
+  letter-spacing: -.02em; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.title-hint { font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--ivory); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-2); }
+.card-sub { margin: -4px 0 12px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.tiny-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.empty { color: var(--muted); font-size: 13.5px; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 30px 0 8px; }
+.hero-in { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 800; color: var(--coral-d);
+  background: #fff; border: 1px solid var(--coral-soft-2);
+  padding: 6px 14px; border-radius: 999px; box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 12px; font-size: clamp(27px, 4.6vw, 42px); line-height: 1.22;
+  font-weight: 800; letter-spacing: -.035em; color: var(--navy);
+}
+.hero h1 em { font-style: normal; color: var(--coral); position: relative; }
+.hero-lead { margin: 0 0 18px; max-width: 680px; font-size: clamp(14.5px, 1.6vw, 16.5px); color: var(--muted); line-height: 1.7; }
+.hero-lead b { color: var(--navy); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.hero-stats span {
+  font-size: 12.5px; font-weight: 700; color: var(--navy-2); background: #fff;
+  border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px;
+}
+
+/* ---------- Panels ---------- */
+.panel { padding: 18px 0 8px; }
+.panel-head { margin: 4px 0 16px; }
+.panel-head h2 { margin: 0 0 4px; font-size: clamp(21px, 3vw, 27px); font-weight: 800; color: var(--navy); letter-spacing: -.03em; }
+.panel-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+
+/* ---------- Build panel ---------- */
+.builder-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 20px; align-items: start; }
+.build-right { position: sticky; top: calc(var(--hdr) + 66px); }
+
+.preset-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+.preset-card {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 12px 6px 10px; border-radius: 16px; border: 1.5px solid var(--line);
+  background: #FFFDFA; color: var(--navy); text-align: center;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  min-width: 0;
+}
+.preset-card:hover { transform: translateY(-2px); border-color: var(--coral); box-shadow: var(--shadow-sm); }
+.preset-card.is-active { border-color: var(--coral); background: var(--coral-soft); box-shadow: 0 0 0 3px rgba(217, 107, 39, .1); }
+.preset-card .p-emoji { font-size: 24px; line-height: 1.2; }
+.preset-card .p-name { font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+.preset-card .p-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; min-width: 0; }
+.field > label, .field-label { font-size: 12.5px; font-weight: 800; color: var(--navy-2); letter-spacing: -.01em; }
+.input {
+  width: 100%; height: 44px; border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 0 12px; background: #FFFEFC; font-size: 14px; color: var(--ink); min-width: 0;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.input:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 3px rgba(217, 107, 39, .14); }
+textarea.input { height: auto; padding: 11px 13px; line-height: 1.6; resize: vertical; }
+select.input { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
+.prompt-ta { font-size: 15px; min-height: 112px; }
+.mic-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 12px; }
+.mic-status { font-size: 12.5px; font-weight: 800; color: var(--coral-d); }
+.sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px; }
+.sample-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+.chip-btn {
+  height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--ivory); color: var(--navy-2); font-size: 12.5px; font-weight: 800;
+}
+.chip-btn:hover { border-color: var(--coral); color: var(--coral-d); background: var(--coral-soft); }
+.build-meta { margin: 12px 0 0; font-size: 13px; font-weight: 800; color: var(--ok); background: var(--ok-soft); border-radius: 12px; padding: 9px 12px; line-height: 1.5; }
+.build-meta.is-idle { color: var(--navy-2); background: var(--navy-soft); }
+
+/* ---------- Preview ---------- */
+.preview-card { padding: 18px 16px 16px; }
+.preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.preview-head .card-title { margin: 0; }
+.theme-pill { font-size: 11px; font-weight: 800; color: var(--coral-d); background: var(--coral-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.preview-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.phone {
+  width: 100%; max-width: 336px; margin: 0 auto;
+  background: var(--navy); border-radius: 38px; padding: 9px;
+  box-shadow: var(--shadow-lg);
+}
+.phone-screen { position: relative; border-radius: 30px; overflow: hidden; background: #fff; }
+.phone-notch { height: 22px; display: flex; align-items: center; justify-content: center; background: var(--navy); }
+.phone-notch span { width: 78px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, .28); }
+#shopFrame, #editFrame { display: block; width: 100%; height: 560px; border: 0; background: #fff; }
+
+/* ---------- Edit panel ---------- */
+.edit-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.edit-preview { position: sticky; top: calc(var(--hdr) + 66px); }
+.edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.edit-grid .span-2 { grid-column: 1 / -1; }
+.edit-grid .card + .card { margin-top: 0; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-row-2 .field { margin-bottom: 12px; }
+
+.theme-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+.theme-btn {
+  display: flex; align-items: center; gap: 9px; padding: 10px 10px; border-radius: 14px;
+  border: 1.5px solid var(--line); background: #FFFEFC; text-align: left; min-width: 0;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.theme-btn:hover { border-color: var(--coral); }
+.theme-btn.is-active { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(20, 38, 60, .08); background: #fff; }
+.theme-dots { display: flex; flex: none; }
+.theme-dots i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #fff; margin-left: -5px; box-shadow: 0 0 0 1px rgba(20, 38, 60, .08); }
+.theme-dots i:first-child { margin-left: 0; }
+.theme-btn b { font-size: 12.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.theme-btn .t-check { margin-left: auto; color: var(--coral); font-weight: 900; font-size: 13px; opacity: 0; }
+.theme-btn.is-active .t-check { opacity: 1; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip-check { position: relative; display: inline-flex; }
+.chip-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip-check span {
+  display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: #FFFEFC; font-size: 12.5px; font-weight: 700; color: var(--navy-2);
+  transition: all .15s ease; cursor: pointer;
+}
+.chip-check input:focus-visible + span { outline: 2.5px solid var(--coral); outline-offset: 2px; }
+.chip-check input:checked + span { background: var(--coral-soft); border-color: var(--coral); color: var(--coral-d); }
+.chip-check input:checked + span::before { content: '✓'; font-weight: 900; }
+
+.row { display: grid; gap: 8px; align-items: center; margin-bottom: 8px; grid-template-columns: minmax(0, 1.05fr) 104px minmax(0, 1.45fr) 40px; grid-template-areas: "name price desc del"; }
+.row .f-name { grid-area: name; }
+.row .f-price { grid-area: price; }
+.row .f-desc { grid-area: desc; }
+.row .row-del { grid-area: del; }
+.row .input { height: 42px; font-size: 13.5px; }
+.row-del {
+  width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line); background: #FFFEFC;
+  color: var(--warn); font-size: 16px; font-weight: 800; line-height: 1; display: grid; place-items: center;
+}
+.row-del:hover { background: var(--warn-soft); border-color: #EBC7C3; }
+.row-hours { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 40px; grid-template-areas: "name price del"; }
+.add-row-btn {
+  width: 100%; height: 40px; border-radius: 12px; border: 1.5px dashed var(--coral-soft-2);
+  background: #FFFBF6; color: var(--coral-d); font-size: 13px; font-weight: 800; margin-top: 2px;
+}
+.add-row-btn:hover { background: var(--coral-soft); border-color: var(--coral); }
+
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; flex: none; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch span { width: 46px; height: 26px; border-radius: 999px; background: #D9DEE6; position: relative; transition: background .15s ease; display: inline-block; }
+.switch span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .15s ease; }
+.switch input:checked + span { background: var(--coral); }
+.switch input:checked + span::after { transform: translateX(20px); }
+.switch input:focus-visible + span { outline: 2.5px solid var(--coral); outline-offset: 2px; }
+.rsv-fields[disabled] { opacity: .5; }
+
+/* ---------- Export panel ---------- */
+.export-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; align-items: start; }
+.export-main { padding: 22px; }
+.export-status-row { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; color: var(--ok); background: var(--ok-soft); padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+.export-status-row::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.export-shop-name { margin: 0 0 2px; font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -.03em; }
+.export-sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+.file-hint { margin: 9px 0 14px; font-size: 12.5px; color: var(--muted); text-align: center; }
+.file-hint code { background: var(--ivory); border: 1px solid var(--line-2); border-radius: 8px; padding: 2px 7px; font-size: 12px; color: var(--navy-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+.mini-facts { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 7px; }
+.mini-facts li { position: relative; padding-left: 22px; font-size: 13px; color: var(--ink); line-height: 1.5; }
+.mini-facts li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--coral); font-weight: 900; }
+.big-preview { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.big-preview iframe { display: block; width: 100%; height: 620px; border: 0; }
+.promo-text { font-size: 13px; line-height: 1.65; margin-bottom: 10px; }
+.promo-url { margin: 8px 0 10px; font-size: 12.5px; color: var(--muted); background: var(--ivory); }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: step; }
+.steps li { position: relative; padding-left: 38px; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.steps li::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--coral-soft); color: var(--coral-d); font-size: 12px; font-weight: 800;
+  display: grid; place-items: center;
+}
+.steps li b { display: block; font-weight: 800; color: var(--navy); }
+.steps li span { font-size: 12.5px; color: var(--muted); }
+
+/* ---------- Compare panel ---------- */
+.cmp-intro { margin-bottom: 16px; }
+.cmp-ours {
+  background: linear-gradient(135deg, #FFF3E7, #FFFFFF 70%);
+  border: 1.5px solid var(--coral);
+  border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+.cmp-ours h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.cmp-ours .cmp-tag { display: inline-block; font-size: 11px; font-weight: 800; color: #fff; background: var(--coral); padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+.cmp-ours p { margin: 0; font-size: 13.5px; color: var(--ink); }
+.cmp-ours ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
+.cmp-ours li { font-size: 12px; font-weight: 800; color: var(--coral-d); background: #fff; border: 1px solid var(--coral-soft-2); padding: 4px 10px; border-radius: 999px; }
+
+.cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.cmp-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; min-width: 0; }
+.cmp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.cmp-logo { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--ivory); border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 19px; }
+.cmp-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.25; }
+.cmp-head small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.cmp-one { margin: 0 0 10px; font-size: 13px; color: var(--ink); line-height: 1.55; }
+.cmp-label { font-size: 11px; font-weight: 800; color: var(--coral-d); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 4px; }
+.cmp-feats { margin: 0 0 12px; padding: 0 0 0 16px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.cmp-feats li { margin-bottom: 3px; }
+.cmp-price { background: var(--ivory); border: 1px solid var(--line-2); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: var(--ink); line-height: 1.6; margin-bottom: 10px; }
+.cmp-price b { color: var(--navy); }
+.cmp-src { margin: auto 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+.cmp-summary { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+.cmp-summary h3 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: var(--navy); }
+.cmp-row { display: grid; grid-template-columns: 1.05fr .9fr .9fr 1.5fr; gap: 8px; padding: 10px 8px; border-bottom: 1px solid var(--line-2); font-size: 12.5px; align-items: center; }
+.cmp-row:last-child { border-bottom: 0; }
+.cmp-row.head { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; background: var(--ivory); border-radius: 10px; border-bottom: 0; margin-bottom: 2px; }
+.cmp-row b { color: var(--navy); font-weight: 800; }
+.cmp-row.is-ours { background: var(--coral-soft); border-radius: 12px; border-bottom: 0; margin: 4px 0; }
+.cmp-cell-label { display: none; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+.cmp-note { margin: 0 0 16px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: 28px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .7); }
+.footer-in { max-width: 1180px; margin: 0 auto; padding: 22px 20px 30px; }
+.notice-box { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--coral); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+.notice-box strong { display: block; font-size: 12.5px; font-weight: 800; color: var(--coral-d); margin-bottom: 2px; }
+.notice-box p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.footer-small { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; background: rgba(20, 38, 60, .55);
+  display: grid; place-items: center; padding: 16px;
+}
+.modal-card {
+  position: relative; width: 100%; max-width: 480px; max-height: 88vh; overflow: auto;
+  background: #fff; border-radius: 24px; padding: 26px 22px 20px;
+  box-shadow: var(--shadow-lg); outline: none;
+}
+.modal-card.wide { max-width: 620px; }
+.modal-close {
+  position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; color: var(--muted); display: grid; place-items: center;
+}
+.modal-close:hover { background: var(--ivory); color: var(--navy); }
+.modal-badge { width: 52px; height: 52px; border-radius: 16px; background: var(--coral-soft); display: grid; place-items: center; font-size: 25px; margin-bottom: 10px; }
+.modal-card h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; padding-right: 30px; }
+.modal-lead { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.install-status { font-size: 12.5px; font-weight: 800; color: var(--coral-d); background: var(--coral-soft); border-radius: 10px; padding: 8px 11px; margin-bottom: 10px; }
+.install-tabs { display: flex; gap: 4px; background: var(--ivory); border: 1px solid var(--line-2); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+.install-tab { flex: 1; height: 34px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; }
+.install-tab.is-active { background: #fff; color: var(--navy); box-shadow: var(--shadow-sm); }
+.install-panel ol { margin: 0 0 12px; padding-left: 20px; font-size: 13.5px; color: var(--ink); line-height: 1.7; }
+.install-foot { font-size: 12px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+.install-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.copy-fallback-text { width: 100%; min-height: 170px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; font-size: 13px; line-height: 1.6; color: var(--ink); background: var(--ivory); resize: vertical; margin-bottom: 12px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 150; transform: translateX(-50%) translateY(12px);
+  background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; max-width: calc(100vw - 32px); text-align: center;
+  box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1160px) {
+  .edit-layout { grid-template-columns: minmax(0, 1fr); }
+  .edit-preview { display: none; }
+}
+@media (max-width: 1020px) {
+  .builder-grid { grid-template-columns: minmax(0, 1fr); }
+  .build-right { position: static; }
+  .edit-grid { grid-template-columns: minmax(0, 1fr); }
+  .edit-grid .span-2 { grid-column: auto; }
+  .export-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 14px; }
+  .header-in { padding: 0 14px; }
+  .tabbar-in { padding: 7px 12px 9px; gap: 4px; }
+  .hero { padding: 20px 0 4px; }
+  .panel { padding: 14px 0 4px; }
+  .card { padding: 16px; border-radius: 18px; }
+  .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preset-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .free-tag { display: none; }
+  .brand-text small { display: none; }
+  .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #shopFrame { height: 520px; }
+  .big-preview iframe { height: 520px; }
+  .cmp-row { grid-template-columns: 1fr 1fr; gap: 4px 10px; padding: 12px 10px; }
+  .cmp-row.head { display: none; }
+  .cmp-row b { grid-column: 1 / -1; font-size: 13.5px; }
+  .cmp-cell-label { display: block; }
+  .cmp-cell { display: flex; flex-direction: column; }
+  .footer-in { padding: 18px 14px 26px; }
+}
+@media (max-width: 640px) {
+  .row { grid-template-columns: minmax(0, 1fr) 92px 40px; grid-template-areas: "name price del" "desc desc desc"; }
+  .row-hours { grid-template-columns: minmax(0, 1fr) 46px; grid-template-areas: "name del" "price price"; }
+  .form-row-2 { grid-template-columns: 1fr; gap: 0; }
+  .hero-cta .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>VS</span><i></i></div>
+      <div class="brand-text"><strong>보이스샵 빌더</strong><small>VoiceShop Builder</small></div>
+    </div>
+    <div class="header-actions">
+      <span class="free-tag">100% 무료</span>
+      <button class="install-btn" id="installBtnTop" type="button">📲 앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="주요 메뉴">
+  <div class="tabbar-in" role="tablist" aria-label="보이스샵 빌더 메뉴">
+    <button class="tab is-active" id="tabBuild" data-tab="build" type="button" role="tab" aria-selected="true" aria-controls="panelBuild">🎙️ 만들기</button>
+    <button class="tab" id="tabEdit" data-tab="edit" type="button" role="tab" aria-selected="false" aria-controls="panelEdit">✏️ 편집</button>
+    <button class="tab" id="tabExport" data-tab="export" type="button" role="tab" aria-selected="false" aria-controls="panelExport">📤 내보내기</button>
+    <button class="tab" id="tabCompare" data-tab="compare" type="button" role="tab" aria-selected="false" aria-controls="panelCompare">🌍 글로벌 비교</button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="hero-kicker">🎙️ 말 한 줄로 만드는 내 가게 웹앱 · 100% 무료</span>
+      <h1>말하듯 한 줄이면,<br><em>우리 가게 웹앱</em>이 완성됩니다.</h1>
+      <p class="hero-lead">카페·식당·펜션·네일·뷰티·공방 — 가게 이름과 메뉴, 영업시간을 말하거나 글로 적어 보세요. 모바일 매장 페이지가 바로 만들어지고, <b>독립 HTML 파일</b>로 내려받아 어디든 올릴 수 있어요.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" id="heroStart" type="button">🎙️ 지금 만들어 보기</button>
+        <button class="btn btn-secondary btn-lg" id="heroCompare" type="button">🌍 글로벌 빌더 비교</button>
+      </div>
+      <div class="hero-stats">
+        <span>☕ 업종 프리셋 5종</span><span>🎨 컬러 테마 4종</span><span>📱 PWA 설치</span><span>🔒 외부 요청 0</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 만들기 ================= -->
+  <section class="panel" id="panelBuild" role="tabpanel" aria-labelledby="tabBuild">
+    <div class="wrap">
+      <div class="builder-grid">
+        <div class="build-left">
+          <div class="card">
+            <h3 class="card-title">1️⃣ 업종 프리셋 <span class="title-hint">누르면 예시 매장이 바로 채워져요</span></h3>
+            <div class="preset-grid" id="presetGrid"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">2️⃣ 가게를 말하거나 글로 적어 보세요</h3>
+            <label class="sr-only" for="promptInput">가게 설명 입력</label>
+            <textarea id="promptInput" class="input prompt-ta" rows="4" placeholder="예: 포항 바닷가 카페 '파도커피', 아메리카노 4,500원, 카페라떼 5,000원. 매일 오전 9시~오후 8시, 주차 가능, 와이파이 돼요."></textarea>
+            <div class="mic-row">
+              <button class="btn btn-mic" id="micBtn" type="button" aria-pressed="false">🎤 말로 입력하기</button>
+              <span class="mic-status" id="micStatus" role="status" aria-live="polite" hidden></span>
+            </div>
+            <div class="sample-row">
+              <span class="sample-label">예시 문장:</span>
+              <button class="chip-btn" type="button" data-sample="0">☕ 카페</button>
+              <button class="chip-btn" type="button" data-sample="1">🛏️ 펜션</button>
+              <button class="chip-btn" type="button" data-sample="2">💅 네일샵</button>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" id="generateBtn" type="button">✨ 웹앱 만들기</button>
+            <p class="build-meta is-idle" id="buildMeta" role="status" aria-live="polite"></p>
+            <p class="tiny-note">🔒 입력한 내용은 이 브라우저(localStorage)에만 저장되고 어디에도 전송되지 않아요.</p>
+          </div>
+        </div>
+
+        <div class="build-right">
+          <div class="card preview-card" id="previewCard">
+            <div class="preview-head">
+              <h3 class="card-title">📱 실시간 모바일 미리보기</h3>
+              <span class="theme-pill" id="previewThemeName">코랄 앰버</span>
+            </div>
+            <p class="preview-sub">아래 휴대폰 화면이 실제로 배포될 우리 가게 페이지예요. <b>편집</b> 탭에서 세부 내용을 바꿀 수 있어요.</p>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-notch" aria-hidden="true"><span></span></div>
+                <iframe id="shopFrame" title="매장 실시간 미리보기" sandbox="allow-scripts allow-forms"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 편집 ================= -->
+  <section class="panel" id="panelEdit" role="tabpanel" aria-labelledby="tabEdit" hidden>
+    <div class="wrap">
+      <div class="panel-head">
+        <h2>✏️ 매장 카드 편집</h2>
+        <p>고치면 미리보기와 내보낼 HTML에 바로 반영돼요. 모든 내용은 이 기기에 자동 저장됩니다.</p>
+      </div>
+      <div class="edit-layout">
+      <div class="edit-grid">
+        <div class="card">
+          <h3 class="card-title">🏷️ 기본 정보</h3>
+          <div class="field">
+            <label for="fName">가게 이름</label>
+            <input class="input" id="fName" type="text" maxlength="30" placeholder="예: 파도커피">
+          </div>
+          <div class="field">
+            <label for="fIndustry">업종</label>
+            <select class="input" id="fIndustry">
+              <option value="cafe">☕ 카페</option>
+              <option value="restaurant">🍽️ 식당</option>
+              <option value="pension">🛏️ 펜션</option>
+              <option value="beauty">💅 네일·뷰티</option>
+              <option value="craft">🎨 공방</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fTagline">한 줄 소개 (태그라인)</label>
+            <input class="input" id="fTagline" type="text" maxlength="60" placeholder="예: 바다를 담은 한 잔">
+          </div>
+          <div class="field">
+            <label for="fDesc">가게 소개 문구</label>
+            <textarea class="input" id="fDesc" rows="3" maxlength="240" placeholder="어떤 가게인지 2~3문장으로 소개해 보세요."></textarea>
+          </div>
+          <div class="field">
+            <label for="fPhone">연락처 (선택)</label>
+            <input class="input" id="fPhone" type="tel" maxlength="20" placeholder="전화번호를 적어 주세요 (비워도 돼요)">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🎨 컬러 테마 4종</h3>
+          <div class="theme-grid" id="themeGrid" role="group" aria-label="컬러 테마 선택"></div>
+          <h3 class="card-title">✨ 배지·편의시설</h3>
+          <div class="chips" id="badgeChips"></div>
+        </div>
+
+        <div class="card span-2">
+          <h3 class="card-title" id="itemCardTitle">🍽️ 메뉴·상품</h3>
+          <div id="itemRows"></div>
+          <button class="add-row-btn" id="addItemBtn" type="button">+ 항목 추가</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🕒 영업시간</h3>
+          <div id="hourRows"></div>
+          <button class="add-row-btn" id="addHourBtn" type="button">+ 시간 추가</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🗓️ 예약 안내</h3>
+          <div class="switch-row">
+            <span class="field-label">예약 안내 카드 보여 주기</span>
+            <label class="switch">
+              <input id="fRsvEnabled" type="checkbox" aria-label="예약 안내 카드 보여 주기">
+              <span></span>
+            </label>
+          </div>
+          <div id="rsvFields">
+            <div class="field">
+              <label for="fRsvTitle">예약 안내 제목</label>
+              <input class="input" id="fRsvTitle" type="text" maxlength="40" placeholder="예: 단체 예약 안내">
+            </div>
+            <div class="field">
+              <label for="fRsvNote">예약 안내 문구</label>
+              <textarea class="input" id="fRsvNote" rows="3" maxlength="200" placeholder="예약 방법과 유의 사항을 적어 주세요."></textarea>
+            </div>
+            <div class="field">
+              <label for="fRsvBtn">버튼 라벨</label>
+              <input class="input" id="fRsvBtn" type="text" maxlength="20" placeholder="예: 예약 문의 만들기">
+            </div>
+            <div class="field">
+              <label for="fRsvLink">예약 링크 (선택)</label>
+              <input class="input" id="fRsvLink" type="text" maxlength="200" placeholder="예약 페이지 주소가 있으면 적어 주세요">
+            </div>
+          </div>
+        </div>
+
+        <div class="card span-2">
+          <h3 class="card-title">📍 지도·오시는 길</h3>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fMapAddress">주소</label>
+              <input class="input" id="fMapAddress" type="text" maxlength="80" placeholder="예: 해안로 12, 1층">
+            </div>
+            <div class="field">
+              <label for="fMapParking">주차·교통 안내</label>
+              <input class="input" id="fMapParking" type="text" maxlength="80" placeholder="예: 건물 뒤편 무료 주차장 5대">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="fMapDirections">길 안내 한 줄</label>
+            <input class="input" id="fMapDirections" type="text" maxlength="120" placeholder="예: 해안도로 바로 앞, 파란 간판이 보이면 도착이에요.">
+          </div>
+        </div>
+      </div>
+      <aside class="edit-preview" aria-label="편집 실시간 미리보기">
+        <div class="card preview-card">
+          <div class="preview-head">
+            <h3 class="card-title">📱 실시간 미리보기</h3>
+            <span class="theme-pill" id="editThemeName">코랄 앰버</span>
+          </div>
+          <p class="preview-sub">입력하는 대로 바로 바뀌어요.</p>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch" aria-hidden="true"><span></span></div>
+              <iframe id="editFrame" title="편집 실시간 미리보기" sandbox="allow-scripts allow-forms"></iframe>
+            </div>
+          </div>
+        </div>
+      </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 내보내기 ================= -->
+  <section class="panel" id="panelExport" role="tabpanel" aria-labelledby="tabExport" hidden>
+    <div class="wrap">
+      <div class="panel-head">
+        <h2>📤 독립 HTML 내보내기</h2>
+        <p>파일 하나만 내려받아 올리면 끝! 외부 CDN·폰트·API 요청이 0이라 인터넷 없이도 열리는 진짜 내 가게 페이지만들 수 있어요.</p>
+      </div>
+      <div class="export-grid">
+        <div class="card export-main">
+          <div class="export-status-row" id="exportStatus">내보낼 준비가 됐어요</div>
+          <h3 class="export-shop-name" id="exportShopName">파도커피</h3>
+          <p class="export-sub" id="exportSub">☕ 카페 · 코랄 앰버 테마 · 메뉴 4개 · 배지 3개</p>
+          <button class="btn btn-primary btn-block btn-lg" id="downloadBtn" type="button">⬇️ 독립 HTML 파일 내려받기</button>
+          <p class="file-hint">파일 이름: <code id="exportFileName">voiceshop-파도커피.html</code></p>
+          <ul class="mini-facts">
+            <li>HTML·CSS·JS가 파일 하나에 모두 들어 있어요.</li>
+            <li>외부 CDN·폰트·API 요청 0 — 인터넷이 없어도 열려요.</li>
+            <li>어디든 올리면 바로 우리 가게 페이지가 돼요.</li>
+          </ul>
+          <button class="btn btn-outline btn-block" id="toggleBigPreview" type="button" aria-expanded="false" aria-controls="bigPreviewWrap">👀 완성본 크게 미리보기</button>
+          <div class="big-preview" id="bigPreviewWrap" hidden>
+            <iframe id="bigFrame" title="완성본 크게 미리보기" sandbox="allow-scripts allow-forms"></iframe>
+          </div>
+        </div>
+
+        <div class="export-side">
+          <div class="card">
+            <h3 class="card-title">📋 홍보·안내 문구</h3>
+            <p class="card-sub">가게 소개 글과 QR 안내에 붙여넣을 문구를 자동으로 만들어 드려요.</p>
+            <textarea class="input promo-text" id="promoText" rows="9" readonly aria-label="홍보 안내 문구"></textarea>
+            <button class="btn btn-secondary btn-block" id="copyPromoBtn" type="button">📋 안내 문구 복사</button>
+            <p class="tiny-note">외부 요청 0 원칙 때문에 QR 이미지는 앱 안에 넣지 않았어요. 아래 주소를 무료 QR 생성기에 붙여넣으면 바로 QR이 돼요.</p>
+            <input class="input promo-url" id="promoUrl" type="text" readonly aria-label="배포 주소 한 줄">
+            <button class="btn btn-outline btn-block" id="copyUrlBtn" type="button">🔗 주소 한 줄 복사</button>
+          </div>
+          <div class="card">
+            <h3 class="card-title">🚀 배포 3단계</h3>
+            <ol class="steps">
+              <li><b>파일 이름을 index.html로 바꿔요.</b><span>내려받은 voiceshop-이름.html의 이름만 바꾸면 돼요.</span></li>
+              <li><b>무료 호스팅에 올려요.</b><span>GitHub Pages·Netlify Drop 같은 무료 정적 호스팅이면 충분해요.</span></li>
+              <li><b>주소를 공유해요.</b><span>네이버·인스타·당근 프로필, 매장 QR에 주소를 넣으면 끝!</span></li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3 class="card-title">🗂️ 저장된 내용</h3>
+            <p class="card-sub">입력한 내용은 이 기기의 브라우저(localStorage)에만 자동 저장돼요. 서버로 보내지 않아요.</p>
+            <button class="btn btn-danger-ghost btn-block" id="resetBtn" type="button">저장된 내용 지우고 처음부터</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 글로벌 비교 ================= -->
+  <section class="panel" id="panelCompare" role="tabpanel" aria-labelledby="tabCompare" hidden>
+    <div class="wrap">
+      <div class="panel-head cmp-intro">
+        <h2>🌍 글로벌 AI 빌더 비교</h2>
+        <p>대화·음성으로 가게 웹사이트를 만드는 전 세계 주요 서비스 5곳의 공개 기능과 요금을 2026년 12월 공개 자료로 정리했어요. 확인하지 못한 값은 <b>공개 미확인</b>으로 적었어요.</p>
+      </div>
+
+      <div class="cmp-ours">
+        <span class="cmp-tag">이 앱 · 0원</span>
+        <h3>보이스샵 빌더 (VoiceShop Builder)</h3>
+        <p>한국 소상공인을 위한 무료 빌더. 말이나 글로 한 줄 적으면 모바일 매장 웹앱이 바로 완성되고, 외부 요청 0인 독립 HTML 파일로 내려받아 내 것으로 가질 수 있어요. 결제·호스팅·예약 접수 서버는 포함하지 않는 정적 페이지 방식이에요.</p>
+        <ul><li>0원 · 전 기능 무료</li><li>음성·텍스트 한 줄 생성</li><li>모바일 미리보기 즉시</li><li>독립 HTML 다운로드</li><li>외부 요청 0</li><li>테마 4종</li></ul>
+      </div>
+
+      <div class="cmp-grid">
+        <article class="cmp-card">
+          <div class="cmp-head"><div class="cmp-logo" aria-hidden="true">🟢</div><div><h3>GoDaddy Airo AI Builder</h3><small>미국 · GoDaddy</small></div></div>
+          <p class="cmp-one">채팅·음성으로 사이트·웹앱·온라인 스토어를 만드는 AI 빌더. 2026-12-16 식음료(F&amp;B) 업종 특화 기능을 발표했어요.</p>
+          <p class="cmp-label">공개 기능</p>
+          <ul class="cmp-feats">
+            <li>자연어 대화로 페이지·앱 생성, PDF·Word·Excel 메뉴·가격표 업로드 반영</li>
+            <li>예약·결제(미국·캐나다 스토어), Airo Inbox, 위치 지도 연동, SEO·AEO 자동화</li>
+            <li>크레딧制: 무료 월 50크레딧(미리보기만), 게시는 유료 플랜부터</li>
+          </ul>
+          <div class="cmp-price"><b>요금(연 결제 기준)</b><br>Free $0 · Starter $9.99/월(150크레딧, 사이트 1) · Professional $24.99/월(300크레딧, 최대 10) · Ultimate $99.99/월(750크레딧, 최대 50)</div>
+          <p class="cmp-src">출처: godaddy.com/airo · airo-builder.godaddy.com · PR Newswire(2026-12-16). 한국 원화 요금·국내 결제 연동 여부는 공개 미확인.</p>
+        </article>
+
+        <article class="cmp-card">
+          <div class="cmp-head"><div class="cmp-logo" aria-hidden="true">🟡</div><div><h3>Durable</h3><small>캐나다 · durable.com</small></div></div>
+          <p class="cmp-one">AI "Dru"가 설명 한 줄로 비즈니스 사이트·로고·예약·결제까지 만드는 빌더. 누적 300만+ 비즈니스가 이용했다고 밝혔어요.</p>
+          <p class="cmp-label">공개 기능</p>
+          <ul class="cmp-feats">
+            <li>AI 페이지 작성, 맞춤 도메인, 온라인 예약(캘린더 연동), 결제, CRM</li>
+            <li>SEO·GEO, AI 에이전트(블로그·리뷰 응답·리드 응답), 사이트 번역(Grow)</li>
+            <li>무료 플랜은 durable.site 주소의 미리보기 성격</li>
+          </ul>
+          <div class="cmp-price"><b>요금</b><br>Free $0(300크레딧 일괄, CRM 10명) · Launch $25/월(연 결제 $22/월, 1,000크레딧/월, 무료 도메인) · Grow $49/월(연 결제 $41/월, 4,000크레딧/월, 팀 무제한)</div>
+          <p class="cmp-src">출처: durable.com/pricing(2026-12 확인). 한국어 사이트 품질·국내 결제 지원은 공개 미확인.</p>
+        </article>
+
+        <article class="cmp-card">
+          <div class="cmp-head"><div class="cmp-logo" aria-hidden="true">🔵</div><div><h3>Wix AI Website Builder · Aria</h3><small>이스라엘 · Wix</small></div></div>
+          <p class="cmp-one">설명을 쓰면 Aria AI 에이전트가 페이지·문구·이미지를 만들고, 이어서 드래그앤드롭으로 계속 다듬는 하이브리드 빌더.</p>
+          <p class="cmp-label">공개 기능</p>
+          <ul class="cmp-feats">
+            <li>대화로 페이지·콘텐츠 생성, 시각 편집 병행</li>
+            <li>예약·견적·인보이스·e커머스, SEO 설정, Wix Studio(전문가용)</li>
+            <li>HTML 내보내기 미제공(호스팅 종속)</li>
+          </ul>
+          <div class="cmp-price"><b>요금</b><br>Free $0(wixsite.com 주소·Wix 광고) · Light $17/월(연 결제) · Core $29/월(온라인 결제·예약·e커머스) · Business $39/월 · Business Elite $159/월</div>
+          <p class="cmp-src">출처: wix.com 공식 블로그·요금 안내(2026-12). 유료 플랜의 월 결제 가격·프로모션은 시기별로 달라 공개 미확인.</p>
+        </article>
+
+        <article class="cmp-card">
+          <div class="cmp-head"><div class="cmp-logo" aria-hidden="true">🟣</div><div><h3>Shopify Magic + Sidekick</h3><small>캐나다 · Shopify</small></div></div>
+          <p class="cmp-one">독립 빌더가 아니라 Shopify 스토어 안에 들어간 AI 기능 묶음. 상품 설명·이미지 편집·테마 생성과 관리 비서 Sidekick을 제공해요.</p>
+          <p class="cmp-label">공개 기능</p>
+          <ul class="cmp-feats">
+            <li>상품 설명·블로그·이메일 문구 생성, 배경 제거·이미지 생성, 테마 블록 생성</li>
+            <li>Sidekick: 관리 대화형 비서(텍스트·음성), 앱 생성은 Grow 이상</li>
+            <li>Magic·Sidekick은 모든 Shopify 플랜에 추가 요금 없이 포함</li>
+          </ul>
+          <div class="cmp-price"><b>요금</b><br>Basic $29/월(연 결제)·$39/월(월 결제) · Grow $89~$105/월 · Advanced $359~$399/월 · Plus $2,300/월부터(연 결제 기준). 3일 무료 체험 후 첫 3개월 $1/월 프로모션(2026-12 기준)</div>
+          <p class="cmp-src">출처: shopify.com/pricing(2026-12). AI 사용량 한도는 플랜별 비공개 → 공개 미확인. 온라인 결제 수수료 별도(2.9%+30¢부터).</p>
+        </article>
+
+        <article class="cmp-card">
+          <div class="cmp-head"><div class="cmp-logo" aria-hidden="true">⚫</div><div><h3>Framer AI</h3><small>네덜란드 · Framer</small></div></div>
+          <p class="cmp-one">프롬프트로 사이트를 만든 뒤 Figma를 닮은 캔버스에서 디자인을 세밀하게 다듬는 디자인 중심 빌더. 스타트업·랜딩페이지에 적합해요.</p>
+          <p class="cmp-label">공개 기능</p>
+          <ul class="cmp-feats">
+            <li>AI 사이트 생성 + 캔버스 편집, 반응형 브레이크포인트</li>
+            <li>CMS, SEO, 스테이징·브랜칭(Pro)</li>
+            <li>정적 HTML 내보내기 미제공(호스팅 종속)</li>
+          </ul>
+          <div class="cmp-price"><b>요금</b><br>Free $0(500 AI 크레딧, framer.website 배지) · Basic $10/월(연 결제, 1,000크레딧/월, 최대 30페이지) · Pro $30/월(연 결제, CMS 컬렉션 확장)</div>
+          <p class="cmp-src">출처: Framer 요금·공개 비교 자료(2026-12). 월 결제 가격은 자료마다 $15·$40~$45로 엇갈려 공개 미확인.</p>
+        </article>
+      </div>
+
+      <div class="cmp-summary">
+        <h3>📊 한눈에 비교</h3>
+        <div class="cmp-row head"><span>서비스</span><span>무료 시작</span><span>유료 시작(월)</span><span>방식</span></div>
+        <div class="cmp-row is-ours">
+          <b>보이스샵 빌더</b>
+          <span class="cmp-cell"><span class="cmp-cell-label">무료 시작</span>0원 (전 기능)</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">유료 시작</span>없음 (0원)</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">방식</span>음성·텍스트 → 모바일 웹앱 + HTML 다운로드</span>
+        </div>
+        <div class="cmp-row">
+          <b>GoDaddy Airo</b>
+          <span class="cmp-cell"><span class="cmp-cell-label">무료 시작</span>$0 (미리보기)</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">유료 시작</span>$9.99~</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">방식</span>대화형 AI 빌더 + 예약·결제</span>
+        </div>
+        <div class="cmp-row">
+          <b>Durable</b>
+          <span class="cmp-cell"><span class="cmp-cell-label">무료 시작</span>$0 (300크레딧)</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">유료 시작</span>$22~</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">방식</span>AI 비즈니스 빌더</span>
+        </div>
+        <div class="cmp-row">
+          <b>Wix AI</b>
+          <span class="cmp-cell"><span class="cmp-cell-label">무료 시작</span>$0 (광고 포함)</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">유료 시작</span>$17~</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">방식</span>Aria 대화 + 드래그앤드롭</span>
+        </div>
+        <div class="cmp-row">
+          <b>Shopify Magic</b>
+          <span class="cmp-cell"><span class="cmp-cell-label">무료 시작</span>플랜 포함</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">유료 시작</span>$29~</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">방식</span>스토어 내장 AI</span>
+        </div>
+        <div class="cmp-row">
+          <b>Framer AI</b>
+          <span class="cmp-cell"><span class="cmp-cell-label">무료 시작</span>$0 (500크레딧)</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">유료 시작</span>$10~</span>
+          <span class="cmp-cell"><span class="cmp-cell-label">방식</span>프롬프트 + 캔버스 디자인</span>
+        </div>
+      </div>
+
+      <p class="cmp-note">이 비교는 경쟁사 평가가 아니라 공개된 기능·요금을 정리한 자료예요. 각 서비스의 조건·프로모션·환율은 언제든 바뀔 수 있으니 가입 전에 공식 페이지에서 확인하세요. 모든 가격은 2026년 12월 공개 자료 기준이며, 확인되지 않은 수치는 <b>공개 미확인</b>으로 표기했어요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-in">
+    <div class="notice-box">
+      <strong>정직 안내</strong>
+      <p>보이스샵 빌더는 브라우저 안에서만 동작하는 무료 정적 웹앱 제작 도구예요. 실제 호스팅·도메인·결제·예약 접수는 포함하지 않으며, 내보낸 HTML 파일은 사용자가 직접 배포하고 관리해요. 예약은 방문자가 만든 문의 문구를 전화·문자로 보내는 방식이에요. 입력한 내용은 이 기기의 브라우저(localStorage)에만 저장되고 서버로 전송되지 않아요.</p>
+    </div>
+    <p class="footer-small">보이스샵 빌더 (VoiceShop Builder) · 100% 무료 웹앱(PWA) · 개인정보 수집 0 · 회원가입 없음 · 외부 요청 0 · 업종 프리셋 5종 · 컬러 테마 4종</p>
+  </div>
+</footer>
+
+<!-- 설치 안내 모달 -->
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installTitle" tabindex="-1">
+    <button class="modal-close" id="installClose" type="button" aria-label="닫기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-badge" aria-hidden="true">📲</div>
+    <h3 id="installTitle">보이스샵 빌더 홈 화면에 설치하기</h3>
+    <p class="modal-lead">한 번 설치하면 브라우저 주소창 없이 앱처럼 열 수 있어요. 인터넷이 잠시 끊겨도 기본 화면은 열립니다.</p>
+    <div class="install-status" id="installStatus" hidden></div>
+    <div class="install-tabs" role="tablist" aria-label="기기별 설치 안내">
+      <button class="install-tab is-active" id="tabAndroid" type="button" role="tab" aria-selected="true" aria-controls="panelAndroid">Android</button>
+      <button class="install-tab" id="tabIphone" type="button" role="tab" aria-selected="false" aria-controls="panelIphone">iPhone</button>
+      <button class="install-tab" id="tabPc" type="button" role="tab" aria-selected="false" aria-controls="panelPc">PC 브라우저</button>
+    </div>
+    <div class="install-panel" id="panelAndroid" role="tabpanel" aria-labelledby="tabAndroid">
+      <ol>
+        <li><b>Chrome</b>에서 이 페이지를 엽니다.</li>
+        <li>오른쪽 위 <b>⋮ 메뉴</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.</li>
+        <li><b>설치</b>를 확인하면 홈 화면에 아이콘이 생깁니다.</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="panelIphone" role="tabpanel" aria-labelledby="tabIphone" hidden>
+      <ol>
+        <li><b>Safari</b>에서 이 페이지를 엽니다.</li>
+        <li>아래쪽 <b>공유</b> 버튼(□↑) → <b>홈 화면에 추가</b>를 누릅니다.</li>
+        <li>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="panelPc" role="tabpanel" aria-labelledby="tabPc" hidden>
+      <ol>
+        <li><b>Chrome · Edge</b> 주소창 오른쪽 설치 아이콘(⊕/모니터)을 누릅니다.</li>
+        <li>또는 브라우저 메뉴 → <b>앱으로 설치</b> / <b>앱 저장</b>을 선택합니다.</li>
+        <li><b>설치</b>를 누르면 독립 창과 바로가기가 만들어집니다.</li>
+      </ol>
+    </div>
+    <div class="install-foot">이 브라우저가 설치 창을 바로 띄울 수 있으면 아래 [지금 설치하기] 버튼이 나타납니다. 버튼이 없으면 위 순서대로 홈 화면에 추가해 주세요. (기기·브라우저 버전에 따라 메뉴 이름이 조금 다를 수 있습니다.)</div>
+    <div class="install-actions">
+      <button class="btn btn-primary" id="installPromptBtn" type="button" hidden>지금 설치하기</button>
+      <button class="btn btn-secondary" id="installCloseBtn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 복사 폴백 모달 -->
+<div class="modal-backdrop" id="copyFallback" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="copyFallbackTitle" tabindex="-1">
+    <button class="modal-close" id="copyFallbackClose" type="button" aria-label="닫기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-badge" aria-hidden="true">📋</div>
+    <h3 id="copyFallbackTitle">직접 복사해 주세요</h3>
+    <p class="modal-lead">브라우저가 자동 복사를 막고 있어요. 아래 내용을 길게 누르거나 <b>Ctrl+A → Ctrl+C</b>로 복사해 주세요.</p>
+    <textarea id="copyFallbackText" class="copy-fallback-text" readonly rows="10" aria-label="복사할 내용"></textarea>
+    <div class="install-actions">
+      <button class="btn btn-primary" id="copyFallbackSelect" type="button">전체 선택</button>
+      <button class="btn btn-secondary" id="copyFallbackCloseBtn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   보이스샵 빌더 (VoiceShop Builder)
+   말·글 한 줄 → 규칙 파서 → 모바일 매장 미리보기 → 독립 HTML 내보내기
+   외부 CDN/API 0 · 모든 데이터는 localStorage['voiceshop.v1']에만 저장
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'voiceshop.v1';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function safeJson(v) {
+    return JSON.stringify(String(v == null ? '' : v))
+      .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+  }
+  function fmtPrice(p) {
+    var t = String(p == null ? '' : p).replace(/[^\d]/g, '');
+    if (!t) return '문의';
+    return t.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+  function pad2(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
+
+  /* ---------------- 업종 프리셋 & 테마 ---------------- */
+  var SAMPLES = [
+    "포항 바닷가 카페 '파도커피', 아메리카노 4,500원, 카페라떼 5,000원, 카라멜 마키아토 5,500원, 수제 쿠키 3,000원. 매일 오전 9시~오후 8시, 주차 가능, 와이파이 돼요. 오션뷰 테라스가 있어요.",
+    "경주 호수 앞 독채 펜션 '달빛 독채펜션', 독채 A (2인) 180,000원, 독채 B (4인) 240,000원, 바비큐 세트 30,000원. 입실 오후 3시, 퇴실 오전 11시. 주차 가능, 수영장 있어요.",
+    "네일샵 '글로우 네일룸', 젤네일 35,000원, 속눈썹 펌 55,000원, 손톱 연장 70,000원. 화~일 11시~20시, 월요일 휴무. 예약제로 운영해요."
+  ];
+
+  var INDUSTRIES = {
+    cafe: { label: '카페', emoji: '☕', itemLabel: '메뉴', itemTitle: '🍽️ 메뉴·상품', theme: 'coral', sub: '커피·디저트', sample: SAMPLES[0] },
+    restaurant: { label: '식당', emoji: '🍽️', itemLabel: '메뉴', itemTitle: '🍽️ 메뉴·상품', theme: 'navy', sub: '한식·분식·양식', sample: "식당 '구들장 국밥', 돼지국밥 9,000원, 수육 (중) 25,000원, 비빔국밥 8,500원. 매일 10:00~21:00, 브레이크 15:00~17:00, 주차 가능, 포장 가능해요." },
+    pension: { label: '펜션', emoji: '🛏️', itemLabel: '객실·요금', itemTitle: '🛏️ 객실·요금', theme: 'sage', sub: '숙박·독채', sample: SAMPLES[1] },
+    beauty: { label: '네일·뷰티', emoji: '💅', itemLabel: '시술 메뉴', itemTitle: '💅 시술 메뉴', theme: 'rose', sub: '네일·속눈썹·헤어', sample: SAMPLES[2] },
+    craft: { label: '공방', emoji: '🎨', itemLabel: '클래스·상품', itemTitle: '🎨 클래스·상품', theme: 'coral', sub: '원데이 클래스', sample: "공방 '모루 도자기공방', 도자기 원데이 클래스 60,000원, 화분 만들기 45,000원, 커피잔 세트 38,000원. 수~토 13시~18시, 일~화 휴무. 주차 가능, 체험 예약제로 운영해요." }
+  };
+  var INDUSTRY_ORDER = ['cafe', 'restaurant', 'pension', 'beauty', 'craft'];
+
+  var THEMES = {
+    coral: { name: '코랄 앰버', accent: '#D96B27', accent2: '#F2A65A', bg: '#FAF8F4', soft: '#FDF0E4', ink: '#14263C', muted: '#5F6C7D', line: '#EADFD3', dots: ['#D96B27', '#F2A65A', '#FAF8F4'] },
+    navy: { name: '딥 네이비', accent: '#14263C', accent2: '#3E5F8A', bg: '#FFFFFF', soft: '#EEF3FA', ink: '#14263C', muted: '#5A6678', line: '#DCE3EC', dots: ['#14263C', '#3E5F8A', '#EEF3FA'] },
+    sage: { name: '세이지 그린', accent: '#2F7D5B', accent2: '#7CB89A', bg: '#F7FAF7', soft: '#E8F3EC', ink: '#163A2C', muted: '#566B61', line: '#D9E7DE', dots: ['#2F7D5B', '#7CB89A', '#E8F3EC'] },
+    rose: { name: '로즈 블라썸', accent: '#C2456B', accent2: '#EE8CA6', bg: '#FFF8FA', soft: '#FCEAF0', ink: '#3A1426', muted: '#765A66', line: '#F1DCE4', dots: ['#C2456B', '#EE8CA6', '#FCEAF0'] }
+  };
+  var THEME_ORDER = ['coral', 'navy', 'sage', 'rose'];
+
+  var BADGE_LIST = ['주차 가능', '와이파이 무료', '반려동물 동반', '포장 가능', '배달 가능', '오션뷰', '단체석', '조식 제공', '바비큐', '수영장', '예약제 운영', '유아 의자'];
+
+  var PRESETS = {
+    cafe: {
+      name: '파도커피', tagline: '바다를 담은 한 잔, 매일 아침 직접 내려요',
+      description: '바닷가 앞 작은 카페예요. 직접 로스팅한 원두와 매일 아침 구운 수제 쿠키를 정성껏 준비했어요.',
+      theme: 'coral', badges: ['주차 가능', '와이파이 무료', '오션뷰'], phone: '',
+      items: [
+        { name: '아메리카노', price: '4500', desc: '직접 로스팅한 하우스 블렌드' },
+        { name: '카페라떼', price: '5000', desc: '부드러운 우유 거품' },
+        { name: '카라멜 마키아토', price: '5500', desc: '달콤한 카라멜 시럽' },
+        { name: '수제 쿠키', price: '3000', desc: '매일 아침 직접 구워요' }
+      ],
+      hours: [{ label: '매일', time: '09:00 ~ 20:00' }],
+      reservation: { enabled: true, title: '단체석·대관 문의', note: '8인 이상 단체석과 창가 자리를 예약하실 수 있어요. 전화로 편하게 문의해 주세요.', btn: '예약 문의 만들기', link: '' },
+      map: { address: '해안로 12, 1층', directions: '해안도로 바로 앞, 파란 간판이 보이면 도착이에요.', parking: '건물 뒤편 무료 주차장 5대' }
+    },
+    restaurant: {
+      name: '구들장 국밥', tagline: '깊은 사골육수와 든든한 한 끼',
+      description: '매일 새벽부터 여섯 시간 우려낸 육수에 국내산 돼지고기를 넉넉히 담았어요.',
+      theme: 'navy', badges: ['주차 가능', '포장 가능', '단체석'], phone: '',
+      items: [
+        { name: '돼지국밥', price: '9000', desc: '깊은 사골 육수, 넉넉한 고기' },
+        { name: '수육 (중)', price: '25000', desc: '쫄깃한 수육 + 쌈 채소' },
+        { name: '비빔국밥', price: '8500', desc: '새콤달콤 계절 비빔' }
+      ],
+      hours: [{ label: '매일', time: '10:00 ~ 21:00' }, { label: '브레이크', time: '15:00 ~ 17:00' }],
+      reservation: { enabled: true, title: '단체·모임 예약', note: '10인 이상 단체 모임은 하루 전까지 예약해 주세요.', btn: '예약 문의 만들기', link: '' },
+      map: { address: '시장길 24, 1층', directions: '시장 입구에서 도보 2분, 빨간 간판이에요.', parking: '시장 공영주차장 1시간 무료' }
+    },
+    pension: {
+      name: '달빛 독채펜션', tagline: '호수 앞 독채에서의 조용한 하루',
+      description: '하루 한 팀만 머무는 독채 펜션이에요. 큰 창으로 보이는 풍경과 바비큐 공간을 준비했어요.',
+      theme: 'sage', badges: ['주차 가능', '와이파이 무료', '오션뷰', '바비큐'], phone: '',
+      items: [
+        { name: '독채 A (2인)', price: '180000', desc: '더블 침대 · 미니 주방' },
+        { name: '독채 B (4인)', price: '240000', desc: '침실 2개 · 패밀리룸' },
+        { name: '바비큐 세트', price: '30000', desc: '그릴·숯·집게 제공' }
+      ],
+      hours: [{ label: '입실', time: '15:00' }, { label: '퇴실', time: '11:00' }],
+      reservation: { enabled: true, title: '객실 예약 안내', note: '입실 3일 전까지 무료 취소가 가능해요. 성수기 요금은 전화로 확인해 주세요.', btn: '예약 문의 만들기', link: '' },
+      map: { address: '호반로 88', directions: '호수 북쪽 둑길을 따라 300m 직진 후 우회전이에요.', parking: '객실별 전용 주차 1대' }
+    },
+    beauty: {
+      name: '글로우 네일룸', tagline: '손끝에서 시작되는 작은 기분 전환',
+      description: '1:1 예약제로 운영하는 네일·속눈썹 전문 살롱이에요. 위생 소독을 매 손님마다 철저히 해요.',
+      theme: 'rose', badges: ['주차 가능', '예약제 운영', '와이파이 무료'], phone: '',
+      items: [
+        { name: '젤네일', price: '35000', desc: '단색·그라데이션 가능' },
+        { name: '속눈썹 펌', price: '55000', desc: '약 60분 소요' },
+        { name: '손톱 연장', price: '70000', desc: '젤 연장·아트 포함' }
+      ],
+      hours: [{ label: '화~일', time: '11:00 ~ 20:00' }, { label: '월요일', time: '휴무' }],
+      reservation: { enabled: true, title: '1:1 예약제 안내', note: '모든 시술은 예약제로 운영돼요. 원하시는 디자인 사진을 미리 보내 주시면 좋아요.', btn: '예약 문의 만들기', link: '' },
+      map: { address: '중앙로 45, 2층', directions: '중앙로 버스정류장 앞 건물 2층이에요.', parking: '건물 지정 주차 30분 무료' }
+    },
+    craft: {
+      name: '모루 도자기공방', tagline: '흙을 만지며 만드는 나만의 그릇',
+      description: '초보자도 두 시간이면 완성하는 원데이 클래스를 운영해요. 만든 작품은 유약을 입혀 2주 뒤에 받아 가요.',
+      theme: 'coral', badges: ['주차 가능', '예약제 운영', '포장 가능'], phone: '',
+      items: [
+        { name: '도자기 원데이 클래스', price: '60000', desc: '물레·핸드빌딩 중 선택' },
+        { name: '화분 만들기', price: '45000', desc: '초보자 추천' },
+        { name: '커피잔 세트', price: '38000', desc: '선물 포장 가능' }
+      ],
+      hours: [{ label: '수~토', time: '13:00 ~ 18:00' }, { label: '일~화', time: '휴무' }],
+      reservation: { enabled: true, title: '클래스 예약 안내', note: '클래스는 하루 4팀만 진행해요. 희망 날짜와 인원을 알려 주세요.', btn: '예약 문의 만들기', link: '' },
+      map: { address: '예술길 7, 지하 1층', directions: '문화거리 골목 안쪽, 벽돌 건물 지하예요.', parking: '골목 입구 공영주차장 이용' }
+    }
+  };
+
+  function presetShop(key) {
+    var ind = INDUSTRIES[key] ? key : 'cafe';
+    var p = clone(PRESETS[ind]);
+    p.industry = ind;
+    if (!THEMES[p.theme]) p.theme = INDUSTRIES[ind].theme;
+    return p;
+  }
+
+  function normalizeShop(raw) {
+    var s = presetShop('cafe');
+    if (!raw || typeof raw !== 'object') return s;
+    var ind = INDUSTRIES[raw.industry] ? raw.industry : 'cafe';
+    s.industry = ind;
+    if (typeof raw.name === 'string') s.name = raw.name.slice(0, 40);
+    if (typeof raw.tagline === 'string') s.tagline = raw.tagline.slice(0, 80);
+    if (typeof raw.description === 'string') s.description = raw.description.slice(0, 300);
+    if (typeof raw.phone === 'string') s.phone = raw.phone.slice(0, 24);
+    if (THEMES[raw.theme]) s.theme = raw.theme;
+    if (Array.isArray(raw.badges)) s.badges = raw.badges.filter(function (b) { return typeof b === 'string' && b.trim(); }).slice(0, 12);
+    if (Array.isArray(raw.items)) {
+      s.items = raw.items.filter(function (it) { return it && typeof it === 'object'; }).slice(0, 30).map(function (it) {
+        return { name: String(it.name == null ? '' : it.name).slice(0, 40), price: String(it.price == null ? '' : it.price).replace(/[^\d]/g, '').slice(0, 12), desc: String(it.desc == null ? '' : it.desc).slice(0, 80) };
+      });
+    }
+    if (Array.isArray(raw.hours)) {
+      s.hours = raw.hours.filter(function (h) { return h && typeof h === 'object'; }).slice(0, 14).map(function (h) {
+        return { label: String(h.label == null ? '' : h.label).slice(0, 24), time: String(h.time == null ? '' : h.time).slice(0, 40) };
+      });
+    }
+    if (raw.reservation && typeof raw.reservation === 'object') {
+      s.reservation = {
+        enabled: raw.reservation.enabled !== false,
+        title: String(raw.reservation.title == null ? '' : raw.reservation.title).slice(0, 50),
+        note: String(raw.reservation.note == null ? '' : raw.reservation.note).slice(0, 240),
+        btn: String(raw.reservation.btn == null ? '' : raw.reservation.btn).slice(0, 24),
+        link: String(raw.reservation.link == null ? '' : raw.reservation.link).slice(0, 220)
+      };
+    }
+    if (raw.map && typeof raw.map === 'object') {
+      s.map = {
+        address: String(raw.map.address == null ? '' : raw.map.address).slice(0, 100),
+        directions: String(raw.map.directions == null ? '' : raw.map.directions).slice(0, 140),
+        parking: String(raw.map.parking == null ? '' : raw.map.parking).slice(0, 100)
+      };
+    }
+    return s;
+  }
+
+  var state = { shop: presetShop('cafe'), activePreset: 'cafe', generatedOnce: false };
+  var currentTab = 'build';
+
+  /* ---------------- 자연어 규칙 파서 ---------------- */
+  function detectIndustry(text) {
+    var rules = [
+      ['cafe', /카페|커피|아메리카노|라떼|에스프레소|디저트|베이커리|브런치/],
+      ['pension', /펜션|숙박|게스트하우스|민박|독채|풀빌라|객실|입실|퇴실/],
+      ['beauty', /네일|뷰티|미용실|살롱|헤어|속눈썹|왁싱|피부|펌\b|염색/],
+      ['craft', /공방|원데이|클래스|체험|도자기|가죽|캔들|플라워|화분/],
+      ['restaurant', /식당|맛집|음식점|국밥|파스타|초밥|분식|고기|수육|식사|요리/]
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i][1].test(text)) return rules[i][0];
+    }
+    return 'cafe';
+  }
+
+  function detectTheme(text, ind) {
+    if (/바다|오션|해변|파도|블루|시원/.test(text)) return 'navy';
+    if (/호수|숲|자연|힐링|그린|초록|정원/.test(text)) return 'sage';
+    if (/로즈|핑크|벚꽃|러블리|화사한\s?핑크/.test(text)) return 'rose';
+    if (/코랄|따뜻|주황|앰버|노을|햇살/.test(text)) return 'coral';
+    return INDUSTRIES[ind].theme;
+  }
+
+  function cleanName(s) {
+    return String(s || '').replace(/['"“”‘’「」『』]/g, '').replace(/\s+/g, ' ')
+      .replace(/(입니다|이에요|예요|라고\s?해요|라는\s?곳)$/g, '').trim().slice(0, 26);
+  }
+
+  function extractName(text, ind) {
+    var m = text.match(/['"“”‘’「『]([^'"“”‘’「」『』]{2,24})['"“”‘’」』]/);
+    if (m) { var qn = cleanName(m[1]); if (qn) return qn; }
+    m = text.match(/(?:상호|가게\s?이름|이름은|이름)\s*[:]?\s*([가-힣A-Za-z0-9]+(?:\s?[가-힣A-Za-z0-9]+){0,2})/);
+    if (m) { var kn = cleanName(m[1]); if (kn) return kn; }
+    var words = { cafe: '카페', restaurant: '식당|맛집|음식점', pension: '펜션|게스트하우스|민박', beauty: '네일샵|뷰티샵|미용실|살롱|네일', craft: '공방|클래스' };
+    var re = new RegExp('(?:' + words[ind] + ')\\s*([가-힣A-Za-z0-9]{2,12})');
+    m = text.match(re);
+    if (m) {
+      var cand = cleanName(m[1]);
+      if (cand && !/^(을|를|에서|은|는|의|이|가|도|와|과|에|로|으로)$/.test(cand) && !/^(예약|영업|메뉴|가격|주차|오전|오후|매일|입니다)/.test(cand)) return cand;
+    }
+    return '';
+  }
+
+  function extractItems(text, ind) {
+    var t = text.replace(/(\d),(\d{3})/g, '$1$2');
+    var segs = t.split(/[\n,，.。!?！？\/;；·]+/);
+    var items = [];
+    var seen = {};
+    segs.forEach(function (seg) {
+      seg = seg.trim();
+      if (!seg) return;
+      var m = seg.match(/([0-9]+(?:\.[0-9]+)?)\s*(만\s*원|만원|천\s*원|천원|원)/);
+      if (!m) return;
+      var num = parseFloat(m[1]);
+      var unit = m[2].replace(/\s/g, '');
+      var price = unit.indexOf('만') === 0 ? num * 10000 : (unit.indexOf('천') === 0 ? num * 1000 : num);
+      if (!(price >= 100) || price > 99000000) return;
+      var before = seg.slice(0, m.index).trim();
+      var after = seg.slice(m.index + m[0].length).trim();
+      var nm = before.replace(/^(그리고|또|메뉴|상품|가격|요금|대표|은|는|:)\s*/g, '')
+        .replace(/\s*(은|는|이|가|:)$/g, '').trim();
+      if (!nm) nm = '대표 상품';
+      if (nm.length > 24) nm = nm.slice(nm.length - 24).trim();
+      if (ind === 'pension' && /^(1\s?박|객실)$/.test(nm)) nm = nm.replace('1박', '객실 (1박)');
+      var desc = after.replace(/^[:\-–]\s*/, '').trim().replace(/^(이에요|예요|입니다)\.?$/g, '');
+      var key = nm + '|' + price;
+      if (seen[key]) return;
+      seen[key] = true;
+      items.push({ name: nm.slice(0, 40), price: String(Math.round(price)), desc: desc.slice(0, 70) });
+    });
+    return items.slice(0, 16);
+  }
+
+  function to24(h, ap) {
+    h = parseInt(h, 10);
+    if (ap === '오후' || ap === '저녁') { if (h < 12) h += 12; }
+    else if (ap === '오전' || ap === '아침') { if (h === 12) h = 0; }
+    return h;
+  }
+
+  function extractHours(text) {
+    var rows = [];
+    var checks = [];
+    // 입실/퇴실 (범위가 아닌 단일 시각)
+    var inM = text.match(/(?:입실|체크인)\s*(오전|오후)?\s*(\d{1,2})(?::(\d{2}))?\s*시?/);
+    var outM = text.match(/(?:퇴실|체크아웃)\s*(오전|오후)?\s*(\d{1,2})(?::(\d{2}))?\s*시?/);
+    if (inM) { rows.push({ label: '입실', time: pad2(to24(inM[2], inM[1])) + ':' + pad2(inM[3] || '00') }); checks.push('입실'); }
+    if (outM) { rows.push({ label: '퇴실', time: pad2(to24(outM[2], outM[1])) + ':' + pad2(outM[3] || '00') }); checks.push('퇴실'); }
+
+    var re = /(매일|평일|주말|공휴일|브레이크\s?타임|브레이크|휴게\s?시간|라스트\s?오더|[월화수목금토일]요일|[월화수목금토일]\s*[~\-]\s*[월화수목금토일])?\s*(오전|오후|아침|저녁)?\s*(\d{1,2})(?::(\d{2}))?\s*시?\s*(?:부터|~|-|–|—|에서)\s*(오전|오후|아침|저녁)?\s*(\d{1,2})(?::(\d{2}))?\s*시?(?:까지)?/g;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      var ap1 = m[2]; var h1 = to24(m[3], ap1); var m1 = m[4];
+      var ap2 = m[5]; var h2 = to24(m[6], ap2); var m2 = m[7];
+      if (!ap2 && h2 < h1) h2 += 12; // "오전 9시~8시", "오후 1시~6시" 보정
+      if (h1 < 0 || h1 > 24 || h2 < 0 || h2 > 24) continue;
+      var label = m[1] ? m[1].replace(/\s+/g, ' ') : '매일';
+      if (checks.indexOf('입실') >= 0 && label === '매일' && rows.length === 2) continue; // 입실/퇴실 문장에서 생긴 오탐 방지
+      rows.push({ label: label, time: pad2(h1) + ':' + pad2(m1 || '00') + ' ~ ' + pad2(h2) + ':' + pad2(m2 || '00') });
+    }
+
+    // 휴무일
+    var closed = [];
+    var c1 = text.match(/(?:매주\s*)?(월|화|수|목|금|토|일)요일\s*(?:은\s*)?휴무/);
+    if (c1) closed.push(c1[1] + '요일');
+    var c2 = text.match(/([월화수목금토일]\s*[~\-]\s*[월화수목금토일])\s*(?:은\s*)?휴무/);
+    if (c2) closed.push(c2[1].replace(/\s+/g, ''));
+    closed.forEach(function (c) { rows.push({ label: c, time: '휴무' }); });
+
+    if (!rows.length && /24\s*시간/.test(text)) rows.push({ label: '매일', time: '24시간 영업' });
+
+    // 중복 제거
+    var out = [];
+    var seen = {};
+    rows.forEach(function (r) {
+      var k = r.label + '|' + r.time;
+      if (seen[k]) return;
+      seen[k] = true;
+      out.push(r);
+    });
+    return out.slice(0, 8);
+  }
+
+  var BADGE_RULES = [
+    [/주차|주차장/, '주차 가능'],
+    [/와이파이|wifi|wi-fi/i, '와이파이 무료'],
+    [/반려동물|애견|강아지/, '반려동물 동반'],
+    [/포장/, '포장 가능'],
+    [/배달|배민/, '배달 가능'],
+    [/오션뷰|바다\s?뷰|바다가\s?보|바다\s?전망|바다\s?앞/, '오션뷰'],
+    [/단체석|모임|단체/, '단체석'],
+    [/조식/, '조식 제공'],
+    [/바비큐|바베큐|bbq/i, '바비큐'],
+    [/수영장|풀장/, '수영장'],
+    [/예약제/, '예약제 운영'],
+    [/유아\s?의자|아기의자|아기\s?의자/, '유아 의자']
+  ];
+
+  function extractBadges(text) {
+    var out = [];
+    BADGE_RULES.forEach(function (r) { if (r[0].test(text) && out.indexOf(r[1]) < 0) out.push(r[1]); });
+    return out;
+  }
+
+  function extractAddress(text) {
+    var m = text.match(/주소\s*[:]?\s*([^\n,，.。]{4,60})/);
+    if (m) return m[1].trim();
+    m = text.match(/([가-힣]{2,6}(?:시|군|도)\s*[가-힣]{1,6}(?:구|읍|면)?\s*[가-힣0-9]{1,8}(?:로|길)\s*\d+(?:-\d+)?(?:\s*[가-힣0-9\- ]{0,12})?)/);
+    if (m) return m[1].trim();
+    m = text.match(/([가-힣]{1,8}(?:로|길)\s*\d+(?:-\d+)?(?:\s*[가-힣0-9]{1,8}(?:동|층))?)/);
+    if (m) return m[1].trim();
+    return '';
+  }
+
+  function parsePrompt(raw) {
+    var text = String(raw || '').trim();
+    var ind = detectIndustry(text);
+    var shop = presetShop(ind);
+    shop.industry = ind;
+    shop.theme = detectTheme(text, ind);
+
+    var nm = extractName(text, ind);
+    if (nm) shop.name = nm;
+
+    var items = extractItems(text, ind);
+    if (items.length) shop.items = items;
+
+    var hours = extractHours(text);
+    if (hours.length) shop.hours = hours;
+
+    var badges = extractBadges(text);
+    if (badges.length) shop.badges = badges;
+
+    var addr = extractAddress(text);
+    if (addr) {
+      shop.map.address = addr;
+      shop.map.directions = '내비게이션에 "' + shop.name + '" 또는 주소를 검색해 주세요.';
+    }
+
+    if (/(예약|문의)/.test(text) && shop.reservation) {
+      if (!shop.reservation.enabled) shop.reservation.enabled = true;
+    }
+    return shop;
+  }
+
+  /* ---------------- 독립 HTML 생성기 ---------------- */
+  function renderShopHTML(shop) {
+    var T = THEMES[shop.theme] || THEMES.coral;
+    var ind = INDUSTRIES[shop.industry] || INDUSTRIES.cafe;
+    var nameRaw = String(shop.name || '우리 가게');
+    var name = esc(nameRaw);
+    var tagline = esc(shop.tagline || '');
+    var desc = esc(shop.description || '');
+    var phoneRaw = String(shop.phone || '').trim();
+    var phoneDigits = phoneRaw.replace(/[^0-9+]/g, '');
+    var rsv = shop.reservation || {};
+    var link = String(rsv.link || '').trim();
+    var hasLink = /^https?:\/\//i.test(link);
+    var linkEsc = esc(link);
+    var rsvOn = rsv.enabled !== false;
+    var rsvTitle = esc(rsv.title || '예약 안내');
+    var rsvNote = esc(rsv.note || '');
+    var rsvBtn = esc(rsv.btn || '예약 문의 만들기');
+    var itemLabel = esc(ind.itemLabel);
+
+    var items = (shop.items || []).filter(function (it) { return it && String(it.name || '').trim(); });
+    var itemsHtml = items.length ? items.map(function (it) {
+      var nm = esc(it.name);
+      var ds = esc(it.desc || '');
+      return '<article class="item"><div class="item-l"><h3 class="item-name">' + nm + '</h3>' +
+        (ds ? '<p class="item-desc">' + ds + '</p>' : '') +
+        '</div><div class="item-price">' + esc(fmtPrice(it.price)) + '</div></article>';
+    }).join('') : '<p class="empty">' + itemLabel + ' 정보를 준비 중이에요.</p>';
+
+    var hours = (shop.hours || []).filter(function (h) { return h && (String(h.label || '').trim() || String(h.time || '').trim()); });
+    var hoursHtml = hours.length ? hours.map(function (h) {
+      return '<div class="h-row"><span class="h-label">' + esc(h.label || '') + '</span><span class="h-time">' + esc(h.time || '') + '</span></div>';
+    }).join('') : '<div class="h-row"><span class="h-label">영업시간</span><span class="h-time">편집에서 입력해 주세요</span></div>';
+
+    var badges = (shop.badges || []).filter(function (b) { return String(b || '').trim(); });
+    var badgesHtml = badges.map(function (b) { return '<span class="chip">' + esc(b) + '</span>'; }).join('');
+
+    var map = shop.map || {};
+    var address = esc(map.address || '주소를 편집에서 입력해 주세요');
+    var directions = esc(map.directions || '');
+    var parking = esc(map.parking || '');
+
+    var quick = '';
+    if (hours.length) quick += '<div class="quick-item"><span class="q-label">영업시간</span><span>' + esc((hours[0].label || '') + ' ' + (hours[0].time || '')) + '</span></div>';
+    if (map.address) quick += '<div class="quick-item"><span class="q-label">주소</span><span>' + esc(map.address) + '</span></div>';
+    if (phoneRaw) quick += '<div class="quick-item"><span class="q-label">전화</span><span><a href="tel:' + esc(phoneDigits) + '">' + esc(phoneRaw) + '</a></span></div>';
+    var quickHtml = quick ? '<section class="quick" aria-label="빠른 안내"><div class="quick-in">' + quick + '</div></section>' : '';
+
+    var reserveHtml = '';
+    if (rsvOn) {
+      reserveHtml =
+        '<section id="reserve" class="sec">' +
+          '<h2>예약 안내</h2>' +
+          '<div class="rsv-card">' +
+            '<h3 class="rsv-title">' + rsvTitle + '</h3>' +
+            (rsvNote ? '<p class="rsv-note">' + rsvNote + '</p>' : '') +
+            '<form id="rsvForm" novalidate>' +
+              '<div class="f-row">' +
+                '<label>성함<input name="name" type="text" autocomplete="name" placeholder="성함"></label>' +
+                '<label>연락처<input name="phone" type="tel" autocomplete="tel" placeholder="연락처를 적어 주세요"></label>' +
+              '</div>' +
+              '<div class="f-row">' +
+                '<label>희망 날짜<input name="date" type="date"></label>' +
+                '<label>인원<input name="people" type="number" min="1" max="50" placeholder="2"></label>' +
+              '</div>' +
+              '<label>요청 사항<textarea name="memo" rows="3" placeholder="원하시는 시간·좌석·메뉴 등을 적어 주세요"></textarea></label>' +
+              '<button type="submit" class="btn btn-main">' + rsvBtn + '</button>' +
+            '</form>' +
+            '<div id="rsvOutWrap" class="rsv-out" hidden>' +
+              '<p class="out-title">이 내용을 복사해서 전화·문자로 보내 주세요.</p>' +
+              '<pre id="rsvOut"></pre>' +
+              '<div class="out-actions">' +
+                '<button type="button" id="rsvCopy" class="btn btn-ghost">문의 내용 복사</button>' +
+                (phoneRaw ? '<a class="btn btn-main" href="tel:' + esc(phoneDigits) + '">전화 걸기</a>' : '') +
+                (hasLink ? '<a class="btn btn-main" href="' + linkEsc + '" target="_blank" rel="noopener noreferrer">예약 페이지 열기</a>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</section>';
+    }
+
+    var navReserve = rsvOn ? '<a href="#reserve">예약</a>' : '';
+    var heroCta =
+      '<a class="btn btn-main" href="#menu">' + itemLabel + ' 보기</a>' +
+      (rsvOn ? '<a class="btn btn-ghost" href="#reserve">예약 문의</a>' : '<a class="btn btn-ghost" href="#map">오시는 길</a>');
+
+    var mapSvg =
+      '<svg class="map-svg" viewBox="0 0 110 110" aria-hidden="true">' +
+        '<rect x="0" y="0" width="110" height="110" rx="22" fill="' + T.soft + '"/>' +
+        '<path d="M0 80 Q 42 62 110 74" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>' +
+        '<path d="M30 0 Q 46 52 36 110" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>' +
+        '<circle cx="60" cy="56" r="17" fill="' + T.accent + '"/>' +
+        '<path d="M60 45 a 7 7 0 0 1 7 7 c 0 5.5 -7 12.5 -7 12.5 s -7 -7 -7 -12.5 a 7 7 0 0 1 7 -7 z" fill="#FFFFFF"/>' +
+        '<circle cx="60" cy="52" r="2.6" fill="' + T.accent + '"/>' +
+      '</svg>';
+
+    var pageCss =
+      ':root{--accent:' + T.accent + ';--accent2:' + T.accent2 + ';--bg:' + T.bg + ';--soft:' + T.soft + ';--ink:' + T.ink + ';--muted:' + T.muted + ';--line:' + T.line + ';}' +
+      '*,*::before,*::after{box-sizing:border-box;}' +
+      'html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}' +
+      'body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;font-size:15px;line-height:1.65;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;}' +
+      'h1,h2,h3,p{margin:0;word-break:keep-all;overflow-wrap:anywhere;}' +
+      'a{color:inherit;}' +
+      'button{font-family:inherit;cursor:pointer;}' +
+      '.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}' +
+      '.top-in{max-width:980px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;}' +
+      '.top-name{font-weight:800;font-size:16px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '.top-nav{display:flex;gap:14px;flex:none;}' +
+      '.top-nav a{font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:none;}' +
+      '.top-nav a:hover{color:var(--accent);}' +
+      '.hero{background:linear-gradient(165deg,var(--soft),#FFFFFF 72%);padding:44px 20px 34px;text-align:center;border-bottom:1px solid var(--line);}' +
+      '.hero-in{max-width:640px;margin:0 auto;}' +
+      '.hero-emoji{width:68px;height:68px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(20,38,60,.1);display:inline-grid;place-items:center;font-size:34px;margin-bottom:14px;}' +
+      '.hero-kicker{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:6px;}' +
+      '.hero h1{font-size:clamp(28px,6.4vw,42px);line-height:1.2;letter-spacing:-.035em;font-weight:800;margin-bottom:8px;}' +
+      '.tagline{font-size:clamp(15px,3.6vw,18px);font-weight:700;color:var(--accent);margin-bottom:10px;}' +
+      '.desc{font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.7;}' +
+      '.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px;}' +
+      '.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;box-shadow:0 1px 2px rgba(20,38,60,.05);}' +
+      '.chip::before{content:"\\2713";color:var(--accent);font-weight:900;}' +
+      '.hero-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}' +
+      '.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;border:0;font-size:14px;font-weight:800;text-decoration:none;transition:transform .15s ease;}' +
+      '.btn:hover{transform:translateY(-1px);}' +
+      '.btn-main{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 8px 20px rgba(20,38,60,.16);}' +
+      '.btn-ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent);}' +
+      '.quick{max-width:980px;margin:0 auto;padding:18px 20px 0;}' +
+      '.quick-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;}' +
+      '.quick-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:1px;box-shadow:0 4px 14px rgba(20,38,60,.04);}' +
+      '.quick-item a{text-decoration:none;color:var(--accent);font-weight:800;}' +
+      '.q-label{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;}' +
+      '.sec{max-width:980px;margin:0 auto;padding:28px 20px 0;}' +
+      '.sec h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;gap:8px;}' +
+      '.sec h2::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(var(--accent2),var(--accent));display:inline-block;}' +
+      '.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;}' +
+      '.item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;box-shadow:0 6px 18px rgba(20,38,60,.05);}' +
+      '.item-name{font-size:15.5px;font-weight:800;margin-bottom:2px;}' +
+      '.item-desc{font-size:12.5px;color:var(--muted);line-height:1.5;}' +
+      '.item-price{font-weight:800;color:var(--accent);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;}' +
+      '.empty{color:var(--muted);font-size:13.5px;}' +
+      '.hours-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(20,38,60,.05);}' +
+      '.h-row{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;}' +
+      '.h-row:last-child{border-bottom:0;}' +
+      '.h-label{font-weight:800;}' +
+      '.rsv-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(20,38,60,.05);}' +
+      '.rsv-title{font-size:17px;font-weight:800;margin-bottom:4px;}' +
+      '.rsv-note{font-size:13.5px;color:var(--muted);margin-bottom:14px;line-height:1.6;}' +
+      '#rsvForm{display:grid;gap:10px;}' +
+      '.f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}' +
+      '#rsvForm label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;color:var(--muted);}' +
+      '#rsvForm input,#rsvForm textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg);}' +
+      '#rsvForm input:focus,#rsvForm textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(20,38,60,.08);}' +
+      '.rsv-out{background:var(--soft);border:1px dashed var(--accent);border-radius:16px;padding:14px;margin-top:12px;}' +
+      '.out-title{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:8px;}' +
+      '#rsvOut{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13.5px;margin:0 0 12px;color:var(--ink);}' +
+      '.out-actions{display:flex;gap:8px;flex-wrap:wrap;}' +
+      '.map-card{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(20,38,60,.05);}' +
+      '.map-svg{flex:none;width:104px;height:104px;}' +
+      '.map-addr{display:block;font-size:15px;font-weight:800;margin-bottom:4px;}' +
+      '.map-p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:4px;}' +
+      '.map-p b{color:var(--ink);}' +
+      '.foot{margin-top:36px;border-top:1px solid var(--line);padding:20px;text-align:center;font-size:12.5px;color:var(--muted);}' +
+      '.foot .made{font-size:11.5px;margin-top:4px;}' +
+      '@media (max-width:560px){' +
+        '.top-in{padding:0 14px;}.top-nav{gap:10px;}.top-nav a{font-size:12.5px;}' +
+        '.hero{padding:34px 16px 28px;}.sec{padding:24px 16px 0;}.quick{padding:16px 16px 0;}' +
+        '.f-row{grid-template-columns:1fr;}' +
+        '.map-card{flex-direction:column;}.map-svg{margin:0 auto;}' +
+      '}';
+
+    var pageJs =
+      '(function(){' +
+      'var form=document.getElementById("rsvForm");' +
+      'var out=document.getElementById("rsvOut");' +
+      'var wrap=document.getElementById("rsvOutWrap");' +
+      'var SHOP=' + safeJson(nameRaw) + ';' +
+      'function val(el,name){var f=el.elements[name];return f&&f.value?String(f.value).trim():"";}' +
+      'if(form&&out&&wrap){' +
+        'form.addEventListener("submit",function(e){' +
+          'e.preventDefault();' +
+          'var nm=val(form,"name"),ph=val(form,"phone"),dt=val(form,"date"),pp=val(form,"people"),mm=val(form,"memo");' +
+          'if(!nm&&!ph){out.textContent="성함과 연락처를 적어 주시면 문의 내용을 만들 수 있어요.";wrap.hidden=false;return;}' +
+          'var lines=["[예약 문의] "+SHOP];' +
+          'if(nm)lines.push("· 성함: "+nm);' +
+          'if(ph)lines.push("· 연락처: "+ph);' +
+          'if(dt)lines.push("· 희망 날짜: "+dt);' +
+          'if(pp)lines.push("· 인원: "+pp+"명");' +
+          'if(mm)lines.push("· 요청 사항: "+mm);' +
+          'out.textContent=lines.join("\\n");' +
+          'wrap.hidden=false;' +
+          'try{wrap.scrollIntoView({behavior:"smooth",block:"center"});}catch(e2){}' +
+        '});' +
+      '}' +
+      'var copyBtn=document.getElementById("rsvCopy");' +
+      'if(copyBtn&&out){' +
+        'copyBtn.addEventListener("click",function(){' +
+          'var ok=false;' +
+          'try{var r=document.createRange();r.selectNodeContents(out);var s=window.getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand("copy");s.removeAllRanges();}catch(e3){ok=false;}' +
+          'var old=copyBtn.textContent;' +
+          'copyBtn.textContent=ok?"복사했어요 ✓":"길게 눌러 복사해 주세요";' +
+          'setTimeout(function(){copyBtn.textContent=old;},2200);' +
+        '});' +
+      '}' +
+      '})();';
+
+    var page =
+      '<!DOCTYPE html>\n' +
+      '<html lang="ko">\n<head>\n' +
+      '<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+      '<title>' + name + ' — ' + esc(ind.label) + '</title>\n' +
+      '<meta name="description" content="' + esc((shop.tagline || shop.description || nameRaw).slice(0, 150)) + '">\n' +
+      '<meta name="theme-color" content="' + T.accent + '">\n' +
+      '<meta name="color-scheme" content="light">\n' +
+      '<link rel="icon" href="data:,">\n' +
+      '<style>' + pageCss + '</style>\n' +
+      '</head>\n<body>\n' +
+      '<header class="top"><div class="top-in"><span class="top-name">' + name + '</span>' +
+      '<nav class="top-nav"><a href="#menu">' + itemLabel + '</a><a href="#hours">영업시간</a>' + navReserve + '<a href="#map">오시는 길</a></nav></div></header>\n' +
+      '<main>\n' +
+      '<section class="hero"><div class="hero-in">' +
+      '<div class="hero-emoji" aria-hidden="true">' + ind.emoji + '</div>' +
+      '<p class="hero-kicker">' + esc(ind.label) + '</p>' +
+      '<h1>' + name + '</h1>' +
+      (tagline ? '<p class="tagline">' + tagline + '</p>' : '') +
+      (desc ? '<p class="desc">' + desc + '</p>' : '') +
+      (badgesHtml ? '<div class="chips">' + badgesHtml + '</div>' : '') +
+      '<div class="hero-cta">' + heroCta + '</div>' +
+      '</div></section>\n' +
+      quickHtml + '\n' +
+      '<section id="menu" class="sec"><h2>' + itemLabel + '</h2><div class="items">' + itemsHtml + '</div></section>\n' +
+      '<section id="hours" class="sec"><h2>영업시간</h2><div class="hours-card">' + hoursHtml + '</div></section>\n' +
+      reserveHtml + '\n' +
+      '<section id="map" class="sec"><h2>오시는 길</h2><div class="map-card">' + mapSvg +
+      '<div class="map-info"><strong class="map-addr">' + address + '</strong>' +
+      (directions ? '<p class="map-p">' + directions + '</p>' : '') +
+      (parking ? '<p class="map-p"><b>주차</b> · ' + parking + '</p>' : '') +
+      '</div></div></section>\n' +
+      '</main>\n' +
+      '<footer class="foot"><p>' + name + ' · ' + esc(ind.label) + '</p><p class="made">이 페이지는 보이스샵 빌더로 만들었어요 · 외부 요청 0</p></footer>\n' +
+      '<script>' + pageJs + '<\/script>\n' +
+      '</body>\n</html>';
+
+    return page;
+  }
+
+  /* ---------------- 상태 저장/불러오기 ---------------- */
+  var saveTimer = null;
+  function saveState() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, savedAt: new Date().toISOString(), shop: state.shop }));
+      } catch (e) {}
+    }, 120);
+  }
+  function saveStateNow() {
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, savedAt: new Date().toISOString(), shop: state.shop }));
+    } catch (e) {}
+  }
+  function loadSaved() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj) return null;
+      return normalizeShop(obj.shop || obj);
+    } catch (e) { return null; }
+  }
+
+  /* ---------------- 토스트 ---------------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2600);
+  }
+
+  /* ---------------- 복사 (execCommand + 폴백) ---------------- */
+  function copyText(text, sourceEl) {
+    var ok = false;
+    try {
+      if (sourceEl && sourceEl.select) {
+        sourceEl.focus();
+        sourceEl.select();
+        if (sourceEl.setSelectionRange) sourceEl.setSelectionRange(0, sourceEl.value.length);
+      }
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    if (ok) { toast('📋 복사했어요'); return true; }
+    openCopyFallback(text || (sourceEl ? sourceEl.value : ''));
+    return false;
+  }
+  function openCopyFallback(text) {
+    var modal = $('#copyFallback');
+    var ta = $('#copyFallbackText');
+    if (!modal || !ta) { toast('자동 복사가 안 됐어요. 길게 눌러 복사해 주세요.'); return; }
+    ta.value = text;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 40);
+  }
+  function closeCopyFallback() {
+    var modal = $('#copyFallback');
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------- 미리보기 / 요약 갱신 ---------------- */
+  var previewTimer = null;
+  function refreshPreviewDebounced() {
+    if (previewTimer) clearTimeout(previewTimer);
+    previewTimer = setTimeout(refreshPreview, 140);
+  }
+
+  function exportFileName() {
+    var nm = String(state.shop.name || 'my-shop').replace(/[\\\/:*?"<>|]/g, '').replace(/\s+/g, '-').trim().slice(0, 30);
+    if (!nm) nm = 'my-shop';
+    return 'voiceshop-' + nm + '.html';
+  }
+
+  function buildMetaText() {
+    var s = state.shop;
+    var ind = INDUSTRIES[s.industry] || INDUSTRIES.cafe;
+    var tc = (THEMES[s.theme] || THEMES.coral).name;
+    return '「' + (s.name || '우리 가게') + '」 ' + ind.label + ' 웹앱 · ' + ind.itemLabel + ' ' + (s.items || []).length + '개 · 배지 ' + (s.badges || []).length + '개 · 테마 ' + tc;
+  }
+
+  function promoText() {
+    var s = state.shop;
+    var ind = INDUSTRIES[s.industry] || INDUSTRIES.cafe;
+    var lines = [];
+    lines.push('📣 ' + (s.name || '우리 가게') + ' (' + ind.label + ')');
+    if (s.tagline) lines.push(s.tagline);
+    lines.push('');
+    if (s.description) { lines.push(s.description); lines.push(''); }
+    if ((s.badges || []).length) lines.push('✔ ' + s.badges.join(' · '));
+    if ((s.hours || []).length) lines.push('🕒 ' + s.hours.map(function (h) { return (h.label || '') + ' ' + (h.time || ''); }).join(' / ').trim());
+    if (s.map && s.map.address) lines.push('📍 ' + s.map.address);
+    if (s.phone) lines.push('☎ ' + s.phone);
+    lines.push('');
+    lines.push('👉 ' + ind.itemLabel + ': ' + (s.items || []).filter(function (it) { return it && it.name; }).map(function (it) { return it.name + ' ' + fmtPrice(it.price); }).join(', '));
+    lines.push('웹페이지에서 자세히 보기 → (여기에 QR·링크를 붙여넣으세요)');
+    return lines.join('\n');
+  }
+
+  function refreshPreview() {
+    var s = state.shop;
+    var html = renderShopHTML(s);
+    var frame = $('#shopFrame');
+    if (frame) frame.setAttribute('srcdoc', html);
+    var eframe = $('#editFrame');
+    if (eframe) eframe.setAttribute('srcdoc', html);
+    var big = $('#bigFrame');
+    if (big) big.setAttribute('srcdoc', html);
+
+    var tc = (THEMES[s.theme] || THEMES.coral).name;
+    var ind = INDUSTRIES[s.industry] || INDUSTRIES.cafe;
+    var tp = $('#previewThemeName'); if (tp) tp.textContent = tc;
+    var etp = $('#editThemeName'); if (etp) etp.textContent = tc;
+    var bm = $('#buildMeta');
+    if (bm) {
+      bm.textContent = (state.generatedOnce ? '✅ 완성! ' : '지금 미리보기: ') + buildMetaText();
+      bm.classList.toggle('is-idle', !state.generatedOnce);
+    }
+    var esn = $('#exportShopName'); if (esn) esn.textContent = s.name || '우리 가게';
+    var esub = $('#exportSub');
+    if (esub) esub.textContent = ind.emoji + ' ' + ind.label + ' · ' + tc + ' 테마 · ' + ind.itemLabel + ' ' + (s.items || []).filter(function (it) { return it && it.name; }).length + '개 · 배지 ' + (s.badges || []).length + '개';
+    var efn = $('#exportFileName'); if (efn) efn.textContent = exportFileName();
+    var pt = $('#promoText'); if (pt) { pt.value = promoText(); try { pt.scrollTop = 0; } catch (e) {} }
+  }
+
+  /* ---------------- 만들기 탭 ---------------- */
+  function renderPresetGrid() {
+    var grid = $('#presetGrid');
+    if (!grid) return;
+    grid.innerHTML = INDUSTRY_ORDER.map(function (k) {
+      var ind = INDUSTRIES[k];
+      return '<button class="preset-card" type="button" data-preset="' + k + '">' +
+        '<span class="p-emoji" aria-hidden="true">' + ind.emoji + '</span>' +
+        '<span class="p-name">' + esc(ind.label) + '</span>' +
+        '<span class="p-sub">' + esc(ind.sub) + '</span></button>';
+    }).join('');
+  }
+  function markActivePreset() {
+    $$('.preset-card').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-preset') === state.activePreset);
+    });
+  }
+  function applyPreset(key) {
+    if (!INDUSTRIES[key]) return;
+    state.shop = presetShop(key);
+    state.activePreset = key;
+    state.generatedOnce = false;
+    var pi = $('#promptInput');
+    if (pi) pi.value = INDUSTRIES[key].sample;
+    syncAll();
+    saveStateNow();
+    toast(INDUSTRIES[key].emoji + ' ' + INDUSTRIES[key].label + ' 예시 매장을 불러왔어요');
+  }
+
+  function runGenerate() {
+    var ta = $('#promptInput');
+    var text = ta ? ta.value.trim() : '';
+    if (!text) {
+      toast('가게 설명을 한 줄만 적어 주세요. 예: 카페 \'파도커피\', 아메리카노 4,500원');
+      if (ta) ta.focus();
+      return;
+    }
+    state.shop = parsePrompt(text);
+    state.activePreset = state.shop.industry;
+    state.generatedOnce = true;
+    syncAll();
+    saveStateNow();
+    var s = state.shop;
+    toast('✨ 「' + (s.name || '우리 가게') + '」 웹앱이 완성됐어요!');
+    if (window.innerWidth <= 1020) {
+      var pc = $('#previewCard');
+      if (pc) { try { pc.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    }
+  }
+
+  /* ---------------- Web Speech API 음성 입력 ---------------- */
+  function initSpeech() {
+    var mic = $('#micBtn');
+    var statusEl = $('#micStatus');
+    var ta = $('#promptInput');
+    if (!mic || !ta) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var rec = null;
+    var listening = false;
+
+    function setListening(on) {
+      listening = on;
+      mic.classList.toggle('is-listening', on);
+      mic.setAttribute('aria-pressed', on ? 'true' : 'false');
+      mic.textContent = on ? '🛑 듣는 중… (눌러서 멈추기)' : '🎤 말로 입력하기';
+      if (statusEl) {
+        statusEl.hidden = !on;
+        if (!on) statusEl.textContent = '';
+      }
+    }
+
+    mic.addEventListener('click', function () {
+      if (!SR) {
+        toast('이 브라우저는 음성 인식을 지원하지 않아요. 아래 입력창에 글로 적어 주세요.');
+        ta.focus();
+        return;
+      }
+      if (listening) {
+        try { if (rec) rec.stop(); } catch (e) {}
+        setListening(false);
+        return;
+      }
+      try {
+        rec = new SR();
+        rec.lang = 'ko-KR';
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+        var baseText = ta.value.trim();
+
+        rec.onresult = function (ev) {
+          var finalT = '';
+          var interim = '';
+          for (var i = ev.resultIndex; i < ev.results.length; i++) {
+            var r = ev.results[i];
+            if (r.isFinal) finalT += r[0].transcript;
+            else interim += r[0].transcript;
+          }
+          var combined = ((baseText ? baseText + ' ' : '') + finalT + interim).replace(/\s+/g, ' ').trim();
+          ta.value = combined;
+          if (statusEl) statusEl.textContent = '🎤 ' + (interim || finalT || '듣고 있어요…');
+          if (finalT) {
+            setListening(false);
+            runGenerate();
+          }
+        };
+        rec.onerror = function (ev) {
+          setListening(false);
+          var code = ev && ev.error;
+          var msg = '음성 인식을 못 했어요. 다시 눌러 말씀해 주시거나 아래에 글로 적어 주세요.';
+          if (code === 'not-allowed' || code === 'service-not-allowed') msg = '마이크 권한이 막혀 있어요. 브라우저의 마이크 권한을 허용하거나 글로 적어 주세요.';
+          else if (code === 'no-speech') msg = '말소리가 들리지 않았어요. 다시 눌러 말씀해 주시거나 글로 적어 주세요.';
+          else if (code === 'network') msg = '음성 인식 서버에 연결하지 못했어요. 아래에 글로 적어 주세요.';
+          toast(msg);
+        };
+        rec.onend = function () { setListening(false); };
+
+        setListening(true);
+        if (statusEl) statusEl.textContent = '🎤 듣고 있어요… 말씀해 주세요';
+        rec.start();
+      } catch (e) {
+        setListening(false);
+        toast('음성 입력을 시작하지 못했어요. 아래에 글로 적어 주세요.');
+      }
+    });
+  }
+
+  /* ---------------- 편집 탭 ---------------- */
+  function renderThemeButtons() {
+    var grid = $('#themeGrid');
+    if (!grid) return;
+    grid.innerHTML = THEME_ORDER.map(function (k) {
+      var t = THEMES[k];
+      var dots = t.dots.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('');
+      return '<button class="theme-btn" type="button" data-theme="' + k + '" aria-pressed="' + (state.shop.theme === k ? 'true' : 'false') + '">' +
+        '<span class="theme-dots" aria-hidden="true">' + dots + '</span>' +
+        '<b>' + esc(t.name) + '</b><span class="t-check" aria-hidden="true">✓</span></button>';
+    }).join('');
+    $$('.theme-btn', grid).forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-theme') === state.shop.theme);
+    });
+  }
+
+  function renderBadgeChips() {
+    var box = $('#badgeChips');
+    if (!box) return;
+    var cur = state.shop.badges || [];
+    box.innerHTML = BADGE_LIST.map(function (b) {
+      var id = 'badge-' + BADGE_LIST.indexOf(b);
+      return '<label class="chip-check" for="' + id + '"><input type="checkbox" id="' + id + '" value="' + esc(b) + '"' + (cur.indexOf(b) >= 0 ? ' checked' : '') + '><span>' + esc(b) + '</span></label>';
+    }).join('');
+  }
+
+  function renderItemRows() {
+    var box = $('#itemRows');
+    if (!box) return;
+    var ind = INDUSTRIES[state.shop.industry] || INDUSTRIES.cafe;
+    var rows = state.shop.items || [];
+    box.innerHTML = rows.map(function (it, i) {
+      return '<div class="row" data-i="' + i + '">' +
+        '<input class="input f-name" type="text" data-f="name" value="' + esc(it.name || '') + '" aria-label="' + esc(ind.itemLabel) + ' 이름 ' + (i + 1) + '" placeholder="이름 (예: ' + esc(ind.itemLabel) + ')" maxlength="40">' +
+        '<input class="input f-price" type="text" inputmode="numeric" data-f="price" value="' + esc(it.price || '') + '" aria-label="가격 ' + (i + 1) + '" placeholder="가격(원)">' +
+        '<input class="input f-desc" type="text" data-f="desc" value="' + esc(it.desc || '') + '" aria-label="설명 ' + (i + 1) + '" placeholder="짧은 설명 (선택)" maxlength="80">' +
+        '<button class="row-del" type="button" data-del="item" aria-label="' + (i + 1) + '번 항목 삭제">✕</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderHourRows() {
+    var box = $('#hourRows');
+    if (!box) return;
+    var rows = state.shop.hours || [];
+    box.innerHTML = rows.map(function (h, i) {
+      return '<div class="row row-hours" data-i="' + i + '">' +
+        '<input class="input f-name" type="text" data-f="label" value="' + esc(h.label || '') + '" aria-label="요일·구분 ' + (i + 1) + '" placeholder="예: 매일 / 화~일" maxlength="24">' +
+        '<input class="input f-price" type="text" data-f="time" value="' + esc(h.time || '') + '" aria-label="시간 ' + (i + 1) + '" placeholder="예: 09:00 ~ 20:00" maxlength="40">' +
+        '<button class="row-del" type="button" data-del="hour" aria-label="' + (i + 1) + '번 시간 삭제">✕</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function syncFields() {
+    var s = state.shop;
+    var ind = INDUSTRIES[s.industry] || INDUSTRIES.cafe;
+    function setv(id, v) { var el = $('#' + id); if (el && el.value !== v) el.value = v == null ? '' : v; }
+    setv('fName', s.name); setv('fTagline', s.tagline); setv('fDesc', s.description); setv('fPhone', s.phone);
+    var fi = $('#fIndustry'); if (fi && fi.value !== s.industry) fi.value = s.industry;
+    setv('fRsvTitle', s.reservation.title); setv('fRsvNote', s.reservation.note); setv('fRsvBtn', s.reservation.btn); setv('fRsvLink', s.reservation.link);
+    var re = $('#fRsvEnabled'); if (re) re.checked = s.reservation.enabled !== false;
+    var rf = $('#rsvFields'); if (rf) rf.setAttribute('disabled', s.reservation.enabled === false ? 'disabled' : '');
+    if (rf) { if (s.reservation.enabled === false) rf.setAttribute('disabled', 'disabled'); else rf.removeAttribute('disabled'); }
+    setv('fMapAddress', s.map.address); setv('fMapDirections', s.map.directions); setv('fMapParking', s.map.parking);
+    var ict = $('#itemCardTitle'); if (ict) ict.textContent = ind.itemTitle;
+  }
+
+  function syncAll() {
+    syncFields();
+    renderThemeButtons();
+    renderBadgeChips();
+    renderItemRows();
+    renderHourRows();
+    markActivePreset();
+    refreshPreview();
+  }
+
+  /* ---------------- 내보내기 ---------------- */
+  function downloadHTML() {
+    var html = renderShopHTML(state.shop);
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = exportFileName();
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      try { a.remove(); } catch (e2) {}
+    }, 1600);
+    toast('⬇️ ' + exportFileName() + ' 파일을 내려받았어요');
+  }
+
+  /* ---------------- PWA 설치 ---------------- */
+  var deferredInstall = null;
+  function openInstallModal() {
+    var modal = $('#installModal');
+    if (!modal) return;
+    var status = $('#installStatus');
+    var standalone = false;
+    try { standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+    if (status) {
+      if (standalone) { status.hidden = false; status.textContent = '이미 앱으로 설치되어 열고 있어요.'; }
+      else { status.hidden = true; status.textContent = ''; }
+    }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    updateInstallUI();
+    var card = modal.querySelector('.modal-card');
+    if (card) setTimeout(function () { try { card.focus(); } catch (e) {} }, 30);
+  }
+  function closeInstallModal() {
+    var modal = $('#installModal');
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function updateInstallUI() {
+    var pb = $('#installPromptBtn');
+    if (pb) pb.hidden = !deferredInstall;
+  }
+  function setInstallTab(which) {
+    var tabs = { android: 'tabAndroid', iphone: 'tabIphone', pc: 'tabPc' };
+    var panels = { android: 'panelAndroid', iphone: 'panelIphone', pc: 'panelPc' };
+    Object.keys(tabs).forEach(function (k) {
+      var tab = $('#' + tabs[k]);
+      var p = $('#' + panels[k]);
+      var on = k === which;
+      if (tab) { tab.classList.toggle('is-active', on); tab.setAttribute('aria-selected', on ? 'true' : 'false'); }
+      if (p) p.hidden = !on;
+    });
+  }
+  function bindInstall() {
+    var top = $('#installBtnTop');
+    if (top) top.addEventListener('click', openInstallModal);
+    var modal = $('#installModal');
+    if (!modal) return;
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeInstallModal(); });
+    var x = $('#installClose'); if (x) x.addEventListener('click', closeInstallModal);
+    var xb = $('#installCloseBtn'); if (xb) xb.addEventListener('click', closeInstallModal);
+    var pb = $('#installPromptBtn');
+    if (pb) pb.addEventListener('click', function () {
+      if (!deferredInstall) return;
+      var p = deferredInstall;
+      deferredInstall = null;
+      updateInstallUI();
+      try {
+        p['prompt']();
+        if (p.userChoice && p.userChoice.then) {
+          p.userChoice.then(function (res) {
+            if (res && res.outcome === 'accepted') toast('홈 화면에 설치를 시작했어요');
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    });
+    var ta = $('#tabAndroid'); if (ta) ta.addEventListener('click', function () { setInstallTab('android'); });
+    var ti = $('#tabIphone'); if (ti) ti.addEventListener('click', function () { setInstallTab('iphone'); });
+    var tp = $('#tabPc'); if (tp) tp.addEventListener('click', function () { setInstallTab('pc'); });
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      updateInstallUI();
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      updateInstallUI();
+      var s = $('#installStatus');
+      if (s) { s.hidden = false; s.textContent = '설치가 완료됐어요. 홈 화면에서 보이스샵 빌더를 열어 보세요.'; }
+      toast('홈 화면에 설치했어요');
+    });
+  }
+  function registerSW() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+      });
+    }
+  }
+
+  /* ---------------- 탭 전환 ---------------- */
+  function setTab(name) {
+    var tabs = { build: 'tabBuild', edit: 'tabEdit', export: 'tabExport', compare: 'tabCompare' };
+    var panels = { build: 'panelBuild', edit: 'panelEdit', export: 'panelExport', compare: 'panelCompare' };
+    Object.keys(tabs).forEach(function (k) {
+      var b = $('#' + tabs[k]);
+      var p = $('#' + panels[k]);
+      var on = k === name;
+      if (b) { b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); }
+      if (p) p.hidden = !on;
+    });
+    currentTab = name;
+    var hero = $('.hero');
+    if (hero) hero.hidden = name !== 'build';
+    if (name === 'build' || name === 'edit' || name === 'export') refreshPreview();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ---------------- 이벤트 묶음 ---------------- */
+  function bindEvents() {
+    $$('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+    });
+
+    var hs = $('#heroStart');
+    if (hs) hs.addEventListener('click', function () {
+      setTab('build');
+      var el = $('#promptInput');
+      if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} setTimeout(function () { try { el.focus(); } catch (e) {} }, 350); }
+    });
+    var hc = $('#heroCompare');
+    if (hc) hc.addEventListener('click', function () { setTab('compare'); });
+
+    // 프리셋
+    var pg = $('#presetGrid');
+    if (pg) pg.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.preset-card') : null;
+      if (!btn) return;
+      applyPreset(btn.getAttribute('data-preset'));
+    });
+
+    // 예시 문장
+    $$('.chip-btn[data-sample]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = parseInt(b.getAttribute('data-sample'), 10);
+        var ta = $('#promptInput');
+        if (ta && SAMPLES[i]) { ta.value = SAMPLES[i]; ta.focus(); }
+      });
+    });
+
+    // 생성
+    var gb = $('#generateBtn');
+    if (gb) gb.addEventListener('click', runGenerate);
+
+    // 편집: 기본 필드
+    function bindField(id, fn) {
+      var el = $('#' + id);
+      if (!el) return;
+      var evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
+      el.addEventListener(evt, function () { fn(el.value, el); saveState(); refreshPreviewDebounced(); });
+    }
+    bindField('fName', function (v) { state.shop.name = v; });
+    bindField('fTagline', function (v) { state.shop.tagline = v; });
+    bindField('fDesc', function (v) { state.shop.description = v; });
+    bindField('fPhone', function (v) { state.shop.phone = v; });
+    bindField('fRsvTitle', function (v) { state.shop.reservation.title = v; });
+    bindField('fRsvNote', function (v) { state.shop.reservation.note = v; });
+    bindField('fRsvBtn', function (v) { state.shop.reservation.btn = v; });
+    bindField('fRsvLink', function (v) { state.shop.reservation.link = v; });
+    bindField('fMapAddress', function (v) { state.shop.map.address = v; });
+    bindField('fMapDirections', function (v) { state.shop.map.directions = v; });
+    bindField('fMapParking', function (v) { state.shop.map.parking = v; });
+
+    var fi = $('#fIndustry');
+    if (fi) fi.addEventListener('change', function () {
+      state.shop.industry = INDUSTRIES[fi.value] ? fi.value : 'cafe';
+      state.activePreset = state.shop.industry;
+      syncAll(); saveStateNow();
+    });
+
+    var re = $('#fRsvEnabled');
+    if (re) re.addEventListener('change', function () {
+      state.shop.reservation.enabled = !!re.checked;
+      syncFields(); refreshPreview(); saveState();
+    });
+
+    // 테마
+    var tg = $('#themeGrid');
+    if (tg) tg.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.theme-btn') : null;
+      if (!btn) return;
+      var k = btn.getAttribute('data-theme');
+      if (!THEMES[k]) return;
+      state.shop.theme = k;
+      renderThemeButtons();
+      refreshPreview();
+      saveState();
+      toast('🎨 ' + THEMES[k].name + ' 테마로 바꿨어요');
+    });
+
+    // 배지
+    var bc = $('#badgeChips');
+    if (bc) bc.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || t.type !== 'checkbox') return;
+      var cur = state.shop.badges || [];
+      var val = t.value;
+      if (t.checked) { if (cur.indexOf(val) < 0) cur.push(val); }
+      else { cur = cur.filter(function (x) { return x !== val; }); }
+      state.shop.badges = cur;
+      refreshPreview(); saveState();
+    });
+
+    // 메뉴 행
+    var ir = $('#itemRows');
+    if (ir) {
+      ir.addEventListener('input', function (e) {
+        var row = e.target.closest ? e.target.closest('.row') : null;
+        if (!row || !e.target.dataset.f) return;
+        var i = parseInt(row.getAttribute('data-i'), 10);
+        if (!state.shop.items[i]) return;
+        state.shop.items[i][e.target.dataset.f] = e.target.value;
+        saveState(); refreshPreviewDebounced();
+      });
+      ir.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.row-del') : null;
+        if (!btn) return;
+        var row = btn.closest('.row');
+        var i = parseInt(row.getAttribute('data-i'), 10);
+        state.shop.items.splice(i, 1);
+        renderItemRows(); refreshPreview(); saveStateNow();
+      });
+    }
+    var ai = $('#addItemBtn');
+    if (ai) ai.addEventListener('click', function () {
+      state.shop.items = state.shop.items || [];
+      state.shop.items.push({ name: '', price: '', desc: '' });
+      renderItemRows(); refreshPreview(); saveStateNow();
+      var box = $('#itemRows');
+      var last = box && box.querySelector('.row:last-child .f-name');
+      if (last) try { last.focus(); } catch (e) {}
+    });
+
+    // 영업시간 행
+    var hr = $('#hourRows');
+    if (hr) {
+      hr.addEventListener('input', function (e) {
+        var row = e.target.closest ? e.target.closest('.row') : null;
+        if (!row || !e.target.dataset.f) return;
+        var i = parseInt(row.getAttribute('data-i'), 10);
+        if (!state.shop.hours[i]) return;
+        state.shop.hours[i][e.target.dataset.f] = e.target.value;
+        saveState(); refreshPreviewDebounced();
+      });
+      hr.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.row-del') : null;
+        if (!btn) return;
+        var row = btn.closest('.row');
+        var i = parseInt(row.getAttribute('data-i'), 10);
+        state.shop.hours.splice(i, 1);
+        renderHourRows(); refreshPreview(); saveStateNow();
+      });
+    }
+    var ah = $('#addHourBtn');
+    if (ah) ah.addEventListener('click', function () {
+      state.shop.hours = state.shop.hours || [];
+      state.shop.hours.push({ label: '', time: '' });
+      renderHourRows(); refreshPreview(); saveStateNow();
+      var box = $('#hourRows');
+      var last = box && box.querySelector('.row:last-child .f-name');
+      if (last) try { last.focus(); } catch (e) {}
+    });
+
+    // 내보내기
+    var db = $('#downloadBtn');
+    if (db) db.addEventListener('click', downloadHTML);
+
+    var tbp = $('#toggleBigPreview');
+    if (tbp) tbp.addEventListener('click', function () {
+      var wrap = $('#bigPreviewWrap');
+      if (!wrap) return;
+      var show = wrap.hidden;
+      wrap.hidden = !show;
+      tbp.setAttribute('aria-expanded', show ? 'true' : 'false');
+      tbp.textContent = show ? '🙈 크게 미리보기 접기' : '👀 완성본 크게 미리보기';
+      if (show) refreshPreview();
+    });
+
+    var cp = $('#copyPromoBtn');
+    if (cp) cp.addEventListener('click', function () {
+      var ta = $('#promoText');
+      copyText(ta ? ta.value : '', ta);
+    });
+    var cu = $('#copyUrlBtn');
+    if (cu) cu.addEventListener('click', function () {
+      var el = $('#promoUrl');
+      copyText(el ? el.value : '', el);
+    });
+
+    // 초기화 (2단계 확인)
+    var rb = $('#resetBtn');
+    var resetArmed = false;
+    var resetTimer = null;
+    if (rb) rb.addEventListener('click', function () {
+      if (!resetArmed) {
+        resetArmed = true;
+        rb.classList.add('is-armed');
+        rb.textContent = '한 번 더 누르면 저장된 내용을 지워요';
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          resetArmed = false; rb.classList.remove('is-armed'); rb.textContent = '저장된 내용 지우고 처음부터';
+        }, 3500);
+      } else {
+        resetArmed = false;
+        if (resetTimer) clearTimeout(resetTimer);
+        rb.classList.remove('is-armed');
+        rb.textContent = '저장된 내용 지우고 처음부터';
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state.shop = presetShop('cafe');
+        state.activePreset = 'cafe';
+        state.generatedOnce = false;
+        var pi = $('#promptInput'); if (pi) pi.value = '';
+        syncAll(); saveStateNow();
+        toast('처음 상태로 되돌렸어요');
+      }
+    });
+
+    // 복사 폴백 모달
+    var cf = $('#copyFallback');
+    if (cf) cf.addEventListener('click', function (e) { if (e.target === cf) closeCopyFallback(); });
+    var cfc = $('#copyFallbackClose'); if (cfc) cfc.addEventListener('click', closeCopyFallback);
+    var cfcb = $('#copyFallbackCloseBtn'); if (cfcb) cfcb.addEventListener('click', closeCopyFallback);
+    var cfs = $('#copyFallbackSelect');
+    if (cfs) cfs.addEventListener('click', function () {
+      var ta = $('#copyFallbackText');
+      if (ta) { ta.focus(); ta.select(); try { ta.setSelectionRange(0, ta.value.length); } catch (e) {} toast('전체 선택했어요. Ctrl+C 또는 길게 눌러 복사해 주세요.'); }
+    });
+
+    // ESC로 모달 닫기
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (!$('#installModal').hidden) closeInstallModal();
+        if (!$('#copyFallback').hidden) closeCopyFallback();
+      }
+    });
+  }
+
+  /* ---------------- 시작 ---------------- */
+  function init() {
+    var saved = loadSaved();
+    if (saved) {
+      state.shop = saved;
+      state.activePreset = saved.industry || 'cafe';
+    }
+    renderPresetGrid();
+    bindEvents();
+    bindInstall();
+    initSpeech();
+    syncAll();
+    var pi = $('#promptInput');
+    if (pi) pi.value = INDUSTRIES[state.activePreset].sample;
+    var pu = $('#promoUrl');
+    if (pu) pu.value = '(배포한 뒤 받은 주소를 여기에 붙여넣고 복사하세요)';
+    registerSW();
+    if (!saved) saveStateNow();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
