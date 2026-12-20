@@ -1,7 +1,7 @@
-/* 앱부티크(App Boutique) v11 — 브리핑타임즈·키워드세공 최상단 고정 · 컬러풀 럭셔리 오프라인 셸 캐시 서비스워커 */
+/* 앱부티크(App Boutique) v12 — 브리핑타임즈·키워드세공·필지가설계3D 3종 최상단 고정 · 컬러풀 럭셔리 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'app-boutique-shell-v11';
+var CACHE_NAME = 'app-boutique-shell-v12';
 var SHELL_FILES = [
   './',
   './index.html',
