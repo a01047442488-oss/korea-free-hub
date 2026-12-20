@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>필지스튜디오3D — 토지·건축 3D 가설계 스튜디오</title>
-<meta name="description" content="용도지역 21종 법정 건폐율·용적률과 조례값으로 건축 가능 규모를 즉시 계산하고, 드래그로 돌려 보는 3D 건축 매스(스타일 6종), 태양·그림자, 일조권 사선, 공사비 시뮬레이터, 시나리오 비교, 손님 브리핑용 PNG·A4 리포트를 무료로 제공하는 가설계 참고 PWA.">
+<title>필지가설계3D v2.0 — 지자체 조례 반영 토지·건축 3D 가설계 스튜디오</title>
+<meta name="description" content="용도지역 21종 법정 건폐율·용적률과 9개 지자체 도시계획조례를 근거 조항·원문 링크와 함께 반영해 건축 가능 규모를 즉시 계산하고, 드래그로 돌려 보는 3D 건축 매스(스타일 6종), 태양·그림자, 일조권 사선, 공사비 시뮬레이터, 시나리오 비교, 손님 브리핑용 PNG·A4 리포트를 무료로 제공하는 가설계 참고 PWA.">
 <meta name="theme-color" content="#0F233D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="필지스튜디오3D">
+<meta name="apple-mobile-web-app-title" content="필지가설계3D">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -319,9 +319,95 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .tab{font-size:10.5px}
   .vp{padding:4px 7px;font-size:10px}
 }
+/* ============ v2.0 · 지자체 조례·지번·근거 표시 ============ */
+.ord-compare{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ob-caption{font-size:10.5px;font-weight:700;color:var(--navy2);line-height:1.5;background:var(--sky);border:1px solid #CFE0F0;border-radius:8px;padding:6px 9px}
+.ord-badge{display:flex;align-items:flex-start;gap:7px;font-size:11px;font-weight:700;line-height:1.48;border-radius:9px;padding:7px 9px;border:1px solid var(--line2);background:#fff;color:var(--navy);overflow-wrap:anywhere}
+.ord-badge .ob-kind{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.02em;border-radius:6px;padding:2px 6px;background:rgba(15,35,61,.08);color:var(--navy);white-space:nowrap}
+.ord-badge .ob-body{min-width:0;flex:1}
+.ord-badge .ob-body b{font-weight:800}
+.ord-badge .ob-body small{font-size:10px;font-weight:600;opacity:.82}
+.ord-badge .ob-body i{font-style:normal;font-weight:800;opacity:.7;margin:0 1px}
+.ord-badge .ob-apply{font-style:normal;font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 6px;background:#B07A1E;color:#fff;margin-left:3px}
+.ord-badge.diff{background:#FFF5DC;border-color:#EBD39B;color:#6B4A10}
+.ord-badge.diff .ob-kind{background:#F0DDB3;color:#6B4A10}
+.ord-badge.same{background:#E3F1EE;border-color:#BFDDD5;color:#1F5C50}
+.ord-badge.same .ob-kind{background:#CBE5DE;color:#1F5C50}
+.ord-badge.legal{background:#E3F1EE;border-color:#BFDDD5;color:#1F5C50}
+.ord-badge.legal .ob-kind{background:#CBE5DE;color:#1F5C50}
+.ord-badge.unverified{background:#F4F4F2;border-color:#D6D8D4;border-style:dashed;color:#4A5560}
+.ord-badge.custom{background:#EAF2FA;border-color:#CFE0F0;color:#1C3A5C}
+.juri-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.juri-actions .btn{flex:1 1 auto;text-decoration:none;font-size:11.5px;padding:7px 9px}
+.region-note{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:6px}
+.jibun-in::placeholder{color:#98A3AF;font-weight:500}
+.basis-box{border:1px solid #CFE0F0;background:linear-gradient(180deg,#F6FAFD,#EEF5FB);border-radius:11px;padding:10px 11px;margin-top:8px;font-size:11px;line-height:1.55;color:var(--navy)}
+.basis-box.unverified{border-style:dashed;border-color:#D6D8D4;background:#F7F7F5;color:#3E4A55}
+.basis-box.custom{border-color:#CFE0F0;background:#F2F7FC}
+.basis-box.legal{border-color:#BFDDD5;background:linear-gradient(180deg,#F3FAF8,#E8F4F0)}
+.basis-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.basis-head b{font-size:12px;font-weight:800;letter-spacing:-.01em}
+.basis-tag{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:2px 7px;background:var(--navy);color:#fff}
+.basis-box.legal .basis-tag{background:var(--sage)}
+.basis-box.unverified .basis-tag{background:#6B7480}
+.basis-box.custom .basis-tag{background:var(--navy3)}
+.basis-list{margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.basis-list li{display:flex;gap:7px;align-items:baseline;word-break:keep-all;overflow-wrap:anywhere}
+.basis-list li span{flex:0 0 58px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.basis-list a{color:var(--navy);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.basis-note{margin:6px 0 0;font-size:10px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.basis-mini{margin:-2px 0 10px;border:1px solid #CFE0F0;background:#F4F9FD;border-radius:9px;padding:6px 9px;font-size:10.5px;line-height:1.5;color:var(--navy2);word-break:keep-all;overflow-wrap:anywhere}
+.basis-mini b{color:var(--navy);font-weight:800}
+.basis-mini.unverified{border-style:dashed;border-color:#D6D8D4;background:#F7F7F5;color:#4A5560}
+.basis-mini.legal{border-color:#BFDDD5;background:#EDF7F4;color:#1F5C50}
+.basis-mini a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.scn-jibun{font-size:11px;font-weight:700;color:var(--navy2);background:var(--sky);border:1px solid #D3E2F0;border-radius:8px;padding:5px 8px;line-height:1.45;overflow-wrap:anywhere}
+
+/* ============ v2.0 · 온보딩 안내 카드 (pgGuideBox) ============ */
+.pgg-wrap{max-width:1180px;margin:0 auto;padding:16px 24px 0}
+#pgGuideBox { --pgg-ink:#0F233D; --pgg-sub:#3D5370; --pgg-line:#E6ECF3; --pgg-soft:#F4F7FB; --pgg-paper:#FFFFFF; box-sizing:border-box; width:100%; max-width:100%; margin:0; padding:18px 20px; background:var(--pgg-paper); border:1px solid var(--pgg-line); border-radius:20px; color:var(--pgg-ink); font-family:inherit; text-align:left; box-shadow:0 8px 24px rgba(15,35,61,.05); overflow-wrap:anywhere; }
+#pgGuideBox *, #pgGuideBox *::before, #pgGuideBox *::after { box-sizing:border-box; }
+#pgGuideBox .pgg-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; }
+#pgGuideBox .pgg-head-txt { flex:1 1 210px; min-width:0; }
+#pgGuideBox .pgg-kicker { display:inline-block; margin:0 0 7px; padding:3px 10px; border:1px solid var(--pgg-line); border-radius:999px; background:var(--pgg-soft); color:var(--pgg-sub); font-size:11.5px; font-weight:700; line-height:1.4; letter-spacing:.01em; }
+#pgGuideBox .pgg-title { margin:0; color:var(--pgg-ink); font-size:18px; font-weight:800; line-height:1.38; letter-spacing:-.02em; word-break:keep-all; }
+#pgGuideBox .pgg-toggle { flex:0 0 auto; min-height:38px; margin:0; padding:8px 15px; border:1px solid #D3DFEB; border-radius:999px; background:var(--pgg-paper); color:var(--pgg-ink); font-family:inherit; font-size:13px; font-weight:800; line-height:1.2; white-space:nowrap; cursor:pointer; }
+#pgGuideBox .pgg-toggle:hover { background:var(--pgg-soft); }
+#pgGuideBox .pgg-toggle:focus-visible { outline:none; box-shadow:0 0 0 3px rgba(15,35,61,.14); }
+#pgGuideBox .pgg-body { margin-top:14px; padding-top:14px; border-top:1px dashed var(--pgg-line); }
+#pgGuideBox.pgg-collapsed .pgg-body { display:none; }
+#pgGuideBox .pgg-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+#pgGuideBox .pgg-block { min-width:0; margin:0; padding:14px 15px; border:1px solid var(--pgg-line); border-radius:14px; background:var(--pgg-paper); }
+#pgGuideBox .pgg-h { display:flex; align-items:center; gap:8px; margin:0 0 8px; color:var(--pgg-ink); font-size:14.5px; font-weight:800; line-height:1.35; letter-spacing:-.01em; }
+#pgGuideBox .pgg-chip, #pgGuideBox .pgg-num { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border:1px solid var(--pgg-line); border-radius:7px; background:var(--pgg-soft); color:var(--pgg-ink); font-size:12px; font-weight:800; line-height:1; }
+#pgGuideBox .pgg-p { margin:0 0 8px; color:var(--pgg-sub); font-size:13.5px; line-height:1.68; word-break:keep-all; overflow-wrap:anywhere; }
+#pgGuideBox .pgg-p:last-child { margin-bottom:0; }
+#pgGuideBox .pgg-p strong, #pgGuideBox .pgg-steps li strong, #pgGuideBox .pgg-tips li strong { color:var(--pgg-ink); font-weight:800; }
+#pgGuideBox .pgg-steps, #pgGuideBox .pgg-tips { margin:0; padding:0; list-style:none; }
+#pgGuideBox .pgg-steps { display:grid; gap:9px; }
+#pgGuideBox .pgg-steps li { display:flex; align-items:flex-start; gap:9px; margin:0; color:var(--pgg-sub); font-size:13.5px; line-height:1.62; word-break:keep-all; overflow-wrap:anywhere; }
+#pgGuideBox .pgg-num { margin-top:1px; }
+#pgGuideBox .pgg-tips { display:grid; gap:7px; }
+#pgGuideBox .pgg-tips li { position:relative; margin:0; padding-left:12px; color:var(--pgg-sub); font-size:13px; line-height:1.6; word-break:keep-all; overflow-wrap:anywhere; }
+#pgGuideBox .pgg-tips li::before { content:""; position:absolute; left:1px; top:8px; width:5px; height:5px; border-radius:50%; background:#9DB2C8; }
+@media (min-width: 900px) {
+  #pgGuideBox { padding:22px 24px; }
+  #pgGuideBox .pgg-title { font-size:20px; }
+  #pgGuideBox .pgg-grid { grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) minmax(0,1fr); gap:14px; }
+  #pgGuideBox .pgg-block { padding:16px 17px; }
+}
+@media (max-width: 1080px) {
+  .pgg-wrap { padding:12px 12px 0; }
+}
+@media (max-width: 480px) {
+  #pgGuideBox { padding:15px 14px; border-radius:16px; }
+  #pgGuideBox .pgg-title { font-size:16.5px; }
+  #pgGuideBox .pgg-block { padding:12px 12px; }
+}
+
 /* print */
 @media print{
-  .topbar,.viewer,.tabbar,.panel,.sec.export,.sec.guide{display:none!important}
+  .topbar,.viewer,.tabbar,.panel,.sec.export,.sec.guide,.pgg-wrap{display:none!important}
   body{background:#fff}
 }
 </style>
@@ -331,8 +417,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <div class="brand">
     <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0F233D"/><circle cx="36.5" cy="11.5" r="5" fill="#E2C276"/><path d="M9 31.5 20 26l10 5.5v9L20 46 9 40.5z" fill="#2F6F5E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M30 31.5 20 26v14.5l10-5.5z" fill="#2C547E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M20 21l10 5.5L20 32l-10-5.5z" fill="#D4B06B" transform="translate(0,-5) scale(.92) translate(2 2)"/></svg>
     <div class="brand-txt">
-      <h1>필지스튜디오<span>3D</span></h1>
-      <p>PILJI STUDIO 3D · 토지·건축 3D 가설계 스튜디오</p>
+      <h1>필지가설계<span>3D</span></h1>
+      <p>PILJI STUDIO 3D v2.0 · 토지·건축 3D 가설계 스튜디오</p>
     </div>
   </div>
   <div class="top-actions">
@@ -340,6 +426,74 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <button id="btnInstall" class="btn btn-gold" type="button" aria-label="앱 설치 안내 열기">📲 앱 설치</button>
   </div>
 </header>
+
+<!-- ===== 다모아0원 온보딩 안내 카드 (pgGuideBox · pgg-*) ===== -->
+<div class="pgg-wrap">
+<section id="pgGuideBox" class="pgg" data-pgg-folder="pilji-studio-3d" aria-label="필지가설계3D v2.0 처음 사용 안내">
+  <div class="pgg-head">
+    <div class="pgg-head-txt">
+      <span class="pgg-kicker">처음 오셨나요? · 필지가설계3D v2.0 1분 안내</span>
+      <h2 class="pgg-title">지자체 조례·지번을 넣으면 근거와 함께 3D 가설계가 바로 바뀝니다</h2>
+    </div>
+    <button type="button" class="pgg-toggle" id="pgGuideToggle" aria-expanded="true" aria-controls="pgGuideBody">접기</button>
+  </div>
+  <div class="pgg-body" id="pgGuideBody">
+    <div class="pgg-grid">
+      <section class="pgg-block">
+        <h3 class="pgg-h"><span class="pgg-chip">1</span>이 플랫폼은?</h3>
+        <p class="pgg-p">필지가설계3D는 용도지역 21종의 법정 건폐율·용적률에 더해 <strong>9개 지자체(서울·부산·대구·인천·제주·수원·성남·포항·경주)의 실제 도시계획조례</strong>를 자동 반영하고, 그 <strong>조례명·조항·시행일·확인일·원문 링크</strong>를 숫자 옆에 함께 보여 주는 무료 3D 가설계 웹 앱이에요. 건축 스타일 6종 3D 매스, 태양·그림자, 정북 일조권 사선(2026.11.12 시행), 공사비 시뮬레이터, 시나리오 A/B/C 비교, 손님 브리핑용 3D PNG·A4 리포트까지 한 화면에서 쓸 수 있고, 모든 계산은 이 브라우저 안에서만 처리돼요.</p>
+      </section>
+      <section class="pgg-block">
+        <h3 class="pgg-h"><span class="pgg-chip">2</span>따라 하기</h3>
+        <ol class="pgg-steps">
+          <li><span class="pgg-num">1</span><span>설계 조건 맨 위 <strong>⓪ 지역·지번·지자체 조례</strong>에서 시·도/시·군·구를 고르세요(예: 경상북도 포항시). 선택한 조례의 건폐율·용적률이 자동 적용되고, 법정 상한과 다른 값은 <strong>노란 비교 배지</strong>, 같은 값은 <strong>틸 배지</strong>로 표시되며 바로 아래 <strong>조례 근거 박스</strong>에 조례명·조항·원문 링크가 나와요.</span></li>
+          <li><span class="pgg-num">2</span><span><strong>지번·주소</strong>에 땅 주소(예: 경북 포항시 북구 흥해읍 ○○리 123-4)를 적고 <strong>📋 지번 복사</strong> → <strong>토지이음에서 이 필지 공식 확인 ↗</strong> 순서로 용도지역·용도지구를 확인한 뒤 <strong>① 용도지역</strong>에서 같은 용도지역을 고르세요. 지번은 자동 조회되지 않으니 복사해서 토지이음에 붙여넣어 열람하면 됩니다.</span></li>
+          <li><span class="pgg-num">3</span><span>대지면적·도로 폭·건축 스타일(카페·단독주택·펜션·근린생활시설·다가구·상가주택)·층수를 조정하면 3D 화면과 건폐율·용적률·공사비가 실시간으로 바뀌고, 정북 일조권 사선 제한도 자동 반영돼요.</span></li>
+          <li><span class="pgg-num">4</span><span>마음에 드는 안은 <strong>현재 안 → A/B/C 저장</strong>으로 나란히 비교하고, <strong>내보내기</strong>에서 3D 조감도 PNG·A4 가설계 리포트·텍스트 요약을 손님에게 보내세요. 지번·지자체 조례·조례 근거는 시나리오 카드, PNG 워터마크, A4 리포트, 텍스트 요약에 자동으로 들어갑니다.</span></li>
+        </ol>
+      </section>
+      <section class="pgg-block">
+        <h3 class="pgg-h"><span class="pgg-chip">3</span>추천 대상 &amp; 꿀팁</h3>
+        <p class="pgg-p"><strong>이런 분께: 공인중개사·건축주·소상공인이 상담 자리에서 “이 땅에 몇 층까지 되나”를 지자체 조례 기준으로 바로 보여 주고 싶은 분, 손님에게 3D 조감도와 요약 리포트를 빠르게 건네고 싶은 분.</strong></p>
+        <ul class="pgg-tips">
+          <li>조례값은 2026-12-20 확인한 공개 조례의 기본 상한 참고값이에요. 지구단위계획·특례·개별 단서(예: 서울도심, 대지 1,000㎡ 초과, 공동주택 복합 등)와 실제 허가 기준은 해당 시·군·구 도시계획조례 원문과 건축사 확인이 필수입니다.</li>
+          <li>조례에서 확인하지 못한 용도지역·조항은 지어내지 않고 <strong>“조항 확인 필요 · 법정 상한 기본 적용”</strong>으로 표시해요.</li>
+          <li>인터넷이 없는 현장에서도 쓰고 싶다면 오른쪽 위 <strong>📲 앱 설치</strong>로 홈 화면에 설치해 두세요(한 번 열면 오프라인 동작).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(function () {
+  try {
+    var box = document.getElementById('pgGuideBox');
+    var btn = document.getElementById('pgGuideToggle');
+    if (!box || !btn) return;
+    var KEY = 'pgg.pilji-studio-3d.v1';
+    function apply(collapsed) {
+      if (collapsed) {
+        box.classList.add('pgg-collapsed');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '\uC0AC\uC6A9\uBC95 \uBCF4\uAE30';
+      } else {
+        box.classList.remove('pgg-collapsed');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = '\uC811\uAE30';
+      }
+    }
+    var saved = null;
+    try { saved = window.localStorage.getItem(KEY); } catch (e) {}
+    apply(saved === '0');
+    btn.addEventListener('click', function () {
+      var next = !box.classList.contains('pgg-collapsed');
+      apply(next);
+      try { window.localStorage.setItem(KEY, next ? '0' : '1'); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+</script>
 
 <div class="tabbar" role="tablist" aria-label="패널 선택" id="tabbar">
   <button class="tab" role="tab" type="button" data-tabbtn="design" aria-selected="true"><i>📐</i>설계</button>
@@ -386,6 +540,25 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <button id="btnResetAll" class="link-btn" type="button">기본값으로</button>
     </div>
 
+    <!-- v2.0 · 지역·지번·지자체 조례 (컨트롤 패널 최상단) -->
+    <div class="grp" id="grpRegion">
+      <h3>⓪ 지역 · 지번 · 지자체 조례 <small>도시계획조례 자동 반영 + 근거</small></h3>
+      <label class="fld"><span>시·도 / 시·군·구 <b id="regionBadge">법정 상한</b></span>
+        <select id="regionSelect" aria-label="지자체 도시계획조례 선택"></select>
+      </label>
+      <p id="regionNote" class="region-note"></p>
+      <label class="fld" style="margin-top:8px"><span>지번·주소 <small style="font-weight:600;color:var(--muted)">리포트·PNG·시나리오에 자동 반영</small></span>
+        <input id="jibun" class="jibun-in" type="text" maxlength="80" autocomplete="off" placeholder="예: 경북 포항시 북구 흥해읍 ○○리 123-4" aria-label="지번 주소 입력">
+      </label>
+      <div class="juri-actions">
+        <button id="btnCopyJibun" class="btn btn-soft btn-sm" type="button">📋 지번 복사</button>
+        <a id="linkEum" class="btn btn-soft btn-sm" href="https://www.eum.go.kr" target="_blank" rel="noopener noreferrer" title="새 탭에서 토지이음 열기 — 복사한 지번을 붙여넣어 검색하세요">토지이음에서 이 필지 공식 확인 ↗</a>
+      </div>
+      <p class="hint">지번을 복사해 토지이음에서 열람한 뒤, 그곳에서 확인한 용도지역·용도지구를 아래 ① 용도지역에 선택하세요. 이 앱은 외부 API 없이 동작해 지번을 자동 조회하지 않습니다.</p>
+      <div id="ordCompare" class="ord-compare" aria-live="polite"></div>
+      <div id="ordBasis"></div>
+    </div>
+
     <div class="grp">
       <h3>① 용도지역 <small>국토계획법 시행령 제84·85조</small></h3>
       <select id="zoneSelect" aria-label="용도지역 21종 선택"></select>
@@ -394,6 +567,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
         <label class="fld"><span>조례 건폐율 (%)</span><div class="unit-in"><input id="ordBcr" type="number" min="5" max="90" step="1" inputmode="numeric"><em>%</em></div></label>
         <label class="fld"><span>조례 용적률 (%)</span><div class="unit-in"><input id="ordFar" type="number" min="50" max="1500" step="10" inputmode="numeric"><em>%</em></div></label>
       </div>
+      <div id="ordBasisMini" class="basis-mini" aria-live="polite"></div>
       <label class="fld"><span>조례 건폐율 조정</span><input id="ordBcrR" type="range" min="5" max="90" step="1"></label>
       <label class="fld"><span>조례 용적률 조정</span><input id="ordFarR" type="range" min="50" max="1500" step="10"></label>
       <p class="hint">지자체 도시계획조례가 법정 상한보다 낮게 정한 경우 그 값을 입력하세요. 실제 적용값은 토지이음·해당 지자체 조례로 확인합니다.</p>
@@ -458,6 +632,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
     <div class="fact-table" id="factTable">
       <div class="fact-row"><span>용도지역</span><b id="fZone">—</b></div>
+      <div class="fact-row"><span>지역·지번</span><b id="fJibun">—</b></div>
+      <div class="fact-row"><span>지자체 조례</span><b id="fRegion">—</b></div>
       <div class="fact-row"><span>법정 상한 (시행령)</span><b id="fLegal">—</b></div>
       <div class="fact-row"><span>적용 조례값</span><b id="fOrd">—</b></div>
       <div class="fact-row"><span>대지 가로 × 세로</span><b id="fDims">—</b></div>
@@ -523,10 +699,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <div class="mkt-card-grid" id="marketGrid"></div>
 
       <div class="mkt-ours">
-        <h3>필지스튜디오3D가 다르게 하는 것</h3>
+        <h3>필지가설계3D가 다르게 하는 것</h3>
         <ul>
           <li>회원가입·설치·API 키 없이 브라우저에서 바로, 인터넷이 없어도(PWA 오프라인) 동작 — 비용 0원</li>
-          <li>일반인·공인중개사 상담용: 용도지역 21종 프리셋 + 조례값 직접 수정 + 드래그 3D 매스 즉시 확인</li>
+          <li>일반인·공인중개사 상담용: 용도지역 21종 프리셋 + 9개 지자체 도시계획조례 자동 반영(조례명·조항·원문 링크 표시) + 조례값 직접 수정 + 지번 기록 + 드래그 3D 매스 즉시 확인</li>
           <li>건축 스타일 6종(카페·단독주택·펜션·근린생활시설·다가구·상가주택)을 실시간 3D 형태로 전환</li>
           <li>시간대별 태양·그림자, 정북 일조권 사선, 법정 최대 볼륨 와이어를 한 화면에서 비교</li>
           <li>손님 브리핑용 3D 조감도 PNG · A4 가설계 요약 리포트 · 텍스트 요약을 클릭 한 번에 내보내기</li>
@@ -549,7 +725,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
         <div class="exp-card">
           <div class="exp-ico">🖼️</div>
           <h3>3D 조감도 PNG 저장</h3>
-          <p>현재 시점의 3D 화면을 고해상도(1600×1000) PNG로 저장합니다. 하단에 “필지스튜디오3D · 가설계 참고용” 워터마크가 들어갑니다.</p>
+          <p>현재 시점의 3D 화면을 고해상도(1600×1000) PNG로 저장합니다. 하단에 “필지가설계3D · 가설계 참고용” 워터마크가 들어갑니다.</p>
           <button class="btn btn-navy btn-block" id="btnPng" type="button">조감도 PNG 저장</button>
         </div>
         <div class="exp-card">
@@ -605,6 +781,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
           </ul>
         </div>
         <div class="g-card">
+          <h3>지자체 조례값과 근거 표시 (v2.0)</h3>
+          <ul>
+            <li>시·도/시·군·구를 고르면 공개 확인된 <b>도시계획조례</b>의 건폐율·용적률이 자동 적용되고, 비교 배지와 근거 박스에 <b>조례명·조항·시행일·확인일(2026-12-20)·원문 링크</b>가 표시됩니다.</li>
+            <li>수록 지자체(9곳): 서울특별시, 부산광역시, 대구광역시, 인천광역시, 제주특별자치도, 수원시, 성남시, 포항시, 경주시.</li>
+            <li>조례에서 확인하지 못한 용도지역·조항은 수치를 지어내지 않고 <b>“조항 확인 필요 · 법정 상한 기본 적용”</b>으로 표시합니다.</li>
+            <li>지구단위계획구역·성장관리계획·특례·개별 단서(예: 서울도심, 대지 1,000㎡ 초과, 공동주택 복합 등)는 달라질 수 있으므로 최종 기준은 조례 원문과 건축사 확인이 필요합니다.</li>
+          </ul>
+        </div>
+        <div class="g-card">
           <h3>건폐율·용적률은 이렇게 계산합니다</h3>
           <ul>
             <li>건축면적 = 건축물의 수평투영면적 (본 도구는 층별 최대 바닥면적으로 개략 계산)</li>
@@ -631,7 +816,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </section>
 
   <footer class="foot">
-    <b>필지스튜디오3D (Pilji Studio 3D)</b> · 상담·기획용 3D 가설계 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
+    <b>필지가설계3D (Pilji Studio 3D)</b> · 상담·기획용 3D 가설계 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
     법령 기준: 국토계획법 시행령 제84·85조, 건축법 제61조(2026.11.12 시행) · 실제 인허가·시공은 건축사 검토가 필요합니다.
   </footer>
 </div>
@@ -639,11 +824,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <!-- ===================== INSTALL MODAL ===================== -->
 <div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
   <div class="modal-card">
-    <h3 id="installTitle">📲 필지스튜디오3D 앱으로 설치하기</h3>
+    <h3 id="installTitle">📲 필지가설계3D 앱으로 설치하기</h3>
     <p>홈 화면에 설치하면 주소창 없이 앱처럼 열리고, 인터넷이 없어도 3D 가설계가 동작합니다.</p>
     <div class="inst-step"><b>1</b><div><strong>Android · Chrome</strong>오른쪽 위 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’</div></div>
     <div class="inst-step"><b>2</b><div><strong>iPhone · Safari</strong>아래 공유 버튼 → ‘홈 화면에 추가’</div></div>
-    <div class="inst-step"><b>3</b><div><strong>PC · Chrome / Edge</strong>주소창 오른쪽의 설치 아이콘 또는 메뉴 → ‘필지스튜디오3D 설치’</div></div>
+    <div class="inst-step"><b>3</b><div><strong>PC · Chrome / Edge</strong>주소창 오른쪽의 설치 아이콘 또는 메뉴 → ‘필지가설계3D 설치’</div></div>
     <button class="btn btn-navy btn-block" id="btnModalClose" type="button">확인했어요</button>
   </div>
 </div>
@@ -652,7 +837,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 <script>
 /* =====================================================================
-   필지스튜디오3D (Pilji Studio 3D) — core: data, state, metrics, UI
+   필지가설계3D (Pilji Studio 3D) — core: data, state, metrics, UI
    외부 요청 0 · 순수 바닐라 JS · Canvas 2D 3D 렌더러 포함
    ===================================================================== */
 (function () {
@@ -687,6 +872,107 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   ];
   var ZONE_MAP = {};
   ZONES.forEach(function (z) { ZONE_MAP[z.id] = z; });
+
+  /* =====================================================================
+     v2.0 · 지자체 도시계획조례 (2026-12-20 공개 조례 원문 교차 확인)
+     각 zones 값은 [건폐율%, 용적률%]. 조례에서 확인하지 못한 용도지역은
+     항목을 두지 않고 '조항 확인 필요 · 법정 상한 기본 적용'으로 표시한다.
+     ===================================================================== */
+  var LEGAL_SOURCE = {
+    name: '국토의 계획 및 이용에 관한 법률 시행령 (약칭: 국토계획법 시행령)',
+    bcrArtFull: '제84조 용도지역 안에서의 건폐율',
+    farArtFull: '제85조 용도지역 안에서의 용적률',
+    url: 'https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%ED%86%A0%EC%9D%98%20%EA%B3%84%ED%9A%8D%20%EB%B0%8F%20%EC%9D%B4%EC%9A%A9%EC%97%90%20%EA%B4%80%ED%95%9C%20%EB%B2%95%EB%A5%A0%20%EC%8B%9C%ED%96%89%EB%A0%B9',
+    checked: '2026-12-20'
+  };
+
+  var REGIONS = [
+    { id: 'legal', name: '국토계획법 법정 상한 기본', short: '법정 상한', kind: 'legal' },
+    { id: 'pohang', name: '경상북도 포항시', short: '포항시', kind: 'ord',
+      ordName: '포항시 도시계획 조례', effective: '2026.1.7 시행', checked: '2026-12-20',
+      bcrArticle: '제25조', farArticle: '제26조',
+      bcrArtFull: '제25조 용도지역안에서의 건폐율', farArtFull: '제26조 용도지역안에서의 용적률',
+      url: 'https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2106311',
+      note: '계획관리지역은 성장관리계획을 수립한 지역에 한해 건폐율 50%·용적률 125%까지 완화됩니다.',
+      zones: { r1p: [50, 100], r2p: [50, 150], r1g: [60, 200], r2g: [60, 250], r3g: [50, 300], semi: [70, 500],
+        c1: [90, 1500], c2: [80, 1300], c3: [70, 900], c4: [80, 1100], i1: [70, 300], i2: [70, 350], i3: [70, 400],
+        g1: [20, 80], g2: [20, 100], g3: [20, 100], m1: [20, 80], m2: [20, 80], m3: [40, 100], f1: [20, 80], n1: [20, 80] } },
+    { id: 'gyeongju', name: '경상북도 경주시', short: '경주시', kind: 'ord',
+      ordName: '경주시 도시계획 조례', effective: '2025.7.15 시행', checked: '2026-12-20',
+      bcrArticle: '제81조', farArticle: '제86조',
+      bcrArtFull: '제81조 용도지역 안에서의 건폐율', farArtFull: '제86조 용도지역 안에서의 용적률',
+      url: 'https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2057435',
+      note: '등록문화재 특례·방화지구 완화 등 별도 기준이 있을 수 있습니다.',
+      zones: { r1p: [40, 80], r2p: [50, 130], r1g: [60, 200], r2g: [60, 250], r3g: [50, 300], semi: [70, 400],
+        c1: [90, 1200], c2: [80, 1000], c3: [70, 600], c4: [80, 700], i1: [70, 250], i2: [70, 350], i3: [70, 300],
+        g1: [20, 60], g2: [20, 60], g3: [20, 100], m1: [20, 60], m2: [20, 60], m3: [40, 100], f1: [20, 60], n1: [20, 60] } },
+    { id: 'seoul', name: '서울특별시', short: '서울시', kind: 'ord',
+      ordName: '서울특별시 도시계획 조례', effective: '2026.7.13 시행', checked: '2026-12-20',
+      bcrArticle: '제44조', farArticle: '제48조',
+      bcrArtFull: '제44조 용도지역 안에서의 건폐율', farArtFull: '제48조 용도지역 안에서의 용적률',
+      url: 'https://law.go.kr/LSW/ordinInfoP.do?ordinSeq=2149501',
+      note: '상업지역은 서울도심 기준(중심 800%·일반 600%·근린 500%·유통 500%)이 따로 있습니다. 관리지역·농림지역 등은 조례에 확인되지 않아 법정 상한 기본값으로 계산합니다.',
+      zones: { r1p: [50, 100], r2p: [40, 120], r1g: [60, 150], r2g: [60, 200], r3g: [50, 250], semi: [60, 400],
+        c1: [60, 1000], c2: [60, 800], c3: [60, 600], c4: [60, 600], i1: [60, 200], i2: [60, 200], i3: [60, 400],
+        g1: [20, 50], g2: [20, 50], g3: [20, 50] } },
+    { id: 'busan', name: '부산광역시', short: '부산시', kind: 'ord',
+      ordName: '부산광역시 도시계획 조례', effective: '2026.4.8 시행', checked: '2026-12-20',
+      bcrArticle: '제49조', farArticle: '제50조',
+      bcrArtFull: '제49조 용도지역안에서의 건폐율', farArtFull: '제50조 용도지역안에서의 용적률',
+      url: 'https://law.go.kr/LSW/ordinInfoP.do?ordinSeq=2120465',
+      note: '제2종일반주거 용적률은 대지면적 1,000㎡ 초과 시 200%, 공업지역은 공장·창고 등 외 용도가 포함되면 건폐율 60% 이하입니다.',
+      zones: { r1p: [50, 100], r2p: [40, 120], r1g: [60, 180], r2g: [60, 220], r3g: [50, 300], semi: [60, 400],
+        c1: [80, 1300], c2: [60, 1000], c3: [60, 700], c4: [60, 800], i1: [70, 300], i2: [70, 350], i3: [70, 400],
+        g1: [20, 60], g2: [20, 80], g3: [20, 80], n1: [20, 60] } },
+    { id: 'daegu', name: '대구광역시', short: '대구시', kind: 'ord',
+      ordName: '대구광역시 도시계획 조례', effective: '2026.5.11 시행', checked: '2026-12-20',
+      bcrArticle: '제75조', farArticle: '제80조',
+      bcrArtFull: '제75조 용도지역 안에서의 건폐율', farArtFull: '제80조 용도지역 안에서의 용적률',
+      url: 'https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2128915',
+      note: '준주거지역 공동주택은 250%, 주거복합건축물은 300% 이하입니다.',
+      zones: { r1p: [50, 100], r2p: [40, 120], r1g: [60, 200], r2g: [60, 220], r3g: [50, 250], semi: [60, 400],
+        c1: [80, 1300], c2: [70, 1000], c3: [70, 800], c4: [70, 900], i1: [70, 300], i2: [70, 350], i3: [70, 400],
+        g1: [20, 60], g2: [20, 100], g3: [20, 100], m1: [20, 80], m2: [20, 80], m3: [40, 100], f1: [20, 80], n1: [20, 80] } },
+    { id: 'incheon', name: '인천광역시', short: '인천시', kind: 'ord',
+      ordName: '인천광역시 도시계획 조례', effective: '2026.7.13 시행', checked: '2026-12-20',
+      bcrArticle: '제64조', farArticle: '제65조',
+      bcrArtFull: '제64조 용도지역 안에서의 건폐율', farArtFull: '제65조 용도지역안에서의 용적률',
+      url: 'https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2150257',
+      note: '준주거지역 순수 주거용 공동주택은 300%, 준공업지역 단독·공동주택·준주택은 300% 이하입니다.',
+      zones: { r1p: [50, 80], r2p: [50, 120], r1g: [60, 200], r2g: [60, 250], r3g: [50, 300], semi: [60, 500],
+        c1: [80, 1300], c2: [70, 1000], c3: [70, 700], c4: [70, 800], i1: [70, 300], i2: [70, 350], i3: [70, 400],
+        g1: [20, 50], g2: [20, 80], g3: [20, 80], m1: [20, 80], m2: [20, 80], m3: [40, 100], f1: [20, 80], n1: [20, 80] } },
+    { id: 'jeju', name: '제주특별자치도', short: '제주도', kind: 'ord',
+      ordName: '제주특별자치도 도시계획 조례', effective: '2025.12.24 시행', checked: '2026-12-20',
+      bcrArticle: '제60조', farArticle: '제61조',
+      bcrArtFull: '제60조 용도지역에서의 건폐율', farArtFull: '제61조 용도지역에서의 용적률',
+      url: 'https://www.law.go.kr/LSW/ordinInfoR.do?ordinSeq=2096577',
+      note: '공업지역은 주된 용도가 공장·창고인 경우 건폐율 70% 이하, 취락지구 등 별도 기준이 있습니다.',
+      zones: { r1p: [40, 80], r2p: [40, 120], r1g: [60, 200], r2g: [60, 250], r3g: [50, 300], semi: [60, 500],
+        c1: [80, 1300], c2: [80, 1000], c3: [60, 700], c4: [70, 700], i1: [60, 200], i2: [60, 300], i3: [60, 300],
+        g1: [20, 60], g2: [20, 60], g3: [20, 80], m1: [20, 60], m2: [20, 60], m3: [40, 80], f1: [20, 50], n1: [20, 50] } },
+    { id: 'suwon', name: '경기도 수원시', short: '수원시', kind: 'ord',
+      ordName: '수원시 도시계획 조례', effective: '2025.12.31 시행', checked: '2026-12-20',
+      bcrArticle: '제66조', farArticle: '제70조',
+      bcrArtFull: '제66조 용도지역 안에서의 건폐율', farArtFull: '제70조 용도지역안에서의 용적률',
+      url: 'https://law.go.kr/LSW/ordinInfoP.do?ordinSeq=2102141',
+      note: '제2·3종일반주거 공동주택 복합 건축물은 230%, 상업지역 주거복합건축물은 별도 용적률이 적용됩니다.',
+      zones: { r1p: [40, 100], r2p: [30, 150], r1g: [60, 200], r2g: [60, 250], r3g: [40, 300], semi: [70, 400],
+        c1: [90, 1000], c2: [80, 800], c3: [70, 600], c4: [60, 400], i1: [70, 300], i2: [60, 350], i3: [60, 400],
+        g1: [20, 50], g2: [20, 100], g3: [20, 100] } },
+    { id: 'seongnam', name: '경기도 성남시', short: '성남시', kind: 'ord',
+      ordName: '성남시 도시계획 조례', effective: '2026.10.26 시행', checked: '2026-12-20',
+      bcrArticle: '제66조', farArticle: '제67조',
+      bcrArtFull: '제66조 용도지역 안에서의 건폐율', farArtFull: '제67조 용도지역 안에서의 용적률',
+      url: 'https://law.go.kr/LSW/ordinInfoP.do?ordinSeq=2179681',
+      note: '정비사업·소규모주택정비사업 아파트는 제2종일반 250%·제3종일반 300%, 상업지역 주거복합은 별표 기준입니다.',
+      zones: { r1p: [50, 100], r2p: [50, 120], r1g: [60, 160], r2g: [60, 210], r3g: [50, 280], semi: [70, 400],
+        c1: [80, 1000], c2: [80, 800], c3: [70, 600], c4: [80, 600], i1: [70, 300], i2: [70, 350], i3: [70, 400],
+        g1: [20, 70], g2: [20, 50], g3: [20, 100] } },
+    { id: 'custom', name: '직접 조례 입력', short: '직접 입력', kind: 'custom' }
+  ];
+  var REGION_MAP = {};
+  REGIONS.forEach(function (r) { REGION_MAP[r.id] = r; });
 
   /* ---------- 건축 스타일 6종 ---------- */
   var STYLES = {
@@ -760,6 +1046,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     var S = STYLES.cafe, Z = ZONE_MAP.r2g;
     return {
       zone: 'r2g', ordBcr: Z.bcr, ordFar: Z.farMax,
+      region: 'legal', jibun: '',
       area: 400, ratio: 1.0, roadW: 8, setback: 1,
       style: 'cafe', planBcr: 50, floors: S.defFloors, floorH: S.defFloorH,
       time: 13,
@@ -812,6 +1099,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
         Object.keys(d).forEach(function (k) { if (typeof data.state[k] !== 'undefined') d[k] = data.state[k]; });
         if (!ZONE_MAP[d.zone]) d.zone = 'r2g';
         if (!STYLES[d.style]) d.style = 'cafe';
+        if (!REGION_MAP[d.region]) d.region = 'legal';
+        if (typeof d.jibun !== 'string') d.jibun = '';
         if (!d.cam) d.cam = { yaw: VIEWS.sw.yaw, pitch: VIEWS.sw.pitch, zoom: VIEWS.sw.zoom };
         state = d;
       }
@@ -946,12 +1235,241 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     return '1층 ' + Math.round(M.floorAreas[0]) + '㎡ · 2~' + M.floorAreas.length + '층 각 ' + Math.round(M.floorAreas[1]) + '㎡';
   }
 
+  /* =====================================================================
+     v2.0 · 지자체 조례 자동 적용 · 비교 배지 · 근거 박스 · 지번
+     ===================================================================== */
+  function regionOf(id) { return REGION_MAP[id] || REGION_MAP.legal; }
+
+  function regionLabel(st) {
+    var r = regionOf(st && st.region);
+    if (r.kind === 'legal') return '국토계획법 법정 상한';
+    if (r.kind === 'custom') return '직접 입력 조례';
+    return r.name + ' 조례';
+  }
+
+  function currentBasis(st) {
+    st = st || state;
+    var z = ZONE_MAP[st.zone] || ZONE_MAP.r2g;
+    var r = regionOf(st.region);
+    if (r.kind === 'legal') return { type: 'legal', z: z, r: r };
+    if (r.kind === 'custom') return { type: 'custom', z: z, r: r };
+    var v = r.zones[st.zone];
+    if (!v) return { type: 'unverified', z: z, r: r };
+    return { type: 'ord', z: z, r: r, bcr: v[0], far: v[1] };
+  }
+
+  function ordinanceFor(zoneId, regionId) {
+    var z = ZONE_MAP[zoneId], r = regionOf(regionId);
+    if (r.kind === 'ord' && r.zones[zoneId]) {
+      return { bcr: clamp(r.zones[zoneId][0], 5, z.bcr), far: clamp(r.zones[zoneId][1], z.farMin, z.farMax) };
+    }
+    return { bcr: z.bcr, far: z.farMax };
+  }
+
+  function applyRegionOrdinance() {
+    if (state.region === 'custom') return;
+    var o = ordinanceFor(state.zone, state.region);
+    state.ordBcr = o.bcr; state.ordFar = o.far;
+    state.planBcr = clamp(state.planBcr, 10, ZONE_MAP[state.zone].bcr);
+  }
+
+  function plainBasis(st) {
+    var b = currentBasis(st), z = b.z, r = b.r;
+    if (b.type === 'legal') {
+      return '국토계획법 시행령 ' + LEGAL_SOURCE.bcrArtFull + '·' + LEGAL_SOURCE.farArtFull + ' 법정 상한 기본 적용 (건폐율 ' + z.bcr + '% 이하·용적률 ' + z.farMin + '~' + z.farMax + '%) · 확인일 ' + LEGAL_SOURCE.checked + ' · 원문 ' + LEGAL_SOURCE.url;
+    }
+    if (b.type === 'custom') {
+      return '직접 입력 조례값 (건폐율 ' + st.ordBcr + '%, 용적률 ' + st.ordFar + '%) — 조례명·조항 확인 필요 · 법정 상한은 국토계획법 시행령 제84조·제85조';
+    }
+    if (b.type === 'unverified') {
+      return r.ordName + ' — 「' + z.name + '」 조항 확인 필요 · 법정 상한 기본 적용 (국토계획법 시행령 제84조·제85조: 건폐율 ' + z.bcr + '%·용적률 ' + z.farMin + '~' + z.farMax + '%) · ' + r.effective + ' · ' + r.checked + ' 확인 · 원문 ' + r.url;
+    }
+    return r.ordName + ' ' + r.bcrArtFull + ' / ' + r.farArtFull + ' → 건폐율 ' + b.bcr + '%·용적률 ' + b.far + '% 적용 (법정 상한 국토계획법 시행령 제84조 ' + z.bcr + '%, 제85조 ' + z.farMin + '~' + z.farMax + '%) · ' + r.effective + ' · ' + r.checked + ' 확인 · 원문 ' + r.url;
+  }
+
+  function ordBadge(kind, label, legalVal, ordVal, legalArt, reg, verified, isOrd) {
+    var cls = 'ord-badge ';
+    var head = '<span class="ob-kind">' + label + '</span>';
+    var legalTxt = '<b>법정 상한 ' + legalVal + '%</b> <small>(국토계획법 시행령 ' + legalArt + ')</small>';
+    if (!verified && reg.kind === 'custom') {
+      var diffC = ordVal !== legalVal;
+      return '<div class="' + cls + 'custom" data-kind="' + kind + '" data-legal="' + legalVal + '" data-ord="' + ordVal + '" data-article="직접 입력" data-verified="false" data-diff="' + (diffC ? 'true' : 'false') + '">' + head + '<span class="ob-body">' + legalTxt + ' <i>vs</i> <b>직접 입력 ' + ordVal + '%</b></span></div>';
+    }
+    if (!verified) {
+      return '<div class="' + cls + 'unverified" data-kind="' + kind + '" data-legal="' + legalVal + '" data-ord="' + legalVal + '" data-article="확인 필요" data-verified="false" data-diff="false">' + head + '<span class="ob-body">' + legalTxt + ' <i>vs</i> <b>' + esc(reg.name) + ' 조례 조항 확인 필요 · 법정 상한 기본 적용</b></span></div>';
+    }
+    if (!isOrd) {
+      return '<div class="' + cls + 'legal" data-kind="' + kind + '" data-legal="' + legalVal + '" data-ord="' + ordVal + '" data-article="' + legalArt + '" data-verified="true" data-diff="false">' + head + '<span class="ob-body">' + legalTxt + ' — 법정 상한 기본 적용</span></div>';
+    }
+    var diff = ordVal !== legalVal;
+    var art = kind === 'bcr' ? reg.bcrArticle : reg.farArticle;
+    return '<div class="' + cls + (diff ? 'diff' : 'same') + '" data-kind="' + kind + '" data-legal="' + legalVal + '" data-ord="' + ordVal + '" data-article="' + art + '" data-verified="true" data-diff="' + (diff ? 'true' : 'false') + '">' + head +
+      '<span class="ob-body">' + legalTxt + ' <i>' + (diff ? '→' : '=') + '</i> <b>' + esc(reg.name) + ' 조례 ' + ordVal + '%</b> <small>(조례 ' + art + ')</small>' + (diff ? ' <em class="ob-apply">적용</em>' : '') + '</span></div>';
+  }
+
+  function basisBoxHtml(b) {
+    var z = b.z, r = b.r;
+    if (b.type === 'legal') {
+      return '<div class="basis-box legal" data-basis-type="legal">' +
+        '<div class="basis-head"><span class="basis-tag">법정 상한</span><b>국토의 계획 및 이용에 관한 법률 시행령</b></div>' +
+        '<ul class="basis-list">' +
+        '<li><span>건폐율</span><b>' + esc(LEGAL_SOURCE.bcrArtFull) + '</b> → 법정 상한 ' + z.bcr + '% 이하</li>' +
+        '<li><span>용적률</span><b>' + esc(LEGAL_SOURCE.farArtFull) + '</b> → 법정 범위 ' + z.farMin + '~' + z.farMax + '%</li>' +
+        '<li><span>확인일</span>' + esc(LEGAL_SOURCE.checked) + ' 확인</li>' +
+        '<li><span>원문</span><a href="' + LEGAL_SOURCE.url + '" target="_blank" rel="noopener noreferrer">국가법령정보센터 원문 확인 ↗</a></li>' +
+        '</ul>' +
+        '<p class="basis-note">시·도/시·군·구를 선택하면 해당 지자체 도시계획조례 값과 조항 근거가 함께 표시됩니다.</p></div>';
+    }
+    if (b.type === 'custom') {
+      return '<div class="basis-box custom" data-basis-type="custom">' +
+        '<div class="basis-head"><span class="basis-tag">직접 입력</span><b>사용자 입력 조례값</b></div>' +
+        '<ul class="basis-list">' +
+        '<li><span>건폐율</span><b>' + state.ordBcr + '%</b> — 법정 상한 ' + z.bcr + '% (국토계획법 시행령 제84조)</li>' +
+        '<li><span>용적률</span><b>' + state.ordFar + '%</b> — 법정 범위 ' + z.farMin + '~' + z.farMax + '% (국토계획법 시행령 제85조)</li>' +
+        '<li><span>근거</span>조례명·조항 확인 필요 — 해당 시·군·구 도시계획조례 원문에서 확인하세요</li>' +
+        '</ul></div>';
+    }
+    if (b.type === 'unverified') {
+      return '<div class="basis-box unverified" data-basis-type="unverified" data-region="' + r.id + '">' +
+        '<div class="basis-head"><span class="basis-tag">조항 확인 필요</span><b>' + esc(r.ordName) + '</b></div>' +
+        '<ul class="basis-list">' +
+        '<li><span>건폐율</span>조항 확인 필요 · 법정 상한 기본 적용 — 국토계획법 시행령 제84조 ' + z.bcr + '% 이하</li>' +
+        '<li><span>용적률</span>조항 확인 필요 · 법정 상한 기본 적용 — 국토계획법 시행령 제85조 ' + z.farMin + '~' + z.farMax + '%</li>' +
+        '<li><span>시행·확인</span>' + esc(r.effective) + ' · ' + esc(r.checked) + ' 확인</li>' +
+        '<li><span>원문</span><a href="' + r.url + '" target="_blank" rel="noopener noreferrer">국가법령정보센터 원문 확인 ↗</a></li>' +
+        '</ul>' +
+        '<p class="basis-note">「' + esc(z.name) + '」은(는) 이 조례에서 확인하지 못해 법정 상한 기본값으로 계산합니다. 해당 시·군·구 조례 원문을 확인하세요.</p></div>';
+    }
+    return '<div class="basis-box ord" data-basis-type="ord" data-region="' + r.id + '" data-zone="' + z.id + '">' +
+      '<div class="basis-head"><span class="basis-tag">조례 근거</span><b>' + esc(r.ordName) + '</b></div>' +
+      '<ul class="basis-list">' +
+      '<li><span>건폐율</span><b>' + esc(r.bcrArtFull) + '</b> → ' + b.bcr + '% (법정 상한 ' + z.bcr + '%)</li>' +
+      '<li><span>용적률</span><b>' + esc(r.farArtFull) + '</b> → ' + b.far + '% (법정 범위 ' + z.farMin + '~' + z.farMax + '%)</li>' +
+      '<li><span>시행·확인</span>' + esc(r.effective) + ' · ' + esc(r.checked) + ' 확인</li>' +
+      '<li><span>원문</span><a href="' + r.url + '" target="_blank" rel="noopener noreferrer">국가법령정보센터 원문 확인 ↗</a></li>' +
+      '</ul>' +
+      '<p class="basis-note">' + esc(r.note || '') + ' 지구단위계획·특례·개별 단서는 별도로 확인하세요.</p></div>';
+  }
+
+  function basisMiniHtml(b) {
+    var z = b.z, r = b.r;
+    if (b.type === 'legal') {
+      return '<b>근거</b> 국토계획법 시행령 제84조·제85조 법정 상한 기본 적용 · ' + LEGAL_SOURCE.checked + ' 확인 · <a href="' + LEGAL_SOURCE.url + '" target="_blank" rel="noopener noreferrer">원문 ↗</a>';
+    }
+    if (b.type === 'custom') {
+      return '<b>근거</b> 직접 입력 조례값 — 조례명·조항 확인 필요 · 법정 상한은 국토계획법 시행령 제84조·제85조';
+    }
+    if (b.type === 'unverified') {
+      return '<b>' + esc(r.ordName) + '</b> — 「' + esc(z.name) + '」 조항 확인 필요 · 법정 상한 기본 적용 · ' + esc(r.checked) + ' 확인 · <a href="' + r.url + '" target="_blank" rel="noopener noreferrer">원문 ↗</a>';
+    }
+    return '<b>근거</b> ' + esc(r.ordName) + ' ' + esc(r.bcrArticle) + '·' + esc(r.farArticle) + ' (' + esc(r.effective) + ' · ' + esc(r.checked) + ' 확인) · <a href="' + r.url + '" target="_blank" rel="noopener noreferrer">원문 ↗</a>';
+  }
+
+  function updateOrdCompare() {
+    var wrap = $('ordCompare');
+    if (!wrap) return;
+    var z = ZONE_MAP[state.zone], b = currentBasis();
+    var html = '';
+    if (b.type === 'legal') {
+      html += '<div class="ob-caption">법정 상한(국토계획법 시행령 제84조·제85조) 적용 중 — 지자체를 고르면 조례와 자동 비교합니다</div>';
+      html += ordBadge('bcr', '건폐율', z.bcr, z.bcr, '제84조', b.r, true, false);
+      html += ordBadge('far', '용적률', z.farMax, z.farMax, '제85조', b.r, true, false);
+    } else if (b.type === 'custom') {
+      html += '<div class="ob-caption">법정 상한(국토계획법 시행령 제84조·제85조) vs 직접 입력 조례값</div>';
+      html += ordBadge('bcr', '건폐율', z.bcr, state.ordBcr, '제84조', b.r, false, false);
+      html += ordBadge('far', '용적률', z.farMax, state.ordFar, '제85조', b.r, false, false);
+    } else if (b.type === 'unverified') {
+      html += '<div class="ob-caption">법정 상한(국토계획법 시행령 제84조·제85조) vs ' + esc(b.r.name) + ' 조례</div>';
+      html += ordBadge('bcr', '건폐율', z.bcr, z.bcr, '제84조', b.r, false, true);
+      html += ordBadge('far', '용적률', z.farMax, z.farMax, '제85조', b.r, false, true);
+    } else {
+      html += '<div class="ob-caption">법정 상한(국토계획법 시행령 제84조·제85조) vs ' + esc(b.r.name) + ' 조례 (' + esc(b.r.ordName) + ' ' + esc(b.r.bcrArticle) + '·' + esc(b.r.farArticle) + ')</div>';
+      html += ordBadge('bcr', '건폐율', z.bcr, b.bcr, '제84조', b.r, true, true);
+      html += ordBadge('far', '용적률', z.farMax, b.far, '제85조', b.r, true, true);
+    }
+    wrap.innerHTML = html;
+    var box = $('ordBasis');
+    if (box) box.innerHTML = basisBoxHtml(b);
+    var mini = $('ordBasisMini');
+    if (mini) {
+      mini.className = 'basis-mini' + (b.type === 'unverified' ? ' unverified' : (b.type === 'legal' ? ' legal' : ''));
+      mini.innerHTML = basisMiniHtml(b);
+    }
+  }
+
+  function buildRegionSelect() {
+    var sel = $('regionSelect');
+    if (!sel) return;
+    var html = '<option value="legal">국토계획법 법정 상한 기본 — 조례 미지정 (영 제84·85조)</option>';
+    html += '<optgroup label="검증된 지자체 도시계획조례 (9곳 · 2026-12-20 확인)">';
+    REGIONS.forEach(function (r) {
+      if (r.kind !== 'ord') return;
+      html += '<option value="' + r.id + '">' + esc(r.name) + ' — ' + esc(r.ordName) + ' (' + esc(r.effective) + ')</option>';
+    });
+    html += '</optgroup>';
+    html += '<option value="custom">✏️ 직접 조례 입력 — 건폐율·용적률 수동 입력</option>';
+    sel.innerHTML = html;
+  }
+
+  function updateRegionUI() {
+    var r = regionOf(state.region);
+    var sel = $('regionSelect');
+    if (sel && sel.value !== state.region) sel.value = state.region;
+    var badge = $('regionBadge');
+    if (badge) badge.textContent = r.kind === 'legal' ? '법정 상한' : (r.kind === 'custom' ? '직접 입력' : r.short + ' 조례 적용');
+    var note = $('regionNote');
+    if (note) {
+      if (r.kind === 'legal') note.innerHTML = '법정 상한은 <b>국토의 계획 및 이용에 관한 법률 시행령 제84조(건폐율)·제85조(용적률)</b>입니다. 시·도/시·군·구를 고르면 공개 확인된 도시계획조례 값과 조항 근거가 자동 적용됩니다.';
+      else if (r.kind === 'custom') note.innerHTML = '조례 건폐율·용적률을 직접 입력하는 모드입니다. 직접 입력한 값의 근거는 해당 시·군·구 도시계획조례 원문에서 확인하세요.';
+      else note.innerHTML = '<b>' + esc(r.ordName) + '</b> ' + esc(r.bcrArticle) + '·' + esc(r.farArticle) + ' · ' + esc(r.effective) + ' · ' + esc(r.checked) + ' 확인. ' + esc(r.note || '');
+    }
+    var jb = $('jibun');
+    if (jb && jb.value !== (state.jibun || '')) jb.value = state.jibun || '';
+    updateOrdCompare();
+  }
+
+  function markCustomOrd() {
+    if (state.region !== 'custom') state.region = 'custom';
+  }
+
+  function copyJibun() {
+    var txt = (state.jibun || '').trim();
+    if (!txt) {
+      toast('먼저 지번·주소를 입력해 주세요.');
+      var inp = $('jibun'); if (inp) inp.focus();
+      return;
+    }
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    try { ta.focus(); ta.select(); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) { toast('지번을 복사했습니다. 토지이음에서 붙여넣어 검색하세요.'); return; }
+    var fb = $('jibunCopyFallback');
+    if (!fb) {
+      fb = document.createElement('textarea');
+      fb.id = 'jibunCopyFallback';
+      fb.style.width = '100%'; fb.style.minHeight = '54px'; fb.style.marginTop = '6px';
+      fb.style.border = '1px solid var(--line2)'; fb.style.borderRadius = '9px'; fb.style.padding = '8px 10px';
+      fb.style.fontSize = '12px'; fb.style.lineHeight = '1.5';
+      var anchor = $('btnCopyJibun');
+      anchor.parentNode.parentNode.insertBefore(fb, anchor.parentNode.nextSibling);
+    }
+    fb.value = txt; fb.style.display = 'block'; fb.focus(); fb.select();
+    toast('복사가 제한되어 지번 텍스트 상자를 열었습니다. 선택된 내용을 복사해 주세요.');
+  }
+
   /* ---------- 텍스트 요약 ---------- */
   function buildSummaryText(M) {
     var st = state, L = [];
-    L.push('【필지스튜디오3D 가설계 요약】');
+    L.push('【필지가설계3D 가설계 요약】');
     L.push('· 건축 스타일: ' + M.style.name + ' (' + M.style.tag + ')');
     L.push('· 용도지역: ' + M.zone.name + ' — 법정 상한 건폐율 ' + M.zone.bcr + '% / 용적률 ' + M.zone.farMin + '~' + M.zone.farMax + '%');
+    L.push('· 지역·지번: ' + ((st.jibun || '').trim() || '미입력') + ' · ' + regionLabel(st));
+    L.push('· 조례 근거: ' + plainBasis(st));
     L.push('· 적용 조례값: 건폐율 ' + st.ordBcr + '% / 용적률 ' + st.ordFar + '%');
     L.push('· 대지: ' + Math.round(M.A) + '㎡ (' + one(M.A / PY) + '평), ' + one(M.W) + 'm × ' + one(M.D) + 'm, 도로 접면 ' + st.roadW + 'm');
     L.push('· 계획: 지상 ' + M.builtFloors + '층, 층고 ' + st.floorH + 'm, 최고 높이 ' + one(M.height) + 'm');
@@ -1594,20 +2112,27 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       }
     }
 
-    /* 내보내기 워터마크 */
+    /* 내보내기 워터마크 (v2.0: 지역 조례·지번 반영) */
     if (opts.export) {
-      var bandH = Math.max(46, h * 0.06);
+      var jibunTxt = String(st.jibun || '').trim();
+      var regTxt = regionLabel(st);
+      var bandH = Math.max(jibunTxt ? 78 : 46, h * (jibunTxt ? 0.085 : 0.06));
       var gb = ctx.createLinearGradient(0, h - bandH, 0, h);
-      gb.addColorStop(0, 'rgba(15,35,61,0)'); gb.addColorStop(1, 'rgba(15,35,61,0.62)');
+      gb.addColorStop(0, 'rgba(15,35,61,0)'); gb.addColorStop(1, 'rgba(15,35,61,0.68)');
       ctx.fillStyle = gb; ctx.fillRect(0, h - bandH, w, bandH);
       ctx.fillStyle = '#FFFFFF';
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = 'left';
       ctx.font = '700 ' + Math.round(h * 0.026) + 'px system-ui,sans-serif';
-      ctx.fillText('필지스튜디오3D · 가설계 참고용', w * 0.025, h - h * 0.018);
+      ctx.fillText('필지가설계3D · 가설계 참고용', w * 0.025, h - h * 0.018);
       ctx.textAlign = 'right';
       ctx.font = '600 ' + Math.round(h * 0.022) + 'px system-ui,sans-serif';
-      ctx.fillText(STYLES[st.style].name + ' · ' + ZONE_MAP[st.zone].name + ' · ' + dateKo(), w * 0.975, h - h * 0.018);
+      ctx.fillText(STYLES[st.style].name + ' · ' + ZONE_MAP[st.zone].name + ' · ' + regTxt + ' · ' + dateKo(), w * 0.975, h - h * 0.018);
+      if (jibunTxt) {
+        ctx.textAlign = 'left';
+        ctx.font = '700 ' + Math.round(h * 0.020) + 'px system-ui,sans-serif';
+        ctx.fillText('지번: ' + jibunTxt, w * 0.025, h - h * 0.052);
+      }
     }
   }
 
@@ -1678,6 +2203,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     $('sunTime').value = state.time;
     $('sunOut').textContent = hhmm(state.time);
     $('costPerPyeong').value = state.costRate;
+    updateRegionUI();
   }
 
   function hhmm(t) {
@@ -1710,6 +2236,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     $('warnList').innerHTML = M.warns.map(function (w) { return '<div class="warn-item ' + w.level + '">' + esc(w.text) + '</div>'; }).join('');
 
     $('fZone').textContent = M.zone.name;
+    $('fJibun').textContent = ((st.jibun || '').trim() || '미입력') + ' · ' + regionLabel(st);
+    var _r = regionOf(st.region);
+    $('fRegion').textContent = _r.kind === 'ord' ? (_r.short + ' 조례 ' + _r.bcrArticle + '·' + _r.farArticle) : (_r.kind === 'custom' ? '직접 입력 (조항 확인 필요)' : '국토계획법 시행령 제84·85조');
     $('fLegal').textContent = '건폐 ' + M.zone.bcr + '% · 용적 ' + M.zone.farMin + '~' + M.zone.farMax + '%';
     $('fOrd').textContent = '건폐 ' + st.ordBcr + '% · 용적 ' + st.ordFar + '%';
     $('fDims').textContent = one(M.W) + 'm × ' + one(M.D) + 'm';
@@ -1737,7 +2266,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     if (!ZONE_MAP[id]) return;
     var z = ZONE_MAP[id];
     state.zone = id;
-    state.ordBcr = z.bcr; state.ordFar = z.farMax;
+    if (state.region === 'custom') {
+      state.ordBcr = clamp(state.ordBcr, 5, z.bcr);
+      state.ordFar = clamp(state.ordFar, z.farMin, z.farMax);
+    } else {
+      applyRegionOrdinance();
+    }
     state.planBcr = clamp(Math.min(state.planBcr, z.bcr), 10, z.bcr);
     syncControls(); refresh();
   }
@@ -1792,9 +2326,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       }
       card.classList.remove('empty');
       var M2 = computeMetrics(sn.state);
+      var jbTxt = String(sn.state.jibun || '').trim();
       body.innerHTML =
         '<h3>' + esc(sn.name) + '</h3>' +
         '<div class="scn-sub">' + esc(sn.when) + ' 저장</div>' +
+        '<div class="scn-jibun">' + (jbTxt ? '📍 ' + esc(jbTxt) + ' · ' : '') + esc(regionLabel(sn.state)) + '</div>' +
         '<div class="scn-metrics">' +
         '<div><span>연면적</span><b>' + num(M2.gfa) + '㎡</b></div>' +
         '<div><span>건폐율</span><b>' + one(M2.bcrActual) + '%</b></div>' +
@@ -1844,18 +2380,24 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   function exportPng() {
     var cv = snapshotCanvas(1600, 1000, false);
     cv.toBlob(function (blob) {
-      if (blob) { downloadBlob(blob, '필지스튜디오3D_조감도_' + dateStamp() + '.png'); toast('3D 조감도 PNG(1600×1000)를 저장했습니다.'); }
+      if (blob) { downloadBlob(blob, '필지가설계3D_조감도_' + dateStamp() + '.png'); toast('3D 조감도 PNG(1600×1000)를 저장했습니다.'); }
       else toast('이미지 생성에 실패했습니다. 다시 시도해 주세요.');
     }, 'image/png');
   }
 
   function buildReportHtml(M, img) {
     var st = state;
+    var basis = currentBasis(st);
+    var basisRow = esc(plainBasis(st));
+    var basisUrl = basis.type === 'ord' || basis.type === 'unverified' ? basis.r.url : (basis.type === 'legal' ? LEGAL_SOURCE.url : '');
+    if (basisUrl) basisRow = basisRow.replace(esc(basisUrl), '<a href="' + basisUrl + '" target="_blank" rel="noopener noreferrer">' + esc(basisUrl) + '</a>');
     var rows = [
       ['건축 스타일', M.style.name + ' (' + M.style.tag + ')'],
       ['용도지역', M.zone.name],
+      ['지역·지번', ((st.jibun || '').trim() || '미입력') + ' · ' + regionLabel(st)],
       ['법정 상한 (시행령 제84·85조)', '건폐율 ' + M.zone.bcr + '% · 용적률 ' + M.zone.farMin + '~' + M.zone.farMax + '%'],
       ['적용 조례값 (입력)', '건폐율 ' + st.ordBcr + '% · 용적률 ' + st.ordFar + '%'],
+      ['조례 근거 (조례명·조항·확인일·원문)', null],
       ['대지면적', num(M.A) + '㎡ (' + one(M.A / PY) + '평)'],
       ['대지 가로 × 세로', one(M.W) + 'm × ' + one(M.D) + 'm'],
       ['도로 접면 폭', st.roadW + 'm'],
@@ -1870,10 +2412,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       ['정북 일조권 사선', M.sunLawActive ? '적용 (건축법 제61조, 2026.11.12 시행)' : '미적용'],
       ['작성일', dateKo()]
     ];
-    var trs = rows.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    var trs = rows.map(function (r) {
+      if (r[1] === null) return '<tr><th>' + esc(r[0]) + '</th><td class="src">' + basisRow + '</td></tr>';
+      return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
+    }).join('');
     var warns = M.warns.length ? '<h2>확인 사항</h2><ul class="warns">' + M.warns.map(function (w) { return '<li class="' + w.level + '">' + esc(w.text) + '</li>'; }).join('') + '</ul>' : '';
     return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>필지스튜디오3D 가설계 요약 리포트</title><style>' +
+      '<title>필지가설계3D 가설계 요약 리포트</title><style>' +
       '@page{size:A4;margin:14mm}' +
       '*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#17212E;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:11pt;line-height:1.55}' +
       '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:14mm 13mm 12mm;box-shadow:0 10px 40px -20px rgba(15,35,61,.3)}' +
@@ -1882,16 +2427,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       '.top .sub{font-size:8.5pt;color:#5F6B7A;letter-spacing:.06em}' +
       '.hero{width:100%;height:auto;border-radius:8px;border:1px solid #E4E0D6;display:block;margin-bottom:12px}' +
       'h2{font-size:11pt;color:#0F233D;margin:14px 0 6px;padding-left:8px;border-left:4px solid #B8934A;letter-spacing:-.01em}' +
-      'table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #E4E0D6;padding:5px 8px;text-align:left;vertical-align:top}th{width:34%;background:#F8F7F4;color:#5F6B7A;font-weight:700}' +
+      'table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #E4E0D6;padding:5px 8px;text-align:left;vertical-align:top}th{width:34%;background:#F8F7F4;color:#5F6B7A;font-weight:700}td.src{font-size:8.4pt;line-height:1.55;word-break:break-all}td.src a{color:#1C3A5C;font-weight:700}' +
       '.warns{margin:0;padding-left:16px;font-size:9.5pt}.warns li{margin-bottom:3px}.warns li.over{color:#8A2F1F}.warns li.warn{color:#7A520F}.warns li.info{color:#1C3A5C}' +
       '.notice{margin-top:14px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}' +
       '.foot{margin-top:12px;padding-top:8px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}' +
       '@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}' +
       '</style></head><body><div class="sheet">' +
-      '<div class="top"><div><h1>필지스튜디오<span>3D</span> 가설계 요약 리포트</h1><div class="sub">PILJI STUDIO 3D · 고객 상담용 요약</div></div><div class="sub">' + esc(dateKo()) + '</div></div>' +
+      '<div class="top"><div><h1>필지가설계<span>3D</span> 가설계 요약 리포트</h1><div class="sub">PILJI STUDIO 3D · 고객 상담용 요약</div></div><div class="sub">' + esc(dateKo()) + (((st.jibun || '').trim()) ? ' · ' + esc(st.jibun.trim()) : '') + '</div></div>' +
       (img ? '<img class="hero" src="' + img + '" alt="3D 가설계 조감도">' : '') +
       '<h2>건축 개요</h2><table>' + trs + '</table>' + warns +
-      '<div class="notice"><b>가설계 참고 도구 안내 —</b> 본 리포트는 상담·기획·규모 검토용 3D 가설계 참고 자료이며, 실제 건축 인허가·시공용 도면(구조·설비·정밀 일조권·지구단위계획·지자체 세부 조례)은 반드시 건축사사무소 검토 및 건축사 날인이 필요합니다. 적용 법규·조례·토지 정보는 국가법령정보센터와 토지이음(eum.go.kr)에서 다시 확인하세요.</div>' +
+      '<div class="notice"><b>가설계 참고 도구 안내 —</b> 본 리포트는 상담·기획·규모 검토용 3D 가설계 참고 자료이며, 실제 건축 인허가·시공용 도면(구조·설비·정밀 일조권·지구단위계획·지자체 세부 조례)은 반드시 건축사사무소 검토 및 건축사 날인이 필요합니다. 위 지자체 조례값은 2026-12-20 확인한 공개 조례의 기본 상한 참고값이며, 지구단위계획·특례·개별 단서에 따라 달라질 수 있습니다. 적용 법규·조례·토지 정보는 위 원문 링크(국가법령정보센터)와 토지이음(eum.go.kr)에서 다시 확인하세요.</div>' +
       '<div class="foot"><span>법령 기준: 국토계획법 시행령 제84·85조, 건축법 제61조(2026.11.12 시행) · 1평 = 3.305785㎡</span><span>인쇄: 브라우저 Ctrl+P → 용지 A4</span></div>' +
       '</div></body></html>';
   }
@@ -1902,7 +2447,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     var img = '';
     try { img = cv.toDataURL('image/jpeg', 0.84); } catch (e) { img = ''; }
     var html = buildReportHtml(M, img);
-    downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), '필지스튜디오3D_가설계요약_' + dateStamp() + '.html');
+    downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), '필지가설계3D_가설계요약_' + dateStamp() + '.html');
     toast('A4 가설계 요약 리포트(.html)를 저장했습니다.');
   }
 
@@ -1952,11 +2497,28 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
   /* ---------- 이벤트 바인딩 ---------- */
   function bindEvents() {
+    /* v2.0 지역·지번·지자체 조례 */
+    $('regionSelect').addEventListener('change', function () {
+      state.region = this.value;
+      if (state.region !== 'custom') applyRegionOrdinance();
+      syncControls(); refresh();
+      var r = regionOf(state.region);
+      if (r.kind === 'ord') toast(r.ordName + ' 값과 조항 근거를 적용했습니다.');
+      else if (r.kind === 'custom') toast('직접 조례 입력 모드입니다. 건폐율·용적률을 수정하세요.');
+      else toast('국토계획법 법정 상한 기본값으로 되돌렸습니다.');
+    });
+    $('jibun').addEventListener('input', function () {
+      state.jibun = this.value.slice(0, 80);
+      persist();
+      if (Mcur) updateUI(Mcur);
+    });
+    $('btnCopyJibun').addEventListener('click', copyJibun);
+
     $('zoneSelect').addEventListener('change', function () { setZone(this.value); });
-    $('ordBcrR').addEventListener('input', function () { state.ordBcr = clamp(parseInt(this.value, 10) || 1, 5, ZONE_MAP[state.zone].bcr); syncControls(); refresh(); });
-    $('ordFarR').addEventListener('input', function () { state.ordFar = clamp(parseInt(this.value, 10) || 50, ZONE_MAP[state.zone].farMin, ZONE_MAP[state.zone].farMax); syncControls(); refresh(); });
-    $('ordBcr').addEventListener('change', function () { state.ordBcr = clamp(Math.round(+this.value) || 1, 5, ZONE_MAP[state.zone].bcr); syncControls(); refresh(); });
-    $('ordFar').addEventListener('change', function () { state.ordFar = clamp(Math.round(+this.value) || 50, ZONE_MAP[state.zone].farMin, ZONE_MAP[state.zone].farMax); syncControls(); refresh(); });
+    $('ordBcrR').addEventListener('input', function () { markCustomOrd(); state.ordBcr = clamp(parseInt(this.value, 10) || 1, 5, ZONE_MAP[state.zone].bcr); syncControls(); refresh(); });
+    $('ordFarR').addEventListener('input', function () { markCustomOrd(); state.ordFar = clamp(parseInt(this.value, 10) || 50, ZONE_MAP[state.zone].farMin, ZONE_MAP[state.zone].farMax); syncControls(); refresh(); });
+    $('ordBcr').addEventListener('change', function () { markCustomOrd(); state.ordBcr = clamp(Math.round(+this.value) || 1, 5, ZONE_MAP[state.zone].bcr); syncControls(); refresh(); });
+    $('ordFar').addEventListener('change', function () { markCustomOrd(); state.ordFar = clamp(Math.round(+this.value) || 50, ZONE_MAP[state.zone].farMin, ZONE_MAP[state.zone].farMax); syncControls(); refresh(); });
 
     $('areaM2').addEventListener('change', function () { state.area = clamp(Math.round(+this.value) || 400, 60, 50000); syncControls(); refresh(); });
     $('areaPyeong').addEventListener('change', function () { var p = +this.value; if (isFinite(p) && p > 0) state.area = clamp(Math.round(p * PY), 60, 50000); syncControls(); refresh(); });
@@ -2022,6 +2584,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
         if (snaps[slot]) {
           state = clone(snaps[slot].state);
           if (!state.cam) state.cam = { yaw: VIEWS.sw.yaw, pitch: VIEWS.sw.pitch, zoom: VIEWS.sw.zoom };
+          if (!REGION_MAP[state.region]) state.region = 'legal';
+          if (typeof state.jibun !== 'string') state.jibun = '';
           syncControls(); refresh(); renderScenarios();
           toast('시나리오 ' + slot + '을(를) 불러왔습니다.');
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2119,6 +2683,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   /* ---------- 시작 ---------- */
   function init() {
     restore();
+    buildRegionSelect();
     buildZoneSelect();
     buildStyleGrid();
     buildZoneLawGrid();
@@ -2141,7 +2706,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     metrics: function () { return Mcur; },
     view: function () { return makeView(state.cam, computeMetrics(state), 800, 600); },
     compute: computeMetrics,
-    buildScene: buildScene
+    buildScene: buildScene,
+    regions: REGIONS,
+    basis: function () { return currentBasis(); },
+    summary: function () { return buildSummaryText(computeMetrics(state)); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -1,7 +1,7 @@
-/* 필지스튜디오3D (Pilji Studio 3D) — 오프라인 셸 캐시 서비스워커 */
+/* 필지가설계3D (Pilji Studio 3D) — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'piljistudio3d-shell-v1';
+var CACHE_NAME = 'piljistudio3d-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',
