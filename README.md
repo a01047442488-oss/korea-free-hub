@@ -1,11 +1,11 @@
 # 다모아0원 무료 플랫폼 · 대한민국 생활 무료 앱 통합 포털 (무료 독립 웹 앱 모음)
 
-수수료 0원·광고비 0원을 목표로 만든 **단독 실행형(standalone) 한국어 웹 앱** 모음입니다. 현재 **1~17위 라이브 플랫폼 17개 + 패밀리 도구 2종(아이템나침반·키워드세공) = 총 19개**가 연결되어 있습니다.
+수수료 0원·광고비 0원을 목표로 만든 **단독 실행형(standalone) 한국어 웹 앱** 모음입니다. 현재 **1~17위 라이브 플랫폼 17개 + 패밀리 도구 3종(아이템나침반·키워드세공·앱부티크) = 총 20개**가 연결되어 있습니다.
 모든 앱은 외부 CDN·외부 스크립트·외부 이미지 요청 없이 **하나의 HTML 파일**로 동작하며, 설치 없이 브라우저에서 바로 열 수 있습니다. 통합 포털은 **설치형 PWA(Progressive Web App)** 로도 동작해 핸드폰 홈 화면에 앱처럼 설치할 수 있습니다.
 
-- 통합 포털(메인): **`korea-free-hub/index.html`** — 「다모아0원 무료 플랫폼 · 대한민국 생활 무료 앱 통합 포털」 (1~17위 + 패밀리 도구 2종)
+- 통합 포털(메인): **`korea-free-hub/index.html`** — 「다모아0원 무료 플랫폼 · 대한민국 생활 무료 앱 통합 포털」 (1~17위 + 패밀리 도구 3종)
 - GitHub Pages 루트 `index.html`도 같은 **다모아0원** 통합 포털 전체 화면을 바로 보여 줍니다 (리디렉트 없음 · 링크만 `./<app>/index.html`로 조정). `web-apps/index.html`에도 동일한 루트 버전을 두었습니다.
-- 시작 방법: `web-apps/korea-free-hub/index.html`을 브라우저로 열면 **통합 검색 + 카테고리 필터**(전체 19 · 동네·여행 5 · 생활·절약 6 · 일자리·지원 2 · 금융·건강 2 · 행사·직거래 2 · 패밀리 도구 2)로 1~17위 앱과 패밀리 도구 2종을 찾아 상대 경로로 이동합니다.
+- 시작 방법: `web-apps/korea-free-hub/index.html`을 브라우저로 열면 **통합 검색 + 카테고리 필터**(전체 20 · 동네·여행 5 · 생활·절약 6 · 일자리·지원 2 · 금융·건강 2 · 행사·직거래 2 · 패밀리 도구 3)로 1~17위 앱과 패밀리 도구 3종을 찾아 상대 경로로 이동합니다.
 - PWA: `manifest.webmanifest` · `sw.js` · `icons/`(icon-192, icon-512, icon-maskable-512, apple-touch-icon, favicon)가 루트와 `korea-free-hub/` 폴더에 동기화되어 있습니다.
 
 ---
@@ -20,7 +20,7 @@ web-apps/
 ├── icons/
 │   ├── icon-192.png · icon-512.png · icon-maskable-512.png · apple-touch-icon.png · favicon-32.png · favicon.ico
 ├── korea-free-hub/
-│   ├── index.html          # 다모아0원 무료 플랫폼 (검색·카테고리 필터 · 1~17위 라이브 + 패밀리 도구 2종 · 4단계 확산 로드맵 · 18~20위 · DB 설계 · PWA 설치 UX)
+│   ├── index.html          # 다모아0원 무료 플랫폼 (검색·카테고리 필터 · 1~17위 라이브 + 패밀리 도구 3종 · 4단계 확산 로드맵 · 18~20위 · DB 설계 · PWA 설치 UX)
 │   ├── manifest.webmanifest · sw.js · icons/   # 허브 폴더에서도 PWA 동작하도록 동기화된 사본
 ├── dongnaenanoom/
 │   └── index.html          # 1위 · 이웃마루 — 포항·경주 특화 무료 직거래·동네생활
@@ -63,9 +63,12 @@ web-apps/
 │   ├── css/style.css · js/app.js · data/keywords.json · data/keywords.js
 ├── keyword-segong/
 │   └── index.html          # 패밀리 도구 · 키워드세공 — 네이버·구글 가성비 키워드·해시태그 발굴 (초기 무료 오픈 · 참고 추정치)
+├── app-boutique/
+│   ├── index.html          # 패밀리 도구 · 앱부티크 (App Boutique) — 웹으로 열고, 손안에 설치하는 프리미엄 웹앱 부티크 (1단계 오픈 · PWA 설치 지원 · 결제 기능은 2단계 예정)
+│   ├── manifest.webmanifest · sw.js · icons/   # 앱부티크 자체 PWA (캐시 app-boutique-shell-v1 · scope ./)
 ├── paldo-misik/
 │   └── index.html          # (기존 파일 · 건드리지 않음)
-├── db-schema.json          # 19개 플랫폼(앱 17종 + 패밀리 도구 2종) localStorage 키 · Google Sheets/Drive 매핑 스키마 문서 (schemaVersion 3.0.0 · appCount 19 · pwa 정보)
+├── db-schema.json          # 20개 플랫폼(앱 17종 + 패밀리 도구 3종) localStorage 키 · Google Sheets/Drive 매핑 스키마 문서 (schemaVersion 3.0.0 · appCount 20 · pwa 정보)
 └── README.md               # 이 문서
 ```
 
@@ -96,6 +99,7 @@ web-apps/
 | 17위 | **인스타→지도·음력 변환** · 인스타→카카오맵·음력 생신 양력 변환 | `lifetools/` | 라이브 · 신규 · 검색 수요 4.3만명+ | **Tab A**: 인스타·메모 목록 붙여넣기 → 번호·기호·해시태그 정리·중복 제거 → **카카오맵·네이버지도 검색 링크** 자동 생성, 포항·경주 샘플 10곳, 저장(`lt_place_`)·방문 완료 체크(`lt_visit_`)·삭제. **Tab B**: **음력→양력 변환**(1900~2049년 한국천문연구원 음양력 기반 내장 표, 윤달 지원, 2026~2030년 변환표, 범위 밖은 추측 없이 안내), 태어난 해 양력 생일, 다음 생신 D-Day, 가족 생신 저장(`lt_lunar_`), **`.ics` 캘린더 파일 내려받기**, 미식한바퀴·초대톡 교차 링크 |
 | 패밀리 도구 | **아이템나침반** · 검색·트렌드 기반 사업 아이템·키워드 발굴 | `item-compass/` | 라이브 · NEW · 첫 1개월·유입 100명 무료 오픈 (프로 월 3,900원 / 연 월 2,900원 예정 · 결제 기능 없음) | 키워드 검색 → **기회점수**(√(수요×(100−경쟁)) 참고 점수)와 판정(60점 이상 지금 들어가도 되는 키워드 / 45~59 틈새 공략 / 45 미만 피해야 할 키워드), 내장 키워드 166개·10개 카테고리 필터·정렬(`data/keywords.json`·`data/keywords.js`), 북마크(`itemcompass.v1.bookmarks`·무료 10개 제한), 4단계 실행 로드맵(`itemcompass.v1.roadmaps`), 키워드 알림 미리보기(`itemcompass.v1.alerts`), 단어 구조 기반 수요·경쟁 지표는 참고용 예시 데이터 |
 | 패밀리 도구 | **키워드세공** · 네이버·구글 가성비 키워드·해시태그 발굴 | `keyword-segong/` | 라이브 · NEW · 초기 무료 오픈 (참고 추정치) | 대표 키워드 하나로 지역·상황·의도·계절을 쪼갠 **변형 키워드 30~50개 이상**, 네이버 블로그·스마트스토어·인스타그램 **해시태그**, 구글·유튜브 **롱테일 제목 아이디어** 조합, 보관함 저장(`keywordSegong.v1`의 `saved`·`sets`)과 UTF-8 BOM CSV 내려받기. 구체성·틈새도 점수와 예상 광고 경쟁 완화 수준은 단어 구조 기반 참고 추정치 |
+| 패밀리 도구 | **앱부티크 (App Boutique)** · 웹으로 열고, 손안에 설치하는 프리미엄 웹앱 부티크 | `app-boutique/` | 1단계 오픈 · PWA 설치 지원 (결제 기능은 2단계 예정 · 예시 데이터) | 라이브 웹앱 7종 + 예시 입점작 5종 = **큐레이션 12종**(카테고리·PWA 준비도·정렬), 상세 모달(라이브 앱 열기 링크), 입점 등록 센터(`appboutique.v1.submissions`, 로컬 저장·CSV/JSON 내보내기), PWA 준비도 6항목 체크, 수수료 계산기, 찜(`appboutique.v1.wishlist`), 자체 PWA(manifest·`sw.js` 캐시 `app-boutique-shell-v1`·icons)와 📲 앱 설치 안내 |
 
 ### 2위·3위 파일에 대한 기록 (중요)
 
@@ -144,6 +148,15 @@ web-apps/
 - 수요·경쟁·가성비 지표와 기회점수·예상 광고 경쟁 완화 수준은 모두 **참고용 예시·추정치**이며 실제 네이버·구글 검색량·CPC·상품수를 실시간 조회한 값이 아닙니다. 요금제(첫 1개월·유입 100명 무료 오픈, 프로 월 3,900원 / 연 월 2,900원 예정)는 안내용이며 결제 기능이 없습니다.
 - 허브 `DB_PREFIX`/`DB_LABEL`에 `item-compass`(`itemcompass.v1.`)·`keyword-segong`(`keywordSegong.v1`)를 추가해 JSON 백업에 함께 포함되고, `sitemap.xml`·`llms.txt`·`db-schema.json`도 총 19개 기준으로 갱신했습니다.
 
+### 앱부티크 (App Boutique) 3번째 패밀리 도구 기록 (2026-12-20 GitHub Pages 배포)
+
+- **앱부티크**(`app-boutique/`)를 세 번째 패밀리 도구로 허브 `#appsGrid`에 추가했습니다. 기존 1~17위 순위와 패밀리 도구 2종(아이템나침반·키워드세공)은 그대로 두고, 카테고리 탭은 `패밀리 도구 3`으로 표시됩니다.
+- 구성 파일은 `app-boutique/index.html`·`manifest.webmanifest`·`sw.js`·`icons/icon-192.png`·`icons/icon-512.png`·`icons/apple-touch-icon.png` 6개이며, 미리보기의 `shots/`·`preview.pdf`·`DEPLOY_CHANGES.md`는 배포에서 제외했습니다.
+- 단일 HTML(인라인 CSS·JS·SVG), 외부 요청 없음, `alert/confirm/prompt`·`navigator.clipboard` 0건. 저장은 브라우저 `localStorage`의 `appboutique.v1.submissions`(입점 등록 시안)·`appboutique.v1.wishlist`(찜한 웹앱 id)에만 합니다.
+- 1단계 오픈: 큐레이션 12종(라이브 웹앱 7종 + 예시 입점작 5종), 입점 등록, PWA 준비도 체크, 수수료 계산기를 제공하며 **결제 기능은 2단계 예정**입니다. 수수료·요금과 예시 입점작은 참고 예시입니다.
+- 자체 PWA: `manifest.webmanifest`(`id`·`start_url`·`scope` `./`, display standalone, theme_color `#0F2540`)와 `sw.js`(캐시 `app-boutique-shell-v1`, 동일 출처 GET만 처리)로 홈 화면 설치와 오프라인 셸 캐시를 지원합니다.
+- 허브 `DB_PREFIX`/`DB_LABEL`에 `app-boutique`(`appboutique.v1.`, `패밀리 도구·앱부티크`)를 추가해 JSON 백업에 포함되며, `sitemap.xml`·`llms.txt`·`db-schema.json`을 총 20개 기준으로 갱신했습니다.
+
 ### PWA(홈 화면에 앱 설치) 적용 기록
 
 - `web-apps/manifest.webmanifest`: `name` 다모아0원 무료 플랫폼, `short_name` 다모아0원, `start_url`·`scope` `./`, `display` standalone + `display_override` `["standalone","minimal-ui","browser"]`, `orientation` portrait, `theme_color` `#0B86BA`, `background_color` `#F4FAFD`, `lang` ko, 아이콘 192/512 + maskable 512.
@@ -176,7 +189,7 @@ python3 -m http.server 8080
 # 브라우저에서 http://localhost:8080/korea-free-hub/ 열기
 ```
 
-> `localStorage`는 출처(origin) 단위로 공유됩니다. `file://`로 열면 브라우저에 따라 파일별로 저장이 분리될 수 있고, 같은 사이트로 배포하면 허브의 "저장된 데이터 현황"과 "JSON 내보내기"가 19개 앱 데이터를 함께 집계합니다.
+> `localStorage`는 출처(origin) 단위로 공유됩니다. `file://`로 열면 브라우저에 따라 파일별로 저장이 분리될 수 있고, 같은 사이트로 배포하면 허브의 "저장된 데이터 현황"과 "JSON 내보내기"가 20개 앱 데이터를 함께 집계합니다.
 
 ---
 
@@ -248,7 +261,8 @@ Google Drive는 정적 웹사이트 호스팅 서비스가 아니므로, Drive�
 | 17위 인스타→지도·음력 변환 | `lt_place_<id>` · `lt_visit_<id>` · `lt_lunar_<id>` | JSON(장소: name·createdAt) / `"1"`(방문 완료) / JSON(가족 생신: name·month·day·leap·birthYear) |
 | 패밀리 도구 · 아이템나침반 | `itemcompass.v1.bookmarks` · `itemcompass.v1.roadmaps` · `itemcompass.v1.alerts` · `itemcompass.v1.usage` · `itemcompass.v1.adminVisits` · `itemcompass.v1.alertSignup` | JSON 배열(북마크 스냅샷) / JSON 객체(키워드별 로드맵 체크 배열) / JSON 배열(알림 예약 키) / JSON(날짜·조회수) / 숫자(로컬 테스트 카운터) / JSON(알림 신청 데모) |
 | 패밀리 도구 · 키워드세공 | `keywordSegong.v1` | JSON(`{saved: [...], sets: [...]}` — 별표 저장 키워드·태그 세트) |
-| 허브 | (내보내기 파일) `korea-free-hub-backup-YYYYMMDD.json` | 19개 앱 키-값 묶음 JSON |
+| 패밀리 도구 · 앱부티크 | `appboutique.v1.submissions` · `appboutique.v1.wishlist` | JSON 배열(입점 등록 시안: id·createdAt·name·tagline·category·url·priceType·price·pwa 6항목 / 찜한 웹앱 id 문자열 배열) |
+| 허브 | (내보내기 파일) `korea-free-hub-backup-YYYYMMDD.json` | 20개 앱 키-값 묶음 JSON |
 
 ### Google Drive / Google Sheets 동기화 설계 (미구현 · 설계만)
 
@@ -281,4 +295,5 @@ Google Drive는 정적 웹사이트 호스팅 서비스가 아니므로, Drive�
 - **인스타→지도·음력 변환**: 지도 검색 링크는 장소 이름을 카카오맵·네이버지도 검색 주소로 바꾼 것이며, 실제 위치·영업 정보는 각 지도 서비스에서 확인해야 합니다. 음력→양력 변환은 1900~2049년 음양력 표 기반 참고 결과이며 기념일·공식 일정은 한국천문연구원 등 공식 음양력 정보로 확인해야 합니다.
 - **아이템나침반**: 내장 키워드 166개와 수요·경쟁 지표·기회점수·추세는 모두 참고용 예시 데이터·계산 점수이며 실제 네이버 검색량·상품수·광고비를 실시간 조회한 값이 아닙니다. 요금제(무료 플랜 하루 조회 5회·북마크 10개 / 프로 월 3,900원·연 결제 시 월 2,900원 예정)는 출시 전 안내이고 현재 결제 기능이 없습니다.
 - **키워드세공**: 생성된 변형 키워드·해시태그·롱테일 제목과 구체성·틈새도 점수·예상 광고 경쟁 완화 수준은 단어 길이·지역·의도 구체성 기반 참고 추정치이며 실제 네이버·구글 CPC(클릭당 광고비)나 월간 검색량이 아닙니다. 초기 무료 오픈 기간이며 결제 기능이 없습니다.
+- **앱부티크 (App Boutique)**: 큐레이션 12종 중 예시 입점작 5종과 수수료율·PG 실비·요금은 참고 예시이며 실제 계약·결제가 아닙니다. 입점 등록 내용은 이 브라우저의 `localStorage`에만 저장되고 외부로 전송되지 않습니다. 1단계 오픈으로 **결제 기능은 2단계 예정**이며, 라이브 웹앱 7종 링크는 각 앱의 실제 배포 주소로 연결됩니다.
 - 어떤 앱도 정부·공공기관의 공식 서비스가 아니며, 수수료·광고비를 받지 않는 무료 정보 앱입니다.
