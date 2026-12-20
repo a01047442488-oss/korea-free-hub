@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단골메모리 AI — 단골 고객 기억 카드·상담 메모 정리 (무료)</title>
+<meta name="description" content="별명과 코드로 단골의 취향·주의사항·이전 문의·다음 약속을 기억 카드에 정리하고, 거친 상담 메모를 5칸으로 자동 정리하며, 상황별 응대 문구를 만들어 주는 무료 오프라인 PWA. 모든 기록은 이 브라우저에만 저장됩니다.">
+<meta name="theme-color" content="#14263F">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="단골메모리 AI">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="단골메모리">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   단골메모리 AI — Bright Luxury Editorial Theme
+   Warm Cream #FBF8F2 · White #FFFFFF · Navy #14263F
+   Espresso #3B2A21 · Sage #5E8C6A · Gold #C29A4B
+   ========================================================= */
+:root {
+  --cream: #FBF8F2;
+  --white: #FFFFFF;
+  --paper: #F6F0E6;
+  --navy: #14263F;
+  --navy-2: #223A5C;
+  --navy-soft: #E8EDF4;
+  --espresso: #3B2A21;
+  --espresso-2: #57433A;
+  --sage: #5E8C6A;
+  --sage-d: #3E6849;
+  --sage-soft: #EAF3EC;
+  --sage-line: #CDE0D1;
+  --gold: #C29A4B;
+  --gold-d: #8E6A26;
+  --gold-soft: #FBF3E2;
+  --gold-line: #EAD7AE;
+  --ink: #26201B;
+  --muted: #6F655B;
+  --line: #E8DFD1;
+  --line-2: #F1EAE0;
+  --rose: #AE453B;
+  --rose-soft: #FBEDEA;
+  --rose-line: #EFC9C4;
+  --gold-hl: #F7E7BF;
+  --shadow-sm: 0 1px 2px rgba(38, 32, 27, .05), 0 2px 6px rgba(38, 32, 27, .04);
+  --shadow-md: 0 10px 28px rgba(38, 32, 27, .08);
+  --shadow-lg: 0 22px 60px rgba(20, 38, 63, .18);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --hdr: 64px;
+  --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(900px 460px at 90% -140px, rgba(94, 140, 106, .13), transparent 62%),
+    radial-gradient(760px 420px at -90px -60px, rgba(194, 154, 75, .14), transparent 60%),
+    radial-gradient(700px 400px at 50% 105%, rgba(20, 38, 63, .05), transparent 65%);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+[hidden] { display: none !important; }
+button, input, textarea, select { font-family: inherit; }
+button { cursor: pointer; }
+img { max-width: 100%; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 200;
+  background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 0 0 12px 0; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { left: 0; }
+:focus-visible { outline: 2.5px solid var(--sage); outline-offset: 2px; border-radius: 8px; }
+
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  height: var(--hdr);
+  background: rgba(255, 255, 255, .93);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-in {
+  max-width: 1140px; height: 100%; margin: 0 auto; padding: 0 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.brand-mark { flex: none; width: 38px; height: 38px; display: grid; place-items: center; filter: drop-shadow(0 4px 10px rgba(20, 38, 63, .22)); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand-text strong { font-size: 16.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; white-space: nowrap; }
+.brand-text small { font-size: 10px; font-weight: 800; color: var(--gold-d); letter-spacing: .15em; text-transform: uppercase; white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.free-tag {
+  font-size: 11.5px; font-weight: 800; color: var(--sage-d); background: var(--sage-soft);
+  border: 1px solid var(--sage-line);
+  padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+}
+.install-btn {
+  background: var(--navy); color: #fff; border: none; border-radius: 999px;
+  padding: 8px 14px; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+  box-shadow: var(--shadow-sm); transition: background .15s, transform .15s;
+}
+.install-btn:hover { background: var(--navy-2); transform: translateY(-1px); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 46px 0 22px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 42px; align-items: center; }
+.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--gold-d); }
+.eyebrow-line { width: 26px; height: 2px; background: var(--gold); border-radius: 2px; flex: none; }
+.hero h1 {
+  margin: 0 0 16px; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.17;
+  letter-spacing: -.035em; font-weight: 800; color: var(--navy); word-break: keep-all;
+}
+.hero h1 em {
+  font-style: normal; color: var(--sage-d); white-space: nowrap;
+  background: linear-gradient(transparent 68%, rgba(194, 154, 75, .38) 68%);
+  padding: 0 3px;
+}
+.hero-lead { margin: 0 0 16px; max-width: 590px; font-size: 15.5px; line-height: 1.8; color: #53483F; }
+.hero-lead b { color: var(--navy); }
+.hero-points { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; font-size: 14px; color: #4A4038; }
+.hero-points li { display: flex; align-items: flex-start; gap: 9px; line-height: 1.6; }
+.pt-ico {
+  flex: none; width: 20px; height: 20px; margin-top: 1px; display: inline-grid; place-items: center;
+  background: var(--sage-soft); color: var(--sage-d); border-radius: 50%; font-size: 11px; font-weight: 900;
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.hero-art { display: grid; gap: 12px; min-width: 0; }
+.memo-card {
+  position: relative; background: var(--white); border: 1px solid var(--line);
+  border-radius: 24px; padding: 22px 22px 18px; box-shadow: var(--shadow-md);
+  transform: rotate(-1.2deg);
+}
+.memo-card::before {
+  content: ""; position: absolute; right: -8px; top: -8px; width: 72px; height: 72px;
+  background: radial-gradient(circle at 35% 35%, rgba(194, 154, 75, .35), transparent 70%); border-radius: 50%; pointer-events: none;
+}
+.memo-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.memo-no { font-size: 11.5px; font-weight: 900; letter-spacing: .06em; color: var(--gold-d); background: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px 9px; }
+.memo-tag { font-size: 11px; font-weight: 800; color: var(--sage-d); background: var(--sage-soft); border: 1px solid var(--sage-line); border-radius: 999px; padding: 3px 9px; }
+.memo-card h3 { margin: 0 0 10px; font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.memo-lines { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 7px; font-size: 13.5px; color: #4A4038; }
+.memo-lines li { display: flex; gap: 8px; align-items: baseline; }
+.memo-lines span { flex: none; width: 62px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.memo-tl { background: var(--paper); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: #57493F; }
+.memo-tl b { display: block; font-size: 11px; letter-spacing: .08em; color: var(--gold-d); margin-bottom: 3px; }
+.memo-tl p { margin: 2px 0; }
+.memo-tl time { font-weight: 800; color: var(--navy); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.memo-foot { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--gold-line); font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: center; }
+.hero-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hero-chip { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow-sm); }
+.hero-chip b { display: block; font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.hero-chip span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+/* ---------- Notice banner ---------- */
+.notice-wrap { margin-top: 10px; }
+.notice-banner {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: 18px; padding: 14px 16px;
+}
+.notice-ico { flex: none; width: 34px; height: 34px; display: grid; place-items: center; background: #fff; border-radius: 12px; border: 1px solid var(--gold-line); }
+.notice-banner strong { display: block; font-size: 13.5px; color: var(--espresso); margin-bottom: 2px; }
+.notice-banner p { margin: 0; font-size: 12.8px; line-height: 1.65; color: #5C4E3F; }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.stat-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; box-shadow: var(--shadow-sm); min-width: 0; }
+.stat-card strong { display: block; font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -.03em; line-height: 1.2; }
+.stat-card span { display: block; font-size: 12.5px; font-weight: 800; color: var(--sage-d); margin-top: 2px; }
+.stat-card small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+/* ---------- pgg : 온보딩 안내 카드 (#pgGuideBox) ---------- */
+.pgg-shell { max-width: 1140px; margin: 0 auto; padding: 18px 22px 0; box-sizing: border-box; }
+#pgGuideBox.pgg { box-sizing: border-box; width: 100%; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 14px 36px rgba(38, 32, 27, .08), 0 1px 2px rgba(38, 32, 27, .04); color: var(--navy); font-family: var(--font); font-size: 14px; line-height: 1.65; letter-spacing: -.01em; text-align: left; word-break: keep-all; overflow-wrap: anywhere; overflow: hidden; }
+#pgGuideBox.pgg *, #pgGuideBox.pgg *::before, #pgGuideBox.pgg *::after { box-sizing: border-box; }
+#pgGuideBox .pgg-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%); border-bottom: 1px solid var(--line-2); }
+#pgGuideBox.pgg-collapsed .pgg-top { border-bottom-color: transparent; }
+#pgGuideBox .pgg-top-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+#pgGuideBox .pgg-eyebrow { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-d); font-size: 11px; font-weight: 800; line-height: 1.3; letter-spacing: 0; white-space: nowrap; }
+#pgGuideBox .pgg-top-title { display: block; min-width: 0; font-size: 13.5px; font-weight: 800; line-height: 1.3; color: var(--navy); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pgGuideBox .pgg-toggle { flex: none; appearance: none; -webkit-appearance: none; margin: 0; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; color: var(--navy); font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; box-shadow: none; text-transform: none; transition: background-color .15s ease, border-color .15s ease; }
+#pgGuideBox .pgg-toggle:hover { background: var(--paper); border-color: #D6C7B2; }
+#pgGuideBox .pgg-toggle:focus-visible { outline: 3px solid rgba(94, 140, 106, .32); outline-offset: 2px; }
+#pgGuideBox .pgg-body { padding: 16px 16px 18px; }
+#pgGuideBox.pgg-collapsed .pgg-body { display: none !important; }
+#pgGuideBox .pgg-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.34fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
+#pgGuideBox .pgg-blk { min-width: 0; padding: 0 18px; margin: 0; }
+#pgGuideBox .pgg-blk:first-child { padding-left: 2px; }
+#pgGuideBox .pgg-blk:last-child { padding-right: 2px; }
+#pgGuideBox .pgg-blk + .pgg-blk { border-left: 1px solid var(--line-2); }
+#pgGuideBox .pgg-h { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 13px; font-weight: 900; line-height: 1.35; letter-spacing: -.01em; color: var(--navy); }
+#pgGuideBox .pgg-h-ico { font-size: 14px; line-height: 1; }
+#pgGuideBox .pgg-what { margin: 0; padding: 0; font-size: 13px; line-height: 1.72; color: #5B4F45; }
+#pgGuideBox .pgg-what b { color: var(--navy); font-weight: 800; }
+#pgGuideBox .pgg-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#pgGuideBox .pgg-steps li { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 0; font-size: 13px; line-height: 1.65; color: #5B4F45; }
+#pgGuideBox .pgg-num { flex: none; width: 22px; height: 22px; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--sage-soft); border: 1px solid var(--sage-line); color: var(--sage-d); font-size: 11.5px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+#pgGuideBox .pgg-step-txt { display: block; min-width: 0; flex: 1; }
+#pgGuideBox .pgg-steps b { color: var(--navy); font-weight: 800; }
+#pgGuideBox .pgg-who { margin: 0 0 9px; padding: 0; font-size: 13px; line-height: 1.68; color: #5B4F45; }
+#pgGuideBox .pgg-who b { color: var(--navy); font-weight: 800; }
+#pgGuideBox .pgg-tip { margin: 0; padding: 9px 11px; border-radius: 11px; background: var(--paper); border: 1px solid var(--line-2); font-size: 12.5px; line-height: 1.62; color: #5B4F45; }
+#pgGuideBox .pgg-tip b { color: var(--navy); font-weight: 800; }
+@media (max-width: 860px) {
+  #pgGuideBox .pgg-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #pgGuideBox .pgg-blk { padding: 0; }
+  #pgGuideBox .pgg-blk + .pgg-blk { border-left: 0; border-top: 1px solid var(--line-2); padding-top: 14px; }
+}
+@media (max-width: 720px) { .pgg-shell { padding: 14px 18px 0; } }
+@media (max-width: 560px) {
+  .pgg-shell { padding: 12px 14px 0; }
+  #pgGuideBox.pgg { border-radius: 16px; }
+  #pgGuideBox .pgg-top { padding: 10px 12px; gap: 8px; }
+  #pgGuideBox .pgg-eyebrow { padding: 3px 8px; font-size: 10px; }
+  #pgGuideBox .pgg-top-title { font-size: 12.5px; }
+  #pgGuideBox .pgg-toggle { padding: 5px 11px; font-size: 11.5px; }
+  #pgGuideBox .pgg-body { padding: 13px 12px 15px; }
+  #pgGuideBox .pgg-what, #pgGuideBox .pgg-steps li, #pgGuideBox .pgg-who { font-size: 12.8px; }
+  #pgGuideBox .pgg-tip { font-size: 12.2px; padding: 8px 10px; }
+}
+
+/* ---------- Work area / tabs ---------- */
+.work { padding-top: 22px; padding-bottom: 30px; }
+.tabs {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 8px;
+  box-shadow: var(--shadow-sm); margin-bottom: 16px;
+}
+.tab {
+  display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0;
+  border: 1px solid transparent; background: transparent; color: #5E5248;
+  padding: 10px 8px; border-radius: 14px; font-size: 13px; font-weight: 800; line-height: 1.25;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.tab:hover { background: var(--paper); }
+.tab .tab-no {
+  flex: none; width: 20px; height: 20px; display: inline-grid; place-items: center;
+  border-radius: 7px; background: var(--paper); color: var(--muted); font-size: 11px; font-weight: 900;
+}
+.tab .tab-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab.is-active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 6px 16px rgba(20, 38, 63, .22); }
+.tab.is-active .tab-no { background: var(--gold); color: #fff; }
+
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); }
+.panel-head { margin-bottom: 18px; }
+.step-chip { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .09em; color: var(--gold-d); background: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px 10px; margin-bottom: 8px; }
+.panel-head h2 { margin: 0 0 6px; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -.025em; line-height: 1.3; word-break: keep-all; }
+.panel-head p { margin: 0; font-size: 13.8px; color: var(--muted); line-height: 1.7; max-width: 760px; word-break: keep-all; }
+.subhead { display: flex; align-items: center; gap: 8px; margin: 22px 0 10px; font-size: 15px; font-weight: 800; color: var(--navy); letter-spacing: -.015em; }
+.subhead small { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* ---------- Buttons & fields ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid transparent; border-radius: 999px; padding: 9px 16px;
+  font-size: 13px; font-weight: 800; line-height: 1.3; text-decoration: none;
+  transition: background .15s, transform .15s, border-color .15s, color .15s; white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-2); }
+.btn-sage { background: var(--sage); color: #fff; }
+.btn-sage:hover { background: var(--sage-d); }
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-gold:hover { background: var(--gold-d); }
+.btn-outline { background: #fff; color: var(--navy); border-color: #D9CCB9; }
+.btn-outline:hover { background: var(--paper); border-color: var(--gold); }
+.btn-soft { background: var(--sage-soft); color: var(--sage-d); border-color: var(--sage-line); }
+.btn-soft:hover { background: #DCEBE0; }
+.btn-danger { background: #fff; color: var(--rose); border-color: var(--rose-line); }
+.btn-danger:hover { background: var(--rose-soft); }
+.btn-lg { padding: 12px 22px; font-size: 14.5px; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-block { width: 100%; }
+
+.field { display: grid; gap: 5px; min-width: 0; }
+.field > label, .field-label { font-size: 12px; font-weight: 800; color: var(--espresso); letter-spacing: -.01em; }
+.field .hint { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+input[type="text"], input[type="date"], input[type="search"], input[type="file"], textarea, select {
+  width: 100%; min-width: 0; border: 1px solid #DCD0BF; background: #FFFDF9; color: var(--ink);
+  border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea { resize: vertical; min-height: 70px; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(94, 140, 106, .16); }
+input::placeholder, textarea::placeholder { color: #A79A8B; }
+select { appearance: auto; }
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-grid .span2 { grid-column: 1 / -1; }
+.row-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spacer { flex: 1 1 auto; }
+
+.seg { display: inline-flex; gap: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px; flex-wrap: wrap; }
+.seg button {
+  border: none; background: transparent; color: #5E5248; padding: 7px 15px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 800; line-height: 1.3;
+}
+.seg button.is-active { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(20, 38, 63, .2); }
+
+.note-box {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--sage-soft); border: 1px solid var(--sage-line); border-radius: 14px;
+  padding: 11px 13px; font-size: 12.5px; line-height: 1.65; color: #3F5847;
+}
+.note-box.warn { background: var(--gold-soft); border-color: var(--gold-line); color: #5E4B28; }
+.note-box .nb-ico { flex: none; font-size: 15px; line-height: 1.4; }
+.note-box b { font-weight: 800; }
+
+/* ---------- Setup / industries ---------- */
+.ind-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ind-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left;
+  background: #FFFDF9; border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 15px; min-width: 0;
+  transition: border-color .15s, box-shadow .15s, transform .15s, background .15s;
+}
+.ind-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.ind-card.is-active { border-color: var(--sage); background: var(--sage-soft); box-shadow: 0 8px 20px rgba(94, 140, 106, .18); }
+.ind-ico { width: 40px; height: 40px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 13px; font-size: 20px; }
+.ind-card.is-active .ind-ico { border-color: var(--sage-line); }
+.ind-name { font-size: 14.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.ind-desc { font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.preset-detail {
+  margin-top: 16px; border: 1px solid var(--sline, var(--line)); background: var(--paper); border-radius: 18px; padding: 16px 18px;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 16px; align-items: start;
+}
+.preset-detail h3 { margin: 0 0 5px; font-size: 16.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.preset-detail p { margin: 0 0 10px; font-size: 13px; line-height: 1.7; color: #5B4F45; word-break: keep-all; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.chip-sage { background: var(--sage-soft); color: var(--sage-d); border: 1px solid var(--sage-line); }
+.chip-gold { background: var(--gold-soft); color: var(--gold-d); border: 1px solid var(--gold-line); }
+.chip-navy { background: var(--navy-soft); color: var(--navy); border: 1px solid #D5DFEC; }
+.chip-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-line); }
+.preset-side { display: grid; gap: 10px; }
+
+/* ---------- Cards tab ---------- */
+.card-layout { display: grid; grid-template-columns: minmax(0, 390px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.card-form {
+  background: #FFFDF9; border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 14px;
+  display: grid; gap: 11px; position: sticky; top: calc(var(--hdr) + 12px);
+}
+.card-form h3 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; }
+.card-form h3 small { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.card-list-col { min-width: 0; }
+.list-toolbar { display: grid; gap: 9px; margin-bottom: 12px; }
+.search-wrap { position: relative; }
+.search-wrap input { padding-left: 34px; }
+.search-wrap .s-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; color: #A79A8B; pointer-events: none; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.fchip {
+  border: 1px solid var(--line); background: #fff; color: #5E5248; border-radius: 999px;
+  padding: 5px 11px; font-size: 11.5px; font-weight: 800; line-height: 1.35; white-space: nowrap;
+}
+.fchip:hover { border-color: var(--gold); }
+.fchip.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.list-count { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+.mcard-list { display: grid; gap: 12px; }
+.mcard {
+  background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--sage);
+  border-radius: 16px; padding: 15px 16px 13px; box-shadow: var(--shadow-sm); min-width: 0;
+}
+.mcard.is-soon-card { border-left-color: var(--gold); }
+.mcard.is-past-card { border-left-color: #C9BBA8; }
+.mcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.mcard-top h3 { margin: 0 0 5px; font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; word-break: break-word; }
+.mcard-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.dday { flex: none; font-size: 11.5px; font-weight: 900; border-radius: 999px; padding: 4px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dday.is-soon { background: var(--gold-soft); color: var(--gold-d); border: 1px solid var(--gold-line); }
+.dday.is-future { background: var(--sage-soft); color: var(--sage-d); border: 1px solid var(--sage-line); }
+.dday.is-past { background: #F3EEE7; color: #7A6C5C; border: 1px solid var(--line); }
+.dday.is-today { background: var(--navy); color: #fff; border: 1px solid var(--navy); }
+.mcard-fields { margin: 0 0 9px; display: grid; gap: 5px; }
+.mcard-fields > div { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.6; }
+.mcard-fields dt { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.mcard-fields dd { margin: 0; color: #3E342C; word-break: break-word; overflow-wrap: anywhere; }
+.mcard-fields .m-caution dd { color: #8A3D34; }
+.mcard-tl { background: var(--paper); border-radius: 12px; padding: 9px 11px; margin-bottom: 10px; }
+.mcard-tl-head { font-size: 11px; font-weight: 900; letter-spacing: .06em; color: var(--gold-d); margin-bottom: 4px; }
+.tl-list { list-style: none; margin: 0 0 7px; padding: 0; display: grid; gap: 4px; }
+.tl-list li { display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; line-height: 1.55; color: #514338; }
+.tl-list time { flex: none; font-size: 11px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+.tl-more { font-size: 11px; color: var(--muted); font-weight: 700; }
+.tl-add { display: flex; gap: 6px; }
+.tl-add input { padding: 7px 10px; font-size: 12.5px; border-radius: 10px; }
+.mcard-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.empty-state {
+  border: 1.5px dashed var(--line); border-radius: 18px; padding: 30px 18px; text-align: center; background: #FFFDF9;
+}
+.empty-state .es-ico { font-size: 34px; display: block; margin-bottom: 6px; }
+.empty-state h3 { margin: 0 0 4px; font-size: 15.5px; color: var(--navy); font-weight: 800; }
+.empty-state p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+
+/* ---------- Convert tab ---------- */
+.convert-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 16px; align-items: start; }
+.convert-box { background: #FFFDF9; border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 11px; min-width: 0; }
+.convert-box h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); }
+.out-5 { display: grid; gap: 10px; }
+.out-box { border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; background: #FFFDF9; min-width: 0; }
+.out-box.is-summary { background: var(--navy-soft); border-color: #D5DFEC; }
+.out-box.is-need { background: var(--sage-soft); border-color: var(--sage-line); }
+.out-box.is-caution { background: var(--gold-soft); border-color: var(--gold-line); }
+.out-box.is-todo { background: #F7F1E8; border-color: var(--line); }
+.out-box.is-reply { background: #fff; border-color: var(--gold-line); border-width: 1.5px; }
+.out-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; letter-spacing: .02em; color: var(--navy); margin-bottom: 5px; }
+.out-num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; background: #fff; border: 1px solid var(--line); font-size: 10.5px; color: var(--gold-d); }
+.out-body { font-size: 13px; line-height: 1.65; color: #3E342C; word-break: break-word; overflow-wrap: anywhere; white-space: pre-wrap; }
+.out-list { margin: 0; padding: 0 0 0 17px; font-size: 13px; line-height: 1.65; color: #3E342C; word-break: break-word; }
+.out-list li { margin: 2px 0; }
+.conv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* ---------- Reply tab ---------- */
+.sit-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.sit-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
+  background: #FFFDF9; border: 1.5px solid var(--line); border-radius: 16px; padding: 13px 13px; min-width: 0;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.sit-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.sit-card.is-active { border-color: var(--sage); background: var(--sage-soft); box-shadow: 0 8px 20px rgba(94, 140, 106, .16); }
+.sit-ico { font-size: 20px; line-height: 1.2; }
+.sit-name { font-size: 13.5px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.sit-desc { font-size: 11.5px; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+.reply-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 16px; align-items: start; }
+.reply-form { display: grid; gap: 11px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 18px; padding: 16px; min-width: 0; }
+.reply-result { display: grid; gap: 10px; min-width: 0; }
+.reply-message {
+  position: relative; background: #fff; border: 1.5px solid var(--gold-line); border-radius: 18px 18px 18px 6px;
+  padding: 18px 18px 16px; font-size: 14px; line-height: 1.8; color: #322A24; white-space: pre-wrap;
+  box-shadow: var(--shadow-sm); word-break: keep-all; overflow-wrap: anywhere;
+}
+.reply-message::before { content: "응대 문구 미리보기"; display: block; font-size: 10.5px; font-weight: 900; letter-spacing: .09em; color: var(--gold-d); margin-bottom: 6px; }
+.reply-placeholder { border: 1.5px dashed var(--line); border-radius: 18px; padding: 26px 18px; text-align: center; color: var(--muted); font-size: 13px; background: #FFFDF9; }
+.reply-placeholder b { display: block; color: var(--navy); margin-bottom: 4px; font-size: 14px; }
+
+/* ---------- Compare tab ---------- */
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; -webkit-overflow-scrolling: touch; }
+table.cmp { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 12.5px; line-height: 1.6; }
+table.cmp th, table.cmp td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-2); word-break: keep-all; overflow-wrap: anywhere; }
+table.cmp th:nth-child(1), table.cmp td:nth-child(1) { width: 14%; min-width: 138px; }
+table.cmp th:nth-child(2), table.cmp td:nth-child(2) { width: 12%; min-width: 108px; }
+table.cmp th:nth-child(4), table.cmp td:nth-child(4) { width: 21%; min-width: 180px; }
+table.cmp thead th { background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .02em; position: sticky; top: 0; }
+table.cmp tbody tr:last-child td { border-bottom: none; }
+table.cmp tbody tr.is-self td { background: var(--sage-soft); }
+table.cmp tbody tr.is-self td:first-child { border-left: 4px solid var(--sage); }
+table.cmp td.svc { font-weight: 800; color: var(--navy); word-break: keep-all; overflow-wrap: normal; }
+table.cmp td.svc small { display: block; font-weight: 600; color: var(--muted); font-size: 11px; margin-top: 2px; }
+table.cmp td.price { font-weight: 700; color: var(--espresso); font-variant-numeric: tabular-nums; }
+table.cmp .tag-self { display: inline-block; margin-left: 4px; font-size: 10px; font-weight: 900; color: #fff; background: var(--sage); border-radius: 999px; padding: 1px 7px; vertical-align: 1px; }
+.cmp-note { margin: 12px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+.cmp-note b { color: var(--espresso); }
+.extra-list { margin: 8px 0 0; padding: 0 0 0 17px; font-size: 12.5px; line-height: 1.7; color: #5B4F45; }
+
+/* ---------- Backup tab ---------- */
+.backup-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.bk-box { background: #FFFDF9; border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.bk-box h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 7px; }
+.bk-box p { margin: 0; font-size: 12.8px; line-height: 1.65; color: #5B4F45; }
+.bk-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bk-stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; text-align: center; }
+.bk-stat b { display: block; font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+.bk-stat span { font-size: 11px; color: var(--muted); font-weight: 700; }
+.file-label { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; cursor: pointer; }
+.file-label input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.tr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tr-list li { display: flex; gap: 9px; align-items: flex-start; font-size: 12.8px; line-height: 1.65; color: #4C423A; }
+.tr-ico { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 8px; background: var(--sage-soft); color: var(--sage-d); font-size: 11px; font-weight: 900; margin-top: 1px; }
+.tr-list b { color: var(--navy); }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 22px 0 34px; margin-top: 10px; }
+.footer-in { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.footer-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--navy); }
+.footer-brand .fb-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.footer-note { line-height: 1.6; }
+
+/* ---------- Modals ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 120; background: rgba(26, 34, 46, .52);
+  display: grid; place-items: center; padding: 18px; overflow-y: auto;
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+}
+.modal-card {
+  position: relative; width: min(560px, 100%); max-height: calc(100vh - 36px); overflow-y: auto;
+  background: #fff; border-radius: 22px; padding: 24px 22px 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--line);
+  animation: pop .16s ease-out;
+}
+.modal-card.wide { width: min(640px, 100%); }
+@keyframes pop { from { transform: translateY(8px) scale(.985); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-close {
+  position: absolute; right: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 14px; font-weight: 800; display: grid; place-items: center;
+}
+.modal-close:hover { background: var(--paper); color: var(--navy); }
+.modal-badge { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; background: var(--gold-soft); border: 1px solid var(--gold-line); font-size: 22px; margin-bottom: 10px; }
+.modal-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; word-break: keep-all; }
+.modal-lead { margin: 0 0 14px; font-size: 13.5px; line-height: 1.7; color: #5B4F45; }
+.install-status { margin: 0 0 12px; }
+.install-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.install-tab { border: 1px solid var(--line); background: #fff; color: #5E5248; border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 800; }
+.install-tab.is-active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.install-panel ol { margin: 0 0 12px; padding: 0 0 0 19px; display: grid; gap: 6px; font-size: 13px; line-height: 1.65; color: #3E342C; }
+.install-foot { font-size: 12px; line-height: 1.65; color: var(--muted); background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+.install-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.fallback-ta { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6; background: #FFFDF9; margin-bottom: 12px; }
+.confirm-msg { margin: 0 0 18px; font-size: 13.5px; line-height: 1.7; color: #4C423A; white-space: pre-line; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); z-index: 200;
+  background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; padding: 11px 18px;
+  border-radius: 999px; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); text-align: center; line-height: 1.45;
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Print sheet ---------- */
+#printSheet { display: none; }
+.ps-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #14263F; padding-bottom: 8px; margin-bottom: 14px; }
+.ps-head h1 { margin: 0; font-size: 20px; color: #14263F; }
+.ps-head span { font-size: 11px; color: #555; }
+.ps-card { border: 1px solid #cfc6b8; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; page-break-inside: avoid; }
+.ps-card h2 { margin: 0 0 4px; font-size: 14px; color: #14263F; }
+.ps-card .ps-tags { font-size: 11px; color: #3E6849; margin-bottom: 5px; }
+.ps-card table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.ps-card td, .ps-card th { text-align: left; vertical-align: top; padding: 3px 6px; border-top: 1px solid #e6dfd3; }
+.ps-card th { width: 78px; color: #6F655B; font-weight: 700; }
+.ps-card ul { margin: 4px 0 0; padding-left: 16px; font-size: 11px; }
+.ps-foot { margin-top: 10px; font-size: 10px; color: #6F655B; text-align: center; }
+
+@media print {
+  body { background: #fff !important; }
+  body > *:not(#printSheet) { display: none !important; }
+  #printSheet { display: block !important; padding: 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero-art { max-width: 520px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preset-detail { grid-template-columns: minmax(0, 1fr); }
+  .card-layout { grid-template-columns: minmax(0, 1fr); }
+  .card-form { position: static; }
+  .convert-top { grid-template-columns: minmax(0, 1fr); }
+  .sit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reply-layout { grid-template-columns: minmax(0, 1fr); }
+  .backup-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .wrap { padding: 0 14px; }
+  .header-in { padding: 0 14px; }
+  .free-tag { display: none; }
+  .hero { padding: 30px 0 16px; }
+  .hero-lead { font-size: 14.5px; }
+  .panel { padding: 16px 14px; border-radius: 18px; }
+  .panel-head h2 { font-size: 19px; }
+  .tabs { gap: 5px; padding: 6px; border-radius: 16px; }
+  .tab { padding: 8px 5px; font-size: 12px; gap: 5px; border-radius: 11px; }
+  .tab .tab-no { width: 17px; height: 17px; font-size: 10px; border-radius: 6px; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-grid .span2 { grid-column: auto; }
+  .sit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ind-card { padding: 12px 11px; }
+  .stats { gap: 8px; }
+  .stat-card { padding: 12px 12px; }
+  .stat-card strong { font-size: 20px; }
+  .mcard-fields > div { grid-template-columns: 54px minmax(0, 1fr); font-size: 12.5px; }
+  .mcard-top { flex-wrap: wrap; }
+  .hero-chips { grid-template-columns: 1fr 1fr; }
+  .bk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .modal-card { padding: 20px 16px 16px; border-radius: 18px; }
+  .site-footer { padding: 18px 0 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#work">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <rect x="1" y="1" width="38" height="38" rx="12" fill="#14263F"/>
+          <rect x="1" y="1" width="38" height="38" rx="12" stroke="#C29A4B" stroke-opacity=".6"/>
+          <rect x="8.5" y="11" width="23" height="17" rx="3.2" fill="#FFFFFF"/>
+          <rect x="25.2" y="9.4" width="3.6" height="8" rx="1.2" fill="#C29A4B"/>
+          <rect x="12" y="15" width="11" height="1.9" rx=".95" fill="#E4DCD0"/>
+          <rect x="12" y="18.7" width="8" height="1.9" rx=".95" fill="#E4DCD0"/>
+          <circle cx="13.8" cy="25.6" r="4.6" fill="#5E8C6A"/>
+          <path d="M13.8 27.7 C 11.9 26.4 11.2 25.1 12.3 24.2 C 13.1 23.6 13.8 24.2 13.8 24.6 C 13.8 24.2 14.5 23.6 15.3 24.2 C 16.4 25.1 15.7 26.4 13.8 27.7 Z" fill="#FFFFFF"/>
+          <circle cx="11.6" cy="10.8" r="1.8" fill="#C29A4B"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>단골메모리 AI</strong>
+        <small>DANGOL MEMORY · CRM</small>
+      </span>
+    </div>
+    <div class="header-actions">
+      <span class="free-tag">무료 · 오프라인</span>
+      <button class="install-btn" id="installBtnTop" type="button">📲 앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>3회차 AI 신사업 브리핑 · #3 · 단골 고객 기억 CRM</p>
+        <h1>단골의 취향과 약속,<br>잊지 않도록 <em>기억</em>하는 수첩.</h1>
+        <p class="hero-lead"> 얼굴은 알아도 취향은 잊기 쉬워요. <b>별명과 코드</b>로 단골의 선호·주의사항·이전 문의·다음 약속을 기억 카드에 차곡차곡 모으고, 거친 상담 메모는 <b>5칸으로 한 번에 정리</b>해 드립니다.</p>
+        <ul class="hero-points">
+          <li><span class="pt-ico">✓</span>카페·펜션·부동산·병원 4개 업종 프리셋과 익명 예시 샘플</li>
+          <li><span class="pt-ico">✓</span>전화·대화 메모를 요약·니즈·주의·할 일·응대 문구 5칸으로 즉시 정리</li>
+          <li><span class="pt-ico">✓</span>재방문 감사·예약 리마인드·민원 사과 등 5가지 상황 × 3가지 톤 문구</li>
+        </ul>
+        <div class="hero-cta">
+          <button class="btn btn-navy btn-lg" id="heroStart" type="button">기억 카드 만들기</button>
+          <button class="btn btn-outline btn-lg" id="heroCompare" type="button">글로벌·국내 비교 보기</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="memo-card">
+          <div class="memo-top">
+            <span class="memo-no">#C-012</span>
+            <span class="memo-tag">아메리카노</span>
+            <span class="memo-tag">창가자리</span>
+          </div>
+          <h3>해바라기님</h3>
+          <ul class="memo-lines">
+            <li><span>선호</span>아메리카노 연하게(시럽 없이), 창가 두 번째 자리</li>
+            <li><span>주의</span>견과류 알레르기 · 샷 추가는 부담스러워하심</li>
+            <li><span>약속</span>12월 24일 (목) 오전 11시 · 가족 4명</li>
+          </ul>
+          <div class="memo-tl">
+            <b>타임라인</b>
+            <p><time>12-18</time>재방문 · 주말 가족 예약 문의</p>
+            <p><time>12-09</time>첫 상담 · 아메리카노 연하게 확인</p>
+          </div>
+          <div class="memo-foot">이 기기에만 저장 · 외부 전송 0</div>
+        </div>
+        <div class="hero-chips">
+          <div class="hero-chip"><b>0건</b><span>외부 서버 전송</span></div>
+          <div class="hero-chip"><b>4업종 · 3장씩</b><span>익명 예시 샘플 내장</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRIVACY / HONESTY NOTICE ================= -->
+  <section class="wrap notice-wrap">
+    <div class="notice-banner" role="note">
+      <span class="notice-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 3 L20 6 V12 C20 16.6 16.8 19.8 12 21 C7.2 19.8 4 16.6 4 12 V6 Z" stroke="#8E6A26" stroke-width="1.8" fill="#FBF3E2"/><path d="M9 12.2 L11.2 14.4 L15.4 9.8" stroke="#3E6849" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <strong>꼭 먼저 읽어 주세요 — 개인정보·저장 안내</strong>
+        <p>모든 기록은 <b>이 브라우저의 저장소(localStorage)에만</b> 저장되며 외부 서버로 전송되지 않아요. 실제 손님의 실명·주민등록번호·전화번호 전체·계좌번호는 적지 마시고, <b>별명이나 코드(예: 단골 #C-012)</b>와 필요한 취향만 남겨 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="wrap stats" aria-label="주요 구성">
+    <div class="stat-card"><strong>4</strong><span>업종 프리셋</span><small>카페·펜션·부동산·병원 상담 (익명 예시 3장씩)</small></div>
+    <div class="stat-card"><strong>5칸</strong><span>상담 메모 정리</span><small>요약·핵심 니즈·주의사항·할 일·추천 문구</small></div>
+    <div class="stat-card"><strong>5×3</strong><span>응대 문구</span><small>5가지 상황 × 정중·친근·간결 3톤</small></div>
+    <div class="stat-card"><strong>0원</strong><span>이용료 · 외부 전송</span><small>가입 없음 · 오프라인 PWA · CSV/JSON 백업</small></div>
+  </section>
+
+  <!-- ================= ONBOARDING GUIDE BOX ================= -->
+  <div class="pgg-shell">
+  <div id="pgGuideBox" class="pgg" role="region" aria-label="단골메모리 AI 처음 방문 안내">
+    <div class="pgg-top">
+      <div class="pgg-top-l">
+        <span class="pgg-eyebrow">처음 오셨나요?</span>
+        <span class="pgg-top-title">단골메모리 AI 사용 안내</span>
+      </div>
+      <button type="button" class="pgg-toggle" aria-expanded="true" aria-controls="pggBody">접기</button>
+    </div>
+    <div class="pgg-body" id="pggBody">
+      <div class="pgg-grid">
+        <div class="pgg-blk">
+          <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">📖</span>이 플랫폼은?</h3>
+          <p class="pgg-what">카페·펜션·공인중개사·병원 상담처럼 <b>단골과의 약속이 매출을 만드는 가게</b>를 위한 무료 <b>단골 기억 수첩</b>이에요. 별명·코드로 취향과 주의사항을 기억 카드에 쌓고, 전화·대화 메모를 5칸으로 정리하며, 상황별 응대 문구를 만들어 줍니다. 기록은 <b>이 브라우저에만</b> 저장돼요.</p>
+        </div>
+        <div class="pgg-blk">
+          <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🧭</span>따라 하기 4단계</h3>
+          <ol class="pgg-steps">
+            <li><span class="pgg-num" aria-hidden="true">1</span><span class="pgg-step-txt"><b>업종 프리셋</b>에서 우리 업종(카페·디저트 / 펜션·숙박 / 공인중개사·부동산 / 병원·요양기관 상담)을 고르고, 매장 호칭을 적어 두면 예시와 응대 문구가 그 업종에 맞게 바뀝니다.</span></li>
+            <li><span class="pgg-num" aria-hidden="true">2</span><span class="pgg-step-txt"><b>단골 기억 카드</b> 탭에서 별명·코드, 선호, 주의사항, 이전 문의, 다음 약속일을 적어 저장하세요. 카드 아래 <b>타임라인</b>에 방문·상담 기록을 한 줄씩 남길 수 있어요.</span></li>
+            <li><span class="pgg-num" aria-hidden="true">3</span><span class="pgg-step-txt"><b>메모 정리</b> 탭에 통화·대화 내용을 거칠게 붙여 넣고 <b>✨ 5칸으로 정리하기</b>를 누르면 요약·핵심 니즈·주의사항·후속 할 일·추천 응대 문구가 나옵니다. <b>기억 카드에 저장</b>으로 바로 이어지세요.</span></li>
+            <li><span class="pgg-num" aria-hidden="true">4</span><span class="pgg-step-txt"><b>응대 문구</b> 탭에서 상황(재방문 감사·예약 리마인드·민원 사과·생일·미팅 후 팔로업)과 톤(정중·친근·간결)을 고르고 문구를 복사해 카카오톡·문자로 보내세요. <b>데이터·백업</b> 탭에서 CSV·JSON으로 내려받거나 인쇄해 두면 안전합니다.</span></li>
+          </ol>
+        </div>
+        <div class="pgg-blk">
+          <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">💡</span>추천 대상 &amp; 꿀팁</h3>
+          <p class="pgg-who"><b>이런 분께 추천해요.</b> 수첩·메신저 검색으로 단골을 기억하는 동네 카페·펜션·공인중개사 사무소·병원·요양기관 상담 데스크, 그리고 고객관리 프로그램(CRM)을 처음 써 보는 1인 매장에 잘 맞아요.</p>
+          <p class="pgg-tip"><b>꿀팁.</b> 실명 대신 <b>별명·코드</b>를 쓰고, 다음 약속일을 꼭 넣어 두면 <b>약속 임박</b> 필터로 연락할 단골을 바로 찾을 수 있어요. 자동 발송·서버 전송은 하지 않으니, 문구는 복사해서 쓰시는 채널(카톡·문자)에 붙여 넣어 보내세요. 가끔 <b>JSON 내려받기</b>로 백업해 두세요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= WORK AREA ================= -->
+  <section class="wrap work" id="work">
+    <nav class="tabs" role="tablist" aria-label="단골메모리 AI 사용 단계">
+      <button class="tab is-active" id="tab-setup" data-tab="setup" role="tab" aria-selected="true" aria-controls="panel-setup" type="button"><span class="tab-no">1</span><span class="tab-txt">업종 프리셋</span></button>
+      <button class="tab" id="tab-cards" data-tab="cards" role="tab" aria-selected="false" aria-controls="panel-cards" tabindex="-1" type="button"><span class="tab-no">2</span><span class="tab-txt">기억 카드</span></button>
+      <button class="tab" id="tab-convert" data-tab="convert" role="tab" aria-selected="false" aria-controls="panel-convert" tabindex="-1" type="button"><span class="tab-no">3</span><span class="tab-txt">메모 정리</span></button>
+      <button class="tab" id="tab-reply" data-tab="reply" role="tab" aria-selected="false" aria-controls="panel-reply" tabindex="-1" type="button"><span class="tab-no">4</span><span class="tab-txt">응대 문구</span></button>
+      <button class="tab" id="tab-compare" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare" tabindex="-1" type="button"><span class="tab-no">5</span><span class="tab-txt">비교</span></button>
+      <button class="tab" id="tab-backup" data-tab="backup" role="tab" aria-selected="false" aria-controls="panel-backup" tabindex="-1" type="button"><span class="tab-no">6</span><span class="tab-txt">백업·보안</span></button>
+    </nav>
+
+    <!-- ========== PANEL 1 : 업종 프리셋 ========== -->
+    <section class="panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup">
+      <div class="panel-head">
+        <span class="step-chip">STEP 1</span>
+        <h2>우리 업종을 먼저 골라 주세요</h2>
+        <p>업종을 고르면 <b>익명 예시 샘플</b>, 메모 예시, 응대 문구의 표정이 그 업종에 맞게 바뀝니다. 지금 고른 카드가 지워지지는 않으니 안심하고 바꿔 보세요.</p>
+      </div>
+      <div class="ind-grid" id="industryGrid" role="group" aria-label="업종 프리셋 선택"></div>
+      <div class="preset-detail" id="presetDetail"></div>
+      <div class="note-box warn" style="margin-top:14px">
+        <span class="nb-ico" aria-hidden="true">🔒</span>
+        <span><b>개인정보 입력 금지 안내</b> — 실제 손님의 실명·주민등록번호·전화번호 전체·계좌번호·병명 상세는 적지 마세요. 이 앱의 예시는 모두 가상의 <b>별명·코드</b>이며, 거친 메모에는 필요한 취향과 일정만 남기면 충분합니다.</span>
+      </div>
+    </section>
+
+    <!-- ========== PANEL 2 : 단골 기억 카드 ========== -->
+    <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
+      <div class="panel-head">
+        <span class="step-chip">STEP 2</span>
+        <h2>단골 기억 카드 &amp; 타임라인</h2>
+        <p>별명·코드로 카드를 만들고, 선호·주의사항·이전 문의·다음 약속일을 남겨 보세요. 카드마다 타임라인에 방문·상담 기록을 한 줄씩 쌓을 수 있고, 검색과 필터로 바로 찾을 수 있습니다.</p>
+      </div>
+      <div class="card-layout">
+        <form class="card-form" id="cardForm" novalidate>
+          <h3 id="cardFormTitle">새 기억 카드 <small>실명 대신 별명·코드</small></h3>
+          <input type="hidden" id="cardId" value="">
+          <div class="field">
+            <label for="fAlias">별명 · 코드 <span class="hint">(필수)</span></label>
+            <input type="text" id="fAlias" maxlength="40" autocomplete="off" placeholder="예: 단골 #C-012 · 해바라기님">
+          </div>
+          <div class="field">
+            <label for="fTags">태그 <span class="hint">(쉼표로 구분, 최대 8개)</span></label>
+            <input type="text" id="fTags" maxlength="120" autocomplete="off" placeholder="예: 아메리카노, 연하게, 창가자리">
+          </div>
+          <div class="field">
+            <label for="fPrefer">선호</label>
+            <textarea id="fPrefer" rows="2" maxlength="300" placeholder="예: 아메리카노 연하게(시럽 없이), 창가 두 번째 자리"></textarea>
+          </div>
+          <div class="field">
+            <label for="fCaution">주의사항</label>
+            <textarea id="fCaution" rows="2" maxlength="300" placeholder="예: 견과류 알레르기 · 샷 추가는 부담스러워하심"></textarea>
+          </div>
+          <div class="field">
+            <label for="fInquiry">이전 문의</label>
+            <textarea id="fInquiry" rows="2" maxlength="300" placeholder="예: 주말 오전 가족 4명 예약 문의"></textarea>
+          </div>
+          <div class="field">
+            <label for="fNext">다음 약속일 <span class="hint">(선택)</span></label>
+            <input type="date" id="fNext">
+          </div>
+          <div class="row-wrap">
+            <button class="btn btn-sage" id="saveCardBtn" type="submit">💾 기억 카드 저장</button>
+            <button class="btn btn-outline" id="resetCardBtn" type="button">새로 쓰기</button>
+          </div>
+          <div class="note-box"><span class="nb-ico" aria-hidden="true">💡</span><span>실제 <b>실명·주민등록번호·전화번호 전체</b>는 적지 마세요. 별명·코드와 필요한 취향만 남기면 충분합니다.</span></div>
+        </form>
+        <div class="card-list-col">
+          <div class="list-toolbar">
+            <div class="search-wrap">
+              <span class="s-ico" aria-hidden="true">🔍</span>
+              <input type="search" id="cardSearch" placeholder="별명·태그·선호·주의사항·타임라인 검색" aria-label="기억 카드 검색">
+            </div>
+            <div class="filter-row" id="filterChips" role="group" aria-label="기억 카드 필터"></div>
+            <div class="list-count" id="cardCount" aria-live="polite"></div>
+          </div>
+          <div class="mcard-list" id="cardList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PANEL 3 : 메모 정리 ========== -->
+    <section class="panel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" hidden>
+      <div class="panel-head">
+        <span class="step-chip">STEP 3</span>
+        <h2>대화·전화 메모, 원클릭 5칸 정리</h2>
+        <p>통화·대화·상담 중에 적어 둔 거친 메모를 붙여 넣고 <b>✨ 5칸으로 정리하기</b>를 누르면 <b>요약 · 핵심 니즈 · 주의사항 · 후속 할 일 · 추천 응대 문구</b>로 정리해 드립니다. 외부 AI 서버 없이 기기에 내장된 규칙(키워드·날짜 패턴)으로 처리하며, 결과는 초안이니 한 번 확인해 주세요.</p>
+      </div>
+      <div class="convert-top">
+        <div class="convert-box">
+          <h3>거친 상담 메모 붙여 넣기</h3>
+          <textarea id="rawNote" rows="6" maxlength="2000" placeholder="예: 오늘 오전 전화. 해바라기 손님 세 번째. 아메리카노 연하게 시럽 없이, 창가 자리 좋아함. 견과류 알레르기 있음. 다음주 토요일 12월 27일 가족 4명 예약 문의. 계단 있는 자리는 싫어함. 주차 가능한지 확인해서 문자로 알려주기."></textarea>
+          <div class="row-wrap">
+            <span class="field-label">응대 문구 톤</span>
+            <div class="seg" id="convertToneSeg" role="group" aria-label="추천 응대 문구 톤">
+              <button type="button" class="is-active" data-ctone="polite">정중</button>
+              <button type="button" data-ctone="friendly">친근</button>
+              <button type="button" data-ctone="concise">간결</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="convertTarget">저장할 곳</label>
+              <select id="convertTarget"></select>
+            </div>
+            <div class="field" id="convertAliasField">
+              <label for="convertAlias">새 카드 별명·코드</label>
+              <input type="text" id="convertAlias" maxlength="40" autocomplete="off" placeholder="예: 단골 #C-034 · 해바라기님">
+            </div>
+          </div>
+          <div class="row-wrap">
+            <button class="btn btn-navy" id="convertBtn" type="button">✨ 5칸으로 정리하기</button>
+            <button class="btn btn-outline" id="convertClearBtn" type="button">메모 지우기</button>
+          </div>
+        </div>
+        <div class="convert-box">
+          <h3>정리 결과 (5칸)</h3>
+          <div id="convertEmpty" class="reply-placeholder"><b>아직 정리한 메모가 없어요</b>왼쪽에 상담 메모를 붙여 넣고 <b>✨ 5칸으로 정리하기</b>를 눌러 보세요.</div>
+          <div class="out-5" id="convertResult" hidden>
+            <div class="out-box is-summary">
+              <div class="out-h"><span class="out-num">1</span>요약</div>
+              <div class="out-body" id="outSummary"></div>
+            </div>
+            <div class="out-box is-need">
+              <div class="out-h"><span class="out-num">2</span>핵심 니즈</div>
+              <ul class="out-list" id="outNeeds"></ul>
+            </div>
+            <div class="out-box is-caution">
+              <div class="out-h"><span class="out-num">3</span>주의사항</div>
+              <ul class="out-list" id="outCautions"></ul>
+            </div>
+            <div class="out-box is-todo">
+              <div class="out-h"><span class="out-num">4</span>후속 할 일</div>
+              <ul class="out-list" id="outTodos"></ul>
+            </div>
+            <div class="out-box is-reply">
+              <div class="out-h"><span class="out-num">5</span>추천 응대 문구</div>
+              <div class="out-body" id="outReply"></div>
+            </div>
+            <div class="conv-actions">
+              <button class="btn btn-sage" id="convertSaveBtn" type="button">💾 기억 카드에 저장</button>
+              <button class="btn btn-outline" id="convertCopyBtn" type="button">📋 응대 문구 복사</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PANEL 4 : 응대 문구 ========== -->
+    <section class="panel" id="panel-reply" role="tabpanel" aria-labelledby="tab-reply" hidden>
+      <div class="panel-head">
+        <span class="step-chip">STEP 4</span>
+        <h2>상황별 맞춤 응대 문구 생성기</h2>
+        <p>상황 5가지와 톤 3가지를 고르고 호칭·세부 내용만 적으면, 바로 보낼 수 있는 응대 문구를 만들어 드립니다. 이 앱은 자동 발송하지 않으니 <b>복사</b>해서 쓰시는 카카오톡·문자에 붙여 넣어 보내세요.</p>
+      </div>
+      <div class="sit-grid" id="situationGrid" role="group" aria-label="응대 상황 선택"></div>
+      <div class="reply-layout">
+        <div class="reply-form">
+          <div class="row-wrap">
+            <span class="field-label">말투 선택</span>
+            <div class="seg" id="replyToneSeg" role="group" aria-label="응대 문구 톤">
+              <button type="button" class="is-active" data-tone="polite">정중</button>
+              <button type="button" data-tone="friendly">친근</button>
+              <button type="button" data-tone="concise">간결</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field span2">
+              <label for="rCardSelect">기억 카드에서 불러오기 <span class="hint">(선택)</span></label>
+              <select id="rCardSelect"></select>
+            </div>
+            <div class="field">
+              <label for="rName">호칭 · 별명</label>
+              <input type="text" id="rName" maxlength="30" autocomplete="off" placeholder="예: 해바라기 (비우면 '고객')">
+            </div>
+            <div class="field">
+              <label for="rShop">매장 호칭 <span class="hint">(비우면 '저희 가게')</span></label>
+              <input type="text" id="rShop" maxlength="30" autocomplete="off" placeholder="예: ○○카페">
+            </div>
+            <div class="field span2">
+              <label for="rDetail" id="rDetailLabel">세부 내용</label>
+              <textarea id="rDetail" rows="2" maxlength="240" placeholder="예: 다음 주말에도 새 디저트를 준비해 둘게요."></textarea>
+              <span class="hint" id="rDetailHint"></span>
+            </div>
+          </div>
+          <div class="row-wrap">
+            <button class="btn btn-navy" id="replyBtn" type="button">✨ 응대 문구 만들기</button>
+            <button class="btn btn-outline" id="replyClearBtn" type="button">입력 지우기</button>
+          </div>
+        </div>
+        <div class="reply-result">
+          <div class="reply-placeholder" id="replyPlaceholder"><b>응대 문구가 여기에 나와요</b>왼쪽에서 상황과 톤을 고르고 <b>✨ 응대 문구 만들기</b>를 눌러 주세요.</div>
+          <div class="reply-message" id="replyOut" hidden></div>
+          <div class="conv-actions" id="replyActions" hidden>
+            <button class="btn btn-gold" id="replyCopyBtn" type="button">📋 문구 복사</button>
+            <button class="btn btn-soft" id="replySaveBtn" type="button">🗂️ 선택한 카드 타임라인에 남기기</button>
+          </div>
+          <div class="note-box"><span class="nb-ico" aria-hidden="true">💬</span><span>문구는 <b>초안</b>이에요. 손님 이름·일정·혜택이 실제와 맞는지 확인한 뒤 보내 주세요. 민원 사과처럼 민감한 상황은 한 번 더 다듬어 보내는 게 좋아요.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PANEL 5 : 글로벌·국내 비교 ========== -->
+    <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="panel-head">
+        <span class="step-chip">BENCHMARK</span>
+        <h2>글로벌·국내 고객 기억·CRM 비교</h2>
+        <p>고객 기억·상담 노트·스몰비즈 CRM 시장의 공개된 기능과 요금을 2026-12-20에 확인해 정리했습니다. 공식 페이지에 가격이 없으면 <b>공개 미확인</b>으로 표시했어요.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="글로벌·국내 고객 기억 CRM 비교 표 (좌우로 스크롤)">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">서비스</th>
+              <th scope="col">국가 · 구분</th>
+              <th scope="col">공개된 핵심 기능</th>
+              <th scope="col">공개 요금 (2026-12 확인)</th>
+              <th scope="col">단골메모리 AI와의 차이</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-self">
+              <td class="svc">단골메모리 AI <span class="tag-self">이 앱</span><small>무료 오프라인 PWA</small></td>
+              <td>한국 · 소상공인용 브라우저 도구</td>
+              <td>별명·코드 기반 기억 카드와 타임라인, 거친 상담 메모 5칸 정리(요약·니즈·주의·할 일·추천 문구), 상황별 응대 문구 5종×3톤, UTF-8 BOM CSV/JSON 백업·복원, 인쇄용 카드 시트, 4개 업종 익명 예시</td>
+              <td class="price">0원 (계정·가입·약정 없음)</td>
+              <td>이 브라우저(localStorage)에만 저장 · 외부 전송 0 · 인터넷 없이 오프라인 사용 · 자동 발송 없음</td>
+            </tr>
+            <tr>
+              <td class="svc">Mentiora<small>mentiora.ai</small></td>
+              <td>스위스 · 엔터프라이즈 고객 경험 AI</td>
+              <td>헬프데스크·CRM·주문·청구 시스템을 API로 연결한 계속 갱신되는 고객 데이터 레이어(고객 기억), 음성·채팅·이메일 AI 에이전트와 상담원 코파일럿, 정책 규칙 준수·품질 검증. 정책 정확도 98%+·요청 50~90% AI 해결(회사 발표), 50개 이상 언어, SOC 2 Type II. 2026-12-15 유럽 매체 Tech.eu가 €12M 투자 유치 보도</td>
+              <td class="price">공개 미확인 (도입 문의 · "비용 절감한 만큼 과금" 안내)</td>
+              <td>기업 맞춤 구축·도입형. 개인이 가입 없이 바로 쓰는 무료 도구가 아님</td>
+            </tr>
+            <tr>
+              <td class="svc">Oracle Health AI Agents<small>oracle.com/health</small></td>
+              <td>미국 · 대형 의료기관 EHR 통합 AI</td>
+              <td>Oracle Health EHR에 통합된 임상 AI 에이전트. 환자·의료진 대화를 듣고 차트 요약, 노트·오더 초안, 후속 검사·의뢰 제안, 코딩 보조, 예방·팔로업 아웃리치 지원. 2026-02 보도 기준 미국 300개 이상 기관 사용, 환자당 문서 작성 시간 약 40% 절감(회사 발표)</td>
+              <td class="price">공개 미확인 (병원·기관 계약)</td>
+              <td>대형 의료기관 EHR 통합용. 동네 매장·상담 데스크의 개인 메모 정리와는 규모·용도가 다름</td>
+            </tr>
+            <tr>
+              <td class="svc">Clay<small>clay.com</small></td>
+              <td>미국 · 영업·GTM 데이터 보강·자동화</td>
+              <td>200개 이상 데이터 제공처, 멀티 프로바이더 워터폴 보강, AI 리서치 에이전트(Claygent), 이직·뉴스 등 신호 추적, CRM 동기화, 이메일 시퀀스</td>
+              <td class="price">Free $0(월 데이터 크레딧 100·액션 500) · Flex $50/월 · Launch 월 $185부터(연 결제 $167) · Growth 월 $495부터(연 결제 $446) · Enterprise 별도</td>
+              <td>신규 영업 리드 발굴·데이터 보강 중심. 매장 단골의 취향·약속 기억과는 목적이 다름</td>
+            </tr>
+            <tr>
+              <td class="svc">Attio<small>attio.com</small></td>
+              <td>영국·스웨덴 등 · 현대적 CRM</td>
+              <td>이메일·캘린더 동기화, 기업·인물 자동 보강, Ask Attio AI 어시스턴트, 워크플로·에이전트, 보고서·대시보드, API·앱스토어</td>
+              <td class="price">Free $0(최대 3석·기록 5만 건) · Plus 월 $50/워크스페이스(연 $40)+좌석 월 $44(연 $35) · Pro 월 $125/워크스페이스(연 $100)+좌석 월 $99(연 $79) · Ultra 월 $1,000(연 결제)</td>
+              <td>B2B 영업팀용 클라우드 CRM. 오프라인 기기 저장·별명 코드 중심 단골 수첩 형태는 아님</td>
+            </tr>
+            <tr>
+              <td class="svc">HubSpot Free CRM<small>hubspot.com</small></td>
+              <td>미국 · 클라우드 CRM·마케팅 플랫폼</td>
+              <td>무료 CRM(연락처·거래 파이프라인·할 일), 이메일 템플릿·추적, 미팅 예약, 라이브 채팅, 폼·랜딩·이메일 마케팅, Breeze AI 어시스턴트. 무료 플랜은 사용자 2명·연락처 1,000개·커스텀 속성 10개</td>
+              <td class="price">Free $0 · Smart CRM Starter 좌석당 월 $20부터(회사 카탈로그) · Professional 좌석당 월 $50부터 · Enterprise 좌석당 월 $75부터 (신규 고객 프로모션 별도)</td>
+              <td>클라우드 계정 기반 영업·마케팅 허브. 가입 없이 기기에만 저장하는 방식은 아님</td>
+            </tr>
+            <tr>
+              <td class="svc">채널톡 (Channel Talk)<small>channel.io</small></td>
+              <td>한국 · 고객 상담·협업·마케팅</td>
+              <td>2026-10-16부터 '채널웍스 AI 에디션'. 채팅·전화 상담, AI 채팅 상담(ALF), AI 전화 상담, 상담 통계·요약, 워크플로, 고객 연락처(CRM), 팀 메신저·화상회의·도큐먼트</td>
+              <td class="price">무료+ 0원(오퍼레이터 2석·기본 30석, 고객 연락처 1,000명, AI 채팅 월 100건 한도·초과 시 온디맨드) · 스타트업 월 20만 원(연 선납, 월 30만 원 크레딧) · 비즈니스 월 99만 원 · 엔터프라이즈 문의. 부가세 별도</td>
+              <td>메신저 상담 채널·클라우드 SaaS. 단골 개인 기억 카드와 오프라인 사용은 범위 밖</td>
+            </tr>
+            <tr>
+              <td class="svc">도도포인트 (Dodo Point)<small>dodopoint.com</small></td>
+              <td>한국 · 매장 포인트·멤버십 마케팅</td>
+              <td>휴대전화번호 입력 포인트 적립, 고객 자동 분류(신규·단골·생일), 문자 쿠폰·알림톡, POS 연동, 매장 분석·월간 리포트</td>
+              <td class="price">약정별 월 29,834원(1년)·22,091원(2년)·20,864원(3년), 모두 VAT 별도·일시납 기준. 알림톡 무료, 신규 1개월 무료</td>
+              <td>태블릿·포스 연동 멤버십 중심. 가입·약정·비용이 필요하며 상담 메모 구조화·응대 문구 도구는 아님</td>
+            </tr>
+            <tr>
+              <td class="svc">스마트로 Bizzle (비즐)<small>smartro.co.kr</small></td>
+              <td>한국 · 가맹점 통합 매장관리 앱</td>
+              <td>매출·입금 관리, 프리페이(스마트폰 결제), 리포트(신규·재방문 손님 분석), 간편포인트·쿠폰, 웨이팅, 상권 분석</td>
+              <td class="price">매출·입금 푸시알림 평생 무료(공개). 포인트·쿠폰 연동 CRM 요금은 공개 미확인</td>
+              <td>결제·POS 가맹점 중심. 상담 내용 정리·응대 문구 생성 기능은 공개 자료에서 확인되지 않음</td>
+            </tr>
+            <tr>
+              <td class="svc">로요 (LoyO)<small>loyo.co.kr</small></td>
+              <td>한국 · 소규모 매장 고객·포인트 관리</td>
+              <td>단골 취향 메모, 방문·포인트 적립, 재방문 관리, 예약 카카오 알림톡 자동 발송, 엑셀 가져오기·내보내기, 매출 통계</td>
+              <td class="price">무료(단골 30명까지·알림톡 월 10건) · 라이트 월 5,000원(50명) · 프로 월 10,000원(무제한·매출 통계)</td>
+              <td>클라우드 SaaS·알림톡 발송 중심. 단골메모리 AI는 발송 없이 기억 카드·메모 정리·문구 초안에 집중</td>
+            </tr>
+            <tr>
+              <td class="svc">단골메이커<small>dangolmaker.com</small></td>
+              <td>한국 · 요식업 단골 관리 CRM</td>
+              <td>통화 녹음 파일 AI 분석(요약·핵심을 단골 카드로 정리), 오늘 연락할 단골·미방문 명단·VIP·LTV, 단골 육성 단계, 셀프 예약, 문자·알림톡(솔라피 연동), 손익 관리</td>
+              <td class="price">공개 미확인 (공식 페이지에 요금표 없음)</td>
+              <td>통화 녹음 분석·문자 발송 등 서버·외부 API 연동형. 단골메모리 AI는 서버 없이 브라우저에만 저장</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note"><b>그 밖에 확인한 국내 서비스</b> — 단골플러스(오케이포스, 일반 매장 월 33,000원 VAT 포함), 먼키 AI(테이블오더 연동 AI CRM, 요금 공개 미확인), MyMVP(단골 연락 우선순위·음성 메모, 무료 베타로 가격 정식 출시 공개 예정), 단골메이트(소상공인 CRM SaaS, 개발 중·2026 출시 예정).</p>
+      <p class="cmp-note"><b>조사 기준과 주의</b> — 2026-12-20에 각 서비스 공식 홈페이지·요금 페이지·도움말 문서와 공개 보도에서 확인한 내용만 정리했습니다. 제휴·후원·제휴 관계가 없고 특정 서비스를 비방할 목적이 없습니다. 가격·기능·프로모션은 수시로 바뀌므로 가입 전 공식 페이지에서 확인하세요. <b>'공개 미확인'</b>은 공식 페이지에서 가격을 확인하지 못했다는 뜻이며 무료라는 의미가 아닙니다.</p>
+      <p class="cmp-note"><b>이름 확인 메모</b> — '단골메모리'와 똑같은 이름의 국내 서비스는 2026-12-20 검색에서 확인되지 않았습니다. 비슷한 이름의 국내 서비스로 단골메이커·단골메이트·단골플러스·로요가 있습니다.</p>
+    </section>
+
+    <!-- ========== PANEL 6 : 데이터·백업·보안 ========== -->
+    <section class="panel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
+      <div class="panel-head">
+        <span class="step-chip">DATA</span>
+        <h2>데이터·백업·보안</h2>
+        <p>기억 카드는 이 브라우저에만 저장돼요. CSV(UTF-8 BOM)나 JSON 파일로 내려받아 두면 기기를 바꾸거나 브라우저를 정리할 때 안전하게 되살릴 수 있습니다.</p>
+      </div>
+      <div class="bk-stats" id="dataStats" aria-label="저장된 데이터 현황"></div>
+      <div class="backup-grid" style="margin-top:14px">
+        <div class="bk-box">
+          <h3>⬇️ 내보내기 · 🖨️ 인쇄</h3>
+          <p>CSV는 엑셀·구글 스프레드시트에서 바로 열리도록 <b>UTF-8 BOM</b>을 붙여 저장합니다. JSON은 모든 필드와 타임라인을 그대로 담습니다.</p>
+          <div class="row-wrap">
+            <button class="btn btn-sage" id="exportCsvBtn" type="button">⬇️ CSV 내려받기 (UTF-8 BOM)</button>
+            <button class="btn btn-navy" id="exportJsonBtn" type="button">⬇️ JSON 내려받기</button>
+            <button class="btn btn-outline" id="printBtn" type="button">🖨️ 인쇄용 카드 시트</button>
+          </div>
+          <p>인쇄용 카드 시트를 누르면 현재 기억 카드 전체가 인쇄 화면으로 열립니다. 인쇄 창에서 'PDF로 저장'을 고르면 파일로도 보관할 수 있어요.</p>
+        </div>
+        <div class="bk-box">
+          <h3>⬆️ CSV · JSON 백업으로 복원</h3>
+          <p>이 앱에서 내려받은 CSV 또는 JSON 파일을 고르면 <b>지금 데이터를 대체</b>해 복원합니다. 복원 전에 한 번 더 확인 창이 떠요.</p>
+          <label class="btn btn-outline file-label" for="importFile">⬆️ CSV/JSON 파일 고르기
+            <input type="file" id="importFile" accept=".json,.csv,application/json,text/csv">
+          </label>
+          <div class="row-wrap">
+            <button class="btn btn-outline" id="sampleBtn" type="button">🌱 이 업종 예시로 채우기</button>
+            <button class="btn btn-danger" id="clearBtn" type="button">🧹 전체 비우기</button>
+          </div>
+          <p>복원은 이 브라우저 안에서만 처리되며, 파일 내용이 외부로 전송되지 않습니다.</p>
+        </div>
+      </div>
+      <h3 class="subhead">🔒 데이터가 어디에 있나요? <small>투명 보안 안내</small></h3>
+      <div class="bk-box">
+        <ul class="tr-list">
+          <li><span class="tr-ico">1</span><span><b>저장 위치</b> — 이 기기 브라우저의 <code>localStorage</code>(키 <code>keeptone.v1</code>)에만 저장됩니다. 계정도, 서버도 없습니다.</span></li>
+          <li><span class="tr-ico">2</span><span><b>외부 전송 0건</b> — 분석 도구·광고·외부 폰트·외부 이미지·외부 라이브러리·외부 AI API를 쓰지 않습니다. 입력한 메모와 카드가 어디로도 나가지 않아요.</span></li>
+          <li><span class="tr-ico">3</span><span><b>오프라인 사용</b> — 서비스워커가 앱 화면을 캐시해 인터넷이 끊겨도 앱처럼 열립니다. 홈 화면에 설치하면 주소창 없이 쓸 수 있어요.</span></li>
+          <li><span class="tr-ico">4</span><span><b>지우는 방법</b> — [전체 비우기]를 누르거나 브라우저 설정에서 사이트 데이터를 삭제하세요. 다른 기기로 옮기려면 JSON/CSV로 내려받아 복원하면 됩니다.</span></li>
+          <li><span class="tr-ico">5</span><span><b>개인정보 주의</b> — 실명·주민등록번호·전화번호 전체·계좌번호·민감한 병력은 적지 마세요. 이 기기를 함께 쓰는 사람은 브라우저 데이터를 열어 볼 수 있으니 공용 기기에서는 사용 후 [전체 비우기]를 권합니다.</span></li>
+        </ul>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand"><span class="fb-dot" aria-hidden="true"></span>단골메모리 AI <span style="font-weight:600;color:var(--muted)">· Dangol Memory AI · KeepTone CRM</span></div>
+    <div class="footer-note">무료 · 오프라인 PWA · 모든 기록은 이 브라우저에만 저장 · 외부 전송 0건 · 2026-12-20</div>
+  </div>
+</footer>
+
+<!-- ================= INSTALL MODAL ================= -->
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installTitle" tabindex="-1">
+    <button class="modal-close" id="installClose" type="button" aria-label="닫기">✕</button>
+    <div class="modal-badge" aria-hidden="true">📲</div>
+    <h3 id="installTitle">단골메모리 AI 홈 화면에 설치하기</h3>
+    <p class="modal-lead">한 번 설치하면 주소창 없이 앱처럼 열 수 있고, 인터넷이 잠시 끊겨도 기본 화면은 열립니다. 설치는 무료이며 계정도 필요 없습니다.</p>
+    <div class="install-status" id="installStatus" hidden></div>
+    <div class="install-tabs" role="tablist" aria-label="기기별 설치 안내">
+      <button class="install-tab is-active" id="tabAndroid" type="button" role="tab" aria-selected="true" aria-controls="panelAndroid">Android</button>
+      <button class="install-tab" id="tabIphone" type="button" role="tab" aria-selected="false" aria-controls="panelIphone">iPhone</button>
+      <button class="install-tab" id="tabPc" type="button" role="tab" aria-selected="false" aria-controls="panelPc">PC 브라우저</button>
+    </div>
+    <div class="install-panel" id="panelAndroid" role="tabpanel" aria-labelledby="tabAndroid">
+      <ol>
+        <li><b>Chrome</b> 앱에서 이 페이지를 엽니다.</li>
+        <li>상단의 브라우저 메뉴 <b>⋮</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누릅니다.</li>
+        <li>이름을 확인하고 <b>설치</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="panelIphone" role="tabpanel" aria-labelledby="tabIphone" hidden>
+      <ol>
+        <li><b>Safari</b>에서 이 페이지를 엽니다.</li>
+        <li>하단의 <b>공유</b> 버튼을 누릅니다.</li>
+        <li><b>홈 화면에 추가</b>를 고르고 <b>추가</b>를 누릅니다.</li>
+      </ol>
+    </div>
+    <div class="install-panel" id="panelPc" role="tabpanel" aria-labelledby="tabPc" hidden>
+      <ol>
+        <li><b>Chrome·Edge</b> 주소창 오른쪽의 설치 아이콘 또는 메뉴를 엽니다.</li>
+        <li><b>단골메모리 AI 설치</b>(또는 <b>앱으로 설치</b>)를 누릅니다.</li>
+        <li>새 창에서 앱처럼 열리고, 작업 표시줄·바탕화면에 바로가기를 만들 수 있습니다.</li>
+      </ol>
+    </div>
+    <div class="install-foot">이 브라우저가 설치 창을 바로 띄울 수 있으면 아래 [지금 설치하기] 버튼이 나타납니다. 버튼이 없으면 위 순서대로 홈 화면에 추가해 주세요. (기기·브라우저 버전에 따라 메뉴 이름이 조금 다를 수 있습니다.)</div>
+    <div class="install-actions">
+      <button class="btn btn-gold" id="installPromptBtn" type="button" hidden>지금 설치하기</button>
+      <button class="btn btn-outline" id="installCloseBtn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CONFIRM MODAL ================= -->
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg" tabindex="-1">
+    <div class="modal-badge" aria-hidden="true">❓</div>
+    <h3 id="confirmTitle">확인</h3>
+    <p class="confirm-msg" id="confirmMsg"></p>
+    <div class="install-actions">
+      <button class="btn btn-outline" id="confirmCancelBtn" type="button">취소</button>
+      <button class="btn btn-navy" id="confirmOkBtn" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= COPY FALLBACK MODAL ================= -->
+<div class="modal-backdrop" id="copyFallback" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="copyFallbackTitle" tabindex="-1">
+    <button class="modal-close" id="copyFallbackClose" type="button" aria-label="닫기">✕</button>
+    <div class="modal-badge" aria-hidden="true">📋</div>
+    <h3 id="copyFallbackTitle">직접 복사해 주세요</h3>
+    <p class="modal-lead">브라우저가 자동 복사를 막고 있어요. 아래 내용을 길게 누르거나 <b>Ctrl+A → Ctrl+C</b>로 복사해 주세요.</p>
+    <textarea class="fallback-ta" id="copyFallbackText" rows="10" readonly aria-label="복사할 내용"></textarea>
+    <div class="install-actions">
+      <button class="btn btn-outline" id="copyFallbackCloseBtn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ================= PRINT SHEET ================= -->
+<div id="printSheet" aria-hidden="true"></div>
+
+<script>
+/* =========================================================
+   단골메모리 AI (Dangol Memory AI / KeepTone CRM) — v1.0.0
+   외부 요청 0 · 모든 처리는 이 기기 브라우저 안에서만.
+   ========================================================= */
+'use strict';
+
+var APP_NAME = '단골메모리 AI';
+var APP_VERSION = '1.0.0';
+var STORAGE_KEY = 'keeptone.v1';
+var GUIDE_KEY = 'pgg.dangol-memory.v1';
+
+/* ---------- 업종 프리셋 (익명 예시 샘플 내장) ---------- */
+var INDUSTRIES = [
+  {
+    id: 'cafe', icon: '☕', name: '카페·디저트', short: '카페',
+    desc: '커피 취향과 좌석 선호를 기억하는 단골 수첩',
+    tip: '음료 취향(연하게·시럽·얼음)과 알레르기, 좋아하는 자리, 단체·포장 여부를 함께 적어 두면 응대가 빨라져요.',
+    tags: ['아메리카노', '연하게', '창가자리', '디저트', '포장', '단체'],
+    notePh: '예: 오늘 오전 전화. 해바라기 손님 세 번째. 아메리카노 연하게 시럽 없이, 창가 자리 좋아함. 견과류 알레르기 있음. 다음주 토요일 12월 27일 가족 4명 예약 문의. 계단 있는 자리는 싫어함. 주차 가능한지 확인해서 문자로 알려주기.',
+    fallbacks: { need: '상담에서 원하신 내용을 한 줄로 정리해 주세요.', caution: '메모에서 특이사항을 찾지 못했어요. 직접 확인해 주세요.', todo: '다음 연락 일정을 잡아 주세요.' },
+    samples: [
+      { alias: '단골 #C-012 · 해바라기님', tags: ['아메리카노', '연하게', '창가자리'], prefer: '아메리카노 연하게(시럽 없이), 창가 두 번째 자리', caution: '견과류 알레르기 · 샷 추가는 부담스러워하심', inquiry: '주말 오전 가족 4명 예약 문의', nextOffset: 4, timeline: [[-11, '첫 상담 · 아메리카노 연하게, 시럽 없이 확인'], [-2, '재방문 · 주말 가족 예약 가능 여부 문의']] },
+      { alias: '단골 #C-027 · 초코라떼 부장님', tags: ['디저트', '포장', '단체'], prefer: '달지 않은 디저트, 오후 3시 전후 방문, 포장 6개 이상', caution: '땅콩 알레르기 · 계산서(사업자) 발행 요청', inquiry: '사무실 단체 주문 견적 문의', nextOffset: -3, timeline: [[-18, '첫 방문 · 단체 주문 견적 문의'], [-5, '견적 안내 후 연락 대기 중'], [-3, '약속일 · 재연락 필요']] },
+      { alias: '단골 #C-031 · 조용한 오후님', tags: ['조용한', '리필', '콘센트'], prefer: '구석 자리와 콘센트, 오후 2~4시 조용한 시간대', caution: '통화가 긴 편이라 자리 배려 필요', inquiry: '노트북 작업 가능한 자리 문의', nextOffset: 11, timeline: [[-7, '재방문 · 콘센트 있는 구석 자리 안내']] }
+    ]
+  },
+  {
+    id: 'pension', icon: '🏡', name: '펜션·숙박', short: '펜션',
+    desc: '객실 취향과 도착 시간, 반려동물 동반을 기억',
+    tip: '인원·도착 예정 시간·바베큐 이용 여부와 계단·소음 배려 사항을 함께 적어 두면 체크인 응대가 매끄러워요.',
+    tags: ['가족', '커플', '바베큐', '반려견', '조용한', '단체'],
+    notePh: '예: 전화 상담. 가족객실 세 가족님, 다음 연휴에 가족 2채 문의. 일찍 입실 원하시고 바베큐 이용. 작은 아이가 있어 계단 있는 객실은 불편해하심. 조식 인원 확인해서 문자로 안내하기.',
+    fallbacks: { need: '원하시는 객실·일정을 한 줄로 정리해 주세요.', caution: '메모에서 특이사항을 찾지 못했어요. 직접 확인해 주세요.', todo: '예약 가능 여부와 안내 문자 일정을 잡아 주세요.' },
+    samples: [
+      { alias: '단골 #P-104 · 가족객실 세 가족님', tags: ['가족', '바베큐', '조식'], prefer: '가족 단위, 바베큐 이용, 일찍 입실 원함', caution: '계단 있는 객실은 불편 · 작은 아이 동반(소음 배려)', inquiry: '다음 연휴 가족 객실 2채 문의', nextOffset: 6, timeline: [[-14, '첫 문의 · 다음 연휴 가족 객실 2채 가능 여부'], [-3, '가능 날짜와 요금 안내']] },
+      { alias: '단골 #P-118 · 두부산책 커플님', tags: ['커플', '반려견', '조용한'], prefer: '반려견 동반 가능한 독채, 조용한 바다 전망', caution: '반려견 알레르기 있는 다른 손님과 동선 분리', inquiry: '주말 1박 강아지 동반 가능 여부 문의', nextOffset: 13, timeline: [[-9, '재문의 · 반려견 동반 독채 주말 가능 여부']] },
+      { alias: '단골 #P-121 · 등산회 단체님', tags: ['단체', '도착시간'], prefer: '단체 10명, 늦은 도착 예정(저녁 9시 전후)', caution: '늦은 입실 안내 필요 · 주차 4대', inquiry: '단체 이용 요금·주차 문의', nextOffset: -1, timeline: [[-10, '단체 10명 문의 · 주차 4대 확인'], [-1, '약속일 · 늦은 입실 안내 필요']] }
+    ]
+  },
+  {
+    id: 'realty', icon: '🏢', name: '공인중개사·부동산', short: '부동산',
+    desc: '희망 조건과 절대 조건을 기억하는 상담 수첩',
+    tip: '예산·지역·면적 같은 조건과 "절대 안 되는 것"(반려동물·층·방향 등), 방문 가능 시간을 함께 적어 두면 매물 추천이 정확해져요.',
+    tags: ['월세', '매매', '상가', '흥해', '초등학교', '주차'],
+    notePh: '예: 흥해 신혼부부님 전화 상담. 월세 보증금 1,000만 원 이하 원룸 찾음. 반려묘 동반 가능 매물만. 즉시 입주 희망. 초등학교 가까운 곳이면 좋음. 이번 주 금요일 오후에 보러 오기로 함. 매물 나오면 문자로 보내주기.',
+    fallbacks: { need: '희망 조건(예산·지역·면적)을 한 줄로 정리해 주세요.', caution: '꼭 확인해야 할 조건(반려동물·층·입주일 등)을 적어 주세요.', todo: '매물 확인 후 연락·방문 일정을 잡아 주세요.' },
+    samples: [
+      { alias: '단골 #R-201 · 흥해 신혼부부님', tags: ['월세', '흥해', '소형'], prefer: '흥해읍 월세 보증금 1,000만 원 이하, 1~2룸', caution: '반려묘 동반 가능 매물만 · 즉시 입주 희망', inquiry: '흥해읍 원룸 월세 매물 문의', nextOffset: 2, timeline: [[-8, '첫 상담 · 예산과 지역 조건 확인'], [-2, '매물 두 곳 문자 안내']] },
+      { alias: '단골 #R-207 · 포항초 매매 고객님', tags: ['매매', '초등학교', '아파트'], prefer: '초등학교 가까운 아파트, 25평 전후, 3억 원대', caution: '융자·등기 확인 필수 · 주말 방문만 가능', inquiry: '북구 아파트 시세와 매물 문의', nextOffset: 8, timeline: [[-6, '시세 문의 · 후보 단지 세 곳 정리']] },
+      { alias: '단골 #R-212 · 상가 임대 탐색님', tags: ['상가', '임대', '주차'], prefer: '유동인구 있는 상가, 1층, 주차 2대 이상', caution: '권리금·원상복구 조건 꼼꼼히 확인 필요', inquiry: '상가 임대 조건·권리금 문의', nextOffset: -4, timeline: [[-15, '첫 문의 · 상가 임대 조건'], [-4, '약속일 · 임대인 확인 후 회신 예정']] }
+    ]
+  },
+  {
+    id: 'clinic', icon: '🩺', name: '병원·요양기관 상담', short: '병원·요양',
+    desc: '예약 시간과 동행·배려 사항을 기억하는 상담 데스크',
+    tip: '진료과·예약 시간대, 보호자 동행 여부, 이동·대기 배려 사항(계단·엘리베이터·큰 소리 등)만 적고, 질병명 같은 민감한 내용은 적지 마세요.',
+    tags: ['예약', '재활', '검진', '보호자', '오전', '주말'],
+    notePh: '예: 어머니 보호자님 전화 상담. 건강검진 예약 문의. 보호자 동행하고 설명 시간이 필요함. 큰 소리나 빠른 설명은 어려워하심. 공복 검사 안내 필요. 다음 주 수요일 오전으로 예약 잡아 드리고 전날 문자로 리마인드하기.',
+    fallbacks: { need: '원하시는 진료·검진·예약 내용을 한 줄로 정리해 주세요.', caution: '배려·동행·이동 관련 사항을 적어 주세요. 질병명 등 민감 정보는 적지 마세요.', todo: '예약 확인과 안내 문자 일정을 잡아 주세요.' },
+    samples: [
+      { alias: '단골 #H-305 · 허리 관리 고객님', tags: ['재활', '예약', '오전'], prefer: '오전 예약, 주 2회 재활 프로그램, 주차 안내', caution: '계단 이용 어려움 · 엘리베이터 가까운 대기 위치', inquiry: '재활 프로그램 일정·비용 문의', nextOffset: 3, timeline: [[-12, '첫 상담 · 재활 프로그램 일정 안내'], [-4, '세 번째 방문 · 오전 예약 선호 확인']] },
+      { alias: '단골 #H-311 · 어머니 보호자님', tags: ['보호자', '동행', '검진'], prefer: '보호자 동행, 검진 결과 설명 시간 필요', caution: '큰 소리·빠른 설명은 어려워하심 · 처방 변경 시 재확인', inquiry: '건강검진 예약과 준비사항 문의', nextOffset: 9, timeline: [[-7, '검진 예약 문의 · 준비사항 안내 필요']] },
+      { alias: '단골 #H-318 · 정기검진 직장인님', tags: ['검진', '주말', '간결'], prefer: '주말 오전 예약, 대기 시간 짧은 시간대', caution: '공복 검사 · 결과 안내는 문자로 요청', inquiry: '주말 검진 예약 가능 여부 문의', nextOffset: -2, timeline: [[-16, '정기검진 예약 · 주말 오전 배정'], [-2, '약속일 · 예약 확인 연락 필요']] }
+    ]
+  }
+];
+
+/* ---------- 상황별 응대 문구 (5상황 × 3톤) ---------- */
+var SITUATIONS = [
+  { id: 'revisit', icon: '🤝', name: '재방문 감사', desc: '다시 찾아 주신 손님께 감사와 다음 방문 초대', label: '오늘 함께하신 일·다음 방문 안내', hint: '손님이라면 한 문장으로 적어 주세요. 비우면 기본 문구가 들어가요.', ph: '예: 다음 주말에도 새 디저트를 준비해 둘게요.', detailDefault: '오늘 함께해 주셔서 큰 힘이 되었습니다.' },
+  { id: 'remind', icon: '📅', name: '예약 리마인드', desc: '약속한 예약 일시와 장소를 다시 안내', label: '예약 일시·인원·내용', hint: '예: 12월 24일(목) 오전 11시, 4명, 창가 자리', ph: '예: 12월 24일(목) 오전 11시, 4명, 창가 자리로 준비해 두었습니다.', detailDefault: '약속하신 일정대로 미리 준비해 두었습니다.' },
+  { id: 'apology', icon: '🙏', name: '민원 사과', desc: '불편을 드린 점을 사과하고 해결 방법 안내', label: '불편 내용과 해결·보상 방법', hint: '예: 기다리게 해 죄송합니다. 다음 방문 시 음료를 서비스로 대접하겠습니다.', ph: '예: 기다리게 해 죄송합니다. 다음 방문 시 음료를 서비스로 대접하겠습니다.', detailDefault: '불편하셨던 부분은 바로 확인해서 고치겠습니다.' },
+  { id: 'birthday', icon: '🎂', name: '생일·기념일', desc: '기억하고 있던 특별한 날을 축하하며 혜택 안내', label: '축하 인사·혜택', hint: '예: 이번 달 안에 오시면 디저트를 서비스로 드립니다.', ph: '예: 이번 달 안에 오시면 디저트를 서비스로 드립니다.', detailDefault: '작은 마음이지만 이번 달 안에 오시면 작은 선물을 준비해 두었습니다.' },
+  { id: 'followup', icon: '📝', name: '미팅 후 팔로업', desc: '만남 뒤 약속한 다음 단계와 일정을 정리', label: '약속한 다음 단계', hint: '예: 다음 주 화요일까지 견적서를 정리해서 보내드리겠습니다.', ph: '예: 다음 주 화요일까지 견적서를 정리해서 보내드리겠습니다.', detailDefault: '오늘 나눈 내용을 정리해서 조만간 다시 알려드리겠습니다.' }
+];
+
+var REPLY_TEMPLATES = {
+  revisit: {
+    polite: '{name}님, {shop}에 들러 주셔서 감사합니다. {detail} 다음에 오실 때도 미리 챙겨 두겠습니다. 감사합니다.',
+    friendly: '{name}님, {shop}에 와 주셔서 고마워요! {detail} 다음에 또 들러 주세요. 좋아하시는 건 제가 기억하고 있을게요!',
+    concise: '{name}님, 오늘 방문 감사합니다. {detail} 다음에도 편하게 들러 주세요. — {shop}'
+  },
+  remind: {
+    polite: '{name}님, 안녕하세요. {shop}입니다. 예약해 주신 일정을 다시 한번 안내드립니다. {detail} 일정 변경이나 궁금한 점이 있으시면 편하게 연락 주세요. 기다리고 있겠습니다.',
+    friendly: '{name}님, {shop}에서 연락드려요! 약속하신 날짜가 다가와서 미리 알려드려요. {detail} 편하게 오세요. 변동이 있으면 미리 말씀해 주시면 맞춰 둘게요!',
+    concise: '[{shop}] {name}님, 예약 안내드립니다. {detail} 변경 시 미리 연락 부탁드립니다.'
+  },
+  apology: {
+    polite: '{name}님, {shop} 이용에 불편을 드려 정말 죄송합니다. {detail} 같은 일이 다시 생기지 않도록 꼼꼼히 살피겠습니다. 너그럽게 이해해 주시면 감사하겠습니다.',
+    friendly: '{name}님, 불편하게 해 드려 정말 미안해요. {detail} 다음에는 더 편하게 모실 수 있도록 제가 잘 챙길게요. 한 번 더 믿고 와 주시면 고맙겠습니다.',
+    concise: '{name}님, 불편을 드려 죄송합니다. {detail} 재발하지 않도록 바로 고치겠습니다. — {shop}'
+  },
+  birthday: {
+    polite: '{name}님, 생일을 진심으로 축하드립니다. {shop}에서 {name}님의 특별한 날을 기억하고 있었습니다. {detail} 좋은 하루 보내시길 바랍니다.',
+    friendly: '{name}님, 생일 축하해요! {shop}에서 {name}님의 특별한 날을 기억하고 있답니다. {detail} 올 한 해도 좋은 일만 가득하길 바랄게요!',
+    concise: '{name}님, 생일 축하드립니다. {detail} — {shop}'
+  },
+  followup: {
+    polite: '{name}님, 오늘 시간 내어 만나 주셔서 감사합니다. {detail} 진행 상황은 다시 정리해서 알려드리겠습니다. 궁금한 점이 있으시면 언제든 말씀해 주세요. — {shop}',
+    friendly: '{name}님, 오늘 이야기 나눠 주셔서 고마워요! {detail} 진행되는 대로 바로 알려드릴게요. 편하게 연락 주세요!',
+    concise: '{name}님, 오늘 미팅 감사합니다. {detail} 정리되면 바로 안내드리겠습니다. — {shop}'
+  }
+};
+
+/* ---------- 메모 정리용 키워드 규칙 ---------- */
+var KW_NEED = ['아메리카노', '라떼', '커피', '음료', '디저트', '케이크', '빵', '메뉴', '예약', '문의', '상담', '견적', '시세', '매물', '임대', '전세', '월세', '매매', '상가', '원룸', '아파트', '숙박', '객실', '펜션', '바베큐', '조식', '진료', '검진', '재활', '치료', '접종', '예약금', '주차', '배달', '포장', '단체', '가족', '선물', '포인트', '할인', '회원권', '정기', '원함', '선호', '찾음', '찾는', '필요', '가능한지', '가능 여부', '좋아함', '좋아하'];
+var KW_CAUTION = ['알레르기', '알러지', '주의', '민감', '조심', '싫어', '불편', '계단', '시럽', '연하게', '진하게', '소음', '시끄러', '반려', '강아지', '고양이', '어두', '카페인', '유당', '견과', '호두', '땅콩', '복숭아', '우유', '얼음', '늦은', '늦게', '급한', '빠른', '천천', '공복', '대기', '어려', '힘들', '배려', '동행', '눈부심', '미끄러'];
+var KW_TODO = ['다음', '예약', '약속', '문자', '연락', '보내', '확인', '준비', '안내', '리마인드', '견적', '발송', '입금', '픽업', '배송', '정리', '알려', '회신', '답변', '체크', '잡기', '잡아', '드리기', '드려', '주기', '하기', '할 것', '해야']; 
+var WEEKDAYS = { '일': 0, '월': 1, '화': 2, '수': 3, '목': 4, '금': 5, '토': 6 };
+var WD_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+
+/* =========================================================
+   유틸리티
+   ========================================================= */
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmtDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function todayStart() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function todayStr() { return fmtDate(todayStart()); }
+function isoOffset(offset) { var d = todayStart(); d.setDate(d.getDate() + offset); return fmtDate(d); }
+function nowISO() { return new Date().toISOString(); }
+function parseYMD(s) {
+  var m = String(s || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!m) return null;
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  d.setHours(0, 0, 0, 0);
+  if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+  return d;
+}
+function prettyDate(ymd) {
+  var d = parseYMD(ymd); if (!d) return ymd || '';
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD_NAMES[d.getDay()] + ')';
+}
+function diffDaysFromToday(ymd) {
+  var d = parseYMD(ymd); if (!d) return null;
+  return Math.round((d.getTime() - todayStart().getTime()) / 86400000);
+}
+function uid() { return 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function hasAny(text, list) { for (var i = 0; i < list.length; i++) { if (text.indexOf(list[i]) !== -1) return list[i]; } return ''; }
+function uniq(arr) { var out = []; for (var i = 0; i < arr.length; i++) { if (out.indexOf(arr[i]) === -1) out.push(arr[i]); } return out; }
+function cleanSpaces(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+function parseTags(str) {
+  var parts = String(str || '').split(/[,，\/#]+/);
+  var out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var t = parts[i].trim().replace(/^#/, '');
+    if (t && out.indexOf(t) === -1) out.push(t);
+    if (out.length >= 8) break;
+  }
+  return out;
+}
+function findCard(id) { for (var i = 0; i < state.cards.length; i++) { if (state.cards[i].id === id) return state.cards[i]; } return null; }
+function callName(raw) {
+  var s = String(raw || '').trim();
+  if (s.indexOf('·') !== -1) s = s.split('·').pop();
+  s = s.trim().replace(/님$/, '').trim();
+  return s || '고객';
+}
+function industryById(id) { for (var i = 0; i < INDUSTRIES.length; i++) { if (INDUSTRIES[i].id === id) return INDUSTRIES[i]; } return INDUSTRIES[0]; }
+function situationById(id) { for (var i = 0; i < SITUATIONS.length; i++) { if (SITUATIONS[i].id === id) return SITUATIONS[i]; } return SITUATIONS[0]; }
+
+/* =========================================================
+   상태 저장 (localStorage · 실패 시 메모리 폴백)
+   ========================================================= */
+var memFallback = null;
+
+function readRaw() {
+  try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return memFallback; }
+}
+function writeRaw(v) {
+  try { window.localStorage.setItem(STORAGE_KEY, v); } catch (e) { memFallback = v; }
+}
+
+function normalizeCard(c) {
+  c = c && typeof c === 'object' ? c : {};
+  var tl = Array.isArray(c.timeline) ? c.timeline : [];
+  var timeline = [];
+  for (var i = 0; i < tl.length; i++) {
+    var t = tl[i] || {};
+    var text = cleanSpaces(t.text || '');
+    if (!text) continue;
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') ? t.date : todayStr();
+    timeline.push({ id: t.id || uid(), date: date, text: text.slice(0, 300) });
+  }
+  timeline.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+  return {
+    id: c.id || uid(),
+    alias: cleanSpaces(c.alias || '별명 없는 단골').slice(0, 40),
+    tags: Array.isArray(c.tags) ? parseTags(c.tags.join(',')) : parseTags(c.tags || ''),
+    prefer: cleanSpaces(c.prefer || '').slice(0, 300),
+    caution: cleanSpaces(c.caution || '').slice(0, 300),
+    inquiry: cleanSpaces(c.inquiry || '').slice(0, 300),
+    nextDate: /^\d{4}-\d{2}-\d{2}$/.test(c.nextDate || '') ? c.nextDate : '',
+    timeline: timeline,
+    created: c.created || nowISO(),
+    updated: c.updated || nowISO()
+  };
+}
+
+function normalizeState(s) {
+  s = s && typeof s === 'object' ? s : {};
+  var ind = industryById(s.industry || 'cafe').id;
+  var cards = [];
+  if (Array.isArray(s.cards)) { for (var i = 0; i < s.cards.length; i++) { cards.push(normalizeCard(s.cards[i])); } }
+  return { version: 1, industry: ind, shopName: cleanSpaces(s.shopName || '').slice(0, 30), cards: cards, updatedAt: s.updatedAt || '', tone: s.tone || 'polite' };
+}
+
+function buildSamples(indId) {
+  var ind = industryById(indId);
+  var out = [];
+  for (var i = 0; i < ind.samples.length; i++) {
+    var s = ind.samples[i];
+    var tl = [];
+    for (var j = 0; j < s.timeline.length; j++) {
+      tl.push({ id: uid(), date: isoOffset(s.timeline[j][0]), text: s.timeline[j][1] });
+    }
+    tl.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+    out.push({
+      id: uid(), alias: s.alias, tags: s.tags.slice(), prefer: s.prefer, caution: s.caution, inquiry: s.inquiry,
+      nextDate: s.nextOffset === null ? '' : isoOffset(s.nextOffset), timeline: tl, created: nowISO(), updated: nowISO()
+    });
+  }
+  return out;
+}
+
+function loadState() {
+  var raw = readRaw();
+  if (raw) {
+    try {
+      var s = JSON.parse(raw);
+      if (s && typeof s === 'object' && Array.isArray(s.cards)) return normalizeState(s);
+    } catch (e) { /* 손상된 저장값은 새로 시작 */ }
+  }
+  var fresh = { version: 1, industry: 'cafe', shopName: '', cards: buildSamples('cafe'), updatedAt: nowISO(), tone: 'polite' };
+  try { writeRaw(JSON.stringify(fresh)); } catch (e) { /* 저장 실패 시 메모리 상태로만 동작 */ }
+  return fresh;
+}
+
+function saveState() {
+  state.updatedAt = nowISO();
+  writeRaw(JSON.stringify(state));
+}
+
+var state = loadState();
+var ui = { tab: 'setup', query: '', filter: 'all', situation: 'revisit', tone: state.tone || 'polite', ctone: 'polite' };
+var lastConvert = null;
+var lastReply = '';
+
+/* =========================================================
+   토스트 · 모달 · 복사 · 다운로드
+   ========================================================= */
+var toastTimer = null;
+function toast(msg) {
+  var t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  t.classList.add('is-show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    t.classList.remove('is-show');
+    setTimeout(function () { t.hidden = true; }, 240);
+  }, 2500);
+}
+
+var openModalEl = null;
+var confirmCb = null;
+function openModal(el) {
+  if (!el) return;
+  el.hidden = false;
+  openModalEl = el;
+  var card = el.querySelector('.modal-card');
+  if (card) setTimeout(function () { try { card.focus(); } catch (e) {} }, 30);
+}
+function closeModal(el) {
+  if (!el) return;
+  el.hidden = true;
+  if (openModalEl === el) openModalEl = null;
+}
+function askConfirm(title, msg, okLabel, cb) {
+  $('#confirmTitle').textContent = title;
+  $('#confirmMsg').textContent = msg;
+  $('#confirmOkBtn').textContent = okLabel || '확인';
+  confirmCb = cb || null;
+  openModal($('#confirmModal'));
+}
+
+function copyText(text) {
+  if (!text) { toast('복사할 내용이 없어요.'); return; }
+  var ok = false;
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    document.body.removeChild(ta);
+  } catch (e) { ok = false; }
+  if (ok) {
+    toast('복사했어요. 카카오톡·문자에 붙여 넣어 보내세요.');
+  } else {
+    $('#copyFallbackText').value = text;
+    openModal($('#copyFallback'));
+  }
+}
+
+function downloadFile(name, content, mime) {
+  var blob = new Blob([content], { type: mime + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () {
+    URL.revokeObjectURL(url);
+    if (a.parentNode) a.parentNode.removeChild(a);
+  }, 500);
+}
+
+/* =========================================================
+   탭 전환
+   ========================================================= */
+var tabBtns = $$('.tab');
+var panels = $$('.panel');
+function setTab(name) {
+  var found = false;
+  for (var i = 0; i < tabBtns.length; i++) { if (tabBtns[i].getAttribute('data-tab') === name) found = true; }
+  if (!found) name = 'setup';
+  ui.tab = name;
+  for (var j = 0; j < tabBtns.length; j++) {
+    var b = tabBtns[j];
+    var on = b.getAttribute('data-tab') === name;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.setAttribute('tabindex', on ? '0' : '-1');
+  }
+  for (var k = 0; k < panels.length; k++) {
+    var p = panels[k];
+    var show = p.id === 'panel-' + name;
+    if (show) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+  }
+  if (name === 'backup') updateStats();
+  if (name === 'cards') { renderCards(); }
+  if (name === 'convert') renderConvertTargets();
+  if (name === 'reply') renderReplyCardSelect();
+}
+
+/* =========================================================
+   STEP 1 : 업종 프리셋
+   ========================================================= */
+function renderIndustry() {
+  var grid = $('#industryGrid');
+  var html = '';
+  for (var i = 0; i < INDUSTRIES.length; i++) {
+    var ind = INDUSTRIES[i];
+    var on = state.industry === ind.id;
+    html += '<button type="button" class="ind-card' + (on ? ' is-active' : '') + '" data-ind="' + esc(ind.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="ind-ico" aria-hidden="true">' + ind.icon + '</span>' +
+      '<span class="ind-name">' + esc(ind.name) + '</span>' +
+      '<span class="ind-desc">' + esc(ind.desc) + '</span>' +
+      '</button>';
+  }
+  grid.innerHTML = html;
+
+  var cur = industryById(state.industry);
+  var chips = '';
+  for (var t = 0; t < cur.tags.length; t++) { chips += '<span class="chip chip-sage">#' + esc(cur.tags[t]) + '</span>'; }
+  $('#presetDetail').innerHTML =
+    '<div>' +
+      '<h3>' + cur.icon + ' ' + esc(cur.name) + '</h3>' +
+      '<p>' + esc(cur.desc) + '. ' + esc(cur.tip) + '</p>' +
+      '<div class="chips" aria-label="이 업종 추천 태그">' + chips + '</div>' +
+    '</div>' +
+    '<div class="preset-side">' +
+      '<div class="field">' +
+        '<label for="shopNameInput">매장 호칭 <span class="hint">(선택 · 응대 문구에 쓰여요)</span></label>' +
+        '<input type="text" id="shopNameInput" maxlength="30" autocomplete="off" placeholder="예: ○○카페 (비우면 \'저희 가게\')" value="' + esc(state.shopName) + '">' +
+      '</div>' +
+      '<button type="button" class="btn btn-sage btn-block" id="loadSamplesBtn">🌱 이 업종 익명 예시 3장 불러오기</button>' +
+      '<span class="hint" style="font-size:11.5px;color:var(--muted)">예시는 모두 가상의 별명·코드이며 실제 개인정보가 아닙니다. 불러오면 지금 카드가 예시로 바뀝니다.</span>' +
+    '</div>';
+
+  var raw = $('#rawNote');
+  if (raw) raw.placeholder = cur.notePh;
+}
+
+function loadSamplesForIndustry(indId, force) {
+  var ind = industryById(indId);
+  var doIt = function () {
+    state.cards = buildSamples(indId);
+    saveState();
+    renderCards();
+    updateStats();
+    toast(ind.short + ' 업종 익명 예시 3장을 불러왔어요.');
+  };
+  if (!force && state.cards.length > 0) {
+    askConfirm('예시 샘플로 채울까요?', '지금 기억 카드 ' + state.cards.length + '장이 ' + ind.name + ' 익명 예시 3장으로 바뀝니다.\n지금 카드가 필요하면 먼저 [백업·보안]에서 JSON으로 내려받아 두세요.', '예시 불러오기', doIt);
+  } else {
+    doIt();
+  }
+}
+
+/* =========================================================
+   STEP 2 : 기억 카드 & 타임라인
+   ========================================================= */
+function ddayInfo(ymd) {
+  var d = diffDaysFromToday(ymd);
+  if (d === null) return null;
+  var label, cls;
+  if (d < 0) { label = d === -1 ? '어제 약속' : '지난 약속 · ' + Math.abs(d) + '일 지남'; cls = 'is-past'; }
+  else if (d === 0) { label = '오늘 약속'; cls = 'is-today'; }
+  else if (d <= 7) { label = 'D-' + d + ' · 임박'; cls = 'is-soon'; }
+  else { label = 'D-' + d; cls = 'is-future'; }
+  return { label: label, cls: cls, days: d, pretty: prettyDate(ymd) };
+}
+
+function cardMatches(c, q) {
+  if (!q) return true;
+  var hay = [c.alias, c.prefer, c.caution, c.inquiry, c.tags.join(' '), c.nextDate, c.nextDate ? prettyDate(c.nextDate) : ''];
+  for (var i = 0; i < c.timeline.length; i++) hay.push(c.timeline[i].text);
+  return hay.join(' ').toLowerCase().indexOf(q) !== -1;
+}
+
+function cardMatchesFilter(c) {
+  var f = ui.filter;
+  if (f === 'all') return true;
+  if (f === 'soon') { var d = diffDaysFromToday(c.nextDate); return d !== null && d >= 0 && d <= 7; }
+  if (f === 'past') { var d2 = diffDaysFromToday(c.nextDate); return d2 !== null && d2 < 0; }
+  if (f === 'caution') return !!c.caution;
+  if (f.indexOf('tag:') === 0) return c.tags.indexOf(f.slice(4)) !== -1;
+  return true;
+}
+
+function renderFilterChips() {
+  var tagCount = {};
+  for (var i = 0; i < state.cards.length; i++) {
+    for (var j = 0; j < state.cards[i].tags.length; j++) {
+      var t = state.cards[i].tags[j];
+      tagCount[t] = (tagCount[t] || 0) + 1;
+    }
+  }
+  var tags = Object.keys(tagCount).sort(function (a, b) { return tagCount[b] - tagCount[a]; }).slice(0, 8);
+  var defs = [
+    { id: 'all', label: '전체' },
+    { id: 'soon', label: '약속 임박(D-7)' },
+    { id: 'past', label: '지난 약속' },
+    { id: 'caution', label: '주의사항 있음' }
+  ];
+  for (var k = 0; k < tags.length; k++) defs.push({ id: 'tag:' + tags[k], label: '#' + tags[k] });
+  var html = '';
+  for (var m = 0; m < defs.length; m++) {
+    var on = ui.filter === defs[m].id;
+    html += '<button type="button" class="fchip' + (on ? ' is-active' : '') + '" data-filter="' + esc(defs[m].id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(defs[m].label) + '</button>';
+  }
+  $('#filterChips').innerHTML = html;
+}
+
+function renderCards() {
+  renderFilterChips();
+  var q = cleanSpaces(ui.query).toLowerCase();
+  var list = [];
+  for (var i = 0; i < state.cards.length; i++) {
+    var c = state.cards[i];
+    if (cardMatches(c, q) && cardMatchesFilter(c)) list.push(c);
+  }
+  // 약속일이 있는 카드를 가까운 순으로, 나머지는 뒤에
+  list.sort(function (a, b) {
+    var da = a.nextDate ? diffDaysFromToday(a.nextDate) : 9999;
+    var db = b.nextDate ? diffDaysFromToday(b.nextDate) : 9999;
+    if (da < 0) da = 500 + da;
+    if (db < 0) db = 500 + db;
+    if (da !== db) return da - db;
+    return (a.alias < b.alias) ? -1 : 1;
+  });
+
+  $('#cardCount').textContent = '기억 카드 ' + state.cards.length + '장 중 ' + list.length + '장 보기' + (q ? ' · "' + ui.query.trim() + '" 검색' : '');
+
+  var box = $('#cardList');
+  if (!list.length) {
+    var emptyMsg = state.cards.length === 0
+      ? '<h3>아직 기억 카드가 없어요</h3><p>왼쪽 입력칸에서 첫 단골을 등록하거나, 이 업종의 익명 예시를 불러와 둘러보세요.</p><button type="button" class="btn btn-sage" id="emptySampleBtn">🌱 이 업종 예시 3장 불러오기</button>'
+      : '<h3>조건에 맞는 카드가 없어요</h3><p>검색어나 필터를 바꿔 보세요.</p><button type="button" class="btn btn-outline" id="emptyResetFilter">검색·필터 초기화</button>';
+    box.innerHTML = '<div class="empty-state"><span class="es-ico" aria-hidden="true">🗂️</span>' + emptyMsg + '</div>';
+    return;
+  }
+
+  var html = '';
+  for (var n = 0; n < list.length; n++) {
+    var card = list[n];
+    var dd = card.nextDate ? ddayInfo(card.nextDate) : null;
+    var cardCls = 'mcard' + (dd ? (dd.cls === 'is-soon' || dd.cls === 'is-today' ? ' is-soon-card' : (dd.cls === 'is-past' ? ' is-past-card' : '')) : '');
+    var tagsHtml = '';
+    for (var t = 0; t < card.tags.length; t++) tagsHtml += '<span class="chip chip-gold">#' + esc(card.tags[t]) + '</span>';
+    var fields = '';
+    if (card.prefer) fields += '<div><dt>선호</dt><dd>' + esc(card.prefer) + '</dd></div>';
+    if (card.caution) fields += '<div class="m-caution"><dt>주의사항</dt><dd>' + esc(card.caution) + '</dd></div>';
+    if (card.inquiry) fields += '<div><dt>이전 문의</dt><dd>' + esc(card.inquiry) + '</dd></div>';
+    if (card.nextDate && dd) fields += '<div><dt>다음 약속</dt><dd>' + esc(dd.pretty) + ' · ' + esc(card.nextDate) + '</dd></div>';
+
+    var tlHtml = '';
+    var shown = card.timeline.slice(0, 3);
+    for (var x = 0; x < shown.length; x++) {
+      tlHtml += '<li><time datetime="' + esc(shown[x].date) + '">' + esc(shown[x].date.slice(5)) + '</time><span>' + esc(shown[x].text) + '</span></li>';
+    }
+    if (!shown.length) tlHtml = '<li><span>아직 기록이 없어요. 아래에 방문·상담 메모를 한 줄 남겨 보세요.</span></li>';
+    else if (card.timeline.length > 3) tlHtml += '<li class="tl-more">외 ' + (card.timeline.length - 3) + '개 기록 더 있음</li>';
+
+    html += '<article class="' + cardCls + '" data-card="' + esc(card.id) + '">' +
+      '<div class="mcard-top">' +
+        '<div><h3>' + esc(card.alias) + '</h3><div class="mcard-tags">' + tagsHtml + '</div></div>' +
+        (dd ? '<span class="dday ' + dd.cls + '">' + esc(dd.label) + '</span>' : '') +
+      '</div>' +
+      (fields ? '<dl class="mcard-fields">' + fields + '</dl>' : '') +
+      '<div class="mcard-tl">' +
+        '<div class="mcard-tl-head">타임라인 (' + card.timeline.length + ')</div>' +
+        '<ul class="tl-list">' + tlHtml + '</ul>' +
+        '<form class="tl-add" data-tl="' + esc(card.id) + '">' +
+          '<input type="text" name="tl" maxlength="200" autocomplete="off" placeholder="타임라인에 한 줄 남기기 (예: 재방문 · 아메리카노 연하게 주문)" aria-label="타임라인 기록 추가">' +
+          '<button class="btn btn-soft btn-sm" type="submit">기록</button>' +
+        '</form>' +
+      '</div>' +
+      '<div class="mcard-actions">' +
+        '<button class="btn btn-outline btn-sm" type="button" data-act="edit">✏️ 수정</button>' +
+        '<button class="btn btn-danger btn-sm" type="button" data-act="delete">🗑️ 삭제</button>' +
+      '</div>' +
+    '</article>';
+  }
+  box.innerHTML = html;
+}
+
+function resetCardForm() {
+  $('#cardId').value = '';
+  $('#fAlias').value = '';
+  $('#fTags').value = '';
+  $('#fPrefer').value = '';
+  $('#fCaution').value = '';
+  $('#fInquiry').value = '';
+  $('#fNext').value = '';
+  $('#cardFormTitle').innerHTML = '새 기억 카드 <small>실명 대신 별명·코드</small>';
+  $('#saveCardBtn').textContent = '💾 기억 카드 저장';
+}
+
+function fillCardForm(card) {
+  $('#cardId').value = card.id;
+  $('#fAlias').value = card.alias;
+  $('#fTags').value = card.tags.join(', ');
+  $('#fPrefer').value = card.prefer;
+  $('#fCaution').value = card.caution;
+  $('#fInquiry').value = card.inquiry;
+  $('#fNext').value = card.nextDate;
+  $('#cardFormTitle').innerHTML = '기억 카드 수정 <small>내용을 고치고 저장하세요</small>';
+  $('#saveCardBtn').textContent = '💾 수정 내용 저장';
+  var form = $('#cardForm');
+  if (form && form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(function () { try { $('#fAlias').focus(); } catch (e) {} }, 260);
+}
+
+function submitCardForm(e) {
+  e.preventDefault();
+  var alias = cleanSpaces($('#fAlias').value);
+  if (!alias) { toast('별명이나 코드를 먼저 적어 주세요. (예: 단골 #C-012 · 해바라기님)'); $('#fAlias').focus(); return; }
+  var nextDate = $('#fNext').value || '';
+  if (nextDate && !parseYMD(nextDate)) nextDate = '';
+  var id = $('#cardId').value;
+  var data = {
+    alias: alias,
+    tags: parseTags($('#fTags').value),
+    prefer: cleanSpaces($('#fPrefer').value),
+    caution: cleanSpaces($('#fCaution').value),
+    inquiry: cleanSpaces($('#fInquiry').value),
+    nextDate: nextDate,
+    updated: nowISO()
+  };
+  if (id) {
+    var c = findCard(id);
+    if (c) {
+      c.alias = data.alias; c.tags = data.tags; c.prefer = data.prefer; c.caution = data.caution; c.inquiry = data.inquiry; c.nextDate = data.nextDate; c.updated = data.updated;
+      toast('기억 카드를 수정했어요.');
+    } else {
+      state.cards.unshift(normalizeCard(data));
+      toast('기억 카드를 저장했어요.');
+    }
+  } else {
+    data.id = uid(); data.timeline = []; data.created = data.updated;
+    state.cards.unshift(normalizeCard(data));
+    toast('새 기억 카드를 저장했어요.');
+  }
+  saveState();
+  resetCardForm();
+  renderCards();
+  updateStats();
+}
+
+function addTimelineEntry(cardId, text, date) {
+  var c = findCard(cardId);
+  if (!c) return false;
+  text = cleanSpaces(text);
+  if (!text) return false;
+  c.timeline.unshift({ id: uid(), date: date || todayStr(), text: text.slice(0, 300) });
+  c.updated = nowISO();
+  return true;
+}
+
+/* =========================================================
+   STEP 3 : 메모 정리 (규칙 기반 5칸)
+   ========================================================= */
+function splitNote(raw) {
+  var parts = String(raw || '').replace(/\r/g, '').split(/[\n.!?。！？,，;；]+/);
+  var out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var s = cleanSpaces(parts[i]);
+    if (s.length > 1) out.push(s);
+  }
+  return out;
+}
+
+function mkYmd(y, m, d) {
+  y = +y; m = +m; d = +d;
+  if (m < 1 || m > 12 || d < 1 || d > 31) return '';
+  var dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return '';
+  dt.setHours(0, 0, 0, 0);
+  return fmtDate(dt);
+}
+
+function nextOccurrenceMonthDay(month, day) {
+  var now = todayStart();
+  var y = now.getFullYear();
+  var ymd = mkYmd(y, month, day);
+  if (!ymd) return '';
+  if (parseYMD(ymd).getTime() < now.getTime()) {
+    ymd = mkYmd(y + 1, month, day);
+  }
+  return ymd;
+}
+
+function extractDateCandidate(text) {
+  var t = String(text || '').replace(/\s+/g, ' ');
+  var m;
+  if ((m = t.match(/(20\d{2})\s*[-.\/]\s*(\d{1,2})\s*[-.\/]\s*(\d{1,2})/))) {
+    var ymd = mkYmd(m[1], m[2], m[3]);
+    if (ymd) return ymd;
+  }
+  if ((m = t.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/))) {
+    var md = nextOccurrenceMonthDay(+m[1], +m[2]);
+    if (md) return md;
+  }
+  if ((m = t.match(/(\d{1,2})\s*\/\s*(\d{1,2})/))) {
+    var md2 = nextOccurrenceMonthDay(+m[1], +m[2]);
+    if (md2) return md2;
+  }
+  var now = todayStart();
+  var cur = now.getDay();
+  if ((m = t.match(/(다음\s*주|이번\s*주|담주|차주)?\s*([일월화수목금토])요일/))) {
+    var target = WEEKDAYS[m[2]];
+    var prefix = m[1] || '';
+    var diff = (target - cur + 7) % 7;
+    if (prefix.indexOf('다음') !== -1 || prefix.indexOf('담주') !== -1 || prefix.indexOf('차주') !== -1) diff += 7;
+    else if (diff === 0) diff = 0;
+    var d = todayStart(); d.setDate(d.getDate() + diff);
+    return fmtDate(d);
+  }
+  if (/모레/.test(t)) return isoOffset(2);
+  if (/내일/.test(t)) return isoOffset(1);
+  if (/오늘/.test(t)) return isoOffset(0);
+  return '';
+}
+
+function trimItem(s) { s = cleanSpaces(s); return s.length > 110 ? s.slice(0, 108) + '…' : s; }
+
+function buildConvertReply(res, tone, name, shopName) {
+  var nameSafe = callName(name);
+  var shop = shopName || '저희 가게';
+  var need = res.needs.length ? trimItem(res.needs[0]) : '';
+  var caution = res.cautions.length ? trimItem(res.cautions[0]) : '';
+  var todo = res.todos.length ? trimItem(res.todos[0]) : '';
+  var dateLine = res.date ? prettyDate(res.date) : '';
+  var text = '';
+  if (tone === 'friendly') {
+    text = nameSafe + '님, 오늘 말씀해 주신 내용 잘 적어 두었어요!';
+    if (need) text += ' 「' + need + '」 잘 챙겨 둘게요.';
+    if (caution) text += ' 「' + caution + '」도 꼬박 기억할게요.';
+    if (dateLine) text += ' ' + dateLine + ' 일정에 맞춰 다시 연락드릴게요.';
+    else if (todo) text += ' 「' + todo + '」 준비되면 바로 알려드릴게요.';
+    text += ' 편하게 연락 주세요. — ' + shop;
+  } else if (tone === 'concise') {
+    text = '[' + shop + '] ' + nameSafe + '님, 남겨 주신 메모 정리했습니다.';
+    if (need) text += ' 요청: ' + need + '.';
+    if (caution) text += ' 주의: ' + caution + '.';
+    if (dateLine) text += ' 일정: ' + dateLine + '.';
+    else if (todo) text += ' 할 일: ' + todo + '.';
+    text += ' 확인 후 안내드리겠습니다.';
+  } else {
+    text = nameSafe + '님, 오늘 남겨 주신 내용 잘 정리해 두었습니다.';
+    if (need) text += ' 핵심으로 「' + need + '」를 챙기겠습니다.';
+    if (caution) text += ' 「' + caution + '」 부분은 잊지 않고 준비하겠습니다.';
+    if (dateLine) text += ' ' + dateLine + ' 일정에 맞춰 다시 안내드리겠습니다.';
+    else if (todo) text += ' 「' + todo + '」 진행되는 대로 바로 알려드리겠습니다.';
+    text += ' 궁금한 점이 있으시면 편하게 연락 주세요. — ' + shop;
+  }
+  return cleanSpaces(text);
+}
+
+function convertNote(raw, tone, indId, name, shopName) {
+  var ind = industryById(indId);
+  var parts = splitNote(raw);
+  var needs = [], cautions = [], todos = [];
+  var date = extractDateCandidate(raw);
+  var dateTokens = ['다음주', '이번주', '다음 주', '이번 주', '내일', '모레', '요일', '월', '일', '약속', '예약', '일정', '까지'];
+
+  for (var i = 0; i < parts.length; i++) {
+    var s = parts[i];
+    var item = trimItem(s);
+    var hitC = hasAny(s, KW_CAUTION);
+    var hitN = hasAny(s, KW_NEED);
+    var hitT = hasAny(s, KW_TODO);
+    var hasDate = !!extractDateCandidate(s);
+    if (hitC && cautions.length < 5 && cautions.indexOf(item) === -1) cautions.push(item);
+    if (hitN && needs.length < 5 && needs.indexOf(item) === -1) needs.push(item);
+    if ((hitT || hasDate) && todos.length < 5 && todos.indexOf(item) === -1) todos.push(item);
+  }
+
+  if (date) {
+    var dl = '약속 후보일 ' + prettyDate(date) + ' 전에 리마인드 연락하기';
+    if (todos.indexOf(dl) === -1 && todos.length < 6) todos.unshift(dl);
+  } else {
+    // 문장 속 날짜 표현이 있어도 날짜를 못 찾았을 때 안내
+    for (var j = 0; j < parts.length && !date; j++) {
+      if (/다음|약속|예약/.test(parts[j]) && /\d/.test(parts[j])) {
+        todos.push('날짜 표현 확인: ' + trimItem(parts[j]));
+        break;
+      }
+    }
+  }
+
+  if (!needs.length) needs.push(ind.fallbacks.need);
+  if (!cautions.length) cautions.push(ind.fallbacks.caution);
+  if (!todos.length) todos.push(ind.fallbacks.todo);
+
+  var sections = splitNote(raw);
+  var firstNameLine = sections.length ? trimItem(sections[0]) : '';
+  var summary = '메모 ' + parts.length + '조각을 읽었어요. · 핵심: ' + trimItem(needs[0]);
+  if (date) summary += ' · 약속 후보일: ' + prettyDate(date);
+  else summary += ' · 날짜 표현은 찾지 못했어요 (직접 골라 주세요)';
+  if (firstNameLine && firstNameLine !== trimItem(needs[0])) summary += ' · 첫 구절: "' + firstNameLine + '"';
+
+  var res = { summary: summary, needs: needs, cautions: cautions, todos: todos, date: date, raw: raw };
+  res.reply = buildConvertReply(res, tone, name || '고객', shopName || state.shopName || '');
+  return res;
+}
+
+function renderConvertTargets() {
+  var sel = $('#convertTarget');
+  var prev = sel.value;
+  var html = '<option value="__new">새 기억 카드로 저장</option>';
+  for (var i = 0; i < state.cards.length; i++) {
+    html += '<option value="' + esc(state.cards[i].id) + '">' + esc(state.cards[i].alias) + '</option>';
+  }
+  sel.innerHTML = html;
+  if (prev && (prev === '__new' || findCard(prev))) sel.value = prev;
+  syncConvertAliasField();
+}
+function syncConvertAliasField() {
+  var isNew = $('#convertTarget').value === '__new';
+  var f = $('#convertAliasField');
+  if (isNew) f.removeAttribute('hidden'); else f.setAttribute('hidden', '');
+}
+
+function renderConvertResult(res) {
+  $('#convertEmpty').hidden = true;
+  $('#convertResult').hidden = false;
+  $('#outSummary').textContent = res.summary;
+  function listHtml(arr) {
+    var h = '';
+    for (var i = 0; i < arr.length; i++) h += '<li>' + esc(arr[i]) + '</li>';
+    return h;
+  }
+  $('#outNeeds').innerHTML = listHtml(res.needs);
+  $('#outCautions').innerHTML = listHtml(res.cautions);
+  $('#outTodos').innerHTML = listHtml(res.todos);
+  $('#outReply').textContent = res.reply;
+}
+
+function runConvert() {
+  var raw = $('#rawNote').value.trim();
+  if (raw.length < 2) { toast('상담 메모를 먼저 붙여 넣어 주세요.'); $('#rawNote').focus(); return; }
+  var target = $('#convertTarget').value;
+  var name = target === '__new' ? callName($('#convertAlias').value) : callName(findCard(target) ? findCard(target).alias : '');
+  var res = convertNote(raw, ui.ctone, state.industry, name, state.shopName || '');
+  lastConvert = res;
+  renderConvertResult(res);
+  toast('5칸으로 정리했어요. 초안을 한 번 확인해 주세요.');
+}
+
+function saveConvertToCard() {
+  if (!lastConvert) { toast('먼저 메모를 정리해 주세요.'); return; }
+  var raw = lastConvert.raw;
+  var res = lastConvert;
+  var target = $('#convertTarget').value;
+  var line = '메모 정리: ' + trimItem(res.needs[0]) + (res.date ? ' / 약속 후보 ' + res.date : '');
+  if (target && target !== '__new') {
+    var c = findCard(target);
+    if (!c) { toast('저장할 카드를 찾지 못했어요.'); return; }
+    c.timeline.unshift({ id: uid(), date: todayStr(), text: line.slice(0, 300) });
+    if (!c.prefer && res.needs.length) c.prefer = res.needs.slice(0, 2).join(' · ').slice(0, 200);
+    if (!c.caution && res.cautions.length && !/찾지 못했어요|직접 확인/.test(res.cautions[0])) c.caution = res.cautions.slice(0, 2).join(' · ').slice(0, 200);
+    if (!c.inquiry) c.inquiry = trimItem(res.needs[0]).slice(0, 200);
+    if (res.date && !c.nextDate) c.nextDate = res.date;
+    c.updated = nowISO();
+    saveState(); renderCards(); updateStats();
+    toast('「' + c.alias + '」 카드 타임라인에 저장했어요.');
+  } else {
+    var alias = cleanSpaces($('#convertAlias').value);
+    if (!alias) { toast('새 카드의 별명·코드를 적어 주세요. (예: 단골 #C-034 · 해바라기님)'); $('#convertAlias').focus(); return; }
+    var card = normalizeCard({
+      alias: alias,
+      tags: [],
+      prefer: res.needs.slice(0, 2).join(' · ').slice(0, 200),
+      caution: (/찾지 못했어요|직접 확인/.test(res.cautions[0]) ? '' : res.cautions.slice(0, 2).join(' · ').slice(0, 200)),
+      inquiry: trimItem(res.needs[0]).slice(0, 200),
+      nextDate: res.date || '',
+      timeline: [{ id: uid(), date: todayStr(), text: line.slice(0, 300) }]
+    });
+    state.cards.unshift(card);
+    saveState(); renderCards(); updateStats(); renderConvertTargets();
+    $('#convertTarget').value = card.id; syncConvertAliasField();
+    toast('새 기억 카드 「' + card.alias + '」로 저장했어요.');
+  }
+}
+
+/* =========================================================
+   STEP 4 : 상황별 응대 문구
+   ========================================================= */
+function renderSituationGrid() {
+  var html = '';
+  for (var i = 0; i < SITUATIONS.length; i++) {
+    var s = SITUATIONS[i];
+    var on = ui.situation === s.id;
+    html += '<button type="button" class="sit-card' + (on ? ' is-active' : '') + '" data-sit="' + esc(s.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="sit-ico" aria-hidden="true">' + s.icon + '</span>' +
+      '<span class="sit-name">' + esc(s.name) + '</span>' +
+      '<span class="sit-desc">' + esc(s.desc) + '</span>' +
+      '</button>';
+  }
+  $('#situationGrid').innerHTML = html;
+}
+
+function updateSituationHint() {
+  var s = situationById(ui.situation);
+  $('#rDetailLabel').textContent = s.label;
+  $('#rDetailHint').textContent = s.hint;
+  $('#rDetail').placeholder = s.ph;
+}
+
+function renderReplyCardSelect() {
+  var sel = $('#rCardSelect');
+  var prev = sel.value;
+  var html = '<option value="">직접 입력</option>';
+  for (var i = 0; i < state.cards.length; i++) {
+    html += '<option value="' + esc(state.cards[i].id) + '">' + esc(state.cards[i].alias) + '</option>';
+  }
+  sel.innerHTML = html;
+  if (prev && findCard(prev)) sel.value = prev;
+}
+
+function setToneButtons() {
+  var seg = $('#replyToneSeg');
+  var btns = $$('button', seg);
+  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', btns[i].getAttribute('data-tone') === ui.tone);
+}
+
+function buildReplyText() {
+  var s = situationById(ui.situation);
+  var tpl = REPLY_TEMPLATES[s.id][ui.tone] || REPLY_TEMPLATES[s.id].polite;
+  var name = callName($('#rName').value);
+  var shop = cleanSpaces($('#rShop').value) || '저희 가게';
+  var detail = cleanSpaces($('#rDetail').value) || s.detailDefault;
+  if (!/[.!?~…]$/.test(detail)) detail += '.';
+  var text = tpl.replace(/\{name\}/g, name).replace(/\{shop\}/g, shop).replace(/\{detail\}/g, detail);
+  return cleanSpaces(text);
+}
+
+function generateReply() {
+  lastReply = buildReplyText();
+  $('#replyPlaceholder').hidden = true;
+  $('#replyOut').hidden = false;
+  $('#replyActions').hidden = false;
+  $('#replyOut').textContent = lastReply;
+  var s = situationById(ui.situation);
+  var toneName = ui.tone === 'polite' ? '정중' : (ui.tone === 'friendly' ? '친근' : '간결');
+  toast(s.name + ' · ' + toneName + ' 톤 문구를 만들었어요.');
+}
+
+/* =========================================================
+   STEP 5 : 백업 · 복원 · 인쇄
+   ========================================================= */
+function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"'; }
+
+function buildCSV() {
+  var rows = [['별명/코드', '태그', '선호', '주의사항', '이전 문의', '다음 약속일', '타임라인', '최근 수정']];
+  for (var i = 0; i < state.cards.length; i++) {
+    var c = state.cards[i];
+    var tl = [];
+    for (var j = 0; j < c.timeline.length; j++) tl.push(c.timeline[j].date + ' ' + c.timeline[j].text);
+    rows.push([c.alias, c.tags.join('/'), c.prefer, c.caution, c.inquiry, c.nextDate, tl.join(' || '), c.updated || '']);
+  }
+  var out = [];
+  for (var r = 0; r < rows.length; r++) {
+    var cells = [];
+    for (var k = 0; k < rows[r].length; k++) cells.push(csvCell(rows[r][k]));
+    out.push(cells.join(','));
+  }
+  return '\uFEFF' + out.join('\r\n') + '\r\n';
+}
+
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  var rows = [], row = [], cur = '', inQ = false;
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; } else { inQ = false; }
+      } else { cur += ch; }
+    } else if (ch === '"') { inQ = true; }
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; }
+    else if (ch === '\r') { /* skip */ }
+    else { cur += ch; }
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+}
+
+function stateCardsFromCSV(rows) {
+  if (!rows.length) return [];
+  var start = 0;
+  if (rows[0].join(',').indexOf('별명') !== -1) start = 1;
+  var out = [];
+  for (var i = start; i < rows.length; i++) {
+    var r = rows[i];
+    if (!r[0] || !cleanSpaces(r[0])) continue;
+    var tl = [];
+    if (r[6]) {
+      var parts = String(r[6]).split(' || ');
+      for (var p = 0; p < parts.length; p++) {
+        var part = cleanSpaces(parts[p]);
+        if (!part) continue;
+        var m = part.match(/^(\d{4}-\d{2}-\d{2})\s+(.*)$/);
+        tl.push({ id: uid(), date: m ? m[1] : todayStr(), text: m ? m[2] : part });
+      }
+    }
+    var nd = cleanSpaces(r[5] || '');
+    out.push(normalizeCard({
+      alias: r[0], tags: parseTags(String(r[1] || '').replace(/\//g, ',')),
+      prefer: r[2], caution: r[3], inquiry: r[4],
+      nextDate: /^\d{4}-\d{2}-\d{2}$/.test(nd) ? nd : '', timeline: tl
+    }));
+  }
+  return out;
+}
+
+function exportCSV() {
+  if (!state.cards.length) { toast('내보낼 기억 카드가 없어요.'); return; }
+  downloadFile('dangol-memory-cards-' + todayStr().replace(/-/g, '') + '.csv', buildCSV(), 'text/csv');
+  toast('CSV(UTF-8 BOM)로 내려받았어요.');
+}
+
+function exportJSON() {
+  var payload = { app: 'dangol-memory-ai', appVersion: APP_VERSION, storageKey: STORAGE_KEY, exportedAt: nowISO(), state: { version: 1, industry: state.industry, shopName: state.shopName, cards: state.cards } };
+  downloadFile('dangol-memory-backup-' + todayStr().replace(/-/g, '') + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  toast('JSON 백업을 내려받았어요.');
+}
+
+function handleImportFile(file) {
+  if (!file) return;
+  if (file.size > 3 * 1024 * 1024) { toast('파일이 너무 커요 (3MB 이하 JSON/CSV만 지원).'); return; }
+  var reader = new FileReader();
+  reader.onerror = function () { toast('파일을 읽지 못했어요.'); };
+  reader.onload = function () {
+    var text = String(reader.result || '');
+    var name = (file.name || '').toLowerCase();
+    var isJson = name.slice(-5) === '.json' || /^\s*[\{\[]/.test(text);
+    try {
+      if (isJson) {
+        var parsed = JSON.parse(text.replace(/^\uFEFF/, ''));
+        var src = parsed && parsed.state ? parsed.state : parsed;
+        var cardsIn = src && Array.isArray(src.cards) ? src.cards : (Array.isArray(parsed) ? parsed : null);
+        if (!cardsIn) { toast('JSON에서 기억 카드 목록을 찾지 못했어요. 이 앱에서 내려받은 파일인지 확인해 주세요.'); return; }
+        var normalized = [];
+        for (var i = 0; i < cardsIn.length; i++) normalized.push(normalizeCard(cardsIn[i]));
+        askConfirm('JSON 백업을 복원할까요?', '지금 기억 카드 ' + state.cards.length + '장이 백업 파일의 ' + normalized.length + '장으로 바뀝니다.\n이 작업은 되돌릴 수 없어요.', '복원하기', function () {
+          state.cards = normalized;
+          if (src && src.industry) state.industry = industryById(src.industry).id;
+          if (src && typeof src.shopName === 'string') state.shopName = cleanSpaces(src.shopName).slice(0, 30);
+          saveState(); renderIndustry(); renderCards(); renderConvertTargets(); renderReplyCardSelect(); updateStats(); syncShopInputs();
+          toast('JSON 백업을 복원했어요. 카드 ' + normalized.length + '장.');
+        });
+      } else {
+        var rows = parseCSV(text);
+        var csvCards = stateCardsFromCSV(rows);
+        if (!csvCards.length) { toast('CSV에서 기억 카드를 찾지 못했어요. 첫 줄에 "별명/코드"가 있는지 확인해 주세요.'); return; }
+        askConfirm('CSV 백업을 복원할까요?', '지금 기억 카드 ' + state.cards.length + '장이 CSV 파일의 ' + csvCards.length + '장으로 바뀝니다.\n이 작업은 되돌릴 수 없어요.', '복원하기', function () {
+          state.cards = csvCards;
+          saveState(); renderCards(); renderConvertTargets(); renderReplyCardSelect(); updateStats();
+          toast('CSV 백업을 복원했어요. 카드 ' + csvCards.length + '장.');
+        });
+      }
+    } catch (e) {
+      toast('파일을 읽는 중 문제가 생겼어요. 이 앱에서 내려받은 JSON/CSV인지 확인해 주세요.');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function updateStats() {
+  var count = state.cards.length;
+  var tlCount = 0;
+  for (var i = 0; i < state.cards.length; i++) tlCount += state.cards[i].timeline.length;
+  var bytes = 0;
+  try { bytes = new Blob([JSON.stringify(state)]).size; } catch (e) { bytes = JSON.stringify(state).length; }
+  var kb = bytes < 1024 ? bytes + 'B' : (bytes / 1024).toFixed(1) + 'KB';
+  var el = $('#dataStats');
+  if (el) {
+    el.innerHTML =
+      '<div class="bk-stat"><b>' + count + '</b><span>기억 카드</span></div>' +
+      '<div class="bk-stat"><b>' + tlCount + '</b><span>타임라인 기록</span></div>' +
+      '<div class="bk-stat"><b>' + esc(kb) + '</b><span>이 기기 사용량</span></div>';
+  }
+}
+
+function buildPrintSheet() {
+  var ind = industryById(state.industry);
+  var h = '<div class="ps-head"><h1>단골메모리 AI · 단골 기억 카드 시트</h1><span>' + esc(ind.name) + ' · 카드 ' + state.cards.length + '장 · 인쇄일 ' + todayStr() + '</span></div>';
+  if (!state.cards.length) {
+    h += '<p style="font-size:12px">인쇄할 기억 카드가 없습니다.</p>';
+  }
+  for (var i = 0; i < state.cards.length; i++) {
+    var c = state.cards[i];
+    var dd = c.nextDate ? ddayInfo(c.nextDate) : null;
+    h += '<div class="ps-card"><h2>' + esc(c.alias) + (dd ? ' <span style="font-size:11px;color:#8E6A26">(' + esc(dd.label) + ' · ' + esc(c.nextDate) + ')</span>' : '') + '</h2>';
+    if (c.tags.length) {
+      h += '<div class="ps-tags">' + esc(c.tags.map(function (t) { return '#' + t; }).join(' ')) + '</div>';
+    }
+    h += '<table><tbody>';
+    if (c.prefer) h += '<tr><th>선호</th><td>' + esc(c.prefer) + '</td></tr>';
+    if (c.caution) h += '<tr><th>주의사항</th><td>' + esc(c.caution) + '</td></tr>';
+    if (c.inquiry) h += '<tr><th>이전 문의</th><td>' + esc(c.inquiry) + '</td></tr>';
+    if (c.nextDate) h += '<tr><th>다음 약속일</th><td>' + esc(prettyDate(c.nextDate)) + ' (' + esc(c.nextDate) + ')</td></tr>';
+    h += '</tbody></table>';
+    if (c.timeline.length) {
+      h += '<ul>';
+      for (var j = 0; j < Math.min(c.timeline.length, 8); j++) h += '<li>' + esc(c.timeline[j].date) + ' · ' + esc(c.timeline[j].text) + '</li>';
+      h += '</ul>';
+    }
+    h += '</div>';
+  }
+  h += '<div class="ps-foot">모든 기록은 이 브라우저에만 저장됩니다 · 단골메모리 AI (Dangol Memory AI) · 외부 전송 0</div>';
+  $('#printSheet').innerHTML = h;
+}
+
+/* =========================================================
+   매장 호칭 동기화
+   ========================================================= */
+function syncShopInputs() {
+  var a = $('#shopNameInput');
+  var b = $('#rShop');
+  if (a && a.value !== state.shopName) a.value = state.shopName;
+  if (b && b.value !== state.shopName) b.value = state.shopName;
+}
+
+/* =========================================================
+   이벤트 연결
+   ========================================================= */
+function bindEvents() {
+  // 탭
+  for (var i = 0; i < tabBtns.length; i++) {
+    tabBtns[i].addEventListener('click', function () { setTab(this.getAttribute('data-tab')); });
+    tabBtns[i].addEventListener('keydown', function (e) {
+      var idx = tabBtns.indexOf(this);
+      var next = -1;
+      if (e.key === 'ArrowRight') next = (idx + 1) % tabBtns.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabBtns.length) % tabBtns.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabBtns.length - 1;
+      if (next >= 0) { e.preventDefault(); setTab(tabBtns[next].getAttribute('data-tab')); tabBtns[next].focus(); }
+    });
+  }
+
+  // 히어로 CTA
+  $('#heroStart').addEventListener('click', function () { setTab('cards'); var w = $('#work'); if (w && w.scrollIntoView) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(function () { try { $('#fAlias').focus(); } catch (e) {} }, 420); });
+  $('#heroCompare').addEventListener('click', function () { setTab('compare'); var w = $('#work'); if (w && w.scrollIntoView) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+  // 업종
+  $('#industryGrid').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-ind]') : null;
+    if (!btn) return;
+    state.industry = btn.getAttribute('data-ind');
+    saveState();
+    renderIndustry();
+    toast(industryById(state.industry).name + ' 프리셋을 선택했어요.');
+  });
+  $('#presetDetail').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('#loadSamplesBtn') : null;
+    if (!btn) return;
+    loadSamplesForIndustry(state.industry, false);
+  });
+  $('#presetDetail').addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'shopNameInput') {
+      state.shopName = cleanSpaces(e.target.value).slice(0, 30);
+      saveState();
+      var b = $('#rShop'); if (b) b.value = e.target.value;
+    }
+  });
+
+  // 카드 폼
+  $('#cardForm').addEventListener('submit', submitCardForm);
+  $('#resetCardBtn').addEventListener('click', function () { resetCardForm(); toast('새 카드 입력칸을 비웠어요.'); });
+
+  // 검색 · 필터 · 카드 목록
+  $('#cardSearch').addEventListener('input', function () { ui.query = this.value; renderCards(); });
+  $('#filterChips').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-filter]') : null;
+    if (!btn) return;
+    ui.filter = btn.getAttribute('data-filter');
+    renderCards();
+  });
+  $('#cardList').addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.id === 'emptySampleBtn') { loadSamplesForIndustry(state.industry, true); return; }
+    if (t.id === 'emptyResetFilter') { ui.query = ''; ui.filter = 'all'; $('#cardSearch').value = ''; renderCards(); return; }
+    var act = t.closest ? t.closest('[data-act]') : null;
+    if (!act) return;
+    var art = act.closest('[data-card]');
+    if (!art) return;
+    var id = art.getAttribute('data-card');
+    var c = findCard(id);
+    if (!c) return;
+    if (act.getAttribute('data-act') === 'edit') { fillCardForm(c); }
+    else if (act.getAttribute('data-act') === 'delete') {
+      askConfirm('기억 카드를 삭제할까요?', '「' + c.alias + '」 카드와 타임라인 ' + c.timeline.length + '개가 함께 지워집니다.\n이 작업은 되돌릴 수 없어요.', '삭제하기', function () {
+        state.cards = state.cards.filter(function (x) { return x.id !== id; });
+        if ($('#cardId').value === id) resetCardForm();
+        saveState(); renderCards(); updateStats();
+        toast('기억 카드를 삭제했어요.');
+      });
+    }
+  });
+  $('#cardList').addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.getAttribute || !form.getAttribute('data-tl')) return;
+    e.preventDefault();
+    var id = form.getAttribute('data-tl');
+    var input = form.querySelector('input[name="tl"]');
+    var text = cleanSpaces(input ? input.value : '');
+    if (!text) { toast('타임라인에 남길 내용을 적어 주세요.'); if (input) input.focus(); return; }
+    if (addTimelineEntry(id, text)) {
+      saveState(); renderCards(); updateStats();
+      toast('타임라인에 기록했어요.');
+    }
+  });
+
+  // 메모 정리
+  $('#convertToneSeg').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-ctone]') : null;
+    if (!b) return;
+    ui.ctone = b.getAttribute('data-ctone');
+    $$('button', this).forEach(function (x) { x.classList.toggle('is-active', x.getAttribute('data-ctone') === ui.ctone); });
+    if (lastConvert) {
+      var target = $('#convertTarget').value;
+      var name = target === '__new' ? callName($('#convertAlias').value) : callName(findCard(target) ? findCard(target).alias : '');
+      lastConvert = convertNote(lastConvert.raw, ui.ctone, state.industry, name, state.shopName || '');
+      renderConvertResult(lastConvert);
+    }
+  });
+  $('#convertBtn').addEventListener('click', runConvert);
+  $('#convertClearBtn').addEventListener('click', function () { $('#rawNote').value = ''; $('#rawNote').focus(); toast('메모를 비웠어요.'); });
+  $('#convertTarget').addEventListener('change', syncConvertAliasField);
+  $('#convertCopyBtn').addEventListener('click', function () { copyText(lastConvert ? lastConvert.reply : ''); });
+  $('#convertSaveBtn').addEventListener('click', saveConvertToCard);
+
+  // 응대 문구
+  $('#situationGrid').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-sit]') : null;
+    if (!b) return;
+    ui.situation = b.getAttribute('data-sit');
+    renderSituationGrid();
+    updateSituationHint();
+    if (!$('#replyOut').hidden) generateReply();
+  });
+  $('#replyToneSeg').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-tone]') : null;
+    if (!b) return;
+    ui.tone = b.getAttribute('data-tone');
+    state.tone = ui.tone; saveState();
+    setToneButtons();
+    if (!$('#replyOut').hidden) generateReply();
+  });
+  $('#rCardSelect').addEventListener('change', function () {
+    var c = findCard(this.value);
+    if (c) $('#rName').value = callName(c.alias);
+  });
+  $('#rShop').addEventListener('input', function () {
+    state.shopName = cleanSpaces(this.value).slice(0, 30);
+    saveState();
+    var a = $('#shopNameInput'); if (a) a.value = this.value;
+  });
+  $('#replyBtn').addEventListener('click', generateReply);
+  $('#replyClearBtn').addEventListener('click', function () {
+    $('#rName').value = ''; $('#rDetail').value = '';
+    $('#rCardSelect').value = '';
+    toast('입력칸을 비웠어요.');
+  });
+  $('#replyCopyBtn').addEventListener('click', function () { copyText(lastReply); });
+  $('#replySaveBtn').addEventListener('click', function () {
+    if (!lastReply) { toast('먼저 응대 문구를 만들어 주세요.'); return; }
+    var id = $('#rCardSelect').value;
+    var c = findCard(id);
+    if (!c) { toast('기억 카드에서 카드를 먼저 골라 주세요. (또는 직접 입력)'); $('#rCardSelect').focus(); return; }
+    var s = situationById(ui.situation);
+    if (addTimelineEntry(c.id, '[' + s.name + '] ' + lastReply.slice(0, 240))) {
+      saveState(); renderCards(); updateStats();
+      toast('「' + c.alias + '」 카드 타임라인에 문구를 남겼어요.');
+    }
+  });
+
+  // 백업
+  $('#exportCsvBtn').addEventListener('click', exportCSV);
+  $('#exportJsonBtn').addEventListener('click', exportJSON);
+  $('#printBtn').addEventListener('click', function () {
+    buildPrintSheet();
+    toast('인쇄 창을 엽니다…');
+    setTimeout(function () { try { window.print(); } catch (e) {} }, 120);
+  });
+  $('#importFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    handleImportFile(f);
+    this.value = '';
+  });
+  $('#sampleBtn').addEventListener('click', function () { loadSamplesForIndustry(state.industry, false); });
+  $('#clearBtn').addEventListener('click', function () {
+    if (!state.cards.length) { toast('이미 비어 있어요.'); return; }
+    askConfirm('전체 기억 카드를 비울까요?', '기억 카드 ' + state.cards.length + '장과 타임라인 기록이 모두 지워집니다.\n이 작업은 되돌릴 수 없어요. 필요하면 먼저 [JSON 내려받기]로 백업하세요.', '전체 비우기', function () {
+      state.cards = [];
+      resetCardForm();
+      saveState(); renderCards(); renderConvertTargets(); renderReplyCardSelect(); updateStats();
+      toast('모든 기억 카드를 비웠어요.');
+    });
+  });
+
+  // 확인 모달
+  $('#confirmOkBtn').addEventListener('click', function () {
+    var cb = confirmCb; confirmCb = null; closeModal($('#confirmModal'));
+    if (cb) { try { cb(); } catch (e) {} }
+  });
+  $('#confirmCancelBtn').addEventListener('click', function () { confirmCb = null; closeModal($('#confirmModal')); });
+  $('#confirmModal').addEventListener('click', function (e) { if (e.target === this) { confirmCb = null; closeModal(this); } });
+
+  // 복사 폴백
+  $('#copyFallbackClose').addEventListener('click', function () { closeModal($('#copyFallback')); });
+  $('#copyFallbackCloseBtn').addEventListener('click', function () { closeModal($('#copyFallback')); });
+  $('#copyFallback').addEventListener('click', function (e) { if (e.target === this) closeModal(this); });
+  $('#copyFallbackText').addEventListener('focus', function () { try { this.select(); } catch (e) {} });
+
+  // 설치 모달
+  $('#installBtnTop').addEventListener('click', openInstallModal);
+  $('#installClose').addEventListener('click', function () { closeModal($('#installModal')); });
+  $('#installCloseBtn').addEventListener('click', function () { closeModal($('#installModal')); });
+  $('#installModal').addEventListener('click', function (e) { if (e.target === this) closeModal(this); });
+  var itabs = $$('.install-tab');
+  for (var m = 0; m < itabs.length; m++) {
+    itabs[m].addEventListener('click', function () {
+      var id = this.id;
+      itabs.forEach(function (t) {
+        var on = t === this;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      }, this);
+      var map = { tabAndroid: 'panelAndroid', tabIphone: 'panelIphone', tabPc: 'panelPc' };
+      for (var key in map) {
+        var p = $('#' + map[key]);
+        if (p) { if (key === id) p.removeAttribute('hidden'); else p.setAttribute('hidden', ''); }
+      }
+    });
+  }
+
+  // ESC 로 모달 닫기
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && openModalEl) {
+      if (openModalEl.id === 'confirmModal') confirmCb = null;
+      closeModal(openModalEl);
+    }
+  });
+}
+
+/* ---------- 설치(PWA) ---------- */
+var deferredPrompt = null;
+function isStandalone() {
+  try { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
+}
+function openInstallModal() {
+  var st = $('#installStatus');
+  if (isStandalone()) {
+    st.hidden = false;
+    st.innerHTML = '<div class="note-box"><span class="nb-ico">✅</span><span>이미 앱처럼 설치된 상태로 열려 있어요.</span></div>';
+  } else if (deferredPrompt) {
+    st.hidden = false;
+    st.innerHTML = '<div class="note-box"><span class="nb-ico">✨</span><span>이 브라우저에서 <b>바로 설치</b>할 수 있어요. 아래 [지금 설치하기]를 눌러 주세요.</span></div>';
+    $('#installPromptBtn').hidden = false;
+  } else {
+    st.hidden = true;
+    $('#installPromptBtn').hidden = true;
+  }
+  openModal($('#installModal'));
+}
+
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  $('#installPromptBtn').hidden = false;
+});
+$('#installPromptBtn').addEventListener('click', function () {
+  if (!deferredPrompt) return;
+  var p = deferredPrompt;
+  deferredPrompt = null;
+  closeModal($('#installModal'));
+  try {
+    p.prompt();
+    if (p.userChoice && p.userChoice.then) {
+      p.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') toast('홈 화면에 설치했어요.');
+      });
+    }
+  } catch (e) {}
+});
+window.addEventListener('appinstalled', function () { deferredPrompt = null; toast('단골메모리 AI를 설치했어요.'); });
+
+/* ---------- 서비스워커 ---------- */
+if ('serviceWorker' in navigator) {
+  try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) { /* 무시 */ }
+}
+
+/* =========================================================
+   초기화
+   ========================================================= */
+(function init() {
+  renderIndustry();
+  renderCards();
+  renderSituationGrid();
+  updateSituationHint();
+  setToneButtons();
+  renderConvertTargets();
+  renderReplyCardSelect();
+  updateStats();
+  bindEvents();
+  // 매장 호칭 초기값
+  $('#rShop').value = state.shopName || '';
+  // 응대 문구 톤 초기값
+  var toneBtns = $$('#replyToneSeg [data-tone]');
+  toneBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tone') === ui.tone); });
+  // 안내 카드 접기 상태 복원
+  try {
+    var saved = window.localStorage.getItem(GUIDE_KEY);
+    if (saved === '1') {
+      var box = $('#pgGuideBox');
+      if (box) {
+        box.classList.add('pgg-collapsed');
+        var btn = box.querySelector('.pgg-toggle');
+        var body = box.querySelector('.pgg-body');
+        if (btn) { btn.textContent = '사용법 보기'; btn.setAttribute('aria-expanded', 'false'); }
+        if (body) body.setAttribute('aria-hidden', 'true');
+      }
+    }
+  } catch (e) {}
+})();
+
+/* ---------- 온보딩 안내 카드 접기/펼치기 ---------- */
+(function guideToggle() {
+  var box = document.getElementById('pgGuideBox');
+  if (!box) return;
+  var btn = box.querySelector('.pgg-toggle');
+  var body = box.querySelector('.pgg-body');
+  if (!btn || !body) return;
+  function apply(collapsed) {
+    box.classList.toggle('pgg-collapsed', collapsed);
+    btn.textContent = collapsed ? '사용법 보기' : '접기';
+    btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    body.setAttribute('aria-hidden', collapsed ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () {
+    var next = !box.classList.contains('pgg-collapsed');
+    apply(next);
+    try { window.localStorage.setItem(GUIDE_KEY, next ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
