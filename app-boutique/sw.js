@@ -1,7 +1,7 @@
-/* 앱부티크(App Boutique) v9 컬러풀 럭셔리 — 가벼운 오프라인 셸 캐시 서비스워커 */
+/* 앱부티크(App Boutique) v10 컬러풀 럭셔리 — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'app-boutique-shell-v9';
+var CACHE_NAME = 'app-boutique-shell-v10';
 var SHELL_FILES = [
   './',
   './index.html',
