@@ -1,11 +1,11 @@
 # 다모아0원 무료 플랫폼 · 대한민국 생활 무료 앱 통합 포털 (무료 독립 웹 앱 모음)
 
-수수료 0원·광고비 0원을 목표로 만든 **단독 실행형(standalone) 한국어 웹 앱** 모음입니다. 현재 **1~17위 라이브 플랫폼 17개 + 패밀리 도구 3종(아이템나침반·키워드세공·앱부티크) = 총 20개**가 연결되어 있습니다.
+수수료 0원·광고비 0원을 목표로 만든 **단독 실행형(standalone) 한국어 웹 앱** 모음입니다. 현재 **1~17위 라이브 플랫폼 17개 + 패밀리 도구 3종(아이템나침반·키워드세공·앱부티크) + 글로벌 K-컬처 5종(소리한글·K-Glow Med & Shop·K-Name Studio·K-Bite Guide·K-Stay Travel) = 총 25개**가 연결되어 있습니다.
 모든 앱은 외부 CDN·외부 스크립트·외부 이미지 요청 없이 **하나의 HTML 파일**로 동작하며, 설치 없이 브라우저에서 바로 열 수 있습니다. 통합 포털은 **설치형 PWA(Progressive Web App)** 로도 동작해 핸드폰 홈 화면에 앱처럼 설치할 수 있습니다.
 
-- 통합 포털(메인): **`korea-free-hub/index.html`** — 「다모아0원 무료 플랫폼 · 대한민국 생활 무료 앱 통합 포털」 (1~17위 + 패밀리 도구 3종)
+- 통합 포털(메인): **`korea-free-hub/index.html`** — 「다모아0원 무료 플랫폼 · 대한민국 생활 무료 앱 통합 포털」 (1~17위 + 패밀리 도구 3종 + 글로벌 K-컬처 5종)
 - GitHub Pages 루트 `index.html`도 같은 **다모아0원** 통합 포털 전체 화면을 바로 보여 줍니다 (리디렉트 없음 · 링크만 `./<app>/index.html`로 조정). `web-apps/index.html`에도 동일한 루트 버전을 두었습니다.
-- 시작 방법: `web-apps/korea-free-hub/index.html`을 브라우저로 열면 **통합 검색 + 카테고리 필터**(전체 20 · 동네·여행 5 · 생활·절약 6 · 일자리·지원 2 · 금융·건강 2 · 행사·직거래 2 · 패밀리 도구 3)로 1~17위 앱과 패밀리 도구 3종을 찾아 상대 경로로 이동합니다.
+- 시작 방법: `web-apps/korea-free-hub/index.html`을 브라우저로 열면 **통합 검색 + 카테고리 필터**(전체 25 · 동네·여행 5 · 생활·절약 6 · 일자리·지원 2 · 금융·건강 2 · 행사·직거래 2 · 패밀리 도구 3 · 글로벌 K-컬처 5)로 1~17위 앱과 패밀리 도구 3종, 글로벌 K-컬처 5종을 찾아 상대 경로로 이동합니다.
 - PWA: `manifest.webmanifest` · `sw.js` · `icons/`(icon-192, icon-512, icon-maskable-512, apple-touch-icon, favicon)가 루트와 `korea-free-hub/` 폴더에 동기화되어 있습니다.
 
 ---
@@ -16,11 +16,11 @@
 web-apps/
 ├── index.html              # GitHub Pages 루트용 다모아0원 통합 포털 (korea-free-hub/index.html에서 ../ → ./ 로 조정한 동일 화면)
 ├── manifest.webmanifest    # PWA 매니페스트 (name 다모아0원 무료 플랫폼 · short_name 다모아0원 · display standalone · orientation portrait)
-├── sw.js                   # PWA 서비스 워커 (캐시 버전 damoa0won-v1 · HTML network-first 4초 타임아웃 → 셸 캐시 폴백 · 자산 cache-first)
+├── sw.js                   # PWA 서비스 워커 (캐시 버전 damoa0won-v2 · HTML network-first 4초 타임아웃 → 셸 캐시 폴백 · 자산 cache-first)
 ├── icons/
 │   ├── icon-192.png · icon-512.png · icon-maskable-512.png · apple-touch-icon.png · favicon-32.png · favicon.ico
 ├── korea-free-hub/
-│   ├── index.html          # 다모아0원 무료 플랫폼 (검색·카테고리 필터 · 1~17위 라이브 + 패밀리 도구 3종 · 4단계 확산 로드맵 · 18~20위 · DB 설계 · PWA 설치 UX)
+│   ├── index.html          # 다모아0원 무료 플랫폼 (검색·카테고리 필터 · 1~17위 라이브 + 패밀리 도구 3종 + 글로벌 K-컬처 5종 · 4단계 확산 로드맵 · 18~20위 · DB 설계 · PWA 설치 UX)
 │   ├── manifest.webmanifest · sw.js · icons/   # 허브 폴더에서도 PWA 동작하도록 동기화된 사본
 ├── dongnaenanoom/
 │   └── index.html          # 1위 · 이웃마루 — 포항·경주 특화 무료 직거래·동네생활
@@ -65,10 +65,25 @@ web-apps/
 │   └── index.html          # 패밀리 도구 · 키워드세공 — 네이버·구글 가성비 키워드·해시태그 발굴 (초기 무료 오픈 · 참고 추정치)
 ├── app-boutique/
 │   ├── index.html          # 패밀리 도구 · 앱부티크 (App Boutique) — 웹으로 열고, 손안에 설치하는 프리미엄 웹앱 부티크 (1단계 오픈 · PWA 설치 지원 · 결제 기능은 2단계 예정)
-│   ├── manifest.webmanifest · sw.js · icons/   # 앱부티크 자체 PWA (캐시 app-boutique-shell-v2 · scope ./)
+│   ├── manifest.webmanifest · sw.js · icons/   # 앱부티크 자체 PWA (캐시 app-boutique-shell-v4 · scope ./)
+├── sorihangul/
+│   ├── index.html          # 글로벌 K-컬처 · 소리한글 (SoriHangul) — 노래로 배우는 한국어 (오리지널 학습 노래 10곡 · EN/한국어 PWA)
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 sorihangul-shell-v1 · scope ./)
+├── kbeauty-med/
+│   ├── index.html          # 글로벌 K-컬처 · K-Glow Med & Shop — K-뷰티·K-의료관광·K-쇼핑 가이드 (EN/한국어 PWA)
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 kglowmed-shell-v1 · scope ./)
+├── kname-studio/
+│   ├── index.html · app.js · data.js · styles.css   # 글로벌 K-컬처 · K-Name Studio — 한국어 이름 추천·네임카드 PNG·12지신 띠 테스트 (EN/한국어 PWA)
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 knamestudio-shell-v1 · scope ./)
+├── kcafe-recipes/
+│   ├── index.html          # 글로벌 K-컬처 · K-Bite Guide — K-카페 주문 빌더(마초마린 최상단 고정)·편의점 꿀조합 8선·K-간식 레시피 (EN/한국어 PWA)
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 kbiteguide-shell-v1 · scope ./)
+├── kstay-travel/
+│   ├── index.html          # 글로벌 K-컬처 · K-Stay Travel — 전국 7개 권역 명소 65곳·추천 코스 14개·교통 가이드(경주 보문채펜션 최상단 고정 · EN/한국어 PWA)
+│   ├── manifest.webmanifest · sw.js · icons/   # 자체 PWA (캐시 kstaytravel-shell-v1 · scope ./)
 ├── paldo-misik/
 │   └── index.html          # (기존 파일 · 건드리지 않음)
-├── db-schema.json          # 20개 플랫폼(앱 17종 + 패밀리 도구 3종) localStorage 키 · Google Sheets/Drive 매핑 스키마 문서 (schemaVersion 3.0.0 · appCount 20 · pwa 정보)
+├── db-schema.json          # 25개 플랫폼(앱 17종 + 패밀리 도구 3종 + 글로벌 K-컬처 5종) localStorage 키 · Google Sheets/Drive 매핑 스키마 문서 (schemaVersion 3.0.0 · appCount 25 · pwa 정보)
 └── README.md               # 이 문서
 ```
 
@@ -99,7 +114,12 @@ web-apps/
 | 17위 | **인스타→지도·음력 변환** · 인스타→카카오맵·음력 생신 양력 변환 | `lifetools/` | 라이브 · 신규 · 검색 수요 4.3만명+ | **Tab A**: 인스타·메모 목록 붙여넣기 → 번호·기호·해시태그 정리·중복 제거 → **카카오맵·네이버지도 검색 링크** 자동 생성, 포항·경주 샘플 10곳, 저장(`lt_place_`)·방문 완료 체크(`lt_visit_`)·삭제. **Tab B**: **음력→양력 변환**(1900~2049년 한국천문연구원 음양력 기반 내장 표, 윤달 지원, 2026~2030년 변환표, 범위 밖은 추측 없이 안내), 태어난 해 양력 생일, 다음 생신 D-Day, 가족 생신 저장(`lt_lunar_`), **`.ics` 캘린더 파일 내려받기**, 미식한바퀴·초대톡 교차 링크 |
 | 패밀리 도구 | **아이템나침반** · 검색·트렌드 기반 사업 아이템·키워드 발굴 | `item-compass/` | 라이브 · NEW · 첫 1개월·유입 100명 무료 오픈 (프로 월 3,900원 / 연 월 2,900원 예정 · 결제 기능 없음) | 키워드 검색 → **기회점수**(√(수요×(100−경쟁)) 참고 점수)와 판정(60점 이상 지금 들어가도 되는 키워드 / 45~59 틈새 공략 / 45 미만 피해야 할 키워드), 내장 키워드 166개·10개 카테고리 필터·정렬(`data/keywords.json`·`data/keywords.js`), 북마크(`itemcompass.v1.bookmarks`·무료 10개 제한), 4단계 실행 로드맵(`itemcompass.v1.roadmaps`), 키워드 알림 미리보기(`itemcompass.v1.alerts`), 단어 구조 기반 수요·경쟁 지표는 참고용 예시 데이터 |
 | 패밀리 도구 | **키워드세공** · 네이버·구글 가성비 키워드·해시태그 발굴 | `keyword-segong/` | 라이브 · NEW · 초기 무료 오픈 (참고 추정치) | 대표 키워드 하나로 지역·상황·의도·계절을 쪼갠 **변형 키워드 30~50개 이상**, 네이버 블로그·스마트스토어·인스타그램 **해시태그**, 구글·유튜브 **롱테일 제목 아이디어** 조합, 보관함 저장(`keywordSegong.v1`의 `saved`·`sets`)과 UTF-8 BOM CSV 내려받기. 구체성·틈새도 점수와 예상 광고 경쟁 완화 수준은 단어 구조 기반 참고 추정치 |
-| 패밀리 도구 | **앱부티크 (App Boutique)** · 웹으로 열고, 손안에 설치하는 프리미엄 웹앱 부티크 | `app-boutique/` | 1단계 오픈 · PWA 설치 지원 (결제 기능은 2단계 예정 · 예시 데이터) | 실제 라이브 웹앱 20종 + 예시 입점작 5종 = **큐레이션 25종**(카테고리·구분(실제 라이브만/예시 입점작만)·PWA 준비도·정렬), 상세 모달(라이브 앱 열기 링크·업그레이드 참고 링크), 입점 등록 센터(`appboutique.v1.submissions`, 로컬 저장·CSV/JSON 내보내기), PWA 준비도 6항목 체크, 수수료 계산기, 찜(`appboutique.v1.wishlist`), 자체 PWA(manifest·`sw.js` 캐시 `app-boutique-shell-v2`·icons)와 📲 앱 설치 안내 |
+| 패밀리 도구 | **앱부티크 (App Boutique)** · 웹으로 열고, 손안에 설치하는 프리미엄 웹앱 부티크 | `app-boutique/` | 1단계 오픈 · PWA 설치 지원 (결제 기능은 2단계 예정 · 예시 데이터) | 실제 라이브 웹앱 25종 + 예시 입점작 5종 = **큐레이션 30종**(카테고리·구분(실제 라이브만/예시 입점작만)·PWA 준비도·정렬·**12개 언어 i18n(en·ja·zh-CN·zh-TW·es·fr·de·vi·th·id·ar, RTL ar)**), 상세 모달(라이브 앱 열기 링크·업그레이드 참고 링크), 입점 등록 센터(`appboutique.v1.submissions`, 로컬 저장·CSV/JSON 내보내기), PWA 준비도 6항목 체크, 수수료 계산기, 찜(`appboutique.v1.wishlist`), 자체 PWA(manifest·`sw.js` 캐시 `app-boutique-shell-v4`·icons)와 📲 앱 설치 안내 |
+| 글로벌 K-컬처 | **소리한글 (SoriHangul)** · 노래로 배우는 한국어 | `sorihangul/` | 라이브 · NEW · EN/한국어 · PWA 6/6 | 입문·초급·중급·심화 4단계 **오리지널 학습 노래 10곡**(저작권 0% 자체 제작 멜로디·가사), 가라오케 싱어롱(한 줄 반복·악기 선택), 핵심 단어·문법, 미니 퀴즈, 한글 자모 소리판. 외부 음원 0건(Web Audio API 합성), 오프라인 지원 |
+| 글로벌 K-컬처 | **K-Glow Med & Shop** · K-뷰티·K-의료관광·K-쇼핑 가이드 | `kbeauty-med/` | 라이브 · NEW · EN/한국어 · PWA 6/6 | 피부 타입별 스킨케어 루틴 빌더, 화장품 성분 한↔영 사전 30종과 궁합 가이드, K-의료관광 안전 체크리스트, 면세·텍스리펀드·예산 계산기, 병원·약국 큰 글씨 회화 카드, 한국 의류·신발 사이즈 변환기, K-쇼핑 체크리스트 |
+| 글로벌 K-컬처 | **K-Name Studio** · 한국어 이름 추천·네임카드 PNG·12지신 띠 테스트 | `kname-studio/` | 라이브 · NEW · EN/한국어 · PWA 6/6 | 발음·성격 기반 한국어 이름 3개 추천, 1080×1350 네임카드 PNG 3테마 저장, 12지신 띠 재미 테스트, 한글 발음 표기 변환기, 내 이름함. 회원가입 없이 기기 안에서만 동작 |
+| 글로벌 K-컬처 | **K-Bite Guide** · K-카페 주문 빌더·편의점 꿀조합 8선·K-간식 레시피 | `kcafe-recipes/` | 라이브 · NEW · EN/한국어 · PWA 6/6 | K-카페 주문 빌더와 큰 글씨 주문 카드(**마초마린 카페 최상단 고정**), 편의점 꿀조합 8선, 집에서 만드는 K-간식 레시피 6선, 실시간 단위 변환기, 저장 레시피·장보기 체크리스트 |
+| 글로벌 K-컬처 | **K-Stay Travel** · K-관광·숙소·여행 가이드 | `kstay-travel/` | 라이브 · NEW · EN/한국어 · PWA 6/6 | 서울·부산·경주·포항·제주·강원·전주 7개 권역 대표 명소 65곳과 추천 코스 14개, 숙박 유형 6가지 비교·예약 체크리스트, 교통 Survival Guide, 큰 글씨 회화 카드 10개, 내 여행 플래너. **경주 보문채펜션 최상단 고정 추천** |
 
 ### 2위·3위 파일에 대한 기록 (중요)
 
@@ -153,21 +173,29 @@ web-apps/
 - **앱부티크**(`app-boutique/`)를 세 번째 패밀리 도구로 허브 `#appsGrid`에 추가했습니다. 기존 1~17위 순위와 패밀리 도구 2종(아이템나침반·키워드세공)은 그대로 두고, 카테고리 탭은 `패밀리 도구 3`으로 표시됩니다.
 - 구성 파일은 `app-boutique/index.html`·`manifest.webmanifest`·`sw.js`·`icons/icon-192.png`·`icons/icon-512.png`·`icons/apple-touch-icon.png` 6개이며, 미리보기의 `shots/`·`preview.pdf`·`DEPLOY_CHANGES.md`는 배포에서 제외했습니다.
 - 단일 HTML(인라인 CSS·JS·SVG), 외부 요청 없음, `alert/confirm/prompt`·`navigator.clipboard` 0건. 저장은 브라우저 `localStorage`의 `appboutique.v1.submissions`(입점 등록 시안)·`appboutique.v1.wishlist`(찜한 웹앱 id)에만 합니다.
-- 1단계 오픈: 실제 라이브 웹앱 20종 + 예시 입점작 5종 = 총 25종 큐레이션, 입점 등록, PWA 준비도 체크, 수수료 계산기를 제공하며 **결제 기능은 2단계 예정**입니다. 수수료·요금과 예시 입점작은 참고 예시입니다.
-- 자체 PWA: `manifest.webmanifest`(`id`·`start_url`·`scope` `./`, display standalone, theme_color `#0F2540`)와 `sw.js`(캐시 `app-boutique-shell-v2`, 동일 출처 GET만 처리)로 홈 화면 설치와 오프라인 셸 캐시를 지원합니다.
+- 1단계 오픈: 실제 라이브 웹앱 25종 + 예시 입점작 5종 = 총 30종 큐레이션(2026-12-20 글로벌 K-컬처 5종 추가 후), 입점 등록, PWA 준비도 체크, 수수료 계산기를 제공하며 **결제 기능은 2단계 예정**입니다. 수수료·요금과 예시 입점작은 참고 예시입니다.
+- 자체 PWA: `manifest.webmanifest`(`id`·`start_url`·`scope` `./`, display standalone, theme_color `#0F2540`)와 `sw.js`(캐시 `app-boutique-shell-v4`, 동일 출처 GET만 처리)로 홈 화면 설치와 오프라인 셸 캐시를 지원합니다.
 
 ### 앱부티크 실제 라이브 20종 입점 등록·재배포 기록 (2026-12-20)
 
-- 앱부티크 카탈로그에 **실제 라이브 웹앱 20종**을 입점 등록했습니다: 1~17위 무료 생활 플랫폼 17종(이웃마루·미식한바퀴·바로숙박 0%·지원금레이더·안심메디 24·알뜰체크·주차콕·다시일터·초대톡·산지직통 0%·정리콕·출석·포인트 레이더·포항·경주 로컬 무료 체험단·오늘의 운세·타로·심리테스트·보험·실손 청구 체크·청약·전세안심 레이더·생활편의 도구) + 패밀리 도구 2종(아이템나침반·키워드세공) + 다모아0원 무료 플랫폼 허브 1종. 기존 예시 입점작 5종은 그대로 두고 `예시 입점작` 배지로 구분해 총 25종으로 정리했습니다(추천순/기본값은 실제 라이브 20종 먼저, 예시 입점작 5종 맨 뒤).
-- 필터에 `구분` 칩(전체 25 · 실제 라이브만 20 · 예시 입점작만 5)을 추가하고, 상단 문구를 `1단계 오픈`·`실제 라이브 20종 + 예시 입점작 5종 (총 25종)`으로 통일했습니다.
+- 앱부티크 카탈로그에 실제 라이브 웹앱을 입점 등록했습니다(최초 20종 → 2026-12-20 글로벌 K-컬처 5종 추가로 **25종**): 1~17위 무료 생활 플랫폼 17종(이웃마루·미식한바퀴·바로숙박 0%·지원금레이더·안심메디 24·알뜰체크·주차콕·다시일터·초대톡·산지직통 0%·정리콕·출석·포인트 레이더·포항·경주 로컬 무료 체험단·오늘의 운세·타로·심리테스트·보험·실손 청구 체크·청약·전세안심 레이더·생활편의 도구) + 패밀리 도구 2종(아이템나침반·키워드세공) + 다모아0원 무료 플랫폼 허브 1종. 기존 예시 입점작 5종은 그대로 두고 `예시 입점작` 배지로 구분해 총 25종으로 정리했습니다(추천순/기본값은 실제 라이브 20종 먼저, 예시 입점작 5종 맨 뒤).
+- 필터에 `구분` 칩(현재 전체 30 · 실제 라이브만 25 · 예시 입점작만 5)을 추가하고, 상단 문구를 `1단계 오픈`·`실제 라이브 25종 + 예시 입점작 5종 (총 30종)`으로 통일했습니다.
 - 각 앱의 PWA 6항목은 실제 URL의 `manifest`·`sw.js`·아이콘·viewport를 curl로 확인해 정직하게 기입했습니다(미식한바퀴·바로숙박 0%·다모아0원 허브는 6/6, 나머지 로컬 앱은 HTTPS·모바일 반응형만 충족). 이웃마루 v2.2(`sangjun-park-psj.github.io/iutmaru/`)와 키워드세공 PRO(`sangjun-park-psj.github.io/keywordsegong/`)는 카드 상세의 참고 링크로 안내합니다.
-- `app-boutique/sw.js` 캐시 이름을 `app-boutique-shell-v2`로 올려 기존 사용자 브라우저가 새 카탈로그를 받도록 했습니다. 허브 `index.html`·`korea-free-hub/index.html`·`llms.txt`·`db-schema.json`의 앱부티크 카드 문구도 `실제 라이브 20종 입점`으로 동기화했습니다.
-- 허브 `DB_PREFIX`/`DB_LABEL`에 `app-boutique`(`appboutique.v1.`, `패밀리 도구·앱부티크`)를 추가해 JSON 백업에 포함되며, `sitemap.xml`·`llms.txt`·`db-schema.json`을 총 20개 기준으로 갱신했습니다.
+- `app-boutique/sw.js` 캐시 이름을 `app-boutique-shell-v4`로 올려 기존 사용자 브라우저가 새 카탈로그를 받도록 했습니다. 허브 `index.html`·`korea-free-hub/index.html`·`llms.txt`·`db-schema.json`의 앱부티크 카드 문구도 `실제 라이브 25종 입점 · 예시 5종 · 12개 언어`로 동기화했습니다.
+- 허브 `DB_PREFIX`/`DB_LABEL`에 `app-boutique`(`appboutique.v1.`, `패밀리 도구·앱부티크`)를 추가해 JSON 백업에 포함되며, `sitemap.xml`·`llms.txt`·`db-schema.json`을 총 25개 기준으로 갱신했습니다.
+
+### 글로벌 K-컬처 5종 통합 · 앱부티크 30종 · 12개 언어 배포 기록 (2026-12-20)
+
+- 오늘 완성·라이브 배포한 **글로벌 K-컬처 웹앱 5종**을 다모아0원 허브와 앱부티크에 일괄 등록했습니다: **소리한글(SoriHangul)**(`sorihangul/`), **K-Glow Med & Shop**(`kbeauty-med/`), **K-Name Studio**(`kname-studio/`), **K-Bite Guide**(`kcafe-recipes/`), **K-Stay Travel**(`kstay-travel/`). 다섯 앱 모두 자체 `manifest.webmanifest`·`sw.js`·`icons/`를 갖춘 PWA 6/6이며 EN/한국어를 지원합니다.
+- 허브 `index.html`·`korea-free-hub/index.html`에 새 카테고리 탭 `글로벌 K-컬처 5`와 카드 5종(`GLOBAL 🌏` 배지·PWA 설치 지원·EN/한국어)을 추가해 총 **25개 카드**(1~17위 17 + 패밀리 도구 3 + 글로벌 K-컬처 5)가 되었습니다. 검색·필터·통계·내비·공유·푸터·DB 표·`DB_PREFIX`/`DB_LABEL`(`sorihangul.v1`·`kglowmed.v1`·`knamestudio.v1`·`kbiteguide.v1`·`kstaytravel.v1`)도 모두 25개 기준으로 동기화했습니다.
+- 앱부티크 카탈로그는 실제 라이브 25종 + 예시 입점작 5종 = **총 30종**이며, 12개 언어 인라인 i18n(ko·en·ja·zh-CN·zh-TW·es·fr·de·vi·th·id·ar, RTL ar 포함)에 신규 5종의 이름·한 줄 설명·기능을 빠짐없이 번역·추가했습니다(비한국어 언어 한글 잔존 0건, 고유명사 병기). 캐시 이름을 `app-boutique-shell-v4`로 올렸습니다.
+- 허브 `sw.js` 캐시 버전을 `damoa0won-v2`로 올리고, 루트·`korea-free-hub/`의 `manifest.webmanifest` 설명을 25개 기준으로 갱신했습니다. `sitemap.xml`은 5종 URL을 더해 총 28개 URL(`lastmod 2026-12-20`), `llms.txt`·`db-schema.json`도 25개 플랫폼·앱부티크 30종·12개 언어 기준으로 갱신했습니다.
+- 글로벌 K-컬처 5종의 성분·환급·의료·이름·띠·메뉴·명소·교통·숙소 정보는 모두 참고 정보이며, 소리한글의 10곡은 자체 제작 오리지널(저작권 0%)입니다.
 
 ### PWA(홈 화면에 앱 설치) 적용 기록
 
 - `web-apps/manifest.webmanifest`: `name` 다모아0원 무료 플랫폼, `short_name` 다모아0원, `start_url`·`scope` `./`, `display` standalone + `display_override` `["standalone","minimal-ui","browser"]`, `orientation` portrait, `theme_color` `#0B86BA`, `background_color` `#F4FAFD`, `lang` ko, 아이콘 192/512 + maskable 512.
-- `web-apps/sw.js`: 캐시 버전 `damoa0won-v1`. HTML 문서는 **network-first(4초 타임아웃) → 캐시된 셸 폴백**, 아이콘·매니페스트 등 정적 자산은 **캐시 우선 + 백그라운드 갱신**. 같은 출처의 등록 범위(scope) 밖 요청과 외부 도메인 요청은 가로채지 않습니다. 등록 범위는 `self.registration.scope`에서 읽어 루트·`korea-free-hub/` 사본 어디에서나 동작합니다.
+- `web-apps/sw.js`: 캐시 버전 `damoa0won-v2`. HTML 문서는 **network-first(4초 타임아웃) → 캐시된 셸 폴백**, 아이콘·매니페스트 등 정적 자산은 **캐시 우선 + 백그라운드 갱신**. 같은 출처의 등록 범위(scope) 밖 요청과 외부 도메인 요청은 가로채지 않습니다. 등록 범위는 `self.registration.scope`에서 읽어 루트·`korea-free-hub/` 사본 어디에서나 동작합니다.
 - `web-apps/icons/`: Pillow로 생성한 `icon-192.png`(192×192), `icon-512.png`(512×512), `icon-maskable-512.png`(512×512 maskable, 안전 영역 준수), `apple-touch-icon.png`(180×180), `favicon-32.png`, `favicon.ico`. 밝은 코스탈 블루 그라데이션 + 태양 + 흰색 「다모아」 워드마크와 큰 「0」 + 코랄 포인트 마크(한글 폰트 Noto Sans CJK KR 임베드 렌더링, 두부 박스 없음).
 - 허브 `index.html`(루트·`korea-free-hub/` 양쪽)에 PWA 메타 태그(`theme-color`, `apple-mobile-web-app-capable`, `apple-mobile-web-app-title`, `manifest`, `apple-touch-icon`)와 **「📲 앱 설치」 버튼**(상단 + 히어로)을 추가했습니다. Android Chrome에서 `beforeinstallprompt`가 발생하면 네이티브 설치 창을 바로 띄우고, iPhone Safari·이미 설치됨·프롬프트 미지원 환경에서는 **Android(⋮ → 홈 화면에 추가/앱 설치)·iPhone(공유 ↑ → 홈 화면에 추가) 안내 모달**을 엽니다(alert 미사용). 이미 앱처럼 실행 중이면 버튼이 `✓ 앱처럼 실행 중`으로 바뀌고 토스트로 안내합니다.
 - `korea-free-hub/` 폴더에도 `manifest.webmanifest`·`sw.js`·`icons/` 사본을 두어 허브 하위 경로에서도 설치·오프라인 셸이 동작하게 했습니다.
@@ -196,7 +224,7 @@ python3 -m http.server 8080
 # 브라우저에서 http://localhost:8080/korea-free-hub/ 열기
 ```
 
-> `localStorage`는 출처(origin) 단위로 공유됩니다. `file://`로 열면 브라우저에 따라 파일별로 저장이 분리될 수 있고, 같은 사이트로 배포하면 허브의 "저장된 데이터 현황"과 "JSON 내보내기"가 20개 앱 데이터를 함께 집계합니다.
+> `localStorage`는 출처(origin) 단위로 공유됩니다. `file://`로 열면 브라우저에 따라 파일별로 저장이 분리될 수 있고, 같은 사이트로 배포하면 허브의 "저장된 데이터 현황"과 "JSON 내보내기"가 25개 앱 데이터를 함께 집계합니다.
 
 ---
 
@@ -269,7 +297,12 @@ Google Drive는 정적 웹사이트 호스팅 서비스가 아니므로, Drive�
 | 패밀리 도구 · 아이템나침반 | `itemcompass.v1.bookmarks` · `itemcompass.v1.roadmaps` · `itemcompass.v1.alerts` · `itemcompass.v1.usage` · `itemcompass.v1.adminVisits` · `itemcompass.v1.alertSignup` | JSON 배열(북마크 스냅샷) / JSON 객체(키워드별 로드맵 체크 배열) / JSON 배열(알림 예약 키) / JSON(날짜·조회수) / 숫자(로컬 테스트 카운터) / JSON(알림 신청 데모) |
 | 패밀리 도구 · 키워드세공 | `keywordSegong.v1` | JSON(`{saved: [...], sets: [...]}` — 별표 저장 키워드·태그 세트) |
 | 패밀리 도구 · 앱부티크 | `appboutique.v1.submissions` · `appboutique.v1.wishlist` | JSON 배열(입점 등록 시안: id·createdAt·name·tagline·category·url·priceType·price·pwa 6항목 / 찜한 웹앱 id 문자열 배열) |
-| 허브 | (내보내기 파일) `korea-free-hub-backup-YYYYMMDD.json` | 20개 앱 키-값 묶음 JSON |
+| 글로벌 K-컬처 · 소리한글 | `sorihangul.v1` | JSON(학습 언어·XP·마스터한 노래·퀴즈 점수·연속 학습일·마지막 학습 날짜·설정) |
+| 글로벌 K-컬처 · K-Glow Med & Shop | `kglowmed.v1` | JSON(routine·medical·tax·shop·lang) |
+| 글로벌 K-컬처 · K-Name Studio | `knamestudio.v1` | JSON 배열(저장한 내 한국어 이름: full·ro·enSource·surname·s1·s2) |
+| 글로벌 K-컬처 · K-Bite Guide | `kbiteguide.v1` | JSON(lang·favs·checklist·servings·custom·filter·tab·order) |
+| 글로벌 K-컬처 · K-Stay Travel | `kstaytravel.v1` | JSON(v·lang·tab·region·plan[{id,note}]·checks) |
+| 허브 | (내보내기 파일) `korea-free-hub-backup-YYYYMMDD.json` | 25개 앱 키-값 묶음 JSON |
 
 ### Google Drive / Google Sheets 동기화 설계 (미구현 · 설계만)
 
@@ -302,5 +335,6 @@ Google Drive는 정적 웹사이트 호스팅 서비스가 아니므로, Drive�
 - **인스타→지도·음력 변환**: 지도 검색 링크는 장소 이름을 카카오맵·네이버지도 검색 주소로 바꾼 것이며, 실제 위치·영업 정보는 각 지도 서비스에서 확인해야 합니다. 음력→양력 변환은 1900~2049년 음양력 표 기반 참고 결과이며 기념일·공식 일정은 한국천문연구원 등 공식 음양력 정보로 확인해야 합니다.
 - **아이템나침반**: 내장 키워드 166개와 수요·경쟁 지표·기회점수·추세는 모두 참고용 예시 데이터·계산 점수이며 실제 네이버 검색량·상품수·광고비를 실시간 조회한 값이 아닙니다. 요금제(무료 플랜 하루 조회 5회·북마크 10개 / 프로 월 3,900원·연 결제 시 월 2,900원 예정)는 출시 전 안내이고 현재 결제 기능이 없습니다.
 - **키워드세공**: 생성된 변형 키워드·해시태그·롱테일 제목과 구체성·틈새도 점수·예상 광고 경쟁 완화 수준은 단어 길이·지역·의도 구체성 기반 참고 추정치이며 실제 네이버·구글 CPC(클릭당 광고비)나 월간 검색량이 아닙니다. 초기 무료 오픈 기간이며 결제 기능이 없습니다.
-- **앱부티크 (App Boutique)**: 큐레이션 25종(실제 라이브 20종 + 예시 입점작 5종) 중 예시 입점작 5종과 수수료율·PG 실비·요금은 참고 예시이며 실제 계약·결제가 아닙니다. 입점 등록 내용은 이 브라우저의 `localStorage`에만 저장되고 외부로 전송되지 않습니다. 1단계 오픈으로 **결제 기능은 2단계 예정**이며, 실제 라이브 웹앱 20종 링크는 각 앱의 실제 배포 주소로 연결됩니다.
+- **앱부티크 (App Boutique)**: 큐레이션 30종(실제 라이브 25종 + 예시 입점작 5종) 중 예시 입점작 5종과 수수료율·PG 실비·요금은 참고 예시이며 실제 계약·결제가 아닙니다. 입점 등록 내용은 이 브라우저의 `localStorage`에만 저장되고 외부로 전송되지 않습니다. 1단계 오픈으로 **결제 기능은 2단계 예정**이며, 실제 라이브 웹앱 20종 링크는 각 앱의 실제 배포 주소로 연결됩니다.
+- **글로벌 K-컬처 5종**: 소리한글의 10곡은 자체 제작 오리지널 음원(저작권 0%)입니다. K-Glow Med & Shop의 성분·환급·의료 정보, K-Name Studio의 이름·띠 결과, K-Bite Guide의 메뉴·가격·영업시간, K-Stay Travel의 명소·교통·숙소 정보는 모두 참고 정보이므로 실제 진료·구매·방문·예약 전 공식 안내를 확인해야 합니다.
 - 어떤 앱도 정부·공공기관의 공식 서비스가 아니며, 수수료·광고비를 받지 않는 무료 정보 앱입니다.

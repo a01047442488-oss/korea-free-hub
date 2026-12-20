@@ -3,7 +3,7 @@
    - 정적 자산(아이콘·매니페스트): 캐시 우선 + 백그라운드 갱신
    - 같은 출처의 등록 범위(scope) 밖 요청·외부 도메인(지도·공공 포털 등)은 가로채지 않는다
    - 바로숙박 0% / 미식한바퀴 PWA 서비스 워커의 깔끔한 규칙을 다모아0원에 맞춰 적용 */
-const VERSION = 'damoa0won-v1';
+const VERSION = 'damoa0won-v2';
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 const SCOPE_PATH = (function () {
