@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>K-Name Studio · 한국어 이름 짓기 &amp; 12지신 띠 테스트</title>
+<meta name="description" content="K-Name Studio — 외국인 K-컬처 팬을 위한 무료 한국어 이름 짓기 &amp; 12지신 띠 재미 테스트. 발음·성격 기반 한국어 이름 3개 추천, 예쁜 네임카드 PNG 저장, 한글 발음 표기 변환, 이름함까지. 회원가입 없이 기기 안에서만 동작하고 홈 화면에 앱처럼 설치할 수 있어요.">
+<meta name="keywords" content="한국어 이름 짓기, Korean name generator, K-Name Studio, 12지신 띠 테스트, zodiac test, 한글 발음 변환, Hangul name, K-culture, 다모아0원, PWA, 네임카드">
+<meta name="theme-color" content="#0F2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="K-Name Studio">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="K-Name Studio · 한국어 이름 짓기 &amp; 12지신 띠 테스트">
+<meta property="og:description" content="영문 이름과 취향으로 어울리는 한국어 이름 3개와 네임카드, 12지신 띠 운세까지. 무료·가입 없음·기기 안에서만!">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./index.html" aria-label="K-Name Studio">
+      <span class="brand-seal" aria-hidden="true">가</span>
+      <span class="brand-text">
+        <strong>K-Name Studio</strong>
+        <small data-i18n="brandSub">한국어 이름 &amp; 띠 테스트</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <button id="langToggle" class="lang-toggle" type="button" data-i18n-aria="langAria" aria-label="언어 바꾸기">
+        <span data-lang="en">EN</span><span class="sep" aria-hidden="true">/</span><span data-lang="ko">한국어</span>
+      </button>
+      <button id="installBtn" class="install-btn" type="button">📲 <span data-i18n="install">앱 설치</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 히어로 -->
+  <section class="hero">
+    <span class="hero-mark m1" aria-hidden="true">名</span>
+    <span class="hero-mark m2" aria-hidden="true">福</span>
+    <span class="hero-mark m3" aria-hidden="true">花</span>
+    <p class="eyebrow" data-i18n="heroEyebrow">K-Culture Playground · 100% Free</p>
+    <h1><span data-i18n="heroTitle1">한국어 이름 짓기</span> <em>&amp;</em> <span data-i18n="heroTitle2">12지신 띠 테스트</span></h1>
+    <p class="hero-sub" data-i18n="heroSub">영문 이름과 취향을 넣으면 어울리는 한국어 이름 3개와 예쁜 네임카드, 12지신 띠까지. 가입 없이, 휴대폰 안에서만 안전하게 즐겨요!</p>
+    <ul class="hero-badges">
+      <li data-i18n="badge1">개인정보 수집 0</li>
+      <li data-i18n="badge2">오프라인 PWA 설치</li>
+      <li data-i18n="badge3">회원가입 없음</li>
+      <li data-i18n="badge4">10초 만에 완성</li>
+    </ul>
+  </section>
+
+  <!-- 탭 -->
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" data-i18n-aria="tabsAria" aria-label="메뉴">
+      <button class="tab" id="tab-name" role="tab" aria-selected="true" aria-controls="panel-name" data-tab="name" type="button">
+        <span class="tab-ic" aria-hidden="true">✨</span><span data-i18n="tabName">이름 짓기</span>
+      </button>
+      <button class="tab" id="tab-zodiac" role="tab" aria-selected="false" aria-controls="panel-zodiac" data-tab="zodiac" type="button" tabindex="-1">
+        <span class="tab-ic" aria-hidden="true">🐲</span><span data-i18n="tabZodiac">띠 테스트</span>
+      </button>
+      <button class="tab" id="tab-sound" role="tab" aria-selected="false" aria-controls="panel-sound" data-tab="sound" type="button" tabindex="-1">
+        <span class="tab-ic" aria-hidden="true">🔤</span><span data-i18n="tabSound">발음 변환</span>
+      </button>
+      <button class="tab" id="tab-saved" role="tab" aria-selected="false" aria-controls="panel-saved" data-tab="saved" type="button" tabindex="-1">
+        <span class="tab-ic" aria-hidden="true">♥</span><span data-i18n="tabSaved">내 이름함</span><span class="tab-count" id="savedCountBadge" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="panels">
+    <!-- 탭 1: 이름 짓기 -->
+    <section class="panel" id="panel-name" role="tabpanel" aria-labelledby="tab-name">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="t1Title">내 한국어 이름 만들기</h2>
+          <p data-i18n="t1Sub">영문 이름·스타일·성격 키워드를 고르면 어울리는 성씨와 이름을 골라 드려요.</p>
+        </div>
+      </div>
+      <div class="gen-grid">
+        <form class="card form-card" id="nameForm" novalidate>
+          <div class="field">
+            <label for="enName" data-i18n="fNameLabel">영문 이름 또는 닉네임</label>
+            <input class="text-input" id="enName" name="enName" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Emily" data-i18n-ph="fNamePh">
+            <p class="hint" data-i18n="fNameHint">비워 두어도 괜찮아요 — 마음에 드는 이름만 골라도 됩니다.</p>
+          </div>
+          <fieldset class="field">
+            <legend data-i18n="fStyleLabel">선호 스타일</legend>
+            <div class="chip-grid style-grid" id="styleGroup"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend data-i18n="fGenderLabel">성별 느낌</legend>
+            <div class="seg" id="genderGroup"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend><span data-i18n="fKeywordsLabel">성격 키워드</span> <small data-i18n="fKeywordsHint">(여러 개 선택 가능)</small></legend>
+            <div class="chip-grid kw-grid" id="kwGroup"></div>
+          </fieldset>
+          <div class="field">
+            <label for="zYearOpt" data-i18n="fYearOptLabel">출생 연도 (선택 · 카드에 띠 아이콘 표시)</label>
+            <input class="text-input" id="zYearOpt" name="zYearOpt" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예: 1996" data-i18n-ph="fYearOptPh">
+          </div>
+          <button type="submit" class="btn primary big" id="genBtn"><span aria-hidden="true">✨</span> <span data-i18n="genBtn">내 한국어 이름 만들기</span></button>
+          <p class="disclaimer" data-i18n="funNote">재미로 즐기는 문화 체험이에요. 공식 개명·호적·여권용 이름이 아닙니다.</p>
+        </form>
+
+        <div class="results" id="nameResults" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 탭 2: 띠 테스트 -->
+    <section class="panel" id="panel-zodiac" role="tabpanel" aria-labelledby="tab-zodiac" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="t2Title">12지신 띠 재미 테스트</h2>
+          <p data-i18n="t2Sub">출생 연도를 넣으면 12지신 띠와 성격, 잘 맞는 띠, 오늘의 행운까지 알려 드려요.</p>
+        </div>
+      </div>
+      <form class="card zodiac-form" id="zForm" novalidate>
+        <div class="field">
+          <label for="zYear" data-i18n="fYearLabel">출생 연도</label>
+          <input class="text-input" id="zYear" name="zYear" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1996" data-i18n-ph="fYearPh">
+        </div>
+        <div class="field">
+          <label for="zMonth" data-i18n="fMonthLabel">출생 월 (선택)</label>
+          <select class="select-input" id="zMonth" name="zMonth"></select>
+        </div>
+        <button type="submit" class="btn primary" id="zBtn"><span aria-hidden="true">🔮</span> <span data-i18n="zBtn">내 띠 알아보기</span></button>
+      </form>
+      <div id="zResult" aria-live="polite"></div>
+    </section>
+
+    <!-- 탭 3: 발음 변환 -->
+    <section class="panel" id="panel-sound" role="tabpanel" aria-labelledby="tab-sound" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="t3Title">한글 이름 발음 표기 변환기</h2>
+          <p data-i18n="t3Sub">영문 이름을 넣으면 한국어로 어떻게 소리 나는지 한글로 바로 보여 드려요.</p>
+        </div>
+      </div>
+      <div class="card sound-card">
+        <label class="sr-only" for="sInput" data-i18n="sInputLabel" style="display:block;font-size:13px;font-weight:800;color:var(--navy);margin-bottom:8px;">영문 이름</label>
+        <div class="sound-input-row">
+          <input class="text-input" id="sInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Emily" data-i18n-ph="sInputPh">
+          <button class="btn gold" id="sClear" type="button" data-i18n="sClear">지우기</button>
+        </div>
+        <div class="sound-out" id="sOut" aria-live="polite"></div>
+        <div class="quick-row" id="quickRow"></div>
+        <div class="sound-notes">
+          <div class="note-box"><b data-i18n="n1b">표기 규칙</b><p data-i18n="n1p">외래어 표기 관례를 바탕으로 한 재미용 근사치예요. 여권·공식 문서의 로마자 표기와는 다를 수 있어요.</p></div>
+          <div class="note-box"><b data-i18n="n2b">받침 소리</b><p data-i18n="n2p">영어의 끝 자음은 한국어 받침(ㄴ·ㅁ·ㄹ·ㄱ·ㅂ·ㅅ)으로 살려 자연스럽게 소리 내요.</p></div>
+          <div class="note-box"><b data-i18n="n3b">발음 듣기</b><p data-i18n="n3p">결과의 🔊 버튼을 누르면 기기 음성으로 한국어 발음을 들을 수 있어요 (기기·브라우저가 지원할 때).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 4: 저장함 -->
+    <section class="panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="t4Title">내 저장 이름함</h2>
+          <p data-i18n="t4Sub">♥로 저장한 이름은 이 기기 브라우저에만 보관돼요. 새로고침해도 그대로 남아 있어요.</p>
+        </div>
+      </div>
+      <div id="savedWrap" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p data-i18n="footLine1">K-Name Studio · 무료 한국어 이름 &amp; 12지신 띠 테스트 — 개인정보 수집 0, 외부 요청 0, 전부 기기 안에서 동작해요.</p>
+  <p><a href="../index.html" data-i18n="footLink">← 다모아0원 무료 플랫폼 홈으로</a></p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 설치 안내 모달 -->
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" hidden>
+  <div class="modal-backdrop" id="installBackdrop"></div>
+  <div class="modal-card">
+    <button class="modal-close" id="installClose" type="button" data-i18n-aria="closeAria" aria-label="닫기">✕</button>
+    <h2 id="installModalTitle" data-i18n="modalTitle">앱처럼 설치해서 쓰기</h2>
+    <p class="modal-lead" data-i18n="modalLead">홈 화면에 추가하면 주소창 없이 전체 화면으로 열리고, 오프라인에서도 켜져요.</p>
+    <div class="install-block" data-os="android">
+      <h3><span aria-hidden="true">🤖</span> Android · Chrome / Samsung Internet <span class="cur-badge" data-i18n="curBadge" hidden>지금 이 기기</span></h3>
+      <ol id="stepsAndroid"></ol>
+    </div>
+    <div class="install-block" data-os="iphone">
+      <h3><span aria-hidden="true">🍎</span> iPhone · iPad (Safari) <span class="cur-badge" data-i18n="curBadge" hidden>지금 이 기기</span></h3>
+      <ol id="stepsIphone"></ol>
+    </div>
+    <div class="install-block" data-os="pc">
+      <h3><span aria-hidden="true">💻</span> Windows · Mac (Chrome / Edge) <span class="cur-badge" data-i18n="curBadge" hidden>지금 이 기기</span></h3>
+      <ol id="stepsPc"></ol>
+    </div>
+    <p class="install-foot" data-i18n="installFoot">이미 설치하셨다면 홈 화면의 K-Name Studio 아이콘으로 열면 돼요.</p>
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
