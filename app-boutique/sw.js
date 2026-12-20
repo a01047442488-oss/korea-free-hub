@@ -1,7 +1,13 @@
-/* 앱부티크(App Boutique) v12 — 브리핑타임즈·키워드세공·필지가설계3D 3종 최상단 고정 · 컬러풀 럭셔리 오프라인 셸 캐시 서비스워커 */
+/* 앱부티크(App Boutique) 통합 v13 — 즉시 업데이트 서비스워커
+ *  - CACHE_NAME: app-boutique-v13-unified (v12 이하 캐시는 활성화 시 전부 삭제)
+ *  - install: 새 셸을 받은 뒤 self.skipWaiting()으로 대기 없이 바로 활성화
+ *  - activate: caches.keys()에서 현재 캐시 외 전부 삭제 + self.clients.claim()
+ *  - fetch: HTML 내비게이션·JS/CSS·데이터 모두 network-first(cache: 'no-store') → 오프라인일 때만 캐시 폴백
+ *    → 기존에 설치했던 사용자가 앱을 다시 열거나 새로 버튼으로 들어오면 항상 최신 통합판을 받는다.
+ */
 'use strict';
 
-var CACHE_NAME = 'app-boutique-shell-v12';
+var CACHE_NAME = 'app-boutique-v13-unified';
 var SHELL_FILES = [
   './',
   './index.html',
@@ -14,7 +20,13 @@ var SHELL_FILES = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(SHELL_FILES); })
+      .then(function (cache) {
+        return Promise.all(SHELL_FILES.map(function (url) {
+          return fetch(new Request(url, { cache: 'reload' }))
+            .then(function (res) { if (res && res.ok) return cache.put(url, res.clone()); })
+            .catch(function () {});
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -29,6 +41,10 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+self.addEventListener('message', function (event) {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
@@ -37,7 +53,7 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-store' })
       .then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
