@@ -1,7 +1,7 @@
 /* 앱부티크(App Boutique) 1단계 오픈 — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'app-boutique-shell-v5';
+var CACHE_NAME = 'app-boutique-shell-v6';
 var SHELL_FILES = [
   './',
   './index.html',

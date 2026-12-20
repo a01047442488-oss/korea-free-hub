@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>브리핑타임즈 (Briefing Times) — 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑</title>
+<meta name="description" content="브리핑타임즈(Briefing Times): AI·신사업, 커머스·정책, 글로벌 뉴스를 자체 요약·해설과 원문 출처 링크로 전하는 1인 디지털 신문사 겸 듣는 오디오 브리핑 방송국 웹앱(PWA). 창간호 10편, Web Speech API 뉴스 낭독 플레이어, 스크랩 보관함, 키워드 검색, 홈 화면 설치를 무료로 제공합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1B3B6F">
+<meta property="og:title" content="브리핑타임즈 (Briefing Times) — 창간호 제1호">
+<meta property="og:description" content="1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국. AI·신사업, 커머스·정책, 글로벌 창간호 10편을 자체 요약·해설과 원문 출처 링크로.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="브리핑타임즈">
+<style>
+/* 브리핑타임즈 (Briefing Times) — 모던 정론지 브로드시트
+   순백·웜 페이퍼 #FCFBF8 · 딥 차콜·네이비 잉크 #141A24 · 딥블루 #1B3B6F · 절제된 골드 #B38A3E */
+:root{
+  --paper:#FCFBF8;
+  --paper-2:#F5F2EA;
+  --card:#FFFFFF;
+  --ink:#141A24;
+  --ink-2:#2E3644;
+  --muted:#5D6675;
+  --line:#E5DFD2;
+  --line-2:#D2C9B7;
+  --navy:#1B3B6F;
+  --navy-2:#142C54;
+  --navy-soft:#EDF2FA;
+  --link:#1B3B6F;
+  --gold:#B38A3E;
+  --gold-2:#8E6B28;
+  --gold-bg:#F7F0E1;
+  --gold-line:#E3D3B4;
+  --red:#A93B32;
+  --red-bg:#FAEAE7;
+  --chip:#F0EDE6;
+  --shadow:0 1px 2px rgba(20,26,36,.04), 0 12px 32px rgba(20,26,36,.07);
+  --shadow-sm:0 1px 2px rgba(20,26,36,.05), 0 6px 18px rgba(20,26,36,.05);
+  --radius:16px;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","바탕",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+}
+html[data-theme="dark"]{
+  --paper:#0F141C;
+  --paper-2:#151B25;
+  --card:#171E2A;
+  --ink:#F3F1EB;
+  --ink-2:#D6D8DE;
+  --muted:#A7AFBD;
+  --line:#2A3342;
+  --line-2:#3B4658;
+  --navy:#9CB8E8;
+  --navy-2:#C9DAF6;
+  --navy-soft:#1B2537;
+  --link:#A9C4F2;
+  --gold:#D9B46C;
+  --gold-2:#EBCB8B;
+  --gold-bg:#2A2315;
+  --gold-line:#4A3C21;
+  --red:#F08A80;
+  --red-bg:#3A1F1C;
+  --chip:#212A39;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 14px 36px rgba(0,0,0,.4);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.3);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.72;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  transition:background-color .2s ease,color .2s ease;
+}
+body.modal-open{overflow:hidden}
+a{color:var(--link);text-underline-offset:3px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+img,svg{max-width:100%}
+.skip-link{position:absolute;left:-9999px;top:0;background:#1B3B6F;color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,100% - 32px);margin:0 auto}
+
+/* ================= masthead ================= */
+.masthead{border-bottom:1px solid var(--line-2);background:var(--paper)}
+.topbar{border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0}
+.topbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.topbar-date{font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.topbar-honest{color:var(--muted)}
+.topbar-honest::before{content:"·";margin-right:8px;color:var(--gold)}
+.topbar-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid #1B3B6F;background:#1B3B6F;color:#fff;
+  font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;
+  white-space:nowrap;line-height:1.3;
+}
+.pill-btn:hover{background:#142C54}
+.pill-btn.ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2)}
+.pill-btn.ghost:hover{border-color:var(--gold);color:var(--ink)}
+.masthead-main{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 16px}
+.brand{min-width:0}
+.brand-en{font-family:Georgia,"Times New Roman",var(--serif);font-size:clamp(11px,1.6vw,13px);letter-spacing:.34em;font-weight:700;color:var(--gold-2);text-transform:uppercase}
+.brand-ko{font-family:var(--serif);font-weight:800;font-size:clamp(36px,6.4vw,58px);line-height:1.06;letter-spacing:-.03em;margin:4px 0 6px;color:var(--ink)}
+.brand-tag{margin:0;color:var(--muted);font-size:13.5px;letter-spacing:-.01em}
+.mast-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap;
+}
+.tool-btn:hover{border-color:var(--gold);color:var(--ink)}
+.tool-btn b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold-bg);color:var(--gold-2);font-size:11.5px;border:1px solid var(--gold-line)}
+
+/* ================= sticky mini player ================= */
+.mini-player{position:sticky;top:0;z-index:70;background:#12274A;color:#F7F4EC;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 6px 20px rgba(10,18,34,.18)}
+html[data-theme="dark"] .mini-player{background:#0E1B33;border-bottom-color:#243550}
+.mini-inner{display:flex;align-items:center;gap:10px;height:56px;width:min(1180px,100% - 24px);margin:0 auto}
+.onair-badge{display:inline-flex;align-items:center;gap:6px;background:#A93B32;color:#fff;font-family:Georgia,var(--serif);font-weight:700;font-size:11px;letter-spacing:.14em;padding:5px 9px;border-radius:6px;white-space:nowrap;line-height:1}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#FFD9D3;display:inline-block;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.mini-meta{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:none;border:0;padding:4px 2px;text-align:left;color:inherit;gap:1px}
+.mini-label{font-size:11px;color:#E7C98F;letter-spacing:.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mini-title{font-size:13.5px;font-weight:700;color:#fff;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mini-ctl{display:flex;align-items:center;gap:5px;flex:none}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.icon-btn:hover{background:rgba(255,255,255,.18)}
+.icon-btn.play-btn{background:#E7C98F;color:#142C54;border-color:#E7C98F;font-size:15px;font-weight:800}
+.icon-btn.play-btn:hover{background:#F3DCA8}
+.mini-time{font-size:11.5px;color:#C9D4E6;min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.mini-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.14)}
+.mini-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E7C98F,#F5E4BC);transition:width .2s linear}
+
+/* ================= tabs ================= */
+.tabs-bar{background:var(--paper);border-bottom:1px solid var(--line);position:relative}
+.tabs-scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:6px 0}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tab-btn{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;letter-spacing:-.01em}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn[aria-selected="true"]{color:var(--ink);border-bottom-color:#1B3B6F}
+html[data-theme="dark"] .tab-btn[aria-selected="true"]{border-bottom-color:var(--gold)}
+.tab-btn .count{display:inline-block;margin-left:5px;font-size:11.5px;font-weight:700;color:var(--gold-2);background:var(--gold-bg);border:1px solid var(--gold-line);border-radius:999px;padding:0 6px;line-height:1.6}
+
+/* ================= main / toolbar ================= */
+main{padding:22px 0 34px}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.search-wrap{position:relative;flex:1;min-width:220px;max-width:520px}
+.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+#searchInput{width:100%;height:44px;padding:0 40px 0 38px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--ink);font-size:14.5px;font-family:inherit}
+#searchInput::placeholder{color:var(--muted)}
+#searchInput:focus{border-color:var(--gold);outline:3px solid rgba(179,138,62,.22);outline-offset:0}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:var(--chip);color:var(--ink-2);font-size:13px;line-height:1;display:none}
+.search-clear.show{display:inline-flex;align-items:center;justify-content:center}
+.result-count{font-size:13px;color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap}
+.result-count b{color:var(--ink)}
+
+/* ================= news grid ================= */
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.article-card{
+  position:relative;display:flex;flex-direction:column;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 22px 16px;box-shadow:var(--shadow-sm);min-width:0;
+  transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.article-card:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-2px)}
+.article-card.is-lead{grid-column:span 2;padding:28px 28px 18px;border-top:4px solid #1B3B6F}
+html[data-theme="dark"] .article-card.is-lead{border-top-color:var(--gold)}
+.card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cat-chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--navy);background:var(--navy-soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap}
+.cat-chip.gold{color:var(--gold-2);background:var(--gold-bg);border-color:var(--gold-line)}
+.card-date{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card-flag{font-size:11px;font-weight:800;color:#fff;background:#1B3B6F;border-radius:4px;padding:2px 6px;letter-spacing:.04em}
+.card-title{margin:0;font-family:var(--serif);font-weight:800;line-height:1.32;letter-spacing:-.02em;font-size:20px}
+.article-card.is-lead .card-title{font-size:clamp(25px,3.1vw,35px);line-height:1.24}
+.card-title button{all:unset;cursor:pointer;display:inline;font:inherit;color:inherit;letter-spacing:inherit;line-height:inherit}
+.card-title button:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.card-dek{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.62}
+.article-card.is-lead .card-dek{font-size:16px}
+.card-keys{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.card-keys li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.58;color:var(--ink-2)}
+.card-keys li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.card-meta{font-size:12px;color:var(--muted)}
+.bm-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink-2);font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap;line-height:1.3}
+.bm-btn:hover{border-color:var(--gold)}
+.bm-btn[aria-pressed="true"]{background:var(--gold-bg);border-color:var(--gold-line);color:var(--gold-2)}
+.empty-state{text-align:center;padding:46px 18px;border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--card)}
+.empty-state h3{font-family:var(--serif);margin:0 0 6px;font-size:20px}
+.empty-state p{margin:0 0 16px;color:var(--muted);font-size:14px}
+
+/* ================= station (ON AIR big player) ================= */
+.station-card{background:var(--card);border:1px solid var(--line);border-top:4px solid #1B3B6F;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,32px);min-width:0}
+html[data-theme="dark"] .station-card{border-top-color:var(--gold)}
+.station-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.station-issue{font-size:12.5px;color:var(--muted);font-weight:600}
+.station-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.station-kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold-2);text-transform:uppercase}
+#stationNowTitle{margin:0 0 6px;font-family:var(--serif);font-size:clamp(22px,3.2vw,32px);line-height:1.26;letter-spacing:-.02em;font-weight:800}
+#stationSub{margin:0;color:var(--muted);font-size:13.5px}
+.eq{display:flex;align-items:flex-end;gap:4px;height:38px;padding:6px 4px;flex:none}
+.eq i{display:block;width:5px;height:10px;border-radius:3px;background:var(--gold);opacity:.45}
+.eq.playing i{opacity:1;animation:eqb .9s ease-in-out infinite}
+.eq.playing i:nth-child(2){animation-delay:.15s}
+.eq.playing i:nth-child(3){animation-delay:.3s}
+.eq.playing i:nth-child(4){animation-delay:.45s}
+.eq.playing i:nth-child(5){animation-delay:.6s}
+@keyframes eqb{0%,100%{height:9px}50%{height:32px}}
+.station-progress-wrap{margin:18px 0 10px}
+.station-progress{height:10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
+.station-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1B3B6F,#2F5C9E);border-radius:999px;transition:width .2s linear}
+html[data-theme="dark"] .station-progress i{background:linear-gradient(90deg,#8FAEE2,#C9DAF6)}
+.station-times{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.station-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
+.ctl{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:16px;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.ctl:hover{border-color:var(--gold)}
+.ctl.play{width:64px;height:64px;background:#1B3B6F;color:#fff;border-color:#1B3B6F;font-size:22px;font-weight:800;box-shadow:0 8px 20px rgba(27,59,111,.28)}
+.ctl.play:hover{background:#142C54}
+.speed-group{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--card);margin-left:auto}
+.speed-btn{border:0;background:transparent;padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.speed-btn + .speed-btn{border-left:1px solid var(--line)}
+.speed-btn[aria-pressed="true"]{background:#1B3B6F;color:#fff}
+.station-status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mode-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--navy);background:var(--navy-soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px;line-height:1.4}
+.mode-badge.script{color:var(--gold-2);background:var(--gold-bg);border-color:var(--gold-line)}
+.mini-btn{border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;line-height:1.4;white-space:nowrap}
+.mini-btn:hover{border-color:var(--gold);color:var(--ink)}
+.notice{margin:6px 0 12px;padding:11px 14px;border-radius:12px;background:var(--gold-bg);border:1px solid var(--gold-line);color:var(--ink-2);font-size:13px;line-height:1.6}
+.playlist{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.playlist li{border-bottom:1px solid var(--line)}
+.playlist button{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px 8px;text-align:left;color:var(--ink);border-left:3px solid transparent}
+.playlist button:hover{background:var(--paper-2)}
+.playlist button.is-active{background:var(--navy-soft);border-left-color:#1B3B6F}
+html[data-theme="dark"] .playlist button.is-active{border-left-color:var(--gold)}
+.pl-num{width:26px;height:26px;flex:none;border-radius:50%;background:var(--chip);color:var(--ink-2);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.playlist button.is-active .pl-num{background:#1B3B6F;color:#fff}
+.pl-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pl-title{font-size:14px;font-weight:700;line-height:1.45;white-space:normal}
+.pl-state{font-size:11px;color:var(--gold-2);font-weight:700}
+.pl-dur{font-size:11.5px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.script-panel{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2);max-height:360px;overflow:auto}
+.script-block{padding:10px 12px;border-left:3px solid transparent;border-radius:0 0 0 0}
+.script-block.is-active{border-left-color:var(--gold);background:var(--card)}
+.script-block h4{margin:0 0 4px;font-size:12.5px;color:var(--gold-2);letter-spacing:.02em}
+.script-block p{margin:0 0 10px;font-size:14px;line-height:1.8;color:var(--ink-2)}
+
+/* ================= about & footer ================= */
+.about{margin-top:34px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-2)}
+.about h2{margin:0 0 8px;font-family:var(--serif);font-size:20px;letter-spacing:-.02em}
+.about p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2);line-height:1.72}
+.about p:last-child{margin-bottom:0}
+.about .honest-strong{font-weight:800;color:var(--ink)}
+footer{border-top:1px solid var(--line-2);background:var(--paper-2);padding:22px 0 30px}
+.footer-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.footer-brand{font-family:var(--serif);font-weight:800;font-size:17px;margin:0 0 4px}
+.footer-desc{margin:0;font-size:12.5px;color:var(--muted);max-width:720px;line-height:1.65}
+.footer-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+.footer-links a,.footer-links button{font-size:12.5px;font-weight:700;color:var(--link);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* ================= modals ================= */
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,13,22,.58);backdrop-filter:blur(2px)}
+.modal-card{position:relative;width:min(780px,100%);max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.34);padding:clamp(18px,3vw,32px);overscroll-behavior:contain}
+.modal-card.small{width:min(560px,100%)}
+.modal-close{position:sticky;top:0;margin-left:auto;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:16px;z-index:2;float:right}
+.modal-close:hover{border-color:var(--gold)}
+.modal h2{margin:0}
+.reader-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+#readerTitle{font-family:var(--serif);font-size:clamp(24px,3.6vw,36px);line-height:1.22;letter-spacing:-.03em;margin:10px 0 8px}
+#readerDek{margin:0 0 14px;font-size:15.5px;color:var(--ink-2);line-height:1.62}
+.reader-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.act-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;line-height:1.3}
+.act-btn:hover{border-color:var(--gold);color:var(--ink)}
+.act-btn.primary{background:#1B3B6F;border-color:#1B3B6F;color:#fff}
+.act-btn.primary:hover{background:#142C54;color:#fff}
+.act-btn[aria-pressed="true"]{background:var(--gold-bg);border-color:var(--gold-line);color:var(--gold-2)}
+.copy-box{margin:10px 0 4px;padding:12px;border:1px dashed var(--line-2);border-radius:12px;background:var(--paper-2)}
+.copy-box input{width:100%;height:40px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.copy-box p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.keybox{margin:16px 0 18px;padding:16px 18px;border-radius:14px;background:var(--gold-bg);border:1px solid var(--gold-line);border-left:5px solid var(--gold)}
+.keybox h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;color:var(--gold-2);font-weight:800}
+.keybox ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.keybox li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.62;color:var(--ink);font-weight:600}
+.keybox li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.reader-body p{margin:0 0 14px;font-size:15.5px;line-height:1.86;color:var(--ink-2)}
+.commentary{margin:18px 0;padding:16px 18px;border-radius:14px;background:var(--navy-soft);border-left:5px solid #1B3B6F}
+html[data-theme="dark"] .commentary{border-left-color:var(--gold)}
+.commentary h3{margin:0 0 6px;font-size:12.5px;letter-spacing:.08em;color:var(--navy);font-weight:800}
+.commentary p{margin:0;font-size:14.5px;line-height:1.78;color:var(--ink-2)}
+.sources{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.sources h3{margin:0 0 8px;font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-weight:800}
+.source-list{display:flex;flex-direction:column;gap:8px}
+.source-link{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line-2);border-radius:12px;padding:10px 13px;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:700;background:var(--paper)}
+.source-link:hover{border-color:var(--gold)}
+.source-link span{min-width:0;overflow-wrap:anywhere}
+.source-link em{font-style:normal;color:var(--muted);font-weight:600;font-size:12px;flex:none}
+.reader-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.65}
+.reader-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.tag{font-size:11.5px;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 9px;line-height:1.5}
+.saved-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.saved-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.saved-item .s-body{flex:1;min-width:0}
+.saved-item .s-title{font-family:var(--serif);font-weight:800;font-size:15.5px;line-height:1.4}
+.saved-item .s-meta{font-size:12px;color:var(--muted)}
+.saved-item .s-actions{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+.install-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.install-step{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
+.install-step h4{margin:0 0 6px;font-size:13.5px}
+.install-step ol{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+.install-status{margin:12px 0 0;padding:11px 13px;border-radius:12px;background:var(--navy-soft);border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.install-foot{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.65}
+.install-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ================= responsive ================= */
+@media (max-width:980px){
+  .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .article-card.is-lead{grid-column:span 2}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  .news-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .article-card.is-lead{grid-column:span 1}
+  .article-card{padding:18px 16px 14px}
+  .article-card.is-lead{padding:20px 16px 14px}
+  .card-title{font-size:19px}
+  .masthead-main{padding:14px 0 12px}
+  .brand-tag{font-size:12.5px}
+  .topbar-honest{display:none}
+  .topbar-inner{padding:7px 0;flex-wrap:nowrap}
+  .topbar-left{flex:1 1 auto}
+  .topbar-right{margin-left:0;flex:none}
+  .mini-inner{width:calc(100% - 20px);gap:7px}
+  .mini-label{display:none}
+  .mini-title{font-size:12.5px}
+  .mini-time{min-width:30px;font-size:11px}
+  .icon-btn{width:31px;height:31px;font-size:12px}
+  .result-count{margin-left:0;width:100%}
+  .station-controls{gap:8px}
+  .ctl.play{width:58px;height:58px}
+  .speed-group{margin-left:0;width:100%;justify-content:space-between}
+  .speed-btn{flex:1;text-align:center}
+  .install-steps{grid-template-columns:minmax(0,1fr)}
+  .modal{padding:0;align-items:flex-end}
+  .modal-card{width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:18px 16px 26px}
+  .saved-item{flex-direction:column;align-items:stretch}
+  .saved-item .s-actions{justify-content:flex-end}
+  .about{padding:18px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="masthead" id="top">
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-date">2026년 12월 20일 (일) · 창간호 제1호</span>
+        <span class="topbar-honest">독립 1인 디지털 미디어 · 창간 시범판</span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="pill-btn" id="installOpen" aria-haspopup="dialog">📲 앱 설치</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap masthead-main">
+    <div class="brand">
+      <div class="brand-en">BRIEFING TIMES</div>
+      <h1 class="brand-ko">브리핑타임즈</h1>
+      <p class="brand-tag">1인 디지털 신문사 · 듣는 오디오 브리핑 방송국</p>
+    </div>
+    <div class="mast-tools">
+      <button type="button" class="tool-btn" id="themeToggle" aria-pressed="false" aria-label="야간 대비 모드로 전환">🌙 <span id="themeLabel">야간 대비</span></button>
+      <button type="button" class="tool-btn" id="savedOpen" aria-haspopup="dialog">🔖 스크랩 보관함 <b id="savedCount">0</b></button>
+    </div>
+  </div>
+</header>
+
+<!-- 상단 미니 / 스티키 오디오 바 -->
+<div class="mini-player" id="miniPlayer">
+  <div class="mini-inner">
+    <span class="onair-badge"><span class="live-dot" aria-hidden="true"></span>ON AIR</span>
+    <button type="button" class="mini-meta" id="miniMeta" aria-label="방송국 플레이어 열기">
+      <span class="mini-label" id="miniLabel">ON AIR · 듣는 3분 뉴스 브리핑</span>
+      <span class="mini-title" id="miniTitle">오프닝 · 창간호 헤드라인</span>
+    </button>
+    <div class="mini-ctl">
+      <button type="button" class="icon-btn" id="miniPrev" aria-label="이전 세그먼트">⏮</button>
+      <button type="button" class="icon-btn play-btn" id="miniPlay" aria-label="재생">▶</button>
+      <button type="button" class="icon-btn" id="miniNext" aria-label="다음 세그먼트">⏭</button>
+      <span class="mini-time" id="miniTime">0:00</span>
+    </div>
+  </div>
+  <div class="mini-progress" aria-hidden="true"><i id="miniBar"></i></div>
+</div>
+
+<nav class="tabs-bar" aria-label="섹션 탭">
+  <div class="wrap">
+    <div class="tabs-scroll" id="tabs" role="tablist" aria-label="브리핑타임즈 섹션">
+      <button type="button" class="tab-btn" role="tab" data-tab="all" aria-selected="true" aria-controls="newsSection" id="tab-all">전체<span class="count">10</span></button>
+      <button type="button" class="tab-btn" role="tab" data-tab="AI·신사업" aria-selected="false" aria-controls="newsSection" id="tab-ai">AI·신사업<span class="count">2</span></button>
+      <button type="button" class="tab-btn" role="tab" data-tab="커머스·정책" aria-selected="false" aria-controls="newsSection" id="tab-commerce">커머스·정책<span class="count">4</span></button>
+      <button type="button" class="tab-btn" role="tab" data-tab="글로벌" aria-selected="false" aria-controls="newsSection" id="tab-global">글로벌<span class="count">4</span></button>
+      <button type="button" class="tab-btn" role="tab" data-tab="station" aria-selected="false" aria-controls="stationSection" id="tab-station">방송국<span class="count">ON AIR</span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <div class="toolbar" id="toolbar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" aria-label="기사 키워드 검색" placeholder="키워드 검색 (예: 에이전트, 바우처, 카카오)" autocomplete="off">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="result-count" id="resultCount" aria-live="polite">전체 <b>10</b>편</div>
+    </div>
+
+    <section id="newsSection" role="tabpanel" aria-labelledby="tab-all">
+      <div class="news-grid" id="articleGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>조건에 맞는 기사가 없습니다</h3>
+        <p>검색어나 섹션을 바꿔 다시 찾아보세요.</p>
+        <button type="button" class="pill-btn" id="emptyReset">검색·섹션 초기화</button>
+      </div>
+    </section>
+
+    <section id="stationSection" role="tabpanel" aria-labelledby="tab-station" hidden>
+      <div class="station-card">
+        <div class="station-head">
+          <span class="onair-badge"><span class="live-dot" aria-hidden="true"></span>ON AIR</span>
+          <span class="station-issue">듣는 3분 뉴스 브리핑 · 창간호 제1호 · 2026.12.20</span>
+        </div>
+        <div class="station-title-row">
+          <div style="min-width:0">
+            <p class="station-kicker">Briefing Times Station</p>
+            <h2 id="stationNowTitle">오프닝 · 창간호 헤드라인</h2>
+            <p id="stationSub">브리핑타임즈 편집국 · 5개 세그먼트</p>
+          </div>
+          <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="station-progress-wrap">
+          <div class="station-progress" id="stationProgress" role="progressbar" aria-label="재생 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="stationBar"></i></div>
+          <div class="station-times"><span id="stationElapsed">0:00</span><span id="stationTotal">0:00</span></div>
+        </div>
+
+        <div class="station-controls">
+          <button type="button" class="ctl" id="stPrev" aria-label="이전 세그먼트">⏮</button>
+          <button type="button" class="ctl play" id="stPlay" aria-label="재생">▶</button>
+          <button type="button" class="ctl" id="stNext" aria-label="다음 세그먼트">⏭</button>
+          <div class="speed-group" role="group" aria-label="재생 속도">
+            <button type="button" class="speed-btn" data-speed="0.9" aria-pressed="false">0.9x</button>
+            <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1.0x</button>
+            <button type="button" class="speed-btn" data-speed="1.2" aria-pressed="false">1.2x</button>
+            <button type="button" class="speed-btn" data-speed="1.5" aria-pressed="false">1.5x</button>
+          </div>
+        </div>
+
+        <div class="station-status-row">
+          <span class="mode-badge" id="ttsBadge">음성 확인 중…</span>
+          <button type="button" class="mini-btn" id="modeToggle">대본 읽기 모드로 전환</button>
+          <button type="button" class="mini-btn" id="scriptToggle" aria-expanded="false" aria-controls="scriptPanel">대본 전문 보기</button>
+          <button type="button" class="mini-btn" id="backToBroadcast" hidden>방송국 편성으로 돌아가기</button>
+        </div>
+        <p class="notice" id="ttsNotice" hidden></p>
+
+        <ol class="playlist" id="stationPlaylist" aria-label="방송 편성"></ol>
+        <div class="script-panel" id="scriptPanel" hidden></div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-label="브리핑타임즈 소개">
+      <h2>브리핑타임즈 소개</h2>
+      <p><span class="honest-strong">독립 1인 디지털 미디어 · 창간 시범판(정식 인터넷신문사업자 등록 전) · 기사 원문은 출처 링크 참조.</span> 브리핑타임즈는 한 사람이 운영하는 디지털 신문사 겸 오디오 브리핑 방송국입니다. 모든 기사는 공개된 보도자료와 보도 내용을 확인해 <b>자체 요약·해설</b>로 전하며, 원문은 기사마다 표시된 출처 링크에서 확인하실 수 있습니다.</p>
+      <p>「ON AIR · 듣는 3분 뉴스 브리핑」은 브라우저의 음성 합성(Web Speech API)으로 기사를 낭독합니다. 기기나 브라우저에 한국어 음성이 없으면 화면이 깨지지 않고 <b>대본 읽기 모드</b>로 자연스럽게 전환됩니다. 스크랩 보관함은 이 기기의 브라우저(localStorage)에만 저장되며 서버로 전송하지 않습니다.</p>
+      <p>웹으로 바로 열고 홈 화면에 설치하는 PWA입니다. 앱부티크에서 함께 만나 보세요: <a href="../app-boutique/">앱부티크 (App Boutique) 열기 ↗</a></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">BRIEFING TIMES · 브리핑타임즈</p>
+      <p class="footer-desc">독립 1인 디지털 미디어 · 창간 시범판(정식 인터넷신문사업자 등록 전) · 기사 원문은 출처 링크 참조 · © 2026 브리핑타임즈 편집국</p>
+    </div>
+    <div class="footer-links">
+      <a href="../app-boutique/">앱부티크</a>
+      <button type="button" id="toTop">맨 위로 ↑</button>
+    </div>
+  </div>
+</footer>
+
+<!-- 기사 리더 모달 -->
+<div class="modal" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+  <div class="modal-card" id="readerCard" tabindex="-1">
+    <button type="button" class="modal-close" id="readerClose" aria-label="기사 닫기">✕</button>
+    <div class="reader-meta" id="readerMeta"></div>
+    <h2 id="readerTitle"></h2>
+    <p id="readerDek"></p>
+    <div class="reader-actions">
+      <button type="button" class="act-btn primary" id="readerListen">▶ 이 기사 듣기</button>
+      <button type="button" class="act-btn" id="readerSave" aria-pressed="false">🔖 스크랩</button>
+      <button type="button" class="act-btn" id="readerCopy">🔗 링크 복사</button>
+    </div>
+    <div class="copy-box" id="copyBox" hidden>
+      <input type="text" id="copyInput" readonly aria-label="기사 링크 주소">
+      <p id="copyMsg"></p>
+    </div>
+    <div class="keybox">
+      <h3>핵심 3줄 요약</h3>
+      <ul id="readerKey"></ul>
+    </div>
+    <div class="reader-body" id="readerBody"></div>
+    <div class="commentary" id="readerCommentaryWrap">
+      <h3>브리핑타임즈 해설</h3>
+      <p id="readerCommentary"></p>
+    </div>
+    <div class="reader-tags" id="readerTags"></div>
+    <div class="sources" id="readerSourcesWrap">
+      <h3>원문 출처</h3>
+      <div class="source-list" id="readerSources"></div>
+    </div>
+    <p class="reader-foot">독립 1인 디지털 미디어 · 창간 시범판(정식 인터넷신문사업자 등록 전) · 기사 원문은 출처 링크 참조. 이 기사는 공개 보도 내용을 바탕으로 브리핑타임즈 편집국이 자체 요약·해설한 것입니다.</p>
+  </div>
+</div>
+
+<!-- 스크랩 보관함 모달 -->
+<div class="modal" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedTitle" hidden>
+  <div class="modal-card small">
+    <button type="button" class="modal-close" id="savedClose" aria-label="스크랩 보관함 닫기">✕</button>
+    <h2 id="savedTitle" style="font-family:var(--serif);font-size:24px;letter-spacing:-.02em">🔖 스크랩 보관함</h2>
+    <p style="margin:6px 0 0;color:var(--muted);font-size:13px">이 기기의 브라우저에만 저장됩니다.</p>
+    <ul class="saved-list" id="savedList"></ul>
+    <p id="savedEmpty" style="margin:16px 0 0;color:var(--muted);font-size:13.5px" hidden>아직 스크랩한 기사가 없습니다. 기사 카드나 리더 화면에서 🔖 스크랩을 눌러 보세요.</p>
+  </div>
+</div>
+
+<!-- 앱 설치 안내 모달 -->
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+  <div class="modal-card small">
+    <button type="button" class="modal-close" id="installClose" aria-label="설치 안내 닫기">✕</button>
+    <p style="margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold-2)">PWA 설치 안내</p>
+    <h2 id="installTitle" style="font-family:var(--serif);font-size:24px;letter-spacing:-.02em">브리핑타임즈를 홈 화면에 설치하기</h2>
+    <p style="margin:6px 0 0;color:var(--muted);font-size:13.5px">3단계면 끝나는 Android · iPhone · PC 설치 순서</p>
+    <div class="install-steps">
+      <div class="install-step">
+        <h4>🤖 Android (Chrome)</h4>
+        <ol>
+          <li>Chrome 오른쪽 위 <b>⋮ 메뉴</b>를 누릅니다.</li>
+          <li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택합니다.</li>
+          <li><b>설치</b>를 누르면 홈 화면에 브리핑타임즈 아이콘이 생깁니다.</li>
+        </ol>
+      </div>
+      <div class="install-step">
+        <h4>🍎 iPhone (Safari)</h4>
+        <ol>
+          <li>Safari 하단의 <b>공유 버튼(□↑)</b>을 누릅니다.</li>
+          <li>목록에서 <b>홈 화면에 추가</b>를 선택합니다.</li>
+          <li>오른쪽 위 <b>추가</b>를 누르면 아이콘이 생깁니다.</li>
+        </ol>
+      </div>
+      <div class="install-step">
+        <h4>💻 PC (Chrome · Edge)</h4>
+        <ol>
+          <li>주소창 오른쪽의 <b>설치 아이콘</b>을 누릅니다.</li>
+          <li>또는 브라우저 메뉴에서 <b>앱 설치</b>를 선택합니다.</li>
+          <li>바탕화면·작업 표시줄에서 앱처럼 열 수 있습니다.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="install-status" id="installStatus">이 브라우저가 설치 창을 바로 띄울 수 있으면 아래 [지금 설치하기] 버튼이 나타납니다. 버튼이 없으면 위 순서대로 홈 화면에 추가해 주세요.</p>
+    <div class="install-actions">
+      <button type="button" class="pill-btn" id="installNow" hidden>지금 설치하기</button>
+      <button type="button" class="pill-btn ghost" id="installClose2">닫기</button>
+    </div>
+    <p class="install-foot">기기·브라우저 버전에 따라 메뉴 이름이 조금 다를 수 있습니다. 브리핑타임즈는 설치 없이 웹 주소로도 바로 열 수 있습니다.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 유틸 ================= */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var fmtTime = function (sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' + s : s);
+  };
+  var SAVED_KEY = 'briefingtimes.v1.saved';
+  var THEME_KEY = 'briefingtimes.v1.theme';
+
+  /* ================= 창간호 기사 10편 (자체 요약·해설 + 원문 출처) ================= */
+  var ARTICLES = [
+    {
+      id: 'a01', cat: 'AI·신사업', date: '2026.12.20', readMin: 4, lead: true,
+      title: '정부, 내년 55억 원 규모 「에이전틱 커머스·결제」 실증 착수',
+      dek: '과기정통부·NIA, 상품 검색부터 주문·결제까지 AI가 수행…TTA는 「AI 에이전트 오픈랩」 운영',
+      key3: [
+        'NIA, 올해 여행 분야 AI 에이전트 실증을 내년 커머스·결제 분야로 확대…통합 실증사업 공모예산안 55억 원.',
+        '카드 번호 같은 민감 금융정보를 AI에 직접 주지 않아도 결제하는 방식과 사고 시 책임 소재를 함께 검토.',
+        'TTA는 가상환경에서 결제·예약·메일 발송을 시험하는 「AI 에이전트 오픈랩」을 운영해 출시 전 안전성 검증을 지원.'
+      ],
+      body: [
+        '과학기술정보통신부가 주최한 「에이전틱 AI 커넥트 2026」이 12월 18일 서울 강서구 코엑스 마곡에서 열렸다. 이 자리에서 한국지능정보사회진흥원(NIA)과 정보통신산업진흥원(NIPA), 정보통신기획평가원(IITP), 한국정보통신기술협회(TTA)가 내년 주요 사업계획을 내놓았다.',
+        'NIA는 올해 여행 분야에서 시작한 국민 체감형 AI 에이전트 실증을 내년에는 커머스·결제 분야로 넓힌다. 내년도 통합 실증사업 공모예산안은 55억 원 규모다. 이용자 취향과 요구에 맞는 상품 탐색·추천부터 상품 선택, 주문, 결제까지 구매 전 과정을 AI 에이전트가 수행하는 것이 목표다.',
+        '핵심은 이용자가 안심하고 AI에 결제를 맡길 수 있는 환경이다. 신용카드 번호 같은 민감한 금융정보를 AI에 직접 주지 않고도 안전하게 결제하는 방안과 사고가 났을 때의 책임 소재를 검토한다. 금융회사·커머스 기업·AI 안전 기술기업이 참여해 에이전트 신원 확인, 이용자 권한 위임, 구매 의도 검증, 거래 이력 추적을 함께 검증할 계획이다. NIA 김은주 본부장은 “내년부터 에이전틱 페이가 제도권 하에서 안전하게 실행될 수 있는지를 다년간에 걸쳐 관련 부처, 기관과 함께 실증해 나가겠다”고 밝혔다.',
+        'TTA는 기업이 개발한 AI 에이전트를 출시 전에 시험할 수 있는 「AI 에이전트 오픈랩」을 운영한다. 실제 서비스와 분리된 가상환경에서 결제, 예약, 이메일 발송 같은 업무를 수행하게 하고 의도적으로 오류를 일으켜 대응 능력을 확인하는 방식이다. 오류 원인을 분석하고 같은 조건에서 반복 시험해 개선 전후 결과도 기업에 제공한다. TTA 김선주 단장은 “기존 AI는 답변을 잘못하면 다시 질문하면 됐지만 AI 에이전트는 실행을 잘못하면 실제 금전이나 데이터 손실로 이어진다”고 말했다.',
+        'NIA는 카카오와 함께 구축한 「비마이에이전트」에 등록된 AI 에이전트와 MCP 기반 도구·스킬을 외부 AI 코딩 도구에서도 활용할 수 있도록 지원하고, 정부의 대국민 AI 서비스 「모두의 AI」와의 연계도 추진한다. NIPA는 독자 AI 파운데이션 모델의 공공·산업 확산을 추진하고, IITP는 AI의 장기 추론·실행 능력 확보를 위한 신규 연구개발 과제 7개에 90억 원, AI 안전 분야 신규 과제 5개에 약 73억 원을 투입한다.'
+      ],
+      commentary: 'AI가 답변을 넘어 실행을 맡는 순간 사고의 크기도 달라진다. 정부가 예산과 함께 오픈랩·책임 기준을 내놓은 이유다. 소상공인과 1인 사업자에게는 주문 응대와 결제 동선이 에이전트를 거치게 될 때 어떤 표준을 따라야 하는지가 다음 관전 포인트다.',
+      tags: ['AI 에이전트', '에이전틱 커머스', 'NIA', 'TTA', '과기정통부', '결제'],
+      sources: [{ name: '전자신문 · 2026.12.20', url: 'https://www.etnews.com/20261220000034' }]
+    },
+    {
+      id: 'a02', cat: '커머스·정책', date: '2026.12.16', readMin: 3,
+      title: '카카오, AI 에이전트 연동 플랫폼 「Kanana Business Connect」 공개',
+      dek: '채팅방에서 상담·추천·주문·카카오페이 결제까지…14개사·20여 개 브랜드 채널이 먼저 연동',
+      key3: [
+        '기존 카카오톡 채널·쇼핑몰을 한 번 연동하면 「카나나 상담매니저」부터 AI 에이전트가 상담·추천·주문·결제를 수행.',
+        '결제는 AI가 아닌 이용자가 주문 내역·금액을 확인하고 직접 승인…카카오페이는 지문·얼굴 인식 결제 지원.',
+        '오픈소스 규격 UCP에 쿠폰·멤버십·한국식 주문서를 더한 「카카오 익스텐션」 적용, 파트너 14개사 20여 브랜드 채널에서 실운영.'
+      ],
+      body: [
+        '카카오가 12월 16일 서울 강남구 그랜드 인터컨티넨탈 서울 파르나스에서 「카나나 비즈니스 커넥트 출범식」을 열고, AI 에이전트 연동 플랫폼 「Kanana Business Connect」를 공개했다.',
+        '사업자가 이미 운영 중인 카카오톡 채널과 쇼핑몰을 연동하면 AI 에이전트가 고객 상담부터 상품 추천, 주문, 결제까지 수행한다. 카카오톡 채널 고객 응대를 돕는 「카나나 상담매니저」를 시작으로 다른 AI 에이전트들이 순차적으로 붙는다. 사업자는 새 에이전트가 추가돼도 기존 연동을 바꿀 필요가 없다고 카카오는 설명했다.',
+        '예를 들어 이용자가 채팅방에서 상품을 추천해 달라고 하면 상담매니저가 쇼핑몰을 실시간으로 조회해 대화 맥락에 맞는 상품을 제안한다. 쇼핑몰 회원 계정과 카카오계정을 연결해 쇼핑몰로 따로 이동하거나 다시 로그인하지 않고 채팅방에서 바로 주문하고 카카오페이로 결제까지 마칠 수 있다. 결제는 AI가 아니라 이용자가 주문 내역과 금액을 확인하고 직접 승인하며, 지문·얼굴 인식 결제도 지원한다. 상품·주문 내역·고객 정보는 사업자가 직접 관리한다.',
+        '연동 규격은 오픈소스 커머스 표준 「UCP(Universal Commerce Protocol)」에 쿠폰·멤버십·한국식 주문서를 더한 「카카오 익스텐션」을 기반으로 한다. 출범식에는 20여 개 브랜드 채널에 연동을 준비 중인 업종별 대표 파트너 14개사가 참석했다. 온라인 쇼핑에서는 아임웹(스테니·닥터피엘), GS SHOP, W컨셉, 아디다스, 퀸잇, 현대홈쇼핑, 코오롱몰, 아이허브가, 픽업·배달에서는 GS25·GS더프레시, CU, 요기요(투썸플레이스·BHC), 버거킹, 팀홀튼이, 플랫폼·솔루션 분야에서는 비버웍스와 페이히어가 이름을 올렸다. 결제 파트너는 카카오페이가 맡는다.'
+      ],
+      commentary: '별도 개발 없이 카카오톡 채널 하나로 AI 상담·주문·결제까지 이어지는 구조다. 작은 매장이나 1인 쇼핑몰에는 진입 장벽이 낮아지는 대신, 고객 대화 데이터를 사업자가 직접 관리하고 결제는 이용자가 승인한다는 조건이 실제 운영에서 잘 지켜지는지가 중요하다.',
+      tags: ['카카오', 'Kanana Business Connect', '카카오페이', 'AI 에이전트', 'UCP', '커머스'],
+      sources: [{ name: '카카오 보도자료 · 2026.12.16', url: 'https://www.kakaocorp.com/page/detail/12231' }]
+    },
+    {
+      id: 'a03', cat: '글로벌', date: '2026.12.15', readMin: 4,
+      title: '한컴 「Nomadian」, 미국 베타 오픈…11명 AI 직원 팀이 일을 맡는다',
+      dek: '67개 업무 앱·49개 반복 업무 템플릿 내장, 30분 라이브 런칭쇼로 공개',
+      key3: [
+        '한국에서 100여 명의 엔지니어·기획자가 만든 AI 인력 플랫폼, 12월 15일 미국 무료 베타 시작(2027년 3월까지).',
+        'AI 팀장 「Ara」가 매출·마케팅·고객지원 등 11개 역할의 AI 직원에게 일을 나눠 맡기고 결과를 보고.',
+        '67개 비즈니스 앱 연결(그중 43개는 로그인만으로 연동)과 49개 반복 업무 템플릿…이메일 발송 등 외부 행동은 사용자 승인 후 실행.'
+      ],
+      body: [
+        '한컴이 만든 AI 인력 플랫폼 「Nomadian」이 12월 15일(현지시간) 미국 무료 베타를 열었다. 한국에서 100여 명의 엔지니어와 기획자가 참여해 만들었고, 개인사업자와 소규모 사업자가 첫날부터 AI 팀을 쓸 수 있게 하는 것이 설계 목표라고 밝혔다.',
+        '구조는 팀이다. 가입 후 회사 웹사이트나 블로그 주소를 넣으면 AI 팀장 「Ara」가 사업을 읽고 프로필을 완성한 뒤 필요한 역할의 AI 직원 팀을 제안한다. Ara는 매출, 마케팅, 고객지원 등 11개 역할의 AI 직원에게 요청을 나눠 맡기고 결과를 다시 보고한다. 사용자는 최대 10개 팀을 운영하고 고객이나 프로젝트별로 별도 방을 만들어 일을 섞지 않을 수 있다.',
+        '첫날부터 67개 비즈니스 앱과 49개 반복 업무 템플릿을 제공한다. Gmail·Google Drive 등 구글 서비스 8개를 비롯해 Outlook, Teams, Slack, CRM, 고객지원, 이메일 마케팅 도구와 연결되며 이 가운데 43개는 기존 계정 로그인만으로 연동된다. 이메일 발송처럼 바깥으로 나가는 작업은 사용자가 승인한 뒤에만 실행된다. “매일 아침 새 고객 메일 요약” 같은 반복 업무를 고르고 시간을 정하면 정해진 일정에 맞춰 처리한다. 한 줄로 직무를 적으면 새 AI 직원의 이름·역할·지시문도 만들어 준다.',
+        '서비스는 AWS와 Amazon Bedrock을 통해 대형 언어모델에 연결된다. 미국 베타는 2027년 3월까지 무료로 운영되고, 3월 정식 버전이 전 세계에 출시될 예정이다. 스탠더드 요금제는 월 약 40달러 수준으로 검토 중이다. 같은 날 미국 개인사업자·소상공인을 위한 「Nomadian 500」 공모도 열려 수상자 500명이 최대 50만 달러 상당의 상금을 나눠 받는다.',
+        '한컴은 이번 발표에서 2026년 10월 골드만삭스 “10,000 Small Businesses” 보고서를 인용했다. 보고서에 따르면 설문에 참여한 프로그램 동문의 86%가 AI를 사용한다고 답했지만 핵심 운영에 완전히 통합한 비율은 18%에 그쳤고, 77%는 더 많은 AI 교육과 지원이 있으면 좋겠다고 답했다. Nomadian은 이 간극을 첫 로그인부터 줄이는 것을 목표로 한다고 설명했다.'
+      ],
+      commentary: '개인용 AI 비서와 달리 가게(회사)에서 출발하는 AI 인력 팀을 내세운 것이 특징이다. 외부 발송·결제는 사람 승인을 거치게 설계돼 있어, 소상공인은 반복 업무를 한 가지씩 맡기며 검수하는 방식이 현실적이다.',
+      tags: ['한컴', 'Nomadian', 'AI 직원', 'AI 에이전트', '미국 베타', '소상공인'],
+      sources: [{ name: 'PR Newswire (Nomadian) · 2026.12.15', url: 'https://www.prnewswire.com/news-releases/nomadian-opens-us-beta-of-its-ai-workforce-platform-with-a-live-launch-show-302967105.html' }]
+    },
+    {
+      id: 'a04', cat: '글로벌', date: '2026.12.15', readMin: 3,
+      title: '미국 OtoCo, 메신저로 법인 설립까지 「Hagen」 정식 공개',
+      dek: 'iMessage·WhatsApp·Telegram에서 대화만으로 LLC 설립·EIN·계좌 개설 신청',
+      key3: [
+        '앱 설치 없이 메신저에서 대화로 미국 법인 설립·EIN 신청·은행 계좌 신청·D-U-N-S 번호·가상 주소를 처리.',
+        'OtoCo가 3년 넘게 쌓은 법인 인프라(2,700개 이상 법인) 위에서 동작해 “어떻게 하지?”를 “지금 진행해 줘”로 연결.',
+        'NDA·계약서·인보이스·체크리스트 같은 문서 초안 작성, IRS 서신 해석, Base 체인상 법인 등록까지 지원.'
+      ],
+      body: [
+        '미국 법인 설립 서비스 OtoCo가 12월 15일 사업용 AI 어시스턴트 「Hagen」을 스텔스에서 공개했다. 별도 앱을 설치하지 않고 iMessage, WhatsApp, Telegram에서 메시지로 대화하면 된다.',
+        'Hagen은 OtoCo가 3년 넘게 쌓아 온 법인 설립 인프라(2,700개 이상 법인) 위에서 동작한다. 회사 이름 사용 가능 여부 확인, 델라웨어·와이오밍 LLC 설립, 미국 사회보장번호(SSN) 없이도 고용주 식별번호(EIN) 신청, Mercury를 통한 미국 사업용 은행 계좌 신청, D-U-N-S 번호 신청, 미국 가상 우편 주소 설정을 대화로 처리한다.',
+        '질문에 답하는 데서 그치지 않고 문서와 후속 업무까지 맡는다. NDA, 외주 계약서, 사업 제안서 초안을 만들고, 다시 쓸 수 있는 작성형 서식으로 바꾸며, 규정 준수 일정 체크리스트를 뽑아 준다. IRS(미국 국세청) 서신을 사진으로 보내면 내용을 풀고 기한을 정리해 전문가 검토용 답변 초안까지 준비한다. 기존 OtoCo 고객은 계정을 연결해 회사 문서를 불러오거나 갱신일·우편물을 확인할 수 있고, 대화로 미국 법인을 Base 체인 위에 올리는 기능도 지원한다.',
+        'OtoCo는 “창업은 한 번이지만 운영은 매일”이라며, 법인·행정 업무를 메신저 대화 창으로 끌어들이는 것이 목표라고 밝혔다. 회사는 서비스가 아직 초기 단계이며 법률 자문을 대신하지 않는다는 점을 안내한다.'
+      ],
+      commentary: '메신저가 일터가 되는 흐름은 국내 카카오톡 채널 커머스와도 같은 방향이다. 해외 판매나 수출을 준비하는 소상공인에게는 법인·세무 절차의 진입 문턱을 낮출 수 있는 도구지만, 최종 판단은 회계·법무 전문가 확인이 필요하다.',
+      tags: ['OtoCo', 'Hagen', 'AI 어시스턴트', '법인 설립', '메신저', '미국'],
+      sources: [{ name: 'OtoCo Blog · 2026.12.15', url: 'https://blog.otoco.io/introducing-hagen/' }]
+    },
+    {
+      id: 'a05', cat: '글로벌', date: '2026.12.15', readMin: 4,
+      title: 'Kaldune 「Laura」, AI 에이전트 팀이 완성형 제작물을 납품한다',
+      dek: '기획·설계·개발·제작까지 한 팀처럼…첫 작업 최대 150달러 무료 지원',
+      key3: [
+        '평어로 일을 설명하면 「Laura」가 전문 에이전트 팀을 꾸려 시장전략·사업계획·브랜드·작동하는 앱·영상까지 완성형으로 납품.',
+        '이미 170여 개 완성작 공개…32쪽 멕시코·콜롬비아 시장진입 보고서, 온라인 스토어, 안경 엔지니어링 설계 등.',
+        '첫 작업 최대 150달러 무료, 유료 플랜 월 99달러부터…창업자는 전 히타치 아메리카 회장 겸 CEO 출신.'
+      ],
+      body: [
+        'AI 스타트업 Kaldune(스튜디오58)이 12월 15일 AI 크리에이티브 디렉터 「Laura」를 출시했다. Laura는 전략가, 분석가, 디자이너, 엔지니어, 개발자, 영화 제작자 같은 전문 에이전트 팀과 함께 완성된 결과물을 고객에게 납품하는 모델이다.',
+        '고객이 평소 말하듯 일을 설명하면 Laura가 경험 많은 책임자처럼 몇 가지를 되묻고 필요한 전문가를 배치한다. 결과물 범위는 시장 전략, 사업계획, 브랜드부터 실제 작동하는 앱, 설계된 제품, 영상까지 넓다. 고객은 작업이 만들어지는 과정을 화면에서 지켜볼 수 있고, 별도의 지시문 작성 능력은 필요 없다고 회사는 설명했다. 각 결과물은 납품 전에 Laura가 다시 검수한다.',
+        'Kaldune은 여러 외주사를 동시에 쓸 수 없는 작은 사업자를 주 고객으로 삼는다. 이미 170개 이상의 완성작을 홈페이지에 요청 문장과 함께 공개했는데, 3D 프린터 판매사를 위한 32쪽 분량의 멕시코·콜롬비아 시장 진입 보고서, 린넨 브랜드의 온라인 스토어, 안경 부품까지 설계한 동반형 안경 디자인 등이 포함된다. 출시 시점에 건축사무소, 법률사무소, 메디스파, 투자사, 제품회사 등 17개 업종을 지원한다.',
+        '대중 모델 몇 개를 조합하는 대신 Kaldune이 직접 만든 제작 시스템을 쓴다. 작업마다 모델을 고르고 언제든 교체할 수 있으며, 고객 작업물은 모델 학습에 쓰지 않는다고 홈페이지에서 밝힌다. 첫 작업은 최대 150달러까지 무료로 지원하고, 유료 플랜은 단일 사용자 월 99달러부터 시작한다. 세일즈 자료·웹사이트·출시 영상 같은 일반 작업은 건당 대략 25~111달러로 안내한다. 창업자 Hicham Abdessamad는 25년간 고객 쪽에서 컨설팅·에이전시를 써 온 인물로, 가장 최근에는 히타치 아메리카 회장 겸 CEO를 지냈다.'
+      ],
+      commentary: '초안이 아니라 납품물을 내세운 대행형 에이전트다. 소규모 사업자가 외주 비용 없이 결과물을 얻을 대안이 될 수 있지만, 결과물의 정확성과 책임 범위를 누가 확인하는지는 계약 전에 따져 볼 부분이다.',
+      tags: ['Kaldune', 'Laura', 'AI 에이전트', '제작물', '외주', '스타트업'],
+      sources: [{ name: 'SiliconANGLE · 2026.12.15', url: 'https://siliconangle.com/2026/12/15/ai-startup-kaldune-launches-laura-to-deliver-finished-professional-services-work/' }]
+    },
+    {
+      id: 'a06', cat: '커머스·정책', date: '2026.12.09', readMin: 4,
+      title: 'Giga 「Envoy」, 기존 쇼핑몰에 코드 한 줄로 AI 쇼핑 점원 붙인다',
+      dek: '상품 검색·필터·사이즈 선택·적립금 사용·장바구니까지…최종 결제는 소비자가 확인',
+      key3: [
+        '쇼핑몰을 새로 짓지 않고 기존 앱·웹사이트 위에서 버튼을 누르고 필터를 조정하며 장바구니까지 채우는 AI 쇼핑 에이전트.',
+        '설치는 코드 한 줄, iOS·Android 앱·모바일/데스크톱 웹·iMessage에서 동일한 카탈로그·고객 이력으로 동작.',
+        '대화 데이터는 판매자 정책에 따라 판매자가 소유하며 제3자 AI 모델 학습에 쓰지 않는다고 밝혀…지금 얼리 액세스.'
+      ],
+      body: [
+        'AI 에이전트 기업 Giga가 12월 9일 리테일러·브랜드·마켓플레이스를 위한 AI 쇼핑 에이전트 「Envoy」를 얼리 액세스로 공개했다. Giga의 에이전트는 DoorDash, Nubank, Flex, Toast 같은 브랜드에서 수백만 건의 고객 대화를 처리하고 있으며 운영 환경에서 해결률이 90%를 넘는다고 회사는 밝혔다.',
+        '대부분의 쇼핑 도우미가 상품을 추천하고 링크 목록을 건네는 데 그치는 것과 달리, Envoy는 판매자 자신의 앱과 웹사이트를 직접 조작한다. 상품을 검색하고 필터를 적용하고 사이즈를 고르고 적립금을 쓰고 장바구니까지 채운다. 소비자는 다음 주말 연말 파티에 갈 건데 지난달 산 검은 부츠에 맞는 150달러 이하 의상처럼 한 번의 요청으로 텍스트·음성·사진·영상으로 주문 여정 전체를 맡길 수 있다. 화면에서 진행 단계를 지켜보고 중간에 요청을 바꾸거나 직접 이어받을 수 있으며, 최종 구매는 언제나 소비자가 확인한다.',
+        'Envoy는 판매자가 이미 만든 개인화, 구매 이력, 사이즈, 실시간 재고, 가상 피팅, 멤버십 요금, 기존 결제 흐름을 그대로 쓴다. 설치는 기존 앱·웹사이트에 코드 한 줄을 넣고 에이전트가 할 일을 설명하면 된다고 회사는 설명한다. iOS·Android 네이티브 앱, 데스크톱·모바일 웹, iMessage에서 같은 카탈로그와 고객 이력으로 동작한다. 대화 내용은 판매자 개인정보처리방침을 따르고 제3자 AI 모델 학습에 쓰지 않으며, Snowflake를 포함한 판매자 데이터 웨어하우스로 바로 흘려보낼 수 있다.',
+        'Giga는 시장 배경으로 아마존 CEO 앤디 재시가 Rufus AI 어시스턴트를 쓰는 쇼핑객이 구매를 완료할 가능성이 60% 더 높고 Rufus가 연간 100억 달러 이상의 추가 매출을 만들 것이라고 말한 점, 월마트가 Sparky를 쓰는 쇼핑객이 주문당 약 40% 더 쓴다고 밝힌 점을 인용했다.'
+      ],
+      commentary: '쇼핑몰을 새로 만들 필요 없이 기존 사이트에 AI 점원을 붙이는 방식이다. 소상공인 입장에서는 고객 대화 데이터를 판매자가 소유하는가가 제3자 플랫폼에 고객을 넘기지 않을 핵심 조건이 된다.',
+      tags: ['Giga', 'Envoy', 'AI 쇼핑', '커머스', '판매자', '데이터'],
+      sources: [{ name: 'PRWeb (Giga) · 2026.12.09', url: 'https://www.prweb.com/releases/giga-launches-envoy-the-ai-shopping-agent-for-every-retailer-302961940.html' }]
+    },
+    {
+      id: 'a07', cat: 'AI·신사업', date: '2026.12.20', readMin: 4, isReport: true,
+      title: '총정리 | 12월 AI 에이전트 신사업 아이템 5가지',
+      dek: '브리핑타임즈 자체 해설 리포트 · 창간호 1회차 — 이번 호에서 확인한 실제 사례에서 뽑은 다섯 갈래',
+      key3: [
+        '답변하는 챗봇이 아니라 일을 실행하는 에이전트가 키워드…이번 호에서 확인한 서비스가 모두 여기에 해당한다.',
+        '쇼핑몰 점원·1인 사업자 AI 직원 팀·상담·주문·결제 연동·메신저 사업 대행·완성형 제작물 납품 다섯 갈래.',
+        '공통 원칙은 최종 결제와 외부 발송은 사람이 승인…작게 시작해 반복 업무 하나부터 맡기는 것이 현실적이다.'
+      ],
+      body: [
+        '이번 주 브리핑타임즈 창간호에서 다룬 AI 에이전트 사례를 소상공인·1인 사업자 관점에서 다섯 갈래로 묶었다. 모두 이번 호 1~6번, 8번 기사에서 확인한 실제 발표 내용을 바탕으로 한 자체 해설이다.',
+        '① 기존 쇼핑몰에 AI 점원 붙이기 — Giga 「Envoy」. 쇼핑몰을 새로 만들지 않고 코드 한 줄로 상품 검색, 필터, 사이즈 선택, 장바구니 구성을 맡긴다. 최종 결제는 소비자가 확인한다. 동네 가게의 온라인 판매, 예약 메뉴 추천, 선물세트 구성 안내에 응용할 수 있다.',
+        '② 1인 사업자용 AI 직원 팀 — 한컴 「Nomadian」. AI 팀장이 11개 역할의 AI 직원에게 일을 나눠 맡기고 49개 반복 업무 템플릿을 제공한다. 매일 아침 고객 메일 요약, 주간 매출 정리, 상품 소개 문구 초안처럼 반복되는 일부터 맡기기 좋다.',
+        '③ 상담부터 주문·결제까지 연동 — 카카오 「Kanana Business Connect」. 이미 쓰는 카카오톡 채널과 쇼핑몰을 연결하면 상담, 추천, 주문, 카카오페이 결제까지 이어진다. 결제는 이용자가 직접 승인하고 상품·고객 정보는 사업자가 관리한다. 단골 고객 주문 채널을 가진 카페·식당·소매점에 현실적인 선택지다.',
+        '④ 메신저 기반 사업·서류 대행 — OtoCo 「Hagen」. iMessage·WhatsApp·Telegram에서 대화만으로 미국 법인 설립, EIN 신청, 은행 계좌 신청, 계약서·체크리스트 초안을 처리한다. 해외 판매나 수출을 준비하는 사업자의 서류·절차 보조에 쓸 수 있지만, 최종 판단은 전문가 확인이 필요하다.',
+        '⑤ 완성형 제작물 납품 팀 — Kaldune 「Laura」. 시장조사, 사업계획, 브랜드, 작동하는 앱, 영상까지 에이전트 팀이 완성형으로 납품한다. 개업 준비, 메뉴판·홍보영상·소개 페이지 제작 같은 일회성 프로젝트에 검토해 볼 만하다.'
+      ],
+      commentary: '다섯 갈래의 공통점은 두 가지다. 첫째, 챗봇처럼 답만 하지 않고 실제로 실행한다. 둘째, 결제·이메일 발송처럼 바깥으로 나가는 일은 사람이 마지막에 승인한다. 소상공인이 시작한다면 가게 업무 중 가장 반복되는 일 하나를 골라 한 도구만 연결하고, 한 달 뒤 시간이 실제로 줄었는지 확인하는 방식이 안전하다. 도구를 고를 때는 요금보다 데이터를 누가 갖고, 무엇을 사람이 승인하며, 결과에 대한 책임은 어떻게 지는지를 먼저 확인하자.',
+      tags: ['AI 에이전트', '신사업 아이템', '소상공인', '총정리', '자체 리포트'],
+      sources: [],
+      reportNote: '이 리포트는 이번 호 1~6번·8번 기사의 공개 발표 내용을 바탕으로 브리핑타임즈 편집국이 정리한 자체 해설이며 별도의 외부 원문은 없습니다. 각 사실의 출처는 해당 기사의 원문 링크에서 확인하실 수 있습니다.'
+    },
+    {
+      id: 'a08', cat: '커머스·정책', date: '2026.12.14', readMin: 3,
+      title: '김대식 KAIST 교수 "이제 소비자 아닌, 소비자의 AI 에이전트를 설득하는 시대"',
+      dek: '카카오 비즈니스 페어 2026 강연…"5년 내 온라인 쇼핑은 에이전틱 커머스로 탈바꿈"',
+      key3: [
+        '“사업자들은 2027년 정말 마음을 단단히 먹어야 한다”…소비자가 위탁한 AI 에이전트를 설득해야 하는 과제가 온다.',
+        'AI가 대신 일하는 만큼 지식·콘텐츠 사업은 경쟁력을 잃을 수 있고 독창성(유니크니스)이 훨씬 중요해진다.',
+        '“온라인 쇼핑은 5년 내 에이전틱 커머스로 바뀐다”…먼저 시도해 보고 에이전트를 많이 활용하는 기업이 유리.'
+      ],
+      body: [
+        '김대식 KAIST 전기및전자공학부 교수는 12월 14일 서울 코엑스에서 열린 「카카오 비즈니스 페어 2026」에서 “사업자들은 2027년 정말 마음을 단단히 먹어야 한다”며 “더 이상 소비자가 아니라 소비자가 위탁한 AI 에이전트를 설득해야 한다는 큰 숙제가 있다”고 말했다.',
+        '강연 주제는 「AI 다음은 AGI, 내 비즈니스는 어떻게 달라질까」였다. 김 교수는 AI로 풍요로워지는 사업보다 부족해지는 사업에 뛰어들라고 조언했다. 지식 기반 사업과 콘텐츠 사업은 AI로 경쟁력을 잃을 수 있는 대표 분야로 꼽았다. “다들 비슷한 걸 만들 것이기 때문에 처음 보는 장면, 처음 들어보는 이야기 같은 독창성이 훨씬 중요해진다”고 말했다.',
+        '그는 AI 에이전트끼리 물건을 사고팔 수 있는 시장이 수천조 원 규모로 커질 것으로 내다봤다. “온라인 쇼핑은 앞으로 5년 내 에이전틱 쇼핑으로 탈바꿈할 수밖에 없고, 앞으로 대부분의 소비자는 쇼핑을 직접 하지 않을 것”이라고 했다. 그러면서 규제에 기대기보다 제품 경쟁력을 키워 먼저 시도하는 사람이 방법을 찾고, 최대한 많은 에이전트를 활용해 생산성을 높이는 기업이 경쟁력을 확보할 것이라고 강조했다.'
+      ],
+      commentary: '가게 주인에게 에이전트를 설득한다는 말은 낯설지만, 바꿔 말하면 AI가 읽기 쉬운 형태로 영업시간·메뉴·가격·예약 방법을 정확히 정리해 두라는 뜻이다. 사람이 검색하던 시대의 지도 등록·블로그 정리가 이제는 AI 에이전트가 신뢰할 수 있는 정보 정리로 바뀐다.',
+      tags: ['김대식', 'KAIST', '에이전틱 커머스', '카카오 비즈니스 페어', 'AI 에이전트'],
+      sources: [{ name: 'ZDNet Korea · 2026.12.14', url: 'https://zdnet.co.kr/view/?no=20261214160140' }]
+    },
+    {
+      id: 'a09', cat: '커머스·정책', date: '2026.12.20', readMin: 4,
+      title: '연말 마감 총정리 | 소상공인 경영안정 바우처 25만 원·국가건강검진',
+      dek: '둘 다 2026년 12월 31일(목) 마감…놓치면 사라지는 혜택과 검진 차례',
+      key3: [
+        '소상공인 경영안정 바우처: 1인당 25만 원, 신청 마감 12월 31일 18시, 사용 기한은 2027년 2월 26일까지.',
+        '대상은 2025년 연매출 0원 초과~1억 400만 원 미만 영업 중 소상공인…공과금·4대 보험료·차량연료비·전통시장 화재공제료에 사용.',
+        '국가건강검진도 12월 31일 마감: 2026년은 짝수년도 출생자 차례, 일반검진 무료…1970·1960년생은 생애전환기 검진(폐기능검사 신설).'
+      ],
+      body: [
+        '연말이 열흘 남았다. 소상공인 경영안정 바우처와 국가건강검진 모두 2026년 12월 31일(목)에 문을 닫는다. 두 가지 모두 연말에 몰려 예약·접수가 막히는 유형이라 미리 확인하는 것이 좋다.',
+        '소상공인 경영안정 바우처는 소상공인 1곳당 25만 원 한도로 공과금(전기·가스·수도), 4대 보험료, 차량 연료비, 전통시장 화재공제료에 쓸 수 있는 디지털 바우처다. 대상은 2025년 기준 연매출 0원 초과~1억 400만 원 미만인 영업 중 소상공인이다. 중소벤처기업부의 12월 14일 시행 수정 공고에 따라 신청 마감은 12월 31일(목) 18시까지로 늘어났고, 사용 기한도 2027년 2월 26일(금)까지로 늦춰졌다. 온라인(소상공인24 또는 소상공인 경영안정 바우처 누리집)에서 신청하면 되고, 기한 안에 쓰지 않은 잔액은 이월 없이 환수되는 것이 원칙이다.',
+        '보도에 따르면 이 사업은 올해를 끝으로 내년부터 중단되고, 남은 예산도 빠르게 소진되고 있다. 이미 바우처를 받은 사업자도 사용 기한이 2월 26일로 늘어난 만큼 남은 금액과 사용처를 확인해 두는 것이 좋다.',
+        '국가건강검진도 12월 31일까지다. 2026년은 짝수년도 출생자가 일반건강검진 대상이다. 직장가입자 가운데 비사무직은 출생연도와 관계없이 매년 대상이고, 사무직은 2년마다 받는다. 일반건강검진은 본인 부담 없이 무료다. 올해 56세와 66세에 해당하는 1970년생과 1960년생은 생애전환기 검진 대상으로, 올해부터 만성폐쇄성폐질환 조기 발견을 위한 폐기능검사가 새로 추가됐다.',
+        '체크포인트는 다섯 가지다. ① 공단 누리집(nhis.or.kr)이나 The건강보험 앱에서 내가 대상인지 먼저 조회한다. ② 지난해 대상이었지만 못 받은 사람은 12월 31일까지 추가 신청하면 올해 받을 수 있다. ③ 직장가입자는 미수검 시 산업안전보건법상 과태료가 붙을 수 있어 연내 마치는 것이 안전하다. ④ 12월에는 수검자가 몰리므로 지정 검진기관 두세 곳에 예약 가능일을 먼저 확인한다. ⑤ 검진 전날 저녁 9시 이후 금식하고 신분증을 챙긴다.'
+      ],
+      commentary: '두 제도 모두 마감일이 지나면 그해 몫은 사라진다는 공통점이 있다. 마감일 당일에는 예약과 접수가 몰리므로 오늘 대상 여부와 남은 금액을 확인하는 것이 가장 확실한 절약이다. 안내는 기관 사정에 따라 달라질 수 있으니 신청·예약 전 공식 누리집에서 최종 확인해 주세요.',
+      tags: ['소상공인', '경영안정 바우처', '25만원', '국가건강검진', '연말 마감', '폐기능검사'],
+      sources: [
+        { name: '소상공인 경영안정 바우처 (공식)', url: 'https://voucher.sbiz24.kr' },
+        { name: '정부24 혜택알리미 (공식)', url: 'https://plus.gov.kr/portal/benefitV2/' },
+        { name: '국민건강보험공단 (공식)', url: 'https://www.nhis.or.kr' }
+      ]
+    },
+    {
+      id: 'a10', cat: '글로벌', date: '2026.12.20', readMin: 3,
+      title: 'K-컬처·1인 웹앱 시대 — 「앱부티크」 12개 언어 통합 오픈',
+      dek: '설치 없이 웹으로 열고 홈 화면에 담는 PWA, 개별 라이브 웹앱 25종 + 예시 입점작 5종 = 30종',
+      key3: [
+        '「앱부티크」가 한국어·영어·일본어·중국어(간체·번체)·스페인어·프랑스어·독일어·베트남어·태국어·인도네시아어·아랍어(RTL) 12개 언어로 열렸다.',
+        '개별 실제 라이브 웹앱 25종과 예시 입점작 5종, 총 30종을 큐레이션…모두 설치 없이 브라우저에서 열고 홈 화면에 설치(PWA)할 수 있다.',
+        '이번 주 「브리핑타임즈」도 25번째 라이브 웹앱으로 합류…앱부티크에서 바로 열 수 있다.'
+      ],
+      body: [
+        '「앱부티크 (App Boutique)」가 한국어와 영어, 일본어, 중국어 간체·번체, 스페인어, 프랑스어, 독일어, 베트남어, 태국어, 인도네시아어, 아랍어까지 12개 언어로 통합 오픈했다. 아랍어는 오른쪽에서 왼쪽으로 읽는 RTL 화면으로 자동 전환된다.',
+        '앱부티크는 로그인이나 스토어 심사 없이 웹 주소로 바로 열고, 버튼 한 번으로 스마트폰 홈 화면에 설치(PWA)하는 웹앱을 큐레이션하는 부티크다. 개별 실제 라이브 웹앱 25종과 예시 입점작 5종, 총 30종을 한곳에서 볼 수 있다. 생활 플랫폼, 매장·카페 도구, 부동산·중개 도구와 함께 소리한글·K-Glow Med & Shop·K-Name Studio·K-Bite Guide·K-Stay Travel 같은 글로벌 K-컬처 앱도 포함된다.',
+        '부티크에는 카테고리·구분·가격 필터와 검색, 찜한 앱만 보기, 상세 모달, 입점·웹앱 등록 센터, PWA 준비도 6항목 점수, 수수료 계산기가 들어 있다. 1단계 오픈이라 결제 기능은 아직 없고 입력 내용은 이 기기 브라우저에만 저장된다. 가격과 수수료는 참고 예시다.',
+        '이번 주 「브리핑타임즈」도 25번째 실제 라이브 웹앱으로 앱부티크에 합류했다. 지금 읽고 있는 이 신문도 앱부티크 카드에서 바로 열 수 있다. 앱부티크 홈페이지는 ../app-boutique/ 주소에서 확인할 수 있다.'
+      ],
+      commentary: '웹앱 하나를 만들면 별도 앱스토어 심사 없이 전 세계 사용자에게 도달할 수 있는 시대다. 12개 언어와 홈 화면 설치(PWA)를 갖춘 부티크는 1인 제작자와 소상공인이 만든 앱을 알리는 첫 진열대 역할을 한다.',
+      tags: ['앱부티크', 'App Boutique', '12개 언어', 'PWA', 'K-컬처', '라이브 웹앱'],
+      sources: [{ name: '앱부티크 (App Boutique) — 내부 링크', url: '../app-boutique/', internal: true }]
+    }
+  ];
+
+  /* ================= ON AIR 방송 대본 (창간호 · 약 3분) ================= */
+  var BROADCAST = {
+    title: '듣는 3분 뉴스 브리핑 · 창간호 제1호',
+    segments: [
+      {
+        id: 's1', title: '오프닝 · 창간호 헤드라인',
+        text: 'ON AIR. 브리핑타임즈 창간호, 듣는 3분 뉴스 브리핑입니다. 2026년 12월 20일 일요일, 오늘의 핵심은 하나로 모입니다. 인공지능 에이전트가 검색하고, 주문하고, 결제하고, 일까지 대신하는 시대가 본격적으로 열리고 있습니다. 창간호에서는 국내외 새 소식 열 편을 자체 요약과 해설로 전해 드립니다.'
+      },
+      {
+        id: 's2', title: '정부 55억 원 에이전틱 커머스 실증 · 카카오 비즈니스 커넥트',
+        text: '첫 번째 소식. 과학기술정보통신부와 한국지능정보사회진흥원이 내년에 55억 원 규모의 에이전틱 커머스와 결제 실증을 추진합니다. 상품 검색부터 주문과 결제까지 AI가 맡는 만큼, 카드 번호를 직접 주지 않는 결제 방식과 사고 책임을 함께 검증합니다. 한국정보통신기술협회는 가상환경에서 결제와 예약을 시험하는 AI 에이전트 오픈랩을 운영합니다. 카카오도 채팅방에서 상담, 추천, 주문, 카카오페이 결제까지 이어지는 카나나 비즈니스 커넥트를 공개했습니다. 결제는 이용자가 직접 승인합니다.'
+      },
+      {
+        id: 's3', title: '글로벌 — AI 직원 팀과 쇼핑 점원',
+        text: '두 번째 소식. 글로벌 시장에서는 AI가 팀을 이루어 일합니다. 한컴의 노매디언은 미국 베타를 열고, 팀장 아라가 열한 명의 역할별 AI 직원에게 일을 나눠 맡기며 49개 반복 업무 템플릿을 제공합니다. 미국 오토코의 헤이건은 메신저 대화만으로 법인 설립과 세금 번호 신청을 처리하고, 칼둔의 로라는 시장조사부터 앱과 영상까지 완성형 결과물을 납품합니다. 기가의 엔보이는 기존 쇼핑몰에 코드 한 줄로 AI 쇼핑 점원을 붙입니다. 최종 구매는 언제나 소비자가 확인합니다.'
+      },
+      {
+        id: 's4', title: '김대식 교수 — 에이전트를 설득하는 시대',
+        text: '세 번째 소식. KAIST 김대식 교수는 카카오 비즈니스 페어에서, 앞으로는 소비자가 아니라 소비자가 위탁한 AI 에이전트를 설득해야 한다고 말했습니다. 온라인 쇼핑이 5년 안에 에이전틱 커머스로 바뀌고, 먼저 시도하는 기업이 기회를 잡는다는 전망입니다. 독창성이 더 중요해진다는 조언도 함께했습니다.'
+      },
+      {
+        id: 's5', title: '연말 마감 — 소상공인 바우처 · 국가건강검진',
+        text: '마지막으로 연말 마감 소식. 소상공인 경영안정 바우처는 25만 원, 신청이 12월 31일 목요일 오후 6시에 마감되고 사용 기한은 내년 2월 26일까지입니다. 국가건강검진도 12월 31일까지입니다. 올해는 짝수년도 출생자가 대상이고, 1970년생과 1960년생은 생애전환기 검진에서 폐기능 검사가 새로 추가됐습니다. 자세한 기사와 원문 출처 링크는 브리핑타임즈 화면에서 확인하실 수 있습니다. 고맙습니다.'
+      }
+    ]
+  };
+
+  /* ================= 상태 ================= */
+  var state = {
+    tab: 'all',
+    query: '',
+    saved: [],
+    theme: 'light',
+    queue: 'broadcast',      // 'broadcast' | 'article'
+    index: 0,
+    chunkIdx: 0,
+    playing: false,
+    speed: 1,
+    mode: 'tts',             // 'tts' | 'script'
+    elapsed: 0,
+    est: 30,
+    progress: 0,
+    token: 0,
+    timer: null,
+    scriptOpen: false,
+    ttsSupported: (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'),
+    voices: [],
+    koVoice: null,
+    lastBoundaryAt: 0,
+    readerId: null,
+    installEvt: null
+  };
+  var CPS = 5.2; // 한국어 낭독 추정 글자/초 (1.0x 기준)
+
+  try { state.saved = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]'); } catch (e) { state.saved = []; }
+  if (!Array.isArray(state.saved)) state.saved = [];
+  state.saved = state.saved.filter(function (id) { return typeof id === 'string' && ARTICLES.some(function (a) { return a.id === id; }); });
+  try { state.theme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { state.theme = 'light'; }
+  state.mode = state.ttsSupported ? 'tts' : 'script';
+
+  /* ================= DOM 참조 ================= */
+  var articleGrid = $('#articleGrid');
+  var emptyState = $('#emptyState');
+  var resultCount = $('#resultCount');
+  var searchInput = $('#searchInput');
+  var searchClear = $('#searchClear');
+  var newsSection = $('#newsSection');
+  var stationSection = $('#stationSection');
+  var toolbar = $('#toolbar');
+  var tabs = $$('#tabs .tab-btn');
+  var readerModal = $('#readerModal');
+  var savedModal = $('#savedModal');
+  var installModal = $('#installModal');
+  var readerCard = $('#readerCard');
+
+  /* ================= 테마 ================= */
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    var btn = $('#themeToggle');
+    var dark = state.theme === 'dark';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('aria-label', dark ? '주간(밝은) 대비 모드로 전환' : '야간 대비 모드로 전환');
+    $('#themeLabel').textContent = dark ? '주간 대비' : '야간 대비';
+    btn.firstChild.nodeValue = dark ? '☀️ ' : '🌙 ';
+    try { localStorage.setItem(THEME_KEY, state.theme); } catch (e) {}
+  }
+  $('#themeToggle').addEventListener('click', function () {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+  });
+  applyTheme();
+
+  /* ================= 스크랩 ================= */
+  function persistSaved() {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(state.saved)); } catch (e) {}
+  }
+  function isSaved(id) { return state.saved.indexOf(id) !== -1; }
+  function updateSavedBadge() {
+    $('#savedCount').textContent = String(state.saved.length);
+    $$('.bm-btn').forEach(function (b) {
+      var on = isSaved(b.getAttribute('data-bm'));
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.innerHTML = on ? '<span aria-hidden="true">🔖</span> 스크랩됨' : '<span aria-hidden="true">🏷</span> 스크랩';
+      b.setAttribute('aria-label', (on ? '스크랩 해제: ' : '스크랩: ') + (byId(b.getAttribute('data-bm')) || {}).title);
+    });
+    var rs = $('#readerSave');
+    if (state.readerId) {
+      var on = isSaved(state.readerId);
+      rs.setAttribute('aria-pressed', on ? 'true' : 'false');
+      rs.innerHTML = on ? '🔖 스크랩됨' : '🔖 스크랩';
+    }
+  }
+  function toggleSaved(id) {
+    if (!byId(id)) return;
+    var i = state.saved.indexOf(id);
+    if (i === -1) state.saved.push(id); else state.saved.splice(i, 1);
+    persistSaved();
+    updateSavedBadge();
+    renderSavedList();
+  }
+
+  /* ================= 기사 카드 렌더 ================= */
+  function byId(id) {
+    for (var i = 0; i < ARTICLES.length; i++) if (ARTICLES[i].id === id) return ARTICLES[i];
+    return null;
+  }
+  function matches(a, q) {
+    if (!q) return true;
+    var hay = [a.title, a.dek, a.cat, a.key3.join(' '), a.body.join(' '), a.commentary, a.tags.join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+  function visibleArticles() {
+    var q = state.query.trim().toLowerCase();
+    return ARTICLES.filter(function (a) {
+      var inTab = state.tab === 'all' || state.tab === 'station' ? true : a.cat === state.tab;
+      return inTab && matches(a, q);
+    });
+  }
+  function cardHTML(a) {
+    var saved = isSaved(a.id);
+    var flag = a.isReport ? '<span class="card-flag">자체 리포트</span>' : '';
+    var keys = a.lead ? '<ul class="card-keys">' + a.key3.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>' : '';
+    return '' +
+      '<article class="article-card' + (a.lead ? ' is-lead' : '') + '" data-id="' + a.id + '">' +
+        '<div class="card-top">' +
+          '<span class="cat-chip' + (a.cat === 'AI·신사업' ? ' gold' : '') + '">' + esc(a.cat) + '</span>' + flag +
+          '<span class="card-date">' + esc(a.date) + ' · ' + a.readMin + '분 읽기</span>' +
+        '</div>' +
+        '<h3 class="card-title"><button type="button" data-open="' + a.id + '">' + esc(a.title) + '</button></h3>' +
+        '<p class="card-dek">' + esc(a.dek) + '</p>' +
+        keys +
+        '<div class="card-foot">' +
+          '<span class="card-meta">' + (a.sources.length ? '출처 ' + a.sources.length + '곳' : '자체 해설 리포트') + '</span>' +
+          '<button type="button" class="bm-btn" data-bm="' + a.id + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' + (saved ? '<span aria-hidden="true">🔖</span> 스크랩됨' : '<span aria-hidden="true">🏷</span> 스크랩') + '</button>' +
+        '</div>' +
+      '</article>';
+  }
+  function renderArticles() {
+    if (state.tab === 'station') return;
+    var list = visibleArticles();
+    articleGrid.innerHTML = list.map(cardHTML).join('');
+    emptyState.hidden = list.length !== 0;
+    articleGrid.hidden = list.length === 0;
+    var q = state.query.trim();
+    var label = state.tab === 'all' ? '전체' : state.tab;
+    if (q) {
+      resultCount.innerHTML = '<b>' + esc(label) + '</b> · 검색 결과 <b>' + list.length + '</b>편';
+    } else {
+      resultCount.innerHTML = '<b>' + esc(label) + '</b> <b>' + list.length + '</b>편';
+    }
+    searchClear.classList.toggle('show', q.length > 0);
+    updateSavedBadge();
+  }
+
+  /* ================= 탭 ================= */
+  function setTab(tab) {
+    state.tab = tab;
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (tab === 'station') {
+      newsSection.hidden = true;
+      toolbar.hidden = true;
+      stationSection.hidden = false;
+      renderPlayer();
+      if (state.scriptOpen) renderScriptPanel();
+    } else {
+      stationSection.hidden = true;
+      newsSection.hidden = false;
+      toolbar.hidden = false;
+      renderArticles();
+    }
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+  });
+
+  /* ================= 검색 ================= */
+  searchInput.addEventListener('input', function () {
+    state.query = searchInput.value || '';
+    renderArticles();
+  });
+  searchClear.addEventListener('click', function () {
+    searchInput.value = '';
+    state.query = '';
+    renderArticles();
+    searchInput.focus();
+  });
+  $('#emptyReset').addEventListener('click', function () {
+    searchInput.value = '';
+    state.query = '';
+    setTab('all');
+  });
+
+  /* ================= 플레이어 큐 / 텍스트 ================= */
+  function articleListenText(a) {
+    return a.title + '. ' + a.dek + ' 핵심 요약. ' + a.key3.join(' ') + ' ' + a.body.join(' ') + ' 브리핑타임즈 해설. ' + a.commentary;
+  }
+  function queueItems() {
+    if (state.queue === 'broadcast') {
+      return BROADCAST.segments.map(function (s) { return { id: s.id, title: s.title, text: s.text }; });
+    }
+    return ARTICLES.map(function (a) { return { id: a.id, title: a.title, text: articleListenText(a), cat: a.cat, date: a.date }; });
+  }
+  function currentItem() {
+    var q = queueItems();
+    state.index = Math.max(0, Math.min(state.index, q.length - 1));
+    return q[state.index];
+  }
+  function estimateSeconds(text) {
+    return Math.max(4, (text || '').length / (CPS * state.speed));
+  }
+  function chunkText(text) {
+    // 문장 경계로 90~180자 덩어리 생성 (Chrome TTS 긴 문장 끊김 방지 + 진행률 정밀도)
+    var parts = String(text).match(/[^.!?。！？\n]+[.!?。！？\n]*/g) || [String(text)];
+    var chunks = [], cur = '', offset = 0, offsets = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (cur && (cur.length + parts[i].length) > 170) {
+        chunks.push(cur); offsets.push(offset); offset += cur.length; cur = '';
+      }
+      cur += parts[i];
+    }
+    if (cur) { chunks.push(cur); offsets.push(offset); }
+    if (!chunks.length) { chunks = [String(text)]; offsets = [0]; }
+    return { chunks: chunks, offsets: offsets };
+  }
+
+  /* ================= 음성(TTS) / 대본 읽기 엔진 ================= */
+  function pickKoVoice(list) {
+    var ko = (list || []).filter(function (v) { return /^ko/i.test(v.lang || ''); });
+    if (!ko.length) return null;
+    for (var i = 0; i < ko.length; i++) if (/^ko[-_]KR/i.test(ko[i].lang)) return ko[i];
+    return ko[0];
+  }
+  function refreshVoices() {
+    if (!state.ttsSupported) { state.voices = []; state.koVoice = null; updateModeUI(); return; }
+    try { state.voices = window.speechSynthesis.getVoices() || []; } catch (e) { state.voices = []; }
+    state.koVoice = pickKoVoice(state.voices);
+    updateModeUI();
+  }
+  function clearTimer() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  }
+  function showNotice(msg) {
+    var n = $('#ttsNotice');
+    if (msg) { n.textContent = msg; n.hidden = false; } else { n.textContent = ''; n.hidden = true; }
+  }
+  function setMode(mode, noticeMsg) {
+    state.mode = mode;
+    if (noticeMsg !== undefined) showNotice(noticeMsg);
+    updateModeUI();
+  }
+  function updateModeUI() {
+    var badge = $('#ttsBadge');
+    var toggle = $('#modeToggle');
+    badge.classList.toggle('script', state.mode === 'script');
+    if (!state.ttsSupported) {
+      badge.textContent = '음성(TTS) 미지원 · 대본 읽기 모드';
+      toggle.textContent = '음성 지원 없음';
+    } else if (state.mode === 'script') {
+      badge.textContent = '대본 읽기 모드 · 음성 없이 대본을 시간에 맞춰 넘김';
+      toggle.textContent = '음성(TTS) 모드로 전환';
+    } else if (state.koVoice) {
+      badge.textContent = '한국어 음성(TTS) 준비됨 · ' + (state.koVoice.name || 'ko-KR');
+      toggle.textContent = '대본 읽기 모드로 전환';
+    } else if (state.voices.length > 0) {
+      badge.textContent = '한국어 음성 없음 · 재생 시 대본 읽기로 전환';
+      toggle.textContent = '대본 읽기 모드로 전환';
+    } else {
+      badge.textContent = '음성 확인 중… 재생을 누르면 한국어 음성을 찾습니다';
+      toggle.textContent = '대본 읽기 모드로 전환';
+    }
+  }
+  function updateProgressUI() {
+    var pct = Math.max(0, Math.min(100, Math.round(state.progress * 100)));
+    $('#miniBar').style.width = pct + '%';
+    $('#stationBar').style.width = pct + '%';
+    $('#miniTime').textContent = fmtTime(state.elapsed);
+    $('#stationElapsed').textContent = fmtTime(state.elapsed);
+    $('#stationTotal').textContent = fmtTime(state.est);
+    var sp = $('#stationProgress');
+    sp.setAttribute('aria-valuenow', String(pct));
+  }
+  function updatePlayButtons() {
+    var playing = state.playing;
+    var mp = $('#miniPlay'), sp = $('#stPlay');
+    mp.textContent = playing ? '⏸' : '▶';
+    mp.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    sp.textContent = playing ? '⏸' : '▶';
+    sp.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    $('#eq').classList.toggle('playing', playing);
+  }
+  function renderPlayer() {
+    var item = currentItem();
+    var q = queueItems();
+    $('#miniTitle').textContent = item.title;
+    $('#stationNowTitle').textContent = item.title;
+    if (state.queue === 'broadcast') {
+      $('#miniLabel').textContent = 'ON AIR · 듣는 3분 뉴스 브리핑';
+      var totalB = q.reduce(function (sum, it) { return sum + estimateSeconds(it.text); }, 0);
+      $('#stationSub').textContent = '브리핑타임즈 편집국 · 창간호 제1호 · ' + q.length + '개 세그먼트 · 전체 ' + fmtTime(totalB);
+      $('#backToBroadcast').hidden = true;
+    } else {
+      var a = byId(item.id);
+      var totalA = q.reduce(function (sum, it) { return sum + estimateSeconds(it.text); }, 0);
+      $('#miniLabel').textContent = '기사 낭독' + (a ? ' · ' + a.cat : '');
+      $('#stationSub').textContent = (a ? a.cat + ' · ' + a.date + ' · ' : '') + '기사 낭독 ' + (state.index + 1) + '/' + q.length + ' · 전체 ' + fmtTime(totalA);
+      $('#backToBroadcast').hidden = false;
+    }
+    updatePlayButtons();
+    updateProgressUI();
+    updateModeUI();
+    // 편성 목록
+    var pl = $('#stationPlaylist');
+    pl.innerHTML = q.map(function (it, i) {
+      var active = i === state.index;
+      var dur = fmtTime(estimateSeconds(it.text));
+      return '<li><button type="button" data-go="' + i + '" class="' + (active ? 'is-active' : '') + '"' + (active ? ' aria-current="true"' : '') + '>' +
+        '<span class="pl-num">' + (i + 1) + '</span>' +
+        '<span class="pl-body"><span class="pl-title">' + esc(it.title) + '</span>' + (active ? '<span class="pl-state">' + (state.playing ? '▶ 재생 중' : '일시정지 · 현재 선택') + '</span>' : '') + '</span>' +
+        '<span class="pl-dur">' + dur + '</span></button></li>';
+    }).join('');
+    $$('#stationPlaylist button[data-go]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = parseInt(b.getAttribute('data-go'), 10) || 0;
+        goTo(i, true);
+      });
+    });
+    // 속도 버튼
+    $$('.speed-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', parseFloat(b.getAttribute('data-speed')) === state.speed ? 'true' : 'false');
+    });
+  }
+  function renderScriptPanel() {
+    var panel = $('#scriptPanel');
+    if (!state.scriptOpen) { panel.hidden = true; return; }
+    panel.hidden = false;
+    var q = queueItems();
+    panel.innerHTML = q.map(function (it, i) {
+      return '<div class="script-block' + (i === state.index ? ' is-active' : '') + '">' +
+        '<h4>' + (state.queue === 'broadcast' ? (i + 1) + '. ' : '기사 ' + (i + 1) + ' · ') + esc(it.title) + '</h4>' +
+        '<p>' + esc(it.text) + '</p></div>';
+    }).join('');
+  }
+
+  function resetTiming() {
+    var item = currentItem();
+    state.est = estimateSeconds(item.text);
+    state.elapsed = 0;
+    state.progress = 0;
+    state.chunkIdx = 0;
+    state.lastBoundaryAt = 0;
+    updateProgressUI();
+  }
+  function startProgressTimer(kind) {
+    clearTimer();
+    var token = state.token;
+    state.timer = setInterval(function () {
+      if (token !== state.token || !state.playing) return;
+      var item = currentItem();
+      if (kind === 'script') {
+        state.elapsed = Math.min(state.est, state.elapsed + 0.25);
+      } else {
+        if (Date.now() - state.lastBoundaryAt > 1200) {
+          state.elapsed = Math.min(state.est, state.elapsed + 0.25);
+        }
+      }
+      state.progress = Math.min(0.995, state.elapsed / Math.max(1, state.est));
+      updateProgressUI();
+      if (kind === 'script' && state.elapsed >= state.est) {
+        itemEnded(token);
+      }
+    }, 250);
+  }
+  function itemEnded(token) {
+    if (token !== state.token) return;
+    var q = queueItems();
+    if (state.index < q.length - 1) {
+      state.index += 1;
+      resetTiming();
+      if (state.playing) {
+        if (state.mode === 'tts' && state.ttsSupported && state.koVoice) speakCurrent(); else startScriptPlayback();
+        renderPlayer();
+        if (state.scriptOpen) renderScriptPanel();
+      }
+    } else {
+      state.progress = 1;
+      state.elapsed = state.est;
+      state.playing = false;
+      clearTimer();
+      updateProgressUI();
+      updatePlayButtons();
+      renderPlayer();
+      if (state.scriptOpen) renderScriptPanel();
+    }
+  }
+  function startScriptPlayback() {
+    clearTimer();
+    state.token += 1;
+    var token = state.token;
+    if (state.ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    state.playing = true;
+    updatePlayButtons();
+    startProgressTimer('script');
+    renderPlayer();
+  }
+  function speakCurrent() {
+    // TTS 모드 시도. 한국어 음성이 없으면 정직 안내 + 대본 읽기 모드로 전환.
+    clearTimer();
+    state.token += 1;
+    var token = state.token;
+    if (!state.ttsSupported) {
+      setMode('script', '이 브라우저는 음성 합성(TTS)을 지원하지 않아 대본 읽기 모드로 동작합니다.');
+      state.playing = true;
+      startProgressTimer('script');
+      renderPlayer();
+      return;
+    }
+    refreshVoices();
+    if (!state.koVoice) {
+      // 음성 목록이 아직 로드되지 않았을 수 있어 아주 짧게 한 번 더 확인
+      if (state.voices.length === 0) {
+        state.playing = true; updatePlayButtons();
+        setTimeout(function () {
+          if (token !== state.token) return;
+          refreshVoices();
+          if (state.koVoice) { speakCurrent(); return; }
+          switchToScript('이 브라우저에서 한국어 음성(TTS)을 찾지 못해 대본 읽기 모드로 전환했습니다. 기기에 한국어 음성이 설치돼 있으면 음성으로 들을 수 있습니다.');
+        }, 300);
+        return;
+      }
+      switchToScript('이 브라우저에는 한국어 음성(TTS)이 없어 대본 읽기 모드로 전환했습니다.');
+      return;
+    }
+    setMode('tts', '');
+    state.playing = true;
+    updatePlayButtons();
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    var item = currentItem();
+    var packed = chunkText(item.text);
+    var totalLen = item.text.length;
+    var idx = Math.max(0, Math.min(state.chunkIdx, packed.chunks.length - 1));
+    state.est = estimateSeconds(item.text);
+    speakChunk(idx, packed, totalLen, token);
+    startProgressTimer('tts');
+  }
+  function speakChunk(idx, packed, totalLen, token) {
+    if (token !== state.token) return;
+    state.chunkIdx = idx;
+    var text = packed.chunks[idx];
+    var off = packed.offsets[idx];
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    if (state.koVoice) u.voice = state.koVoice;
+    u.rate = state.speed;
+    u.pitch = 1;
+    u.onboundary = function (e) {
+      if (token !== state.token) return;
+      var ci = (e && typeof e.charIndex === 'number') ? e.charIndex : 0;
+      state.lastBoundaryAt = Date.now();
+      state.elapsed = Math.min(state.est * 0.995, state.est * ((off + ci) / Math.max(1, totalLen)));
+      state.progress = Math.min(0.995, state.elapsed / Math.max(1, state.est));
+      updateProgressUI();
+    };
+    u.onend = function () {
+      if (token !== state.token) return;
+      if (!state.playing) return;
+      if (idx + 1 < packed.chunks.length) {
+        speakChunk(idx + 1, packed, totalLen, token);
+      } else {
+        itemEnded(token);
+      }
+    };
+    u.onerror = function (ev) {
+      if (token !== state.token) return;
+      var err = ev && ev.error ? String(ev.error) : '';
+      if (err === 'interrupted' || err === 'canceled') return;
+      if (state.playing) {
+        switchToScript('음성 재생 중 오류가 발생해 대본 읽기 모드로 전환했습니다. (' + (err || 'unknown') + ')');
+      }
+    };
+    try { window.speechSynthesis.speak(u); } catch (e) {
+      switchToScript('음성 재생을 시작하지 못해 대본 읽기 모드로 전환했습니다.');
+    }
+  }
+  function switchToScript(msg) {
+    var wasPlaying = state.playing;
+    state.mode = 'script';
+    showNotice(msg);
+    updateModeUI();
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    state.token += 1;
+    var token = state.token;
+    if (wasPlaying) {
+      state.playing = true;
+      updatePlayButtons();
+      startProgressTimer('script');
+    }
+    renderPlayer();
+  }
+
+  /* ================= 재생 제어 ================= */
+  function play() {
+    var q = queueItems();
+    var item = currentItem();
+    state.est = estimateSeconds(item.text);
+    if (!state.playing && state.index === q.length - 1 && state.progress >= 0.995) {
+      // 마지막 항목 끝에서 다시 재생하면 처음부터
+      state.index = 0; state.queue = state.queue; resetTiming(); item = currentItem();
+    }
+    if (!state.playing && state.elapsed <= 0) resetTiming();
+    if (state.mode === 'tts' && state.ttsSupported) {
+      if (window.speechSynthesis.paused && window.speechSynthesis.speaking) {
+        state.playing = true;
+        updatePlayButtons();
+        try { window.speechSynthesis.resume(); } catch (e) {}
+        startProgressTimer('tts');
+        renderPlayer();
+        return;
+      }
+      speakCurrent();
+    } else {
+      startScriptPlayback();
+    }
+  }
+  function pause() {
+    state.playing = false;
+    state.token += 1;
+    clearTimer();
+    if (state.ttsSupported) { try { window.speechSynthesis.pause(); } catch (e) {} }
+    updatePlayButtons();
+    renderPlayer();
+  }
+  function togglePlay() {
+    if (state.playing) pause(); else play();
+  }
+  function goTo(i, autoplay) {
+    state.token += 1;
+    clearTimer();
+    if (state.ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    var q = queueItems();
+    var wasPlaying = state.playing || autoplay;
+    state.index = Math.max(0, Math.min(i, q.length - 1));
+    resetTiming();
+    state.playing = false;
+    updatePlayButtons();
+    if (autoplay) state.playing = true;
+    renderPlayer();
+    if (state.scriptOpen) renderScriptPanel();
+    if (wasPlaying) {
+      if (state.mode === 'tts' && state.ttsSupported && state.koVoice) speakCurrent(); else startScriptPlayback();
+    }
+  }
+  function step(delta) {
+    var q = queueItems();
+    var n = state.index + delta;
+    if (n < 0) n = q.length - 1;
+    if (n >= q.length) n = 0;
+    goTo(n, state.playing);
+  }
+  function setSpeed(s) {
+    if (s === state.speed) return;
+    state.speed = s;
+    var wasPlaying = state.playing;
+    var item = currentItem();
+    var frac = state.est > 0 ? state.elapsed / state.est : 0;
+    state.est = estimateSeconds(item.text);
+    state.elapsed = Math.min(state.est * 0.99, frac * state.est);
+    state.progress = Math.min(0.995, state.elapsed / Math.max(1, state.est));
+    $$('.speed-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', parseFloat(b.getAttribute('data-speed')) === s ? 'true' : 'false');
+    });
+    if (wasPlaying) {
+      state.token += 1;
+      clearTimer();
+      if (state.ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      state.playing = false;
+      if (state.mode === 'tts' && state.ttsSupported && state.koVoice) speakCurrent(); else startScriptPlayback();
+    } else {
+      renderPlayer();
+    }
+  }
+  function playArticle(id) {
+    var idx = -1;
+    for (var i = 0; i < ARTICLES.length; i++) if (ARTICLES[i].id === id) { idx = i; break; }
+    if (idx === -1) return;
+    state.token += 1;
+    clearTimer();
+    if (state.ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    state.queue = 'article';
+    state.index = idx;
+    state.playing = false;
+    resetTiming();
+    closeReader();
+    setTab('station');
+    renderPlayer();
+    state.playing = true;
+    if (state.mode === 'tts' && state.ttsSupported && state.koVoice) speakCurrent(); else startScriptPlayback();
+  }
+
+  $('#miniPlay').addEventListener('click', togglePlay);
+  $('#stPlay').addEventListener('click', togglePlay);
+  $('#miniPrev').addEventListener('click', function () { step(-1); });
+  $('#stPrev').addEventListener('click', function () { step(-1); });
+  $('#miniNext').addEventListener('click', function () { step(1); });
+  $('#stNext').addEventListener('click', function () { step(1); });
+  $('#miniMeta').addEventListener('click', function () { setTab('station'); });
+  $$('.speed-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setSpeed(parseFloat(b.getAttribute('data-speed'))); });
+  });
+  $('#modeToggle').addEventListener('click', function () {
+    if (state.mode === 'tts') {
+      switchToScript('대본 읽기 모드로 전환했습니다. 음성 없이 대본을 시간에 맞춰 넘겨 드립니다.');
+    } else {
+      refreshVoices();
+      if (!state.ttsSupported) {
+        showNotice('이 브라우저는 음성 합성(TTS)을 지원하지 않아 대본 읽기 모드를 유지합니다.');
+        return;
+      }
+      if (!state.koVoice) {
+        showNotice('이 브라우저에는 한국어 음성(TTS)이 없어 대본 읽기 모드를 유지합니다. 기기 설정에서 한국어 음성을 설치하면 음성으로 들을 수 있습니다.');
+        return;
+      }
+      var wasPlaying = state.playing;
+      state.mode = 'tts';
+      showNotice('');
+      updateModeUI();
+      if (wasPlaying) {
+        state.token += 1; clearTimer();
+        state.playing = false;
+        speakCurrent();
+      } else {
+        renderPlayer();
+      }
+    }
+  });
+  $('#scriptToggle').addEventListener('click', function () {
+    state.scriptOpen = !state.scriptOpen;
+    var b = $('#scriptToggle');
+    b.setAttribute('aria-expanded', state.scriptOpen ? 'true' : 'false');
+    b.textContent = state.scriptOpen ? '대본 접기' : '대본 전문 보기';
+    renderScriptPanel();
+  });
+  $('#backToBroadcast').addEventListener('click', function () {
+    state.token += 1; clearTimer();
+    if (state.ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    state.queue = 'broadcast';
+    state.index = 0;
+    state.playing = false;
+    resetTiming();
+    renderPlayer();
+    if (state.scriptOpen) renderScriptPanel();
+  });
+
+  /* ================= 기사 클릭 / 리더 모달 ================= */
+  articleGrid.addEventListener('click', function (ev) {
+    var bm = ev.target.closest ? ev.target.closest('.bm-btn') : null;
+    if (bm) { ev.preventDefault(); toggleSaved(bm.getAttribute('data-bm')); return; }
+    var open = ev.target.closest ? ev.target.closest('[data-open]') : null;
+    if (open) { openReader(open.getAttribute('data-open')); return; }
+    var card = ev.target.closest ? ev.target.closest('.article-card') : null;
+    if (card) openReader(card.getAttribute('data-id'));
+  });
+
+  function openModal(modal) {
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+  function closeModal(modal) {
+    modal.hidden = true;
+    if (readerModal.hidden && savedModal.hidden && installModal.hidden) document.body.classList.remove('modal-open');
+  }
+  function openReader(id) {
+    var a = byId(id);
+    if (!a) return;
+    state.readerId = id;
+    $('#readerMeta').innerHTML = '<span class="cat-chip' + (a.cat === 'AI·신사업' ? ' gold' : '') + '">' + esc(a.cat) + '</span>' +
+      (a.isReport ? '<span class="card-flag">자체 리포트</span>' : '') +
+      '<span>' + esc(a.date) + ' · ' + a.readMin + '분 읽기</span><span>브리핑타임즈 편집국</span>';
+    $('#readerTitle').textContent = a.title;
+    $('#readerDek').textContent = a.dek;
+    $('#readerKey').innerHTML = a.key3.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('');
+    $('#readerBody').innerHTML = a.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    $('#readerCommentary').textContent = a.commentary;
+    $('#readerTags').innerHTML = a.tags.map(function (t) { return '<span class="tag">#' + esc(t) + '</span>'; }).join('');
+    var srcWrap = $('#readerSourcesWrap');
+    var srcEl = $('#readerSources');
+    if (a.sources && a.sources.length) {
+      srcWrap.hidden = false;
+      srcEl.innerHTML = a.sources.map(function (s) {
+        return '<a class="source-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(s.name) + '</span><em>열기 ↗</em></a>';
+      }).join('');
+    } else {
+      srcWrap.hidden = false;
+      srcEl.innerHTML = '<p style="margin:0;font-size:13px;color:var(--muted);line-height:1.65">' + esc(a.reportNote || '자체 해설 리포트입니다. 별도의 외부 원문 링크는 없습니다.') + '</p>';
+    }
+    $('#copyBox').hidden = true;
+    $('#copyInput').value = '';
+    $('#copyMsg').textContent = '';
+    var rs = $('#readerSave');
+    var on = isSaved(id);
+    rs.setAttribute('aria-pressed', on ? 'true' : 'false');
+    rs.innerHTML = on ? '🔖 스크랩됨' : '🔖 스크랩';
+    readerCard.scrollTop = 0;
+    openModal(readerModal);
+    $('#readerClose').focus();
+  }
+  function closeReader() {
+    state.readerId = null;
+    closeModal(readerModal);
+  }
+  $('#readerClose').addEventListener('click', closeReader);
+  readerModal.addEventListener('click', function (e) { if (e.target === readerModal) closeReader(); });
+  $('#readerSave').addEventListener('click', function () { if (state.readerId) toggleSaved(state.readerId); });
+  $('#readerListen').addEventListener('click', function () { if (state.readerId) playArticle(state.readerId); });
+  $('#readerCopy').addEventListener('click', function () {
+    if (!state.readerId) return;
+    var url = location.href.split('#')[0] + '#article-' + state.readerId;
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.top = '0'; ta.style.left = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, url.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    var box = $('#copyBox');
+    box.hidden = false;
+    var inp = $('#copyInput');
+    inp.value = url;
+    $('#copyMsg').textContent = ok
+      ? '기사 링크를 복사했습니다. 붙여넣어 공유해 보세요.'
+      : '이 브라우저에서는 자동 복사가 막혀 있어요. 아래 주소를 길게 눌러 전체 선택 후 복사해 주세요.';
+    if (!ok) { try { inp.focus(); inp.select(); } catch (e) {} }
+  });
+
+  /* ================= 스크랩 보관함 모달 ================= */
+  function renderSavedList() {
+    var list = $('#savedList');
+    var empty = $('#savedEmpty');
+    var items = state.saved.map(byId).filter(Boolean);
+    if (!items.length) {
+      list.innerHTML = '';
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+    list.innerHTML = items.map(function (a) {
+      return '<li class="saved-item">' +
+        '<div class="s-body"><div class="s-title">' + esc(a.title) + '</div>' +
+        '<div class="s-meta">' + esc(a.cat) + ' · ' + esc(a.date) + '</div></div>' +
+        '<div class="s-actions">' +
+          '<button type="button" class="act-btn primary" data-read="' + a.id + '">읽기</button>' +
+          '<button type="button" class="act-btn" data-unsave="' + a.id + '">빼기</button>' +
+        '</div></li>';
+    }).join('');
+  }
+  $('#savedOpen').addEventListener('click', function () {
+    renderSavedList();
+    openModal(savedModal);
+    $('#savedClose').focus();
+  });
+  $('#savedClose').addEventListener('click', function () { closeModal(savedModal); });
+  savedModal.addEventListener('click', function (e) { if (e.target === savedModal) closeModal(savedModal); });
+  $('#savedList').addEventListener('click', function (ev) {
+    var r = ev.target.closest ? ev.target.closest('[data-read]') : null;
+    if (r) { closeModal(savedModal); openReader(r.getAttribute('data-read')); return; }
+    var u = ev.target.closest ? ev.target.closest('[data-unsave]') : null;
+    if (u) { toggleSaved(u.getAttribute('data-unsave')); renderSavedList(); }
+  });
+
+  /* ================= 앱 설치 모달 / PWA ================= */
+  function statusInstall(msg) { $('#installStatus').textContent = msg; }
+  function updateInstallUI() {
+    var btn = $('#installNow');
+    if (state.installEvt) {
+      btn.hidden = false;
+      statusInstall('이 브라우저는 설치 창을 바로 띄울 수 있습니다. 아래 [지금 설치하기] 버튼을 눌러 주세요.');
+    } else {
+      btn.hidden = true;
+    }
+    var standalone = false;
+    try {
+      standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    } catch (e) {}
+    if (standalone) statusInstall('지금 이미 앱처럼(독립 창) 열려 있습니다. 홈 화면에 아이콘이 없다면 브라우저 메뉴의 [홈 화면에 추가]를 이용해 주세요.');
+  }
+  $('#installOpen').addEventListener('click', function () {
+    updateInstallUI();
+    openModal(installModal);
+    $('#installClose').focus();
+  });
+  $('#installClose').addEventListener('click', function () { closeModal(installModal); });
+  $('#installClose2').addEventListener('click', function () { closeModal(installModal); });
+  installModal.addEventListener('click', function (e) { if (e.target === installModal) closeModal(installModal); });
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    state.installEvt = e;
+    updateInstallUI();
+  });
+  $('#installNow').addEventListener('click', function () {
+    if (!state.installEvt) return;
+    var ev = state.installEvt;
+    state.installEvt = null;
+    try {
+      ev['prompt']();
+      if (ev.userChoice && ev.userChoice.then) {
+        ev.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') statusInstall('설치가 완료되었습니다. 홈 화면의 브리핑타임즈 아이콘으로 열어 보세요.');
+          else statusInstall('설치를 취소했습니다. 원하실 때 다시 [📲 앱 설치]를 눌러 주세요.');
+          $('#installNow').hidden = true;
+        });
+      }
+    } catch (e) {
+      statusInstall('설치 창을 열지 못했습니다. 위 순서대로 홈 화면에 추가해 주세요.');
+      $('#installNow').hidden = true;
+    }
+  });
+  window.addEventListener('appinstalled', function () {
+    state.installEvt = null;
+    $('#installNow').hidden = true;
+    statusInstall('설치가 완료되었습니다. 홈 화면의 브리핑타임즈 아이콘으로 열어 보세요.');
+  });
+  window.addEventListener('beforeunload', function () {
+    if (state.ttsSupported) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  });
+
+  /* ================= 공통 키보드 ================= */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!readerModal.hidden) closeReader();
+      else if (!savedModal.hidden) closeModal(savedModal);
+      else if (!installModal.hidden) closeModal(installModal);
+    }
+  });
+  $('#toTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ================= 초기화 ================= */
+  function initVoices() {
+    if (!state.ttsSupported) {
+      updateModeUI();
+      return;
+    }
+    refreshVoices();
+    try {
+      if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+      else window.speechSynthesis.onvoiceschanged = refreshVoices;
+    } catch (e) {}
+    setTimeout(refreshVoices, 600);
+  }
+  function initFromHash() {
+    var m = /^#article-([a-z0-9]+)$/i.exec(location.hash || '');
+    if (m && byId(m[1])) openReader(m[1]);
+  }
+
+  initVoices();
+  resetTiming();
+  renderPlayer();
+  renderArticles();
+  updateSavedBadge();
+  renderSavedList();
+  initFromHash();
+  window.addEventListener('hashchange', initFromHash);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
