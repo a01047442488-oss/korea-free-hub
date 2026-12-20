@@ -1,7 +1,7 @@
 /* 휴먼사인 안심확인 — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'humansign-shell-v1';
+var CACHE_NAME = 'humansign-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',

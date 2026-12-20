@@ -1,7 +1,7 @@
 /* 로컬배송 AI 데스크 — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'localflow-shell-v1';
+var CACHE_NAME = 'localflow-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',

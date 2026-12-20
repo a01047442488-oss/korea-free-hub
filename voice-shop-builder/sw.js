@@ -1,7 +1,7 @@
 /* 보이스샵 빌더 (VoiceShop Builder) — 가벼운 오프라인 셸 캐시 서비스워커 (voiceshop-shell-v1) */
 'use strict';
 
-var CACHE_NAME = 'voiceshop-shell-v1';
+var CACHE_NAME = 'voiceshop-shell-v2';
 var SHELL_FILES = [
   './',
   './index.html',
