@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 행정데스크 (AI BizDesk) — 1인 창업·소상공인·공인중개사 행정 비서</title>
+<meta name="description" content="사업자등록·부가세·종합소득세·지원금 일정 안내부터 임대차 특약, 보증금 승계 확인서, 고객 안내 문자까지 — 대화형 행정 비서, 원클릭 문구 생성기 4종, 세무·행정 캘린더 D-Day 트래커. 100% 무료, 오프라인 PWA.">
+<meta name="theme-color" content="#1C2541">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AI 행정데스크">
+<style>
+:root{
+  --white:#FFFFFF; --ivory:#F5F6F9; --slate:#1C2541; --slate-2:#2B3558;
+  --cobalt:#2D5BE3; --cobalt-deep:#1E41B0; --cobalt-soft:#EAF0FE; --cobalt-line:#CBDCFC;
+  --gold:#C49A45; --gold-deep:#8E6B28; --gold-soft:#F8F1E1; --gold-line:#E9D6AC;
+  --line:#E2E7F1; --line-strong:#C9D3E5; --ink:#1C2541; --muted:#586584; --soft:#8B96AF;
+  --green:#1F9D6B; --green-soft:#E7F6EF; --green-line:#A9DFC5;
+  --red:#D5484A; --red-soft:#FCEBEC; --red-line:#F0BFC1;
+  --radius:22px;
+  --shadow:0 16px 40px rgba(28,37,65,.08), 0 2px 8px rgba(28,37,65,.05);
+  --shadow-sm:0 6px 18px rgba(28,37,65,.06);
+  --font:"Pretendard", Pretendard, system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--ivory);color:var(--ink);line-height:1.6;font-size:15px;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--cobalt-deep)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.container{max-width:1180px;margin:0 auto;padding-left:20px;padding-right:20px}
+
+/* ---------- Sticky top ---------- */
+.stickytop{position:sticky;top:0;z-index:90}
+.topbar{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.brand-mark{width:40px;height:40px;flex:none;border-radius:12px;background:linear-gradient(140deg,#3B6BF0 0%,#2D5BE3 45%,#1B3AA0 100%);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:0 6px 14px rgba(45,91,227,.3), inset 0 0 0 2px rgba(196,154,69,.75);letter-spacing:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text strong{font-size:16.5px;font-weight:900;letter-spacing:-.02em;color:var(--slate);white-space:nowrap}
+.brand-text small{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex:none}
+.net-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid var(--green-line);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.net-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(31,157,107,.18)}
+.net-chip.off{color:var(--gold-deep);background:var(--gold-soft);border-color:var(--gold-line)}
+.net-chip.off .dot{background:var(--gold);box-shadow:0 0 0 3px rgba(196,154,69,.2)}
+.secnav{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.secnav-inner{max-width:1180px;margin:0 auto;padding:7px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.secnav-inner::-webkit-scrollbar{display:none}
+.secnav-link{flex:none;text-decoration:none;color:var(--muted);font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;border:1.5px solid transparent;transition:all .15s;white-space:nowrap}
+.secnav-link:hover{background:var(--ivory);color:var(--slate)}
+.secnav-link.active{background:var(--cobalt-soft);color:var(--cobalt-deep);border-color:var(--cobalt-line)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid transparent;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;transition:transform .12s, box-shadow .15s, background .15s, border-color .15s;line-height:1.2;white-space:nowrap;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,#3565EC 0%,#2D5BE3 45%,#1E41B0 100%);color:#fff;box-shadow:0 8px 20px rgba(45,91,227,.28)}
+.btn-primary:hover{box-shadow:0 10px 26px rgba(45,91,227,.36)}
+.btn-gold{background:linear-gradient(135deg,#D3AB57 0%,#C49A45 55%,#A8823A 100%);color:#fff;box-shadow:0 8px 20px rgba(196,154,69,.3)}
+.btn-gold:hover{box-shadow:0 10px 24px rgba(196,154,69,.4)}
+.btn-outline{background:#fff;color:var(--cobalt-deep);border-color:#C4D4FB}
+.btn-outline:hover{background:var(--cobalt-soft)}
+.btn-ghost{background:#fff;border-color:var(--line-strong);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--cobalt-line);color:var(--cobalt-deep);background:#FAFBFE}
+.btn-soft{background:var(--cobalt-soft);color:var(--cobalt-deep);border-color:#CFDDFC}
+.btn-soft:hover{background:#DDE8FE}
+.btn-sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.btn-lg{padding:14px 22px;font-size:15.5px;border-radius:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* ---------- Hero ---------- */
+.hero{background:radial-gradient(900px 460px at 88% -12%, #DCE6FF 0%, rgba(220,230,255,0) 62%), radial-gradient(600px 320px at 0% 100%, #F6ECDA 0%, rgba(246,236,218,0) 70%), linear-gradient(180deg,#FFFFFF 0%,#F5F6F9 100%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1180px;margin:0 auto;padding:52px 20px 46px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:var(--cobalt-soft);color:var(--cobalt-deep);font-weight:800;font-size:12.5px;letter-spacing:.01em;border:1px solid var(--cobalt-line)}
+.hero h1{margin:16px 0 14px;font-size:clamp(30px,4.6vw,52px);line-height:1.17;letter-spacing:-.035em;font-weight:900;color:var(--slate)}
+.hl{color:var(--cobalt)}
+.hl-gold{color:var(--gold-deep);background:linear-gradient(transparent 64%, #F2E0B8 64%);padding:0 2px;border-radius:4px}
+.lead{margin:0 0 24px;font-size:16.5px;color:var(--muted);max-width:540px;line-height:1.65}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.hero-trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.hero-trust li{font-size:13px;font-weight:700;color:var(--slate-2);display:flex;align-items:center;gap:5px}
+.hero-trust li::before{content:"✓";color:var(--cobalt);font-weight:900}
+.hero-visual{position:relative;min-width:0}
+.mock-win{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 26px 60px rgba(28,37,65,.14), 0 3px 10px rgba(28,37,65,.05);overflow:hidden;max-width:440px;margin-left:auto}
+.mock-bar{display:flex;align-items:center;gap:9px;padding:12px 15px;background:var(--slate);color:#fff}
+.mock-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#3B6BF0,#1E41B0);border:2px solid var(--gold);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.mock-bar b{font-size:13.5px;display:block;line-height:1.25}
+.mock-bar small{font-size:11px;color:#B9C5E4;display:block}
+.mock-body{padding:16px 14px 18px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,#F7F9FE,#EEF2FB)}
+.mc{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.5}
+.mc-bot{background:#fff;border:1px solid var(--line);border-top-left-radius:5px;color:var(--slate-2);align-self:flex-start}
+.mc-user{background:linear-gradient(135deg,#3565EC,#1E41B0);color:#fff;border-bottom-right-radius:5px;align-self:flex-end;font-weight:700}
+.mock-badge{position:absolute;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800;box-shadow:0 10px 24px rgba(28,37,65,.14);white-space:nowrap;animation:floaty 4.5s ease-in-out infinite}
+.mock-badge.b1{top:-34px;left:-6px}
+.mock-badge.b2{bottom:-18px;right:6px;animation-delay:-2.2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ---------- Disclaimer strip ---------- */
+.disclaimer-band{max-width:1180px;margin:0 auto;padding:20px 20px 0}
+.disclaimer{margin:0;display:flex;gap:9px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--gold-line);border-left:5px solid var(--gold);border-radius:14px;padding:12px 15px;font-size:13.5px;font-weight:700;color:#5F4712;line-height:1.55}
+.disclaimer span[aria-hidden]{font-size:16px;line-height:1.4}
+
+/* ---------- Sections ---------- */
+.section{max-width:1180px;margin:0 auto;padding:46px 20px 6px;scroll-margin-top:122px}
+.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.step{flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#3565EC,#1E41B0);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;letter-spacing:.02em;box-shadow:0 8px 18px rgba(45,91,227,.28);margin-top:2px}
+.sec-eyebrow{margin:0 0 2px;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--gold-deep)}
+.section-head h2{margin:0 0 6px;font-size:clamp(22px,2.9vw,31px);letter-spacing:-.03em;line-height:1.25;font-weight:900;color:var(--slate)}
+.sec-desc{margin:0;color:var(--muted);font-size:14.5px;max-width:720px;overflow-wrap:anywhere}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* ---------- Chat assistant ---------- */
+.chat-card{max-width:880px;margin:0 auto;overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff}
+.chat-who{display:flex;align-items:center;gap:10px;min-width:0}
+.chat-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,#3B6BF0,#1E41B0);border:2px solid var(--gold);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.chat-who strong{display:block;font-size:14.5px;line-height:1.25;color:var(--slate)}
+.chat-who small{display:block;font-size:11.5px;color:var(--green);font-weight:700}
+.chat-log{background:linear-gradient(180deg,#F8FAFE 0%,#F1F5FC 100%);padding:18px 14px;display:flex;flex-direction:column;gap:12px;min-height:330px;max-height:560px;overflow-y:auto;scroll-behavior:smooth}
+.msg-row{display:flex;gap:8px;align-items:flex-end;min-width:0}
+.msg-row.user{justify-content:flex-end}
+.msg-av{width:30px;height:30px;border-radius:50%;background:var(--cobalt-soft);border:1.5px solid var(--cobalt-line);color:var(--cobalt-deep);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;margin-bottom:2px}
+.bubble{border-radius:18px;padding:11px 14px;font-size:14px;line-height:1.55;max-width:min(680px,88%);min-width:0;overflow-wrap:anywhere}
+.user-bubble{background:linear-gradient(135deg,#3565EC 0%,#2D5BE3 45%,#1E41B0 100%);color:#fff;font-weight:700;border-bottom-right-radius:5px;max-width:82%}
+.bot-bubble{background:#fff;border:1px solid var(--line);border-top-left-radius:5px;box-shadow:var(--shadow-sm);color:var(--slate-2)}
+.b-title{font-size:15.5px;font-weight:900;color:var(--slate);margin-bottom:4px;letter-spacing:-.01em}
+.b-sum{margin:0 0 9px;font-size:13.5px;line-height:1.6}
+.b-note{margin:8px 0 0;font-size:12px;color:var(--muted);background:var(--ivory);border-radius:10px;padding:8px 10px;line-height:1.5}
+.b-deadline{display:flex;gap:7px;align-items:flex-start;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:700;color:#5F4712;line-height:1.5;margin-bottom:10px}
+.b-deadline b{font-weight:900;color:var(--gold-deep)}
+.b-h{font-size:12px;font-weight:900;color:var(--cobalt-deep);letter-spacing:.04em;margin:11px 0 5px;display:flex;align-items:center;gap:5px}
+.b-steps{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.b-steps li{display:flex;gap:7px;align-items:flex-start;font-size:13.5px;line-height:1.5}
+.st-n{flex:none;width:19px;height:19px;border-radius:6px;background:var(--cobalt-soft);color:var(--cobalt-deep);font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.st-t{min-width:0}
+.b-docs{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.b-docs li{font-size:13.5px;line-height:1.5;padding-left:17px;position:relative}
+.b-docs li::before{content:"□";position:absolute;left:0;top:-1px;color:var(--gold);font-weight:900;font-size:14px}
+.b-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.b-link{display:inline-flex;align-items:center;gap:4px;background:var(--cobalt-soft);border:1px solid var(--cobalt-line);color:var(--cobalt-deep);text-decoration:none;font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:999px;transition:background .15s}
+.b-link:hover{background:#DCE7FE}
+.b-phrase{margin-top:11px;background:var(--ivory);border:1px dashed var(--line-strong);border-radius:13px;padding:9px 11px}
+.b-phrase-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.b-phrase-label{font-size:12px;font-weight:900;color:var(--slate-2)}
+.b-phrase-text{font-size:13px;color:#2B3558;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.55}
+.b-gen{margin-top:10px}
+.typing{display:inline-flex;gap:4px;align-items:center;padding:13px 15px}
+.typing .dot{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:blink 1.1s infinite ease-in-out}
+.typing .dot:nth-child(2){animation-delay:.18s}
+.typing .dot:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.chat-quick{display:flex;flex-wrap:wrap;gap:7px;padding:11px 14px 4px;border-top:1px solid var(--line);background:#fff}
+.quick-btn{border:1.5px solid var(--cobalt-line);background:#fff;color:var(--cobalt-deep);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:999px;cursor:pointer;transition:all .15s;line-height:1.3}
+.quick-btn:hover{background:var(--cobalt-soft);border-color:#B4C9FA}
+.quick-btn[disabled]{opacity:.5;cursor:wait}
+.chat-input-row{display:flex;gap:8px;padding:10px 14px 14px;background:#fff}
+.chat-input-row input{flex:1;min-width:0;border:1.5px solid var(--line-strong);border-radius:12px;padding:11px 13px;font-size:14px;background:#fff;color:var(--ink)}
+.chat-input-row input:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px var(--cobalt-soft)}
+
+/* ---------- Generator ---------- */
+.gen-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gen-tab{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line-strong);background:#fff;color:var(--muted);font-weight:800;font-size:13.5px;padding:10px 15px;border-radius:999px;cursor:pointer;transition:all .15s;line-height:1.2}
+.gen-tab:hover{border-color:var(--cobalt-line);color:var(--cobalt-deep)}
+.gen-tab.active{background:linear-gradient(135deg,#3565EC,#1E41B0);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(45,91,227,.26)}
+.gen-panel{display:none}
+.gen-panel.active{display:block}
+.gen-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:18px;align-items:start}
+.gen-form{padding:20px 20px 22px;min-width:0}
+.gen-out{padding:20px 20px 22px;min-width:0}
+.form-title{margin:0 0 4px;font-size:16px;font-weight:900;color:var(--slate);letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.form-sub{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.grp-title{margin-top:18px !important;padding-top:16px;border-top:1px dashed var(--line)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px}
+.field{min-width:0}
+.field.col-2{grid-column:span 2}
+.field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.field input[type=text],.field input[type=number],.field input[type=date],.field select,.field textarea{width:100%;border:1.5px solid var(--line-strong);border-radius:11px;padding:10px 12px;font-size:13.5px;background:#fff;color:var(--ink);transition:border-color .15s, box-shadow .15s;min-width:0}
+.field textarea{resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 3px var(--cobalt-soft)}
+.field input::placeholder,.field textarea::placeholder{color:#A3ACC2}
+.opt-list{display:grid;gap:7px;margin-top:10px}
+.opt-list.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:13px;line-height:1.5;transition:border-color .15s, background .15s;color:var(--slate-2)}
+.opt:hover{border-color:var(--cobalt-line)}
+.opt input[type=checkbox]{width:17px;height:17px;margin:2px 0 0;accent-color:var(--cobalt);flex:none}
+.opt:has(input:checked){background:var(--cobalt-soft);border-color:#B9CCFA}
+.opt-inline{white-space:nowrap}
+.opt-inline input[type=number],.opt-inline input[type=text]{width:52px;padding:3px 5px;border:1.5px solid var(--line-strong);border-radius:7px;font-size:12.5px;text-align:center;background:#fff;color:var(--ink)}
+.opt-inline input[type=text]{width:92px;text-align:left}
+.chip-radios{display:flex;flex-wrap:wrap;gap:7px}
+.chip-radio{position:relative;display:inline-flex}
+.chip-radio input{position:absolute;opacity:0;width:1px;height:1px}
+.chip-radio span{display:inline-flex;align-items:center;border:1.5px solid var(--line-strong);background:#fff;color:var(--muted);font-weight:800;font-size:13px;padding:8px 13px;border-radius:999px;cursor:pointer;transition:all .15s;line-height:1.2}
+.chip-radio input:checked + span{background:var(--cobalt-soft);border-color:var(--cobalt);color:var(--cobalt-deep);box-shadow:0 0 0 2px rgba(45,91,227,.12)}
+.chip-radio input:focus-visible + span{outline:2px solid var(--cobalt);outline-offset:2px}
+.form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.count-pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--cobalt-deep);background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.calc{background:linear-gradient(180deg,#F4F8FF,#EAF0FE);border:1px solid #D3DFFB;border-radius:16px;padding:13px 15px;margin-top:16px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:4px 0;color:var(--slate-2)}
+.calc-row b{font-weight:800;white-space:nowrap}
+.calc-row.total{border-top:1px dashed #B9CCF7;margin-top:5px;padding-top:8px;font-weight:900;font-size:14.5px;color:var(--cobalt-deep)}
+.calc-row.total b{font-size:15.5px}
+.calc-row b.neg{color:var(--red)}
+.calc-note{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--cobalt-deep);background:#fff;border-radius:10px;padding:8px 10px;border:1px solid #D3DFFB;overflow-wrap:anywhere}
+.out-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.out-title{margin:0;font-size:15.5px;font-weight:900;color:var(--slate)}
+.out-sub-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
+.out-empty{padding:30px 16px;text-align:center;color:var(--muted);font-size:13px;border:1.5px dashed var(--line-strong);border-radius:14px;line-height:1.6;background:#FAFBFE}
+.out-text{margin:0;background:#F8FAFE;border:1px solid var(--line);border-radius:14px;padding:14px 15px;font-family:inherit;font-size:13px;line-height:1.68;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;color:#25304F;max-height:520px;overflow-y:auto}
+.out-text.sms{max-height:300px;background:#F4F8FF;border-color:#D3DFFB}
+.out-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.out-note{margin:11px 0 0;font-size:11.5px;color:var(--soft);line-height:1.55}
+.out-hint{margin:8px 0 0;font-size:12px;color:var(--gold-deep);font-weight:700;line-height:1.5}
+
+/* ---------- Calendar ---------- */
+.cal-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow-sm);min-width:0}
+.stat-card.highlight{background:linear-gradient(135deg,#EFF4FF 0%,#E6EEFF 100%);border-color:var(--cobalt-line)}
+.stat-label{display:block;font-size:11.5px;font-weight:900;color:var(--cobalt-deep);letter-spacing:.04em;margin-bottom:2px}
+.stat-val{display:block;font-size:19px;font-weight:900;color:var(--slate);letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}
+.stat-val.sm{font-size:15.5px}
+.stat-sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+.cal-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cal-filters{display:flex;flex-wrap:wrap;gap:7px}
+.fchip{border:1.5px solid var(--line-strong);background:#fff;color:var(--muted);font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:999px;cursor:pointer;transition:all .15s}
+.fchip:hover{border-color:var(--cobalt-line);color:var(--cobalt-deep)}
+.fchip.active{background:var(--slate);border-color:var(--slate);color:#fff}
+.cal-export{display:flex;flex-wrap:wrap;gap:7px}
+.cal-list{display:grid;gap:10px}
+.cal-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px;border:1.5px dashed var(--line-strong);border-radius:18px;background:#fff}
+.cal-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:var(--shadow-sm);min-width:0}
+.cal-item.custom{border-color:var(--gold-line);background:linear-gradient(180deg,#FFFDF6,#FFFFFF)}
+.cal-item.done{opacity:.72}
+.cal-item.done .cal-title{text-decoration:line-through;color:var(--soft)}
+.date-block{flex:none;width:58px;border-radius:14px;background:var(--cobalt-soft);border:1px solid var(--cobalt-line);color:var(--cobalt-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;line-height:1.15}
+.date-block .db-m{font-size:10.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.date-block .db-d{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.date-block .db-s{font-size:10px;font-weight:700;color:var(--muted)}
+.date-block.past{background:var(--ivory);border-color:var(--line);color:var(--muted)}
+.cal-item.custom .date-block{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-deep)}
+.cal-main{flex:1;min-width:0}
+.cal-toprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cal-title{margin:0;font-size:14.5px;font-weight:800;color:var(--slate);letter-spacing:-.01em;line-height:1.4;overflow-wrap:anywhere}
+.type-chip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.t-tax{background:#EAF0FE;color:#1E41B0;border-color:#CBDCFC}
+.t-support{background:#F8F1E1;color:#8E6B28;border-color:#E9D6AC}
+.t-health{background:#E7F6EF;color:#177A52;border-color:#A9DFC5}
+.t-admin{background:#EEF0F6;color:#4A5678;border-color:#D5DBE9}
+.t-etc{background:#F3EEFA;color:#6A4BA8;border-color:#DDD0F2}
+.t-rep{background:#fff;color:var(--muted);border-color:var(--line-strong)}
+.cal-desc{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.cal-memo{margin:3px 0 0;font-size:12.5px;color:var(--gold-deep);font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.cal-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.meta-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--muted);background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.meta-link{display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:var(--cobalt-deep);background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:999px;padding:3px 9px;text-decoration:none;white-space:nowrap}
+.meta-link:hover{background:#DCE7FE}
+.cal-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.dd{font-weight:900;font-size:12.5px;padding:5px 9px;border-radius:999px;white-space:nowrap;line-height:1.2}
+.dd.today{background:var(--cobalt);color:#fff;box-shadow:0 4px 10px rgba(45,91,227,.3)}
+.dd.soon{background:var(--red-soft);color:#B4323A;border:1px solid var(--red-line)}
+.dd.mid{background:var(--gold-soft);color:#7A5A18;border:1px solid var(--gold-line)}
+.dd.far{background:var(--ivory);color:var(--muted);border:1px solid var(--line)}
+.dd.over{background:var(--ivory);color:var(--soft);border:1px solid var(--line)}
+.done-btn{width:34px;height:34px;border-radius:11px;border:1.5px solid var(--line-strong);background:#fff;font-size:15px;font-weight:900;color:var(--soft);cursor:pointer;display:grid;place-items:center;transition:all .15s;padding:0}
+.done-btn:hover{border-color:var(--green);color:var(--green)}
+.cal-item.done .done-btn{background:var(--green-soft);border-color:var(--green-line);color:var(--green)}
+.del-btn{border:1px solid var(--line-strong);background:#fff;color:var(--muted);font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;cursor:pointer}
+.del-btn:hover{border-color:var(--red-line);color:var(--red);background:var(--red-soft)}
+.task-card{padding:18px 18px 20px;margin-top:16px;scroll-margin-top:130px}
+.task-form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,1.3fr) auto;gap:10px;align-items:end}
+.task-form .field.grow{min-width:0}
+.task-form .btn{padding:11px 18px}
+.form-err{margin:10px 0 0;font-size:12.5px;font-weight:800;color:#B4323A;background:var(--red-soft);border:1px solid var(--red-line);border-radius:10px;padding:8px 11px}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--slate);color:#C6D0E8;margin-top:48px}
+.footer-inner{max-width:1180px;margin:0 auto;padding:34px 20px 30px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-brand strong{color:#fff;font-size:16px;display:block;line-height:1.3}
+.footer-brand small{font-size:12px;color:#9FAAD0;display:block}
+.footer-note{font-size:12.5px;line-height:1.65;margin:0 0 12px;color:#B4BFDD;max-width:820px}
+.footer-disclaimer{font-size:12.5px;line-height:1.6;font-weight:700;color:#F1DFB6;background:rgba(196,154,69,.14);border:1px solid rgba(196,154,69,.4);border-radius:12px;padding:10px 13px;margin:0 0 14px;max-width:820px}
+.footer-copy{margin:0;font-size:11.5px;color:#8C99C2;letter-spacing:.02em}
+
+/* ---------- Modal / toast ---------- */
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(17,24,45,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal-card{position:relative;width:min(540px,100%);max-height:90vh;overflow-y:auto;background:#fff;border-radius:24px;padding:22px 22px 20px;box-shadow:0 30px 80px rgba(17,24,45,.4)}
+.modal-card h2{margin:0 0 4px;font-size:19px;font-weight:900;color:var(--slate);letter-spacing:-.02em;padding-right:30px}
+.modal-sub{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.55}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-strong);background:#fff;font-size:16px;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.modal-close:hover{background:var(--ivory);color:var(--slate)}
+.ins-grid{display:grid;gap:9px;margin-bottom:14px}
+.ins-card{background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.ins-card h3{margin:0 0 5px;font-size:13.5px;font-weight:900;color:var(--slate);display:flex;align-items:center;gap:6px}
+.ins-card ol{margin:0;padding-left:18px;font-size:12.5px;color:var(--slate-2);line-height:1.6}
+.ins-note{font-size:12.5px;color:var(--cobalt-deep);background:var(--cobalt-soft);border:1px solid var(--cobalt-line);border-radius:12px;padding:10px 12px;font-weight:700;line-height:1.5;margin:0 0 14px}
+.ins-foot{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.copy-ta{width:100%;min-height:200px;border:1.5px solid var(--line-strong);border-radius:12px;padding:12px;font-family:inherit;font-size:13px;line-height:1.6;color:var(--slate-2);background:#F8FAFE;resize:vertical}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);background:var(--slate);color:#fff;padding:11px 18px;border-radius:999px;font-weight:800;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;z-index:260;box-shadow:0 14px 34px rgba(17,24,45,.32);max-width:calc(100vw - 28px);text-align:center;line-height:1.4}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px}
+  .mock-win{margin:0 auto}
+  .hero-visual{margin-top:18px}
+  .mock-badge.b1{left:0;top:-30px}
+  .gen-grid{grid-template-columns:minmax(0,1fr)}
+  .task-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .task-form .btn{grid-column:span 2}
+}
+@media (max-width:700px){
+  .net-chip{display:none}
+  .brand-text small{display:none}
+  .section{padding-top:34px;scroll-margin-top:108px}
+  .section-head{gap:10px}
+  .step{width:38px;height:38px;font-size:14px;border-radius:12px}
+  .chat-log{padding:14px 10px;max-height:none}
+  .bubble{max-width:92%}
+  .hero-trust{gap:6px 12px}
+  .hero-trust li{font-size:12px}
+  .opt-list.grid-2{grid-template-columns:minmax(0,1fr)}
+  .cal-item{padding:11px 11px}
+}
+@media (max-width:520px){
+  .topbar-inner{padding:8px 14px}
+  .brand-mark{width:36px;height:36px;font-size:17px;border-radius:10px}
+  .brand-text strong{font-size:14.5px}
+  .btn-install{padding:8px 11px;font-size:12.5px;border-radius:10px}
+  .hero-inner{padding:28px 16px 32px}
+  .hero-cta .btn{width:100%}
+  .disclaimer-band{padding:16px 14px 0}
+  .section{padding-left:14px;padding-right:14px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .field.col-2{grid-column:span 1}
+  .task-form{grid-template-columns:minmax(0,1fr)}
+  .task-form .btn{grid-column:span 1}
+  .gen-form,.gen-out{padding:16px 14px 18px}
+  .chat-head{padding:10px 12px}
+  .chat-quick{padding:10px 10px 4px}
+  .chat-input-row{padding:9px 10px 12px}
+  .cal-stats{grid-template-columns:minmax(0,1fr)}
+  .date-block{width:52px}
+  .date-block .db-d{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<div class="stickytop">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="AI 행정데스크 맨 위로">
+        <span class="brand-mark" aria-hidden="true">行</span>
+        <span class="brand-text">
+          <strong>AI 행정데스크</strong>
+          <small>AI BizDesk · 100% 무료 웹앱</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span class="net-chip" id="netChip" title="오프라인 저장 상태"><span class="dot" aria-hidden="true"></span><span id="netChipText">오프라인 준비 중…</span></span>
+        <button class="btn btn-primary btn-install" type="button" data-install>📲 앱 설치</button>
+      </div>
+    </div>
+  </header>
+  <nav class="secnav" aria-label="주요 섹션 이동">
+    <div class="secnav-inner">
+      <a href="#assistant" class="secnav-link active">💬 행정 비서</a>
+      <a href="#generator" class="secnav-link">📝 문구 생성기</a>
+      <a href="#calendar" class="secnav-link">📅 세무 캘린더</a>
+    </div>
+  </nav>
+</div>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="소개">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">1인 창업자 · 소상공인 · 공인중개사 맞춤</span>
+        <h1>행정 업무는 <span class="hl">대화로 묻고</span>,<br>문구는 <span class="hl-gold">원클릭</span>으로.</h1>
+        <p class="lead">사업자등록부터 부가세·종합소득세 일정, 임대차 특약, 보증금 승계 확인서, 고객 안내 문자까지. 필요한 서류·기한·공식 기관 링크를 한 화면에서 정리해 드려요.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#assistant">💬 행정 비서에게 물어보기</a>
+          <a class="btn btn-outline btn-lg" href="#generator">📝 문구 생성기 열기</a>
+        </div>
+        <ul class="hero-trust">
+          <li>100% 무료 · 회원가입 없음</li>
+          <li>입력 내용 서버 전송 없음</li>
+          <li>오프라인 설치(PWA)</li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock-win">
+          <div class="mock-bar">
+            <span class="mock-av">行</span>
+            <div><b>비즈데스크</b><small>● 온라인 · 행정 안내 준비 완료</small></div>
+          </div>
+          <div class="mock-body">
+            <div class="mc mc-bot">개인사업자 등록은 사업 개시일부터 <b>20일 이내</b>면 돼요. 홈택스에서 온라인 신청도 가능해요.</div>
+            <div class="mc mc-user">월세 계약서 특약도 필요해요</div>
+            <div class="mc mc-bot">중도 퇴실·흡연 금지·원상복구 항목을 체크하면 특약 문구를 바로 만들어 드려요 ✨</div>
+          </div>
+        </div>
+        <div class="mock-badge b1">🧾 부가세 신고 D-DAY</div>
+        <div class="mock-badge b2">📄 문구 4종 원클릭</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer-band">
+    <p class="disclaimer"><span aria-hidden="true">⚖️</span><span>법률·세무 자문이 아닌 실무 준비·문구 생성·공식 기관 안내 도구입니다. 최종 신고·계약 전 반드시 공식 기관 및 전문가와 확인하세요.</span></p>
+  </div>
+
+  <!-- ================= 01 ASSISTANT ================= -->
+  <section class="section" id="assistant" aria-labelledby="h-assistant">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">01</span>
+      <div>
+        <p class="sec-eyebrow">MESSENGER ASSISTANT</p>
+        <h2 id="h-assistant">물어보면 단계별로 알려주는 <span class="hl">행정 비서</span></h2>
+        <p class="sec-desc">자주 묻는 질문 버튼을 누르거나 직접 입력해 보세요. 준비 서류·기한·공식 기관 링크와 바로 복사할 수 있는 문구를 말풍선으로 안내해 드려요.</p>
+      </div>
+    </div>
+
+    <div class="chat-card card">
+      <div class="chat-head">
+        <div class="chat-who">
+          <span class="chat-av" aria-hidden="true">行</span>
+          <div><strong>비즈데스크</strong><small id="chatStatus">● 온라인 · 안내 주제 10가지</small></div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="chatReset">↺ 대화 새로 시작</button>
+      </div>
+      <div class="chat-log" id="chatLog" aria-live="polite" aria-label="행정 비서 대화 내용"></div>
+      <div class="chat-quick" id="chatQuick" aria-label="자주 묻는 질문 버튼"></div>
+      <form class="chat-input-row" id="chatForm" autocomplete="off">
+        <label class="sr-only" for="chatInput">질문 직접 입력</label>
+        <input id="chatInput" type="text" maxlength="120" placeholder="직접 입력해 보세요 (예: 부가세 언제 내요?)">
+        <button type="submit" class="btn btn-primary">보내기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= 02 GENERATOR ================= -->
+  <section class="section" id="generator" aria-labelledby="h-generator">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">02</span>
+      <div>
+        <p class="sec-eyebrow">ONE-CLICK DOCUMENT GENERATOR</p>
+        <h2 id="h-generator">실무 문서 문구 <span class="hl">원클릭 생성기</span> 4종</h2>
+        <p class="sec-desc">체크박스와 금액만 넣으면 바로 복사·저장할 수 있는 문구가 완성돼요. 개인정보 기본값 없이 모두 빈칸 자리표시자로 시작하고, 입력한 내용은 이 기기 밖으로 나가지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="gen-tabs" role="tablist" aria-label="문구 생성기 종류">
+      <button role="tab" id="gtab-lease" aria-controls="gpanel-lease" aria-selected="true" class="gen-tab active" data-gtab="lease" type="button"><span aria-hidden="true">📝</span>임대차 특약사항</button>
+      <button role="tab" id="gtab-deposit" aria-controls="gpanel-deposit" aria-selected="false" class="gen-tab" data-gtab="deposit" type="button"><span aria-hidden="true">🔁</span>보증금 승계·정산</button>
+      <button role="tab" id="gtab-checklist" aria-controls="gpanel-checklist" aria-selected="false" class="gen-tab" data-gtab="checklist" type="button"><span aria-hidden="true">✅</span>지원사업 체크리스트</button>
+      <button role="tab" id="gtab-message" aria-controls="gpanel-message" aria-selected="false" class="gen-tab" data-gtab="message" type="button"><span aria-hidden="true">💬</span>고객 안내 문자</button>
+    </div>
+
+    <!-- 1. LEASE -->
+    <div class="gen-panel active" id="gpanel-lease" role="tabpanel" aria-labelledby="gtab-lease">
+      <div class="gen-grid">
+        <div class="gen-form card">
+          <h3 class="form-title">🏠 기본 정보</h3>
+          <p class="form-sub">비워 두면 문구에 <b>[자리표시자]</b>로 남아요. 입력값은 저장·전송되지 않습니다.</p>
+          <div class="form-grid">
+            <div class="field col-2"><label for="lAddr">목적물 주소</label><input id="lAddr" type="text" maxlength="80" placeholder="예: ○○시 ○○구 ○○로 00, 0층"></div>
+            <div class="field"><label for="lLandlord">임대인 성명</label><input id="lLandlord" type="text" maxlength="30" placeholder="성명을 입력하세요"></div>
+            <div class="field"><label for="lTenant">임차인 성명</label><input id="lTenant" type="text" maxlength="30" placeholder="성명을 입력하세요"></div>
+            <div class="field"><label for="lDeposit">보증금 (원)</label><input id="lDeposit" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 10000000"></div>
+            <div class="field"><label for="lRent">월차임 (원)</label><input id="lRent" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 500000"></div>
+            <div class="field"><label for="lMaint">관리비 (원)</label><input id="lMaint" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 50000"></div>
+            <div class="field"><label for="lPayDay">월차임 지급일</label><select id="lPayDay"><option value="">선택</option></select></div>
+            <div class="field"><label for="lStart">계약 시작일</label><input id="lStart" type="date"></div>
+            <div class="field"><label for="lEnd">계약 종료일</label><input id="lEnd" type="date"></div>
+            <div class="field col-2"><label for="lAccount">월차임 입금 계좌</label><input id="lAccount" type="text" maxlength="60" placeholder="예: ○○은행 · 계좌번호"></div>
+          </div>
+
+          <h3 class="form-title grp-title">✅ 특약 항목 선택 <span class="count-pill" id="leaseSelCount">0개 선택</span></h3>
+          <div class="opt-list">
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="early" checked><span>중도 퇴실 — 1개월 전 통보 + 위약금 <span class="opt-inline">잔여 월차임 <input id="lEarlyMonths" type="number" min="0" max="12" value="1" aria-label="위약금 개월 수"> 개월분</span> (새 임차인 승계 시 면제)</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="nosmoke" checked><span>흡연 금지 — 실내·공용부, 전자담배 포함 / 위반 시 원상복구·소독 비용 부담</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="restore" checked><span>원상복구 의무 — 통상적 사용에 따른 자연 마모는 제외</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="nopet"><span>반려동물 사육 금지 — 임대인 서면 동의 시 예외</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="repair" checked><span>수리 책임 구분 — 주요 설비는 임대인 / 소모품·부주의 파손은 임차인</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="movein" checked><span>전입신고·확정일자 협조 — 임대인의 서류 제공 협조</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="maintenance"><span>관리비 항목·금액 명시 및 추가 부과 사전 협의</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="refund" checked><span>보증금 반환 기한 — 인도일로부터 <span class="opt-inline"><input id="lRefundDays" type="number" min="0" max="60" value="7" aria-label="보증금 반환 기한 일수"> 일 이내</span>, 반환 계좌 명시</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="renew"><span>계약 갱신 시 임대료 증감 — 연 <span class="opt-inline"><input id="lRenewRate" type="number" min="0" max="20" value="5" aria-label="갱신 인상률"> % 이내</span> 상호 협의</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="nosublet"><span>전대·임차권 양도 금지 — 임대인 서면 동의 시 예외</span></label>
+            <label class="opt"><input type="checkbox" name="leaseOpt" value="purpose"><span>사업장 용도 제한 — 용도: <span class="opt-inline"><input id="lPurpose" type="text" maxlength="30" placeholder="예: 카페" aria-label="사업장 용도"></span> (변경 시 서면 동의)</span></label>
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label for="lEtc">기타 특약 (직접 입력)</label>
+            <textarea id="lEtc" rows="2" maxlength="300" placeholder="예: 주차 1대 포함, 간판 철거 및 원상복구는 임차인 부담"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" id="leaseGen" type="button">✨ 특약사항 문구 생성</button>
+            <button class="btn btn-ghost" id="leaseReset" type="button">↺ 입력 초기화</button>
+          </div>
+        </div>
+
+        <div class="gen-out card">
+          <div class="out-head"><h3 class="out-title">📄 생성된 특약사항</h3><span class="count-pill" id="leaseCount">대기 중</span></div>
+          <div class="out-empty" id="leaseEmpty">왼쪽에서 항목을 고르고 <b>✨ 특약사항 문구 생성</b>을 누르면, 바로 붙여넣을 수 있는 특약 문구가 여기에 만들어집니다.</div>
+          <div id="leaseOutWrap" hidden>
+            <pre class="out-text" id="leaseOut"></pre>
+            <div class="out-actions">
+              <button class="btn btn-primary" id="leaseCopy" type="button">📋 전체 복사</button>
+              <button class="btn btn-outline" id="leaseDl" type="button">⬇ .txt 저장</button>
+            </div>
+            <p class="out-note">※ 문구는 일반적인 예시입니다. 서명 전 양 당사자와 공인중개사·전문가가 함께 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. DEPOSIT -->
+    <div class="gen-panel" id="gpanel-deposit" role="tabpanel" aria-labelledby="gtab-deposit">
+      <div class="gen-grid">
+        <div class="gen-form card">
+          <h3 class="form-title">🔁 승계·정산 정보</h3>
+          <p class="form-sub">금액을 입력하면 아래에서 승계 차액과 최종 정산액이 자동으로 계산돼요.</p>
+          <div class="form-grid">
+            <div class="field col-2"><label for="dAddr">목적물 주소</label><input id="dAddr" type="text" maxlength="80" placeholder="예: ○○시 ○○구 ○○로 00, 0층"></div>
+            <div class="field"><label for="dLandlord">임대인 성명</label><input id="dLandlord" type="text" maxlength="30" placeholder="성명 입력"></div>
+            <div class="field"><label for="dOld">기존 임차인</label><input id="dOld" type="text" maxlength="30" placeholder="성명 입력"></div>
+            <div class="field"><label for="dNew">신규 임차인</label><input id="dNew" type="text" maxlength="30" placeholder="성명 입력"></div>
+            <div class="field"><label for="dDate">지급·반환 예정일</label><input id="dDate" type="date"></div>
+            <div class="field"><label for="dOldDep">기존 보증금 (원)</label><input id="dOldDep" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 30000000"></div>
+            <div class="field"><label for="dAssume">승계 보증금 (원)</label><input id="dAssume" type="number" min="0" step="10000" inputmode="numeric" placeholder="비우면 기존 보증금과 동일"></div>
+            <div class="field"><label for="dUnpaidRent">미납 임대료·관리비 (원)</label><input id="dUnpaidRent" type="number" min="0" step="1000" inputmode="numeric" placeholder="없으면 비워 두세요"></div>
+            <div class="field"><label for="dUnpaidUtil">미납 공과금 (원)</label><input id="dUnpaidUtil" type="number" min="0" step="1000" inputmode="numeric" placeholder="없으면 비워 두세요"></div>
+            <div class="field"><label for="dRepair">수리·원상복구 차감 (원)</label><input id="dRepair" type="number" min="0" step="1000" inputmode="numeric" placeholder="없으면 비워 두세요"></div>
+            <div class="field"><label for="dAccount">반환·입금 계좌</label><input id="dAccount" type="text" maxlength="60" placeholder="예: ○○은행 · 계좌번호"></div>
+            <div class="field col-2"><label for="dMemo">비고 (선택)</label><input id="dMemo" type="text" maxlength="120" placeholder="예: 열쇠 2개 인도, 관리비 12월분까지 정산"></div>
+          </div>
+
+          <div class="calc" id="dCalcBox" aria-live="polite">
+            <div class="calc-row"><span>기존 보증금</span><b id="cOld">0원</b></div>
+            <div class="calc-row"><span>승계 보증금</span><b id="cAssume">0원</b></div>
+            <div class="calc-row"><span>승계 후 차액 (기존 − 승계)</span><b id="cDiff">0원</b></div>
+            <div class="calc-row"><span>정산 차감 합계</span><b id="cDeduct">0원</b></div>
+            <div class="calc-row total"><span>최종 정산액 (차액 − 차감)</span><b id="cFinal">0원</b></div>
+            <p class="calc-note" id="cNote">금액을 입력하면 승계 차액과 최종 정산액이 자동으로 계산돼요.</p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" id="depGen" type="button">✨ 확인서 + 문자 문구 생성</button>
+            <button class="btn btn-ghost" id="depReset" type="button">↺ 입력 초기화</button>
+          </div>
+        </div>
+
+        <div class="gen-out card">
+          <div class="out-head"><h3 class="out-title">📄 보증금 승계·정산 확인서</h3><span class="count-pill" id="depCount">대기 중</span></div>
+          <div class="out-empty" id="depEmpty">금액을 입력하고 <b>✨ 확인서 + 문자 문구 생성</b>을 누르면 확인서와 문자 문구가 함께 만들어집니다.</div>
+          <div id="depOutWrap" hidden>
+            <pre class="out-text" id="depDocOut"></pre>
+            <div class="out-actions">
+              <button class="btn btn-primary" id="depDocCopy" type="button">📋 확인서 복사</button>
+              <button class="btn btn-outline" id="depDocDl" type="button">⬇ .txt 저장</button>
+            </div>
+            <div class="out-sub-head"><h3 class="out-title">💬 문자 확인 문구</h3><button class="btn btn-soft btn-sm" id="depSmsCopy" type="button">📋 문자 문구 복사</button></div>
+            <pre class="out-text sms" id="depSmsOut"></pre>
+            <p class="out-note">※ 금액 계산은 입력값 기준 참고용입니다. 실제 정산 전 계약서·납부 내역을 대조하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. CHECKLIST -->
+    <div class="gen-panel" id="gpanel-checklist" role="tabpanel" aria-labelledby="gtab-checklist">
+      <div class="gen-grid">
+        <div class="gen-form card">
+          <h3 class="form-title">✅ 지원사업 조건 선택</h3>
+          <p class="form-sub">유형을 고르면 공통 서류 + 유형별 추가 서류가 자동으로 붙어요.</p>
+          <div class="form-grid">
+            <div class="field col-2"><label>사업자 유형</label>
+              <div class="chip-radios">
+                <label class="chip-radio"><input type="radio" name="clBiz" value="소상공인" checked><span>소상공인</span></label>
+                <label class="chip-radio"><input type="radio" name="clBiz" value="예비창업자"><span>예비창업자</span></label>
+                <label class="chip-radio"><input type="radio" name="clBiz" value="자영업자·프리랜서"><span>자영업자·프리랜서</span></label>
+              </div>
+            </div>
+            <div class="field"><label for="clIndustry">업종</label>
+              <select id="clIndustry">
+                <option value="cafe" selected>카페·음식점</option>
+                <option value="retail">소매·유통</option>
+                <option value="beauty">미용·생활서비스</option>
+                <option value="making">제조·가공</option>
+                <option value="online">온라인·디지털</option>
+                <option value="etc">기타</option>
+              </select>
+            </div>
+            <div class="field"><label for="clPlace">사업장 형태</label>
+              <select id="clPlace">
+                <option value="rent" selected>임차</option>
+                <option value="own">자가</option>
+                <option value="online">온라인·재택</option>
+              </select>
+            </div>
+          </div>
+          <h3 class="form-title grp-title">📌 신청 유형 (복수 선택)</h3>
+          <div class="opt-list grid-2">
+            <label class="opt"><input type="checkbox" name="clType" value="policy" checked><span>정책자금 (융자)</span></label>
+            <label class="opt"><input type="checkbox" name="clType" value="grant" checked><span>보조금·바우처</span></label>
+            <label class="opt"><input type="checkbox" name="clType" value="consulting"><span>컨설팅</span></label>
+            <label class="opt"><input type="checkbox" name="clType" value="marketing"><span>판로·마케팅</span></label>
+            <label class="opt"><input type="checkbox" name="clType" value="facility"><span>시설개선</span></label>
+            <label class="opt"><input type="checkbox" name="clType" value="hire"><span>고용·인건비</span></label>
+            <label class="opt"><input type="checkbox" name="clType" value="local"><span>지자체 보조금</span></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" id="clGen" type="button">✨ 체크리스트 생성</button>
+            <button class="btn btn-ghost" id="clReset" type="button">↺ 입력 초기화</button>
+          </div>
+        </div>
+
+        <div class="gen-out card">
+          <div class="out-head"><h3 class="out-title">📋 신청 준비 체크리스트</h3><span class="count-pill" id="clCount">대기 중</span></div>
+          <div class="out-empty" id="clEmpty">조건을 고르고 <b>✨ 체크리스트 생성</b>을 누르면, 공통 서류와 유형별 추가 서류·확인사항이 정리됩니다.</div>
+          <div id="clOutWrap" hidden>
+            <pre class="out-text" id="clOut"></pre>
+            <div class="out-actions">
+              <button class="btn btn-primary" id="clCopy" type="button">📋 전체 복사</button>
+              <button class="btn btn-outline" id="clDl" type="button">⬇ .txt 저장</button>
+            </div>
+            <p class="out-note">※ 공고마다 자격·서류·마감일이 다르므로 반드시 해당 공고문 원문을 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. MESSAGE -->
+    <div class="gen-panel" id="gpanel-message" role="tabpanel" aria-labelledby="gtab-message">
+      <div class="gen-grid">
+        <div class="gen-form card">
+          <h3 class="form-title">💬 고객 문자 설정</h3>
+          <p class="form-sub">업종과 상황에 맞는 문자를 고르고 빈칸만 채우면 돼요.</p>
+          <div class="field">
+            <label>문자 유형</label>
+            <div class="chip-radios">
+              <label class="chip-radio"><input type="radio" name="msgType" value="confirm" checked><span>예약 확인</span></label>
+              <label class="chip-radio"><input type="radio" name="msgType" value="remind"><span>예약 리마인드</span></label>
+              <label class="chip-radio"><input type="radio" name="msgType" value="hours"><span>영업시간·휴무</span></label>
+              <label class="chip-radio"><input type="radio" name="msgType" value="thanks"><span>감사 인사</span></label>
+              <label class="chip-radio"><input type="radio" name="msgType" value="event"><span>후기·이벤트</span></label>
+              <label class="chip-radio"><input type="radio" name="msgType" value="price"><span>가격·메뉴 변경</span></label>
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label>말투</label>
+            <div class="chip-radios">
+              <label class="chip-radio"><input type="radio" name="msgTone" value="friend" checked><span>😊 친근하게</span></label>
+              <label class="chip-radio"><input type="radio" name="msgTone" value="formal"><span>🎩 정중하게</span></label>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:14px">
+            <div class="field"><label for="msgShop">상호</label><input id="msgShop" type="text" maxlength="30" placeholder="예: ○○카페"></div>
+            <div class="field"><label for="msgName">고객 호칭</label><input id="msgName" type="text" maxlength="20" placeholder="예: 고객님, ○○님"></div>
+            <div class="field"><label for="msgWhen">날짜·시간</label><input id="msgWhen" type="text" maxlength="40" placeholder="예: 12월 24일 오후 2시"></div>
+            <div class="field"><label for="msgPlace">장소</label><input id="msgPlace" type="text" maxlength="40" placeholder="예: 매장 1층"></div>
+            <div class="field"><label for="msgContact">문의처</label><input id="msgContact" type="text" maxlength="40" placeholder="예: 매장 전화번호 또는 카톡"></div>
+            <div class="field col-2"><label for="msgExtra">안내 내용</label><textarea id="msgExtra" rows="2" maxlength="160" placeholder="예: 이번 주 일요일은 정기휴무입니다 / 다음 방문 시 음료 1잔 서비스"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" id="msgGen" type="button">✨ 문자 문구 생성</button>
+            <button class="btn btn-ghost" id="msgReset" type="button">↺ 입력 초기화</button>
+          </div>
+        </div>
+
+        <div class="gen-out card">
+          <div class="out-head"><h3 class="out-title">📱 생성된 고객 문자</h3><span class="count-pill" id="msgLen">대기 중</span></div>
+          <div class="out-empty" id="msgEmpty">유형과 말투를 고르고 <b>✨ 문자 문구 생성</b>을 누르면 고객에게 바로 보낼 수 있는 문자가 만들어집니다.</div>
+          <div id="msgOutWrap" hidden>
+            <pre class="out-text sms" id="msgOut"></pre>
+            <div class="out-actions">
+              <button class="btn btn-primary" id="msgCopy" type="button">📋 문자 복사</button>
+              <button class="btn btn-outline" id="msgDl" type="button">⬇ .txt 저장</button>
+            </div>
+            <p class="out-hint" id="msgHint" hidden>빈칸은 [ ] 자리표시자로 남아 있어요 — 발송 전 실제 내용으로 바꿔 주세요.</p>
+            <p class="out-note">※ 실제 고객의 이름·연락처는 문구 생성기 입력칸에 저장되지 않으며 이 기기 밖으로 전송되지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 CALENDAR ================= -->
+  <section class="section" id="calendar" aria-labelledby="h-calendar">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">03</span>
+      <div>
+        <p class="sec-eyebrow">TAX &amp; ADMIN CALENDAR</p>
+        <h2 id="h-calendar">연간 <span class="hl">세무·행정 캘린더</span> &amp; D-Day 트래커</h2>
+        <p class="sec-desc">부가세·종합소득세·원천세·지원금·건강검진 마감일을 한눈에 보고, 완료 체크와 나만의 할 일을 이 기기에 저장해 두세요. CSV·TXT로 내려받아 보관할 수도 있어요.</p>
+      </div>
+    </div>
+
+    <div class="cal-stats">
+      <div class="stat-card"><span class="stat-label">오늘</span><strong class="stat-val" id="todayTxt">—</strong><span class="stat-sub">오늘 기준으로 D-Day를 계산해요</span></div>
+      <div class="stat-card highlight"><span class="stat-label">가장 가까운 마감</span><strong class="stat-val sm" id="statNext">—</strong><span class="stat-sub" id="statNextSub">—</span></div>
+      <div class="stat-card"><span class="stat-label">내 할 일</span><strong class="stat-val sm" id="statCustom">0개</strong><span class="stat-sub" id="statCustomSub">직접 추가한 일정</span></div>
+    </div>
+
+    <div class="cal-toolbar">
+      <div class="cal-filters" id="calFilters" role="group" aria-label="일정 구분 필터">
+        <button type="button" class="fchip active" data-filter="전체">전체</button>
+        <button type="button" class="fchip" data-filter="세무">세무</button>
+        <button type="button" class="fchip" data-filter="지원금">지원금</button>
+        <button type="button" class="fchip" data-filter="건강">건강</button>
+        <button type="button" class="fchip" data-filter="행정">행정</button>
+        <button type="button" class="fchip" data-filter="내 일정">내 일정</button>
+      </div>
+      <div class="cal-export">
+        <button type="button" class="btn btn-outline btn-sm" id="calCsv">⬇ CSV 내려받기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="calTxt">⬇ TXT 내려받기</button>
+      </div>
+    </div>
+
+    <div class="cal-list" id="calList" aria-live="polite"></div>
+
+    <div class="task-card card" id="taskCard">
+      <h3 class="form-title">➕ 나만의 할 일 추가</h3>
+      <p class="form-sub">입력한 내용은 서버가 아닌 이 브라우저(localStorage)에만 저장돼요.</p>
+      <form id="taskForm" class="task-form" novalidate>
+        <div class="field grow"><label for="taskTitle">할 일 제목</label><input id="taskTitle" type="text" maxlength="60" placeholder="예: 사업자등록 신청서 제출"></div>
+        <div class="field"><label for="taskDate">날짜</label><input id="taskDate" type="date"></div>
+        <div class="field"><label for="taskType">구분</label>
+          <select id="taskType">
+            <option>세무</option><option>지원금</option><option>건강</option><option>행정</option><option>기타</option>
+          </select>
+        </div>
+        <div class="field grow"><label for="taskMemo">메모 (선택)</label><input id="taskMemo" type="text" maxlength="80" placeholder="예: 홈택스에서 신청"></div>
+        <button type="submit" class="btn btn-primary">➕ 추가</button>
+      </form>
+      <p class="form-err" id="taskErr" role="alert" hidden></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">行</span>
+      <div><strong>AI 행정데스크 · AI BizDesk</strong><small>1인 창업자 · 소상공인 · 공인중개사를 위한 행정 비서</small></div>
+    </div>
+    <p class="footer-note">개인정보 수집 없음 · 로그인 없음 · 입력한 내용은 이 기기 브라우저(localStorage)에만 저장돼요. 모든 문구와 일정은 참고용 예시이며 외부 서버로 전송되지 않고, 공식 기관 링크만 새 창으로 열립니다.</p>
+    <p class="footer-disclaimer">⚖️ 법률·세무 자문이 아닌 실무 준비·문구 생성·공식 기관 안내 도구입니다. 최종 신고·계약 전 반드시 공식 기관 및 전문가와 확인하세요.</p>
+    <p class="footer-copy">AI 행정데스크 (AI BizDesk) · 다모아0원 패밀리 · 100% 무료 웹앱</p>
+  </div>
+</footer>
+
+<!-- ================= INSTALL MODAL ================= -->
+<div class="modal" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <button type="button" class="modal-close" data-close-modal aria-label="설치 안내 닫기">✕</button>
+    <h2 id="installTitle">📲 AI 행정데스크를 앱처럼 설치하기</h2>
+    <p class="modal-sub">한 번 설치하면 홈 화면에서 바로 열고, 인터넷이 없어도 열려요.</p>
+    <p class="ins-note" id="installStandaloneNote" hidden>지금 앱 모드로 실행 중이에요. 이미 설치되어 있어요! 🎉</p>
+    <div class="ins-grid">
+      <div class="ins-card">
+        <h3><span aria-hidden="true">🤖</span> Android · Chrome</h3>
+        <ol>
+          <li>Chrome에서 이 페이지를 연 상태로 오른쪽 위 <b>⋮</b> 메뉴를 눌러요.</li>
+          <li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택해요.</li>
+          <li>이름을 확인하고 <b>설치</b>를 누르면 끝!</li>
+        </ol>
+      </div>
+      <div class="ins-card">
+        <h3><span aria-hidden="true">🍎</span> iPhone · iPad · Safari</h3>
+        <ol>
+          <li>Safari 아래쪽의 공유 버튼(□↑)을 눌러요.</li>
+          <li><b>홈 화면에 추가</b>를 찾아 누르고 <b>추가</b>를 눌러요.</li>
+          <li>홈 화면의 아이콘을 누르면 앱처럼 열려요!</li>
+        </ol>
+      </div>
+      <div class="ins-card">
+        <h3><span aria-hidden="true">💻</span> PC · Chrome / Edge</h3>
+        <ol>
+          <li>주소창 오른쪽의 설치 아이콘(⊕ 또는 모니터)을 눌러요.</li>
+          <li>또는 브라우저 메뉴 ⋮ → <b>앱 설치</b>를 선택해요.</li>
+          <li><b>설치</b>를 누르면 독립 창과 시작 메뉴 아이콘이 생겨요.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="ins-foot">설치해도 추가 요금이나 계정 가입이 없어요. 100% 무료 웹앱이에요.</p>
+    <div class="modal-actions"><button type="button" class="btn btn-primary" data-close-modal>닫기</button></div>
+  </div>
+</div>
+
+<!-- ================= COPY FALLBACK MODAL ================= -->
+<div class="modal" id="copyModal" hidden role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+  <div class="modal-backdrop" data-close-copy></div>
+  <div class="modal-card">
+    <button type="button" class="modal-close" data-close-copy aria-label="복사 창 닫기">✕</button>
+    <h2 id="copyTitle">📋 직접 복사해 주세요</h2>
+    <p class="modal-sub">이 브라우저에서는 자동 복사가 막혀 있어요. 아래 문구를 길게 누르거나 <b>전체 선택</b> 후 복사해 주세요.</p>
+    <label class="sr-only" for="copyModalText">복사할 문구</label>
+    <textarea class="copy-ta" id="copyModalText" readonly></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-soft" id="copySelectAll">전체 선택</button>
+      <button type="button" class="btn btn-primary" data-close-copy>닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= Utilities ================= */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function koShortDate(d) { return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function koDate(d) { return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function todayMid() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function parseYmd(s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d.getTime())) return null;
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  function diffDays(a, b) { return Math.round((a - b) / 86400000); }
+  function toNum(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? 0 : n; }
+  function fmtNum(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return fmtNum(n) + '원'; }
+  function signedWon(n) { return (n < 0 ? '−' : '') + fmtNum(Math.abs(n)) + '원'; }
+  function val(id) { var e = $('#' + id); return e ? String(e.value || '').trim() : ''; }
+  function valOr(id, token) { var v = val(id); return v || token; }
+  function wonOr(id, token) { var v = val(id); if (v === '') return token; return won(toNum(v)); }
+
+  /* ================= Toast ================= */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+
+  /* ================= Copy & download ================= */
+  function showFallbackCopy(text) {
+    var modal = $('#copyModal');
+    var ta = $('#copyModalText');
+    if (!modal || !ta) return;
+    ta.value = text;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { ta.focus(); ta.select(); } catch (e) {} }, 30);
+  }
+  function closeCopyModal() {
+    var modal = $('#copyModal');
+    if (modal) modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function copyText(text, okMsg) {
+    if (!text) { toast('복사할 내용이 없어요'); return false; }
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e2) {}
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (ok) { toast(okMsg || '✓ 복사되었습니다'); return true; }
+    showFallbackCopy(text);
+    return false;
+  }
+  function downloadFile(filename, text, mime) {
+    try {
+      var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      return true;
+    } catch (e) {
+      toast('이 브라우저에서는 내려받기가 지원되지 않아요');
+      return false;
+    }
+  }
+
+  /* ================= Storage ================= */
+  var LS_KEY = 'aibizdesk.v1';
+  var state = { v: 1, done: {}, custom: [] };
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var p = JSON.parse(raw);
+      if (p && typeof p === 'object') {
+        state.done = (p.done && typeof p.done === 'object') ? p.done : {};
+        state.custom = Array.isArray(p.custom) ? p.custom.filter(function (c) { return c && c.id && c.date && c.title; }) : [];
+      }
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ v: 1, done: state.done, custom: state.custom })); } catch (e) {}
+  }
+
+  /* ================= Data: assistant scenarios ================= */
+  var SCENARIOS = [
+    {
+      id: 'biz-reg', icon: '🏪', label: '개인사업자 내고 싶어요',
+      title: '개인사업자 사업자등록',
+      keywords: ['사업자등록', '사업자', '개인사업자', '창업', '간이과세', '일반과세', '등록'],
+      summary: '사업 개시일로부터 20일 이내에 사업자등록을 신청해야 해요. 홈택스에서 온라인 신청도 가능합니다.',
+      deadline: '사업 개시일부터 20일 이내',
+      steps: [
+        '과세유형 확인 — 일반과세 / 간이과세(직전연도 공급대가 기준) 중 해당 유형 확인',
+        "홈택스 '사업자등록 신청' 또는 관할 세무서 방문 접수",
+        '사업장을 임차했다면 임대차계약서 사본 준비',
+        '업종별 허가·신고 대상인지 정부24에서 확인 (예: 식품접객업 영업신고)',
+        '사업용 계좌 개설, 현금영수증 가맹 신청'
+      ],
+      docs: ['사업자등록 신청서', '대표자 신분증', '임대차계약서 사본 (사업장 임차 시)', '업종별 허가·등록증 (해당 시)'],
+      links: [
+        { label: '국세청 홈택스', url: 'https://www.hometax.go.kr' },
+        { label: '정부24', url: 'https://www.gov.kr' }
+      ],
+      phraseTitle: '임대인에게 계약서 사본 요청 문자',
+      phrase: '안녕하세요. 사업자등록 신청에 필요하여 [주소] 임대차계약서 사본 한 부만 받을 수 있을까요? 받은 서류는 사업자등록 신청 목적으로만 사용하겠습니다. 감사합니다.'
+    },
+    {
+      id: 'support', icon: '💰', label: '연말 지원금 챙겨야 해요',
+      title: '연말 소상공인 지원금·보조금 점검',
+      keywords: ['지원금', '보조금', '바우처', '연말', '소상공인', '정책자금', '융자', '지원사업'],
+      summary: '지원사업은 공고마다 대상·서류·마감일이 달라요. 소상공인24와 지자체 공고를 함께 확인하는 것이 가장 정확합니다.',
+      deadline: '공고별 상이 · 연말 마감 공고가 많으니 지금 바로 공고문 확인',
+      steps: [
+        '소상공인24·소상공인 지원포털에서 진행 중인 공고 검색',
+        '우리 사업장 조건(업종·매출·임차 여부·휴업 여부)과 공고 자격 대조',
+        '공고문에 적힌 필요 서류 준비 (아래 체크리스트 활용)',
+        '온라인 신청 또는 주관기관 접수 — 마감일·제출처 확인',
+        '보완 요청·선정 결과 통보 확인'
+      ],
+      docs: ['사업자등록증 사본', '매출 증빙 (부가세 신고서·매출액 증명)', '사업장 임대차계약서 (임차 시)', '사업용 통장 사본', '납세증명서 (공고에 따라)'],
+      links: [
+        { label: '소상공인24', url: 'https://www.sbiz24.kr' },
+        { label: '소상공인 지원포털', url: 'https://voucher.sbiz24.kr' },
+        { label: '정부24', url: 'https://www.gov.kr' }
+      ],
+      phraseTitle: '담당 기관 문의 문자',
+      phrase: '안녕하세요. [사업명] 공고와 관련하여 [업종] 사업자가 신청 가능한지 문의드립니다. 필요 서류와 접수 마감일도 확인하고 싶습니다. 감사합니다.',
+      gen: 'checklist'
+    },
+    {
+      id: 'lease', icon: '📝', label: '월세 계약서 특약 필요해요',
+      title: '임대차계약서 특약사항 준비',
+      keywords: ['월세', '특약', '임대차', '계약서', '원상복구', '흡연', '중도퇴실', '보증금반환'],
+      summary: '중도 퇴실·흡연 금지·원상복구처럼 자주 다투는 사항은 특약으로 미리 정해 두면 안전해요. 체크박스만 고르면 문구가 완성됩니다.',
+      deadline: '계약서 작성·서명 전에 확정 (서명 후에는 양쪽 합의가 필요해요)',
+      steps: [
+        "아래 '문구 생성기 → 임대차 특약사항'에서 항목 체크",
+        '목적물·보증금·월세·계약기간 입력',
+        '생성된 특약 문구를 계약서 특약란에 붙여넣기',
+        '임대인·임차인 모두 확인 후 서명하고 각 1부 보관',
+        '계약 후 확정일자·전입신고 일정 확인'
+      ],
+      docs: ['임대차계약서', '등기사항전부증명서 (임대인 확인용)', '양 당사자 신분증'],
+      links: [
+        { label: '정부24', url: 'https://www.gov.kr' },
+        { label: '대법원 인터넷등기소', url: 'https://www.iros.go.kr' }
+      ],
+      phraseTitle: '특약 협의 문자',
+      phrase: '안녕하세요. 계약서 특약사항과 관련하여 중도 퇴실·원상복구 기준을 서면으로 함께 정리하고 싶습니다. 초안 보내드리면 확인 부탁드립니다.',
+      gen: 'lease'
+    },
+    {
+      id: 'deposit', icon: '🔁', label: '보증금 승계 확인서 써줘요',
+      title: '보증금 승계·정산 확인서',
+      keywords: ['보증금', '승계', '정산', '확인서', '차액', '반환', '양도'],
+      summary: '신규 임차인이 기존 보증금을 승계할 때는 승계액·차액 반환·정산 차감을 숫자로 남기는 것이 핵심이에요.',
+      deadline: '잔금 지급·입주 전날까지 세 당사자 확인',
+      steps: [
+        "아래 '문구 생성기 → 보증금 승계·정산'에서 금액 입력",
+        '기존 보증금·승계 보증금·정산 차감액 입력 → 차액 자동 계산',
+        '확인서와 문자 확인 문구를 복사해 세 당사자에게 공유',
+        '세 당사자 확인 후 확인서 각 1부 보관, 입금 내역 남기기'
+      ],
+      docs: ['기존 임대차계약서', '신규 임대차계약서', '관리비·공과금 정산 내역', '계좌이체 내역'],
+      links: [{ label: '정부24', url: 'https://www.gov.kr' }],
+      phraseTitle: '보증금 승계 확인 문자',
+      phrase: '안녕하세요. [목적물] 보증금 승계 관련하여 기존 보증금 [금액], 승계 금액 [금액], 차액 [금액]으로 정리하고자 합니다. 확인 후 회신 부탁드립니다.',
+      gen: 'deposit'
+    },
+    {
+      id: 'vat', icon: '🧾', label: '부가세 신고 언제예요?',
+      title: '부가가치세 신고·납부 일정',
+      keywords: ['부가세', '부가가치세', '신고', '납부', '1월', '7월', '예정고지'],
+      summary: '일반과세자는 1월·7월 1~25일, 간이과세자는 1월 1~25일에 신고·납부해요. 마감일이 휴일이면 다음 영업일까지입니다.',
+      deadline: '일반과세자 1월 1~25일 · 7월 1~25일 / 간이과세자 1월 1~25일',
+      steps: [
+        '과세유형(일반 / 간이) 확인',
+        '매출·매입 세금계산서, 신용카드·현금영수증 내역 정리',
+        "홈택스 '부가가치세 신고' 작성 — 매출·매입 자동 불러오기 활용",
+        '예정고지·납부세액 확인 후 가상계좌·카드 등으로 납부',
+        '신고 후 신고서류·증빙 보관'
+      ],
+      docs: ['세금계산서 발급·수취 내역', '신용카드 매출전표', '현금영수증 매출 내역', '공제 증빙 (카드·의제매입 등)'],
+      links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }],
+      phraseTitle: '거래처에 세금계산서 재발급 요청 문자',
+      phrase: '안녕하세요. [거래일] 거래 건 세금계산서 [수정·재발급]을 요청드립니다. 사유: [내용]. 확인 부탁드립니다. 감사합니다.'
+    },
+    {
+      id: 'income', icon: '📊', label: '종합소득세 준비',
+      title: '종합소득세 확정신고 준비',
+      keywords: ['종합소득세', '소득세', '5월', '장부', '확정신고', '성실신고', '지방소득세'],
+      summary: '매년 5월 1~31일에 전년도 소득을 확정신고해요. 성실신고확인 대상자는 6월 30일까지입니다.',
+      deadline: '5월 1~31일 (성실신고확인 대상자는 6월 30일까지)',
+      steps: [
+        '장부·경비 증빙 정리 (세금계산서·카드·현금영수증)',
+        '모바일 신고·홈택스 신고 대상인지 확인',
+        '인적공제·세액공제 자료 확인 (노란우산·기부금·의료비 등)',
+        '신고 후 지방소득세 함께 신고·납부',
+        '납부 여력이 어려우면 분납 가능 여부 확인'
+      ],
+      docs: ['매출·비용 증빙', '4대보험·노란우산 등 공제 증빙', '기부금 영수증', '주택임차·대출 증빙 (해당 시)'],
+      links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }],
+      phraseTitle: '거래처에 경비 증빙 요청 문자',
+      phrase: '안녕하세요. 종합소득세 신고 준비로 [월]분 [품목] 거래에 대한 세금계산서(또는 계산서) 발급을 요청드립니다. 감사합니다.'
+    },
+    {
+      id: 'withholding', icon: '🕘', label: '원천세 신고',
+      title: '원천세 신고·납부',
+      keywords: ['원천세', '원천징수', '급여', '알바', '직원', '10일', '반기납부'],
+      summary: '직원 급여에서 원천징수한 세금은 매월 10일까지 신고·납부해요. 반기납부 승인 사업자는 1월·7월 10일까지예요.',
+      deadline: '매월 10일까지 (반기납부 승인 시 1월 10일 · 7월 10일)',
+      steps: [
+        '급여대장·원천징수 내역 정리',
+        "홈택스 '원천세 신고' 작성 (간이지급명세서 포함 여부 확인)",
+        '납부서 확인 후 납부',
+        '지급명세서 제출 일정 확인 (3월 10일까지)'
+      ],
+      docs: ['급여대장', '근로계약서·4대보험 자료', '이전 신고 내역'],
+      links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }],
+      phraseTitle: '직원에게 서류 요청 문자',
+      phrase: '안녕하세요. 원천세 신고 준비를 위해 [신분증 사본·통장 사본] 제출 부탁드립니다. 제출 서류는 급여 신고 목적으로만 사용합니다. 감사합니다.'
+    },
+    {
+      id: 'health', icon: '🩺', label: '건강검진 대상 확인',
+      title: '일반건강검진 대상 확인',
+      keywords: ['건강검진', '검진', '건강보험', '검진대상', '국민건강보험'],
+      summary: '일반건강검진은 출생연도 끝자리 기준으로 짝수년·홀수년 출생자가 번갈아 대상이 돼요. 2026년은 짝수년(예: 1970년) 출생자가 대상이에요.',
+      deadline: '해당 연도 12월 31일까지 (검진기관 예약 후 방문)',
+      steps: [
+        '국민건강보험공단 앱·홈페이지에서 대상 여부 확인',
+        '가까운 검진기관 검색·예약',
+        '신분증 지참 후 방문, 문진표 작성',
+        '결과 통보서 확인 — 이상 소견 시 추가 검진'
+      ],
+      docs: ['신분증', '건강보험증 (모바일 가능)', '문진표 (기관 작성)'],
+      links: [{ label: '국민건강보험공단', url: 'https://www.nhis.or.kr' }],
+      phraseTitle: '검진기관 예약 문의 문자',
+      phrase: '안녕하세요. [연도] 일반건강검진 대상자인데 [날짜] 오전 예약 가능한지 문의드립니다. 필요 서류도 함께 안내 부탁드립니다.'
+    },
+    {
+      id: 'store-lease', icon: '🏢', label: '상가 임대차 갱신 협의',
+      title: '상가건물 임대차 갱신 협의',
+      keywords: ['상가', '갱신', '임대차', '권리금', '계약갱신', '만료', '환산보증금'],
+      summary: '상가건물 임대차보호법은 요건을 갖춘 임차인에게 계약갱신요구권(최초 계약 포함 최장 10년)을 인정해요. 적용 여부는 환산보증금·지역에 따라 달라요.',
+      deadline: '계약 만료 6개월 전 ~ 1개월 전에 갱신 요구 (만료 후에는 늦어요)',
+      steps: [
+        '계약 만료일과 갱신 거절 통지 여부 확인',
+        '환산보증금(보증금 + 월차임×100) 기준으로 법 적용 여부 확인',
+        '내용증명 등 서면으로 갱신 요구 의사 남기기',
+        '차임 증감은 법정 상한 범위에서 협의'
+      ],
+      docs: ['임대차계약서', '등기사항전부증명서', '차임 지급 내역'],
+      links: [
+        { label: '정부24', url: 'https://www.gov.kr' },
+        { label: '대법원 인터넷등기소', url: 'https://www.iros.go.kr' }
+      ],
+      phraseTitle: '갱신 협의 요청 문자',
+      phrase: '안녕하세요. [목적물] 임대차계약 만료가 [날짜] 예정되어 있어 갱신 협의를 요청드립니다. 가능한 일정 알려주시면 방문하겠습니다.'
+    },
+    {
+      id: 'hiring', icon: '🤝', label: '직원 채용 준비',
+      title: '직원 채용 시 첫 행정',
+      keywords: ['직원', '채용', '알바', '근로계약', '4대보험', '최저임금', '주휴수당'],
+      summary: '직원을 채용하면 서면 근로계약서 교부와 4대보험 취득신고가 먼저예요. 취득신고는 채용일이 속한 달의 다음 달 15일까지예요.',
+      deadline: '4대보험 취득신고: 채용일이 속한 달의 다음 달 15일까지',
+      steps: [
+        '근로계약서 서면 작성·교부 (임금·근로시간·휴일 명시)',
+        '4대보험 취득신고 (4대보험 정보연계센터 또는 공단)',
+        '급여대장·원천세 신고 준비 (매월 10일)',
+        '최저임금·주휴수당 해당 여부 확인'
+      ],
+      docs: ['근로계약서 2부', '직원 신분증 사본', '통장 사본', '4대보험 자격취득 신고서'],
+      links: [
+        { label: '4대보험 정보연계센터', url: 'https://www.4insure.or.kr' },
+        { label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }
+      ],
+      phraseTitle: '채용 안내 문자',
+      phrase: '안녕하세요. [상호] 채용 안내드립니다. 근무 시작일은 [날짜], 근무 장소는 [주소]입니다. 첫 출근 시 신분증과 통장 사본을 지참해 주세요.'
+    }
+  ];
+
+  /* ================= Chat assistant ================= */
+  var chatLog, chatQuick, chatForm, chatInput;
+  var chatBusy = false;
+
+  function scrollChat() { if (chatLog) chatLog.scrollTop = chatLog.scrollHeight; }
+
+  function addUserMsg(text) {
+    var row = el('div', 'msg-row user');
+    row.appendChild(el('div', 'bubble user-bubble', text));
+    chatLog.appendChild(row);
+    scrollChat();
+  }
+
+  function addTyping() {
+    var row = el('div', 'msg-row bot');
+    row.appendChild(el('span', 'msg-av', '行'));
+    var b = el('div', 'bubble bot-bubble typing');
+    b.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+    row.appendChild(b);
+    chatLog.appendChild(row);
+    scrollChat();
+    return row;
+  }
+
+  function buildScenarioBubble(sc) {
+    var row = el('div', 'msg-row bot');
+    row.appendChild(el('span', 'msg-av', '行'));
+    var b = el('div', 'bubble bot-bubble');
+    b.appendChild(el('div', 'b-title', sc.icon + ' ' + sc.title));
+    b.appendChild(el('p', 'b-sum', sc.summary));
+
+    var dl = el('div', 'b-deadline');
+    dl.appendChild(el('span', '', '⏰'));
+    var dlT = el('span');
+    dlT.appendChild(el('b', '', '기한 · '));
+    dlT.appendChild(document.createTextNode(sc.deadline));
+    dl.appendChild(dlT);
+    b.appendChild(dl);
+
+    b.appendChild(el('div', 'b-h', '🧭 진행 순서'));
+    var ol = el('ol', 'b-steps');
+    sc.steps.forEach(function (s, i) {
+      var li = el('li');
+      li.appendChild(el('span', 'st-n', String(i + 1)));
+      li.appendChild(el('span', 'st-t', s));
+      ol.appendChild(li);
+    });
+    b.appendChild(ol);
+
+    b.appendChild(el('div', 'b-h', '📎 준비 서류'));
+    var ul = el('ul', 'b-docs');
+    sc.docs.forEach(function (d) { ul.appendChild(el('li', '', d)); });
+    b.appendChild(ul);
+
+    if (sc.links && sc.links.length) {
+      var lw = el('div', 'b-links');
+      sc.links.forEach(function (l) {
+        var a = el('a', 'b-link', l.label + ' ↗');
+        a.href = l.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        lw.appendChild(a);
+      });
+      b.appendChild(lw);
+    }
+
+    if (sc.phrase) {
+      var ph = el('div', 'b-phrase');
+      var phh = el('div', 'b-phrase-head');
+      phh.appendChild(el('span', 'b-phrase-label', '💬 ' + (sc.phraseTitle || '바로 쓰는 문구')));
+      var cp = el('button', 'btn btn-soft btn-sm', '📋 복사');
+      cp.type = 'button';
+      cp.addEventListener('click', function () { copyText(sc.phrase, '✓ 문구를 복사했습니다'); });
+      phh.appendChild(cp);
+      ph.appendChild(phh);
+      ph.appendChild(el('div', 'b-phrase-text', sc.phrase));
+      b.appendChild(ph);
+    }
+
+    if (sc.gen) {
+      var gb = el('a', 'btn btn-gold btn-sm b-gen', '📝 문구 생성기에서 바로 작성 →');
+      gb.href = '#generator';
+      gb.addEventListener('click', function () { switchGenTab(sc.gen); });
+      b.appendChild(gb);
+    }
+
+    row.appendChild(b);
+    return row;
+  }
+
+  function buildFallbackBubble() {
+    var row = el('div', 'msg-row bot');
+    row.appendChild(el('span', 'msg-av', '行'));
+    var b = el('div', 'bubble bot-bubble');
+    b.appendChild(el('div', 'b-title', '🤔 아직 준비되지 않은 질문이에요'));
+    b.appendChild(el('p', 'b-sum', "아래 버튼에서 주제를 골라 주세요. 또는 '사업자등록·부가세·종합소득세·원천세·지원금·월세 특약·보증금 승계·건강검진·상가 갱신·직원 채용' 같은 키워드로 다시 물어봐 주세요."));
+    b.appendChild(el('p', 'b-note', '고객 문자 템플릿과 지원사업 체크리스트는 문구 생성기 탭에서 바로 만들 수 있어요.'));
+    row.appendChild(b);
+    return row;
+  }
+
+  function buildGenGuideBubble(genId, title, desc) {
+    var row = el('div', 'msg-row bot');
+    row.appendChild(el('span', 'msg-av', '行'));
+    var b = el('div', 'bubble bot-bubble');
+    b.appendChild(el('div', 'b-title', '📝 문구 생성기로 안내해 드릴게요'));
+    b.appendChild(el('p', 'b-sum', desc));
+    var gb = el('a', 'btn btn-gold btn-sm b-gen', '📝 ' + title + ' 열기 →');
+    gb.href = '#generator';
+    gb.addEventListener('click', function () { switchGenTab(genId); });
+    b.appendChild(gb);
+    row.appendChild(b);
+    return row;
+  }
+
+  function addGreeting() {
+    var row = el('div', 'msg-row bot');
+    row.appendChild(el('span', 'msg-av', '行'));
+    var b = el('div', 'bubble bot-bubble');
+    b.appendChild(el('div', 'b-title', '👋 안녕하세요, 행정 비서 비즈데스크입니다'));
+    b.appendChild(el('p', 'b-sum', '아래 주제 버튼을 누르거나 궁금한 내용을 직접 입력해 주세요. 준비 서류·기한·공식 기관 링크와 바로 쓸 수 있는 문구를 말풍선으로 안내해 드려요.'));
+    b.appendChild(el('p', 'b-note', '법률·세무 자문이 아닌 실무 준비를 돕는 안내예요. 최종 신고·계약 전에는 공식 기관이나 전문가와 함께 확인해 주세요.'));
+    row.appendChild(b);
+    chatLog.appendChild(row);
+  }
+
+  function setQuickDisabled(v) {
+    $$('.quick-btn', chatQuick).forEach(function (b) { b.disabled = v; });
+  }
+
+  function botReply(buildNodes) {
+    if (chatBusy) return;
+    chatBusy = true;
+    setQuickDisabled(true);
+    var row = addTyping();
+    setTimeout(function () {
+      if (row && row.parentNode) row.parentNode.removeChild(row);
+      var nodes = buildNodes();
+      (nodes || []).forEach(function (n) { chatLog.appendChild(n); });
+      scrollChat();
+      chatBusy = false;
+      setQuickDisabled(false);
+    }, 520);
+  }
+
+  function findScenarioByText(text) {
+    var t = String(text || '').replace(/\s+/g, '').toLowerCase();
+    if (!t) return null;
+    var best = null, bestScore = 0;
+    SCENARIOS.forEach(function (sc) {
+      var score = 0;
+      (sc.keywords || []).forEach(function (k) {
+        if (t.indexOf(String(k).toLowerCase()) >= 0) score += k.length;
+      });
+      if (score > bestScore) { bestScore = score; best = sc; }
+    });
+    if (best) return best;
+    if (t.indexOf('문자') >= 0 || t.indexOf('템플릿') >= 0 || t.indexOf('예약') >= 0 || t.indexOf('감사') >= 0 || t.indexOf('문구') >= 0) return { genOnly: 'message' };
+    if (t.indexOf('체크리스트') >= 0) return { genOnly: 'checklist' };
+    return null;
+  }
+
+  function respondToText(text) {
+    var found = findScenarioByText(text);
+    if (found && found.genOnly) {
+      if (found.genOnly === 'message') {
+        botReply(function () { return [buildGenGuideBubble('message', '고객 안내 문자 템플릿', '예약 확인·리마인드·영업시간·감사 인사·이벤트·가격 변경까지 6가지 유형을 친근/정중 말투로 바로 만들 수 있어요.')]; });
+      } else {
+        botReply(function () { return [buildGenGuideBubble('checklist', '소상공인 지원사업 체크리스트', '사업자 유형·업종·신청 유형을 고르면 공통 서류와 유형별 추가 서류·확인사항이 자동으로 정리돼요.')]; });
+      }
+      return;
+    }
+    if (found) {
+      botReply(function () { return [buildScenarioBubble(found)]; });
+      return;
+    }
+    botReply(function () { return [buildFallbackBubble()]; });
+  }
+
+  function buildQuickButtons() {
+    chatQuick.innerHTML = '';
+    SCENARIOS.forEach(function (sc) {
+      var b = el('button', 'quick-btn', sc.icon + ' ' + sc.label);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        if (chatBusy) return;
+        addUserMsg(sc.label);
+        botReply(function () { return [buildScenarioBubble(sc)]; });
+      });
+      chatQuick.appendChild(b);
+    });
+  }
+
+  /* ================= Generator tabs ================= */
+  function switchGenTab(id) {
+    $$('.gen-tab').forEach(function (t) {
+      var on = t.getAttribute('data-gtab') === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.gen-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'gpanel-' + id); });
+  }
+
+  /* ================= 1) Lease special clauses ================= */
+  var leaseLast = '';
+
+  function leaseChk(name) {
+    var e = $('input[name="leaseOpt"][value="' + name + '"]');
+    return !!(e && e.checked);
+  }
+
+  function buildLeaseText() {
+    var addr = valOr('lAddr', '[목적물 주소]');
+    var landlord = valOr('lLandlord', '[임대인 성명]');
+    var tenant = valOr('lTenant', '[임차인 성명]');
+    var deposit = wonOr('lDeposit', '[보증금]');
+    var rent = wonOr('lRent', '[월차임]');
+    var maint = wonOr('lMaint', '[관리비]');
+    var start = valOr('lStart', '[계약 시작일]');
+    var end = valOr('lEnd', '[계약 종료일]');
+    var payDay = val('lPayDay');
+    var payStr = payDay ? ('매월 ' + payDay + '일') : '[지급일]';
+    var account = valOr('lAccount', '[입금 계좌]');
+
+    var clauses = [];
+    var n = 0;
+    function add(title, body) { n += 1; clauses.push('제' + n + '조 (' + title + ') ' + body); }
+
+    if (leaseChk('early')) {
+      var m = Math.max(0, Math.min(12, Math.round(toNum(val('lEarlyMonths') || '1'))));
+      add('중도 퇴실', '임차인은 계약기간 중도에 퇴실하고자 하는 경우 임대인에게 최소 1개월 전에 서면 또는 문자로 통보한다. 중도 퇴실로 인한 위약금은 잔여 기간 월차임의 ' + m + '개월분으로 하되, 임대인이 새 임차인을 구하여 계약이 승계된 경우에는 위약금을 면제한다.');
+    }
+    if (leaseChk('nosmoke')) {
+      add('금연', '임차인은 임대차 목적물의 실내 및 공용 부분에서 흡연(전자담배 포함)을 하지 않는다. 이를 위반한 경우 임차인은 원상복구 및 탈취·소독에 드는 비용을 부담한다.');
+    }
+    if (leaseChk('nopet')) {
+      add('반려동물 금지', '임차인은 임대인의 사전 서면 동의 없이 목적물에서 반려동물을 사육하지 않는다. 이를 위반한 경우 임차인은 원상복구 비용 등 임대인이 입은 손해를 배상한다.');
+    }
+    if (leaseChk('restore')) {
+      add('원상복구', '임차인은 계약 종료 시 목적물을 원상으로 복구하여 임대인에게 인도한다. 다만, 통상적인 사용에 따른 자연 마모는 원상복구의 범위에서 제외한다.');
+    }
+    if (leaseChk('repair')) {
+      add('수리 책임', '임대인은 주요 설비(보일러, 누수, 냉난방기 등)의 노후·하자에 대한 수리 의무를 부담하고, 임차인은 소모품 교체 및 임차인의 부주의로 인한 파손을 부담한다.');
+    }
+    if (leaseChk('movein')) {
+      add('전입신고·확정일자 협조', '임대인은 임차인의 전입신고 및 확정일자 부여에 필요한 임대차계약서·신분 확인 등 서류 제공에 협조한다.');
+    }
+    if (leaseChk('maintenance')) {
+      add('관리비', '관리비는 월 ' + maint + '으로 하며, 포함 항목은 [수도·공용전기·청소비 등 해당 항목]으로 한다. 위 항목 외의 추가 부과는 임대인과 임차인이 사전에 협의하여 정한다.');
+    }
+    if (leaseChk('refund')) {
+      var dDays = Math.max(0, Math.min(60, Math.round(toNum(val('lRefundDays') || '7'))));
+      add('보증금 반환', '임대인은 보증금(' + deposit + ')을 목적물 인도일로부터 ' + dDays + '일 이내에 임차인 명의 계좌(' + account + ')로 반환한다.');
+    }
+    if (leaseChk('renew')) {
+      var rate = Math.max(0, Math.min(20, toNum(val('lRenewRate') || '5')));
+      add('계약 갱신', '계약 갱신 시 임대료 및 보증금의 증감은 갱신 직전 임대료의 연 ' + rate + '%를 초과하지 않는 범위에서 임대인과 임차인이 상호 협의하여 정한다.');
+    }
+    if (leaseChk('nosublet')) {
+      add('전대·양도 금지', '임차인은 임대인의 서면 동의 없이 목적물을 전대하거나 임차권을 양도하지 않는다.');
+    }
+    if (leaseChk('purpose')) {
+      var purpose = valOr('lPurpose', '[업종]');
+      add('사업장 용도', '목적물의 사용 용도는 [' + purpose + ']로 하며, 임차인이 용도를 변경하고자 하는 경우 임대인의 사전 서면 동의를 받는다.');
+    }
+    var etc = val('lEtc');
+    if (etc) {
+      add('기타 특약', etc.replace(/\s*\n+\s*/g, ' / '));
+    }
+
+    if (clauses.length === 0) return null;
+
+    var lines = [];
+    lines.push('[임대차계약서 특약사항]');
+    lines.push('');
+    lines.push('임대인: ' + landlord);
+    lines.push('임차인: ' + tenant);
+    lines.push('목적물: ' + addr);
+    lines.push('보증금: ' + deposit + ' / 월차임: ' + rent + ' / 관리비: ' + maint);
+    lines.push('계약기간: ' + start + ' ~ ' + end + ' (월차임 지급일: ' + payStr + ')');
+    lines.push('월차임 입금 계좌: ' + account);
+    lines.push('');
+    lines.push('임대인과 임차인은 위 임대차계약에 관하여 아래와 같이 특약한다.');
+    lines.push('');
+    clauses.forEach(function (c) { lines.push(c); lines.push(''); });
+    lines.push(koDate(new Date()));
+    lines.push('');
+    lines.push('임대인: ' + landlord + ' (서명 또는 인)');
+    lines.push('임차인: ' + tenant + ' (서명 또는 인)');
+    lines.push('');
+    lines.push('※ 본 문구는 일반적인 예시이며 법률 자문이 아닙니다. 실제 계약 전 전문가 및 공인중개사와 함께 확인하세요.');
+    return { text: lines.join('\n'), count: n };
+  }
+
+  function onLeaseGen() {
+    var res = buildLeaseText();
+    if (!res) { toast('체크할 특약 항목을 하나 이상 골라 주세요'); return; }
+    leaseLast = res.text;
+    $('#leaseOut').textContent = res.text;
+    $('#leaseEmpty').hidden = true;
+    $('#leaseOutWrap').hidden = false;
+    $('#leaseCount').textContent = '특약 ' + res.count + '개 조항';
+    toast('✓ 특약사항 문구를 만들었어요');
+  }
+
+  function updateLeaseSelCount() {
+    var n = $$('input[name="leaseOpt"]:checked').length;
+    var c = $('#leaseSelCount');
+    if (c) c.textContent = n + '개 선택';
+  }
+
+  /* ================= 2) Deposit transfer & settlement ================= */
+  var depLastDoc = '', depLastSms = '';
+
+  function depCalc() {
+    var oldRaw = val('dOldDep');
+    var assumeRaw = val('dAssume');
+    var oldV = toNum(oldRaw);
+    var assume = assumeRaw === '' ? oldV : toNum(assumeRaw);
+    var rent = toNum(val('dUnpaidRent'));
+    var util = toNum(val('dUnpaidUtil'));
+    var repair = toNum(val('dRepair'));
+    var deduct = rent + util + repair;
+    var diff = oldV - assume;
+    var final = diff - deduct;
+    var hasAny = (oldRaw !== '' || assumeRaw !== '' || deduct > 0);
+    return { oldRaw: oldRaw, assumeRaw: assumeRaw, oldV: oldV, assume: assume, rent: rent, util: util, repair: repair, deduct: deduct, diff: diff, final: final, hasAny: hasAny };
+  }
+
+  function updateDepCalc() {
+    var c = depCalc();
+    if (!c.hasAny) {
+      $('#cOld').textContent = '0원';
+      $('#cAssume').textContent = '0원';
+      $('#cDiff').textContent = '0원';
+      $('#cDeduct').textContent = '0원';
+      $('#cFinal').textContent = '0원';
+      $('#cFinal').classList.remove('neg');
+      $('#cNote').textContent = '금액을 입력하면 승계 차액과 최종 정산액이 자동으로 계산돼요.';
+      return;
+    }
+    $('#cOld').textContent = won(c.oldV);
+    $('#cAssume').textContent = won(c.assume) + (c.assumeRaw === '' ? ' (기존과 동일)' : '');
+    $('#cDiff').textContent = signedWon(c.diff);
+    $('#cDeduct').textContent = won(c.deduct);
+    $('#cFinal').textContent = signedWon(c.final);
+    $('#cFinal').classList.toggle('neg', c.final < 0);
+    var note;
+    if (c.diff < 0) {
+      note = '승계 보증금이 기존 보증금보다 ' + won(-c.diff) + ' 많아요. 차액은 신규 임차인이 임대인에게 추가로 예치하는 금액으로 확인해 주세요.';
+    } else if (c.final < 0) {
+      note = '정산 차감액이 차액보다 ' + won(-c.final) + ' 많아요. 차감 초과분 ' + won(-c.final) + '은(는) 기존 임차인이 추가로 지급·정산해야 해요.';
+    } else {
+      note = '기존 임차인에게 최종 ' + won(c.final) + '을(를) 반환·지급하면 됩니다.' + (c.deduct > 0 ? ' (차액 ' + won(c.diff) + ' 중 정산 차감 ' + won(c.deduct) + ' 반영)' : '');
+    }
+    $('#cNote').textContent = note;
+  }
+
+  function buildDepositTexts() {
+    var c = depCalc();
+    var addr = valOr('dAddr', '[목적물 주소]');
+    var landlord = valOr('dLandlord', '[임대인 성명]');
+    var oldT = valOr('dOld', '[기존 임차인 성명]');
+    var newT = valOr('dNew', '[신규 임차인 성명]');
+    var dateRaw = val('dDate');
+    var dateStr = dateRaw ? (function () { var d = parseYmd(dateRaw); return d ? koDate(d) : dateRaw; })() : '[지급·반환 예정일]';
+    var account = valOr('dAccount', '[반환·입금 계좌]');
+    var memo = valOr('dMemo', '없음');
+
+    var oldStr = c.oldRaw !== '' ? won(c.oldV) : '[기존 보증금]';
+    var assumeStr = (c.oldRaw !== '' || c.assumeRaw !== '') ? won(c.assume) : '[승계 보증금]';
+    var diffStr = c.hasAny ? signedWon(c.diff) : '[승계 후 차액]';
+    var deductStr = c.hasAny ? won(c.deduct) : '[정산 차감 합계]';
+    var rentStr = c.hasAny ? won(c.rent) : '[미납 임대료·관리비]';
+    var utilStr = c.hasAny ? won(c.util) : '[미납 공과금]';
+    var repairStr = c.hasAny ? won(c.repair) : '[수리·원상복구 차감]';
+    var finalStr = c.hasAny ? signedWon(c.final) : '[최종 정산액]';
+    var finalNote = (c.hasAny && c.final < 0) ? ' (차감 초과분 ' + won(-c.final) + '은 기존 임차인이 추가 지급)' : '';
+    var diffNote = (c.hasAny && c.diff < 0) ? ' (신규 임차인 추가 예치 ' + won(-c.diff) + ')' : '';
+
+    var doc = [];
+    doc.push('[보증금 승계·정산 확인서]');
+    doc.push('');
+    doc.push('아래 당사자들은 목적물 ' + addr + '의 임대차 보증금 승계 및 정산에 관하여 다음과 같이 확인한다.');
+    doc.push('');
+    doc.push('1. 당사자');
+    doc.push('   · 임대인: ' + landlord);
+    doc.push('   · 기존 임차인: ' + oldT);
+    doc.push('   · 신규 임차인: ' + newT);
+    doc.push('');
+    doc.push('2. 보증금 승계·정산 내역');
+    doc.push('   · 기존 보증금: ' + oldStr);
+    doc.push('   · 신규 임차인 승계 보증금: ' + assumeStr);
+    doc.push('   · 승계 후 차액 (기존 보증금 − 승계 보증금): ' + diffStr + diffNote);
+    doc.push('   · 정산 차감 합계: ' + deductStr);
+    doc.push('       - 미납 임대료·관리비: ' + rentStr);
+    doc.push('       - 미납 공과금: ' + utilStr);
+    doc.push('       - 수리·원상복구 차감: ' + repairStr);
+    doc.push('   · 기존 임차인 최종 정산액 (차액 − 차감): ' + finalStr + finalNote);
+    doc.push('');
+    doc.push('3. 지급·반환 방법');
+    doc.push('   · 지급(반환) 예정일: ' + dateStr);
+    doc.push('   · 입금(반환) 계좌: ' + account);
+    doc.push('   · 비고: ' + memo);
+    doc.push('');
+    doc.push('위와 같이 보증금 승계 및 정산 내역을 확인하며, 임대인·기존 임차인·신규 임차인은 본 확인서를 각 1부씩 보관한다.');
+    doc.push('');
+    doc.push(koDate(new Date()));
+    doc.push('');
+    doc.push('임대인: ' + landlord + ' (서명 또는 인)');
+    doc.push('기존 임차인: ' + oldT + ' (서명 또는 인)');
+    doc.push('신규 임차인: ' + newT + ' (서명 또는 인)');
+    doc.push('');
+    doc.push('※ 본 확인서는 예시 문구이며 법률 자문이 아닙니다. 실제 정산·계약 전 전문가와 확인하세요.');
+
+    var sms = [];
+    sms.push('[보증금 승계·정산 확인 문자]');
+    sms.push('안녕하세요. ' + addr + ' 보증금 승계·정산 관련 확인 문자드립니다.');
+    sms.push('· 기존 보증금: ' + oldStr);
+    sms.push('· 승계 보증금: ' + assumeStr);
+    sms.push('· 승계 후 차액: ' + diffStr + diffNote);
+    sms.push('· 정산 차감: ' + deductStr + ' (미납 임대료·관리비 ' + rentStr + ' / 공과금 ' + utilStr + ' / 수리·원상복구 ' + repairStr + ')');
+    sms.push('· 최종 정산액: ' + finalStr + finalNote);
+    sms.push('반환·지급 예정일은 ' + dateStr + ', 계좌는 ' + account + '입니다. 이상 없으시면 회신 부탁드립니다. 감사합니다.');
+
+    return { doc: doc.join('\n'), sms: sms.join('\n') };
+  }
+
+  function onDepGen() {
+    var res = buildDepositTexts();
+    depLastDoc = res.doc;
+    depLastSms = res.sms;
+    $('#depDocOut').textContent = res.doc;
+    $('#depSmsOut').textContent = res.sms;
+    $('#depEmpty').hidden = true;
+    $('#depOutWrap').hidden = false;
+    var c = depCalc();
+    $('#depCount').textContent = c.hasAny ? ('최종 ' + signedWon(c.final)) : '생성됨';
+    toast('✓ 확인서와 문자 문구를 만들었어요');
+  }
+
+  /* ================= 3) Support checklist ================= */
+  var clLast = '';
+
+  var CL_TYPE_LABELS = {
+    policy: '정책자금(융자)',
+    grant: '보조금·바우처',
+    consulting: '컨설팅',
+    marketing: '판로·마케팅',
+    facility: '시설개선',
+    hire: '고용·인건비',
+    local: '지자체 보조금'
+  };
+
+  var CL_TYPE_DOCS = {
+    policy: ['납세증명서 (홈택스·정부24 발급)', '재무제표 또는 부가세 과세표준증명', '신용정보 조회 동의서', '사업계획서 (자금 용도·상환 계획)'],
+    grant: ['사업 신청서 (공고 양식)', '견적서 (2곳 이상 권장)', '사업자등록증명원', '고용·매출 현황 자료'],
+    consulting: ['컨설팅 신청서', '진단이 필요한 문제·목표 정리 메모', '최근 매출·운영 자료'],
+    marketing: ['온라인 판매 현황 (스토어·SNS)', '상품 소개 자료·사진', '가격표·메뉴판'],
+    facility: ['시설 사진 (전·후 촬영용)', '공사 견적서', '사업장 소유·임차 증빙 (임차 시 임대인 동의서)'],
+    hire: ['근로계약서', '4대보험 가입자 명부', '급여대장'],
+    local: ['지자체 공고문 확인 메모', '사업장 소재지·대표자 거주 확인 자료', '지방세 납세증명서']
+  };
+
+  function buildChecklistText() {
+    var bizEl = document.querySelector('input[name="clBiz"]:checked');
+    var biz = bizEl ? bizEl.value : '소상공인';
+    var indSel = $('#clIndustry');
+    var ind = indSel.value;
+    var indLabel = indSel.options[indSel.selectedIndex].text;
+    var placeSel = $('#clPlace');
+    var place = placeSel.value;
+    var placeLabel = placeSel.options[placeSel.selectedIndex].text;
+    var types = $$('input[name="clType"]:checked').map(function (c) { return c.value; });
+
+    var common = [];
+    common.push(biz === '예비창업자' ? '사업자등록증 사본 (이미 등록한 경우)' : '사업자등록증 사본');
+    common.push('대표자 신분증');
+    common.push('사업용 통장(계좌) 사본');
+    common.push('최근 매출 증빙 (부가세 신고서 또는 매출액 증명)');
+    if (place === 'rent') common.push('사업장 임대차계약서 사본');
+    else if (place === 'own') common.push('사업장 등기사항전부증명서 또는 소유 증빙');
+    else common.push('사업장 주소 확인 자료 (통신판매업 신고증 등)');
+    if (ind === 'cafe') common.push('식품위생법상 영업신고증 (또는 영업등록증)');
+    if (ind === 'beauty') common.push('미용업 신고증 (해당 시)');
+    if (ind === 'online') common.push('통신판매업 신고증 (해당 시)');
+    if (ind === 'making') common.push('공장등록증 또는 제조업 확인 자료 (해당 시)');
+
+    var checks = [];
+    checks.push('공고문의 신청 자격(업종·매출 규모·휴업 여부) 확인');
+    checks.push('중복 지원 제한 여부 확인');
+    checks.push('접수 마감일과 제출 방법(온라인·방문) 확인');
+    checks.push('사업비 자부담 비율과 선정 후 정산·증빙 요건 확인');
+    checks.push('사업자등록·휴폐업 상태 확인 (정부24)');
+    if (biz === '예비창업자') checks.push('예비창업자 신청 가능 공고인지 확인 (사업자등록 전)');
+    if (types.indexOf('grant') >= 0) checks.push('보조금 사업은 사업 완료 후 정산 서류 제출 일정 확인');
+    if (types.indexOf('local') >= 0) checks.push('거주지·사업장 소재지 지자체 공고문 확인');
+
+    var lines = [];
+    lines.push('[소상공인 지원사업 신청 준비 체크리스트]');
+    lines.push('');
+    lines.push('· 사업자 유형: ' + biz);
+    lines.push('· 업종: ' + indLabel + ' / 사업장 형태: ' + placeLabel);
+    lines.push('· 신청 유형: ' + (types.length ? types.map(function (t) { return CL_TYPE_LABELS[t]; }).join(', ') : '[신청 유형을 선택하세요]'));
+    if (!types.length) lines.push('※ 신청 유형을 선택하면 유형별 추가 서류가 자동으로 붙어요.');
+    lines.push('');
+    lines.push('■ 공통 준비 서류');
+    common.forEach(function (d) { lines.push('□ ' + d); });
+    types.forEach(function (t) {
+      lines.push('');
+      lines.push('■ ' + CL_TYPE_LABELS[t] + ' 추가 서류');
+      (CL_TYPE_DOCS[t] || []).forEach(function (d) { lines.push('□ ' + d); });
+    });
+    lines.push('');
+    lines.push('■ 신청 전 꼭 확인할 것');
+    checks.forEach(function (c) { lines.push('□ ' + c); });
+    lines.push('');
+    lines.push('■ 공식 확인처');
+    lines.push('· 소상공인24 — https://www.sbiz24.kr');
+    lines.push('· 소상공인 지원포털 — https://voucher.sbiz24.kr');
+    lines.push('· 정부24 — https://www.gov.kr');
+    lines.push('· 소상공인시장진흥공단 — https://www.semas.or.kr');
+    lines.push('· 중소벤처기업부 — https://www.mss.go.kr');
+    lines.push('');
+    lines.push('※ 공고마다 자격·서류·마감일이 다르므로 반드시 해당 공고문 원문을 확인하세요.');
+
+    var total = 0;
+    common.forEach(function () { total += 1; });
+    types.forEach(function (t) { total += (CL_TYPE_DOCS[t] || []).length; });
+    total += checks.length;
+    return { text: lines.join('\n'), count: total };
+  }
+
+  function onClGen() {
+    var res = buildChecklistText();
+    clLast = res.text;
+    $('#clOut').textContent = res.text;
+    $('#clEmpty').hidden = true;
+    $('#clOutWrap').hidden = false;
+    $('#clCount').textContent = '항목 ' + res.count + '개';
+    toast('✓ 체크리스트를 만들었어요');
+  }
+
+  /* ================= 4) Customer message templates ================= */
+  var MSG_TEMPLATES = {
+    confirm: {
+      friend: '안녕하세요, {name}! {shop}입니다 😊\n{when} 예약이 정상 접수되었어요.\n· 장소: {place}\n· 문의: {contact}\n찾아오실 때 편하게 연락 주세요. 기다리고 있을게요!',
+      formal: '안녕하세요, {name}. {shop}입니다.\n{when} 예약이 정상 접수되었음을 안내드립니다.\n· 장소: {place}\n· 문의: {contact}\n예약 시간에 맞추어 방문해 주시기 바랍니다. 감사합니다.'
+    },
+    remind: {
+      friend: '안녕하세요, {name}! 내일 {when}에 {shop}에서 뵙기로 한 약속, 잊지 않으셨죠? 😊\n· 장소: {place}\n· 문의: {contact}\n일정 변경이 필요하시면 미리 말씀해 주세요!',
+      formal: '{name}, 안녕하세요. {shop}입니다.\n내일 {when} 예약 안내드립니다.\n· 장소: {place}\n· 문의: {contact}\n부득이하게 방문이 어려우시면 미리 연락 부탁드립니다. 감사합니다.'
+    },
+    hours: {
+      friend: '안녕하세요, {shop}입니다.\n{extra}\n방문 전 {contact}로 편하게 확인해 주세요!',
+      formal: '안녕하세요, {shop}입니다.\n운영 일정을 안내드립니다.\n{extra}\n방문 전 {contact}로 확인 부탁드립니다. 감사합니다.'
+    },
+    thanks: {
+      friend: '{name}, {shop}입니다 😊\n찾아주셔서 정말 감사했어요!\n{extra}\n다음에 또 편하게 들러 주세요.',
+      formal: '{name}, 안녕하세요. {shop}입니다.\n방문해 주셔서 진심으로 감사드립니다.\n{extra}\n다시 뵙기를 기대하겠습니다.'
+    },
+    event: {
+      friend: '안녕하세요, {name}! {shop}입니다.\n{extra}\n이용하실 때 이 문자를 보여 주세요. 문의: {contact}',
+      formal: '{name}, 안녕하세요. {shop}입니다.\n{extra}\n기간 내 방문 시 본 문자를 제시해 주시면 적용됩니다. 문의: {contact}\n감사합니다.'
+    },
+    price: {
+      friend: '안녕하세요, {name}. {shop}입니다.\n{extra}\n변동 사항 양해 부탁드려요. 문의: {contact}',
+      formal: '{name}, 안녕하세요. {shop}입니다.\n가격·메뉴 변경 사항을 안내드립니다.\n{extra}\n운영에 참고 부탁드립니다. 문의: {contact}. 감사합니다.'
+    }
+  };
+  var msgLast = '';
+
+  function buildMessageText() {
+    var typeR = document.querySelector('input[name="msgType"]:checked');
+    var toneR = document.querySelector('input[name="msgTone"]:checked');
+    var type = typeR ? typeR.value : 'confirm';
+    var tone = toneR ? toneR.value : 'friend';
+    var tpl = (MSG_TEMPLATES[type] && MSG_TEMPLATES[type][tone]) ? MSG_TEMPLATES[type][tone] : MSG_TEMPLATES.confirm.friend;
+    var v = {
+      shop: valOr('msgShop', '[상호]'),
+      name: valOr('msgName', '[고객 호칭]'),
+      when: valOr('msgWhen', '[날짜·시간]'),
+      place: valOr('msgPlace', '[장소]'),
+      contact: valOr('msgContact', '[문의 번호]'),
+      extra: valOr('msgExtra', '[안내 내용]')
+    };
+    return tpl
+      .replace(/\{shop\}/g, v.shop)
+      .replace(/\{name\}/g, v.name)
+      .replace(/\{when\}/g, v.when)
+      .replace(/\{place\}/g, v.place)
+      .replace(/\{contact\}/g, v.contact)
+      .replace(/\{extra\}/g, v.extra);
+  }
+
+  function onMsgGen(silent) {
+    var text = buildMessageText();
+    msgLast = text;
+    $('#msgOut').textContent = text;
+    $('#msgEmpty').hidden = true;
+    $('#msgOutWrap').hidden = false;
+    var len = text.length;
+    $('#msgLen').textContent = len + '자' + (len > 90 ? ' · LMS 전환 가능' : ' · SMS 길이');
+    var hint = $('#msgHint');
+    if (hint) hint.hidden = text.indexOf('[') < 0;
+    if (!silent) toast('✓ 고객 문자를 만들었어요');
+  }
+
+  /* ================= Calendar ================= */
+  var CAL_EVENTS = [
+    { id: 'vat-jan', type: '세무', title: '1월 부가가치세 신고·납부', month: 1, day: 25, period: '1월 1일 ~ 25일', desc: '일반과세자 2기 확정신고 · 간이과세자 연간 신고', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'yearsettle', type: '세무', title: '연말정산 간소화 서비스 오픈', month: 1, day: 15, period: '1월 15일 ~', desc: '근로자 연말정산 자료 조회 시작 — 직원이 있으면 안내해 주세요', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'workplace', type: '세무', title: '사업장 현황 신고', month: 2, day: 10, period: '2월 10일까지', desc: '해당 사업자 대상 — 직전 연도 수입금액 등 신고', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'payroll', type: '세무', title: '근로소득·사업소득 지급명세서 제출', month: 3, day: 10, period: '3월 10일까지', desc: '직원·거래처에 지급한 내역 명세서 제출', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'vat-apr', type: '세무', title: '부가가치세 예정고지 납부 (1기)', month: 4, day: 25, period: '4월 25일까지', desc: '예정고지 대상 사업자 — 고지서 확인 후 납부', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'income-may', type: '세무', title: '종합소득세·지방소득세 확정신고', month: 5, day: 31, period: '5월 1일 ~ 31일', desc: '전년도 소득 확정신고·납부 (성실신고확인 대상자는 6월 30일까지)', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'income-sincere', type: '세무', title: '성실신고확인대상자 종합소득세 신고', month: 6, day: 30, period: '6월 30일까지', desc: '성실신고확인서 제출 대상 사업자', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'vat-jul', type: '세무', title: '7월 부가가치세 신고·납부', month: 7, day: 25, period: '7월 1일 ~ 25일', desc: '일반과세자 1기 확정신고 · 반기납부 승인자는 원천세도 함께', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'vat-oct', type: '세무', title: '부가가치세 예정고지 납부 (2기)', month: 10, day: 25, period: '10월 25일까지', desc: '예정고지 대상 사업자 — 고지서 확인 후 납부', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'income-mid', type: '세무', title: '종합소득세 중간예납 납부', month: 11, day: 30, period: '11월 30일까지', desc: '중간예납 고지 대상 사업자', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'support-year', type: '지원금', title: '연말 지원금·보조금 마감 점검', month: 12, day: 15, period: '12월 중 점검', desc: '소상공인24·지자체 공고 중 연말 마감 사업 확인 — 공고별 기한이 달라요', links: [{ label: '소상공인24', url: 'https://www.sbiz24.kr' }, { label: '소상공인 지원포털', url: 'https://voucher.sbiz24.kr' }] },
+    { id: 'yearend-tax', type: '세무', title: '연말정산·공제 증빙 준비 점검', month: 12, day: 20, period: '12월 중 점검', desc: '의료비·교육비·기부금·노란우산 등 공제 증빙 정리', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] },
+    { id: 'license', type: '행정', title: '영업신고·인허가 유효기간 점검', month: 12, day: 31, period: '12월 중 점검', desc: '영업신고·허가증의 유효기간과 시설 기준을 정부24·관할 주민센터에서 확인', links: [{ label: '정부24', url: 'https://www.gov.kr' }] },
+    { id: 'health', type: '건강', title: '일반건강검진 대상 확인·수검', month: 12, day: 31, period: '해당 연도 12월 31일까지', desc: '출생연도 끝자리 기준 짝수년·홀수년 번갈아 실시 — 2026년은 짝수년(예: 1970년) 출생자 대상', links: [{ label: '국민건강보험공단', url: 'https://www.nhis.or.kr' }] },
+    { id: 'withholding', type: '세무', title: '원천세 신고·납부 (매월)', recur: 'month', day: 10, period: '매월 10일까지', desc: '직전 달 원천징수분 신고·납부 · 마감일이 휴일이면 다음 영업일', links: [{ label: '국세청 홈택스', url: 'https://www.hometax.go.kr' }] }
+  ];
+
+  var TYPE_CLASS = { '세무': 'tax', '지원금': 'support', '건강': 'health', '행정': 'admin', '기타': 'etc' };
+  var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var calFilter = '전체';
+
+  function nextOccurrence(ev) {
+    var t = todayMid();
+    if (ev.recur === 'month') {
+      var cm = new Date(t.getFullYear(), t.getMonth(), ev.day);
+      if (cm < t) cm = new Date(t.getFullYear(), t.getMonth() + 1, ev.day);
+      return cm;
+    }
+    var cy = new Date(t.getFullYear(), ev.month - 1, ev.day);
+    if (cy < t) cy = new Date(t.getFullYear() + 1, ev.month - 1, ev.day);
+    return cy;
+  }
+
+  function collectCalItems() {
+    var t = todayMid();
+    var items = [];
+    CAL_EVENTS.forEach(function (ev) {
+      var d = nextOccurrence(ev);
+      items.push({
+        key: ev.id + '@' + ymd(d), id: ev.id, custom: false, type: ev.type,
+        title: ev.title, desc: ev.desc, period: ev.period, links: ev.links,
+        date: d, diff: diffDays(d, t), recur: ev.recur || 'year', day: ev.day, month: ev.month
+      });
+    });
+    state.custom.forEach(function (c) {
+      var d = parseYmd(c.date);
+      if (!d) return;
+      items.push({
+        key: 'custom:' + c.id, id: c.id, custom: true, type: c.type || '기타',
+        title: c.title, memo: c.memo || '', period: koShortDate(d) + ' (' + WEEK_KO[d.getDay()] + ')',
+        date: d, diff: diffDays(d, t)
+      });
+    });
+    return items;
+  }
+
+  function ddLabel(diff) {
+    if (diff === 0) return 'D-DAY';
+    if (diff > 0) return 'D-' + diff;
+    return 'D+' + (-diff);
+  }
+  function ddClass(diff) {
+    if (diff < 0) return 'over';
+    if (diff === 0) return 'today';
+    if (diff <= 7) return 'soon';
+    if (diff <= 30) return 'mid';
+    return 'far';
+  }
+
+  function buildCalItem(it) {
+    var done = !!state.done[it.key];
+    var wrap = el('article', 'cal-item' + (it.custom ? ' custom' : '') + (done ? ' done' : ''));
+
+    var db = el('div', 'date-block' + (it.diff < 0 ? ' past' : ''));
+    if (it.custom) {
+      db.appendChild(el('span', 'db-m', '내 일정'));
+      db.appendChild(el('span', 'db-d', String(it.date.getDate())));
+      db.appendChild(el('span', 'db-s', (it.date.getMonth() + 1) + '월 ' + WEEK_KO[it.date.getDay()]));
+    } else if (it.recur === 'month') {
+      db.appendChild(el('span', 'db-m', '매월'));
+      db.appendChild(el('span', 'db-d', String(it.day)));
+      db.appendChild(el('span', 'db-s', '일'));
+    } else {
+      db.appendChild(el('span', 'db-m', (it.date.getMonth() + 1) + '월'));
+      db.appendChild(el('span', 'db-d', String(it.date.getDate())));
+      db.appendChild(el('span', 'db-s', WEEK_KO[it.date.getDay()] + '요일'));
+    }
+
+    var main = el('div', 'cal-main');
+    var top = el('div', 'cal-toprow');
+    top.appendChild(el('h4', 'cal-title', it.title));
+    top.appendChild(el('span', 'type-chip t-' + (TYPE_CLASS[it.type] || 'etc'), it.type));
+    if (it.recur === 'month') top.appendChild(el('span', 'type-chip t-rep', '매월 반복'));
+    if (it.custom) top.appendChild(el('span', 'type-chip t-rep', '직접 추가'));
+    main.appendChild(top);
+
+    if (it.desc) main.appendChild(el('p', 'cal-desc', it.desc));
+    if (it.memo) main.appendChild(el('p', 'cal-memo', '📝 메모 · ' + it.memo));
+
+    var meta = el('div', 'cal-meta');
+    meta.appendChild(el('span', 'meta-chip', '📌 ' + (it.period || koShortDate(it.date))));
+    if (it.links) {
+      it.links.forEach(function (l) {
+        var a = el('a', 'meta-link', l.label + ' ↗');
+        a.href = l.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        meta.appendChild(a);
+      });
+    }
+    main.appendChild(meta);
+
+    var side = el('div', 'cal-side');
+    side.appendChild(el('span', 'dd ' + ddClass(it.diff), ddLabel(it.diff)));
+    var btn = el('button', 'done-btn', done ? '✓' : '○');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', (done ? '완료 해제: ' : '완료 표시: ') + it.title);
+    btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    btn.title = done ? '완료 해제' : '완료 표시';
+    btn.addEventListener('click', function () {
+      var curDone = !!state.done[it.key];
+      if (curDone) delete state.done[it.key]; else state.done[it.key] = true;
+      saveState();
+      renderCalendar();
+      toast(curDone ? '완료를 해제했어요' : '✓ 완료로 표시했어요');
+    });
+    side.appendChild(btn);
+
+    if (it.custom) {
+      var del = el('button', 'del-btn', '삭제');
+      del.type = 'button';
+      del.setAttribute('aria-label', '삭제: ' + it.title);
+      del.addEventListener('click', function () {
+        state.custom = state.custom.filter(function (c) { return c.id !== it.id; });
+        delete state.done['custom:' + it.id];
+        saveState();
+        renderCalendar();
+        toast('내 일정에서 삭제했어요');
+      });
+      side.appendChild(del);
+    }
+
+    wrap.appendChild(db);
+    wrap.appendChild(main);
+    wrap.appendChild(side);
+    return wrap;
+  }
+
+  function renderCalendar() {
+    var t = todayMid();
+    var todayEl = $('#todayTxt');
+    if (todayEl) todayEl.textContent = koShortDate(t) + ' (' + WEEK_KO[t.getDay()] + ')';
+
+    var items = collectCalItems();
+    items.sort(function (a, b) {
+      if (a.diff !== b.diff) return a.diff - b.diff;
+      if (a.custom !== b.custom) return a.custom ? -1 : 1;
+      return 0;
+    });
+
+    // stats: nearest undone upcoming
+    var next = null;
+    for (var i = 0; i < items.length; i++) {
+      if (state.done[items[i].key]) continue;
+      if (items[i].diff >= 0) { next = items[i]; break; }
+    }
+    if (!next) {
+      for (var j = 0; j < items.length; j++) { if (!state.done[items[j].key]) { next = items[j]; break; } }
+    }
+    if (next) {
+      $('#statNext').textContent = next.title;
+      $('#statNextSub').textContent = koShortDate(next.date) + ' · ' + ddLabel(next.diff) + (next.diff === 0 ? ' 오늘이 마감일이에요!' : ' 남았어요 (완료 전 기준)');
+    } else {
+      $('#statNext').textContent = '등록된 일정이 없어요';
+      $('#statNextSub').textContent = '아래에서 나만의 할 일을 추가해 보세요';
+    }
+
+    var customAll = state.custom.length;
+    var customDone = state.custom.filter(function (c) { return !!state.done['custom:' + c.id]; }).length;
+    $('#statCustom').textContent = customAll + '개';
+    $('#statCustomSub').textContent = customAll ? ('미완료 ' + (customAll - customDone) + '개 · 완료 ' + customDone + '개') : '직접 추가한 일정';
+
+    var filtered = items.filter(function (it) {
+      if (calFilter === '전체') return true;
+      if (calFilter === '내 일정') return it.custom;
+      return it.type === calFilter;
+    });
+
+    var list = $('#calList');
+    list.innerHTML = '';
+    if (!filtered.length) {
+      var empty = el('div', 'cal-empty', calFilter === '내 일정' ? '아직 추가한 내 일정이 없어요. 아래 「나만의 할 일 추가」에서 첫 일정을 등록해 보세요.' : '이 구분에 표시할 일정이 없어요. 다른 필터를 눌러 보세요.');
+      list.appendChild(empty);
+      return;
+    }
+    filtered.forEach(function (it) { list.appendChild(buildCalItem(it)); });
+  }
+
+  function csvCell(s) {
+    s = String(s == null ? '' : s);
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function exportCalCsv() {
+    var items = collectCalItems().sort(function (a, b) { return a.date - b.date; });
+    var rows = [['구분', '날짜', 'D-Day', '제목', '설명/메모', '완료'].map(csvCell).join(',')];
+    items.forEach(function (it) {
+      var note = (it.desc || '') + (it.memo ? ' / 메모: ' + it.memo : '');
+      rows.push([
+        it.custom ? '내 일정' : it.type,
+        ymd(it.date),
+        ddLabel(it.diff),
+        it.title,
+        note,
+        state.done[it.key] ? '완료' : '미완료'
+      ].map(csvCell).join(','));
+    });
+    var name = 'ai-bizdesk-calendar-' + ymd(new Date()).replace(/-/g, '') + '.csv';
+    if (downloadFile(name, '\uFEFF' + rows.join('\r\n'), 'text/csv')) toast('✓ CSV 파일을 내려받았어요');
+  }
+
+  function exportCalTxt() {
+    var t = todayMid();
+    var items = collectCalItems().sort(function (a, b) { return a.date - b.date; });
+    var lines = [];
+    lines.push('[AI 행정데스크 세무·행정 캘린더]');
+    lines.push('기준일: ' + koDate(t) + ' (' + WEEK_KO[t.getDay()] + '요일)');
+    lines.push('총 ' + items.length + '개 일정 (완료 ' + items.filter(function (x) { return state.done[x.key]; }).length + '개)');
+    lines.push('');
+    items.forEach(function (it) {
+      var head = '[' + ddLabel(it.diff) + '] ' + ymd(it.date) + ' · ' + (it.custom ? '내 일정' : it.type) + ' · ' + it.title + (state.done[it.key] ? ' [완료]' : ' [미완료]');
+      lines.push(head);
+      if (it.desc) lines.push('    ' + it.desc);
+      if (it.memo) lines.push('    메모: ' + it.memo);
+      if (it.period) lines.push('    기간: ' + it.period);
+      if (it.links) it.links.forEach(function (l) { lines.push('    링크: ' + l.label + ' ' + l.url); });
+      lines.push('');
+    });
+    lines.push('※ 법률·세무 자문이 아닌 실무 준비·문구 생성·공식 기관 안내 도구입니다. 최종 신고·계약 전 반드시 공식 기관 및 전문가와 확인하세요.');
+    var name = 'ai-bizdesk-calendar-' + ymd(new Date()).replace(/-/g, '') + '.txt';
+    if (downloadFile(name, lines.join('\n'))) toast('✓ TXT 파일을 내려받았어요');
+  }
+
+  /* ================= PWA install ================= */
+  var deferredInstall = null;
+  var swReady = false;
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return !!(navigator && navigator.standalone);
+  }
+
+  function openInstallModal() {
+    var m = $('#installModal');
+    if (!m) return;
+    var note = $('#installStandaloneNote');
+    if (note) note.hidden = !isStandalone();
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeInstallModal() {
+    var m = $('#installModal');
+    if (m) m.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function onInstallClick() {
+    if (deferredInstall) {
+      var ev = deferredInstall;
+      deferredInstall = null;
+      try {
+        ev['prompt']();
+        if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+          ev.userChoice.then(function (choice) {
+            if (!choice || choice.outcome !== 'accepted') openInstallModal();
+          })['catch'](function () { openInstallModal(); });
+        }
+      } catch (e) { openInstallModal(); }
+    } else {
+      openInstallModal();
+    }
+  }
+
+  function updateNetChip() {
+    var chip = $('#netChip');
+    var txt = $('#netChipText');
+    if (!chip || !txt) return;
+    chip.classList.remove('off');
+    if (typeof navigator.onLine === 'boolean' && !navigator.onLine) {
+      chip.classList.add('off');
+      txt.textContent = '오프라인 모드 · 저장본 사용 중';
+    } else if (swReady) {
+      txt.textContent = '오프라인 준비 완료 ✓';
+    } else {
+      chip.classList.add('off');
+      txt.textContent = '오프라인 준비 중…';
+    }
+  }
+
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) { updateNetChip(); return; }
+    try {
+      navigator.serviceWorker.register('./sw.js').then(function () {
+        swReady = true; updateNetChip();
+      })['catch'](function () {
+        swReady = false; updateNetChip();
+      });
+    } catch (e) { updateNetChip(); }
+  }
+
+  /* ================= Reset helpers ================= */
+  function resetPanel(panelSel) {
+    $$(panelSel + ' input, ' + panelSel + ' textarea, ' + panelSel + ' select').forEach(function (inp) {
+      if (inp.type === 'checkbox' || inp.type === 'radio') {
+        inp.checked = inp.defaultChecked;
+      } else if (inp.tagName === 'SELECT') {
+        Array.prototype.forEach.call(inp.options, function (o) { o.selected = o.defaultSelected; });
+      } else if (inp.type !== 'button' && inp.type !== 'submit') {
+        inp.value = inp.defaultValue;
+      }
+    });
+  }
+
+  function updateNavActive() {
+    var links = $$('.secnav-link');
+    var pos = window.scrollY + 160;
+    var cur = null;
+    ['assistant', 'generator', 'calendar'].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s && s.offsetTop <= pos) cur = id;
+    });
+    links.forEach(function (a) {
+      var on = !!cur && a.getAttribute('href') === '#' + cur;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  /* ================= Init ================= */
+  function init() {
+    chatLog = $('#chatLog');
+    chatQuick = $('#chatQuick');
+    chatForm = $('#chatForm');
+    chatInput = $('#chatInput');
+
+    loadState();
+
+    // pay-day select 1..31
+    var paySel = $('#lPayDay');
+    if (paySel) {
+      for (var p = 1; p <= 31; p++) {
+        var opt = document.createElement('option');
+        opt.value = String(p);
+        opt.textContent = '매월 ' + p + '일';
+        paySel.appendChild(opt);
+      }
+    }
+
+    buildQuickButtons();
+    addGreeting();
+    updateLeaseSelCount();
+
+    chatForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (chatBusy) return;
+      var t = chatInput.value.trim();
+      if (!t) { chatInput.focus(); return; }
+      chatInput.value = '';
+      addUserMsg(t);
+      respondToText(t);
+    });
+    $('#chatReset').addEventListener('click', function () {
+      if (chatBusy) return;
+      chatLog.innerHTML = '';
+      addGreeting();
+      scrollChat();
+      toast('대화를 새로 시작했어요');
+    });
+
+    // generator tabs
+    $$('.gen-tab').forEach(function (t) {
+      t.addEventListener('click', function () { switchGenTab(t.getAttribute('data-gtab')); });
+    });
+
+    // lease
+    $('#leaseGen').addEventListener('click', onLeaseGen);
+    $('#leaseCopy').addEventListener('click', function () { copyText(leaseLast, '✓ 특약사항 문구를 복사했습니다'); });
+    $('#leaseDl').addEventListener('click', function () {
+      if (!leaseLast) { toast('먼저 문구를 생성해 주세요'); return; }
+      if (downloadFile('임대차계약서-특약사항.txt', leaseLast)) toast('✓ 텍스트 파일을 내려받았어요');
+    });
+    $('#leaseReset').addEventListener('click', function () {
+      resetPanel('#gpanel-lease');
+      updateLeaseSelCount();
+      toast('입력을 초기화했어요');
+    });
+    $$('input[name="leaseOpt"]').forEach(function (c) {
+      c.addEventListener('change', updateLeaseSelCount);
+    });
+
+    // deposit
+    ['dOldDep', 'dAssume', 'dUnpaidRent', 'dUnpaidUtil', 'dRepair'].forEach(function (id) {
+      $('#' + id).addEventListener('input', updateDepCalc);
+    });
+    updateDepCalc();
+    $('#depGen').addEventListener('click', onDepGen);
+    $('#depDocCopy').addEventListener('click', function () { copyText(depLastDoc, '✓ 확인서를 복사했습니다'); });
+    $('#depSmsCopy').addEventListener('click', function () { copyText(depLastSms, '✓ 문자 문구를 복사했습니다'); });
+    $('#depDocDl').addEventListener('click', function () {
+      if (!depLastDoc) { toast('먼저 문구를 생성해 주세요'); return; }
+      var all = depLastDoc + '\n\n' + depLastSms + '\n';
+      if (downloadFile('보증금-승계-정산-확인서.txt', all)) toast('✓ 텍스트 파일을 내려받았어요');
+    });
+    $('#depReset').addEventListener('click', function () {
+      resetPanel('#gpanel-deposit');
+      updateDepCalc();
+      toast('입력을 초기화했어요');
+    });
+
+    // checklist
+    $('#clGen').addEventListener('click', onClGen);
+    $('#clCopy').addEventListener('click', function () { copyText(clLast, '✓ 체크리스트를 복사했습니다'); });
+    $('#clDl').addEventListener('click', function () {
+      if (!clLast) { toast('먼저 체크리스트를 생성해 주세요'); return; }
+      if (downloadFile('소상공인-지원사업-체크리스트.txt', clLast)) toast('✓ 텍스트 파일을 내려받았어요');
+    });
+    $('#clReset').addEventListener('click', function () {
+      resetPanel('#gpanel-checklist');
+      toast('선택을 초기화했어요');
+    });
+
+    // message
+    $('#msgGen').addEventListener('click', function () { onMsgGen(false); });
+    $('#msgCopy').addEventListener('click', function () { copyText(msgLast, '✓ 고객 문자를 복사했습니다'); });
+    $('#msgDl').addEventListener('click', function () {
+      if (!msgLast) { toast('먼저 문자를 생성해 주세요'); return; }
+      if (downloadFile('고객-안내-문자.txt', msgLast)) toast('✓ 텍스트 파일을 내려받았어요');
+    });
+    $('#msgReset').addEventListener('click', function () {
+      resetPanel('#gpanel-message');
+      toast('입력을 초기화했어요');
+    });
+    $$('#gpanel-message input[name="msgType"], #gpanel-message input[name="msgTone"], #gpanel-message input[type="text"], #gpanel-message textarea').forEach(function (inp) {
+      inp.addEventListener('input', function () { if (msgLast) onMsgGen(true); });
+      inp.addEventListener('change', function () { if (msgLast) onMsgGen(true); });
+    });
+
+    // calendar
+    $$('#calFilters .fchip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        calFilter = b.getAttribute('data-filter');
+        $$('#calFilters .fchip').forEach(function (x) { x.classList.toggle('active', x === b); });
+        renderCalendar();
+      });
+    });
+    $('#calCsv').addEventListener('click', exportCalCsv);
+    $('#calTxt').addEventListener('click', exportCalTxt);
+
+    $('#taskForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var title = val('taskTitle');
+      var date = val('taskDate');
+      var err = $('#taskErr');
+      if (!title || !parseYmd(date)) {
+        err.textContent = !title ? '할 일 제목을 입력해 주세요.' : '날짜를 선택해 주세요.';
+        err.hidden = false;
+        if (!title) $('#taskTitle').focus(); else $('#taskDate').focus();
+        return;
+      }
+      err.hidden = true;
+      var type = val('taskType') || '세무';
+      var memo = val('taskMemo');
+      state.custom.push({
+        id: 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36),
+        title: title, date: date, type: type, memo: memo, created: Date.now()
+      });
+      saveState();
+      $('#taskTitle').value = '';
+      $('#taskDate').value = '';
+      $('#taskMemo').value = '';
+      $('#taskType').value = '세무';
+      if (calFilter !== '전체' && calFilter !== '내 일정' && calFilter !== type) {
+        calFilter = '전체';
+        $$('#calFilters .fchip').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-filter') === '전체'); });
+      }
+      renderCalendar();
+      var diff = diffDays(parseYmd(date), todayMid());
+      toast('✓ 내 일정에 추가했어요 · ' + ddLabel(diff));
+    });
+
+    renderCalendar();
+
+    // modals
+    $$('[data-install]').forEach(function (b) { b.addEventListener('click', onInstallClick); });
+    var im = $('#installModal');
+    if (im) im.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-close-modal]')) closeInstallModal();
+    });
+    var cm = $('#copyModal');
+    if (cm) cm.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-close-copy]')) closeCopyModal();
+    });
+    var selAll = $('#copySelectAll');
+    if (selAll) selAll.addEventListener('click', function () {
+      var ta = $('#copyModalText');
+      if (!ta) return;
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (im && !im.hidden) closeInstallModal();
+      if (cm && !cm.hidden) closeCopyModal();
+    });
+
+    // PWA
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      toast('설치 완료! 홈 화면에서 열어 보세요.');
+    });
+    window.addEventListener('online', updateNetChip);
+    window.addEventListener('offline', updateNetChip);
+    updateNetChip();
+    registerSW();
+
+    // nav scroll spy
+    var rafPending = false;
+    window.addEventListener('scroll', function () {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function () { rafPending = false; updateNavActive(); });
+    }, { passive: true });
+    updateNavActive();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
