@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>브리핑타임즈 (Briefing Times) — 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑</title>
-<meta name="description" content="브리핑타임즈(Briefing Times) v2.1: AI·신사업, 커머스·정책, 글로벌 뉴스를 3단 Smart Brevity(한 줄 핵심·왜 중요한가·원문 출처)와 원문 출처 링크로 전하는 독립 1인 디지털 신문사 겸 듣는 오디오 방송국 웹앱(PWA). Quick Hits 30초 빠른 단신, ON AIR 듣는 3분 브리핑, 스크랩 보관함, 키워드 검색, 홈 화면 설치를 무료로 제공합니다.">
+<meta name="description" content="브리핑타임즈(Briefing Times) v2.2: 국내 주요 신문사 10곳의 1면·주요 헤드라인을 첫 화면 한눈에 보는 가판대 보드, AI·신사업·커머스·정책·글로벌 뉴스를 3단 Smart Brevity(한 줄 핵심·왜 중요한가·원문 출처)와 원문 출처 링크로 전하는 독립 1인 디지털 신문사 겸 듣는 오디오 방송국 웹앱(PWA). Quick Hits 30초 빠른 단신, ON AIR 듣는 3분 브리핑, 스크랩 보관함, 키워드 검색, 홈 화면 설치를 무료로 제공합니다.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#1B3B6F">
-<meta property="og:title" content="브리핑타임즈 (Briefing Times) — 창간호 제1호">
-<meta property="og:description" content="1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국. AI·신사업, 커머스·정책, 글로벌 창간호 10편을 자체 요약·해설과 원문 출처 링크로.">
+<meta property="og:title" content="브리핑타임즈 (Briefing Times) v2.2 — 국내 신문사 1면 헤드라인 보드">
+<meta property="og:description" content="국내 주요 신문사 10곳의 1면·주요 헤드라인을 첫 화면에서 한눈에. 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국.">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -439,6 +439,72 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
+
+/* ================= v2.2 국내 신문사 1면 헤드라인 보드 ================= */
+.frontboard{margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-top:4px solid #1B3B6F;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 14px;scroll-margin-top:70px}
+html[data-theme="dark"] .frontboard{border-top-color:var(--gold)}
+.fb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.fb-kicker{margin:0 0 2px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold-2);text-transform:uppercase}
+.fb-title{margin:0;font-family:var(--serif);font-size:clamp(20px,2.5vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.fb-meta{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.fb-meta b{color:var(--ink-2);font-weight:800}
+.fb-jump{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fb-jump-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink-2);font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;text-decoration:none;line-height:1.3;white-space:nowrap}
+.fb-jump-btn:hover{border-color:var(--gold);color:var(--ink)}
+.fb-jump-btn.primary{background:#1B3B6F;border-color:#1B3B6F;color:#fff}
+.fb-jump-btn.primary:hover{background:#142C54;color:#fff}
+.fb-controls{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.fb-filters{display:flex;gap:5px;flex-wrap:wrap}
+.fb-filter{border:1px solid var(--line-2);background:var(--paper);color:var(--ink-2);font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;line-height:1.3;white-space:nowrap}
+.fb-filter:hover{border-color:var(--gold)}
+.fb-filter[aria-pressed="true"]{background:#1B3B6F;border-color:#1B3B6F;color:#fff}
+html[data-theme="dark"] .fb-filter[aria-pressed="true"],html[data-theme="dark"] .fb-jump-btn.primary{background:#8FAEE2;border-color:#8FAEE2;color:#101826}
+.fb-note{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+.fb-note b{color:var(--gold-2);font-weight:800}
+.fb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fb-card{display:flex;flex-direction:column;gap:5px;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:9px 11px 8px;transition:border-color .15s ease,box-shadow .15s ease}
+.fb-card:hover{border-color:var(--gold);box-shadow:var(--shadow-sm)}
+.fb-card[hidden]{display:none !important}
+.fb-card-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.fb-mast{display:inline-flex;align-items:center;background:var(--mc,#1B3B6F);color:#fff;font-family:var(--serif);font-weight:800;font-size:12px;letter-spacing:-.01em;padding:2px 8px;border-radius:5px;line-height:1.55;white-space:nowrap}
+.fb-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;line-height:1.6;white-space:nowrap;border:1px solid transparent}
+.fb-badge.is-front{background:var(--navy-soft);color:var(--navy);border-color:var(--line)}
+.fb-badge.is-main{background:var(--gold-bg);color:var(--gold-2);border-color:var(--gold-line)}
+.fb-type{font-size:10.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.fb-headline{margin:0;font-family:var(--serif);font-weight:800;font-size:14.5px;line-height:1.38;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.fb-headline a{color:inherit;text-decoration:none}
+.fb-headline a:hover{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.fb-sum{margin:0;font-size:12px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fb-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:5px;border-top:1px solid var(--line)}
+.fb-page{font-size:10.5px;color:var(--muted);font-weight:700}
+.fb-src{font-size:11.5px;font-weight:800;color:var(--link);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.fb-stands{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.fb-stands-title{margin:0 0 6px;font-size:12px;font-weight:800;color:var(--ink-2)}
+.fb-stands-title span{font-weight:600;color:var(--muted);font-size:11px;margin-left:4px}
+.fb-stands-list{display:flex;flex-wrap:wrap;gap:5px}
+.fb-stand{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 9px;line-height:1.35;white-space:nowrap}
+.fb-stand:hover{border-color:var(--gold);color:var(--ink);background:var(--gold-bg)}
+@media (max-width:980px){
+  .fb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .frontboard{padding:14px 12px 12px;margin-bottom:16px;border-radius:14px}
+  .fb-head{gap:8px}
+  .fb-title{font-size:20px}
+  .fb-jump-btn{padding:5px 10px;font-size:11.5px}
+  .fb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .fb-card{padding:8px 8px 7px;border-radius:10px;gap:4px}
+  .fb-mast{font-size:11px;padding:1px 6px}
+  .fb-badge{font-size:10px;padding:1px 6px}
+  .fb-type{display:none}
+  .fb-headline{font-size:12.8px;line-height:1.36}
+  .fb-sum{font-size:11px;line-height:1.45;-webkit-line-clamp:2}
+  .fb-page{font-size:10px}
+  .fb-src{font-size:11px}
+  .fb-note{font-size:11px}
+  .fb-stand{font-size:11px;padding:4px 8px}
+}
+@media print{.frontboard{display:none !important}}
 </style>
 
 <style>
@@ -503,7 +569,7 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
   <div class="topbar">
     <div class="wrap topbar-inner">
       <div class="topbar-left">
-        <span class="topbar-date">2026년 12월 20일 (일) · 창간호 제1호</span>
+        <span class="topbar-date">2026년 12월 21일 (월) · 창간 시범판</span>
         <span class="topbar-honest">독립 1인 디지털 미디어 · 창간 시범판</span>
       </div>
       <div class="topbar-right">
@@ -516,7 +582,7 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
       <div class="brand-en">BRIEFING TIMES</div>
       <h1 class="brand-ko">브리핑타임즈</h1>
       <p class="brand-tag">1인 디지털 신문사 · 듣는 오디오 브리핑 방송국</p>
-      <div><span class="ver-badge">v2.1 · 독립 디지털 신문·오디오 방송국</span></div>
+      <div><span class="ver-badge">v2.2 · 국내 신문사 1면 헤드라인 보드</span></div>
     </div>
     <div class="mast-tools">
       <button type="button" class="tool-btn" id="themeToggle" aria-pressed="false" aria-label="야간 대비 모드로 전환">🌙 <span id="themeLabel">야간 대비</span></button>
@@ -557,6 +623,181 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
 
 <main id="main">
 
+<!-- ================= v2.2 🗞️ 국내 주요 신문사 1면 헤드라인 · 한눈에 보기 (최상단) ================= -->
+<section class="frontboard" id="frontBoard" aria-label="국내 주요 신문사 1면 헤드라인 한눈에 보기">
+  <div class="fb-head">
+    <div>
+      <p class="fb-kicker">🗞️ Front Pages · 국내 주요 신문사</p>
+      <h2 class="fb-title">국내 주요 신문사 1면 헤드라인 · 한눈에 보기</h2>
+      <p class="fb-meta"><b>2026-12-21 (월) 오전 1시 기준</b> · 1면 확인 <b>6곳</b> · 주요(1면 미확인) <b>4곳</b> · 각 사 공식 지면·기사 원문은 새 창으로 열립니다</p>
+    </div>
+    <div class="fb-jump">
+      <a class="fb-jump-btn primary" href="#frontBoard">📰 1면 보드</a>
+      <a class="fb-jump-btn" href="#newsSection">전체 기사 ↓</a>
+    </div>
+  </div>
+  <div class="fb-controls">
+    <div class="fb-filters" role="group" aria-label="신문사 분류 필터">
+      <button type="button" class="fb-filter" data-fb="all" aria-pressed="true">전체 10</button>
+      <button type="button" class="fb-filter" data-fb="종합지" aria-pressed="false">종합지 8</button>
+      <button type="button" class="fb-filter" data-fb="경제지" aria-pressed="false">경제지 2</button>
+    </div>
+    <p class="fb-note">※ 오전 1시 기준, 당일 1면 지면이 아직 확인되지 않은 신문사는 <b>주요</b> 배지로 구분했습니다. 실시간 새 1면은 맨 아래 <b>뉴스 가판대</b>에서 원클릭으로 여세요.</p>
+  </div>
+
+  <div class="fb-grid" id="fbGrid">
+    <article class="fb-card" data-type="종합지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#1D3557">조선일보</span>
+        <span class="fb-badge is-front">1면</span>
+        <span class="fb-type">종합지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://n.news.naver.com/article/newspaper/023/0004016546?date=20261221" target="_blank" rel="noopener noreferrer">역풍에 당황한 與 “탄핵은 민주주의 성장통”</a></h3>
+      <p class="fb-sum">김민석 대표, 예정 없던 기자간담회에서 “민주주의 성장통” 발언 · 대학 총학 연합은 23일 탄핵규탄 총궐기 행진 예고</p>
+      <div class="fb-foot"><span class="fb-page">A1면</span><a class="fb-src" href="https://n.news.naver.com/article/newspaper/023/0004016546?date=20261221" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="종합지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#C8452C">중앙일보</span>
+        <span class="fb-badge is-front">1면</span>
+        <span class="fb-type">종합지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://n.news.naver.com/article/newspaper/025/0003573956?date=20261221" target="_blank" rel="noopener noreferrer">[사진] 트럼프, 이 대통령 향해 “this man”</a></h3>
+      <p class="fb-sum">마러라고 정상회담 앞선 대화에서 트럼프가 이 대통령을 “이 사람(this man)”이라 지칭… 외교적 결례 논란</p>
+      <div class="fb-foot"><span class="fb-page">A1면 사진</span><a class="fb-src" href="https://n.news.naver.com/article/newspaper/025/0003573956?date=20261221" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="종합지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#1E5FA8">동아일보</span>
+        <span class="fb-badge is-main">주요</span>
+        <span class="fb-type">종합지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://n.news.naver.com/article/newspaper/020/0003771127?date=20261221" target="_blank" rel="noopener noreferrer">“물가잡기 급하다”… 美-유럽-日 ‘긴축의 시대’</a></h3>
+      <p class="fb-sum">12/21 지면 중 확인된 B1면(경제) 톱 · 같은 면에 “75조원 차세대 구축함 사업… 加, HD현대重에 참여 요청”</p>
+      <div class="fb-foot"><span class="fb-page">B1면(경제) · 1면 미확인</span><a class="fb-src" href="https://n.news.naver.com/article/newspaper/020/0003771127?date=20261221" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="종합지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#1F7A5C">한겨레</span>
+        <span class="fb-badge is-main">주요</span>
+        <span class="fb-type">종합지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://www.hani.co.kr/arti/society/society_general/1292868.html" target="_blank" rel="noopener noreferrer">전국대학 총학 “23일 총궐기 집회…신촌서 국회로 행진”</a></h3>
+      <p class="fb-sum">30여개 대학 총학생회, 신촌→국회 행진 예고 · 같은 날 주요: 산업인력공단 8만여명 정보 유출, 이란 테헤란 차량 폭발</p>
+      <div class="fb-foot"><span class="fb-page">당일 톱 · 1면 미확인</span><a class="fb-src" href="https://www.hani.co.kr/arti/society/society_general/1292868.html" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="종합지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#8E3B46">경향신문</span>
+        <span class="fb-badge is-front">1면</span>
+        <span class="fb-type">종합지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://n.news.naver.com/article/newspaper/032/0003490165?date=20261221" target="_blank" rel="noopener noreferrer">트럼프, 안보 현안 올려놓고 ‘청구서 외교’</a></h3>
+      <p class="fb-sum">핵잠·전작권 실질 진전 요청했지만… 트럼프, 주한미군 철수 거론하며 무역적자 해결 압박</p>
+      <div class="fb-foot"><span class="fb-page">A1면</span><a class="fb-src" href="https://n.news.naver.com/article/newspaper/032/0003490165?date=20261221" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="경제지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#0F4C81">매일경제</span>
+        <span class="fb-badge is-front">1면</span>
+        <span class="fb-type">경제지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://n.news.naver.com/article/newspaper/009/0005780373?date=20261221" target="_blank" rel="noopener noreferrer">[뉴스&amp;분석] 대미투자 보따리 풀었지만 … 끝없는 美청구서</a></h3>
+      <p class="fb-sum">3500억달러 대미투자·삼전닉스 현지 증액 제시에도… 트럼프 “무역적자 900억달러” 추가 요구</p>
+      <div class="fb-foot"><span class="fb-page">A1면</span><a class="fb-src" href="https://n.news.naver.com/article/newspaper/009/0005780373?date=20261221" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="경제지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#B23A2F">한국경제</span>
+        <span class="fb-badge is-front">1면</span>
+        <span class="fb-type">경제지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://n.news.naver.com/article/newspaper/015/0005367758?date=20261221" target="_blank" rel="noopener noreferrer">안보 물꼬 텄지만…통상 ‘새 청구서’</a></h3>
+      <p class="fb-sum">핵잠·원자력 협상 내년 초 재개 합의… 트럼프 “무역적자 해결 못 하면 미군 철수” 압박</p>
+      <div class="fb-foot"><span class="fb-page">A1면</span><a class="fb-src" href="https://n.news.naver.com/article/newspaper/015/0005367758?date=20261221" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="종합지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#2563A8">국민일보</span>
+        <span class="fb-badge is-front">1면</span>
+        <span class="fb-type">종합지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://n.news.naver.com/article/newspaper/005/0001892370?date=20261221" target="_blank" rel="noopener noreferrer">AI가 평가하는 채용 시스템 상대로 “인간 기본권 침해” 첫 신고</a></h3>
+      <p class="fb-sum">개인정보보호위에 ‘사람인’ AI 채용 서비스 신고 접수 · 1면 함께: “韓, 새 청구서만 받았다” · 대학생들 23일 탄핵 반대 총궐기</p>
+      <div class="fb-foot"><span class="fb-page">1면</span><a class="fb-src" href="https://n.news.naver.com/article/newspaper/005/0001892370?date=20261221" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="종합지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#2F4858">한국일보</span>
+        <span class="fb-badge is-main">주요</span>
+        <span class="fb-type">종합지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://www.hankookilbo.com/news/article/A2026122023310004987" target="_blank" rel="noopener noreferrer">전국 30여개 대학 총학생회, 23일 총궐기 나선다… “국회까지 행진”</a></h3>
+      <p class="fb-sum">30개 대학 5000명 참석 예고… 신촌 집회 후 국회 행진 · 같은 날 톱: 이 대통령에게 “이 양반” 트럼프식 정상 영접</p>
+      <div class="fb-foot"><span class="fb-page">당일 톱 · 1면 미확인</span><a class="fb-src" href="https://www.hankookilbo.com/news/article/A2026122023310004987" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+
+    <article class="fb-card" data-type="종합지">
+      <div class="fb-card-top">
+        <span class="fb-mast" style="--mc:#2A6F62">서울신문</span>
+        <span class="fb-badge is-main">주요</span>
+        <span class="fb-type">종합지</span>
+      </div>
+      <h3 class="fb-headline"><a href="https://www.seoul.co.kr/news/politics/2026/12/20/20261220500099" target="_blank" rel="noopener noreferrer">李대통령 “청와대·국회도 세종 이전 …한은 이전, 전라도 퍼주기 아냐”</a></h3>
+      <p class="fb-sum">20일 엑스(X)에 직접 반박 글… 같은 날 톱: 총학 공동행동 “23일 국회로 행진”, ‘적자 청구서’ 내민 트럼프</p>
+      <div class="fb-foot"><span class="fb-page">당일 톱 · 1면 미확인</span><a class="fb-src" href="https://www.seoul.co.kr/news/politics/2026/12/20/20261220500099" target="_blank" rel="noopener noreferrer">원문 ↗</a></div>
+    </article>
+  </div>
+
+  <div class="fb-stands">
+    <p class="fb-stands-title">📰 뉴스 가판대 바로 가기 <span>각 언론사 공식 홈·지면으로 원클릭</span></p>
+    <div class="fb-stands-list">
+      <a class="fb-stand" href="https://www.chosun.com/" target="_blank" rel="noopener noreferrer">조선일보 ↗</a>
+      <a class="fb-stand" href="https://www.joongang.co.kr/" target="_blank" rel="noopener noreferrer">중앙일보 ↗</a>
+      <a class="fb-stand" href="https://www.donga.com/news" target="_blank" rel="noopener noreferrer">동아일보 지면 ↗</a>
+      <a class="fb-stand" href="https://www.hani.co.kr/" target="_blank" rel="noopener noreferrer">한겨레 ↗</a>
+      <a class="fb-stand" href="https://www.khan.co.kr/" target="_blank" rel="noopener noreferrer">경향신문 ↗</a>
+      <a class="fb-stand" href="https://www.mk.co.kr/today-paper" target="_blank" rel="noopener noreferrer">매일경제 오늘의 지면 ↗</a>
+      <a class="fb-stand" href="https://wsj.hankyung.com/apps/newspaper.index" target="_blank" rel="noopener noreferrer">한국경제 지면 ↗</a>
+      <a class="fb-stand" href="https://www.kmib.co.kr/" target="_blank" rel="noopener noreferrer">국민일보 ↗</a>
+      <a class="fb-stand" href="https://www.hankookilbo.com/paper" target="_blank" rel="noopener noreferrer">한국일보 지면PDF ↗</a>
+      <a class="fb-stand" href="https://www.seoul.co.kr/" target="_blank" rel="noopener noreferrer">서울신문 ↗</a>
+      <a class="fb-stand" href="https://newsstand.naver.com/" target="_blank" rel="noopener noreferrer">네이버 뉴스스탠드 ↗</a>
+    </div>
+  </div>
+</section>
+<script>
+/* v2.2 1면 보드 필터 (전체 / 종합지 / 경제지) */
+(function () {
+  var grid = document.getElementById('fbGrid');
+  if (!grid) return;
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.fb-filter'));
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.fb-card'));
+  function apply(group) {
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-fb') === group ? 'true' : 'false');
+    });
+    cards.forEach(function (c) {
+      c.hidden = !(group === 'all' || c.getAttribute('data-type') === group);
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(b.getAttribute('data-fb'));
+    });
+  });
+})();
+</script>
+<!-- ================= /v2.2 1면 보드 ================= -->
+
 <!-- pgg:begin : 처음 방문 온보딩 안내 카드 -->
 <div class="pgg-shell">
 <div id="pgGuideBox" class="pgg" role="region" aria-label="브리핑타임즈 처음 방문 안내">
@@ -576,7 +817,7 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
       <div class="pgg-blk">
         <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🧭</span>따라 하기 4단계</h3>
         <ol class="pgg-steps">
-          <li><span class="pgg-num" aria-hidden="true">1</span><span class="pgg-step-txt">상단 <b>섹션 탭</b>에서 관심 분야를 고르고, 기사 카드를 눌러 <b>한 줄 핵심 → 왜 중요한가 → 원문 출처</b> 3단 브리핑을 읽습니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">1</span><span class="pgg-step-txt">맨 위 <b>🗞️ 국내 주요 신문사 1면 헤드라인 보드</b>에서 오늘의 1면을 한눈에 훑고, 상단 <b>섹션 탭</b>에서 관심 분야를 고르거나 기사 카드를 눌러 <b>한 줄 핵심 → 왜 중요한가 → 원문 출처</b> 3단 브리핑을 읽습니다.</span></li>
           <li><span class="pgg-num" aria-hidden="true">2</span><span class="pgg-step-txt"><b>⚡ Quick Hits</b>에서 30초 빠른 단신(오늘의 숫자·마감일·업계 단신)을 훑고, 검색창에 키워드를 넣어 원하는 기사를 찾습니다.</span></li>
           <li><span class="pgg-num" aria-hidden="true">3</span><span class="pgg-step-txt"><b>방송국</b> 탭이나 하단 재생 바의 <b>▶</b> 버튼으로 「ON AIR · 듣는 3분 뉴스 브리핑」을 듣고, <b>대본 전문 보기</b> · <b>대본 읽기 모드로 전환</b>으로 대본을 따라 읽습니다.</span></li>
           <li><span class="pgg-num" aria-hidden="true">4</span><span class="pgg-step-txt">기사 화면의 <b>🔖 스크랩</b>으로 간직한 기사는 상단 <b>🔖 스크랩 보관함</b>에서 다시 보고, <b>📲 앱 설치</b>로 홈 화면에 추가해 아침마다 바로 엽니다.</span></li>
@@ -749,7 +990,7 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
 
     <section class="about" id="about" aria-label="브리핑타임즈 소개">
       <h2>브리핑타임즈 소개</h2>
-      <p><span class="honest-strong">독립 1인 디지털 미디어 · 창간 시범판(정식 인터넷신문사업자 등록 전) · 기사 원문은 출처 링크 참조.</span> 브리핑타임즈는 한 사람이 운영하는 디지털 신문사 겸 오디오 브리핑 방송국입니다. 모든 기사는 공개된 보도자료와 보도 내용을 확인해 <b>자체 요약·해설</b>로 전하며, 원문은 기사마다 표시된 출처 링크에서 확인하실 수 있습니다. v2.1부터 모든 기사는 ① 한 줄 핵심 ② 왜 중요한가 ③ 원문 출처의 3단 Smart Brevity 포맷으로 정리합니다.</p>
+      <p><span class="honest-strong">독립 1인 디지털 미디어 · 창간 시범판(정식 인터넷신문사업자 등록 전) · 기사 원문은 출처 링크 참조.</span> 브리핑타임즈는 한 사람이 운영하는 디지털 신문사 겸 오디오 브리핑 방송국입니다. 모든 기사는 공개된 보도자료와 보도 내용을 확인해 <b>자체 요약·해설</b>로 전하며, 원문은 기사마다 표시된 출처 링크에서 확인하실 수 있습니다. v2.1부터 모든 기사는 ① 한 줄 핵심 ② 왜 중요한가 ③ 원문 출처의 3단 Smart Brevity 포맷으로 정리합니다. v2.2에서는 첫 화면 최상단에 <b>국내 주요 신문사 10곳의 1면·주요 헤드라인 보드</b>를 두어, 아침에 각 신문 1면을 한눈에 보고 공식 지면으로 바로 이동할 수 있습니다.</p>
       <p>「ON AIR · 듣는 3분 뉴스 브리핑」은 브라우저의 음성 합성(Web Speech API)으로 기사를 낭독합니다. 기기나 브라우저에 한국어 음성이 없으면 화면이 깨지지 않고 <b>대본 읽기 모드</b>로 자연스럽게 전환됩니다. 스크랩 보관함은 이 기기의 브라우저(localStorage)에만 저장되며 서버로 전송하지 않습니다.</p>
       <p>웹으로 바로 열고 홈 화면에 설치하는 PWA입니다.</p>
     </section>
@@ -1179,6 +1420,7 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
 
   /* ================= DOM 참조 ================= */
   var quickHits = $('#quickHits');
+  var frontBoard = $('#frontBoard');
   var articleGrid = $('#articleGrid');
   var emptyState = $('#emptyState');
   var resultCount = $('#resultCount');
@@ -1325,6 +1567,7 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
       newsSection.hidden = true;
       toolbar.hidden = true;
       if (quickHits) quickHits.hidden = true;
+      if (frontBoard) frontBoard.hidden = true;
       stationSection.hidden = false;
       renderPlayer();
       if (state.scriptOpen) renderScriptPanel();
@@ -1333,6 +1576,7 @@ html[data-theme="dark"] .sb-block-why{border-left-color:var(--gold)}
       newsSection.hidden = false;
       toolbar.hidden = false;
       if (quickHits) quickHits.hidden = false;
+      if (frontBoard) frontBoard.hidden = false;
       renderArticles();
     }
   }
