@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 팀룸 — 소상공인·1인 창업자 AI 직원 팀 빌더 (무료)</title>
+<meta name="description" content="업종만 고르면 AI 직원 11명이 자동 편성! 반복 업무 50개 템플릿과 바로 붙여 넣는 실전 프롬프트, 주간 루틴표, 월 절감 시간·가치 시뮬레이터를 무료로 쓰는 소상공인·1인 창업자 워크스페이스. 실제 외부 메일·슬랙 자동 발송 대신 ChatGPT·Claude·Gemini 등 AI에 바로 붙여 넣어 쓰는 팀 역할·반복 업무 설계 및 프롬프트 패키지 도구입니다.">
+<meta name="theme-color" content="#3742FA">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI 팀룸">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="AI 팀룸 — 소상공인·1인 창업자 AI 직원 팀 빌더">
+<meta property="og:description" content="업종만 고르면 AI 직원 11명 자동 편성 · 반복 업무 50개 템플릿 · 주간 루틴표 · 절감 시뮬레이터 · 무료 PWA">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* AI 팀룸 (AI TeamRoom) — 스타일
+   밝고 세련된 워크스페이스 톤: 순백 #FFFFFF · 소프트 샌드 #F7F6F2 · 딥 차콜 #1A2233 · 인디고 #3742FA · 골드 #C9973B */
+
+:root {
+  --white: #FFFFFF;
+  --sand: #F7F6F2;
+  --sand-2: #EFECE4;
+  --ink: #1A2233;
+  --ink-2: #2C364C;
+  --muted: #657086;
+  --indigo: #3742FA;
+  --indigo-d: #2A33C9;
+  --indigo-soft: #EEF0FF;
+  --indigo-line: #C9CEFF;
+  --gold: #C9973B;
+  --gold-d: #9E7424;
+  --gold-soft: #FBF3E1;
+  --gold-line: #EBD6A8;
+  --line: #E6E2D8;
+  --line-2: #D6D1C4;
+  --green: #1B8F5E;
+  --green-soft: #E5F6EE;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 14px 36px rgba(26, 34, 51, 0.08);
+  --shadow-sm: 0 2px 10px rgba(26, 34, 51, 0.06);
+  --font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--white);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+button, input { font-family: inherit; font-size: inherit; color: inherit; }
+a { color: inherit; }
+h1, h2, h3, h4 { line-height: 1.28; letter-spacing: -0.02em; margin: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-family: var(--font);
+}
+:focus-visible { outline: 3px solid rgba(55, 66, 250, 0.45); outline-offset: 2px; border-radius: 6px; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 400;
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 700;
+}
+.skip:focus { top: 12px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ───────── topbar ───────── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in {
+  max-width: 1180px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 11px; flex: none;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, #4C57FF 0%, var(--indigo) 48%, #2A33C9 100%);
+  color: #fff; font-weight: 800; font-size: 14px; letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(55, 66, 250, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+}
+.brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-txt strong { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-txt small { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
+.topnav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.topnav a {
+  text-decoration: none; font-size: 14px; font-weight: 700; color: var(--ink-2);
+  padding: 8px 12px; border-radius: 10px; white-space: nowrap;
+}
+.topnav a:hover { background: var(--sand); color: var(--indigo); }
+.install-btn { flex: none; margin-left: 4px; }
+
+/* ───────── buttons ───────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1.5px solid transparent; border-radius: 12px;
+  padding: 12px 18px; font-weight: 800; font-size: 15px; line-height: 1.2;
+  cursor: pointer; text-decoration: none; text-align: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+  background: var(--white); color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: translateY(1px); }
+.btn-ind { background: var(--indigo); color: #fff; box-shadow: 0 6px 16px rgba(55, 66, 250, 0.24); }
+.btn-ind:hover { background: var(--indigo-d); }
+.btn-gold { background: var(--gold); color: #fff; box-shadow: 0 6px 16px rgba(201, 151, 59, 0.24); }
+.btn-gold:hover { background: var(--gold-d); }
+.btn-ghost { background: var(--white); border-color: var(--line-2); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--indigo-line); color: var(--indigo); background: var(--indigo-soft); }
+.btn-outline { background: var(--white); border-color: var(--indigo-line); color: var(--indigo); }
+.btn-outline:hover { background: var(--indigo-soft); }
+.btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+.btn[disabled] { opacity: 0.55; cursor: default; }
+
+/* ───────── hero ───────── */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(560px circle at 88% 12%, rgba(55, 66, 250, 0.10) 0%, rgba(55, 66, 250, 0) 62%),
+    radial-gradient(520px circle at 6% 92%, rgba(201, 151, 59, 0.13) 0%, rgba(201, 151, 59, 0) 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #FBFAF7 70%, var(--sand) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+}
+.hero::before { width: 260px; height: 260px; right: -80px; top: -90px; border: 44px solid rgba(55, 66, 250, 0.05); }
+.hero::after { width: 180px; height: 180px; left: -60px; bottom: -70px; border: 32px solid rgba(201, 151, 59, 0.07); }
+.hero-in { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 64px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--gold-line); color: var(--gold-d);
+  font-size: 13px; font-weight: 800; padding: 7px 14px; border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.hero h1 {
+  margin-top: 20px; font-size: clamp(34px, 5.2vw, 58px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.12;
+  color: var(--ink);
+}
+.hero h1 em { font-style: normal; color: var(--indigo); }
+.hero-lead { margin-top: 18px; max-width: 640px; font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-2); }
+.hero-lead strong { color: var(--ink); font-weight: 800; }
+.hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 30px; max-width: 720px; }
+.stat {
+  background: rgba(255, 255, 255, 0.86); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px; box-shadow: var(--shadow-sm);
+}
+.stat strong { display: block; font-size: 28px; font-weight: 900; letter-spacing: -0.03em; color: var(--indigo); line-height: 1.15; }
+.stat span { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.stat:nth-child(2) strong { color: var(--ink); }
+.stat:nth-child(3) strong { color: var(--gold-d); }
+.stat:nth-child(4) strong { color: var(--ink); }
+.notice {
+  margin-top: 26px; display: flex; gap: 12px; align-items: flex-start;
+  background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+  border-radius: 14px; padding: 14px 16px; max-width: 760px; box-shadow: var(--shadow-sm);
+}
+.notice span { font-size: 18px; line-height: 1.4; flex: none; }
+.notice p { font-size: 14px; color: var(--ink-2); font-weight: 600; }
+
+/* ───────── sections ───────── */
+.sec { padding: 76px 0; }
+.sec-sand { background: var(--sand); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec-head { max-width: 760px; margin-bottom: 32px; }
+.sec-no {
+  display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: 0.12em;
+  color: var(--indigo); background: var(--indigo-soft); border: 1px solid var(--indigo-line);
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+}
+.sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: -0.03em; }
+.sec-head p { margin-top: 10px; color: var(--muted); font-size: 15.5px; }
+
+/* ───────── industry tiles ───────── */
+.ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.ind-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  text-align: left; background: var(--white); border: 1.5px solid var(--line);
+  border-radius: 16px; padding: 16px 14px; cursor: pointer;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease, background 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ind-tile:hover { border-color: var(--indigo-line); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.ind-emoji { font-size: 24px; line-height: 1.2; }
+.ind-tile strong { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+.ind-tile small { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.ind-tile.is-active {
+  border-color: var(--indigo); background: linear-gradient(180deg, #FFFFFF 0%, var(--indigo-soft) 100%);
+  box-shadow: 0 8px 22px rgba(55, 66, 250, 0.16);
+}
+.ind-tile.is-active::after {
+  content: "✓"; position: absolute; top: 10px; right: 10px;
+  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--indigo); color: #fff; font-size: 12px; font-weight: 900;
+}
+.ind-tile.is-active small { color: var(--indigo-d); font-weight: 600; }
+
+/* ───────── biz info ───────── */
+.biz-card {
+  margin-top: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow-sm);
+}
+.biz-card h3 { font-size: 16px; font-weight: 800; }
+.biz-card h3 small { font-weight: 600; color: var(--muted); font-size: 12.5px; margin-left: 6px; letter-spacing: 0; }
+.biz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.biz-grid label, .field-label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.biz-grid input {
+  width: 100%; border: 1.5px solid var(--line-2); border-radius: 10px; padding: 10px 12px;
+  background: var(--sand); font-size: 14.5px; font-weight: 600; color: var(--ink); min-width: 0;
+}
+.biz-grid input::placeholder { color: #A5ABBA; font-weight: 500; }
+.biz-grid input:focus { border-color: var(--indigo); background: var(--white); outline: none; box-shadow: 0 0 0 3px rgba(55, 66, 250, 0.14); }
+
+/* ───────── team header & roles ───────── */
+.team-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+.team-bar h3 { font-size: 21px; font-weight: 900; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.count-pill {
+  display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 800; color: var(--indigo-d);
+  background: var(--indigo-soft); border: 1px solid var(--indigo-line); border-radius: 999px; padding: 3px 11px;
+  letter-spacing: 0;
+}
+.role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(292px, 1fr)); gap: 16px; margin-top: 18px; }
+.role-card {
+  display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+}
+.role-card:hover { border-color: var(--indigo-line); box-shadow: var(--shadow); transform: translateY(-2px); }
+.role-top { display: flex; gap: 12px; align-items: flex-start; }
+.role-emoji {
+  width: 46px; height: 46px; border-radius: 13px; flex: none; display: grid; place-items: center;
+  font-size: 23px; background: linear-gradient(160deg, var(--indigo-soft) 0%, #FFFFFF 100%);
+  border: 1px solid var(--indigo-line);
+}
+.role-top h4 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.role-tag { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.45; }
+.role-duties { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.role-duties li { position: relative; padding-left: 16px; font-size: 13.5px; color: var(--ink-2); font-weight: 500; line-height: 1.5; }
+.role-duties li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.prompt-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--sand); overflow: hidden; }
+.prompt-box summary {
+  cursor: pointer; list-style: none; padding: 9px 12px; font-size: 12.5px; font-weight: 800; color: var(--ink-2);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.prompt-box summary::-webkit-details-marker { display: none; }
+.prompt-box summary::after { content: "▼"; font-size: 9px; color: var(--muted); transition: transform 0.15s ease; }
+.prompt-box[open] summary::after { transform: rotate(180deg); }
+.prompt-box pre { padding: 0 12px 12px; font-size: 12.5px; line-height: 1.62; color: var(--ink-2); white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
+.role-actions { display: flex; gap: 8px; margin-top: 12px; }
+.role-actions .btn { flex: 1; }
+
+/* ───────── board ───────── */
+.board-tools { display: flex; flex-direction: column; gap: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--white);
+  border: 1.5px solid var(--line-2); border-radius: 999px; padding: 8px 15px;
+  font-size: 14px; font-weight: 700; color: var(--ink-2); cursor: pointer;
+  transition: all 0.12s ease; -webkit-tap-highlight-color: transparent;
+}
+.chip b { font-weight: 800; font-size: 12.5px; color: var(--muted); }
+.chip:hover { border-color: var(--indigo-line); color: var(--indigo); }
+.chip.is-active { background: var(--indigo); border-color: var(--indigo); color: #fff; box-shadow: 0 5px 14px rgba(55, 66, 250, 0.22); }
+.chip.is-active b { color: rgba(255, 255, 255, 0.82); }
+.chip.chip-daily.is-active { background: var(--indigo); border-color: var(--indigo); }
+.chip.chip-weekly.is-active { background: var(--gold); border-color: var(--gold); box-shadow: 0 5px 14px rgba(201, 151, 59, 0.25); }
+.chip.chip-monthly.is-active { background: var(--ink); border-color: var(--ink); box-shadow: 0 5px 14px rgba(26, 34, 51, 0.22); }
+.search-box {
+  display: flex; align-items: center; gap: 8px; background: var(--white);
+  border: 1.5px solid var(--line-2); border-radius: 12px; padding: 0 14px; flex: 1; min-width: 0;
+}
+.search-box:focus-within { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(55, 66, 250, 0.14); }
+.search-box span { font-size: 15px; flex: none; }
+.search-box input { width: 100%; border: 0; background: transparent; padding: 11px 0; font-size: 15px; font-weight: 600; outline: none; min-width: 0; }
+.search-box input::placeholder { color: #A0A7B6; font-weight: 500; }
+.board-count { margin-top: 14px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.board-count strong { color: var(--indigo-d); }
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(318px, 1fr)); gap: 16px; margin-top: 14px; align-items: start; }
+.tpl-card {
+  display: flex; flex-direction: column; background: var(--white); border: 1.5px solid var(--line);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.tpl-card:hover { border-color: var(--indigo-line); box-shadow: var(--shadow); }
+.tpl-card.is-added { border-color: var(--indigo); box-shadow: 0 10px 26px rgba(55, 66, 250, 0.13); background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFF 100%); }
+.tpl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.badge {
+  display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: -0.01em;
+}
+.badge-daily { background: var(--indigo-soft); color: var(--indigo-d); border: 1px solid var(--indigo-line); }
+.badge-weekly { background: var(--gold-soft); color: var(--gold-d); border: 1px solid var(--gold-line); }
+.badge-monthly { background: var(--sand-2); color: var(--ink-2); border: 1px solid var(--line-2); }
+.tpl-cat { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--sand); border-radius: 999px; padding: 3px 9px; }
+.tpl-ind {
+  font-size: 11.5px; font-weight: 800; color: var(--gold-d); background: var(--gold-soft);
+  border: 1px dashed var(--gold-line); border-radius: 999px; padding: 2px 8px;
+}
+.tpl-time { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.tpl-card h4 { margin-top: 10px; font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em; }
+.tpl-desc { margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.tpl-meta { margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--ink-2); background: var(--sand); border-radius: 8px; padding: 6px 10px; }
+.tpl-card .prompt-box { background: var(--sand); }
+.tpl-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.tpl-actions .btn { flex: 1 1 110px; }
+
+/* ───────── simulator ───────── */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kpi {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px;
+  box-shadow: var(--shadow-sm); min-width: 0;
+}
+.kpi > span { display: block; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.kpi strong { display: block; margin-top: 6px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
+.kpi small { display: block; margin-top: 6px; font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+.kpi-ind strong { color: var(--indigo); }
+.kpi-gold { background: linear-gradient(170deg, #FFFFFF 0%, var(--gold-soft) 100%); border-color: var(--gold-line); }
+.kpi-gold strong { color: var(--gold-d); }
+.sim-note { margin-top: 12px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.breakdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.break-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.break-card .bk-top { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; }
+.break-card .bk-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.bk-daily .bk-dot { background: var(--indigo); }
+.bk-weekly .bk-dot { background: var(--gold); }
+.bk-monthly .bk-dot { background: var(--ink-2); }
+.break-card strong { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+.break-card small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.sched-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+.sched-head h3 { font-size: 21px; font-weight: 900; }
+.sched-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.day-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 12px 11px;
+  min-width: 0; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);
+}
+.day-card.is-weekend { background: #FBFAF7; }
+.day-head { display: flex; flex-direction: column; gap: 1px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.day-head strong { font-size: 14.5px; font-weight: 900; }
+.day-head span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.day-groups { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.day-group { display: flex; flex-direction: column; gap: 4px; }
+.mini-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--indigo-d); }
+.mini-label.l-weekly { color: var(--gold-d); }
+.mini-label.l-monthly { color: var(--ink-2); }
+.day-chip {
+  display: block; font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--ink-2);
+  background: var(--indigo-soft); border-radius: 8px; padding: 5px 7px;
+}
+.day-chip.c-weekly { background: var(--gold-soft); }
+.day-chip.c-monthly { background: var(--sand-2); }
+.day-chip i { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.day-empty { font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.45; padding: 4px 0; }
+.sched-rule { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.empty {
+  margin-top: 16px; text-align: center; padding: 34px 20px; background: var(--white);
+  border: 1.5px dashed var(--line-2); border-radius: var(--radius);
+}
+.empty .empty-emoji { font-size: 34px; display: block; }
+.empty strong { display: block; margin-top: 8px; font-size: 17px; font-weight: 800; }
+.empty p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.empty .btn { margin-top: 14px; }
+
+/* ───────── export ───────── */
+.export-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 24px;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 18px;
+}
+.export-summary { font-size: 15px; font-weight: 700; color: var(--ink-2); line-height: 1.7; }
+.export-summary b { color: var(--indigo-d); }
+.export-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.export-chips span { font-size: 12px; font-weight: 700; background: var(--sand); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--ink-2); }
+.export-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.export-actions .btn { flex: 1 1 200px; }
+.export-note { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.how-card { margin-top: 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.how-card h3 { font-size: 17px; font-weight: 800; }
+.how-card ol { margin-top: 12px; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: var(--ink-2); font-weight: 500; }
+.how-card ol li::marker { color: var(--indigo); font-weight: 800; }
+
+/* ───────── footer ───────── */
+.footer { background: var(--ink); color: #C9D0E0; padding: 40px 0 46px; }
+.footer-in { display: flex; flex-direction: column; gap: 14px; }
+.footer-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 16px; }
+.footer-brand .brand-mark { width: 32px; height: 32px; border-radius: 9px; font-size: 12px; }
+.footer p { font-size: 13px; line-height: 1.65; color: #AEB7CB; max-width: 860px; }
+.footer .footer-notice { color: #E6E9F2; font-weight: 600; }
+.footer-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: #8C97AF; font-weight: 600; }
+
+/* ───────── toast ───────── */
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 700;
+  padding: 12px 20px; border-radius: 999px; box-shadow: 0 12px 30px rgba(26, 34, 51, 0.3);
+  z-index: 300; max-width: calc(100vw - 32px); text-align: center; line-height: 1.45;
+}
+
+/* ───────── modal ───────── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 250; background: rgba(26, 34, 51, 0.52);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.modal-card {
+  position: relative; background: var(--white); border-radius: 22px; padding: 26px 24px 24px;
+  width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(26, 34, 51, 0.3);
+}
+.modal-card h3 { font-size: 20px; font-weight: 900; padding-right: 36px; }
+.modal-x {
+  position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--sand); font-size: 14px; font-weight: 800; cursor: pointer; color: var(--ink-2);
+  display: grid; place-items: center; line-height: 1;
+}
+.modal-x:hover { background: var(--sand-2); }
+.modal-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.install-steps { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.install-step { border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; background: var(--sand); }
+.install-step strong { display: block; font-size: 14px; font-weight: 800; }
+.install-step span { display: block; margin-top: 3px; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+#installNowBtn { margin-top: 16px; width: 100%; }
+.fallback-area { margin-top: 14px; }
+.fallback-area textarea {
+  width: 100%; min-height: 190px; border: 1.5px solid var(--line-2); border-radius: 12px; padding: 12px;
+  background: var(--sand); font-size: 13px; line-height: 1.6; color: var(--ink); resize: vertical;
+}
+.fallback-actions { display: flex; gap: 8px; margin-top: 10px; }
+.fallback-actions .btn { flex: 1; }
+
+/* ───────── responsive ───────── */
+@media (max-width: 1020px) {
+  .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .topnav { display: none; }
+  .install-btn { margin-left: auto; }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 18px; }
+  .topbar-in { padding: 9px 18px; gap: 10px; }
+  .hero-in { padding-top: 46px; padding-bottom: 44px; }
+  .sec { padding: 52px 0; }
+  .sec-head { margin-bottom: 24px; }
+  .biz-grid { grid-template-columns: 1fr; }
+  .role-grid, .tpl-grid { grid-template-columns: 1fr; }
+  .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .breakdown { grid-template-columns: 1fr; }
+  .export-card { padding: 18px; }
+  .how-card { padding: 18px; }
+}
+@media (max-width: 560px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 14px 13px 13px; }
+  .kpi strong { font-size: 21px; }
+  .kpi small { font-size: 10.5px; }
+  .brand-txt small { display: none; }
+  .install-btn { padding: 9px 12px; font-size: 13px; border-radius: 10px; }
+  .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .ind-tile { padding: 13px 12px; }
+  .ind-tile strong { font-size: 14px; }
+  .ind-tile small { font-size: 11px; }
+  .week-grid { grid-template-columns: 1fr; }
+  .chip { padding: 7px 12px; font-size: 13px; }
+  .sched-actions { width: 100%; }
+  .sched-actions .btn { flex: 1 1 auto; }
+  .export-actions .btn { flex: 1 1 100%; }
+  .team-bar h3 { font-size: 18px; }
+  .day-card { padding: 12px 13px; }
+}
+@media (max-width: 380px) {
+  .wrap { padding: 0 14px; }
+  .topbar-in { padding: 9px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="AI 팀룸 홈으로 이동">
+      <span class="brand-mark" aria-hidden="true">AT</span>
+      <span class="brand-txt"><strong>AI 팀룸</strong><small>AI TeamRoom</small></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#team">팀 편성</a>
+      <a href="#board">업무 50</a>
+      <a href="#schedule">시간표·절감</a>
+      <a href="#export">내보내기</a>
+    </nav>
+    <button id="installBtn" class="btn btn-ghost install-btn" type="button" aria-label="앱 설치 안내 열기">📲 앱 설치</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <span class="kicker">✨ 소상공인 · 1인 창업자 무료 워크스페이스</span>
+      <h1>AI 직원 <em>11명</em>이<br>우리 가게 <em>팀</em>이 됩니다</h1>
+      <p class="hero-lead">업종만 고르면 <strong>마케팅·콘텐츠·CS·세무·법무·데이터</strong>까지 역할별 AI 직원이 자동 편성되고, 반복 업무 50개를 골라 담으면 <strong>주간 루틴표와 월 절감 시간·가치</strong>까지 한 번에 정리해 드립니다.</p>
+      <div class="hero-stats" aria-label="주요 특징">
+        <div class="stat"><strong>7</strong><span>업종별 AI 팀</span></div>
+        <div class="stat"><strong>11</strong><span>역할 AI 직원</span></div>
+        <div class="stat"><strong>50</strong><span>반복 업무 템플릿</span></div>
+        <div class="stat"><strong>0원</strong><span>설치·이용료</span></div>
+      </div>
+      <div class="notice" role="note">
+        <span aria-hidden="true">💡</span>
+        <p id="honestNotice">실제 외부 메일·슬랙 자동 발송 대신, ChatGPT·Claude·Gemini 등 AI에 바로 붙여 넣어 쓰는 팀 역할·반복 업무 설계 및 프롬프트 패키지 도구입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="team" aria-labelledby="teamH">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01 · AI TEAM</span>
+        <h2 id="teamH">업종별 AI 직원 팀 자동 편성</h2>
+        <p>우리 업종을 고르면 공통 10개 역할에 업종 전문가 1명이 더해져 <strong>AI 직원 11명</strong>의 팀이 만들어집니다. 카드마다 바로 붙여 넣어 쓰는 역할 프롬프트가 들어 있어요.</p>
+      </div>
+      <div id="industryTiles" class="ind-grid" role="group" aria-label="업종 선택"></div>
+
+      <div class="biz-card">
+        <h3>우리 사업 정보 <small>선택 입력 — 복사하는 프롬프트의 [상호]·[지역]·[소개] 자리에 자동으로 채워져요</small></h3>
+        <div class="biz-grid">
+          <label>상호<input id="bizName" type="text" maxlength="30" placeholder="예: ○○카페" autocomplete="off"></label>
+          <label>지역<input id="bizRegion" type="text" maxlength="30" placeholder="예: ○○시 ○○동" autocomplete="off"></label>
+          <label>한 줄 소개<input id="bizIntro" type="text" maxlength="60" placeholder="예: 수제 디저트가 맛있는 동네 카페" autocomplete="off"></label>
+        </div>
+      </div>
+
+      <div class="team-bar">
+        <h3 id="teamTitle">☕ 카페·베이커리 AI 팀 <span id="roleCount" class="count-pill">11명</span></h3>
+        <button id="copyAllRoles" class="btn btn-sm btn-gold" type="button">📋 팀 전체 프롬프트 복사</button>
+      </div>
+      <div id="roleGrid" class="role-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec sec-sand" id="board" aria-labelledby="boardH">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02 · TASK BOARD</span>
+        <h2 id="boardH">반복 업무 50개 템플릿 보드</h2>
+        <p>매일·매주·매월 반복되는 일을 골라 <strong>내 팀에 추가</strong>하면 주간 루틴표와 절감 시뮬레이터가 자동으로 만들어집니다. 각 업무에는 실전 프롬프트가 붙어 있어요.</p>
+      </div>
+      <div class="board-tools">
+        <div id="freqChips" class="chips" role="group" aria-label="반복 주기 필터">
+          <button class="chip is-active" type="button" data-freq="all" aria-pressed="true">전체 <b>50</b></button>
+          <button class="chip chip-daily" type="button" data-freq="daily" aria-pressed="false">매일 <b>17</b></button>
+          <button class="chip chip-weekly" type="button" data-freq="weekly" aria-pressed="false">매주 <b>20</b></button>
+          <button class="chip chip-monthly" type="button" data-freq="monthly" aria-pressed="false">매월 <b>13</b></button>
+        </div>
+        <div class="search-box">
+          <span aria-hidden="true">🔎</span>
+          <input id="searchInput" type="search" placeholder="업무·설명·프롬프트 검색 (예: 리뷰, 세금, 신메뉴, 예약)" aria-label="반복 업무 검색" autocomplete="off">
+        </div>
+      </div>
+      <p id="boardCount" class="board-count" aria-live="polite"></p>
+      <div id="templateGrid" class="tpl-grid"></div>
+      <div id="boardEmpty" class="empty" hidden>
+        <span class="empty-emoji" aria-hidden="true">🔍</span>
+        <strong>검색 결과가 없어요</strong>
+        <p>다른 키워드로 검색하거나 주기 필터를 ‘전체’로 바꿔 보세요.</p>
+        <button id="boardResetBtn" class="btn btn-sm btn-outline" type="button">필터·검색 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="schedule" aria-labelledby="schedH">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03 · ROUTINE &amp; SAVINGS</span>
+        <h2 id="schedH">내 AI 팀 주간 시간표 &amp; 비용 절감 시뮬레이터</h2>
+        <p>내 팀에 담은 업무를 기준으로 <strong>월~일 주간 루틴표</strong>를 만들고, 월 예상 절감 시간과 가치를 계산합니다.</p>
+      </div>
+
+      <div class="kpis" aria-live="polite">
+        <div class="kpi">
+          <span>담은 업무</span>
+          <strong id="kpiTasks">0개</strong>
+          <small>내 팀에 추가한 반복 업무</small>
+        </div>
+        <div class="kpi">
+          <span>월 반복 횟수</span>
+          <strong id="kpiRuns">0회</strong>
+          <small>매일 20일 · 매주 4주 · 매월 1회 기준</small>
+        </div>
+        <div class="kpi kpi-ind">
+          <span>월 절감 예상 시간</span>
+          <strong id="kpiHours">0.0시간</strong>
+          <small id="kpiMinutes">월 0분</small>
+        </div>
+        <div class="kpi kpi-gold">
+          <span>월 절감 기대 가치</span>
+          <strong id="kpiValue">약 0원</strong>
+          <small>알바·외주 시급 12,000원 기준 참고 추정</small>
+        </div>
+      </div>
+      <p class="sim-note">※ 절감 시간·가치는 담은 업무의 예상 소요 시간 × 반복 횟수로 계산하고, 사람을 따로 쓰는 외주·알바 비용(시급 12,000원)과 단순 비교한 <strong>참고 추정치</strong>입니다. 실제 절감 효과는 업무 난이도, AI 활용 숙련도, 결과를 검토·수정하는 시간에 따라 달라집니다. 사람을 대신해 자동으로 일을 처리하는 것이 아니라, AI에 붙여 넣을 프롬프트로 반복 업무 시간을 줄이는 것을 뜻합니다.</p>
+
+      <div id="breakdown" class="breakdown"></div>
+
+      <div class="sched-head">
+        <h3>주간 루틴표</h3>
+        <div class="sched-actions">
+          <button id="recommendBtn" class="btn btn-sm btn-ind" type="button">✨ 추천 6개 자동 담기</button>
+          <button id="clearBtn" class="btn btn-sm btn-ghost" type="button">내 팀 비우기</button>
+        </div>
+      </div>
+      <div id="schedEmpty" class="empty" hidden>
+        <span class="empty-emoji" aria-hidden="true">🗓️</span>
+        <strong>아직 담은 업무가 없어요</strong>
+        <p>위의 50개 템플릿 보드에서 ‘＋ 내 팀에 추가’를 누르거나, 아래 버튼으로 우리 업종 추천 6개를 바로 담아 보세요.</p>
+        <button id="emptyRecommendBtn" class="btn btn-sm btn-ind" type="button">✨ 추천 6개 자동 담기</button>
+      </div>
+      <div id="weekGrid" class="week-grid"></div>
+      <p class="sched-rule">배치 규칙 — 매일 업무는 월~일 매일, 매주 업무는 월~금에 고르게, 매월 업무는 매월 1주차 월~금에 배치됩니다.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-sand" id="export" aria-labelledby="exportH">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04 · EXPORT</span>
+        <h2 id="exportH">전체 팀 설계도 내려받기</h2>
+        <p>지금 편성된 AI 직원 11명, 담은 업무의 프롬프트, 주간 시간표, 절감 추정치를 JSON 또는 텍스트 파일로 저장해 두고 두고두고 쓰세요.</p>
+      </div>
+
+      <div class="export-card">
+        <div>
+          <p id="exportSummary" class="export-summary"></p>
+          <div id="exportChips" class="export-chips"></div>
+        </div>
+        <div class="export-actions">
+          <button id="exportJsonBtn" class="btn btn-ind" type="button">⬇️ JSON 설계도 내려받기</button>
+          <button id="exportTxtBtn" class="btn btn-gold" type="button">⬇️ 텍스트(.txt) 설계도 내려받기</button>
+          <button id="copyReportBtn" class="btn btn-ghost" type="button">📋 설계도 요약 복사</button>
+        </div>
+        <p class="export-note">파일은 이 기기의 다운로드 폴더에 저장됩니다. 입력한 내용과 담은 업무는 외부 서버로 전송되지 않으며, 이 브라우저의 localStorage(aiteamroom.v1)에만 저장돼요.</p>
+      </div>
+
+      <div class="how-card">
+        <h3>이렇게 쓰세요</h3>
+        <ol>
+          <li>위에서 우리 업종을 고르고, AI 직원 카드의 <strong>프롬프트 복사</strong>를 누릅니다.</li>
+          <li>ChatGPT · Claude · Gemini 등 AI 대화창에 붙여 넣고, 대괄호로 표시된 [ ] 안의 내용을 우리 사업에 맞게 바꿔 보냅니다.</li>
+          <li>반복 업무 보드에서 필요한 업무를 <strong>내 팀에 추가</strong>하고, 주간 루틴표를 보며 매일·매주·매월 프롬프트를 하나씩 활용합니다.</li>
+          <li>이 앱은 어떤 메일·메시지도 자동 발송하지 않습니다. AI가 만든 결과는 꼭 직접 확인한 뒤 필요한 곳에 복사해 사용하세요.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true">AT</span> AI 팀룸 · AI TeamRoom</div>
+    <p class="footer-notice" id="footerNotice">실제 외부 메일·슬랙 자동 발송 대신, ChatGPT·Claude·Gemini 등 AI에 바로 붙여 넣어 쓰는 팀 역할·반복 업무 설계 및 프롬프트 패키지 도구입니다.</p>
+    <p>소상공인·1인 창업자를 위한 무료 워크스페이스 웹앱(PWA)입니다. 세무·법무 관련 내용은 일반적인 정보 정리이며 전문가 자문을 대신하지 않습니다. ChatGPT·Claude·Gemini 등 외부 AI 서비스 이용 시 각 서비스의 약관과 개인정보 처리방침을 확인하세요. 모든 기록은 이 기기의 브라우저에만 저장됩니다.</p>
+    <div class="footer-meta">
+      <span>AI 팀룸 v1.0</span>
+      <span>업종 7 · AI 직원 11명 · 반복 업무 50개</span>
+      <span>설치·이용료 0원</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- 앱 설치 안내 모달 -->
+<div id="installModal" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button class="modal-x" type="button" data-close-modal aria-label="설치 안내 닫기">✕</button>
+    <h3 id="installTitle">📲 홈 화면에 앱처럼 설치하기</h3>
+    <p class="modal-note" style="margin-top:8px">한 번 설치하면 주소창 없이 앱처럼 열리고, 인터넷이 잠깐 끊겨도 열려요.</p>
+    <button id="installNowBtn" class="btn btn-ind" type="button" hidden>지금 설치하기</button>
+    <div class="install-steps">
+      <div class="install-step">
+        <strong>📱 Android · Chrome</strong>
+        <span>오른쪽 위 ⋮ 메뉴 → ‘홈 화면에 추가’ 또는 ‘앱 설치’를 누르세요.</span>
+      </div>
+      <div class="install-step">
+        <strong>📱 iPhone · Safari</strong>
+        <span>아래 공유 버튼(□↑) → ‘홈 화면에 추가’ → 오른쪽 위 ‘추가’를 누르세요.</span>
+      </div>
+      <div class="install-step">
+        <strong>💻 PC · Chrome / Edge</strong>
+        <span>주소창 오른쪽의 설치 아이콘을 누르거나, 브라우저 메뉴 → ‘앱으로 설치’를 선택하세요.</span>
+      </div>
+    </div>
+    <p class="modal-note">이미 홈 화면에 설치되어 있다면 이 안내를 닫으셔도 됩니다. 브라우저가 설치를 지원하면 ‘지금 설치하기’ 버튼이 나타나요.</p>
+  </div>
+</div>
+
+<!-- 복사 실패 시 인라인 폴백 모달 -->
+<div id="copyModal" class="modal-backdrop" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+    <button class="modal-x" type="button" data-close-modal aria-label="복사 창 닫기">✕</button>
+    <h3 id="copyTitle">📋 직접 복사해 주세요</h3>
+    <p id="copyFallbackMsg" class="modal-note" style="margin-top:8px">자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 AI 대화창에 붙여 넣어 주세요.</p>
+    <div class="fallback-area">
+      <textarea id="copyFallbackText" readonly aria-label="복사할 프롬프트 내용"></textarea>
+      <div class="fallback-actions">
+        <button id="copySelectBtn" class="btn btn-sm btn-outline" type="button">전체 선택</button>
+        <button class="btn btn-sm btn-ind" type="button" data-close-modal>닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div style="padding:24px;text-align:center;font-weight:700">이 앱은 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켜고 새로고침해 주세요.</div>
+</noscript>
+
+
+<script>
+/* AI 팀룸 (AI TeamRoom) — 데이터
+   - 7개 업종 × AI 직원 11명(공통 10 + 업종 전문 1)
+   - 반복 업무 템플릿 50개 (매일 17 · 매주 20 · 매월 13)
+   - 외부 요청 없음. 모든 값은 이 파일 안에만 있다. */
+
+var HONEST_NOTICE = '실제 외부 메일·슬랙 자동 발송 대신, ChatGPT·Claude·Gemini 등 AI에 바로 붙여 넣어 쓰는 팀 역할·반복 업무 설계 및 프롬프트 패키지 도구입니다.';
+
+var HOURLY_WAGE = 12000;
+var RUNS_PER_MONTH = { daily: 20, weekly: 4, monthly: 1 };
+var FREQ_LABEL = { daily: '매일', weekly: '매주', monthly: '매월' };
+
+var ROLE_BASE = [
+  { id: 'marketing', emoji: '📣', name: '마케팅 팀장' },
+  { id: 'writer', emoji: '✍️', name: '블로그·인스타 작가' },
+  { id: 'cs', emoji: '💬', name: '리뷰·CS 매니저' },
+  { id: 'tax', emoji: '🧾', name: '세무·지원금 비서' },
+  { id: 'legal', emoji: '⚖️', name: '계약·법무 점검' },
+  { id: 'price', emoji: '📊', name: '가격·경쟁 분석' },
+  { id: 'shortform', emoji: '🎞️', name: 'SNS 숏폼 기획' },
+  { id: 'booking', emoji: '🗓️', name: '예약·일정 코디' },
+  { id: 'global', emoji: '🌏', name: '해외 관광객 통역' },
+  { id: 'data', emoji: '📈', name: '데이터 리포터' }
+];
+
+var INDUSTRIES = [
+  {
+    key: 'cafe', label: '카페·베이커리', short: '카페', emoji: '☕',
+    desc: '동네 카페, 베이커리, 디저트샵',
+    special: { id: 'special', emoji: '🧁', name: '시즌 메뉴·레시피 개발자' },
+    recommended: ['D01', 'D03', 'W01', 'W02', 'M01', 'W16'],
+    roles: {
+      marketing: {
+        tag: '월간 마케팅 캘린더와 단골 이벤트 설계',
+        duties: ['월간 프로모션·시즌 캠페인 기획', '단골 재방문·스탬프 아이디어', '주변 상권 제휴 제안'],
+        prompt: '동네 카페·베이커리의 매출 목표와 시즌(예: 신메뉴 출시, 시험 기간, 연말)에 맞춰 월간 마케팅 캘린더를 짜고, 비용이 거의 들지 않는 단골 재방문 이벤트와 주변 상권 제휴 아이디어를 실행 순서·예상 효과와 함께 제안해 주세요.'
+      },
+      writer: {
+        tag: '블로그·인스타 카페 이야기 콘텐츠',
+        duties: ['네이버 블로그·인스타 카드뉴스 원고', '신메뉴 스토리텔링 문구', '지역 검색에 걸리는 글 제목'],
+        prompt: '우리 카페의 시그니처 메뉴, 원두·베이커리 이야기, 매장 분위기를 소재로 네이버 블로그 1편과 인스타 캐러셀 카드 5장의 원고를 써 주세요. 제목에는 지역명과 메뉴 키워드를 넣고, 사진 촬영 가이드와 해시태그 10개도 함께 제안해 주세요.'
+      },
+      cs: {
+        tag: '리뷰 답글과 손님 문의 응대',
+        duties: ['네이버·카카오 리뷰 정중한 답글', '단체·주차·와이파이 문의 FAQ', '아쉬운 리뷰 사과·재방문 문구'],
+        prompt: '네이버 플레이스·카카오맵 리뷰와 DM 문의에 답할 정중하고 따뜻한 답글을 써 주세요. 칭찬 리뷰는 감사하게, 아쉬운 리뷰는 사과와 재방문 초대를 담고, 자주 묻는 질문(주차·단체석·반려동물·와이파이)은 FAQ 표로 정리해 주세요.'
+      },
+      tax: {
+        tag: '영수증 정리와 소상공인 지원금 챙기기',
+        duties: ['재료·포장재 매입 영수증 정리', '부가세·종합소득세 일정 관리', '카페·소상공인 지원금 공고 찾기'],
+        prompt: '카페 사업자의 영수증·세금계산서 내역을 항목별로 분류하고, 부가세·종합소득세 신고 일정을 정리해 주세요. 또 소상공인·자영업자가 신청할 수 있는 지원금·정책자금 공고 유형과 준비 서류 체크리스트를 알려 주세요. 세무 신고는 전문가 확인이 필요하다는 점도 짚어 주세요.'
+      },
+      legal: {
+        tag: '임대차·아르바이트·개인정보 동의 점검',
+        duties: ['상가 임대차 계약 특약 확인', '아르바이트 근로계약서 점검', 'CCTV·사진 촬영 안내문 문구'],
+        prompt: '카페 운영에 필요한 상가 임대차 계약서 특약, 아르바이트 근로계약서, 개인정보 수집·사진 촬영 안내문을 점검해 주세요. 위험해 보이는 조항과 빠진 항목을 표로 정리하고, 수정 제안 문구를 작성해 주세요. 최종 판단은 변호사·공인노무사 확인이 필요하다고 안내해 주세요.'
+      },
+      price: {
+        tag: '메뉴 원가·주변 카페 가격 비교',
+        duties: ['메뉴별 원가와 마진 계산', '주변 카페 가격·프로모션 비교', '가격 인상 타이밍 제안'],
+        prompt: '메뉴별 재료 원가와 판매가를 입력할 수 있는 표를 만들고 마진율을 계산해 주세요. 주변 경쟁 카페의 가격대·세트 구성·할인 프로모션을 비교하는 조사표와, 가격을 유지하거나 조정할 때의 기준을 제안해 주세요.'
+      },
+      shortform: {
+        tag: '릴스·쇼츠·틱톡 카페 영상 기획',
+        duties: ['15~30초 영상 훅·대본', '신메뉴 제조·매장 투어 콘티', '촬영 컷 리스트와 자막'],
+        prompt: '카페 신메뉴, 라떼아트, 베이커리 굽는 소리, 매장 분위기를 소재로 릴스·쇼츠·틱톡용 15~30초 영상 3편의 후킹 첫 문장, 장면별 대본, 자막, 배경음악 분위기를 제안해 주세요.'
+      },
+      booking: {
+        tag: '예약·단체석·클래스 일정 관리',
+        duties: ['예약·단체석 답변과 캘린더 정리', '원두 클래스·베이킹 체험 안내', '노쇼 방지 리마인더 문구'],
+        prompt: '카페 예약·단체석·원데이 클래스 문의를 정리하는 표와 답변 템플릿을 만들어 주세요. 예약 확정·리마인더·당일 안내 문자 문구와 노쇼를 줄이는 안내 방법도 함께 제안해 주세요.'
+      },
+      global: {
+        tag: '외국인 관광객 응대와 메뉴 안내',
+        duties: ['영어·일어·중국어 메뉴 소개', '주문·알레르기·포장 응대 회화', '지도·결제 안내 간판 문구'],
+        prompt: '외국인 관광객이 카페에서 주문할 때 필요한 영어·일본어·중국어 메뉴 소개 문구와 응대 회화를 만들어 주세요. 알레르기·채식·디카페인·포장 여부를 묻고 답하는 표현, 카드·간편결제 안내 문구도 포함해 주세요.'
+      },
+      data: {
+        tag: '매출·인기 메뉴·시간대 리포트',
+        duties: ['일별·주별 매출 요약', '시간대·요일별 손님 패턴', '인기·비인기 메뉴 분석'],
+        prompt: '매출 기록과 판매 메뉴 데이터를 넣으면 주간·월간 매출 요약, 시간대·요일별 손님 패턴, 인기 메뉴와 안 팔리는 메뉴를 분석해 주세요. 표와 핵심 지표 3개, 다음 주에 바꿔 볼 액션 3가지를 정리해 주세요.'
+      },
+      special: {
+        tag: '계절 음료·베이커리 신메뉴와 원가 설계',
+        duties: ['시즌 음료·디저트 아이디어', '레시피·제조 순서 정리', '원가·판매가·메뉴 이름 제안'],
+        prompt: '계절과 지역 특산물(예: 딸기, 복숭아, 단호박, 지역 농산물)을 활용한 시즌 음료·베이커리 신메뉴 5가지를 제안해 주세요. 각 메뉴의 레시피 구성, 제조 순서, 예상 원가와 추천 판매가, SNS에서 눈에 띄는 메뉴 이름을 함께 정리해 주세요.'
+      }
+    }
+  },
+  {
+    key: 'stay', label: '펜션·숙박', short: '펜션·숙박', emoji: '🏡',
+    desc: '펜션, 게스트하우스, 풀빌라',
+    special: { id: 'special', emoji: '🧺', name: '객실·청결 매니저' },
+    recommended: ['D01', 'D03', 'W01', 'W02', 'M01', 'W17'],
+    roles: {
+      marketing: {
+        tag: '비수기·성수기 예약 캠페인과 재방문 혜택',
+        duties: ['성수기·비수기 요금 프로모션', '연박·재방문 혜택 설계', '지역 축제·연휴 홍보'],
+        prompt: '펜션·숙박업의 성수기·비수기·주말·평일 요금 전략에 맞춰 월간 마케팅 캘린더를 짜 주세요. 조용한 평일 할인, 연박 혜택, 재방문 쿠폰, 지역 축제·연휴에 맞춘 홍보 아이디어를 예상 효과와 함께 제안해 주세요.'
+      },
+      writer: {
+        tag: '예약 전환을 부르는 숙소 소개·블로그 글',
+        duties: ['숙소·객실 소개 블로그 원고', '인스타 카드뉴스 5장 문구', '지역 여행 코스 콘텐츠'],
+        prompt: '우리 펜션의 객실, 뷰, 조식·바비큐, 주변 여행 코스를 소개하는 블로그 1편과 인스타 카드 5장 원고를 써 주세요. 사진으로 보여 줄 포인트, 예약 전에 궁금해할 내용, 지역 검색 키워드를 넣은 제목과 해시태그 10개도 함께 제안해 주세요.'
+      },
+      cs: {
+        tag: '예약 문의·리뷰·환불 규정 응대',
+        duties: ['기준 인원·추가 인원·편의시설 FAQ', '체크인·리뷰 답글 템플릿', '날짜 변경·환불 요청 응대'],
+        prompt: '펜션 예약 문의(기준 인원, 추가 인원, 바비큐, 반려동물, 조식, 입·퇴실 시간)에 대한 친절한 답변 템플릿을 만들어 주세요. 체크인 안내, 리뷰 답글, 날짜 변경·환불 요청에 정중하게 대응하는 문구도 포함해 주세요.'
+      },
+      tax: {
+        tag: '숙박업 세금·영수증·지원금 정리',
+        duties: ['카드 매출·현금영수증 정리', '부가세·종합소득세 일정', '관광·숙박업 지원금 찾기'],
+        prompt: '숙박업 사업자의 카드 매출·현금영수증·지출 내역을 정리하는 방법과 부가세·종합소득세 신고 일정을 알려 주세요. 관광·숙박업 소상공인이 확인할 수 있는 지원금 공고 유형과 필요 서류 체크리스트도 정리해 주세요. 세무 신고는 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      legal: {
+        tag: '숙박 계약·이용약관·안전 안내 점검',
+        duties: ['예약 이용약관·환불 규정 점검', '반려동물·흡연·소음 안내', '화재·안전 수칙 문구'],
+        prompt: '펜션 예약 이용약관, 환불 규정, 미성년자·반려동물·흡연·소음 안내, 화재·안전 수칙 문구를 점검해 주세요. 빠진 항목과 분쟁이 생기기 쉬운 조항을 표로 정리하고, 손님이 읽기 쉬운 안내문으로 다시 써 주세요. 최종 판단은 변호사 등 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      price: {
+        tag: '객실 요금표·주말 할증·주변 숙소 비교',
+        duties: ['객실별 평일·주말·성수기 요금표', '주변 펜션·리조트 가격 비교', '연박 할인 계산'],
+        prompt: '객실 유형별 평일·주말·성수기 요금표를 만들고, 주변 펜션·리조트의 가격대와 구성(조식·바비큐·풀)을 비교하는 조사표를 작성해 주세요. 가격을 올리거나 내릴 때의 기준과 연박 할인 계산 예시도 제안해 주세요.'
+      },
+      shortform: {
+        tag: '숙소 감성 릴스·쇼츠 영상 기획',
+        duties: ['풍경·조식·바비큐 15~30초 대본', '체크인 동선·객실 투어 콘티', '촬영 컷 리스트·자막'],
+        prompt: '펜션의 창밖 풍경, 바비큐, 조식, 풀장, 체크인 동선을 소재로 릴스·쇼츠·틱톡 15~30초 영상 3편의 후킹 문장, 장면별 대본, 자막, 촬영 컷 리스트를 제안해 주세요.'
+      },
+      booking: {
+        tag: '예약 캘린더·체크인·청소 일정 조율',
+        duties: ['객실별 예약 현황표', '체크인 전 안내 문자', '퇴실 후 청소·비품 일정'],
+        prompt: '예약 현황표(객실·입실일·퇴실일·인원·요청사항) 양식을 만들어 주세요. 체크인 전 안내 문자, 퇴실 후 청소·비품 점검 일정, 다음 손님 맞이 준비 체크리스트를 시간 순서대로 정리해 주세요.'
+      },
+      global: {
+        tag: '외국인 투숙객 응대·체크인 안내',
+        duties: ['영어·일어·중국어 체크인 안내', '길 찾기·교통·택시 안내 회화', '와이파이·조식·바비큐 안내 카드'],
+        prompt: '외국인 투숙객을 위한 영어·일본어·중국어 체크인 안내, 길 찾기, 와이파이·조식·바비큐 이용 안내 문구를 만들어 주세요. 주소·교통·택시 호출·긴급 연락처를 설명하는 회화와 안내 카드 문구도 포함해 주세요.'
+      },
+      data: {
+        tag: '예약률·객실별 매출·리뷰 리포트',
+        duties: ['월별 예약률·객실별 매출', '평균 숙박일·채널 비중', '비수기 예약 개선 액션'],
+        prompt: '예약 데이터(날짜·객실·인원·금액·채널)를 넣으면 월별 예약률, 객실별 매출, 평균 숙박일, 채널별 비중을 분석해 주세요. 표와 핵심 지표 3개, 비수기 예약을 늘릴 액션 3가지를 정리해 주세요.'
+      },
+      special: {
+        tag: '객실 청소·체크인·비품 체크리스트',
+        duties: ['객실 유형별 청소 체크리스트', '체크인 전 최종 점검표', '비품 재고·소모품 기준'],
+        prompt: '객실 유형별 청소·정리 체크리스트(침구, 욕실, 주방, 비품, 소모품)와 체크인 전 최종 점검표를 만들어 주세요. 청소 동선과 소요 시간, 비품 재고 기준, 퇴실 후 문제가 자주 생기는 항목도 함께 정리해 주세요.'
+      }
+    }
+  },
+  {
+    key: 'realty', label: '공인중개사', short: '공인중개사', emoji: '🏢',
+    desc: '공인중개사 사무소, 임대·매매',
+    special: { id: 'special', emoji: '🔍', name: '매물 시세·임장 분석가' },
+    recommended: ['D01', 'D03', 'W01', 'W02', 'M01', 'W18'],
+    roles: {
+      marketing: {
+        tag: '매물 홍보와 지역 부동산 콘텐츠 캠페인',
+        duties: ['지역 매물·시세 콘텐츠 캘린더', '단골 고객 소개 이벤트', '지역 이슈 홍보 기획'],
+        prompt: '공인중개사 사무소의 월간 홍보 계획을 짜 주세요. 지역 매물 소개, 시세 정보 콘텐츠, 재개발·교통·학군 이슈, 단골 고객 소개 이벤트를 어떤 채널에 어떤 순서로 올릴지 캘린더로 정리해 주세요.'
+      },
+      writer: {
+        tag: '매물 소개 글과 지역 부동산 블로그',
+        duties: ['문의를 부르는 매물 소개 글', '지역 시세·생활 정보 블로그', '사진 촬영 포인트 제안'],
+        prompt: '매물의 위치·면적·가격·장점을 살려 고객이 문의하고 싶어지는 매물 소개 글과 블로그 1편을 써 주세요. 과장·허위 표현 없이 사실대로 쓰고, 지역 검색 키워드를 넣은 제목과 사진 촬영 포인트도 제안해 주세요.'
+      },
+      cs: {
+        tag: '임차인·매수인 문의 응대와 리뷰 관리',
+        duties: ['임장 예약·계약 조건 응대 스크립트', '대출·관리비·입주 FAQ', '리뷰·후기 답글 예시'],
+        prompt: '매물 문의, 임장 예약, 계약 조건 질문에 답하는 정중한 문자·전화 응대 스크립트를 만들어 주세요. 자주 묻는 질문(대출·관리비·입주 가능일·주차)을 FAQ로 정리하고, 리뷰·후기 답글 예시도 써 주세요.'
+      },
+      tax: {
+        tag: '사무소 세금·경비·중개보수 정리',
+        duties: ['중개보수 수입·사무실 경비 장부', '부가세·종합소득세 일정', '개업·운영 지원금 공고'],
+        prompt: '공인중개사 사무소의 중개보수 수입, 사무실 경비, 광고비를 정리하는 장부 항목과 부가세·종합소득세 신고 일정을 알려 주세요. 개업·운영 관련 지원금 공고 유형과 준비 서류도 정리해 주세요. 세무 신고는 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      legal: {
+        tag: '매물 확인설명서·계약 특약·서류 점검',
+        duties: ['등기부·건축물대장 확인 체크리스트', '계약 특약 문구 예시', '고객 설명 필수 주의사항'],
+        prompt: '매매·전세·월세 계약 시 확인해야 할 서류(등기사항전부증명서, 건축물대장, 계약갱신요구권, 확정일자·전입신고 안내)를 체크리스트로 정리해 주세요. 계약 특약 문구 예시와 고객에게 반드시 설명해야 할 주의사항을 알기 쉽게 써 주세요. 법률 판단은 변호사 등 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      price: {
+        tag: '매물 시세·호가·주변 시세 비교',
+        duties: ['면적·층·연식별 시세 비교표', '적정 가격 판단 기준', '매도인·임대인 설명 근거'],
+        prompt: '매물의 면적·층·연식·역세권 여부를 기준으로 주변 단지·상가 시세와 호가를 비교하는 표를 만들어 주세요. 적정 가격대를 판단하는 기준, 시세 변동 요인, 매도인·임대인에게 설명할 근거를 정리해 주세요.'
+      },
+      shortform: {
+        tag: '매물 임장 영상·숏폼 기획',
+        duties: ['임장 영상 15~30초 대본', '첫 3초 후킹·자막', '부동산 광고 표현 주의'],
+        prompt: '매물 임장 영상과 지역 부동산 정보를 위한 릴스·쇼츠·틱톡 15~30초 대본 3편을 만들어 주세요. 첫 3초 후킹 문장, 보여 줄 장면 순서, 자막, 주의해야 할 광고 표현을 함께 정리해 주세요.'
+      },
+      booking: {
+        tag: '임장 일정·전화 응대·계약 일정 관리',
+        duties: ['임장 예약 고객 관리표', '당일 동선·준비물 체크리스트', '계약·잔금·입주 일정 관리'],
+        prompt: '임장 예약 고객 관리표(호칭, 관심 지역, 예산, 희망 일자)와 일정 확인 문자 템플릿을 만들어 주세요. 임장 당일 동선, 준비물(등기부·지도·체크리스트), 계약·잔금·입주 일정 관리 방법도 정리해 주세요.'
+      },
+      global: {
+        tag: '외국인·다문화 고객 응대 안내',
+        duties: ['영어·일어·중국어 매물 소개', '등기·보증금·관리비 설명', '전입신고·외국인등록 안내'],
+        prompt: '외국인 임차인·매수인을 위한 영어·일본어·중국어 매물 소개와 계약 절차 설명 문구를 만들어 주세요. 등기·보증금·관리비·전입신고·외국인등록 안내를 쉬운 표현으로 정리해 주세요.'
+      },
+      data: {
+        tag: '상담 건수·계약 성사·지역 시장 리포트',
+        duties: ['문의 유형·임장 대비 계약률', '지역·가격대별 수요 분석', '다음 달 영업 액션 제안'],
+        prompt: '상담·임장·계약 데이터를 넣으면 문의 유형별 비율, 임장 대비 계약률, 지역·가격대별 수요를 분석해 주세요. 표와 핵심 지표 3개, 다음 달 영업 액션 3가지를 정리해 주세요.'
+      },
+      special: {
+        tag: '매물 장단점·임장 체크리스트 분석',
+        duties: ['매수·임차인 관점 장단점 5:5', '임장 확인 체크리스트', '협상 포인트 제안'],
+        prompt: '매물 정보(위치·가격·면적·층·연식·주변 환경)를 넣으면 매수자·임차인 관점의 장점 5가지와 단점·확인 사항 5가지를 정리해 주세요. 임장 때 꼭 확인할 체크리스트(수압·채광·소음·주차·관리비·하자)와 협상 포인트도 제안해 주세요.'
+      }
+    }
+  },
+  {
+    key: 'store', label: '스마트스토어', short: '스마트스토어', emoji: '🛒',
+    desc: '온라인 셀러, 스마트스토어, 라이브커머스',
+    special: { id: 'special', emoji: '🔎', name: '상품 페이지 SEO 전문가' },
+    recommended: ['D01', 'D03', 'W01', 'W02', 'M01', 'W19'],
+    roles: {
+      marketing: {
+        tag: '스토어 프로모션·쿠폰·시즌 캠페인',
+        duties: ['쿠폰·타임특가·라이브 캘린더', '예산별 프로모션 선택지', '검색·노출 확대 기획'],
+        prompt: '스마트스토어의 월간 판매 목표에 맞춰 네이버 쇼핑 검색·쿠폰·타임특가·라이브 방송 등 프로모션 캘린더를 짜 주세요. 예산별 선택지와 예상 효과, 실행 순서를 정리해 주세요.'
+      },
+      writer: {
+        tag: '상품 상세문구·블로그·인스타 콘텐츠',
+        duties: ['구매를 부르는 상세페이지 문구', '블로그 1편·인스타 카드 5장', '검색 키워드 상품명·해시태그'],
+        prompt: '상품의 특징과 사용 장면을 살려 고객이 구매하고 싶어지는 상세페이지 문구, 블로그 1편, 인스타 카드 5장 원고를 써 주세요. 과장·허위 표현 없이 사실대로 쓰고, 검색 키워드가 들어간 상품명과 해시태그 10개도 제안해 주세요.'
+      },
+      cs: {
+        tag: '상품 문의·리뷰·교환 반품 응대',
+        duties: ['배송·옵션·교환·환불 답변 템플릿', '자주 묻는 질문 FAQ', '낮은 별점 리뷰 답글·재구매 문구'],
+        prompt: '스마트스토어 고객 문의(배송, 사이즈, 옵션, 교환·반품, 환불)에 답하는 빠르고 친절한 답변 템플릿을 만들어 주세요. 자주 묻는 질문 FAQ, 별점 낮은 리뷰에 대한 정중한 답글, 재구매를 부르는 문구도 함께 정리해 주세요.'
+      },
+      tax: {
+        tag: '온라인 판매 세금·정산·지원금 정리',
+        duties: ['정산금·수수료·광고비 장부', '부가세·종합소득세 일정', '온라인 셀러 지원사업 공고'],
+        prompt: '스마트스토어 정산금·수수료·광고비·매입 영수증을 정리하는 장부 항목과 부가세·종합소득세 신고 일정을 알려 주세요. 온라인 셀러가 확인할 수 있는 지원금·판로 지원 공고 유형과 준비 서류도 정리해 주세요. 세무 신고는 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      legal: {
+        tag: '전자상거래 고지·약관·저작권 점검',
+        duties: ['사업자 정보 고지·청약철회 규정', '개인정보 수집 동의 문구', '상품 사진·글 저작권 주의'],
+        prompt: '온라인 쇼핑몰에 필요한 사업자 정보 고지, 청약철회·교환·반품 규정, 개인정보 수집 동의, 상품 사진·글 저작권 주의사항을 점검해 주세요. 빠진 항목과 수정할 문구를 표로 정리해 주세요. 최종 판단은 변호사 등 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      price: {
+        tag: '상품 원가·마진·경쟁 상품 가격 분석',
+        duties: ['수수료·배송비 포함 실제 마진', '경쟁 상품 가격·배송 비교', '손익분기 판매량 제안'],
+        prompt: '상품별 매입 원가, 배송비, 수수료, 광고비를 포함한 실제 마진을 계산하는 표를 만들어 주세요. 경쟁 상품의 가격대·배송 조건·리뷰 수를 비교하고, 가격을 조정할 때의 기준과 손익분기 판매량을 제안해 주세요.'
+      },
+      shortform: {
+        tag: '상품 소개 릴스·쇼츠·라이브 기획',
+        duties: ['언박싱·사용 전후 15~30초 대본', '라이브 방송 오프닝 멘트', '촬영 컷 리스트·자막'],
+        prompt: '상품의 사용 전후, 언박싱, 사용 장면을 소재로 릴스·쇼츠·틱톡 15~30초 영상 3편의 후킹 첫 문장, 장면별 대본, 자막, 라이브 방송 오프닝 멘트를 제안해 주세요.'
+      },
+      booking: {
+        tag: '주문·배송·재고 일정 코디',
+        duties: ['입고·출고·택배 마감 관리표', '재고 부족 알림 기준', '연휴·특가 배송 공지 문구'],
+        prompt: '주문·배송 일정 관리표(입고일, 출고 마감, 택배사, 배송 지연 안내)와 재고 부족 알림 기준을 만들어 주세요. 명절·연휴·특가 기간에 미리 공지할 배송 안내 문구와 포장·검수 체크리스트도 정리해 주세요.'
+      },
+      global: {
+        tag: '해외 고객·번역 문의 응대',
+        duties: ['영어·일어·중국어 상품 소개', '배송·관세·반품 안내 회화', '해외 판매 표기 주의사항'],
+        prompt: '해외 구매자를 위한 영어·일본어·중국어 상품 소개 문구, 배송·관세·반품 안내, 주문 문의 응대 회화를 만들어 주세요. 해외 판매 시 확인해야 할 표기와 주의사항도 함께 정리해 주세요.'
+      },
+      data: {
+        tag: '매출·전환율·상품별 성과 리포트',
+        duties: ['상품별 판매량·조회수·전환율', '반품률·잘 팔리는 상품 분석', '상세페이지 개선 포인트'],
+        prompt: '상품별 판매량·조회수·전환율·반품률 데이터를 넣으면 주간·월간 성과를 분석해 주세요. 잘 팔리는 상품과 그렇지 않은 상품, 개선이 필요한 상세페이지 포인트를 표와 핵심 지표 3개, 실행 액션 3가지로 정리해 주세요.'
+      },
+      special: {
+        tag: '상품명·키워드·상세페이지 검색 최적화',
+        duties: ['검색에 걸리는 상품명 구성안', '핵심·보조 키워드 목록', '상세페이지 첫 화면 구성'],
+        prompt: '상품의 주요 특징과 고객 검색 의도를 바탕으로 검색에 잘 걸리는 상품명 구성안 5개, 핵심·보조 키워드 목록, 상세페이지 첫 화면 구성(제목·혜택·사진 순서)을 제안해 주세요. 과장 광고나 금지 표현이 없는지도 점검해 주세요.'
+      }
+    }
+  },
+  {
+    key: 'creator', label: '1인 콘텐츠·미디어', short: '콘텐츠·미디어', emoji: '🎬',
+    desc: '유튜브, 블로그, 뉴스레터, 인스타',
+    special: { id: 'special', emoji: '🚀', name: '채널 성장 전략가' },
+    recommended: ['D01', 'D03', 'W01', 'W02', 'M01', 'W20'],
+    roles: {
+      marketing: {
+        tag: '채널 성장 캠페인과 협업 전략',
+        duties: ['콘텐츠 시리즈·커뮤니티 이벤트', '협업·콜라보 제안 리스트', '구독·팔로워 전환 설계'],
+        prompt: '1인 크리에이터 채널의 월간 성장 목표에 맞춰 콘텐츠 시리즈 기획, 협업·콜라보 제안, 커뮤니티 이벤트를 캘린더로 정리해 주세요. 구독자·팔로워 전환을 높이는 실행 순서와 예상 효과도 함께 제안해 주세요.'
+      },
+      writer: {
+        tag: '블로그·뉴스레터·인스타 원고 작성',
+        duties: ['블로그·뉴스레터 1편 원고', '인스타 카드 5장 문구', '후킹 도입부·요약·해시태그'],
+        prompt: '정한 주제로 블로그 1편, 뉴스레터 1편, 인스타 카드 5장의 원고를 써 주세요. 도입부 후킹 문장, 소제목, 핵심 요약, 독자가 저장하고 싶어 하는 실용 포인트와 해시태그 10개를 포함해 주세요.'
+      },
+      cs: {
+        tag: '댓글·DM·커뮤니티 응대',
+        duties: ['칭찬·질문·악플 응대 기준', '협찬 제안 답변 템플릿', '자주 묻는 질문 FAQ 정리'],
+        prompt: '유튜브·인스타·블로그 댓글과 DM에 답할 친근하고 신뢰감 있는 답글 템플릿을 만들어 주세요. 칭찬·질문·악플·협찬 제안에 대한 응대 기준과, 자주 묻는 질문 FAQ도 정리해 주세요.'
+      },
+      tax: {
+        tag: '크리에이터 수입·경비·종합소득세 준비',
+        duties: ['광고·협찬·제휴 수입 정리', '장비·구독료 경비 항목', '콘텐츠 창작 지원사업 공고'],
+        prompt: '광고 수익, 협찬비, 제휴 수수료, 촬영 장비·구독료 경비를 정리하는 장부 항목과 부가세·종합소득세 신고 일정을 알려 주세요. 1인 미디어·콘텐츠 창작자가 확인할 수 있는 지원사업 공고 유형과 준비 서류도 정리해 주세요. 세무 신고는 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      legal: {
+        tag: '저작권·초상권·협찬 표시 점검',
+        duties: ['음악·이미지·폰트 저작권 체크', '출연자 초상권·개인정보 주의', '협찬·광고 표시 기준'],
+        prompt: '콘텐츠에 사용한 음악·이미지·폰트의 저작권, 출연자 초상권, 협찬·광고 표시 기준, 개인정보 노출 주의사항을 점검하는 체크리스트를 만들어 주세요. 위험한 사례와 안전한 대체 문구도 함께 정리해 주세요. 최종 판단은 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      price: {
+        tag: '콘텐츠 단가·협찬 견적·경쟁 채널 분석',
+        duties: ['협찬·광고 단가표', '경쟁 채널 형식·수익화 비교', '견적서 항목·협상 기준'],
+        prompt: '채널 규모와 콘텐츠 유형에 맞는 협찬·광고 단가표를 만들고, 비슷한 분야 경쟁 채널의 콘텐츠 형식·업로드 주기·수익화 방식을 비교하는 표를 작성해 주세요. 견적서에 포함할 항목과 협상 기준도 제안해 주세요.'
+      },
+      shortform: {
+        tag: '숏폼·릴스·쇼츠 대본과 편집 기획',
+        duties: ['15~60초 영상 3편 대본', '첫 3초 후킹·컷 편집 포인트', '썸네일 문구·자막'],
+        prompt: '정한 주제로 릴스·쇼츠·틱톡 15~60초 영상 3편의 후킹 첫 3초, 장면별 대본, 자막, 컷 편집 포인트, 썸네일 문구를 제안해 주세요. 시청 지속 시간을 높이는 구성도 함께 알려 주세요.'
+      },
+      booking: {
+        tag: '콘텐츠 제작·업로드·협찬 일정 관리',
+        duties: ['주제→촬영→편집→업로드 파이프라인', '협찬 마감·업로드 일정표', '촬영 준비물 체크리스트'],
+        prompt: '콘텐츠 제작 파이프라인(주제 선정 → 촬영 → 편집 → 업로드 → 성과 확인)을 주간 일정표로 만들어 주세요. 협찬 마감일, 업로드 요일·시간, 촬영 준비물 체크리스트와 일정 지연을 줄이는 방법도 정리해 주세요.'
+      },
+      global: {
+        tag: '해외 시청자 자막·번역·댓글 응대',
+        duties: ['제목·설명 영어·일어·중국어 번역', '자막 문장 다듬기', '해외 시청자 댓글 답변 표현'],
+        prompt: '영상 제목과 설명을 영어·일본어·중국어로 번역하는 가이드와 자막 문장 다듬기 예시를 만들어 주세요. 해외 시청자 댓글에 답하는 표현과 문화권별로 조심해야 할 표현도 함께 알려 주세요.'
+      },
+      data: {
+        tag: '조회수·구독자·수익 리포트',
+        duties: ['콘텐츠별 조회수·시청 지속 시간', '구독자 증가·수익 분석', '다음 시리즈 추천·액션'],
+        prompt: '콘텐츠별 조회수·시청 지속 시간·구독자 증가·수익 데이터를 넣으면 주간·월간 성과를 분석해 주세요. 잘 된 콘텐츠의 공통점, 다음에 만들 시리즈 추천, 핵심 지표 3개와 실행 액션 3가지를 정리해 주세요.'
+      },
+      special: {
+        tag: '채널 포지셔닝·시리즈·성장 로드맵',
+        duties: ['채널 한 줄 소개·차별화 포인트', '첫 10개 콘텐츠 시리즈 로드맵', '3개월 성장 목표 지표'],
+        prompt: '내 전문 분야와 시청자 고민을 바탕으로 채널 한 줄 소개, 차별화 포인트, 첫 10개 콘텐츠 시리즈 로드맵을 제안해 주세요. 구독·팔로우로 이어지는 마무리 멘트와 3개월 성장 목표 지표도 정리해 주세요.'
+      }
+    }
+  },
+  {
+    key: 'academy', label: '학원·강사', short: '학원·강사', emoji: '📚',
+    desc: '보습·예체능 학원, 공방, 1인 과외',
+    special: { id: 'special', emoji: '🤝', name: '학부모 상담 매니저' },
+    recommended: ['D01', 'D03', 'W01', 'W02', 'M01', 'M12'],
+    roles: {
+      marketing: {
+        tag: '개강·방학 특강·체험수업 홍보 캠페인',
+        duties: ['개강·방학 특강 캘린더', '체험수업·지인 소개 혜택', '학부모 신뢰 홍보 문구'],
+        prompt: '학원·강사의 개강, 방학 특강, 체험수업, 형제·지인 할인 캠페인을 월간 캘린더로 짜 주세요. 학부모가 안심하고 문의할 수 있는 홍보 문구와 채널별 실행 순서를 제안해 주세요.'
+      },
+      writer: {
+        tag: '수업 소개·학부모 후기 블로그·인스타',
+        duties: ['커리큘럼·수업 방식 소개 글', '학생 변화 사례(개인정보 제외)', '상담 신청을 부르는 카드뉴스'],
+        prompt: '우리 학원·수업의 커리큘럼, 수업 방식, 학생 변화 사례를 소개하는 블로그 1편과 인스타 카드 5장 원고를 써 주세요. 학생 이름·점수 등 개인정보는 쓰지 않고, 학부모가 궁금해할 포인트와 상담 신청을 부르는 마무리 문구를 넣어 주세요.'
+      },
+      cs: {
+        tag: '학부모 상담 문의·리뷰 응대',
+        duties: ['수강·레벨테스트·환불 문의 응대', '결석·보강 안내 템플릿', '학부모 FAQ·리뷰 답글'],
+        prompt: '수강 문의, 레벨 테스트, 수강료·환불 규정, 결석 보강에 답하는 정중한 문자·전화 응대 템플릿을 만들어 주세요. 학부모가 많이 묻는 질문 FAQ와 리뷰 감사 답글도 정리해 주세요.'
+      },
+      tax: {
+        tag: '학원·과외 세금·경비·지원금 정리',
+        duties: ['수강료 수입·교재비·강사비 장부', '부가세·종합소득세 일정', '교육 서비스 지원금 공고'],
+        prompt: '수강료 수입, 교재비·임대료·강사비 경비를 정리하는 장부 항목과 부가세·종합소득세 신고 일정을 알려 주세요. 학원·교육 서비스 운영자가 확인할 수 있는 지원금·공고 유형과 준비 서류도 정리해 주세요. 세무 신고는 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      legal: {
+        tag: '수강약관·환불 규정·개인정보 동의 점검',
+        duties: ['수강 계약서·환불 규정 점검', '학생 사진·성적 동의 문구', '안전사고 대비 안내문'],
+        prompt: '학원 수강 계약서, 환불 규정, 개인정보(학생 사진·성적) 수집 동의, 안전사고 대비 안내문을 점검해 주세요. 빠진 항목과 학부모가 신뢰할 수 있는 문구로 수정할 부분을 표로 정리해 주세요. 최종 판단은 변호사 등 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      price: {
+        tag: '수강료·교재비 원가와 주변 학원 비교',
+        duties: ['반별 수강료·원가 계산표', '주변 학원·공방 가격 비교', '할인·형제 혜택 설계'],
+        prompt: '반별·수업별 수강료와 원가(강사비, 교재비, 임대료, 재료비)를 계산하는 표를 만들고, 주변 학원·공방의 수강료와 수업 구성을 비교해 주세요. 가격을 정하거나 조정할 때의 기준과 할인 설계 예시도 제안해 주세요.'
+      },
+      shortform: {
+        tag: '수업 하이라이트 릴스·쇼츠 기획',
+        duties: ['수업 장면·작품 15~30초 대본', '실력 향상 포인트 자막', '초상권 주의 촬영 가이드'],
+        prompt: '수업 장면, 학생 작품(동의 받은 것만), 실력 향상 포인트를 소재로 릴스·쇼츠·틱톡 15~30초 영상 3편의 후킹 문장, 장면별 대본, 자막, 촬영 시 초상권 주의사항을 정리해 주세요.'
+      },
+      booking: {
+        tag: '수업 일정·보강·상담 예약 관리',
+        duties: ['수업 시간표·레벨테스트 예약표', '결석·보강 관리표', '수업 전 안내 문자 템플릿'],
+        prompt: '수업 시간표, 레벨 테스트·상담 예약표, 결석·보강 관리표를 만들어 주세요. 수업 전 안내 문자, 결석 시 안내 문구, 학부모 상담 일정 조율 템플릿도 함께 정리해 주세요.'
+      },
+      global: {
+        tag: '외국인 학생·학부모 응대 안내',
+        duties: ['영어·일어·중국어 수업 소개', '레벨·등록 절차·교통 안내', '수업 규칙·결석·보강 안내'],
+        prompt: '외국인 학생·학부모를 위한 영어·일본어·중국어 수업 소개, 레벨 안내, 등록 절차, 교통 안내 문구를 만들어 주세요. 수업 규칙과 결석·보강 안내를 쉬운 표현으로 정리해 주세요.'
+      },
+      data: {
+        tag: '수강생·재등록률·반별 성과 리포트',
+        duties: ['반별 수강생·출석률', '재등록률·상담 전환율', '재등록을 높일 액션 제안'],
+        prompt: '반별·수업별 수강생 수, 재등록률, 출석률, 상담 전환율 데이터를 넣으면 월간 성과를 분석해 주세요. 표와 핵심 지표 3개, 재등록을 높일 액션 3가지를 정리해 주세요.'
+      },
+      special: {
+        tag: '학부모 상담 스크립트·수업 피드백',
+        duties: ['상담 흐름별 스크립트', '월간 수업 피드백 문구 템플릿', '민원 응대 표현'],
+        prompt: '학부모 상담의 흐름(인사 → 학생 장점 → 학습 현황 → 목표 → 요청 사항)에 맞춘 상담 스크립트와 월간 수업 피드백 문구 템플릿을 만들어 주세요. 민원·불만 상담 시 감정적으로 대응하지 않는 표현도 함께 정리해 주세요.'
+      }
+    }
+  },
+  {
+    key: 'shop', label: '동네 매장·미용', short: '매장·미용', emoji: '💈',
+    desc: '미용실, 네일, 소매점, 생활 서비스',
+    special: { id: 'special', emoji: '✂️', name: '시술·트렌드 큐레이터' },
+    recommended: ['D01', 'D03', 'W01', 'W02', 'M01', 'M13'],
+    roles: {
+      marketing: {
+        tag: '단골·신규 고객을 부르는 매장 캠페인',
+        duties: ['첫 방문 혜택·재방문 주기 안내', '지인 소개·시즌 프로모션', '저비용 실행 순서 제안'],
+        prompt: '동네 매장·미용실의 월간 마케팅 캘린더를 짜 주세요. 신규 고객 첫 방문 혜택, 단골 재방문 주기 안내, 지인 소개 이벤트, 시즌 프로모션을 비용이 적게 드는 순서로 제안해 주세요.'
+      },
+      writer: {
+        tag: '시술·상품 소개 블로그·인스타 콘텐츠',
+        duties: ['대표 시술·상품 소개 글', '고객 변화 사례(동의 받은 내용)', '지역 키워드 제목·해시태그'],
+        prompt: '우리 매장의 대표 시술·상품, 원장·스태프의 스타일 철학, 고객 변화 사례(동의 받은 내용)를 소개하는 블로그 1편과 인스타 카드 5장 원고를 써 주세요. 지역 검색 키워드를 넣은 제목과 해시태그 10개도 제안해 주세요.'
+      },
+      cs: {
+        tag: '예약 문의·리뷰·불만 응대',
+        duties: ['가격·소요 시간·예약 변경 답변', '아쉬운 후기 사과·재방문 문구', '자주 묻는 질문 FAQ'],
+        prompt: '시술·상품 문의, 가격·소요 시간, 예약 변경·취소, 리뷰 답글에 대한 친절한 답변 템플릿을 만들어 주세요. 아쉬운 후기에 정중하게 사과하고 재방문을 초대하는 문구와 FAQ도 정리해 주세요.'
+      },
+      tax: {
+        tag: '매장 세금·카드·현금영수증·지원금 정리',
+        duties: ['카드 매출·현금영수증 정리', '재료비·임대료 장부 항목', '미용·소매 지원금 공고'],
+        prompt: '매장의 카드 매출·현금영수증·재료비·임대료를 정리하는 장부 항목과 부가세·종합소득세 신고 일정을 알려 주세요. 미용·소매·생활 서비스 소상공인이 확인할 수 있는 지원금 공고 유형과 준비 서류도 정리해 주세요. 세무 신고는 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      legal: {
+        tag: '예약 규정·환불·개인정보·안전 안내 점검',
+        duties: ['예약 취소·노쇼 규정', '시술 전 확인·환불 안내', '위생·안전·사진 동의 문구'],
+        prompt: '미용·소매 매장의 예약 취소·노쇼 규정, 시술 전 확인·환불 안내, 개인정보(사진·연락처) 동의, 위생·안전 안내문을 점검해 주세요. 빠진 항목과 손님이 읽기 쉬운 문구로 수정할 부분을 표로 정리해 주세요. 최종 판단은 전문가 확인이 필요하다고 안내해 주세요.'
+      },
+      price: {
+        tag: '시술·상품 가격표와 주변 매장 비교',
+        duties: ['재료비·시간·인건비 원가 계산', '주변 매장 가격·구성 비교', '세트 메뉴·가격 조정 기준'],
+        prompt: '시술·상품별 원가(재료비, 시간, 인건비)와 가격을 계산하는 표를 만들고, 주변 매장의 가격대와 구성·소요 시간을 비교해 주세요. 가격을 조정하거나 세트 메뉴를 만들 때의 기준을 제안해 주세요.'
+      },
+      shortform: {
+        tag: '시술 전후·매장 분위기 릴스 기획',
+        duties: ['시술 전후 15~30초 대본', '매장 분위기·신규 시술 소개', '촬영 전 초상권 동의 안내'],
+        prompt: '시술 전후 변화(동의 받은 사진만), 매장 분위기, 신규 시술 소개를 소재로 릴스·쇼츠·틱톡 15~30초 영상 3편의 후킹 문장, 장면별 대본, 자막, 촬영 시 초상권 주의사항을 정리해 주세요.'
+      },
+      booking: {
+        tag: '예약 스케줄·시술 시간·리마인더 관리',
+        duties: ['시술별 소요 시간·담당자 스케줄표', '예약 전·당일 리마인더 문자', '노쇼 방지 예약금·취소 안내'],
+        prompt: '예약 스케줄표(시술별 소요 시간, 담당자, 고객 요청)와 예약 전·당일 리마인더 문자 템플릿을 만들어 주세요. 노쇼를 줄이는 예약금·취소 안내 문구와 다음 방문 주기 관리 방법도 정리해 주세요.'
+      },
+      global: {
+        tag: '외국인 고객 응대·시술 안내',
+        duties: ['영어·일어·중국어 시술·가격 소개', '원하는 스타일 확인 질문 표현', '알레르기·시술 전 주의사항'],
+        prompt: '외국인 고객을 위한 영어·일본어·중국어 시술·상품 소개, 가격·소요 시간·예약 안내 문구를 만들어 주세요. 원하는 스타일을 확인하는 질문 표현과 알레르기·시술 전 주의사항 설명도 포함해 주세요.'
+      },
+      data: {
+        tag: '방문 고객·재방문율·시술별 매출 리포트',
+        duties: ['일별 방문 고객·재방문율', '시술·상품별 매출·취소율', '매출을 높일 액션 제안'],
+        prompt: '일별 방문 고객 수, 시술·상품별 매출, 재방문율, 예약 취소율 데이터를 넣으면 주간·월간 성과를 분석해 주세요. 표와 핵심 지표 3개, 매출을 높일 액션 3가지를 정리해 주세요.'
+      },
+      special: {
+        tag: '시즌 시술·트렌드·메뉴판 기획',
+        duties: ['계절·유행 시술 메뉴 5가지', '추천 고객·소요 시간·가격 구성', '메뉴판 문구·예약 추천 멘트'],
+        prompt: '계절과 최근 유행(예: 단발·레이어드 컷, 젤 네일 컬러, 웨이브 펌)에 맞는 시술 메뉴 5가지와 추천 고객·소요 시간·가격 구성을 제안해 주세요. 시술 메뉴판 문구, 예약 시 추천 멘트, SNS 홍보 문구도 함께 정리해 주세요.'
+      }
+    }
+  }
+];
+
+var TEMPLATES = [
+  /* ───── 매일 17 ───── */
+  { id: 'D01', freq: 'daily', cat: '운영', minutes: 10, ind: ['all'],
+    title: '오늘의 우선순위 3가지 정하기',
+    desc: '할 일을 쏟아붓지 말고 매출로 이어지는 3가지부터 정리해요.',
+    prompt: '오늘 우리 가게([상호], [지역])에서 해야 할 일을 정리해 주세요. 매출·고객 응대·콘텐츠·정산 중 지금 가장 효과가 큰 일 3가지를 골라 우선순위와 예상 소요 시간, 바로 시작할 첫 행동을 알려 주세요. 할 일 목록: [오늘 할 일 메모]' },
+  { id: 'D02', freq: 'daily', cat: '고객응대', minutes: 15, ind: ['all'],
+    title: '고객 문의·DM 답장 초안',
+    desc: '정중한 버전과 친근한 버전, 두 가지 톤으로 답장을 준비해요.',
+    prompt: '아래 고객 문의에 정중하고 친근하게 답장할 문구를 2가지 톤(정중한 버전·친근한 버전)으로 써 주세요. 문의 내용: [고객 문의] / 우리 가게가 드릴 수 있는 조건: [가능 여부·가격·일정]' },
+  { id: 'D03', freq: 'daily', cat: '고객응대', minutes: 10, ind: ['all'],
+    title: '신규 리뷰·후기 답글 쓰기',
+    desc: '칭찬은 구체적으로 감사하게, 아쉬움은 개선 약속과 함께 정중하게.',
+    prompt: '아래 리뷰에 답글을 써 주세요. 칭찬 리뷰는 구체적으로 감사하게, 아쉬운 리뷰는 사과와 개선 약속을 담아 정중하게 답해 주세요. 리뷰 내용: [리뷰 원문] / 우리 가게 이름: [상호]' },
+  { id: 'D04', freq: 'daily', cat: '콘텐츠', minutes: 10, ind: ['all'],
+    title: '오늘의 SNS 스토리·피드 아이디어',
+    desc: '날씨와 오늘 상황을 반영한 스토리·피드 아이디어 3개.',
+    prompt: '오늘 [지역] 날씨와 우리 가게([상호]) 상황을 반영해 인스타그램 스토리·피드에 올릴 아이디어 3개를 제안해 주세요. 각 아이디어에 짧은 문구, 해시태그, 찍으면 좋은 사진 1컷을 함께 적어 주세요. 오늘 상황: [날씨·신메뉴·이벤트]' },
+  { id: 'D05', freq: 'daily', cat: '재무', minutes: 10, ind: ['all'],
+    title: '매출·비용 하루 기록 정리',
+    desc: '오늘의 매출·지출을 표로 정리하고 순이익까지 계산해요.',
+    prompt: '오늘의 매출과 지출을 정리하는 표를 만들어 주세요. 항목: 날짜, 구분(매출/지출), 내용, 금액, 결제 수단, 메모. 아래 기록을 표로 정리하고 오늘 순이익도 계산해 주세요. 기록: [오늘 매출·지출 내역]' },
+  { id: 'D06', freq: 'daily', cat: '재무', minutes: 10, ind: ['all'],
+    title: '영수증·지출 내역 분류',
+    desc: '영수증을 장부 항목으로 나누고 증빙 필요 여부를 표시해요.',
+    prompt: '아래 지출 내역을 세무·장부용 항목으로 분류해 주세요. 항목 예: 재료비, 포장재, 임대료, 공과금, 광고비, 교통비, 소모품. 합계와 세금계산서·현금영수증 필요 여부도 표시해 주세요. 내역: [영수증·결제 내역]' },
+  { id: 'D07', freq: 'daily', cat: '운영', minutes: 10, ind: ['all'],
+    title: '재고·준비물 부족 체크',
+    desc: '영업 전에 확인할 재고 목록과 발주 우선순위를 만들어요.',
+    prompt: '오늘 영업 전에 확인할 재고·준비물 체크리스트를 만들어 주세요. 부족한 항목은 발주 수량과 우선순위를 표시해 주세요. 현재 재고: [재고·준비물 현황] / 기준 재고: [평균 사용량]' },
+  { id: 'D08', freq: 'daily', cat: '예약', minutes: 10, ind: ['all'],
+    title: '오늘 예약·방문 일정 확인',
+    desc: '예약을 시간순으로 정리하고 리마인더 문자까지 만들어요.',
+    prompt: '오늘 예약·방문 일정을 시간순으로 정리하고, 고객에게 보낼 확인·리마인더 문자를 만들어 주세요. 예약 정보: [시간·인원·요청사항] / 준비해야 할 것: [준비물]' },
+  { id: 'D09', freq: 'daily', cat: '마케팅', minutes: 5, ind: ['all'],
+    title: '날씨·지역 이슈 맞춤 홍보 한 줄',
+    desc: '비·더위·한파·연휴에 자연스럽게 연결되는 짧은 문구 3개.',
+    prompt: '오늘 [지역] 날씨와 요일, 상황을 반영해 우리 가게([상호]) 홍보 문구 3개를 써 주세요. 비·더위·한파·연휴 등 상황에 자연스럽게 연결하고, SNS·간판·문자에 바로 쓸 수 있는 짧은 한 줄로 만들어 주세요. 오늘 날씨·상황: [날씨·상황]' },
+  { id: 'D10', freq: 'daily', cat: '마케팅', minutes: 10, ind: ['all'],
+    title: '주변 경쟁사·동네 소식 모니터링',
+    desc: '동네 소식을 3줄로 요약하고 기회·위협과 대응 한 가지를 제안해요.',
+    prompt: '오늘 [지역] 동네 상권에서 우리 가게([상호])가 참고할 만한 소식과 경쟁사 동향을 정리할 항목을 알려 주세요. 아래 내용을 3줄 요약하고, 우리 가게에 줄 수 있는 기회·위협과 대응 한 가지를 제안해 주세요. 소식: [동네 소식·경쟁사 소식]' },
+  { id: 'D11', freq: 'daily', cat: '고객응대', minutes: 10, ind: ['all'],
+    title: '고객 불만·요청 요약과 개선 1가지',
+    desc: '불만을 유형별로 묶어 원인을 찾고 바로 고칠 1가지를 정해요.',
+    prompt: '오늘 들어온 고객 불만·요청을 유형별로 묶어 요약하고, 원인과 바로 개선할 수 있는 1가지를 제안해 주세요. 고객에게 다시 안내할 문구도 써 주세요. 내용: [불만·요청 메모]' },
+  { id: 'D12', freq: 'daily', cat: '콘텐츠', minutes: 10, ind: ['all'],
+    title: '신제품·신메뉴·매물 소개 문구 다듬기',
+    desc: '새 메뉴·상품·매물 소개 초안을 제목·포인트·해시태그로 다듬어요.',
+    prompt: '아래 새로 나온 메뉴·상품·매물 소개 초안을 고객이 읽기 쉽고 끌리는 문구로 다듬어 주세요. 제목 3개, 짧은 소개, 주요 포인트 3개, 해시태그 5개로 정리해 주세요. 초안: [소개 초안] / 대상 고객: [주요 고객]' },
+  { id: 'D13', freq: 'daily', cat: '재무', minutes: 10, ind: ['all'],
+    title: '영업 마감 정산·현금 체크표',
+    desc: '매출 합계·결제 수단별 금액·현금 시재를 맞춰 보는 체크표.',
+    prompt: '영업 마감 때 확인할 정산 체크표를 만들어 주세요. 항목: 매출 합계, 결제 수단별 금액, 현금 시재, 카드 전표, 할인·취소, 다음 날 준비. 아래 수치를 넣어 맞는지 점검해 주세요. 수치: [마감 수치]' },
+  { id: 'D14', freq: 'daily', cat: '운영', minutes: 10, ind: ['all'],
+    title: '내일 준비·발주 체크리스트',
+    desc: '내일 일정에 맞춰 오늘 퇴근 전 준비와 발주를 정리해요.',
+    prompt: '내일 영업을 위해 오늘 퇴근 전에 해 둘 준비와 발주 목록을 체크리스트로 만들어 주세요. 내일 일정·예약: [내일 일정] / 부족한 것: [부족 품목]' },
+  { id: 'D15', freq: 'daily', cat: '고객응대', minutes: 15, ind: ['all'],
+    title: '미답장 메일·문자 분류 및 회신 초안',
+    desc: '미답장 메일·문자를 분류하고 중요한 순서대로 답장 초안을 써요.',
+    prompt: '아래 미답장 메일·문자 내용을 분류(예약·문의·제안·불만·광고)하고, 중요한 순서대로 정리한 뒤 각각 답장 초안을 써 주세요. 내용: [메일·문자 내용]' },
+  { id: 'D16', freq: 'daily', cat: '영업', minutes: 10, ind: ['all'],
+    title: '거래처·협업사 팔로업 메시지',
+    desc: '진행 상황과 다음 제안을 담은 짧은 팔로업 메시지를 써요.',
+    prompt: '최근 연락한 거래처·협업사에 보낼 정중하고 짧은 팔로업 메시지를 써 주세요. 진행 상황과 다음에 제안할 것을 한 문장으로 담아 주세요. 상황: [거래처·진행 상황]' },
+  { id: 'D17', freq: 'daily', cat: '법무', minutes: 5, ind: ['all'],
+    title: '계약·서류 만료일 알림 점검',
+    desc: '만료가 다가오는 계약·서류를 표로 정리해 놓쳐요.',
+    prompt: '우리 가게([상호])의 계약·서류 중 만료일이 다가오는 항목을 점검하는 표를 만들어 주세요. 항목: 계약명, 만료일, 남은 기간, 갱신 필요 여부, 담당자. 목록: [계약·서류 목록]' },
+
+  /* ───── 매주 20 (공통 15 + 업종 전용 5) ───── */
+  { id: 'W01', freq: 'weekly', cat: '데이터', minutes: 30, ind: ['all'],
+    title: '주간 매출·지출 요약 리포트',
+    desc: '이번 주 손익과 지난주 대비 변화, 다음 주 개선 액션 3가지.',
+    prompt: '이번 주([날짜 범위]) 매출·지출 기록을 넣으면 주간 손익 요약을 만들어 주세요. 매출 합계, 지출 항목별 합계, 순이익, 지난주 대비 변화, 눈에 띄는 특이사항, 다음 주 개선 액션 3가지를 표와 함께 정리해 주세요. 기록: [이번 주 매출·지출]' },
+  { id: 'W02', freq: 'weekly', cat: '마케팅', minutes: 25, ind: ['all'],
+    title: '다음 주 콘텐츠 캘린더 만들기',
+    desc: '월~일 요일별 주제·채널·문구·준비할 사진을 표로 정리해요.',
+    prompt: '다음 주([날짜 범위]) 우리 가게([상호])의 SNS·블로그 콘텐츠 캘린더를 만들어 주세요. 월요일부터 일요일까지 요일별 주제, 채널(인스타·블로그·카카오 등), 한 줄 문구, 준비할 사진을 표로 정리하고 주제는 [이번 주 소식·계절·이벤트]를 반영해 주세요.' },
+  { id: 'W03', freq: 'weekly', cat: '고객응대', minutes: 20, ind: ['all'],
+    title: '주간 리뷰·문의 트렌드 정리',
+    desc: '칭찬·불만·질문 TOP 3와 개선점 2가지를 뽑아요.',
+    prompt: '이번 주 받은 리뷰와 문의를 넣으면 자주 나온 칭찬·불만·질문 TOP 3를 뽑아 주세요. 각 항목에 대한 답변 방향과 매장·상세페이지에 반영할 개선 2가지를 정리해 주세요. 내용: [이번 주 리뷰·문의]' },
+  { id: 'W04', freq: 'weekly', cat: '데이터', minutes: 20, ind: ['all'],
+    title: '주간 SNS 성과 분석과 개선 3가지',
+    desc: '잘 된 게시물의 공통점과 다음 주에 바꿔 볼 점 3가지.',
+    prompt: '이번 주 SNS 게시물별 조회수·좋아요·저장·댓글·프로필 방문 데이터를 넣으면 잘 된 게시물의 공통점을 분석해 주세요. 다음 주에 바꿔 볼 점 3가지와 바로 재활용할 수 있는 콘텐츠 아이디어 3개를 정리해 주세요. 데이터: [SNS 성과 수치]' },
+  { id: 'W05', freq: 'weekly', cat: '예약', minutes: 15, ind: ['all'],
+    title: '다음 주 예약·일정표 정리',
+    desc: '다음 주 일정을 표로 정리하고 확인 문자까지 만들어요.',
+    prompt: '다음 주 예약·방문·납품·미팅 일정을 표로 정리해 주세요. 날짜, 시간, 내용, 준비물, 고객에게 보낼 확인 문자까지 정리하고 겹치는 일정이나 미리 준비할 것이 있으면 표시해 주세요. 일정: [다음 주 일정]' },
+  { id: 'W06', freq: 'weekly', cat: '운영', minutes: 15, ind: ['all'],
+    title: '주간 발주·재고 보충 리스트',
+    desc: '이번 주 사용량과 재고를 비교해 다음 주 발주표를 만들어요.',
+    prompt: '이번 주 판매·사용량과 현재 재고를 비교해 다음 주에 발주할 품목과 수량을 표로 정리해 주세요. 품목, 현재 재고, 주간 사용량, 발주 수량, 예상 금액, 우선순위를 포함해 주세요. 데이터: [재고·사용량]' },
+  { id: 'W07', freq: 'weekly', cat: '마케팅', minutes: 20, ind: ['all'],
+    title: '주간 경쟁사 가격·이벤트 비교',
+    desc: '주변 경쟁사 3~5곳과 비교해 차별화 아이디어 2가지를 찾아요.',
+    prompt: '주변 경쟁사 3~5곳의 가격·메뉴·이벤트·후기 변화를 비교하는 표를 만들어 주세요. 우리 가게와 비교해 강점·약점을 한 줄씩 정리하고, 이번 주에 시도해 볼 차별화 아이디어 2가지를 제안해 주세요. 조사 내용: [경쟁사 정보]' },
+  { id: 'W08', freq: 'weekly', cat: '콘텐츠', minutes: 30, ind: ['all'],
+    title: '주간 블로그 글 1편 초안',
+    desc: '지역 검색에 걸리는 제목과 소제목, 사진 위치까지 잡아요.',
+    prompt: '[이번 주 주제]로 네이버 블로그 글 1편을 써 주세요. [지역] 검색에 걸리는 제목 3개, 도입부, 소제목 3~4개, 실용 정보, 마무리 문의 유도 문구로 구성하고 사진을 넣을 위치도 표시해 주세요. 주제: [주제] / 가게: [상호]' },
+  { id: 'W09', freq: 'weekly', cat: '콘텐츠', minutes: 30, ind: ['all'],
+    title: '주간 숏폼 영상 2편 기획·대본',
+    desc: '릴스·쇼츠·틱톡 2편의 후킹 문장과 장면별 대본을 써요.',
+    prompt: '이번 주에 올릴 릴스·쇼츠·틱톡 영상 2편을 기획해 주세요. 각 영상마다 후킹 첫 3초 문장, 15~30초 장면별 대본, 자막, 촬영 컷 리스트, 해시태그 5개를 정리해 주세요. 소재: [이번 주 소재·신메뉴·이벤트]' },
+  { id: 'W10', freq: 'weekly', cat: '재무', minutes: 15, ind: ['all'],
+    title: '고정비·구독료 점검',
+    desc: '안 쓰는 구독을 찾아내고 월 절약 금액을 계산해요.',
+    prompt: '우리 가게의 월 고정비와 구독 서비스를 점검하는 표를 만들어 주세요. 항목: 이름, 월 금액, 갱신일, 실제 사용 여부, 유지·해지 추천. 아래 목록을 보고 줄일 수 있는 비용과 절약 금액을 계산해 주세요. 목록: [고정비·구독 목록]' },
+  { id: 'W11', freq: 'weekly', cat: '고객응대', minutes: 20, ind: ['all'],
+    title: '고객 피드백 개선안 정리',
+    desc: '반복되는 의견을 3가지로 묶어 개선안·기한을 표로 정리해요.',
+    prompt: '이번 주 고객 피드백을 넣으면 반복되는 의견을 3가지로 묶고, 각각 바로 실행할 개선안과 담당·기한을 표로 정리해 주세요. 고객에게 개선 사실을 알릴 짧은 문구도 써 주세요. 피드백: [고객 의견]' },
+  { id: 'W12', freq: 'weekly', cat: '재무', minutes: 10, ind: ['all'],
+    title: '세금·납부 일정 주간 체크',
+    desc: '이번 주·다음 주 세금·공과금·카드 결제 일정을 점검해요.',
+    prompt: '이번 주와 다음 주에 확인해야 할 세금·공과금·4대보험·카드 결제 일정을 정리해 주세요. 각 항목의 준비 서류와 미리 해 둘 일을 체크리스트로 만들어 주세요. 기준 월: [연월] / 사업 형태: [사업자 유형]' },
+  { id: 'W13', freq: 'weekly', cat: '재무', minutes: 15, ind: ['all'],
+    title: '지원금·공고 주간 스캔',
+    desc: '이번 주 확인할 소상공인 지원금·정책자금 공고 체크리스트.',
+    prompt: '이번 주에 확인할 만한 소상공인·자영업자 지원금, 정책자금, 판로·마케팅 지원 공고를 찾는 체크리스트를 만들어 주세요. 공고명·신청 기간·대상·준비 서류를 확인하는 방법과 놓치기 쉬운 점을 정리해 주세요. 업종: [업종] / 지역: [지역]' },
+  { id: 'W14', freq: 'weekly', cat: '법무', minutes: 15, ind: ['all'],
+    title: '계약·서류 만료 점검표',
+    desc: '보험·임대차·유지보수·인증서류의 갱신 시점을 한눈에 봐요.',
+    prompt: '이번 주에 만료·갱신·재검토가 필요한 계약과 서류를 점검하는 표를 만들어 주세요. 항목: 계약·서류명, 상대방, 만료일, 갱신 조건, 해야 할 일. 보험·임대차·유지보수·인증·라이선스를 빠짐없이 확인할 수 있게 해 주세요. 목록: [계약·서류]' },
+  { id: 'W15', freq: 'weekly', cat: '데이터', minutes: 20, ind: ['all'],
+    title: '주간 목표 대비 실적 점검',
+    desc: '달성률과 잘된 점·부족한 점, 다음 주 우선순위 3가지.',
+    prompt: '이번 주 목표와 실제 실적을 비교해 표로 정리해 주세요. 목표, 실적, 달성률, 잘된 점 1가지, 부족한 점 1가지, 다음 주에 집중할 우선순위 3가지를 포함해 주세요. 목표·실적: [이번 주 목표와 실적]' },
+  { id: 'W16', freq: 'weekly', cat: '콘텐츠', minutes: 25, ind: ['cafe'],
+    title: '신메뉴·시즌 음료 후보 회의',
+    desc: '☕ 카페·베이커리 전용 — 시식 반응과 계절 재료로 후보 3가지.',
+    prompt: '주간 신메뉴·시즌 음료 회의를 위한 자료를 만들어 주세요. 이번 주 시식·판매 반응과 계절 재료를 바탕으로 후보 메뉴 3가지, 각 메뉴의 예상 원가·판매가·제조 난이도, 테스트 순서를 표로 정리해 주세요. 메모: [이번 주 반응·재료]' },
+  { id: 'W17', freq: 'weekly', cat: '운영', minutes: 20, ind: ['stay'],
+    title: '객실 청소·체크인·비품 체크리스트',
+    desc: '🏡 펜션·숙박 전용 — 이번 주 예약에 맞춘 객실 준비표.',
+    prompt: '이번 주 예약 일정에 맞춰 객실별 청소·비품·체크인 준비 체크리스트를 만들어 주세요. 퇴실 후 점검 항목, 소모품 보충, 다음 손님 맞이 세팅, 직원이 서명처럼 확인할 칸까지 포함해 주세요. 예약 일정: [이번 주 예약]' },
+  { id: 'W18', freq: 'weekly', cat: '데이터', minutes: 30, ind: ['realty'],
+    title: '매물 시세표·호가 변동 업데이트',
+    desc: '🏢 공인중개사 전용 — 호가·시세 변동과 홍보 우선순위 정리.',
+    prompt: '이번 주 우리 사무소 매물 목록의 호가·거래·시세 변동을 정리하는 표를 만들어 주세요. 항목: 매물명, 유형, 면적, 호가, 최근 변동, 시세 대비, 문의 건수, 다음 주 홍보 우선순위. 매물 정보: [매물 목록]' },
+  { id: 'W19', freq: 'weekly', cat: '마케팅', minutes: 25, ind: ['store'],
+    title: '상품 페이지 제목·키워드·FAQ 점검',
+    desc: '🛒 스마트스토어 전용 — 검색 키워드와 상세페이지 첫 화면 개선.',
+    prompt: '이번 주 점검할 상품의 제목·키워드·상세페이지·FAQ를 개선해 주세요. 검색 키워드 10개, 상품명 대안 3개, 고객이 자주 묻는 질문 5개와 답변, 상세페이지 첫 화면에 넣을 혜택 문구를 정리해 주세요. 상품: [상품 정보]' },
+  { id: 'W20', freq: 'weekly', cat: '콘텐츠', minutes: 25, ind: ['creator'],
+    title: '콘텐츠 주제 10개·썸네일 문구 아이디어',
+    desc: '🎬 콘텐츠·미디어 전용 — 다음 주 주제 10개와 제목·썸네일 문구.',
+    prompt: '다음 주에 만들 콘텐츠 주제 10개를 뽑아 주세요. 각 주제마다 예상 제목, 클릭을 부르는 썸네일 문구 2개, 3줄 구성(도입·본론·마무리), 예상 시청자 반응을 표로 정리해 주세요. 내 채널 주제: [채널 주제·최근 반응]' },
+
+  /* ───── 매월 13 (공통 10 + 업종 전용 3) ───── */
+  { id: 'M01', freq: 'monthly', cat: '데이터', minutes: 60, ind: ['all'],
+    title: '월간 매출·손익 요약과 목표',
+    desc: '지난달 손익을 정리하고 이번 달 목표 매출과 액션을 세워요.',
+    prompt: '지난달 매출·지출·순이익을 정리하고 이번 달 목표를 세워 주세요. 월별 추이, 지출 비중, 수익성 좋은 항목, 목표 매출과 필요한 하루 평균 매출, 개선 액션 3가지를 표로 정리해 주세요. 데이터: [지난달 매출·지출]' },
+  { id: 'M02', freq: 'monthly', cat: '마케팅', minutes: 45, ind: ['all'],
+    title: '월간 프로모션·이벤트 기획',
+    desc: '계절·기념일·지역 행사에 맞는 이벤트 3가지와 실행 일정표.',
+    prompt: '[이번 달] 우리 가게([상호])의 프로모션·이벤트를 기획해 주세요. 계절·기념일·지역 행사에 맞는 아이디어 3가지, 각각의 준비물·비용·홍보 채널·예상 효과, 실행 일정표를 정리해 주세요.' },
+  { id: 'M03', freq: 'monthly', cat: '재무', minutes: 30, ind: ['all'],
+    title: '부가세·원천세 신고 준비',
+    desc: '신고 서류와 확인 항목, 전문가에게 물어볼 질문까지 정리해요.',
+    prompt: '다음 신고 일정에 맞춰 부가세·원천세 준비 체크리스트를 만들어 주세요. 준비 서류, 확인해야 할 매출·매입·인건비 항목, 헷갈리기 쉬운 공제·과세 구분, 신고 전에 전문가에게 물어볼 질문을 정리해 주세요. 세무 신고는 세무사 등 전문가 확인이 필요하다고 안내해 주세요. 사업 형태: [사업자 유형] / 신고 종류: [부가세·원천세]' },
+  { id: 'M04', freq: 'monthly', cat: '재무', minutes: 40, ind: ['all'],
+    title: '정부지원금·정책자금 공고 정리',
+    desc: '이번 달 신청해 볼 지원금 공고를 표로 정리해요.',
+    prompt: '이번 달에 신청해 볼 만한 소상공인·자영업자 대상 지원금·정책자금·판로 지원 공고를 정리하는 표를 만들어 주세요. 항목: 공고명, 주관 기관, 신청 기간, 지원 내용, 대상 업종, 준비 서류, 신청 방법. 내 업종: [업종] / 지역: [지역]' },
+  { id: 'M05', freq: 'monthly', cat: '법무', minutes: 30, ind: ['all'],
+    title: '계약서·약관·동의서 점검',
+    desc: '임대차·용역·예약·개인정보 문서의 빠진 항목과 위험한 표현 점검.',
+    prompt: '우리 가게([상호])가 사용하는 계약서·이용약관·동의서(임대차, 용역, 예약, 개인정보)를 점검하는 체크리스트를 만들어 주세요. 빠진 항목, 위험한 표현, 고객이 이해하기 쉬운 문구를 정리해 주세요. 최종 판단은 변호사 등 전문가 확인이 필요하다고 안내해 주세요. 문서: [점검할 문서]' },
+  { id: 'M06', freq: 'monthly', cat: '재무', minutes: 40, ind: ['all'],
+    title: '가격표·원가·마진 재계산',
+    desc: '대표 품목 10개의 원가와 마진을 다시 계산해 가격을 점검해요.',
+    prompt: '대표 메뉴·상품 10개의 원가와 판매가를 다시 계산하는 표를 만들어 주세요. 항목: 품목, 재료·매입 원가, 부대비용, 판매가, 마진율, 인기 순위, 가격 조정 추천. 원가와 판매가 데이터를 넣고, 마진이 낮은 항목의 개선안을 제안해 주세요. 데이터: [원가·판매가]' },
+  { id: 'M07', freq: 'monthly', cat: '데이터', minutes: 30, ind: ['all'],
+    title: '고객 리뷰·만족도 리포트',
+    desc: '긍정·아쉬움 키워드 TOP 5와 다음 달 개선 우선순위 3가지.',
+    prompt: '이번 달 고객 리뷰와 후기를 분석해 리포트를 만들어 주세요. 긍정 키워드 TOP 5, 부정·아쉬움 키워드 TOP 5, 별점 추이, 재방문에 영향을 준 요인, 다음 달 개선할 우선순위 3가지를 표와 요약으로 정리해 주세요. 리뷰 데이터: [리뷰 요약·별점]' },
+  { id: 'M08', freq: 'monthly', cat: '마케팅', minutes: 45, ind: ['all'],
+    title: '경쟁사·시장 동향 리포트',
+    desc: '주변 경쟁사 변화와 상권 트렌드, 차별화 액션 3가지.',
+    prompt: '이번 달 [지역] 우리 업종의 경쟁사·시장 동향 리포트를 만들어 주세요. 주변 경쟁사 3~5곳의 가격·신메뉴·이벤트·후기 변화, 지역 상권·계절 트렌드, 우리 가게의 기회와 위협, 다음 달 차별화 액션 3가지를 정리해 주세요. 조사 내용: [경쟁사·상권 정보]' },
+  { id: 'M09', freq: 'monthly', cat: '운영', minutes: 30, ind: ['all'],
+    title: '직원·파트너 교육 계획',
+    desc: '교육 주제·일정·확인 방법을 표로, 1페이지 요약 자료까지.',
+    prompt: '이번 달 직원·파트너 교육 계획과 체크리스트를 만들어 주세요. 교육 주제(CS, 안전·위생, 제품 지식, 업무 매뉴얼), 일정, 확인 방법을 표로 정리하고, 1페이지 요약 교육 자료로도 만들어 주세요. 대상: [직원·파트너] / 필요한 주제: [교육 주제]' },
+  { id: 'M10', freq: 'monthly', cat: '데이터', minutes: 45, ind: ['all'],
+    title: '다음 달 실행 계획서',
+    desc: '목표 3가지·핵심 지표·주차별 일정·예산·대비책을 한 장으로.',
+    prompt: '이번 달 성과를 바탕으로 다음 달 실행 계획서를 만들어 주세요. 목표 3가지, 목표별 핵심 지표, 주차별 실행 일정, 필요한 예산·사람·도구, 예상 장애물과 대비책을 표로 정리해 주세요. 이번 달 성과와 다음 달 목표: [성과·목표]' },
+  { id: 'M11', freq: 'monthly', cat: '콘텐츠', minutes: 40, ind: ['cafe'],
+    title: '계절 메뉴판·원두·디저트 라인업 개편',
+    desc: '☕ 카페·베이커리 전용 — 시즌 메뉴판 개편안과 판매 데이터 정리.',
+    prompt: '다음 계절 카페 메뉴판 개편안을 만들어 주세요. 시즌 음료·디저트 라인업 5가지, 원두 선택지 소개 문구, 가격 구성, 메뉴판 배치(추천 메뉴·세트), 이번 달 판매 데이터에서 유지·정리할 메뉴를 제안해 주세요. 판매 데이터: [메뉴별 판매 비중]' },
+  { id: 'M12', freq: 'monthly', cat: '고객응대', minutes: 40, ind: ['academy'],
+    title: '학부모 상담·월간 수업 피드백 문구',
+    desc: '📚 학원·강사 전용 — 상담 일정과 월간 피드백 템플릿.',
+    prompt: '이번 달 학부모 상담 일정과 월간 수업 피드백 문구 템플릿을 만들어 주세요. 학생 장점, 수업 참여도, 다음 달 목표, 가정에서 도와줄 점을 담은 피드백 예시 3가지와 상담 일정 조율 문자를 포함해 주세요. 학생 이름·점수 등 개인정보는 넣지 않습니다.' },
+  { id: 'M13', freq: 'monthly', cat: '마케팅', minutes: 30, ind: ['shop'],
+    title: '시술 메뉴판·가격표·신규 시술 안내',
+    desc: '💈 매장·미용 전용 — 메뉴판·가격표 정리와 첫 방문 추천 멘트.',
+    prompt: '이번 달 매장 시술·상품 메뉴판과 가격표를 정리해 주세요. 대표 메뉴, 신규 시술, 세트 구성, 추천 고객, 소요 시간, 예약 시 안내 문구를 표로 만들고, 첫 방문 고객에게 보여 줄 한 줄 추천 멘트도 제안해 주세요. 현재 메뉴·가격: [메뉴·가격 목록]' }
+];
+
+</script>
+<script>
+/* AI 팀룸 (AI TeamRoom) — 앱 로직
+   - localStorage['aiteamroom.v1'] : {v, industry, tasks[], biz:{name,region,intro}}
+   - 외부 요청 없음. 복사는 execCommand('copy') + 인라인 폴백 모달. */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'aiteamroom.v1';
+  var DAY_LABELS = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
+
+  var IND_BY_KEY = {};
+  var ROLE_LIST = {};      /* industry key -> [role] */
+  var TPL_BY_ID = {};
+  INDUSTRIES.forEach(function (ind) {
+    IND_BY_KEY[ind.key] = ind;
+    var defs = ROLE_BASE.concat([ind.special]);
+    ROLE_LIST[ind.key] = defs.map(function (def) {
+      var c = ind.roles[def.id] || {};
+      return {
+        id: def.id, emoji: def.emoji, name: def.name,
+        tag: c.tag || '', duties: c.duties || [], prompt: c.prompt || ''
+      };
+    });
+  });
+  TEMPLATES.forEach(function (t) { TPL_BY_ID[t.id] = t; });
+
+  /* ───────── state ───────── */
+  var state = {
+    v: 1,
+    industry: 'cafe',
+    tasks: [],
+    biz: { name: '', region: '', intro: '' },
+    ui: { freq: 'all', q: '' }
+  };
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      if (typeof s.industry === 'string' && IND_BY_KEY[s.industry]) state.industry = s.industry;
+      if (Array.isArray(s.tasks)) {
+        var seen = {};
+        state.tasks = [];
+        s.tasks.forEach(function (id) {
+          if (typeof id === 'string' && TPL_BY_ID[id] && !seen[id]) { seen[id] = true; state.tasks.push(id); }
+        });
+      }
+      if (s.biz && typeof s.biz === 'object') {
+        state.biz.name = typeof s.biz.name === 'string' ? s.biz.name.slice(0, 30) : '';
+        state.biz.region = typeof s.biz.region === 'string' ? s.biz.region.slice(0, 30) : '';
+        state.biz.intro = typeof s.biz.intro === 'string' ? s.biz.intro.slice(0, 60) : '';
+      }
+    } catch (e) { /* ignore corrupt storage */ }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        v: 1, industry: state.industry, tasks: state.tasks, biz: state.biz
+      }));
+    } catch (e) { /* storage might be unavailable */ }
+  }
+
+  /* ───────── helpers ───────── */
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function addCommas(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function fmtHours(h) { return (Math.round(h * 10) / 10).toFixed(1); }
+
+  function currentIndustry() { return IND_BY_KEY[state.industry]; }
+  function currentRoles() { return ROLE_LIST[state.industry]; }
+
+  /* [상호]·[지역]·[소개] 자리에 입력값을 채운다. 비어 있으면 대괄호 표시를 그대로 둔다. */
+  function replaceTokens(text) {
+    var out = String(text);
+    var name = (state.biz.name || '').trim();
+    var region = (state.biz.region || '').trim();
+    var intro = (state.biz.intro || '').trim();
+    if (name) out = out.split('[상호]').join(name);
+    if (region) out = out.split('[지역]').join(region);
+    if (intro) out = out.split('[소개]').join(intro);
+    return out;
+  }
+
+  function buildRolePrompt(ind, role) {
+    var text = '당신은 ' + ind.label + ' 사업을 돕는 AI 직원 \'' + role.name + '\'입니다.\n' +
+      '[우리 사업] 상호: [상호] / 지역: [지역] / 한 줄 소개: [소개]\n' +
+      '[역할] ' + role.prompt + '\n' +
+      '[응답 형식] 한국어로 실무에 바로 쓸 수 있게 표·체크리스트·문장 예시로 정리하고, 마지막에 \'오늘 바로 할 일 3가지\'를 적어 주세요.';
+    return replaceTokens(text);
+  }
+
+  function buildTemplatePrompt(t) {
+    return replaceTokens(t.prompt);
+  }
+
+  function findRole(roleId) {
+    var roles = currentRoles();
+    for (var i = 0; i < roles.length; i++) if (roles[i].id === roleId) return roles[i];
+    return null;
+  }
+
+  function addedTasks() {
+    var out = [];
+    state.tasks.forEach(function (id) { if (TPL_BY_ID[id]) out.push(TPL_BY_ID[id]); });
+    return out;
+  }
+
+  function isAdded(id) { return state.tasks.indexOf(id) >= 0; }
+
+  /* ───────── toast & modal ───────── */
+  var toastEl = null, toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) toastEl = $('toast');
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+  }
+
+  var lastFocus = null;
+  function openModal(el) {
+    if (!el) return;
+    lastFocus = document.activeElement;
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var closeBtn = el.querySelector('.modal-x');
+    if (closeBtn) { try { closeBtn.focus(); } catch (e) { /* ignore */ } }
+  }
+  function closeModal(el) {
+    if (!el) return;
+    el.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* ignore */ } }
+  }
+  function closeAnyModal() {
+    var modals = [$('installModal'), $('copyModal')];
+    var closed = false;
+    modals.forEach(function (m) { if (m && !m.hidden) { closeModal(m); closed = true; } });
+    return closed;
+  }
+
+  /* ───────── copy ───────── */
+  function copyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    try { ta.blur(); } catch (e2) { /* ignore */ }
+    try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (e3) { /* ignore */ }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function openCopyFallback(text) {
+    var modal = $('copyModal'), area = $('copyFallbackText');
+    if (!modal || !area) return;
+    area.value = text;
+    openModal(modal);
+    try { area.focus(); area.select(); area.setSelectionRange(0, text.length); } catch (e) { /* ignore */ }
+  }
+
+  function copyOrFallback(text, successMsg) {
+    if (!text) return;
+    if (copyText(text)) toast(successMsg || '복사했어요. AI 대화창에 붙여 넣어 보세요 ✓');
+    else openCopyFallback(text);
+  }
+
+  /* ───────── render: industry tiles ───────── */
+  function renderIndustryTiles() {
+    var html = '';
+    INDUSTRIES.forEach(function (ind) {
+      var active = ind.key === state.industry;
+      html += '<button type="button" class="ind-tile' + (active ? ' is-active' : '') + '" data-ind="' + ind.key + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+        '<span class="ind-emoji" aria-hidden="true">' + ind.emoji + '</span>' +
+        '<strong>' + esc(ind.label) + '</strong>' +
+        '<small>' + esc(ind.desc) + '</small>' +
+        '</button>';
+    });
+    $('industryTiles').innerHTML = html;
+  }
+
+  /* ───────── render: roles ───────── */
+  function renderRoles() {
+    var ind = currentIndustry();
+    var roles = currentRoles();
+    $('teamTitle').innerHTML = ind.emoji + ' ' + esc(ind.label) + ' AI 팀 <span id="roleCount" class="count-pill">' + roles.length + '명</span>';
+    var html = '';
+    roles.forEach(function (r) {
+      var duties = '';
+      r.duties.forEach(function (d) { duties += '<li>' + esc(d) + '</li>'; });
+      html += '<article class="role-card" data-role-card="' + r.id + '">' +
+        '<div class="role-top">' +
+          '<span class="role-emoji" aria-hidden="true">' + r.emoji + '</span>' +
+          '<div><h4>' + esc(r.name) + '</h4><span class="role-tag">' + esc(r.tag) + '</span></div>' +
+        '</div>' +
+        '<ul class="role-duties">' + duties + '</ul>' +
+        '<details class="prompt-box" data-role-details="' + r.id + '"><summary>프롬프트 미리보기</summary><pre data-role-pre="' + r.id + '">' + esc(buildRolePrompt(ind, r)) + '</pre></details>' +
+        '<div class="role-actions">' +
+          '<button class="btn btn-sm btn-ind" type="button" data-copy-role="' + r.id + '">📋 프롬프트 복사</button>' +
+        '</div>' +
+      '</article>';
+    });
+    $('roleGrid').innerHTML = html;
+  }
+
+  /* ───────── render: board ───────── */
+  function filteredTemplates() {
+    var q = (state.ui.q || '').trim().toLowerCase();
+    var tokens = q ? q.split(/\s+/) : [];
+    return TEMPLATES.filter(function (t) {
+      if (state.ui.freq !== 'all' && t.freq !== state.ui.freq) return false;
+      if (!tokens.length) return true;
+      var hay = (t.id + ' ' + t.title + ' ' + t.desc + ' ' + t.cat + ' ' + FREQ_LABEL[t.freq] + ' ' + t.prompt).toLowerCase();
+      for (var i = 0; i < tokens.length; i++) if (hay.indexOf(tokens[i]) < 0) return false;
+      return true;
+    });
+  }
+
+  function renderBoard() {
+    var list = filteredTemplates();
+    var html = '';
+    list.forEach(function (t) {
+      var added = isAdded(t.id);
+      var indTag = '';
+      if (t.ind[0] !== 'all' && IND_BY_KEY[t.ind[0]]) {
+        indTag = '<span class="tpl-ind">' + IND_BY_KEY[t.ind[0]].emoji + ' ' + esc(IND_BY_KEY[t.ind[0]].short) + ' 전용</span>';
+      }
+      html += '<article class="tpl-card' + (added ? ' is-added' : '') + '" data-card-id="' + t.id + '">' +
+        '<div class="tpl-head">' +
+          '<span class="badge badge-' + t.freq + '">' + FREQ_LABEL[t.freq] + '</span>' +
+          '<span class="tpl-cat">' + esc(t.cat) + '</span>' +
+          indTag +
+          '<span class="tpl-time">' + t.minutes + '분</span>' +
+        '</div>' +
+        '<h4>' + esc(t.title) + '</h4>' +
+        '<p class="tpl-desc">' + esc(t.desc) + '</p>' +
+        '<p class="tpl-meta">월 ' + RUNS_PER_MONTH[t.freq] + '회 · 월 약 ' + (t.minutes * RUNS_PER_MONTH[t.freq]) + '분 절감 추정</p>' +
+        '<details class="prompt-box" data-tpl-details="' + t.id + '"><summary>프롬프트 미리보기</summary><pre data-tpl-pre="' + t.id + '">' + esc(buildTemplatePrompt(t)) + '</pre></details>' +
+        '<div class="tpl-actions">' +
+          '<button class="btn btn-sm btn-outline" type="button" data-copy-tpl="' + t.id + '">📋 프롬프트 복사</button>' +
+          '<button class="btn btn-sm ' + (added ? 'btn-ghost is-on' : 'btn-ind') + '" type="button" data-add-tpl="' + t.id + '" aria-pressed="' + (added ? 'true' : 'false') + '">' + (added ? '✓ 내 팀에 있음 · 빼기' : '＋ 내 팀에 추가') + '</button>' +
+        '</div>' +
+      '</article>';
+    });
+    $('templateGrid').innerHTML = html;
+    $('boardEmpty').hidden = list.length > 0;
+    var countText = '전체 ' + TEMPLATES.length + '개 중 <strong>' + list.length + '개</strong> 표시';
+    if (state.ui.freq !== 'all') countText += ' · ' + FREQ_LABEL[state.ui.freq] + ' 업무';
+    if ((state.ui.q || '').trim()) countText += ' · 검색어 ‘' + esc(state.ui.q.trim()) + '’';
+    $('boardCount').innerHTML = countText;
+  }
+
+  function updateAddButtons() {
+    var cards = $('templateGrid').querySelectorAll('[data-card-id]');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var id = card.getAttribute('data-card-id');
+      var added = isAdded(id);
+      var btn = card.querySelector('[data-add-tpl]');
+      if (card.classList) {
+        if (added) card.classList.add('is-added'); else card.classList.remove('is-added');
+      }
+      if (!btn) continue;
+      btn.setAttribute('aria-pressed', added ? 'true' : 'false');
+      btn.className = 'btn btn-sm ' + (added ? 'btn-ghost is-on' : 'btn-ind');
+      btn.textContent = added ? '✓ 내 팀에 있음 · 빼기' : '＋ 내 팀에 추가';
+    }
+  }
+
+  /* ───────── stats & schedule ───────── */
+  function computeStats() {
+    var tasks = addedTasks();
+    var stats = {
+      count: tasks.length, runs: 0, minutes: 0,
+      byFreq: {
+        daily: { n: 0, runs: 0, minutes: 0 },
+        weekly: { n: 0, runs: 0, minutes: 0 },
+        monthly: { n: 0, runs: 0, minutes: 0 }
+      }
+    };
+    tasks.forEach(function (t) {
+      var r = RUNS_PER_MONTH[t.freq];
+      var m = t.minutes * r;
+      stats.runs += r;
+      stats.minutes += m;
+      stats.byFreq[t.freq].n += 1;
+      stats.byFreq[t.freq].runs += r;
+      stats.byFreq[t.freq].minutes += m;
+    });
+    stats.hours = stats.minutes / 60;
+    stats.value = Math.round(stats.hours * HOURLY_WAGE / 1000) * 1000;
+    return stats;
+  }
+
+  function buildWeek() {
+    var daily = [], weekly = [], monthly = [];
+    addedTasks().forEach(function (t) {
+      if (t.freq === 'daily') daily.push(t);
+      else if (t.freq === 'weekly') weekly.push(t);
+      else monthly.push(t);
+    });
+    var week = DAY_LABELS.map(function (label, i) {
+      return { label: label, idx: i, daily: daily.slice(), weekly: [], monthly: [] };
+    });
+    weekly.forEach(function (t, i) { week[i % 5].weekly.push(t); });
+    monthly.forEach(function (t, i) { week[i % 5].monthly.push(t); });
+    return week;
+  }
+
+  function dayChips(tasks, cls) {
+    var html = '<div class="day-chips">';
+    tasks.forEach(function (t) {
+      html += '<span class="day-chip ' + cls + '">' + esc(t.title) + '<i>' + t.minutes + '분</i></span>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderSchedule() {
+    var stats = computeStats();
+    $('kpiTasks').textContent = stats.count + '개';
+    $('kpiRuns').textContent = addCommas(stats.runs) + '회';
+    $('kpiHours').textContent = fmtHours(stats.hours) + '시간';
+    $('kpiMinutes').textContent = '월 ' + addCommas(stats.minutes) + '분';
+    $('kpiValue').textContent = '약 ' + addCommas(stats.value) + '원';
+
+    /* breakdown */
+    var order = [['daily', 'daily', '매일 업무'], ['weekly', 'weekly', '매주 업무'], ['monthly', 'monthly', '매월 업무']];
+    var bHtml = '';
+    order.forEach(function (o) {
+      var b = stats.byFreq[o[0]];
+      bHtml += '<div class="break-card bk-' + o[1] + '">' +
+        '<span class="bk-top"><span class="bk-dot"></span>' + o[2] + ' ' + b.n + '개</span>' +
+        '<strong>월 ' + addCommas(b.minutes) + '분</strong>' +
+        '<small>월 ' + addCommas(b.runs) + '회 반복 기준</small>' +
+        '</div>';
+    });
+    $('breakdown').innerHTML = bHtml;
+
+    /* week */
+    var week = buildWeek();
+    var weekHtml = '';
+    week.forEach(function (day) {
+      var count = day.daily.length + day.weekly.length + day.monthly.length;
+      var mins = 0;
+      day.daily.concat(day.weekly, day.monthly).forEach(function (t) { mins += t.minutes; });
+      var groups = '';
+      if (day.daily.length) groups += '<div class="day-group"><span class="mini-label">매일</span>' + dayChips(day.daily, '') + '</div>';
+      if (day.weekly.length) groups += '<div class="day-group"><span class="mini-label l-weekly">매주</span>' + dayChips(day.weekly, 'c-weekly') + '</div>';
+      if (day.monthly.length) groups += '<div class="day-group"><span class="mini-label l-monthly">매월 1주차</span>' + dayChips(day.monthly, 'c-monthly') + '</div>';
+      if (!count) groups = '<p class="day-empty">예약된 업무 없음 — 여유 시간으로 두세요.</p>';
+      weekHtml += '<div class="day-card' + (day.idx >= 5 ? ' is-weekend' : '') + '" data-day="' + day.idx + '">' +
+        '<div class="day-head"><strong>' + day.label + '</strong><span>' + count + '개 · ' + addCommas(mins) + '분</span></div>' +
+        '<div class="day-groups">' + groups + '</div>' +
+        '</div>';
+    });
+    $('weekGrid').innerHTML = weekHtml;
+    $('weekGrid').hidden = stats.count === 0;
+    $('schedEmpty').hidden = stats.count !== 0;
+  }
+
+  /* ───────── export ───────── */
+  function renderExport() {
+    var ind = currentIndustry();
+    var stats = computeStats();
+    var summary = '<b>' + ind.emoji + ' ' + esc(ind.label) + '</b> AI 팀 · AI 직원 <b>11명</b> · 담은 업무 <b>' + stats.count + '개</b> · 월 절감 예상 <b>' + fmtHours(stats.hours) + '시간</b> (약 ' + addCommas(stats.value) + '원)';
+    $('exportSummary').innerHTML = summary;
+    var chips = [];
+    chips.push('업종: ' + ind.emoji + ' ' + ind.label);
+    if ((state.biz.name || '').trim()) chips.push('상호: ' + esc(state.biz.name.trim()));
+    if ((state.biz.region || '').trim()) chips.push('지역: ' + esc(state.biz.region.trim()));
+    if ((state.biz.intro || '').trim()) chips.push('소개: ' + esc(state.biz.intro.trim()));
+    if (!chips.length) chips.push('사업 정보 미입력');
+    addedTasks().forEach(function (t) { chips.push(FREQ_LABEL[t.freq] + ' · ' + esc(t.title)); });
+    $('exportChips').innerHTML = chips.map(function (c) { return '<span>' + c + '</span>'; }).join('');
+  }
+
+  function buildPlanObject() {
+    var ind = currentIndustry();
+    var stats = computeStats();
+    var roles = currentRoles();
+    return {
+      app: 'AI 팀룸 (AI TeamRoom)',
+      version: '1.0',
+      generatedAt: new Date().toISOString(),
+      notice: HONEST_NOTICE,
+      industry: { key: ind.key, label: ind.label, emoji: ind.emoji },
+      business: {
+        name: (state.biz.name || '').trim(),
+        region: (state.biz.region || '').trim(),
+        intro: (state.biz.intro || '').trim()
+      },
+      roles: roles.map(function (r) {
+        return { id: r.id, emoji: r.emoji, name: r.name, tagline: r.tag, duties: r.duties, prompt: buildRolePrompt(ind, r) };
+      }),
+      tasks: addedTasks().map(function (t) {
+        return {
+          id: t.id, title: t.title, freq: t.freq, freqLabel: FREQ_LABEL[t.freq], category: t.cat,
+          minutes: t.minutes, monthlyRuns: RUNS_PER_MONTH[t.freq], desc: t.desc, prompt: buildTemplatePrompt(t)
+        };
+      }),
+      weeklySchedule: buildWeek().map(function (d) {
+        function mini(list) { return list.map(function (t) { return { id: t.id, title: t.title, minutes: t.minutes }; }); }
+        return { day: d.label, daily: mini(d.daily), weekly: mini(d.weekly), monthly: mini(d.monthly) };
+      }),
+      estimate: {
+        taskCount: stats.count, monthlyRuns: stats.runs, monthlyMinutes: stats.minutes,
+        monthlyHours: Math.round(stats.hours * 10) / 10, hourlyWageKrw: HOURLY_WAGE,
+        monthlyValueKrw: stats.value,
+        note: '담은 업무의 예상 소요 시간과 반복 횟수 기준 참고 추정치입니다.'
+      }
+    };
+  }
+
+  function buildPlanTxt() {
+    var ind = currentIndustry();
+    var stats = computeStats();
+    var roles = currentRoles();
+    var lines = [];
+    var now = new Date();
+    var stamp = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2) + ' ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+    lines.push('AI 팀룸 (AI TeamRoom) — 전체 팀 설계도');
+    lines.push('생성: ' + stamp);
+    lines.push('');
+    lines.push('[안내] ' + HONEST_NOTICE);
+    lines.push('');
+    lines.push('■ 업종: ' + ind.emoji + ' ' + ind.label);
+    lines.push('■ 사업 정보: 상호 ' + ((state.biz.name || '').trim() || '(미입력)') + ' / 지역 ' + ((state.biz.region || '').trim() || '(미입력)') + ' / 소개 ' + ((state.biz.intro || '').trim() || '(미입력)'));
+    lines.push('');
+    lines.push('■ AI 직원 ' + roles.length + '명');
+    roles.forEach(function (r, i) {
+      lines.push((i + 1) + '. ' + r.emoji + ' ' + r.name + ' — ' + r.tag);
+      r.duties.forEach(function (d) { lines.push('   · ' + d); });
+      lines.push('   프롬프트:');
+      buildRolePrompt(ind, r).split('\n').forEach(function (ln) { lines.push('   ' + ln); });
+      lines.push('');
+    });
+    lines.push('■ 내 팀 반복 업무 ' + stats.count + '개');
+    var tasks = addedTasks();
+    if (!tasks.length) {
+      lines.push('(아직 담은 업무가 없습니다. 템플릿 보드에서 ‘내 팀에 추가’를 눌러 보세요.)');
+    } else {
+      ['daily', 'weekly', 'monthly'].forEach(function (f) {
+        var list = tasks.filter(function (t) { return t.freq === f; });
+        if (!list.length) return;
+        lines.push('');
+        lines.push('[' + FREQ_LABEL[f] + '] ' + list.length + '개');
+        list.forEach(function (t, i) {
+          lines.push((i + 1) + '. ' + t.title + ' (' + t.cat + ' · ' + t.minutes + '분 · 월 ' + (t.minutes * RUNS_PER_MONTH[f]) + '분 절감 추정)');
+          lines.push('   설명: ' + t.desc);
+          lines.push('   프롬프트: ' + buildTemplatePrompt(t));
+        });
+      });
+    }
+    lines.push('');
+    lines.push('■ 주간 루틴표');
+    buildWeek().forEach(function (d) {
+      var count = d.daily.length + d.weekly.length + d.monthly.length;
+      lines.push(d.label + (count ? '' : ' — 여유'));
+      if (d.daily.length) lines.push('  [매일] ' + d.daily.map(function (t) { return t.title + '(' + t.minutes + '분)'; }).join(', '));
+      if (d.weekly.length) lines.push('  [매주] ' + d.weekly.map(function (t) { return t.title + '(' + t.minutes + '분)'; }).join(', '));
+      if (d.monthly.length) lines.push('  [매월 1주차] ' + d.monthly.map(function (t) { return t.title + '(' + t.minutes + '분)'; }).join(', '));
+    });
+    lines.push('');
+    lines.push('■ 절감 시뮬레이션 (참고 추정)');
+    lines.push('담은 업무 ' + stats.count + '개 · 월 반복 ' + addCommas(stats.runs) + '회 · 월 절감 예상 ' + fmtHours(stats.hours) + '시간(' + addCommas(stats.minutes) + '분) · 월 절감 기대 가치 약 ' + addCommas(stats.value) + '원');
+    lines.push('※ 시급 ' + addCommas(HOURLY_WAGE) + '원 기준 참고 추정치이며, 실제 절감 효과는 업무 난이도와 활용 방식에 따라 달라집니다.');
+    lines.push('');
+    lines.push('— AI 팀룸 (AI TeamRoom) · 소상공인·1인 창업자 무료 워크스페이스');
+    return lines.join('\n');
+  }
+
+  function downloadText(filename, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime + ';charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 1500);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ───────── actions ───────── */
+  function selectIndustry(key) {
+    if (!IND_BY_KEY[key] || key === state.industry) return;
+    state.industry = key;
+    saveState();
+    renderIndustryTiles();
+    renderRoles();
+    renderExport();
+    toast(IND_BY_KEY[key].emoji + ' ' + IND_BY_KEY[key].label + ' AI 팀으로 바꿨어요');
+  }
+
+  function toggleTask(id) {
+    var t = TPL_BY_ID[id];
+    if (!t) return;
+    var idx = state.tasks.indexOf(id);
+    if (idx >= 0) {
+      state.tasks.splice(idx, 1);
+      saveState();
+      updateAddButtons(); renderSchedule(); renderExport();
+      toast('내 팀에서 뺐어요 — ' + t.title);
+    } else {
+      state.tasks.push(id);
+      saveState();
+      updateAddButtons(); renderSchedule(); renderExport();
+      toast('내 팀에 추가 — ' + FREQ_LABEL[t.freq] + ' · ' + t.title);
+    }
+  }
+
+  function addRecommended() {
+    var ind = currentIndustry();
+    var added = [];
+    (ind.recommended || []).forEach(function (id) {
+      if (TPL_BY_ID[id] && !isAdded(id)) { state.tasks.push(id); added.push(id); }
+    });
+    if (!added.length) {
+      saveState(); updateAddButtons(); renderSchedule(); renderExport();
+      toast('추천 업무가 이미 모두 담겨 있어요 ✓');
+      return;
+    }
+    saveState();
+    renderBoard();
+    renderSchedule();
+    renderExport();
+    toast('추천 업무 ' + added.length + '개를 내 팀에 담았어요 ✓');
+  }
+
+  var clearArmed = false, clearTimer = null;
+  function resetClearBtn() {
+    clearArmed = false;
+    if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; }
+    var btn = $('clearBtn');
+    if (btn) btn.textContent = '내 팀 비우기';
+  }
+  function onClearClick() {
+    if (!state.tasks.length) { toast('내 팀이 이미 비어 있어요'); return; }
+    if (!clearArmed) {
+      clearArmed = true;
+      $('clearBtn').textContent = '한 번 더 누르면 모두 빠져요';
+      clearTimer = setTimeout(resetClearBtn, 4000);
+      return;
+    }
+    state.tasks = [];
+    saveState();
+    resetClearBtn();
+    renderBoard();
+    renderSchedule();
+    renderExport();
+    toast('내 팀을 비웠어요');
+  }
+
+  function exportJson() {
+    if (!downloadText('ai-teamroom-plan-' + state.industry + '.json', JSON.stringify(buildPlanObject(), null, 2), 'application/json')) {
+      toast('다운로드를 시작하지 못했어요. 브라우저 설정을 확인해 주세요.');
+      return;
+    }
+    toast('JSON 설계도를 내려받았어요 ⬇️');
+  }
+  function exportTxt() {
+    if (!downloadText('ai-teamroom-plan-' + state.industry + '.txt', buildPlanTxt(), 'text/plain')) {
+      toast('다운로드를 시작하지 못했어요. 브라우저 설정을 확인해 주세요.');
+      return;
+    }
+    toast('텍스트 설계도를 내려받았어요 ⬇️');
+  }
+
+  /* ───────── install ───────── */
+  var deferredInstall = null;
+  function openInstallModal() {
+    var btn = $('installNowBtn');
+    if (btn) btn.hidden = !deferredInstall;
+    openModal($('installModal'));
+  }
+  function runDeferredInstall() {
+    var btn = $('installNowBtn');
+    if (!deferredInstall) { if (btn) btn.hidden = true; return; }
+    var ev = deferredInstall;
+    try {
+      var p = ev['prompt']();
+      deferredInstall = null;
+      if (btn) btn.hidden = true;
+      if (p && typeof p.then === 'function') p.then(function () { /* choice handled */ })['catch'](function () {});
+    } catch (e) { deferredInstall = null; if (btn) btn.hidden = true; }
+  }
+
+  /* ───────── refresh prompts inside open details ───────── */
+  function refreshPromptBox(details) {
+    if (!details) return;
+    if (details.hasAttribute('data-role-details')) {
+      var rid = details.getAttribute('data-role-details');
+      var role = findRole(rid);
+      var pre = details.querySelector('[data-role-pre]');
+      if (role && pre) pre.textContent = buildRolePrompt(currentIndustry(), role);
+    } else if (details.hasAttribute('data-tpl-details')) {
+      var tid = details.getAttribute('data-tpl-details');
+      var t = TPL_BY_ID[tid];
+      var pre2 = details.querySelector('[data-tpl-pre]');
+      if (t && pre2) pre2.textContent = buildTemplatePrompt(t);
+    }
+  }
+
+  /* ───────── bind ───────── */
+  function bind() {
+    $('honestNotice').textContent = HONEST_NOTICE;
+    var fn = $('footerNotice');
+    if (fn) fn.textContent = HONEST_NOTICE;
+
+    /* biz inputs */
+    var bizMap = { bizName: 'name', bizRegion: 'region', bizIntro: 'intro' };
+    Object.keys(bizMap).forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.value = state.biz[bizMap[id]] || '';
+      el.addEventListener('input', function () {
+        state.biz[bizMap[id]] = el.value.slice(0, id === 'bizIntro' ? 60 : 30);
+        saveState();
+        renderExport();
+      });
+    });
+
+    /* industry tiles */
+    $('industryTiles').addEventListener('click', function (e) {
+      var tile = e.target && e.target.closest ? e.target.closest('[data-ind]') : null;
+      if (tile) selectIndustry(tile.getAttribute('data-ind'));
+    });
+
+    /* roles */
+    $('roleGrid').addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-copy-role]') : null;
+      if (!btn) return;
+      var role = findRole(btn.getAttribute('data-copy-role'));
+      if (role) copyOrFallback(buildRolePrompt(currentIndustry(), role), '역할 프롬프트를 복사했어요. AI 대화창에 붙여 넣어 보세요 ✓');
+    });
+    $('copyAllRoles').addEventListener('click', function () {
+      var ind = currentIndustry();
+      var parts = currentRoles().map(function (r, i) {
+        return '=== ' + (i + 1) + '. ' + r.emoji + ' ' + r.name + ' ===\n' + buildRolePrompt(ind, r);
+      });
+      var text = '[' + ind.label + ' AI 팀 전체 프롬프트 · AI 팀룸]\n\n' + parts.join('\n\n');
+      copyOrFallback(text, 'AI 직원 11명 프롬프트를 모두 복사했어요 ✓');
+    });
+
+    /* prompt boxes refresh when opened */
+    document.addEventListener('toggle', function (e) {
+      var el = e.target;
+      if (el && el.matches && el.matches('details.prompt-box') && el.open) refreshPromptBox(el);
+    }, true);
+
+    /* board filters */
+    $('freqChips').addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('[data-freq]') : null;
+      if (!chip) return;
+      state.ui.freq = chip.getAttribute('data-freq');
+      var chips = $('freqChips').querySelectorAll('[data-freq]');
+      for (var i = 0; i < chips.length; i++) {
+        var c = chips[i];
+        var on = c.getAttribute('data-freq') === state.ui.freq;
+        if (on) c.classList.add('is-active'); else c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      renderBoard();
+    });
+    $('searchInput').addEventListener('input', function () {
+      state.ui.q = $('searchInput').value;
+      renderBoard();
+    });
+    $('boardResetBtn').addEventListener('click', function () {
+      state.ui.freq = 'all'; state.ui.q = '';
+      $('searchInput').value = '';
+      var chips = $('freqChips').querySelectorAll('[data-freq]');
+      for (var i = 0; i < chips.length; i++) {
+        var c = chips[i];
+        var on = c.getAttribute('data-freq') === 'all';
+        if (on) c.classList.add('is-active'); else c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      renderBoard();
+    });
+
+    /* board actions */
+    $('templateGrid').addEventListener('click', function (e) {
+      var copyBtn = e.target && e.target.closest ? e.target.closest('[data-copy-tpl]') : null;
+      if (copyBtn) {
+        var t = TPL_BY_ID[copyBtn.getAttribute('data-copy-tpl')];
+        if (t) copyOrFallback(buildTemplatePrompt(t), '프롬프트를 복사했어요. AI 대화창에 붙여 넣어 보세요 ✓');
+        return;
+      }
+      var addBtn = e.target && e.target.closest ? e.target.closest('[data-add-tpl]') : null;
+      if (addBtn) toggleTask(addBtn.getAttribute('data-add-tpl'));
+    });
+
+    /* schedule actions */
+    $('recommendBtn').addEventListener('click', addRecommended);
+    $('emptyRecommendBtn').addEventListener('click', addRecommended);
+    $('clearBtn').addEventListener('click', onClearClick);
+
+    /* export actions */
+    $('exportJsonBtn').addEventListener('click', exportJson);
+    $('exportTxtBtn').addEventListener('click', exportTxt);
+    $('copyReportBtn').addEventListener('click', function () {
+      copyOrFallback(buildPlanTxt(), '전체 설계도를 복사했어요 ✓');
+    });
+
+    /* install */
+    $('installBtn').addEventListener('click', openInstallModal);
+    $('installNowBtn').addEventListener('click', runDeferredInstall);
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      var btn = $('installNowBtn');
+      var modal = $('installModal');
+      if (btn && modal && !modal.hidden) btn.hidden = false;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      var btn = $('installNowBtn');
+      if (btn) btn.hidden = true;
+      toast('앱이 설치되었어요 📲');
+    });
+
+    /* modals */
+    var modals = [$('installModal'), $('copyModal')];
+    modals.forEach(function (m) {
+      if (!m) return;
+      m.addEventListener('click', function (e) {
+        if (e.target === m) closeModal(m);
+        var closer = e.target && e.target.closest ? e.target.closest('[data-close-modal]') : null;
+        if (closer) closeModal(m);
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAnyModal();
+    });
+    $('copySelectBtn').addEventListener('click', function () {
+      var area = $('copyFallbackText');
+      if (!area) return;
+      try { area.focus(); area.select(); area.setSelectionRange(0, area.value.length); } catch (e) { /* ignore */ }
+      toast('전체 선택했어요 — 복사를 눌러 주세요');
+    });
+  }
+
+  /* ───────── init ───────── */
+  function init() {
+    loadState();
+    bind();
+    renderIndustryTiles();
+    renderRoles();
+    renderBoard();
+    renderSchedule();
+    renderExport();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try {
+          navigator.serviceWorker.register('./sw.js')['catch'](function () { /* ignore */ });
+        } catch (e) { /* ignore */ }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
