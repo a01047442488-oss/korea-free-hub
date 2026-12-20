@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소리한글 (SoriHangul) — 노래로 배우는 한국어</title>
+<meta name="description" content="외국인을 위한 노래로 배우는 한국어, 소리한글(SoriHangul). 입문부터 심화까지 10곡의 100% 오리지널 학습 노래, 가라오케 싱어롱, 핵심 단어·문법, 미니 퀴즈, 한글 자모 소리판을 오프라인 PWA로 만나요.">
+<meta name="theme-color" content="#0F2540">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="소리한글">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="소리한글">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   소리한글 (SoriHangul) — 노래로 배우는 한국어
+   밝고 환한 K-컬처 모던 톤 · 외부 요청 0건 · 시스템 폰트
+   ========================================================= */
+:root{
+  --white:#FFFFFF;
+  --cream:#FFFBF5;
+  --sky:#F0F7FF;
+  --coral:#FF6B4A;
+  --coral-dark:#E24E2D;
+  --coral-soft:#FFF1EA;
+  --navy:#0F2540;
+  --navy-2:#1B3A61;
+  --gold:#F5B700;
+  --gold-soft:#FFF6D9;
+  --mint:#12B886;
+  --mint-soft:#E7FAF3;
+  --ink:#12263F;
+  --muted:#5B6B80;
+  --muted-2:#7C8BA0;
+  --line:#E6EDF5;
+  --line-2:#D9E4F0;
+  --shadow:0 12px 34px rgba(15,37,64,.08);
+  --shadow-sm:0 6px 18px rgba(15,37,64,.07);
+  --radius:24px;
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+#curriculum,#jamo,#about,#lesson{scroll-margin-top:78px}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 85% -100px, rgba(255,214,190,.35), transparent 65%),
+    radial-gradient(800px 520px at -10% 320px, rgba(196,226,255,.42), transparent 65%),
+    var(--cream);
+  line-height:1.55;
+  overflow-x:hidden;
+  word-break:keep-all;
+}
+img{max-width:100%;display:block}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid rgba(255,107,74,.55);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:0 0 12px 0;z-index:200}
+.skip-link:focus{left:0}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1.5px solid transparent;border-radius:999px;
+  padding:10px 18px;font-size:14px;font-weight:800;line-height:1.2;
+  background:#fff;color:var(--navy);transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.65;cursor:default;transform:none}
+.btn-primary{background:linear-gradient(135deg,#FF7E5F 0%, #FF6B4A 55%, #FF5A36 100%);color:#fff;box-shadow:0 10px 24px rgba(255,107,74,.32)}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(255,107,74,.4)}
+.btn-ghost{background:rgba(255,255,255,.85);border-color:#D9E4F0;color:var(--navy)}
+.btn-ghost:hover{border-color:var(--coral);color:var(--coral-dark)}
+.btn-soft{background:#fff;border-color:var(--line-2);color:var(--navy)}
+.btn-soft:hover{border-color:#B9CBE0}
+.btn-lg{padding:14px 24px;font-size:15.5px}
+.btn-sm{padding:8px 14px;font-size:13px}
+.btn-mini{padding:7px 12px;font-size:12.5px}
+.btn-block{width:100%}
+.btn-install{background:linear-gradient(135deg,#FF7E5F,#FF6B4A);color:#fff;box-shadow:0 8px 18px rgba(255,107,74,.3);padding:9px 15px}
+.only-mobile{display:none}
+
+/* ---------- App bar ---------- */
+.appbar{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:saturate(140%) blur(12px);
+  backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid rgba(15,37,64,.07);
+}
+.appbar-in{display:flex;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 12px rgba(15,37,64,.18)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:18px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.brand-text small{font-size:11.5px;font-weight:700;color:var(--coral-dark)}
+.nav{display:flex;align-items:center;gap:4px;margin-left:10px}
+.nav a{font-size:13.5px;font-weight:800;color:var(--muted);padding:8px 12px;border-radius:99px;transition:background .15s,color .15s}
+.nav a:hover{background:var(--sky);color:var(--navy)}
+.appbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.head-stats{display:flex;align-items:center;gap:6px;margin-right:4px}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:12px;font-weight:800;color:var(--navy);
+  background:var(--sky);border:1px solid #DCEBFA;border-radius:99px;padding:5px 10px;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.chip b{font-weight:900}
+.chip-xp{background:var(--gold-soft);border-color:#F6E3A8;color:#7A5600}
+.chip-streak{background:var(--coral-soft);border-color:#FFD8CB;color:#B23E20}
+.lang-toggle{display:inline-flex;background:#EEF3FA;border-radius:99px;padding:3px;gap:2px}
+.lang-btn{border:0;background:transparent;border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.lang-btn.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(15,37,64,.12)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:56px 0 40px}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(closest-side at 82% 12%, rgba(255,224,188,.55), transparent),
+    radial-gradient(closest-side at 8% 88%, rgba(207,232,255,.6), transparent),
+    linear-gradient(165deg,#FFFBF5 0%, #FFF5E8 42%, #ECF5FF 100%);
+}
+.hero-bg span{position:absolute;font-weight:900;color:rgba(255,107,74,.16);user-select:none;pointer-events:none;animation:floaty 7s ease-in-out infinite;z-index:-1}
+.hero-bg span:nth-child(1){font-size:88px;left:3%;top:16%}
+.hero-bg span:nth-child(2){font-size:54px;right:5%;top:62%;color:rgba(245,183,0,.22);animation-delay:1.2s}
+.hero-bg span:nth-child(3){font-size:44px;right:38%;top:6%;color:rgba(47,140,255,.16);animation-delay:2.1s}
+.hero-bg span:nth-child(4){font-size:40px;left:44%;bottom:4%;color:rgba(245,183,0,.2);animation-delay:.6s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:36px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:800}
+.pill-badge{background:#fff;color:var(--coral-dark);border:1px solid #FFD9CC;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.14;letter-spacing:-.035em;font-weight:900;color:var(--navy)}
+.hero h1 .hl{
+  background:linear-gradient(120deg,#FF6B4A 0%, #FF8A3D 55%, #F5B700 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 .hl-sub{font-size:.42em;font-weight:800;color:var(--navy-2);letter-spacing:-.01em;vertical-align:middle;margin-left:4px;background:#fff;border-radius:12px;padding:3px 10px;border:1px solid var(--line)}
+.hero-sub{margin-top:16px;font-size:16px;color:var(--muted);max-width:540px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-feats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:13px;font-weight:700;color:var(--navy-2)}
+.hero-feats li{display:flex;align-items:center;gap:6px}
+.hero-feats li::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--mint-soft);color:var(--mint);font-size:11px;font-weight:900}
+.hero-card{background:rgba(255,255,255,.92);border:1px solid rgba(15,37,64,.07);border-radius:28px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.hero-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hero-card-head h2{font-size:16px;font-weight:900;color:var(--navy)}
+.hero-card-head .mini{font-size:11px;font-weight:800;color:var(--coral-dark);background:var(--coral-soft);border-radius:99px;padding:4px 10px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:linear-gradient(170deg,#F6FAFF,#FFFFFF);border:1px solid var(--line);border-radius:18px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat-ico{font-size:16px}
+.stat b{font-size:22px;font-weight:900;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat b .stat-unit{font-size:12px;font-weight:800;color:var(--muted);margin-left:2px}
+.stat small{font-size:11px;font-weight:700;color:var(--muted-2);line-height:1.25}
+.progress-block{margin:16px 0}
+.progress-label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.progress-label b{color:var(--coral-dark)}
+.bar{height:9px;background:#E6EEF7;border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .45s ease}
+
+/* ---------- Sections ---------- */
+.section{padding:52px 0}
+.sec-head{max-width:720px;margin-bottom:24px}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--coral-dark);background:var(--coral-soft);border-radius:99px;padding:5px 12px;margin-bottom:10px}
+.sec-head h2{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1.22}
+.sec-head p{margin-top:8px;font-size:15px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+
+/* ---------- Curriculum studio ---------- */
+.studio{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+.curriculum-nav{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;padding:14px;scrollbar-width:thin}
+.level-filter{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.filter-chip{border:1.5px solid var(--line-2);background:#fff;border-radius:99px;padding:6px 9px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;transition:all .15s}
+.filter-chip:hover{border-color:#B9CBE0;color:var(--navy)}
+.filter-chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.song-list{display:flex;flex-direction:column;gap:6px}
+.level-group-title{font-size:11px;font-weight:900;color:var(--muted-2);letter-spacing:.02em;padding:10px 6px 2px}
+.song-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  border:1.5px solid transparent;background:transparent;border-radius:16px;padding:9px 10px;
+  transition:background .15s, border-color .15s, box-shadow .15s;
+}
+.song-item:hover{background:#F6FAFF}
+.song-item.active{background:linear-gradient(120deg,#FFF3EC 0%, #FFF9EC 100%);border-color:#FFD2C4;box-shadow:0 6px 16px rgba(255,107,74,.12)}
+.song-emoji{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none;background:color-mix(in srgb, var(--accent,#FF6B4A) 14%, #fff);border:1px solid color-mix(in srgb, var(--accent,#FF6B4A) 25%, #fff)}
+.song-info{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.3}
+.song-title{font-size:14px;font-weight:800;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song-sub{font-size:11.5px;color:var(--muted-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.song-meta{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.song-meta .ok{font-style:normal;color:var(--mint);margin-left:4px}
+.song-go{font-size:18px;color:#B7C5D6;font-weight:800;flex:none}
+.song-item.active .song-go{color:var(--coral)}
+
+/* ---------- Lesson ---------- */
+.lesson{overflow:hidden;min-width:0}
+.lesson-head{padding:22px 24px 18px}
+.lesson-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.lesson-emoji{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;flex:none}
+.lesson-title{flex:1;min-width:200px}
+.lesson-lv{display:inline-block;font-size:11px;font-weight:900;border-radius:99px;padding:3px 9px;margin-bottom:4px}
+.lesson-title h2{font-size:clamp(21px,2.4vw,28px);font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1.2}
+.lesson-sub{font-size:14px;font-weight:700;color:var(--muted);margin-top:2px}
+.btn-master{align-self:flex-start;flex:none}
+.btn-master:not(.done){background:#fff;border-color:#FFCDBF;color:var(--coral-dark)}
+.btn-master:not(.done):hover{background:var(--coral-soft)}
+.btn-master.done{background:var(--mint-soft);border-color:#A8E6D2;color:#0A7D5C;opacity:1}
+.lesson-desc{margin-top:12px;font-size:14.5px;color:var(--muted);max-width:720px}
+.lesson-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.meta-chip{font-size:11.5px;font-weight:800;color:var(--navy-2);background:var(--sky);border:1px solid #DCEBFA;border-radius:99px;padding:4px 10px}
+.tabs{display:flex;gap:2px;padding:0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FAFCFF;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;padding:13px 14px;font-size:14px;font-weight:800;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tab:hover{color:var(--navy)}
+.tab.active{color:var(--coral-dark);border-bottom-color:var(--coral)}
+.tab-panel{padding:18px 24px 26px}
+.tabs-small{padding:0;border:0;background:transparent;gap:6px;margin-bottom:14px}
+.tabs-small .tab{border:1.5px solid var(--line-2);border-radius:99px;padding:7px 14px;font-size:12.5px;background:#fff}
+.tabs-small .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ---------- Player ---------- */
+.player{background:linear-gradient(155deg,#EFF7FF 0%, #FFF8F1 100%);border:1px solid #E0ECF9;border-radius:22px;padding:16px 18px}
+.player-top{display:flex;align-items:center;gap:12px}
+.time-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.time{font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;min-width:32px;text-align:center}
+.player-top .bar{flex:1;background:#DDE9F6}
+.line-ind{font-size:12px;font-weight:900;color:var(--navy);background:#fff;border:1px solid var(--line-2);border-radius:99px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.player-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn-play{min-width:128px}
+.toggle-btn[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:#7A5600}
+.player-settings{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:14px;padding-top:14px;border-top:1px dashed #D2E1F1}
+.p-group{display:flex;flex-direction:column;gap:6px;min-width:0}
+.p-label{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.p-label b{color:var(--coral-dark);font-variant-numeric:tabular-nums}
+.tempo-row{display:flex;align-items:center;gap:8px}
+input[type="range"]{width:140px;max-width:100%;accent-color:var(--coral)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:#fff;border:1.5px solid var(--line-2);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--muted);transition:background .15s,color .15s}
+.seg button:hover{color:var(--navy)}
+.seg button.active,.seg button[aria-pressed="true"]{background:var(--coral);color:#fff}
+
+/* ---------- Lyrics ---------- */
+.lyrics{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+.lyric-row{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;
+  border:1.5px solid transparent;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s;
+}
+.lyric-row:hover{background:#F6FAFF}
+.lyric-row.active{background:linear-gradient(90deg,#FFF1EA 0%, #FFF8E3 100%);border-color:#FFD2C4;box-shadow:0 8px 20px rgba(255,107,74,.14)}
+.lyric-num{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:12.5px;font-weight:900;background:#EEF3FA;color:var(--muted);font-variant-numeric:tabular-nums}
+.lyric-row.active .lyric-num{background:var(--coral);color:#fff}
+.lyric-row.looped .lyric-num{box-shadow:0 0 0 3px rgba(245,183,0,.45)}
+.lyric-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.lyr-ko{font-size:19px;font-weight:900;color:var(--navy);letter-spacing:-.015em;line-height:1.35}
+.lyr-ro{font-size:14px;font-weight:700;color:var(--coral-dark);line-height:1.35}
+.lyr-en{font-size:13.5px;color:var(--muted);line-height:1.4}
+.lyrics.hide-ko .lyr-ko,.lyrics.hide-ro .lyr-ro,.lyrics.hide-en .lyr-en{display:none}
+.speak-btn{
+  width:38px;height:38px;flex:none;border-radius:50%;border:1.5px solid #D9E8FA;background:#fff;
+  display:grid;place-items:center;font-size:15px;transition:all .15s;
+}
+.speak-btn:hover{background:var(--coral);border-color:var(--coral);transform:scale(1.06)}
+.hint{margin-top:12px;font-size:12.5px;color:var(--muted-2);font-weight:600}
+
+/* ---------- Vocab ---------- */
+.note-card{background:linear-gradient(140deg,#FFFBEF 0%, #FFF4DC 100%);border:1px solid #F4E2AE;border-radius:20px;padding:18px 20px;border-left:6px solid var(--gold);margin-bottom:18px}
+.note-eyebrow{display:inline-block;font-size:11.5px;font-weight:900;color:#8A6200;letter-spacing:.02em;margin-bottom:4px}
+.note-title{font-size:18px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.note-body{margin-top:6px;font-size:14.5px;color:#4A4030;line-height:1.65}
+.vocab-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.vocab-head h3{font-size:16px;font-weight:900;color:var(--navy)}
+.vocab-head p{font-size:12.5px;color:var(--muted-2);font-weight:600}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vocab-card{border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.vocab-card:hover{border-color:#FFD2C4;box-shadow:var(--shadow-sm)}
+.vocab-card.open{border-color:#FFC9B8;background:#FFFCFA;box-shadow:var(--shadow-sm)}
+.vocab-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vocab-word{font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.vocab-ro{font-size:13px;font-weight:800;color:var(--coral-dark);margin-left:7px}
+.vocab-en{font-size:13.5px;color:var(--muted);margin-top:2px}
+.vocab-more{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.vocab-card.open .vocab-more{display:block}
+.example-label{display:inline-block;font-size:10.5px;font-weight:900;color:var(--muted);background:#EEF3FA;border-radius:99px;padding:2px 8px;margin-bottom:5px}
+.ex-ko{font-size:15px;font-weight:800;color:var(--navy)}
+.ex-ro{font-size:12.5px;font-weight:700;color:var(--coral-dark)}
+.ex-en{font-size:12.5px;color:var(--muted);margin-top:2px}
+.vocab-more .btn-mini{margin-top:8px}
+
+/* ---------- Quiz ---------- */
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.quiz-head h3{font-size:16px;font-weight:900;color:var(--navy)}
+.quiz-head p{font-size:12.5px;color:var(--muted);font-weight:700}
+.quiz-head p b{color:var(--coral-dark);font-size:14px}
+.quiz-dots{display:flex;gap:6px}
+.qdot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:#EEF3FA;color:var(--muted)}
+.qdot.ok{background:var(--mint);color:#fff}
+.quiz-done{background:var(--mint-soft);border:1px solid #A8E6D2;color:#0A7D5C;font-weight:800;font-size:13.5px;border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.q-card{border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:10px;background:#fff;transition:border-color .2s,background .2s}
+.q-card.solved{border-color:#B9E8D8;background:#FBFFFD}
+.q-top{display:flex;align-items:flex-start;gap:10px}
+.q-num{flex:none;font-size:11px;font-weight:900;color:#fff;background:var(--navy);border-radius:9px;padding:4px 8px;margin-top:2px}
+.q-text{font-size:15.5px;font-weight:800;color:var(--navy)}
+.q-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.q-opt{display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--line-2);background:#fff;border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700;color:var(--navy);transition:all .15s}
+.q-opt:hover:not(:disabled){border-color:var(--coral);background:var(--coral-soft)}
+.q-opt:disabled{cursor:default}
+.opt-key{width:24px;height:24px;flex:none;border-radius:8px;display:grid;place-items:center;background:var(--sky);color:var(--navy-2);font-size:11.5px;font-weight:900}
+.q-opt.correct{border-color:var(--mint);background:var(--mint-soft)}
+.q-opt.correct .opt-key{background:var(--mint);color:#fff}
+.q-opt.wrong{border-color:var(--coral);background:#FFE9E2;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.q-fill{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.fill-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:15.5px;font-weight:800;color:var(--navy)}
+.fill-input{width:150px;border:1.5px solid var(--line-2);border-radius:12px;padding:8px 12px;font-size:15px;font-weight:800;color:var(--navy);background:#fff;outline:none}
+.fill-input:focus{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,74,.16)}
+.fill-input.wrong{border-color:var(--coral);background:#FFE9E2;animation:shake .3s ease}
+.fill-input:disabled{background:var(--mint-soft);border-color:var(--mint);color:#0A7D5C}
+.q-feedback:empty{display:none}
+.fb{margin-top:12px;border-radius:14px;padding:11px 14px}
+.fb-ok{background:var(--mint-soft);border:1px solid #B9E8D8}
+.fb-no{background:var(--coral-soft);border:1px solid #FFD2C4}
+.fb-title{font-size:13.5px;font-weight:900;color:var(--navy)}
+.fb-ok .fb-title{color:#0A7D5C}
+.fb-no .fb-title{color:#B23E20}
+.fb-ans,.fb-explain{margin-top:4px;font-size:13px;color:#3C4A5C}
+.fb-ans b,.fb-explain b{display:inline-block;font-size:10.5px;font-weight:900;background:#fff;border-radius:6px;padding:1px 6px;margin-right:5px;color:var(--navy-2)}
+
+/* ---------- Jamo soundboard ---------- */
+.jamo-sec{position:relative;background:linear-gradient(180deg,rgba(226,241,255,.5),rgba(255,251,245,0));border-top:1px solid rgba(15,37,64,.05);border-bottom:1px solid rgba(15,37,64,.05)}
+.jamo-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:26px;padding:22px}
+.jamo-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.jamo-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:11px 4px;border-radius:15px;border:1.5px solid var(--line-2);background:#fff;transition:all .15s}
+.jamo-tile:hover{border-color:var(--coral);transform:translateY(-2px)}
+.jamo-tile.picked:not(.active){border-color:var(--gold);background:var(--gold-soft)}
+.jamo-tile.active{background:linear-gradient(155deg,#FF8C6E,#FF6B4A);border-color:var(--coral);box-shadow:0 8px 18px rgba(255,107,74,.3)}
+.jamo-ch{font-size:25px;font-weight:900;color:var(--navy);line-height:1.2}
+.jamo-nm{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.jamo-tile.active .jamo-ch,.jamo-tile.active .jamo-nm{color:#fff}
+.jamo-right{background:linear-gradient(160deg,#F5FAFF 0%, #FFF9F2 100%);border:1px solid #E2EDF9;border-radius:20px;padding:18px}
+.jd-top{display:flex;align-items:center;gap:16px}
+.jd-glyph{width:84px;height:84px;flex:none;border-radius:22px;background:#fff;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:46px;font-weight:900;color:var(--coral-dark);box-shadow:var(--shadow-sm)}
+.jd-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.jd-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px}
+.jd-label{font-size:10.5px;font-weight:900;color:var(--muted);letter-spacing:.04em;display:block}
+.jd-row .jd-label{display:inline-block}
+.jd-name{font-size:20px;font-weight:900;color:var(--navy)}
+.jd-ro{font-size:13.5px;font-weight:800;color:var(--coral-dark)}
+.jd-sound{font-size:14px;font-weight:800;color:var(--navy-2)}
+.jd-word{margin-top:14px;padding-top:12px;border-top:1px dashed #D2E1F1}
+.jd-word-row{display:flex;align-items:center;gap:10px;margin-top:5px;font-size:15px}
+.jd-word-row b{font-size:18px;font-weight:900;color:var(--navy)}
+.jd-word-row small{font-size:12.5px;color:var(--muted)}
+.jd-word-emoji{font-size:26px}
+.jd-word-row .speak-btn,.combo-eq .speak-btn{margin-left:auto}
+.jd-combine{margin-top:14px;padding-top:12px;border-top:1px dashed #D2E1F1}
+.combo-eq{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px}
+.combo-part{width:44px;height:44px;border-radius:13px;background:#fff;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:21px;font-weight:900;color:var(--navy)}
+.combo-op{font-size:16px;font-weight:900;color:var(--muted-2)}
+.combo-res{width:56px;height:56px;border-radius:16px;background:linear-gradient(155deg,#FF8C6E,#FF6B4A);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:900;box-shadow:0 8px 18px rgba(255,107,74,.3)}
+.combo-ro{font-size:15px;font-weight:800;color:var(--coral-dark);margin-left:2px}
+.combo-vowels{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.vchip{width:34px;height:32px;border-radius:10px;border:1.5px solid var(--line-2);background:#fff;font-size:14px;font-weight:800;color:var(--navy-2);transition:all .15s}
+.vchip:hover{border-color:var(--coral)}
+.vchip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* ---------- Footer ---------- */
+.footer{background:linear-gradient(170deg,#0F2540 0%, #16345A 100%);color:#E8F0FA;padding:44px 0 34px;margin-top:20px}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px}
+.footer-logo{display:flex;align-items:center;gap:12px}
+.footer-logo img{width:44px;height:44px;border-radius:12px}
+.footer-logo strong{font-size:17px;font-weight:900;color:#fff}
+.footer-logo p{font-size:12.5px;color:#A8BEDB;font-weight:700}
+.footer-note{margin-top:14px;font-size:13.5px;color:#C5D6EB;line-height:1.7;max-width:560px}
+.footer-privacy{margin-top:10px;font-size:12px;color:#8FA8C8;font-weight:700}
+.safety-list{display:flex;flex-direction:column;gap:8px}
+.safety-list li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 14px}
+.safety-ico{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(245,183,0,.18);font-size:16px}
+.safety-list b{font-size:13.5px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.footer-family{margin-top:14px;font-size:12.5px;font-weight:800;color:#F5C64C;text-align:right}
+.footer-bottom{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#7E97B8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- Install modal ---------- */
+.modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:18px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(15,37,64,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal-card{position:relative;width:min(880px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(15,37,64,.35)}
+.modal-card h2{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.03em;padding-right:36px}
+.modal-sub{margin-top:6px;font-size:14px;color:var(--muted)}
+.modal-x{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;font-size:15px;color:var(--muted)}
+.modal-x:hover{background:var(--coral-soft);color:var(--coral-dark);border-color:#FFD2C4}
+.install-note{margin-top:12px;background:var(--mint-soft);border:1px solid #B9E8D8;color:#0A7D5C;font-size:13.5px;font-weight:800;border-radius:14px;padding:10px 14px}
+.install-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.install-col{border:1.5px solid var(--line);border-radius:18px;padding:14px;background:#FBFCFF}
+.install-col h3{font-size:14px;font-weight:900;color:var(--navy);margin-bottom:8px}
+.install-col ol{display:flex;flex-direction:column;gap:8px;counter-reset:step}
+.install-col li{position:relative;padding-left:26px;font-size:12.5px;color:#3C4A5C;line-height:1.5}
+.install-col li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--coral);color:#fff;font-size:10.5px;font-weight:900;display:grid;place-items:center}
+.modal-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-foot p{flex:1;min-width:180px;font-size:12.5px;color:var(--muted)}
+.sw-chip{font-size:11.5px;font-weight:900;color:#0A7D5C;background:var(--mint-soft);border:1px solid #B9E8D8;border-radius:99px;padding:5px 11px;white-space:nowrap}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%, 20px);
+  background:var(--navy);color:#fff;font-size:13.5px;font-weight:800;
+  padding:11px 20px;border-radius:99px;box-shadow:0 14px 34px rgba(15,37,64,.35);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:200;max-width:calc(100% - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .head-stats{display:none}
+  .nav a{padding:8px 9px}
+}
+@media (max-width:980px){
+  .studio{grid-template-columns:minmax(0,1fr)}
+  .curriculum-nav{position:static;max-height:none;overflow:visible;padding:12px}
+  .level-filter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .level-filter::-webkit-scrollbar{display:none}
+  .song-list{flex-direction:row;gap:9px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .song-item{min-width:215px;max-width:225px;flex:none;background:#FAFCFF;border-color:var(--line);scroll-snap-align:start}
+  .level-group-title{display:none}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .jamo-card{grid-template-columns:minmax(0,1fr)}
+  .footer-grid{grid-template-columns:minmax(0,1fr)}
+  .footer-family{text-align:left}
+}
+@media (max-width:760px){
+  .nav{display:none}
+  .wrap{padding:0 16px}
+  .appbar-in{height:60px;gap:8px}
+  .brand-text strong{font-size:16px}
+  .brand-text small{display:none}
+  .brand img{width:36px;height:36px}
+  .only-mobile{display:inline}
+  .only-desktop{display:none}
+  .hero{padding:34px 0 28px}
+  .section{padding:38px 0}
+  .lesson-head{padding:18px 16px 14px}
+  .tab-panel{padding:14px 16px 20px}
+  .tabs{padding:0 8px}
+  .tab{padding:12px 10px;font-size:13.5px}
+  .player{padding:13px 13px}
+  .q-options{grid-template-columns:minmax(0,1fr)}
+  .install-grid{grid-template-columns:minmax(0,1fr)}
+  .modal-card{padding:20px 16px 18px;border-radius:22px}
+  .jamo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .jamo-card{padding:14px}
+  .jamo-right{padding:14px}
+  .lyr-ko{font-size:17.5px}
+  .lyric-row{gap:9px;padding:10px 8px}
+  .speak-btn{width:36px;height:36px}
+  .vocab-grid{grid-template-columns:minmax(0,1fr)}
+  .stat b{font-size:19px}
+  .sec-head{margin-bottom:16px}
+}
+@media (max-width:420px){
+  .lang-btn{padding:5px 8px;font-size:11.5px}
+  .btn-install{padding:8px 11px;font-size:12.5px}
+  .brand-text strong{font-size:15px}
+  .combo-res{width:50px;height:50px;font-size:25px}
+  .seg button{padding:5px 9px;font-size:11.5px}
+  input[type="range"]{width:118px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#curriculum" data-i18n="navCurriculum">커리큘럼</a>
+
+<header class="appbar" id="top">
+  <div class="wrap appbar-in">
+    <a class="brand" href="#top" aria-label="소리한글 SoriHangul">
+      <img src="icons/icon-192.png" width="40" height="40" alt="">
+      <span class="brand-text">
+        <strong>소리한글 <span class="brand-en" lang="en">SoriHangul</span></strong>
+        <small data-i18n="brandTag">노래로 배우는 한국어</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#curriculum" data-i18n="navCurriculum">커리큘럼</a>
+      <a href="#jamo" data-i18n="navJamo">자모 소리판</a>
+      <a href="#about" data-i18n="navAbout">저작권 안내</a>
+    </nav>
+    <div class="appbar-actions">
+      <div class="head-stats" aria-live="polite">
+        <span class="chip chip-songs">🏆 <b data-stat="mastered">0</b>/10 <span data-i18n="chipSongs">곡</span></span>
+        <span class="chip chip-xp">⚡ <b data-stat="xp">0</b> XP</span>
+        <span class="chip chip-streak">🔥 <b data-stat="streak">0</b> <span data-i18n="chipStreak">일 연속</span></span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language / 언어">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+      </div>
+      <button type="button" class="btn btn-install" data-install>
+        <span class="only-desktop" data-i18n="installBtn">📲 앱 설치</span>
+        <span class="only-mobile" data-i18n="installBtnShort">📲 설치</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true"><span>♪</span><span>♫</span><span>♬</span><span>♩</span></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill pill-badge" data-i18n="heroBadge">100% 오리지널 · 저작권 걱정 없는 학습 노래</span>
+        <h1 id="heroTitle">
+          <span data-i18n="heroTitle1">노래로 배우는 한국어</span><br>
+          <span class="hl">소리한글</span><span class="hl-sub" lang="en">SoriHangul</span>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">K-팝과 한국 문화가 좋아서 시작했다면, 이제 내 목소리로 따라 불러요. 입문부터 심화까지 10곡의 오리지널 학습 노래와 단어·문법·퀴즈가 한곳에 있어요.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="heroStart" data-i18n="ctaStart">🎵 1단계부터 시작하기</button>
+          <a class="btn btn-ghost btn-lg" href="#jamo" data-i18n="ctaJamo">🔤 자모 소리판 구경하기</a>
+          <button type="button" class="btn btn-ghost btn-lg only-mobile" data-install data-i18n="installBtn">📲 앱 설치</button>
+        </div>
+        <ul class="hero-feats">
+          <li><span data-i18n="heroFeature1">Web Audio 실시간 합성 멜로디</span></li>
+          <li><span data-i18n="heroFeature2">10곡 · 4단계 · 퀴즈·어휘 완비</span></li>
+          <li><span data-i18n="heroFeature3">오프라인 PWA 설치 지원</span></li>
+        </ul>
+      </div>
+      <aside class="hero-card" aria-label="내 학습 현황">
+        <div class="hero-card-head">
+          <h2 data-i18n="myLearning">내 학습 현황</h2>
+          <span class="mini">SoriHangul</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-ico" aria-hidden="true">🏆</span>
+            <b><span data-stat="mastered">0</span><span class="stat-unit">/10</span></b>
+            <small data-i18n="statSongsLabel">마스터한 곡</small>
+          </div>
+          <div class="stat">
+            <span class="stat-ico" aria-hidden="true">⚡</span>
+            <b data-stat="xp">0</b>
+            <small data-i18n="statXpLabel">획득 XP</small>
+          </div>
+          <div class="stat">
+            <span class="stat-ico" aria-hidden="true">🔥</span>
+            <b><span data-stat="streak">0</span><span class="stat-unit" data-i18n="unitDays">일</span></b>
+            <small data-i18n="statStreakLabel">연속 학습</small>
+          </div>
+        </div>
+        <div class="progress-block">
+          <div class="progress-label"><span data-i18n="statProgressLabel">전체 진도</span><b id="overallPct">0%</b></div>
+          <div class="bar"><span id="overallBar"></span></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="continueBtn" data-i18n="continueBtn">▶ 이어서 학습하기</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section curriculum" id="curriculum" aria-labelledby="curTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="eyebrow" data-i18n="curEyebrow">4-LEVEL CURRICULUM · 10 ORIGINAL SONGS</span>
+        <h2 id="curTitle" data-i18n="curTitle">입문부터 심화까지, 노래 10곡</h2>
+        <p data-i18n="curSub">곡을 고르면 가라오케처럼 따라 부르고, 단어와 문법을 익히고, 미니 퀴즈로 확인해요.</p>
+      </header>
+      <div class="studio">
+        <aside class="curriculum-nav card" aria-label="곡 목록">
+          <div class="level-filter" role="tablist" aria-label="레벨 필터" id="levelFilter">
+            <button type="button" class="filter-chip active" data-level="all" role="tab" aria-selected="true" data-i18n="filterAll">전체</button>
+            <button type="button" class="filter-chip" data-level="1" role="tab" aria-selected="false" data-i18n="levelShort1">L1 입문</button>
+            <button type="button" class="filter-chip" data-level="2" role="tab" aria-selected="false" data-i18n="levelShort2">L2 초급</button>
+            <button type="button" class="filter-chip" data-level="3" role="tab" aria-selected="false" data-i18n="levelShort3">L3 중급</button>
+            <button type="button" class="filter-chip" data-level="4" role="tab" aria-selected="false" data-i18n="levelShort4">L4 심화</button>
+          </div>
+          <div class="song-list" id="songList"></div>
+        </aside>
+
+        <div class="lesson card" id="lesson">
+          <div class="lesson-head" id="lessonHead"></div>
+          <div class="tabs" role="tablist" aria-label="레슨 탭" id="lessonTabs">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="sing" id="tabSing" data-i18n="tabSing">🎤 가사·싱어롱</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="vocab" id="tabVocab" data-i18n="tabVocab">📚 핵심 단어·문법</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="quiz" id="tabQuiz" data-i18n="tabQuiz">🧩 미니 퀴즈</button>
+          </div>
+
+          <div class="tab-panel" id="panelSing" role="tabpanel" aria-labelledby="tabSing">
+            <div class="player" id="player">
+              <div class="player-top">
+                <div class="time-wrap">
+                  <span class="time" id="timeNow">0:00</span>
+                  <div class="bar bar-main"><span id="songBar"></span></div>
+                  <span class="time" id="timeTotal">0:00</span>
+                </div>
+                <span class="line-ind" id="lineInd">1 / 8</span>
+              </div>
+              <div class="player-controls">
+                <button type="button" class="btn btn-primary btn-play" id="playBtn"><span id="playLbl">▶ 재생</span></button>
+                <button type="button" class="btn btn-soft" id="stopBtn" data-i18n="stopBtn">■ 정지</button>
+                <button type="button" class="btn btn-soft toggle-btn" id="loopBtn" aria-pressed="false" data-i18n="loopBtn">🔁 한 줄 반복</button>
+              </div>
+              <div class="player-settings">
+                <div class="p-group">
+                  <label class="p-label" for="tempoRange"><span data-i18n="tempoLabel">템포</span> <b id="tempoVal">1.0×</b></label>
+                  <div class="tempo-row">
+                    <input type="range" id="tempoRange" min="0.6" max="1.2" step="0.05" value="1" aria-label="Tempo 0.6x to 1.2x">
+                  </div>
+                </div>
+                <div class="p-group">
+                  <span class="p-label" data-i18n="timbreLabel">음색</span>
+                  <div class="seg" id="timbreSeg" role="group" aria-label="Timbre">
+                    <button type="button" data-timbre="marimba" data-i18n="timbreMarimba">마림바</button>
+                    <button type="button" data-timbre="musicbox" data-i18n="timbreMusicbox">오르골</button>
+                    <button type="button" data-timbre="piano" data-i18n="timbrePiano">부드러운 피아노</button>
+                  </div>
+                </div>
+                <div class="p-group">
+                  <span class="p-label" data-i18n="showLabel">가사 표시</span>
+                  <div class="seg" id="showSeg" role="group" aria-label="Lyrics display">
+                    <button type="button" data-show="ko" aria-pressed="true" data-i18n="showKo">한글</button>
+                    <button type="button" data-show="ro" aria-pressed="true" data-i18n="showRo">로마자 (ABC)</button>
+                    <button type="button" data-show="en" aria-pressed="true" data-i18n="showEn">English</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lyrics" id="lyrics"></div>
+            <p class="hint" data-i18n="playHint">재생하거나 가사를 누르면 그 줄부터 따라 부를 수 있어요.</p>
+          </div>
+
+          <div class="tab-panel" id="panelVocab" role="tabpanel" aria-labelledby="tabVocab" hidden></div>
+          <div class="tab-panel" id="panelQuiz" role="tabpanel" aria-labelledby="tabQuiz" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section jamo-sec" id="jamo" aria-labelledby="jamoTitle">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="eyebrow" data-i18n="jamoEyebrow">BONUS · HANGUL SOUNDBOARD</span>
+        <h2 id="jamoTitle" data-i18n="jamoTitle">한글 자모 10초 소리판</h2>
+        <p data-i18n="jamoSub">자음과 모음을 눌러 이름·소리·대표 단어를 듣고, 아래 조합판에서 자음 + 모음을 직접 이어 보세요.</p>
+      </header>
+      <div class="jamo-card card">
+        <div class="jamo-left">
+          <div class="tabs tabs-small" role="tablist" aria-label="자모 종류" id="jamoTabs">
+            <button type="button" class="tab active" data-jtype="consonants" role="tab" aria-selected="true" data-i18n="jamoTabCons">자음 14</button>
+            <button type="button" class="tab" data-jtype="vowels" role="tab" aria-selected="false" data-i18n="jamoTabVowel">모음 10</button>
+          </div>
+          <div class="jamo-grid" id="jamoGrid"></div>
+          <p class="hint" data-i18n="jamoTapHint">자모를 누르면 소리를 들어요.</p>
+        </div>
+        <div class="jamo-right" id="jamoDetail"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="about">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="icons/icon-192.png" width="44" height="44" alt="">
+          <div>
+            <strong>소리한글 · SoriHangul</strong>
+            <p data-i18n="footerTagline">노래로 배우는 한국어, 소리한글</p>
+          </div>
+        </div>
+        <p class="footer-note" data-i18n="footerNote">모든 멜로디는 Web Audio API로 이 브라우저 안에서 실시간 합성되며, 외부 음원·MP3·영상을 전혀 사용하지 않습니다. 가사도 학습을 위해 새로 쓴 오리지널 문장입니다.</p>
+        <p class="footer-privacy" data-i18n="footerPrivacy">개인정보 수집 없음 · 로그인 없음 · 학습 기록은 이 기기 브라우저에만 저장</p>
+      </div>
+      <div class="footer-safety">
+        <ul class="safety-list">
+          <li><span class="safety-ico" aria-hidden="true">🎼</span><b data-i18n="footerS1">100% Original Melodies &amp; Lyrics</b></li>
+          <li><span class="safety-ico" aria-hidden="true">🔊</span><b data-i18n="footerS2">Synthesized locally with Web Audio API</b></li>
+          <li><span class="safety-ico" aria-hidden="true">🛡️</span><b data-i18n="footerS3">Zero Copyrighted Audio</b></li>
+        </ul>
+        <p class="footer-family" data-i18n="footerFamily">소리한글 (SoriHangul) · 다모아0원 패밀리</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SoriHangul · 소리한글</span>
+      <span>Web Audio API · Web Speech API · Offline PWA</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="installModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button type="button" class="modal-x" data-close-modal aria-label="Close">✕</button>
+    <h2 id="installTitle" data-i18n="installTitle">📲 소리한글을 앱처럼 설치하기</h2>
+    <p class="modal-sub" data-i18n="installSub">한 번 설치하면 홈 화면에서 바로 열고, 오프라인에서도 노래를 부를 수 있어요.</p>
+    <div class="install-note" id="installStandaloneNote" data-i18n="installStandaloneNote" hidden>지금 앱 모드로 실행 중이에요. 이미 설치되어 있어요! 🎉</div>
+    <div class="install-grid">
+      <article class="install-col">
+        <h3>🤖 <span data-i18n="installAndroid">Android · Chrome</span></h3>
+        <ol>
+          <li data-i18n="installAndroid1">Chrome에서 이 페이지를 연 상태로 오른쪽 위 ⋮ 메뉴를 눌러요.</li>
+          <li data-i18n="installAndroid2">'앱 설치' 또는 '홈 화면에 추가'를 선택해요.</li>
+          <li data-i18n="installAndroid3">이름을 확인하고 '설치'를 누르면 끝!</li>
+        </ol>
+      </article>
+      <article class="install-col">
+        <h3>🍎 <span data-i18n="installIphone">iPhone · iPad · Safari</span></h3>
+        <ol>
+          <li data-i18n="installIphone1">Safari 아래쪽의 공유 버튼(□↑)을 눌러요.</li>
+          <li data-i18n="installIphone2">'홈 화면에 추가'를 찾아 누르고, '추가'를 눌러요.</li>
+          <li data-i18n="installIphone3">홈 화면의 소리한글 아이콘을 누르면 앱처럼 열려요!</li>
+        </ol>
+      </article>
+      <article class="install-col">
+        <h3>💻 <span data-i18n="installPC">PC · Chrome / Edge</span></h3>
+        <ol>
+          <li data-i18n="installPC1">주소창 오른쪽의 설치 아이콘(⊕ 또는 모니터)을 눌러요.</li>
+          <li data-i18n="installPC2">또는 브라우저 메뉴 ⋮ → '앱 설치'를 선택해요.</li>
+          <li data-i18n="installPC3">'설치'를 누르면 독립 창과 시작 메뉴 아이콘이 생겨요.</li>
+        </ol>
+      </article>
+    </div>
+    <div class="modal-foot">
+      <span class="sw-chip" id="swChip" data-i18n="installNotReadyChip">오프라인 준비 중…</span>
+      <p data-i18n="installModalFoot">설치해도 추가 요금이나 계정 가입이 없어요. 100% 무료 웹앱이에요.</p>
+      <button type="button" class="btn btn-primary" data-close-modal data-i18n="installClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var SONG_DATA = [{"id":"ganadara","level":1,"emoji":"🔤","accent":"#FF6B4A","bpm":108,"timbre":"marimba","title":{"ko":"가나다라 송","en":"Ganadara Song"},"sub":{"ko":"한글 자음·모음 첫걸음","en":"Your first Hangul sounds"},"desc":{"ko":"기본 자음과 모음을 리듬에 맞춰 따라 부르며 한글의 첫 소리를 익혀요.","en":"Sing the basic consonants and vowels to learn your very first Hangul sounds."},"lines":[{"ko":"가 나 다 라 마 바 사","ro":"ga na da ra ma ba sa","en":"Ga, na, da, ra, ma, ba, sa","mel":"G4:.5 G4:.5 A4:.5 G4:.5 E4:.5 D4:.5 E4:1"},{"ko":"아 야 어 여 오 요 우 유","ro":"a ya eo yeo o yo u yu","en":"A, ya, eo, yeo, o, yo, u, yu","mel":"E4:.5 G4:.5 A4:.5 G4:.5 E4:.5 D4:.5 C4:.5 D4:.5"},{"ko":"가방 나비 다리 라면","ro":"gabang nabi dari ramyeon","en":"Bag, butterfly, leg, ramen","mel":"E4:.5 E4:.5 G4:.5 A4:.5 G4:.5 G4:.5 E4:.5 D4:.5"},{"ko":"모자 바다 아기 사자","ro":"moja bada agi saja","en":"Hat, sea, baby, lion","mel":"D4:.5 E4:.5 G4:.5 E4:.5 D4:.5 C4:.5 D4:.5 C4:1"},{"ko":"기역 니은 디귿 리을","ro":"giyeok nieun digeut rieul","en":"Giyeok, nieun, digeut, rieul","mel":"G4:.5 A4:.5 G4:.5 E4:.5 G4:.5 A4:.5 G4:.5 E4:.5"},{"ko":"미음 비읍 시옷 이응","ro":"mieum bieup siot ieung","en":"Mieum, bieup, siot, ieung","mel":"C5:.5 A4:.5 G4:.5 E4:.5 G4:.5 A4:.5 G4:.5 E4:.5"},{"ko":"가 나 다 라 신나게","ro":"ga na da ra sinnage","en":"Ga, na, da, ra — sing it with joy!","mel":"G4:.5 G4:.5 A4:.5 G4:.5 A4:.5 C5:.5 A4:1"},{"ko":"한글아 안녕 반가워","ro":"hangeura annyeong bangawo","en":"Hello Hangul, nice to meet you!","mel":"G4:.5 E4:.5 D4:.5 E4:.5 G4:.5 A4:.5 G4:.5 C5:1"}],"vocab":[{"word":"가방","ro":"gabang","en":"bag","ex":{"ko":"가방이 커요.","ro":"Gabang-i keoyo.","en":"The bag is big."}},{"word":"나비","ro":"nabi","en":"butterfly","ex":{"ko":"나비가 날아요.","ro":"Nabi-ga narayo.","en":"A butterfly flies."}},{"word":"바다","ro":"bada","en":"sea","ex":{"ko":"바다가 예뻐요.","ro":"Bada-ga yeppeoyo.","en":"The sea is pretty."}},{"word":"기역","ro":"giyeok","en":"name of the consonant ㄱ","ex":{"ko":"기역 니은 디귿.","ro":"Giyeok nieun digeut.","en":"Giyeok, nieun, digeut (names of ㄱ, ㄴ, ㄷ)."}},{"word":"한글","ro":"hangeul","en":"the Korean alphabet","ex":{"ko":"한글이 쉬워요.","ro":"Hangeur-i swiwoyo.","en":"Hangul is easy."}},{"word":"신나게","ro":"sinnage","en":"joyfully, excitedly","ex":{"ko":"신나게 노래해요.","ro":"Sinnage noraehaeyo.","en":"Let's sing joyfully."}}],"note":{"title":{"ko":"한글은 어떻게 만들까요?","en":"How Hangul syllables are built"},"body":{"ko":"한글은 세종대왕이 1443년에 만든 표음문자예요. 자음 14자와 모음 10자를 조합해 수많은 소리를 적어요. 한 칸은 자음 + 모음(+ 받침) 순서예요. 예: ㄱ + ㅏ = 가, ㄱ + ㅏ + ㅂ = 갑.","en":"Hangul is a phonetic alphabet created by King Sejong in 1443. 14 consonants and 10 vowels combine to write every Korean sound. Each syllable block is consonant + vowel (+ optional final consonant): ㄱ + ㅏ = 가, and with a final consonant ㄱ + ㅏ + ㅂ = 갑."}},"quiz":[{"type":"mc","q":{"ko":"ㄱ + ㅏ 를 합치면 어떤 글자가 될까요?","en":"Which syllable do you get from ㄱ + ㅏ?"},"options":[{"ko":"가","en":"가 (ga)"},{"ko":"나","en":"나 (na)"},{"ko":"다","en":"다 (da)"},{"ko":"아","en":"아 (a)"}],"answer":0,"explain":{"ko":"ㄱ(기역)과 ㅏ(아)를 나란히 놓으면 '가'가 돼요.","en":"Put ㄱ (giyeok) next to ㅏ (a) and you get 가 (ga)."}},{"type":"mc","q":{"ko":"'바다'는 무슨 뜻일까요?","en":"What does '바다' mean?"},"options":[{"ko":"모자","en":"hat"},{"ko":"바다","en":"sea"},{"ko":"나비","en":"butterfly"},{"ko":"가방","en":"bag"}],"answer":1,"explain":{"ko":"바다(bada)는 sea, 바다예요. 기억해 두세요!","en":"바다 (bada) means the sea. Remember the word!"}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: ramen"},"before":"가방, 나비, 다리, ","after":" (ramen)","answer":"라면","accept":["라면"],"explain":{"ko":"라면(ramyeon)은 'ㄹ + ㅏ', 'ㅁ + ㅕ + ㄴ'으로 써요.","en":"라면 (ramyeon) is written with ㄹ+ㅏ and ㅁ+ㅕ+ㄴ."}}]},{"id":"annyeong","level":1,"emoji":"👋","accent":"#F5B700","bpm":100,"timbre":"piano","title":{"ko":"안녕하세요 송","en":"Hello Song"},"sub":{"ko":"인사·자기소개","en":"Greetings & introducing yourself"},"desc":{"ko":"처음 만난 사람에게 하는 인사와 자기소개를 노래로 익혀요.","en":"Learn how to greet someone new and introduce yourself in Korean."},"lines":[{"ko":"안녕하세요 안녕하세요","ro":"annyeonghaseyo annyeonghaseyo","en":"Hello, hello!","mel":"F4:.5 A4:.5 C5:.5 A4:.5 F4:.5 A4:.5 C5:1"},{"ko":"만나서 반가워요","ro":"mannaseo bangawoyo","en":"Nice to meet you.","mel":"A4:.5 G4:.5 F4:.5 G4:.5 A4:.5 C5:.5 A4:1"},{"ko":"제 이름은 미나예요","ro":"je ireumeun minayeyo","en":"My name is Mina.","mel":"C5:.5 C5:.5 D5:.5 C5:.5 A4:.5 G4:.5 F4:1"},{"ko":"저는 학생이에요","ro":"jeoneun haksaeng-ieyo","en":"I am a student.","mel":"G4:.5 A4:.5 A4:.5 G4:.5 F4:.5 D4:.5 F4:1"},{"ko":"감사합니다 고마워요","ro":"gamsahamnida gomawoyo","en":"Thank you, thanks.","mel":"F4:.5 G4:.5 A4:.5 C5:.5 D5:.5 C5:.5 A4:1"},{"ko":"죄송합니다 미안해요","ro":"joesonghamnida mianhaeyo","en":"I'm sorry, sorry.","mel":"A4:.5 G4:.5 A4:.5 C5:.5 G4:.5 F4:.5 F4:1"},{"ko":"안녕히 가세요 안녕히 계세요","ro":"annyeonghi gaseyo annyeonghi gyeseyo","en":"Goodbye (to the one leaving), goodbye (to the one staying).","mel":"C5:.5 A4:.5 G4:.5 A4:.5 C5:.5 A4:.5 G4:.5 F4:.5"},{"ko":"내일 또 만나요 잘 가요","ro":"naeil tto mannayo jal gayo","en":"See you again tomorrow — take care!","mel":"D4:.5 F4:.5 G4:.5 A4:.5 G4:.5 F4:.5 F4:1"}],"vocab":[{"word":"안녕하세요","ro":"annyeonghaseyo","en":"Hello (polite)","ex":{"ko":"안녕하세요, 만나서 반가워요.","ro":"Annyeonghaseyo, mannaseo bangawoyo.","en":"Hello, nice to meet you."}},{"word":"반가워요","ro":"bangawoyo","en":"Nice to meet you","ex":{"ko":"만나서 반가워요.","ro":"Mannaseo bangawoyo.","en":"Nice to meet you."}},{"word":"감사합니다","ro":"gamsahamnida","en":"Thank you (formal)","ex":{"ko":"도와주셔서 감사합니다.","ro":"Dowajusyeoseo gamsahamnida.","en":"Thank you for helping me."}},{"word":"이름","ro":"ireum","en":"name","ex":{"ko":"제 이름은 민수예요.","ro":"Je ireumeun Minsu-yeyo.","en":"My name is Minsu."}},{"word":"학생","ro":"haksaeng","en":"student","ex":{"ko":"저는 학생이에요.","ro":"Jeoneun haksaeng-ieyo.","en":"I am a student."}},{"word":"안녕히 가세요","ro":"annyeonghi gaseyo","en":"Goodbye (to someone leaving)","ex":{"ko":"안녕히 가세요! 내일 봐요.","ro":"Annyeonghi gaseyo! Naeil bwayo.","en":"Goodbye! See you tomorrow."}}],"note":{"title":{"ko":"-이에요 / -예요 (입니다)","en":"'To be' — 이에요 / 예요"},"body":{"ko":"명사 뒤에 붙여 '~이에요/예요'라고 해요. 받침이 있으면 '-이에요'(학생이에요), 받침이 없으면 '-예요'(의사예요). 더 격식 있는 자리에서는 '입니다'를 써요.","en":"Attach 이에요 or 예요 to a noun to say 'is/am/are'. Use -이에요 after a final consonant (학생이에요 = is a student) and -예요 after a vowel (의사예요 = is a doctor). In more formal settings, use 입니다."}},"quiz":[{"type":"mc","q":{"ko":"처음 만난 사람에게 가장 알맞은 인사는?","en":"You meet someone for the first time. What do you say?"},"options":[{"ko":"만나서 반가워요","en":"만나서 반가워요 — Nice to meet you"},{"ko":"잘 먹겠습니다","en":"잘 먹겠습니다 — Enjoy your meal"},{"ko":"안녕히 주무세요","en":"안녕히 주무세요 — Good night"},{"ko":"어디예요?","en":"어디예요? — Where is it?"}],"answer":0,"explain":{"ko":"처음 만났을 때는 '만나서 반가워요'라고 해요.","en":"When you meet someone for the first time, say 만나서 반가워요 (nice to meet you)."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: My name is Mina."},"before":"제 ","after":"은 미나예요.","answer":"이름","accept":["이름"],"explain":{"ko":"이름(ireum)은 name. '제 이름은 ~예요'는 자기소개 공식이에요.","en":"이름 (ireum) means name. 제 이름은 ~예요 is the standard self-introduction pattern."}},{"type":"mc","q":{"ko":"'고맙습니다'와 같은 뜻의 정중한 말은?","en":"Which is the polite way to say 'Thank you'?"},"options":[{"ko":"감사합니다","en":"감사합니다 — Thank you"},{"ko":"미안해요","en":"미안해요 — Sorry"},{"ko":"잘 가요","en":"잘 가요 — Bye"},{"ko":"배고파요","en":"배고파요 — I'm hungry"}],"answer":0,"explain":{"ko":"감사합니다(gamsahamnida)는 'Thank you'의 정중한 표현이에요.","en":"감사합니다 (gamsahamnida) is the polite, formal way to say thank you."}}]},{"id":"counting","level":1,"emoji":"🔢","accent":"#2F8CFF","bpm":112,"timbre":"marimba","title":{"ko":"하나 둘 셋 송","en":"One, Two, Three Song"},"sub":{"ko":"고유어·한자어 숫자 1~10","en":"Native & Sino-Korean numbers 1–10"},"desc":{"ko":"두 가지 숫자 세기를 리듬으로 외워요. 개수를 셀 때와 돈을 셀 때가 달라요!","en":"Memorize both Korean number systems with a beat — counting things and counting money use different sets."},"lines":[{"ko":"하나 둘 셋 넷 다섯","ro":"hana dul set net daseot","en":"One, two, three, four, five","mel":"G4:.5 G4:.5 A4:.5 A4:.5 B4:.5 B4:.5 G4:1"},{"ko":"여섯 일곱 여덟 아홉 열","ro":"yeoseot ilgop yeodeol ahop yeol","en":"Six, seven, eight, nine, ten","mel":"D5:.5 D5:.5 B4:.5 B4:.5 A4:.5 A4:.5 G4:1"},{"ko":"일 이 삼 사 오","ro":"il i sam sa o","en":"One, two, three, four, five (Sino-Korean)","mel":"G4:.25 G4:.25 A4:.25 A4:.25 B4:.25 B4:.25 D5:.25 D5:.25 B4:.5 A4:.5 G4:1"},{"ko":"육 칠 팔 구 십","ro":"yuk chil pal gu sip","en":"Six, seven, eight, nine, ten (Sino-Korean)","mel":"D5:.25 D5:.25 B4:.25 B4:.25 A4:.25 A4:.25 G4:.25 G4:.25 E4:.5 D4:.5 G4:1"},{"ko":"사과 세 개 주세요","ro":"sagwa se gae juseyo","en":"Please give me three apples.","mel":"B4:.5 B4:.5 A4:.5 G4:.5 A4:.5 B4:.5 D5:1"},{"ko":"커피 두 잔 마셔요","ro":"keopi du jan masyeoyo","en":"I drink two cups of coffee.","mel":"D5:.5 B4:.5 B4:.5 A4:.5 G4:.5 A4:.5 B4:1"},{"ko":"천 원 이천 원 얼마예요?","ro":"cheon won i-cheon won eolmayeyo?","en":"1,000 won, 2,000 won — how much is it?","mel":"G4:.5 A4:.5 B4:.5 D5:.5 D5:.5 B4:.5 A4:1"},{"ko":"하나 둘 셋 신나게 세어 봐요","ro":"hana dul set sinnage seeo bwayo","en":"One, two, three — let's count together!","mel":"G4:.25 G4:.25 A4:.25 A4:.25 B4:.25 B4:.25 D5:.25 D5:.25 B4:.5 A4:.5 G4:1"}],"vocab":[{"word":"하나","ro":"hana","en":"one (native Korean)","ex":{"ko":"하나, 둘, 셋!","ro":"Hana, dul, set!","en":"One, two, three!"}},{"word":"열","ro":"yeol","en":"ten (native Korean)","ex":{"ko":"열 명이에요.","ro":"Yeol myeong-ieyo.","en":"There are ten people."}},{"word":"개","ro":"gae","en":"counter for things","ex":{"ko":"사과 세 개 주세요.","ro":"Sagwa se gae juseyo.","en":"Please give me three apples."}},{"word":"원","ro":"won","en":"Korean currency (KRW)","ex":{"ko":"천 원이에요.","ro":"Cheon won-ieyo.","en":"It's 1,000 won."}},{"word":"잔","ro":"jan","en":"counter for cups and glasses","ex":{"ko":"물 한 잔 주세요.","ro":"Mul han jan juseyo.","en":"Please give me a glass of water."}},{"word":"얼마예요","ro":"eolmayeyo","en":"How much is it?","ex":{"ko":"이거 얼마예요?","ro":"Igeo eolmayeyo?","en":"How much is this?"}}],"note":{"title":{"ko":"고유어 수 vs 한자어 수","en":"Native vs Sino-Korean numbers"},"body":{"ko":"고유어 수(하나~열)는 물건 개수, 나이, 시각에 쓰고, 한자어 수(일~십)는 돈, 날짜, 전화번호, 분에 써요. '사과 세 개'(물건)와 '삼천 원'(돈)을 비교해 보세요.","en":"Use native numbers (하나–열) for counting things, age, and hours; use Sino-Korean numbers (일–십) for money, dates, phone numbers, and minutes. Compare 사과 세 개 (three apples) with 삼천 원 (3,000 won)."}},"quiz":[{"type":"mc","q":{"ko":"한자어 숫자 '5'는 무엇일까요?","en":"Which is the Sino-Korean number for 5?"},"options":[{"ko":"오","en":"오 (o)"},{"ko":"다섯","en":"다섯 (daseot)"},{"ko":"일","en":"일 (il)"},{"ko":"십","en":"십 (sip)"}],"answer":0,"explain":{"ko":"한자어 5는 '오'예요. '다섯'은 고유어 5예요.","en":"Sino-Korean 5 is 오 (o); 다섯 (daseot) is the native Korean 5."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: three apples"},"before":"사과 ","after":" 개 주세요.","answer":"세","accept":["세"],"explain":{"ko":"물건을 셀 때는 고유어 수 '세 개'라고 해요.","en":"When counting things, use the native number: 세 개 (three)."}},{"type":"mc","q":{"ko":"'얼마예요?'는 무슨 뜻일까요?","en":"What does '얼마예요?' mean?"},"options":[{"ko":"얼마예요?","en":"How much is it?"},{"ko":"어디예요?","en":"Where is it?"},{"ko":"뭐예요?","en":"What is it?"},{"ko":"누구예요?","en":"Who is it?"}],"answer":0,"explain":{"ko":"얼마예요(eolmayeyo)는 가격을 물을 때 쓰는 말이에요.","en":"얼마예요 (eolmayeyo) is how you ask the price."}}]},{"id":"americano","level":2,"emoji":"☕","accent":"#7B61FF","bpm":104,"timbre":"musicbox","title":{"ko":"아이스 아메리카노 주세요 송","en":"Iced Americano, Please Song"},"sub":{"ko":"카페·식당 주문 패턴","en":"Ordering at cafés and restaurants"},"desc":{"ko":"'-주세요'만 알아 두면 카페와 식당에서 주문할 수 있어요.","en":"Master the '-주세요' pattern and you can order anything at a café or restaurant."},"lines":[{"ko":"아이스 아메리카노 한 잔 주세요","ro":"aiseu amerikano han jan juseyo","en":"One iced Americano, please.","mel":"E5:.5 D5:.5 C5:.5 C5:.5 A4:.5 C5:.5 D5:.5 E5:.5"},{"ko":"따뜻한 라떼 두 잔 주세요","ro":"ttatteuthan latte du jan juseyo","en":"Two warm lattes, please.","mel":"C5:.5 C5:.5 D5:.5 E5:.5 D5:.5 C5:.5 A4:1"},{"ko":"이거 얼마예요? 카드 돼요?","ro":"igeo eolmayeyo? kadeu dwaeyo?","en":"How much is this? Can I pay by card?","mel":"G4:.5 G4:.5 A4:.5 G4:.5 E4:.5 G4:.5 A4:1"},{"ko":"포장해 주세요 여기서 먹어요","ro":"pojanghae juseyo yeogiseo meogeoyo","en":"To go, please. I'll eat here.","mel":"C5:.5 D5:.5 E5:.5 D5:.5 C5:.5 A4:.5 G4:1"},{"ko":"김밥 한 줄 떡볶이 하나","ro":"gimbap han jul tteokbokki hana","en":"One gimbap roll, one tteokbokki.","mel":"E5:.5 E5:.5 D5:.5 C5:.5 D5:.5 E5:.5 G5:1"},{"ko":"물 좀 주세요 반찬 더 주세요","ro":"mul jom juseyo banchan deo juseyo","en":"Some water, please. More side dishes, please.","mel":"G4:.5 A4:.5 C5:.5 A4:.5 G4:.5 A4:.5 C5:1"},{"ko":"계산해 주세요 영수증 주세요","ro":"gyesanhae juseyo yeongsujeung juseyo","en":"Check, please. Receipt, please.","mel":"D5:.5 D5:.5 E5:.5 C5:.5 A4:.5 G4:.5 A4:1"},{"ko":"맛있게 잘 먹겠습니다!","ro":"masitge jal meokgetseumnida!","en":"I'll enjoy this meal!","mel":"C5:.25 C5:.25 D5:.25 D5:.25 E5:.25 D5:.25 C5:.5 A4:.5 G4:.5 C5:1"}],"vocab":[{"word":"주세요","ro":"juseyo","en":"please give me","ex":{"ko":"물 좀 주세요.","ro":"Mul jom juseyo.","en":"Some water, please."}},{"word":"얼마예요","ro":"eolmayeyo","en":"how much is it?","ex":{"ko":"이거 얼마예요?","ro":"Igeo eolmayeyo?","en":"How much is this?"}},{"word":"포장","ro":"pojang","en":"takeout, wrapping","ex":{"ko":"포장해 주세요.","ro":"Pojanghae juseyo.","en":"To go, please."}},{"word":"라떼","ro":"latte","en":"latte","ex":{"ko":"따뜻한 라떼 주세요.","ro":"Ttatteuthan latte juseyo.","en":"A warm latte, please."}},{"word":"계산","ro":"gyesan","en":"payment, the bill","ex":{"ko":"계산해 주세요.","ro":"Gyesanhae juseyo.","en":"Check, please."}},{"word":"잘 먹겠습니다","ro":"jal meokgetseumnida","en":"said before eating: \"I'll eat well\"","ex":{"ko":"잘 먹겠습니다!","ro":"Jal meokgetseumnida!","en":"Thank you for the food!"}}],"note":{"title":{"ko":"-주세요 (please do / give me)","en":"The '-주세요' request pattern"},"body":{"ko":"'주다(주다→주세요)'에 동사 어간을 붙이면 정중한 부탁이 돼요. 주세요(주세요), 포장해 주세요(포장하다), 계산해 주세요(계산하다), 불러 주세요(부르다). 원하는 것은 [명사 + 개수 + 주세요] 순서예요.","en":"Attach -주세요 to a verb stem for a polite request: 주세요 (give me), 포장해 주세요 (please pack it), 계산해 주세요 (please let me pay). Order items as [noun + counter + 주세요]: 아이스 아메리카노 한 잔 주세요."}},"quiz":[{"type":"mc","q":{"ko":"'아이스 아메리카노 한 잔 주세요'는 무슨 뜻일까요?","en":"What does '아이스 아메리카노 한 잔 주세요' mean?"},"options":[{"ko":"아이스 아메리카노 한 잔 주세요","en":"One iced Americano, please."},{"ko":"아이스 아메리카노는 없어요","en":"There is no iced Americano."},{"ko":"아이스 아메리카노를 만들었어요","en":"I made an iced Americano."},{"ko":"아이스 아메리카노는 맛없어요","en":"Iced Americano tastes bad."}],"answer":0,"explain":{"ko":"'한 잔 주세요'는 'one cup, please'라는 주문 표현이에요.","en":"한 잔 주세요 means 'one cup, please' — the classic ordering pattern."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: How much is this?"},"before":"이거 ","after":"?","answer":"얼마예요","accept":["얼마예요","얼마에요"],"explain":{"ko":"가격을 물을 때는 '이거 얼마예요?'라고 해요.","en":"Ask the price with 이거 얼마예요? (How much is this?)."}},{"type":"mc","q":{"ko":"음식을 포장해서 가져가고 싶을 때 하는 말은?","en":"You want your food to go. What do you say?"},"options":[{"ko":"포장해 주세요","en":"포장해 주세요 — To go, please."},{"ko":"여기서 먹어요","en":"여기서 먹어요 — I'll eat here."},{"ko":"계산해 주세요","en":"계산해 주세요 — Check, please."},{"ko":"더 주세요","en":"더 주세요 — More, please."}],"answer":0,"explain":{"ko":"포장해 주세요(pojanghae juseyo)는 'takeout, please'예요.","en":"포장해 주세요 (pojanghae juseyo) means 'to go, please'."}}]},{"id":"yummy","level":2,"emoji":"🍜","accent":"#FF5C8A","bpm":116,"timbre":"marimba","title":{"ko":"맛있어요 배고파요 송","en":"Yummy, I'm Hungry Song"},"sub":{"ko":"한국 음식·편의점 표현","en":"Korean food & convenience store phrases"},"desc":{"ko":"배고플 때, 맛있을 때, 매울 때 바로 쓸 수 있는 한마디를 배워요.","en":"Quick phrases for when you're hungry, when it's delicious, and when it's spicy."},"lines":[{"ko":"배고파요 배고파요 뭐 먹을까요?","ro":"baegopayo baegopayo mwo meogeulkkayo?","en":"I'm hungry, I'm hungry — what shall we eat?","mel":"D5:.5 D5:.5 A4:.5 A4:.5 D5:.5 E5:.5 F#5:1"},{"ko":"김치찌개 비빔밥 맛있어요","ro":"kimchijjigae bibimbap masisseoyo","en":"Kimchi stew, bibimbap — delicious!","mel":"E5:.5 D5:.5 B4:.5 A4:.5 B4:.5 D5:.5 A4:1"},{"ko":"떡볶이 김밥 라면 좋아해요","ro":"tteokbokki gimbap ramyeon joahaeyo","en":"I like tteokbokki, gimbap, and ramen.","mel":"F#5:.5 E5:.5 D5:.5 D5:.5 B4:.5 A4:.5 D5:1"},{"ko":"편의점 삼각김밥 이천 원","ro":"pyeonuijeom samgak-gimbap i-cheon won","en":"Convenience store triangle gimbap — 2,000 won.","mel":"A4:.5 B4:.5 D5:.5 B4:.5 A4:.5 F#4:.5 A4:1"},{"ko":"매워요? 안 매워요? 조금 매워요","ro":"maewoyo? an maewoyo? jogeum maewoyo","en":"Is it spicy? Not spicy? It's a little spicy.","mel":"D5:.5 E5:.5 F#5:.5 E5:.5 D5:.5 E5:.5 F#5:1"},{"ko":"더워요? 차가워요? 아주 차가워요","ro":"deowoyo? chagawoyo? aju chagawoyo","en":"Is it hot? Cold? It's very cold.","mel":"F#5:.5 F#5:.5 E5:.5 D5:.5 B4:.5 D5:.5 A4:1"},{"ko":"달콤해요 짭짤해요 고소해요","ro":"dalkomhaeyo jjapjjathaeyo gosohaeyo","en":"Sweet, salty, and nutty!","mel":"B4:.5 B4:.5 A4:.5 B4:.5 D5:.5 E5:.5 D5:1"},{"ko":"냠냠냠 잘 먹었습니다","ro":"nyam nyam nyam jal meogeotseumnida","en":"Yum yum yum — that was delicious!","mel":"D5:.5 D5:.5 E5:.5 E5:.5 F#5:.5 E5:.5 D5:1"}],"vocab":[{"word":"맛있어요","ro":"masisseoyo","en":"It's delicious","ex":{"ko":"이 김치는 정말 맛있어요.","ro":"I kimchi-neun jeongmal masisseoyo.","en":"This kimchi is really delicious."}},{"word":"배고파요","ro":"baegopayo","en":"I'm hungry","ex":{"ko":"배고파요, 밥 먹어요.","ro":"Baegopayo, bap meogeoyo.","en":"I'm hungry — let's eat."}},{"word":"매워요","ro":"maewoyo","en":"It's spicy","ex":{"ko":"떡볶이가 매워요.","ro":"Tteokbokki-ga maewoyo.","en":"Tteokbokki is spicy."}},{"word":"달콤해요","ro":"dalkomhaeyo","en":"It's sweet","ex":{"ko":"이 디저트는 달콤해요.","ro":"I dijeoteu-neun dalkomhaeyo.","en":"This dessert is sweet."}},{"word":"편의점","ro":"pyeonuijeom","en":"convenience store","ex":{"ko":"편의점이 24시간 열려 있어요.","ro":"Pyeonuijeom-i 24-sigan yeollyeo isseoyo.","en":"The convenience store is open 24 hours."}},{"word":"좋아해요","ro":"joahaeyo","en":"I like it","ex":{"ko":"저는 라면을 좋아해요.","ro":"Jeoneun ramyeon-eul joahaeyo.","en":"I like ramen."}}],"note":{"title":{"ko":"-아요 / -어요 (정중한 현재형)","en":"Polite present tense: -아요 / -어요"},"body":{"ko":"동사·형용사 어간에 -아요/어요를 붙여요. 맛있다→맛있어요, 배고프다→배고파요(ㅡ가 줄어요), 춥다→추워요(ㅂ이 워로 변해요). 부정은 동사 앞에 '안'을 붙여요: 안 매워요(not spicy).","en":"Add -아요 or -어요 to a verb or adjective stem: 맛있다 → 맛있어요 (tasty), 배고프다 → 배고파요 (hungry — the ㅡ drops), 춥다 → 추워요 (cold — ㅂ turns into 워). For a simple negative, put 안 before the verb: 안 매워요 (not spicy)."}},"quiz":[{"type":"mc","q":{"ko":"'배고파요'는 무슨 뜻일까요?","en":"What does '배고파요' mean?"},"options":[{"ko":"배고파요","en":"I'm hungry"},{"ko":"졸려요","en":"I'm sleepy"},{"ko":"매워요","en":"It's spicy"},{"ko":"맛있어요","en":"It's delicious"}],"answer":0,"explain":{"ko":"배고파요(baegopayo)는 'I'm hungry'예요.","en":"배고파요 (baegopayo) means 'I'm hungry'."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: This tteokbokki is really delicious!"},"before":"이 떡볶이 정말 ","after":"!","answer":"맛있어요","accept":["맛있어요"],"explain":{"ko":"맛있어요(masisseoyo)는 'It's delicious'예요.","en":"맛있어요 (masisseoyo) means 'It's delicious'."}},{"type":"mc","q":{"ko":"'안 매워요'는 무슨 뜻일까요?","en":"What does '안 매워요' mean?"},"options":[{"ko":"안 매워요","en":"It's not spicy"},{"ko":"매워요","en":"It's spicy"},{"ko":"달콤해요","en":"It's sweet"},{"ko":"배고파요","en":"I'm hungry"}],"answer":0,"explain":{"ko":"동사 앞에 '안'을 붙이면 'not'이 돼요. 안 + 매워요 = 안 매워요.","en":"Adding 안 before a verb makes it negative: 안 + 매워요 = not spicy."}}]},{"id":"wheregoing","level":2,"emoji":"🚇","accent":"#12B886","bpm":110,"timbre":"piano","title":{"ko":"어디로 가요 송","en":"Where Are We Going? Song"},"sub":{"ko":"지하철·길 묻기","en":"Subway & asking for directions"},"desc":{"ko":"왼쪽, 오른쪽, 직진, 내릴게요 — 길 찾을 때 꼭 필요한 말을 노래로 익혀요.","en":"Left, right, straight ahead, I'll get off here — every word you need to find your way."},"lines":[{"ko":"어디로 가요? 지하철 타요","ro":"eodiro gayo? jihacheol tayo","en":"Where are we going? Let's take the subway.","mel":"E4:.5 G4:.5 A4:.5 B4:.5 A4:.5 G4:.5 E4:1"},{"ko":"이호선 타고 시청역에서 내려요","ro":"i-hoseon tago sicheong-yeogeseo naeryeoyo","en":"Take Line 2 and get off at City Hall Station.","mel":"B4:.5 B4:.5 A4:.5 G4:.5 A4:.5 B4:.5 D5:1"},{"ko":"왼쪽으로 가요 오른쪽으로 가요","ro":"oenjjogeuro gayo oreunjjogeuro gayo","en":"Go left, go right.","mel":"D5:.5 B4:.5 A4:.5 G4:.5 D5:.5 B4:.5 A4:1"},{"ko":"쭉 직진해서 횡단보도 건너요","ro":"jjuk jikjinhaeseo hoengdanbodo geonneoyo","en":"Go straight ahead and cross the crosswalk.","mel":"E4:.5 G4:.5 A4:.5 B4:.5 A4:.5 G4:.5 A4:1"},{"ko":"화장실이 어디예요?","ro":"hwajangsil-i eodiyeyo?","en":"Where is the restroom?","mel":"B4:.5 D5:.5 E5:.5 D5:.5 B4:.5 A4:.5 G4:1"},{"ko":"출구는 몇 번이에요?","ro":"chulgu-neun myeot beon-ieyo?","en":"Which exit number is it?","mel":"G4:.5 A4:.5 B4:.5 A4:.5 G4:.5 E4:.5 D4:1"},{"ko":"여기서 내릴게요 조금만 기다려요","ro":"yeogiseo naerilgeyo jogeumman gidaryeoyo","en":"I'll get off here — just a moment, please.","mel":"E4:.5 G4:.5 A4:.5 B4:.5 D5:.5 B4:.5 A4:1"},{"ko":"택시 불러 주세요 목적지까지 가요","ro":"taeksi bulleo juseyo mokjeokjikkaji gayo","en":"Please call a taxi — let's go to the destination.","mel":"E5:.5 D5:.5 B4:.5 A4:.5 G4:.5 A4:.5 E4:1"}],"vocab":[{"word":"지하철","ro":"jihacheol","en":"subway","ex":{"ko":"지하철이 빨라요.","ro":"Jihacheol-i ballayo.","en":"The subway is fast."}},{"word":"왼쪽","ro":"oenjjok","en":"left side","ex":{"ko":"왼쪽으로 가세요.","ro":"Oenjjogeuro gaseyo.","en":"Please go to the left."}},{"word":"오른쪽","ro":"oreunjjok","en":"right side","ex":{"ko":"오른쪽에 있어요.","ro":"Oreunjjoge isseoyo.","en":"It's on the right."}},{"word":"직진","ro":"jikjin","en":"going straight","ex":{"ko":"여기서 직진하세요.","ro":"Yeogiseo jikjinhaseyo.","en":"Go straight from here."}},{"word":"내리다","ro":"naerida","en":"to get off","ex":{"ko":"다음 역에서 내려요.","ro":"Daeum yeogeseo naeryeoyo.","en":"I'll get off at the next station."}},{"word":"출구","ro":"chulgu","en":"exit","ex":{"ko":"3번 출구로 나가세요.","ro":"Sam-beon chulguro nagaseyo.","en":"Go out through Exit 3."}}],"note":{"title":{"ko":"-(으)로 (to / toward / by)","en":"Direction particle: -(으)로"},"body":{"ko":"방향을 나타낼 때 '-(으)로'를 붙여요. 모음이나 ㄹ 받침 뒤에는 '로'(왼쪽으로, 지하철로), 다른 받침 뒤에는 '으로'(출구로→3번 출구로)를 써요. 장소에서 내릴 때는 '-에서 내려요': 시청역에서 내려요.","en":"Add -(으)로 to show direction: 왼쪽으로 (to the left), 오른쪽으로 (to the right), 출구로 (to the exit). Use 로 after a vowel or ㄹ, and 으로 after other consonants. To say you get off at a place: [place] + 에서 내려요 — 시청역에서 내려요 (get off at City Hall Station)."}},"quiz":[{"type":"mc","q":{"ko":"'왼쪽'은 무슨 뜻일까요?","en":"What does '왼쪽' mean?"},"options":[{"ko":"왼쪽","en":"left"},{"ko":"오른쪽","en":"right"},{"ko":"직진","en":"straight"},{"ko":"출구","en":"exit"}],"answer":0,"explain":{"ko":"왼쪽(oenjjok)은 left, 오른쪽(oreunjjok)은 right예요.","en":"왼쪽 (oenjjok) is left; 오른쪽 (oreunjjok) is right."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: Where is the restroom?"},"before":"화장실이 ","after":"예요?","answer":"어디","accept":["어디"],"explain":{"ko":"'어디'는 where. '화장실이 어디예요?'라고 물어요.","en":"어디 (eodi) means where. Ask 화장실이 어디예요? (Where is the restroom?)."}},{"type":"mc","q":{"ko":"다음 역에서 내리고 싶을 때 하는 말은?","en":"You want to get off at the next stop. What do you say?"},"options":[{"ko":"다음 역에서 내릴게요","en":"다음 역에서 내릴게요 — I'll get off at the next station."},{"ko":"다음 역에 타요","en":"다음 역에 타요 — I'll get on at the next station."},{"ko":"여기서 기다려요","en":"여기서 기다려요 — I'll wait here."},{"ko":"택시 불러 주세요","en":"택시 불러 주세요 — Please call a taxi."}],"answer":0,"explain":{"ko":"내릴게요(naerilgeyo)는 'I'll get off'예요. '-에서'는 장소를 나타내요.","en":"내릴게요 (naerilgeyo) means 'I'll get off', and 에서 marks the place."}}]},{"id":"daebak","level":3,"emoji":"🤩","accent":"#FF6B4A","bpm":120,"timbre":"marimba","title":{"ko":"진짜 대박 설레요 송","en":"Really Amazing Song"},"sub":{"ko":"감정·리액션 자연스러운 말하기","en":"Expressing feelings & reactions naturally"},"desc":{"ko":"K-콘텐츠에서 매일 듣는 리액션 표현을 상황에 맞게 써 봐요.","en":"Use the reactions you hear every day in K-content — in just the right situation."},"lines":[{"ko":"진짜 대박 정말 최고야","ro":"jinjja daebak jeongmal choegoya","en":"Really amazing — totally the best!","mel":"A4:.5 A4:.5 C#5:.5 C#5:.5 E5:.5 C#5:.5 A4:1"},{"ko":"너무 설레요 가슴이 콩닥콩닥","ro":"neomu seolleoyo gaseumi kongdak-kongdak","en":"I'm so excited — my heart goes pitter-patter.","mel":"E5:.5 E5:.5 F#5:.5 E5:.5 C#5:.5 B4:.5 C#5:1"},{"ko":"완전 신나요 기분이 좋아요","ro":"wanjeon sinnayo gibuni joayo","en":"I'm totally excited — I feel great.","mel":"F#5:.5 E5:.5 C#5:.5 E5:.5 F#5:.5 A5:.5 E5:1"},{"ko":"조금 부담스러워요 괜찮아요?","ro":"jogeum budamseureowoyo gwaenchanayo?","en":"It's a little overwhelming — are you okay?","mel":"C#5:.5 B4:.5 A4:.5 B4:.5 C#5:.5 B4:.5 A4:1"},{"ko":"어이없어요 정말 황당해요","ro":"eoieopseoyo jeongmal hwangdanghaeyo","en":"That's ridiculous — I'm speechless.","mel":"E5:.5 F#5:.5 E5:.5 C#5:.5 B4:.5 C#5:.5 E5:1"},{"ko":"너무 귀여워요 너무 멋져요","ro":"neomu gwiyeowoyo neomu meotjyeoyo","en":"So cute, so cool!","mel":"A5:.5 A5:.5 F#5:.5 F#5:.5 E5:.5 E5:.5 C#5:1"},{"ko":"힘들어도 괜찮아요 다시 해 봐요","ro":"himdeureodo gwaenchanayo dasi hae bwayo","en":"Even if it's hard, it's okay — try again.","mel":"B4:.5 C#5:.5 E5:.5 E5:.5 F#5:.5 E5:.5 C#5:1"},{"ko":"대박! 진짜! 사랑해요!","ro":"daebak! jinjja! saranghaeyo!","en":"Amazing! Really! I love it!","mel":"A4:.25 A4:.25 C#5:.25 C#5:.25 E5:.25 E5:.25 A5:.5 F#5:.5 E5:.5 A5:1"}],"vocab":[{"word":"대박","ro":"daebak","en":"jackpot; awesome","ex":{"ko":"이 노래 진짜 대박!","ro":"I norae jinjja daebak!","en":"This song is really awesome!"}},{"word":"설레요","ro":"seolleoyo","en":"my heart flutters; I'm excited","ex":{"ko":"내일 여행 가서 설레요.","ro":"Naeil yeohaeng gaseo seolleoyo.","en":"I'm excited to go on a trip tomorrow."}},{"word":"진짜","ro":"jinjja","en":"really, for real","ex":{"ko":"진짜 맛있어요.","ro":"Jinjja masisseoyo.","en":"It's really delicious."}},{"word":"귀여워요","ro":"gwiyeowoyo","en":"It's cute","ex":{"ko":"이 강아지 너무 귀여워요.","ro":"I gangaji neomu gwiyeowoyo.","en":"This puppy is so cute."}},{"word":"부담","ro":"budam","en":"burden, pressure","ex":{"ko":"부담 갖지 마세요.","ro":"Budam gatji maseyo.","en":"Don't feel pressured."}},{"word":"힘들다","ro":"himdeulda","en":"to be hard, tough","ex":{"ko":"요즘 일이 힘들어요.","ro":"Yojeum iri himdeureoyo.","en":"Work is tough these days."}}],"note":{"title":{"ko":"감정을 살려 주는 정도 부사","en":"Adverbs that turn up the feeling"},"body":{"ko":"진짜, 정말, 너무, 완전은 모두 '매우'라는 뜻을 더해 줘요. 너무 좋아요(so good), 완전 신나요(totally exciting). '진짜'와 '대박'은 친구 사이에서 감탄사로 자주 쓰지만, 격식 있는 자리에서는 '정말', '매우'를 쓰는 게 좋아요. '-아/어 보다'는 '시도하다': 다시 해 봐요(try again).","en":"진짜, 정말, 너무, and 완전 all intensify the feeling: 너무 좋아요 (so good), 완전 신나요 (totally exciting). 진짜 and 대박 are super common as casual reactions among friends, but in formal settings choose 정말 or 매우. The pattern -아/어 보다 means 'try doing': 다시 해 봐요 (try again)."}},"quiz":[{"type":"mc","q":{"ko":"친구가 멋진 영상을 보여 줬어요. 자연스러운 반응은?","en":"A friend shows you an amazing video. What's a natural reaction?"},"options":[{"ko":"대박! 진짜 좋다!","en":"대박! 진짜 좋다! — Amazing! Really good!"},{"ko":"배고파요.","en":"배고파요. — I'm hungry."},{"ko":"화장실이 어디예요?","en":"화장실이 어디예요? — Where is the restroom?"},{"ko":"안녕히 계세요.","en":"안녕히 계세요. — Goodbye."}],"answer":0,"explain":{"ko":"'대박'은 놀라움과 감탄을 나타내는 리액션이에요.","en":"대박 is a reaction of amazement — 'awesome!' or 'no way!'."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: I'm so excited about the picnic tomorrow."},"before":"내일 소풍 가서 너무 ","after":".","answer":"설레요","accept":["설레요"],"explain":{"ko":"설레요(seolleoyo)는 기대되어 가슴이 두근거리는 기분이에요.","en":"설레요 (seolleoyo) is the fluttering excitement you feel when you're looking forward to something."}},{"type":"mc","q":{"ko":"'어이없어요'와 가장 가까운 뜻은?","en":"'어이없어요' is closest in meaning to…"},"options":[{"ko":"어이없어요","en":"That's ridiculous / I'm speechless"},{"ko":"맛있어요","en":"It's delicious"},{"ko":"비싸요","en":"It's expensive"},{"ko":"멀어요","en":"It's far"}],"answer":0,"explain":{"ko":"어이없어요(eoieopseoyo)는 너무 황당하고 어이가 없을 때 쓰는 말이에요.","en":"어이없어요 (eoieopseoyo) is said when something is so absurd that you're speechless."}}]},{"id":"jondaetmal","level":3,"emoji":"🎩","accent":"#F5B700","bpm":100,"timbre":"musicbox","title":{"ko":"존댓말 vs 반말 송","en":"Formal vs. Casual Speech Song"},"sub":{"ko":"상황에 맞는 말투 전환·예의","en":"Switching speech styles politely"},"desc":{"ko":"같은 뜻도 말투에 따라 예의가 달라져요. 언제 존댓말, 언제 반말을 쓸까요?","en":"In Korean, the same meaning sounds respectful or friendly depending on the verb ending. When do you use which?"},"lines":[{"ko":"처음 만나면 존댓말을 써요","ro":"cheoeum mannamyeon jondaenmareul sseoyo","en":"When you meet someone for the first time, use polite speech.","mel":"C5:.5 A4:.5 A4:.5 G4:.5 A4:.5 C5:.5 A4:1"},{"ko":"안녕하세요 감사합니다 수고하셨어요","ro":"annyeonghaseyo gamsahamnida sugohasyeosseoyo","en":"\"Hello,\" \"Thank you,\" \"Good work.\"","mel":"F4:.5 G4:.5 A4:.5 G4:.5 F4:.5 G4:.5 A4:1"},{"ko":"친한 친구끼리 반말을 써요","ro":"chinhan chinguk-kkiri banmareul sseoyo","en":"Close friends use casual speech.","mel":"C5:.5 C5:.5 D5:.5 C5:.5 A4:.5 G4:.5 F4:1"},{"ko":"안녕 고마워 미안해 잘 가","ro":"annyeong gomawo mianhae jal ga","en":"\"Hey,\" \"Thanks,\" \"Sorry,\" \"Bye.\"","mel":"A4:.5 A4:.5 G4:.5 G4:.5 F4:.5 G4:.5 A4:1"},{"ko":"나이가 많으면 형 누나 오빠 언니","ro":"naiga maneu-myeon hyeong nuna oppa eonni","en":"If someone is older: hyeong, nuna, oppa, eonni.","mel":"D5:.5 C5:.5 A4:.5 C5:.5 D5:.5 C5:.5 A4:1"},{"ko":"어른께는 꼭 존댓말 선생님","ro":"eoreunkkeneun kkok jondaenmal seonsaengnim","en":"To adults, always polite speech — \"teacher / sir.\"","mel":"G4:.5 A4:.5 C5:.5 A4:.5 G4:.5 F4:.5 F4:1"},{"ko":"교실에서도 조심해요 말투도 예의예요","ro":"gyosireseodo josimhaeyo maltudo yeuiyeyo","en":"Be careful in the classroom too — the way you speak is respect.","mel":"A4:.5 C5:.5 D5:.5 C5:.5 A4:.5 G4:.5 A4:1"},{"ko":"상황에 맞게 말해요 그게 매너예요","ro":"sanghwang-e matge malhaeyo geuge maeneoyeyo","en":"Match your words to the situation — that's good manners.","mel":"C5:.5 A4:.5 G4:.5 F4:.5 G4:.5 A4:.5 F4:1"}],"vocab":[{"word":"존댓말","ro":"jondaenmal","en":"polite / formal speech","ex":{"ko":"어른에게는 존댓말을 쓰세요.","ro":"Eoreun-egeneun jondaenmal-eul sseuseyo.","en":"Use polite speech with adults."}},{"word":"반말","ro":"banmal","en":"casual / informal speech","ex":{"ko":"친구끼리 반말해요.","ro":"Chingu-kkiri banmarhaeyo.","en":"Friends speak casually to each other."}},{"word":"오빠","ro":"oppa","en":"older brother (said by a woman)","ex":{"ko":"오빠, 고마워요!","ro":"Oppa, gomawoyo!","en":"Thanks, oppa!"}},{"word":"언니","ro":"eonni","en":"older sister (said by a woman)","ex":{"ko":"언니, 이거 봐요!","ro":"Eonni, igeo bwayo!","en":"Unni, look at this!"}},{"word":"예의","ro":"yeui","en":"manners, courtesy","ex":{"ko":"예의가 바르네요.","ro":"Yeui-ga bareuneyo.","en":"You have good manners."}},{"word":"꼭","ro":"kkok","en":"surely, always, must","ex":{"ko":"꼭 지켜 주세요.","ro":"Kkok jikyeo juseyo.","en":"Please be sure to keep it."}}],"note":{"title":{"ko":"-아요/어요 vs 반말","en":"Politeness lives in the verb ending"},"body":{"ko":"같은 '가다'도 '가요/가세요/갑니다'(존댓말)와 '가'(반말)로 달라져요. 처음 만난 사람, 윗사람, 모르는 사람에게는 존댓말을 써요. 친해지면 '우리 말 놓을까요?'라고 물어보고, 상대가 OK하면 반말로 바꿔요.","en":"The same verb 가다 becomes 가요 / 가세요 / 갑니다 (polite) or 가 (casual). Use polite speech with new people, older people, and strangers. When you get close, ask 우리 말 놓을까요? ('Shall we speak casually?') and switch only if they agree."}},"quiz":[{"type":"mc","q":{"ko":"새로 만난 상사에게 알맞은 말은?","en":"You meet your new boss for the first time. Which is right?"},"options":[{"ko":"안녕하세요, 반갑습니다.","en":"안녕하세요, 반갑습니다. — Hello, nice to meet you."},{"ko":"안녕, 반가워.","en":"안녕, 반가워. — Hey, good to see you."},{"ko":"잘 가~","en":"잘 가~ — Bye~"},{"ko":"고마워!","en":"고마워! — Thanks!"}],"answer":0,"explain":{"ko":"윗사람이나 처음 만난 사람에게는 존댓말을 써요.","en":"Use polite speech with superiors and people you've just met."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: Close friends use casual speech."},"before":"친한 친구에게는 ","after":"을 써요.","answer":"반말","accept":["반말"],"explain":{"ko":"반말(banmal)은 친한 친구나 아랫사람에게 쓰는 편한 말투예요.","en":"반말 (banmal) is casual speech used with close friends or younger people."}},{"type":"mc","q":{"ko":"한국에서 '우리 말 놓을까요?'는 무슨 뜻일까요?","en":"In Korea, '우리 말 놓을까요?' means…"},"options":[{"ko":"우리 말 놓을까요?","en":"Shall we speak casually now?"},{"ko":"더 크게 말할까요?","en":"Should I speak louder?"},{"ko":"다시 말해 줄까요?","en":"Shall I say that again?"},{"ko":"우리 나갈까요?","en":"Shall we leave?"}],"answer":0,"explain":{"ko":"'말을 놓다'는 존댓말을 그만두고 반말로 바꾸자는 뜻이에요.","en":"말을 놓다 means to drop formal speech and switch to casual speech together."}}]},{"id":"seasons","level":3,"emoji":"🍁","accent":"#2F8CFF","bpm":96,"timbre":"piano","title":{"ko":"서울의 사계절 송","en":"Four Seasons of Seoul Song"},"sub":{"ko":"봄·여름·가을·겨울 묘사·형용사","en":"Describing the four seasons with adjectives"},"desc":{"ko":"서울의 봄, 여름, 가을, 겨울을 노래하며 형용사와 계절 표현을 익혀요.","en":"Sing through Seoul's spring, summer, autumn, and winter while learning adjectives and seasonal phrases."},"lines":[{"ko":"봄이 오면 벚꽃이 활짝 피어요","ro":"bomi omyeon beotkkoti hwaljjak pieoyo","en":"When spring comes, cherry blossoms bloom in full.","mel":"D4:.5 F#4:.5 A4:1 D5:1 B4:.5 A4:.5 F#4:2"},{"ko":"따뜻한 바람이 솔솔 불어요","ro":"ttatteuthan barami solsol bureoyo","en":"A warm breeze blows gently.","mel":"E4:.5 F#4:.5 A4:1 B4:1 A4:.5 F#4:.5 E4:2"},{"ko":"여름에는 한강에서 수영해요","ro":"yeoreum-eneun hangang-eseo suyeonghaeyo","en":"In summer, people swim in the Han River.","mel":"F#5:1 E5:.5 D5:.5 B4:1 A4:.5 B4:.5 D5:2"},{"ko":"가을에는 단풍이 정말 곱게 물들어요","ro":"gaeureneun danpung-i jeongmal gopge muldeureoyo","en":"In autumn, the maple leaves turn a beautiful color.","mel":"D5:.5 D5:.5 E5:1 F#5:1 E5:.5 D5:.5 A4:2"},{"ko":"겨울에는 눈이 소복소복 내려요","ro":"gyeour-eneun nuni soboksobok naeryeoyo","en":"In winter, snow falls softly.","mel":"B4:.5 B4:.5 D5:1 B4:1 A4:.5 F#4:.5 A4:2"},{"ko":"서울의 사계절은 정말 아름다워요","ro":"seoul-ui sagyejeor-eun jeongmal areumdawoyo","en":"Seoul's four seasons are truly beautiful.","mel":"F#5:1 E5:.5 D5:.5 E5:1 D5:.5 B4:.5 A4:2"},{"ko":"봄 여름 가을 겨울 계절이 바뀌어요","ro":"bom yeoreum gaeul gyeoul gyejeori bakkwieoyo","en":"Spring, summer, autumn, winter — the seasons change.","mel":"A4:.5 D5:.5 E5:1 F#5:1 E5:.5 D5:.5 B4:2"},{"ko":"일 년 내내 설레는 서울이에요","ro":"il nyeon naenae seolleneun seoul-ieyo","en":"Seoul keeps my heart fluttering all year round.","mel":"D5:.5 B4:.5 A4:1 B4:1 A4:.5 F#4:.5 D4:2"}],"vocab":[{"word":"봄","ro":"bom","en":"spring","ex":{"ko":"봄에 꽃구경을 가요.","ro":"Bom-e kkotgugyeong-eul gayo.","en":"In spring, I go to see flowers."}},{"word":"여름","ro":"yeoreum","en":"summer","ex":{"ko":"여름은 정말 더워요.","ro":"Yeoreum-eun jeongmal deowoyo.","en":"Summer is really hot."}},{"word":"가을","ro":"gaeul","en":"autumn","ex":{"ko":"가을 하늘이 높아요.","ro":"Gaeul haneur-i nopayo.","en":"The autumn sky is high."}},{"word":"겨울","ro":"gyeoul","en":"winter","ex":{"ko":"겨울에 눈이 와요.","ro":"Gyeoul-e nuni wayo.","en":"It snows in winter."}},{"word":"아름다워요","ro":"areumdawoyo","en":"It's beautiful","ex":{"ko":"경치가 아름다워요.","ro":"Gyeongchiga areumdawoyo.","en":"The scenery is beautiful."}},{"word":"따뜻하다","ro":"ttatteuthada","en":"to be warm","ex":{"ko":"오늘은 따뜻해요.","ro":"Oneur-eun ttatteuthaeyo.","en":"Today is warm."}}],"note":{"title":{"ko":"-에 / -에는 (in, at) 과 ㅂ 불규칙","en":"Time particle -에 and ㅂ-irregular adjectives"},"body":{"ko":"계절 뒤에 '-에'를 붙여요: 봄에(in spring), 겨울에(in winter). 대조할 때는 '-에는': 여름에는 바다에 가요. 형용사 어간의 'ㅂ'은 -아/어요 앞에서 '워'로 변해요: 춥다→추워요, 덥다→더워요, 아름답다→아름다워요.","en":"Attach 에 to a season: 봄에 (in spring), 겨울에 (in winter). Add 는 for contrast: 여름에는 (as for summer). Adjective stems ending in ㅂ change to 워 before -아/어요: 춥다 → 추워요 (cold), 덥다 → 더워요 (hot), 아름답다 → 아름다워요 (beautiful)."}},"quiz":[{"type":"mc","q":{"ko":"'가을'은 어느 계절일까요?","en":"Which season is '가을'?"},"options":[{"ko":"가을","en":"autumn"},{"ko":"봄","en":"spring"},{"ko":"여름","en":"summer"},{"ko":"겨울","en":"winter"}],"answer":0,"explain":{"ko":"가을(gaeul)은 autumn, 봄(bom)은 spring이에요.","en":"가을 (gaeul) is autumn; 봄 (bom) is spring."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: When spring comes, cherry blossoms bloom in full."},"before":"봄이 오면 벚꽃이 활짝 ","after":".","answer":"피어요","accept":["피어요"],"explain":{"ko":"꽃이 '피다'의 정중한 현재형은 '피어요'예요.","en":"피어요 is the polite present tense of 피다 (to bloom)."}},{"type":"mc","q":{"ko":"'아름다워요'는 무슨 뜻일까요?","en":"What does '아름다워요' mean?"},"options":[{"ko":"아름다워요","en":"It's beautiful"},{"ko":"추워요","en":"It's cold"},{"ko":"따뜻해요","en":"It's warm"},{"ko":"바람이 불어요","en":"It's windy"}],"answer":0,"explain":{"ko":"아름다워요(areumdawoyo)는 'It's beautiful'이에요. ㅂ이 워로 바뀐 형태예요.","en":"아름다워요 (areumdawoyo) means 'It's beautiful' — note how ㅂ changes to 워."}}]},{"id":"nunchi","level":4,"emoji":"🧠","accent":"#7B61FF","bpm":88,"timbre":"musicbox","title":{"ko":"눈치·정·화이팅 송","en":"Nunchi, Jeong & Fighting Song"},"sub":{"ko":"한국 고유 문화어·관용구·뉘앙스 심화","en":"Korean culture words, idioms & nuance"},"desc":{"ko":"번역하기 어려운 한국만의 마음과 분위기를 노래로 깊이 이해해요.","en":"Understand the Korean words that are hard to translate — and the heart behind them."},"lines":[{"ko":"한국 사람들은 눈치가 빨라요","ro":"hanguk saramdeureun nunchiga ppallayo","en":"Koreans are quick to read the room.","mel":"Bb4:.5 C5:.5 D5:1 Eb5:.5 D5:.5 C5:1"},{"ko":"상대방 기분을 먼저 헤아려요","ro":"sangdaebang gibuneul meonjeo heaeryeoyo","en":"They consider the other person's feelings first.","mel":"C5:.5 D5:.5 Eb5:1 F5:.5 Eb5:.5 D5:1"},{"ko":"정이 많아서 정을 나눠요","ro":"jeong-i manaseo jeong-eul nanwoyo","en":"Full of jeong, they share their warmth.","mel":"F5:.5 G5:.5 F5:.5 Eb5:.5 D5:.5 C5:.5 D5:1"},{"ko":"싫은 소리도 정 때문에 하는 거예요","ro":"sireun sorido jeong ttaemune haneun geoyeyo","en":"Even harsh words come from that same care.","mel":"Eb5:.5 D5:.5 C5:.5 Bb4:.5 C5:.5 D5:.5 Bb4:1"},{"ko":"회사에서는 빨리빨리 처리해요","ro":"hoesa-eseoneun ppalli-ppalli cheorihaeyo","en":"At work, things get done quickly, quickly.","mel":"D5:.5 D5:.5 Eb5:.5 F5:.5 Eb5:.5 D5:.5 C5:1"},{"ko":"회식 자리에서는 분위기를 맞춰요","ro":"hoesik jari-eseoneun bunwigireul matchwoyo","en":"At company dinners, they match the mood of the room.","mel":"F5:.5 G5:.5 A5:.5 G5:.5 F5:.5 Eb5:.5 D5:1"},{"ko":"고생 많으셨습니다 수고하셨어요","ro":"gosaeng manheusyeotseumnida sugohasyeosseoyo","en":"You've worked hard — thank you for your effort.","mel":"C5:.5 D5:.5 Eb5:1 C5:.5 D5:.5 Eb5:1"},{"ko":"우리 모두 화이팅! 마음먹은 대로 돼요","ro":"uri modu hwaiting! maeummeogeun daero dwaeyo","en":"Fighting, everyone! Everything works out as you wish.","mel":"F5:.5 Eb5:.5 D5:.5 C5:.5 D5:.5 C5:.5 Bb4:1"}],"vocab":[{"word":"눈치","ro":"nunchi","en":"the ability to read the room","ex":{"ko":"눈치가 빠르시네요.","ro":"Nunchiga ppareusineyo.","en":"You're quick to read the room."}},{"word":"정","ro":"jeong","en":"deep bond, warmth, affection","ex":{"ko":"정이 많은 사람이에요.","ro":"Jeong-i manheun saram-ieyo.","en":"He is a warm-hearted person."}},{"word":"화이팅","ro":"hwaiting","en":"Fighting! — a cheer, like \"You got this!\"","ex":{"ko":"시험 화이팅!","ro":"Siheom hwaiting!","en":"Good luck on the exam!"}},{"word":"헤아리다","ro":"heaerida","en":"to consider, to understand someone's feelings","ex":{"ko":"기분을 헤아려 주세요.","ro":"Gibun-eul heaeryeo juseyo.","en":"Please consider their feelings."}},{"word":"분위기","ro":"bunwigi","en":"mood, atmosphere","ex":{"ko":"분위기가 좋네요.","ro":"Bunwigiga jonneyo.","en":"The atmosphere is nice."}},{"word":"수고하셨어요","ro":"sugohasyeosseoyo","en":"Thank you for your hard work","ex":{"ko":"오늘 수고하셨어요!","ro":"Oneul sugohasyeosseoyo!","en":"Thank you for your hard work today!"}}],"note":{"title":{"ko":"눈치·정·화이팅, 번역이 안 되는 마음","en":"Nunchi, jeong, and fighting — words beyond translation"},"body":{"ko":"눈치(가) 빠르다 = 상대의 기분을 빨리 알아차리다, 눈치(가) 없다 = 상대를 전혀 배려하지 못하다. 정(이) 들다 = 오래 지내며 애착이 생기다. 고생 많으셨습니다·수고하셨어요 = 직장에서 많이 쓰는 따뜻한 격려. 화이팅(파이팅) = 누구에게나 외치는 응원. '마음먹은 대로'는 '생각하고 결심한 대로'라는 뜻이에요.","en":"눈치(가) 빠르다 = to quickly sense others' feelings; 눈치(가) 없다 = to be oblivious to them. 정(이) 들다 = to grow attached over time. 고생 많으셨습니다 and 수고하셨어요 are warm phrases of appreciation used at work. 화이팅 (or 파이팅) is a cheer you can call out to anyone: 'You got this!' 마음먹은 대로 means 'as you have decided in your heart'."}},"quiz":[{"type":"mc","q":{"ko":"회의실 분위기를 재빨리 눈치챈 동료는 무엇이 좋은 걸까요?","en":"A coworker quietly senses how a meeting is going. They have good ___."},"options":[{"ko":"눈치","en":"눈치 (nunchi)"},{"ko":"정","en":"정 (jeong)"},{"ko":"화이팅","en":"화이팅 (hwaiting)"},{"ko":"분위기","en":"분위기 (bunwigi)"}],"answer":0,"explain":{"ko":"눈치(nunchi)는 상대방의 기분과 분위기를 재빨리 읽는 능력이에요.","en":"눈치 (nunchi) is the ability to quickly read other people's feelings and the mood."}},{"type":"fill","q":{"ko":"빈칸에 알맞은 말을 적어 보세요.","en":"Fill in the blank: Good luck on the test — fighting!"},"before":"시험 잘 봐! ","after":"!","answer":"화이팅","accept":["화이팅","파이팅"],"explain":{"ko":"화이팅(hwaiting)은 '힘내!'라는 응원이에요. '파이팅'으로도 써요.","en":"화이팅 (hwaiting) is a cheer meaning 'You can do it!' — 파이팅 works too."}},{"type":"mc","q":{"ko":"'수고하셨어요'는 무슨 뜻일까요?","en":"What does '수고하셨어요' mean?"},"options":[{"ko":"수고하셨어요","en":"Thank you for your hard work"},{"ko":"내일 봐요","en":"See you tomorrow"},{"ko":"죄송합니다","en":"I'm sorry"},{"ko":"얼마예요?","en":"How much is it?"}],"answer":0,"explain":{"ko":"수고하셨어요(sugohasyeosseoyo)는 상대의 노고를 인정하고 격려하는 말이에요.","en":"수고하셨어요 (sugohasyeosseoyo) acknowledges someone's effort and says 'well done, thank you'."}}]}];
+var UI_DATA = {"i18n":{"ko":{"brandTag":"노래로 배우는 한국어","navCurriculum":"커리큘럼","navJamo":"자모 소리판","navAbout":"저작권 안내","installBtn":"📲 앱 설치","installBtnShort":"📲 설치","chipSongs":"곡","chipStreak":"일 연속","heroBadge":"100% 오리지널 · 저작권 걱정 없는 학습 노래","heroTitle1":"노래로 배우는 한국어","heroSub":"K-팝과 한국 문화가 좋아서 시작했다면, 이제 내 목소리로 따라 불러요. 입문부터 심화까지 10곡의 오리지널 학습 노래와 단어·문법·퀴즈가 한곳에 있어요.","ctaStart":"🎵 1단계부터 시작하기","ctaJamo":"🔤 자모 소리판 구경하기","heroFeature1":"Web Audio 실시간 합성 멜로디","heroFeature2":"10곡 · 4단계 · 퀴즈·어휘 완비","heroFeature3":"오프라인 PWA 설치 지원","myLearning":"내 학습 현황","statSongsLabel":"마스터한 곡","statXpLabel":"획득 XP","statStreakLabel":"연속 학습","statProgressLabel":"전체 진도","unitDays":"일","continueBtn":"▶ 이어서 학습하기","curEyebrow":"4-LEVEL CURRICULUM · 10 ORIGINAL SONGS","curTitle":"입문부터 심화까지, 노래 10곡","curSub":"곡을 고르면 가라오케처럼 따라 부르고, 단어와 문법을 익히고, 미니 퀴즈로 확인해요.","filterAll":"전체","levelShort1":"L1 입문","levelShort2":"L2 초급","levelShort3":"L3 중급","levelShort4":"L4 심화","levelName1":"입문 · 한글과 첫 소리","levelName2":"초급 · 일상과 여행","levelName3":"중급 · K-컬처와 감정","levelName4":"심화 · 뉘앙스·관용구·유창함","masteredTag":"마스터","linesUnit":"줄","bpmLabel":"BPM","quizLabel":"퀴즈","vocabLabel":"단어","tabSing":"🎤 가사·싱어롱","tabVocab":"📚 핵심 단어·문법","tabQuiz":"🧩 미니 퀴즈","playBtn":"▶ 재생","pauseBtn":"⏸ 일시정지","resumeBtn":"▶ 이어 듣기","stopBtn":"■ 정지","loopBtn":"🔁 한 줄 반복","tempoLabel":"템포","timbreLabel":"음색","timbreMarimba":"마림바","timbreMusicbox":"오르골","timbrePiano":"부드러운 피아노","showLabel":"가사 표시","showKo":"한글","showRo":"로마자 (ABC)","showEn":"English","speakLineAria":"이 줄 발음 듣기","playHint":"재생하거나 가사를 누르면 그 줄부터 따라 부를 수 있어요.","masterBtn":"✓ 이 곡 마스터! (+50 XP)","masterDoneBtn":"✓ 마스터 완료","masterNote":"곡을 마스터하면 완료 곡 수가 올라가고 +50 XP를 받아요.","grammarBannerTitle":"문법·문화 노트","vocabSectionTitle":"핵심 단어","vocabTapHint":"단어 카드를 누르면 예문과 발음이 열려요.","exampleLabel":"예문","listenWordAria":"단어 발음 듣기","listenExampleAria":"예문 듣기","quizScoreLabel":"정답","quizAllDone":"세 문제 모두 맞혔어요! 훌륭해요 🎉","quizFillPlaceholder":"정답을 입력하세요","quizFillSubmit":"확인","quizCorrectTitle":"정답이에요! +20 XP","quizCorrectAgain":"정답이에요! 이 문제의 XP는 이미 받았어요.","quizWrongTitle":"아쉬워요! 다시 골라 보세요.","quizWrongFill":"아직이에요! 철자를 다시 확인해 보세요.","quizAnswerLabel":"정답","quizExplainLabel":"해설","jamoEyebrow":"BONUS · HANGUL SOUNDBOARD","jamoTitle":"한글 자모 10초 소리판","jamoSub":"자음과 모음을 눌러 이름·소리·대표 단어를 듣고, 아래 조합판에서 자음 + 모음을 직접 이어 보세요.","jamoTabCons":"자음 14","jamoTabVowel":"모음 10","jamoNameLabel":"이름","jamoSoundLabel":"소리","jamoWordLabel":"대표 단어","jamoCombineTitle":"조합 미리보기","jamoCombineHint":"자음과 모음을 하나씩 골라 보세요.","jamoSpeakAria":"발음 듣기","jamoTapHint":"자모를 누르면 소리를 들어요.","footerTagline":"노래로 배우는 한국어, 소리한글","footerS1":"100% Original Melodies & Lyrics","footerS2":"Synthesized locally with Web Audio API","footerS3":"Zero Copyrighted Audio","footerNote":"모든 멜로디는 Web Audio API로 이 브라우저 안에서 실시간 합성되며, 외부 음원·MP3·영상을 전혀 사용하지 않습니다. 가사도 학습을 위해 새로 쓴 오리지널 문장입니다.","footerPrivacy":"개인정보 수집 없음 · 로그인 없음 · 학습 기록은 이 기기 브라우저에만 저장","footerFamily":"소리한글 (SoriHangul) · 다모아0원 패밀리","installTitle":"📲 소리한글을 앱처럼 설치하기","installSub":"한 번 설치하면 홈 화면에서 바로 열고, 오프라인에서도 노래를 부를 수 있어요.","installAndroid":"Android · Chrome","installAndroid1":"Chrome에서 이 페이지를 연 상태로 오른쪽 위 ⋮ 메뉴를 눌러요.","installAndroid2":"'앱 설치' 또는 '홈 화면에 추가'를 선택해요.","installAndroid3":"이름을 확인하고 '설치'를 누르면 끝!","installIphone":"iPhone · iPad · Safari","installIphone1":"Safari 아래쪽의 공유 버튼(□↑)을 눌러요.","installIphone2":"'홈 화면에 추가'를 찾아 누르고, '추가'를 눌러요.","installIphone3":"홈 화면의 소리한글 아이콘을 누르면 앱처럼 열려요!","installPC":"PC · Chrome / Edge","installPC1":"주소창 오른쪽의 설치 아이콘(⊕ 또는 모니터)을 눌러요.","installPC2":"또는 브라우저 메뉴 ⋮ → '앱 설치'를 선택해요.","installPC3":"'설치'를 누르면 독립 창과 시작 메뉴 아이콘이 생겨요.","installClose":"닫기","installReadyChip":"오프라인 준비 완료 ✓","installNotReadyChip":"오프라인 준비 중…","installStandaloneNote":"지금 앱 모드로 실행 중이에요. 이미 설치되어 있어요! 🎉","installModalFoot":"설치해도 추가 요금이나 계정 가입이 없어요. 100% 무료 웹앱이에요.","toastSpeechUnsupported":"이 브라우저는 한국어 음성 읽기를 지원하지 않아요. Chrome이나 Safari에서 들어 보세요.","toastXp":"+{n} XP 획득!","toastMaster":"🎉 마스터 완료! +50 XP","toastSongDone":"곡을 끝까지 불렀어요! 🎉","toastInstalled":"설치 완료! 홈 화면에서 열어 보세요.","toastAlreadyMastered":"이미 마스터한 곡이에요."},"en":{"brandTag":"Learn Korean by Singing","navCurriculum":"Curriculum","navJamo":"Jamo Soundboard","navAbout":"Copyright","installBtn":"📲 Install App","installBtnShort":"📲 Install","chipSongs":"songs","chipStreak":"day streak","heroBadge":"100% Original · Copyright-Free Learning Songs","heroTitle1":"Learn Korean by Singing","heroSub":"If K-pop and Korean culture got you curious, now learn by singing along in your own voice. Ten original learning songs from first sounds to advanced nuance — with words, grammar, and quizzes in one place.","ctaStart":"🎵 Start Level 1","ctaJamo":"🔤 Try the Jamo Soundboard","heroFeature1":"Melodies synthesized live with Web Audio","heroFeature2":"10 songs · 4 levels · quizzes & vocab","heroFeature3":"Installable offline PWA","myLearning":"My Learning","statSongsLabel":"Songs mastered","statXpLabel":"XP earned","statStreakLabel":"Day streak","statProgressLabel":"Overall progress","unitDays":"days","continueBtn":"▶ Continue learning","curEyebrow":"4-LEVEL CURRICULUM · 10 ORIGINAL SONGS","curTitle":"10 original songs, from basics to advanced","curSub":"Pick a song, sing along like karaoke, learn its words and grammar, then check yourself with a mini quiz.","filterAll":"All","levelShort1":"L1 Basics","levelShort2":"L2 Beginner","levelShort3":"L3 Intermediate","levelShort4":"L4 Advanced","levelName1":"Basics · Hangul & First Sounds","levelName2":"Beginner · Daily Life & Travel","levelName3":"Intermediate · K-Culture & Emotions","levelName4":"Advanced · Nuance, Idioms & Fluency","masteredTag":"Mastered","linesUnit":"lines","bpmLabel":"BPM","quizLabel":"Quiz","vocabLabel":"Words","tabSing":"🎤 Lyrics & Sing-along","tabVocab":"📚 Key Words & Grammar","tabQuiz":"🧩 Mini Quiz","playBtn":"▶ Play","pauseBtn":"⏸ Pause","resumeBtn":"▶ Resume","stopBtn":"■ Stop","loopBtn":"🔁 Loop line","tempoLabel":"Tempo","timbreLabel":"Timbre","timbreMarimba":"Marimba","timbreMusicbox":"Music box","timbrePiano":"Soft piano","showLabel":"Lyrics shown","showKo":"한글","showRo":"Romanization","showEn":"English","speakLineAria":"Listen to this line","playHint":"Press play or tap any lyric line to sing along from there.","masterBtn":"✓ Master this song! (+50 XP)","masterDoneBtn":"✓ Mastered","masterNote":"Mastering a song adds to your completed count and earns +50 XP.","grammarBannerTitle":"Grammar & Culture Note","vocabSectionTitle":"Key Words","vocabTapHint":"Tap a word card to open its example sentence and audio.","exampleLabel":"Example","listenWordAria":"Listen to the word","listenExampleAria":"Listen to the example","quizScoreLabel":"Correct","quizAllDone":"All three correct! Great job 🎉","quizFillPlaceholder":"Type your answer","quizFillSubmit":"Check","quizCorrectTitle":"Correct! +20 XP","quizCorrectAgain":"Correct! You already earned this question's XP.","quizWrongTitle":"Not quite — try again!","quizWrongFill":"Not yet — check the spelling and try again.","quizAnswerLabel":"Answer","quizExplainLabel":"Why","jamoEyebrow":"BONUS · HANGUL SOUNDBOARD","jamoTitle":"The 10-Second Hangul Soundboard","jamoSub":"Tap consonants and vowels to hear their names, sounds, and example words — then build consonant + vowel combinations below.","jamoTabCons":"14 Consonants","jamoTabVowel":"10 Vowels","jamoNameLabel":"Name","jamoSoundLabel":"Sound","jamoWordLabel":"Example word","jamoCombineTitle":"Combine Preview","jamoCombineHint":"Pick one consonant and one vowel.","jamoSpeakAria":"Listen","jamoTapHint":"Tap a letter to hear its sound.","footerTagline":"Learn Korean by singing — SoriHangul","footerS1":"100% Original Melodies & Lyrics","footerS2":"Synthesized locally with Web Audio API","footerS3":"Zero Copyrighted Audio","footerNote":"Every melody is synthesized live inside this browser with the Web Audio API. No external audio, MP3s, or videos are used, and all lyrics are original sentences written for learning.","footerPrivacy":"No personal data collected · No login · Progress is saved only in this browser on this device","footerFamily":"소리한글 (SoriHangul) · 다모아0원 패밀리","installTitle":"📲 Install SoriHangul as an app","installSub":"Install it once to open it from your home screen — and keep singing even offline.","installAndroid":"Android · Chrome","installAndroid1":"With this page open in Chrome, tap the ⋮ menu at the top right.","installAndroid2":"Choose 'Install app' or 'Add to Home screen'.","installAndroid3":"Confirm the name and tap 'Install' — done!","installIphone":"iPhone · iPad · Safari","installIphone1":"Tap the Share button (□↑) at the bottom of Safari.","installIphone2":"Find 'Add to Home Screen' and tap 'Add'.","installIphone3":"Tap the SoriHangul icon on your home screen — it opens like an app!","installPC":"PC · Chrome / Edge","installPC1":"Click the install icon (⊕ or monitor) at the right end of the address bar.","installPC2":"Or open the browser menu ⋮ → 'Install app'.","installPC3":"Click 'Install' to get a standalone window and a Start-menu icon.","installClose":"Close","installReadyChip":"Offline ready ✓","installNotReadyChip":"Preparing offline…","installStandaloneNote":"You're running in app mode — it's already installed! 🎉","installModalFoot":"Installing is free — no account, no fees. It's a 100% free web app.","toastSpeechUnsupported":"This browser doesn't support Korean speech playback. Try Chrome or Safari.","toastXp":"+{n} XP earned!","toastMaster":"🎉 Song mastered! +50 XP","toastSongDone":"You sang the whole song! 🎉","toastInstalled":"Installed! Open it from your home screen.","toastAlreadyMastered":"You've already mastered this song."}},"jamo":{"consonants":[{"ch":"ㄱ","name":"기역","ro":"giyeok","sound":"g / k","word":"가방","wordRo":"gabang","wordEn":"bag","emoji":"🎒","rom":"g"},{"ch":"ㄴ","name":"니은","ro":"nieun","sound":"n","word":"나비","wordRo":"nabi","wordEn":"butterfly","emoji":"🦋","rom":"n"},{"ch":"ㄷ","name":"디귿","ro":"digeut","sound":"d / t","word":"다리","wordRo":"dari","wordEn":"leg, bridge","emoji":"🦵","rom":"d"},{"ch":"ㄹ","name":"리을","ro":"rieul","sound":"r / l","word":"라면","wordRo":"ramyeon","wordEn":"ramen","emoji":"🍜","rom":"r"},{"ch":"ㅁ","name":"미음","ro":"mieum","sound":"m","word":"모자","wordRo":"moja","wordEn":"hat","emoji":"🧢","rom":"m"},{"ch":"ㅂ","name":"비읍","ro":"bieup","sound":"b / p","word":"바다","wordRo":"bada","wordEn":"sea","emoji":"🌊","rom":"b"},{"ch":"ㅅ","name":"시옷","ro":"siot","sound":"s","word":"사자","wordRo":"saja","wordEn":"lion","emoji":"🦁","rom":"s"},{"ch":"ㅇ","name":"이응","ro":"ieung","sound":"silent / ng","word":"아기","wordRo":"agi","wordEn":"baby","emoji":"👶","rom":""},{"ch":"ㅈ","name":"지읒","ro":"jieut","sound":"j","word":"자동차","wordRo":"jadongcha","wordEn":"car","emoji":"🚗","rom":"j"},{"ch":"ㅊ","name":"치읓","ro":"chieut","sound":"ch","word":"치즈","wordRo":"chijeu","wordEn":"cheese","emoji":"🧀","rom":"ch"},{"ch":"ㅋ","name":"키읔","ro":"kieuk","sound":"k","word":"커피","wordRo":"keopi","wordEn":"coffee","emoji":"☕","rom":"k"},{"ch":"ㅌ","name":"티읕","ro":"tieut","sound":"t","word":"토끼","wordRo":"tokki","wordEn":"rabbit","emoji":"🐰","rom":"t"},{"ch":"ㅍ","name":"피읖","ro":"pieup","sound":"p","word":"포도","wordRo":"podo","wordEn":"grapes","emoji":"🍇","rom":"p"},{"ch":"ㅎ","name":"히읗","ro":"hieut","sound":"h","word":"하늘","wordRo":"haneul","wordEn":"sky","emoji":"☁️","rom":"h"}],"vowels":[{"ch":"ㅏ","name":"아","ro":"a","sound":"a","word":"아기","wordRo":"agi","wordEn":"baby","emoji":"👶","rom":"a"},{"ch":"ㅑ","name":"야","ro":"ya","sound":"ya","word":"야구","wordRo":"yagu","wordEn":"baseball","emoji":"⚾","rom":"ya"},{"ch":"ㅓ","name":"어","ro":"eo","sound":"eo","word":"어머니","wordRo":"eomeoni","wordEn":"mother","emoji":"👩","rom":"eo"},{"ch":"ㅕ","name":"여","ro":"yeo","sound":"yeo","word":"여자","wordRo":"yeoja","wordEn":"woman","emoji":"🙋‍♀️","rom":"yeo"},{"ch":"ㅗ","name":"오","ro":"o","sound":"o","word":"오리","wordRo":"ori","wordEn":"duck","emoji":"🦆","rom":"o"},{"ch":"ㅛ","name":"요","ro":"yo","sound":"yo","word":"요리","wordRo":"yori","wordEn":"cooking","emoji":"🍳","rom":"yo"},{"ch":"ㅜ","name":"우","ro":"u","sound":"u","word":"우산","wordRo":"usan","wordEn":"umbrella","emoji":"☂️","rom":"u"},{"ch":"ㅠ","name":"유","ro":"yu","sound":"yu","word":"유리","wordRo":"yuri","wordEn":"glass","emoji":"🥛","rom":"yu"},{"ch":"ㅡ","name":"으","ro":"eu","sound":"eu","word":"음악","wordRo":"eumak","wordEn":"music","emoji":"🎵","rom":"eu"},{"ch":"ㅣ","name":"이","ro":"i","sound":"i","word":"이름","wordRo":"ireum","wordEn":"name","emoji":"🏷️","rom":"i"}]}};
+/* =========================================================
+   소리한글 (SoriHangul) — 앱 로직
+   · Web Audio API 실시간 멜로디 합성 (외부 음원 0)
+   · Web Speech API 한국어 발음 듣기 (미지원 시 안내)
+   · localStorage 'sorihangul.v1' 학습 기록
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var SONGS = (typeof SONG_DATA !== 'undefined') ? SONG_DATA : [];
+  var UI = (typeof UI_DATA !== 'undefined') ? UI_DATA : { i18n: { ko: {}, en: {} }, jamo: { consonants: [], vowels: [] } };
+  var I18N = UI.i18n;
+  var JAMO = UI.jamo;
+  var STORE_KEY = 'sorihangul.v1';
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+    });
+  }
+  function rgba(hex, a) {
+    var h = String(hex || '#FF6B4A').replace('#', '');
+    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    var n = parseInt(h, 16);
+    if (!isFinite(n)) n = 0xFF6B4A;
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function dateStr(d) {
+    d = d || new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function yesterdayStr() { var d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function songById(id) {
+    for (var i = 0; i < SONGS.length; i++) if (SONGS[i].id === id) return SONGS[i];
+    return null;
+  }
+
+  /* ---------------- State ---------------- */
+  var state = {
+    lang: 'ko', xp: 0, mastered: [], quiz: {}, lastStudy: '', streak: 0, lastSong: '',
+    settings: { timbre: 'marimba', tempo: 1, loop: false, showKo: true, showRo: true, showEn: true }
+  };
+  try { state.lang = (String(navigator.language || 'ko').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en'; } catch (e) {}
+
+  (function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      if (s.lang === 'ko' || s.lang === 'en') state.lang = s.lang;
+      if (typeof s.xp === 'number' && isFinite(s.xp)) state.xp = Math.max(0, Math.floor(s.xp));
+      if (Object.prototype.toString.call(s.mastered) === '[object Array]') {
+        state.mastered = s.mastered.filter(function (id) { return !!songById(id); });
+      }
+      if (s.quiz && typeof s.quiz === 'object') {
+        Object.keys(s.quiz).forEach(function (id) {
+          if (!songById(id)) return;
+          var arr = s.quiz[id];
+          if (Object.prototype.toString.call(arr) === '[object Array]') {
+            state.quiz[id] = [!!arr[0], !!arr[1], !!arr[2]];
+          }
+        });
+      }
+      if (typeof s.lastStudy === 'string') state.lastStudy = s.lastStudy;
+      if (typeof s.streak === 'number' && isFinite(s.streak)) state.streak = Math.max(0, Math.floor(s.streak));
+      if (typeof s.lastSong === 'string') state.lastSong = s.lastSong;
+      if (s.settings && typeof s.settings === 'object') {
+        var st = s.settings;
+        if (st.timbre === 'marimba' || st.timbre === 'musicbox' || st.timbre === 'piano') state.settings.timbre = st.timbre;
+        if (typeof st.tempo === 'number' && st.tempo >= 0.6 && st.tempo <= 1.2) state.settings.tempo = st.tempo;
+        state.settings.loop = !!st.loop;
+        state.settings.showKo = st.showKo !== false;
+        state.settings.showRo = st.showRo !== false;
+        state.settings.showEn = st.showEn !== false;
+      }
+    } catch (e) {}
+  })();
+
+  (function expireStreak() {
+    if (state.lastStudy && state.lastStudy !== dateStr() && state.lastStudy !== yesterdayStr()) state.streak = 0;
+  })();
+
+  function save() { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------------- i18n ---------------- */
+  function t(key) {
+    var d = I18N[state.lang] || I18N.ko;
+    if (d && d[key] != null) return d[key];
+    return (I18N.ko && I18N.ko[key] != null) ? I18N.ko[key] : key;
+  }
+  function fmt(key, vars) {
+    return String(t(key)).replace(/\{(\w+)\}/g, function (m, k) { return (vars && vars[k] != null) ? vars[k] : m; });
+  }
+  function L(obj) {
+    if (obj == null) return '';
+    if (typeof obj === 'string') return obj;
+    return obj[state.lang] != null ? obj[state.lang] : (obj.ko != null ? obj.ko : (obj.en || ''));
+  }
+  function applyI18n() {
+    document.documentElement.lang = state.lang;
+    $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+    $$('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === state.lang); });
+  }
+
+  /* ---------------- Toast ---------------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast'); if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------------- Speech (Web Speech API) ---------------- */
+  function pickKoVoice() {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [];
+      var best = null;
+      for (var i = 0; i < vs.length; i++) {
+        var lg = String(vs[i].lang || '').toLowerCase().replace('_', '-');
+        if (lg.indexOf('ko') === 0) {
+          if (!best) best = vs[i];
+          if (lg === 'ko-kr' && vs[i].localService) { best = vs[i]; break; }
+          if (lg === 'ko-kr') best = vs[i];
+        }
+      }
+      return best;
+    } catch (e) { return null; }
+  }
+  function speak(text, rate) {
+    var synth = window.speechSynthesis;
+    var Utter = window.SpeechSynthesisUtterance;
+    if (!synth || !Utter) { toast(t('toastSpeechUnsupported')); return false; }
+    try {
+      synth.cancel();
+      var u = new Utter(String(text));
+      u.lang = 'ko-KR';
+      u.rate = rate || 0.82;
+      u.pitch = 1.04;
+      var v = pickKoVoice();
+      if (v) u.voice = v;
+      synth.speak(u);
+      return true;
+    } catch (e) {
+      toast(t('toastSpeechUnsupported'));
+      return false;
+    }
+  }
+
+  /* ---------------- Audio engine (Web Audio API) ---------------- */
+  var audio = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, master = null;
+    var voices = [];
+    var song = null, tempo = 1, timbre = 'marimba';
+    var events = [], lineStarts = [], lineEnds = [], total = 0;
+    var playing = false, paused = false, pos = 0;
+    var anchorCtx = 0, anchorPos = 0, schedIdx = 0;
+    var timer = null, raf = null;
+    var loopIdx = null;
+    var hooks = {};
+    var LOOKAHEAD = 0.2;
+    var GAP_BEATS = 0.45;
+    var NOTE_IDX = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
+
+    function ensure() {
+      if (!AC) return null;
+      if (!ctx) {
+        try { ctx = new AC(); } catch (e) { return null; }
+        master = ctx.createGain(); master.gain.value = 0.85;
+        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000; lp.Q.value = 0.4;
+        master.connect(lp); lp.connect(ctx.destination);
+        try {
+          var conv = ctx.createConvolver();
+          conv.buffer = impulse(1.4, 2.6);
+          var wet = ctx.createGain(); wet.gain.value = 0.14;
+          master.connect(conv); conv.connect(wet); wet.connect(ctx.destination);
+        } catch (e2) {}
+      }
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e3) {} }
+      return ctx;
+    }
+    function impulse(dur, decay) {
+      var rate = ctx.sampleRate, len = Math.floor(rate * dur);
+      var buf = ctx.createBuffer(2, len, rate);
+      for (var ch = 0; ch < 2; ch++) {
+        var d = buf.getChannelData(ch);
+        for (var i = 0; i < len; i++) {
+          var x = i / len;
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - x, decay);
+        }
+      }
+      return buf;
+    }
+    function freqOf(name) {
+      var m = /^([A-G][#b]?)(-?\d)$/.exec(name);
+      if (!m) return 440;
+      var midi = 12 * (parseInt(m[2], 10) + 1) + NOTE_IDX[m[1]];
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+    function parsePhrase(str) {
+      return String(str).split(/\s+/).map(function (tok) {
+        var p = tok.split(':');
+        return { f: freqOf(p[0]), d: parseFloat(p[1]) || 1 };
+      });
+    }
+    function buildTimeline() {
+      events = []; lineStarts = []; lineEnds = []; total = 0;
+      if (!song) return;
+      var beat = 60 / (song.bpm * tempo);
+      var tm = 0;
+      song.lines.forEach(function (line, li) {
+        lineStarts.push(tm);
+        parsePhrase(line.mel).forEach(function (n) {
+          var dur = n.d * beat;
+          events.push({ t: tm, dur: dur, f: n.f, line: li });
+          tm += dur;
+        });
+        tm += GAP_BEATS * beat;
+        lineEnds.push(tm);
+      });
+      total = tm;
+    }
+
+    function registerVoice(oscs, gainNode) {
+      var v = { oscs: oscs, gain: gainNode };
+      voices.push(v);
+      var last = oscs[oscs.length - 1];
+      last.onended = function () {
+        var i = voices.indexOf(v);
+        if (i >= 0) voices.splice(i, 1);
+      };
+    }
+
+    function playVoice(f, dur, when) {
+      if (!ctx || !isFinite(f) || f <= 0) return;
+      var t0 = Math.max(when, ctx.currentTime + 0.005);
+      var g = ctx.createGain(); g.connect(master);
+      var oscs = [];
+
+      function osc(type, freq, detune) {
+        var o = ctx.createOscillator();
+        o.type = type; o.frequency.value = freq;
+        if (detune) o.detune.value = detune;
+        return o;
+      }
+      function chain(o, gn) { o.connect(gn); gn.connect(g); }
+
+      if (timbre === 'musicbox') {
+        var peak = 0.24;
+        var end1 = t0 + Math.max(0.5, Math.min(dur * 1.5 + 0.4, 2.0));
+        var o1 = osc('triangle', f), g1 = ctx.createGain();
+        g1.gain.setValueAtTime(0.0001, t0);
+        g1.gain.exponentialRampToValueAtTime(peak, t0 + 0.006);
+        g1.gain.exponentialRampToValueAtTime(0.0001, end1);
+        chain(o1, g1); o1.start(t0); o1.stop(end1 + 0.05); oscs.push(o1);
+
+        var o2 = osc('sine', f * 2), g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.0001, t0);
+        g2.gain.exponentialRampToValueAtTime(peak * 0.32, t0 + 0.005);
+        g2.gain.exponentialRampToValueAtTime(0.0001, Math.min(end1, t0 + 0.45));
+        chain(o2, g2); o2.start(t0); o2.stop(Math.min(end1, t0 + 0.5) + 0.05); oscs.push(o2);
+
+        var o3 = osc('sine', f * 3.01), g3 = ctx.createGain();
+        g3.gain.setValueAtTime(0.0001, t0);
+        g3.gain.exponentialRampToValueAtTime(peak * 0.16, t0 + 0.004);
+        g3.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+        chain(o3, g3); o3.start(t0); o3.stop(t0 + 0.25); oscs.push(o3);
+      } else if (timbre === 'piano') {
+        var pp = 0.26;
+        var t1 = Math.max(t0 + 0.1, t0 + dur * 0.9);
+        var td = Math.min(t0 + 0.16, t1);
+        var o4 = osc('triangle', f), g4 = ctx.createGain();
+        g4.gain.setValueAtTime(0.0001, t0);
+        g4.gain.exponentialRampToValueAtTime(pp, td);
+        g4.gain.exponentialRampToValueAtTime(pp * 0.55, Math.max(td + 0.05, t1));
+        g4.gain.exponentialRampToValueAtTime(0.0001, t1 + 0.26);
+        chain(o4, g4); o4.start(t0); o4.stop(t1 + 0.32); oscs.push(o4);
+
+        var o5 = osc('sine', f * 1.004), g5 = ctx.createGain();
+        g5.gain.setValueAtTime(0.0001, t0);
+        g5.gain.exponentialRampToValueAtTime(pp * 0.55, Math.max(td + 0.05, t1));
+        g5.gain.exponentialRampToValueAtTime(0.0001, t1 + 0.28);
+        chain(o5, g5); o5.start(t0); o5.stop(t1 + 0.34); oscs.push(o5);
+
+        var o6 = osc('sine', f * 2), g6 = ctx.createGain();
+        g6.gain.setValueAtTime(0.0001, t0);
+        g6.gain.exponentialRampToValueAtTime(pp * 0.18, Math.max(td + 0.02, t0 + 0.1));
+        g6.gain.exponentialRampToValueAtTime(0.0001, Math.min(t1, t0 + 0.7));
+        chain(o6, g6); o6.start(t0); o6.stop(t0 + 0.8); oscs.push(o6);
+      } else {
+        /* marimba (default) */
+        var mp = 0.3;
+        var mend = t0 + Math.max(0.28, Math.min(dur * 1.25 + 0.18, 1.35));
+        var o7 = osc('sine', f), g7 = ctx.createGain();
+        g7.gain.setValueAtTime(0.0001, t0);
+        g7.gain.exponentialRampToValueAtTime(mp, t0 + 0.008);
+        g7.gain.exponentialRampToValueAtTime(0.0001, mend);
+        chain(o7, g7); o7.start(t0); o7.stop(mend + 0.05); oscs.push(o7);
+
+        var o8 = osc('sine', f * 4), g8 = ctx.createGain();
+        g8.gain.setValueAtTime(0.0001, t0);
+        g8.gain.exponentialRampToValueAtTime(mp * 0.22, t0 + 0.004);
+        g8.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+        chain(o8, g8); o8.start(t0); o8.stop(t0 + 0.16); oscs.push(o8);
+      }
+      registerVoice(oscs, g);
+    }
+
+    function stopAllVoices(fade) {
+      if (!ctx) { voices = []; return; }
+      var now = ctx.currentTime;
+      var f = fade || 0.04;
+      voices.slice().forEach(function (v) {
+        try {
+          var gp = v.gain.gain;
+          gp.cancelScheduledValues(now);
+          gp.setValueAtTime(gp.value, now);
+          gp.linearRampToValueAtTime(0.0001, now + f);
+        } catch (e) {}
+        v.oscs.forEach(function (o) { try { o.stop(now + f + 0.02); } catch (e2) {} });
+      });
+      voices = [];
+    }
+
+    function firstIndexAt(tm) {
+      var i = 0;
+      while (i < events.length && events[i].t + events[i].dur <= tm + 0.0001) i++;
+      return i;
+    }
+    function lineAt(p) {
+      if (!song || !lineStarts.length) return -1;
+      if (p >= total) return lineStarts.length - 1;
+      if (p < 0) return 0;
+      for (var i = 0; i < lineStarts.length; i++) {
+        if (p < lineEnds[i]) return i;
+      }
+      return lineStarts.length - 1;
+    }
+    function nowPos() {
+      if (!ctx) return pos;
+      return Math.min(total, Math.max(0, anchorPos + (ctx.currentTime - anchorCtx)));
+    }
+
+    function tick() {
+      if (!playing || !ctx) return;
+      var now = ctx.currentTime;
+      var p = anchorPos + (now - anchorCtx);
+
+      if (loopIdx != null && loopIdx >= 0 && loopIdx < lineStarts.length) {
+        var ls = lineStarts[loopIdx], le = lineEnds[loopIdx];
+        if (p >= le) {
+          var over = Math.min(0.03, p - le);
+          anchorCtx = now;
+          anchorPos = ls + over;
+          p = anchorPos;
+          schedIdx = firstIndexAt(ls);
+        }
+      } else if (p >= total) {
+        finish();
+        return;
+      }
+
+      while (schedIdx < events.length) {
+        var ev = events[schedIdx];
+        if (ev.t > p + LOOKAHEAD) break;
+        var evWhen = anchorCtx + (ev.t - anchorPos);
+        if (ev.t + ev.dur > p) {
+          var when = Math.max(evWhen, ctx.currentTime + 0.008);
+          var cut = Math.max(0, when - evWhen);
+          var d = ev.dur - cut;
+          if (d > 0.03) playVoice(ev.f, d, when);
+        }
+        schedIdx++;
+      }
+    }
+
+    function startLoops() {
+      clearInterval(timer);
+      if (raf) { try { cancelAnimationFrame(raf); } catch (e) {} raf = null; }
+      timer = setInterval(tick, 40);
+      var frame = function () {
+        if (!playing) return;
+        if (hooks.onUpdate) hooks.onUpdate(nowPos());
+        raf = requestAnimationFrame(frame);
+      };
+      raf = requestAnimationFrame(frame);
+    }
+    function stopLoops() {
+      clearInterval(timer); timer = null;
+      if (raf) { try { cancelAnimationFrame(raf); } catch (e) {} raf = null; }
+    }
+
+    function play() {
+      if (!song) return false;
+      if (!ensure()) return false;
+      if (playing) return true;
+      if (pos >= total - 0.02) pos = 0;
+      if (pos < 0) pos = 0;
+      paused = false;
+      anchorCtx = ctx.currentTime + 0.06;
+      anchorPos = pos;
+      schedIdx = firstIndexAt(pos);
+      playing = true;
+      startLoops();
+      if (hooks.onState) hooks.onState();
+      return true;
+    }
+    function pause() {
+      if (!playing) return;
+      pos = nowPos();
+      playing = false; paused = true;
+      stopLoops();
+      stopAllVoices(0.05);
+      if (hooks.onState) hooks.onState();
+      if (hooks.onUpdate) hooks.onUpdate(pos);
+    }
+    function stop() {
+      if (playing) { playing = false; stopLoops(); }
+      paused = false; pos = 0;
+      if (ctx) stopAllVoices(0.05);
+      if (hooks.onState) hooks.onState();
+      if (hooks.onUpdate) hooks.onUpdate(0);
+    }
+    function finish() {
+      playing = false; paused = false; pos = total;
+      stopLoops();
+      if (hooks.onState) hooks.onState();
+      if (hooks.onUpdate) hooks.onUpdate(total);
+      if (hooks.onFinish) hooks.onFinish();
+    }
+    function seekToLine(i) {
+      if (!song || !lineStarts.length) return;
+      if (i < 0) i = 0;
+      if (i >= lineStarts.length) i = lineStarts.length - 1;
+      var wasPlaying = playing;
+      if (playing) { stopLoops(); stopAllVoices(0.04); playing = false; }
+      pos = lineStarts[i];
+      if (wasPlaying && ctx) {
+        paused = false;
+        anchorCtx = ctx.currentTime + 0.05;
+        anchorPos = pos;
+        schedIdx = firstIndexAt(pos);
+        playing = true;
+        startLoops();
+        if (hooks.onState) hooks.onState();
+      } else {
+        paused = pos > 0;
+        if (hooks.onState) hooks.onState();
+        if (hooks.onUpdate) hooks.onUpdate(pos);
+      }
+    }
+    function setTempo(newTempo) {
+      if (!(newTempo >= 0.6 && newTempo <= 1.2)) return;
+      tempo = newTempo;
+      if (!song) return;
+      var p = currentPosition();
+      var li = lineAt(p);
+      var frac = 0;
+      if (li >= 0) { var ls = lineStarts[li], le = lineEnds[li]; frac = le > ls ? (p - ls) / (le - ls) : 0; }
+      if (loopIdx != null) { li = loopIdx; frac = 0; }
+      var wasPlaying = playing;
+      if (wasPlaying) { stopLoops(); stopAllVoices(0.03); playing = false; }
+      buildTimeline();
+      if (li >= 0) pos = lineStarts[li] + frac * (lineEnds[li] - lineStarts[li]);
+      else pos = 0;
+      if (wasPlaying && ctx) {
+        paused = false;
+        anchorCtx = ctx.currentTime + 0.05;
+        anchorPos = pos;
+        schedIdx = firstIndexAt(pos);
+        playing = true;
+        startLoops();
+        if (hooks.onState) hooks.onState();
+      } else {
+        paused = pos > 0;
+        if (hooks.onState) hooks.onState();
+        if (hooks.onUpdate) hooks.onUpdate(pos);
+      }
+    }
+    function currentPosition() {
+      if (!ctx || !song) return pos;
+      if (playing) return nowPos();
+      return pos;
+    }
+    function load(s, newTempo, newTimbre) {
+      stopLoops();
+      playing = false; paused = false; pos = 0; schedIdx = 0;
+      if (ctx) stopAllVoices(0.03);
+      song = s;
+      if (newTempo) tempo = newTempo;
+      if (newTimbre) timbre = newTimbre;
+      loopIdx = null;
+      buildTimeline();
+    }
+
+    return {
+      supported: function () { return !!AC; },
+      setHooks: function (h) { hooks = h || {}; },
+      load: load,
+      play: play,
+      pause: pause,
+      stop: stop,
+      seekToLine: seekToLine,
+      setTempo: setTempo,
+      setTimbre: function (name) { timbre = name; },
+      setLoop: function (idx) { loopIdx = (idx == null ? null : idx); },
+      isPlaying: function () { return playing; },
+      isPaused: function () { return paused; },
+      currentPosition: currentPosition,
+      duration: function () { return total; },
+      lineAt: lineAt,
+      lineStart: function (i) { return lineStarts[i] || 0; }
+    };
+  })();
+
+  /* ---------------- Stats & progression ---------------- */
+  function renderStats() {
+    var count = state.mastered.length;
+    $$('[data-stat="mastered"]').forEach(function (el) { el.textContent = count; });
+    $$('[data-stat="xp"]').forEach(function (el) { el.textContent = state.xp; });
+    $$('[data-stat="streak"]').forEach(function (el) { el.textContent = state.streak; });
+    var pct = Math.round((count / Math.max(1, SONGS.length)) * 100);
+    var bar = $('#overallBar'), p = $('#overallPct');
+    if (bar) bar.style.width = pct + '%';
+    if (p) p.textContent = pct + '%';
+  }
+  function recordStudy() {
+    var today = dateStr();
+    if (state.lastStudy === today) return;
+    state.streak = (state.lastStudy === yesterdayStr()) ? (state.streak || 0) + 1 : 1;
+    state.lastStudy = today;
+    save();
+    renderStats();
+  }
+  function awardXP(n) {
+    if (!n) return;
+    state.xp += n;
+    save();
+    renderStats();
+  }
+
+  /* ---------------- Song list & lesson ---------------- */
+  var activeLevel = 'all';
+  var currentSong = null;
+  var currentTab = 'sing';
+  var playUI = { activeLine: -1, loopOn: false, loopIdx: null };
+  var uiRefs = { rows: [], bar: null, timeNow: null, timeTotal: null, lineInd: null };
+
+  function songDuration(song) {
+    var beat = 60 / song.bpm, tm = 0;
+    song.lines.forEach(function (l) {
+      String(l.mel).split(/\s+/).forEach(function (tok) { tm += parseFloat(tok.split(':')[1] || '1') * beat; });
+      tm += 0.45 * beat;
+    });
+    return tm;
+  }
+
+  function cacheLyrRefs() {
+    uiRefs.rows = $$('#lyrics .lyric-row');
+    uiRefs.bar = $('#songBar');
+    uiRefs.timeNow = $('#timeNow');
+    uiRefs.timeTotal = $('#timeTotal');
+    uiRefs.lineInd = $('#lineInd');
+  }
+
+  function renderSongList() {
+    var host = $('#songList'); if (!host) return;
+    host.innerHTML = '';
+    var list = SONGS.filter(function (s) { return activeLevel === 'all' || s.level === Number(activeLevel); });
+    var lastLevel = 0;
+    list.forEach(function (song) {
+      if (activeLevel === 'all' && song.level !== lastLevel) {
+        lastLevel = song.level;
+        var h = document.createElement('div');
+        h.className = 'level-group-title';
+        h.textContent = 'L' + song.level + ' · ' + t('levelName' + song.level);
+        host.appendChild(h);
+      }
+      var mastered = state.mastered.indexOf(song.id) >= 0;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'song-item' + (currentSong && currentSong.id === song.id ? ' active' : '') + (mastered ? ' mastered' : '');
+      b.setAttribute('data-song', song.id);
+      b.style.setProperty('--accent', song.accent);
+      b.innerHTML =
+        '<span class="song-emoji" aria-hidden="true">' + song.emoji + '</span>' +
+        '<span class="song-info">' +
+          '<span class="song-title">' + esc(L(song.title)) + '</span>' +
+          '<span class="song-sub">' + esc(L(song.sub)) + '</span>' +
+          '<span class="song-meta">' + t('levelShort' + song.level) + ' · ' + fmtTime(songDuration(song)) + (mastered ? ' <em class="ok">✓ ' + t('masteredTag') + '</em>' : '') + '</span>' +
+        '</span>' +
+        '<span class="song-go" aria-hidden="true">›</span>';
+      host.appendChild(b);
+    });
+  }
+
+  function renderLessonHeader() {
+    if (!currentSong) return;
+    var s = currentSong, h = $('#lessonHead');
+    var mastered = state.mastered.indexOf(s.id) >= 0;
+    h.innerHTML =
+      '<div class="lesson-top">' +
+        '<span class="lesson-emoji" style="background:' + rgba(s.accent, 0.14) + '">' + s.emoji + '</span>' +
+        '<div class="lesson-title">' +
+          '<span class="lesson-lv" style="background:' + rgba(s.accent, 0.14) + ';color:' + s.accent + '">' + t('levelShort' + s.level) + '</span>' +
+          '<h2>' + esc(L(s.title)) + '</h2>' +
+          '<p class="lesson-sub">' + esc(L(s.sub)) + '</p>' +
+        '</div>' +
+        '<button type="button" class="btn btn-master' + (mastered ? ' done' : '') + '" id="masterBtn"' + (mastered ? ' disabled' : '') + '>' + esc(t(mastered ? 'masterDoneBtn' : 'masterBtn')) + '</button>' +
+      '</div>' +
+      '<p class="lesson-desc">' + esc(L(s.desc)) + '</p>' +
+      '<div class="lesson-meta">' +
+        '<span class="meta-chip">🎼 ' + t('bpmLabel') + ' ' + s.bpm + '</span>' +
+        '<span class="meta-chip">📝 ' + s.lines.length + ' ' + t('linesUnit') + '</span>' +
+        '<span class="meta-chip">📚 ' + s.vocab.length + ' ' + t('vocabLabel') + '</span>' +
+        '<span class="meta-chip">🧩 3 ' + t('quizLabel') + '</span>' +
+      '</div>';
+  }
+
+  function renderLyrics() {
+    if (!currentSong) return;
+    var host = $('#lyrics');
+    var html = '';
+    currentSong.lines.forEach(function (l, i) {
+      html +=
+        '<div class="lyric-row" data-line="' + i + '" role="button" tabindex="0">' +
+          '<span class="lyric-num">' + (i + 1) + '</span>' +
+          '<span class="lyric-text">' +
+            '<span class="lyr-ko">' + esc(l.ko) + '</span>' +
+            '<span class="lyr-ro">' + esc(l.ro) + '</span>' +
+            '<span class="lyr-en">' + esc(l.en) + '</span>' +
+          '</span>' +
+          '<button type="button" class="speak-btn" data-speak-line="' + i + '" aria-label="' + esc(t('speakLineAria')) + '" title="' + esc(t('speakLineAria')) + '">🔊</button>' +
+        '</div>';
+    });
+    host.innerHTML = html;
+    applyShowToggles();
+    cacheLyrRefs();
+  }
+
+  function applyShowToggles() {
+    var host = $('#lyrics'); if (!host) return;
+    host.classList.toggle('hide-ko', !state.settings.showKo);
+    host.classList.toggle('hide-ro', !state.settings.showRo);
+    host.classList.toggle('hide-en', !state.settings.showEn);
+  }
+
+  function renderVocab() {
+    if (!currentSong) return;
+    var s = currentSong, host = $('#panelVocab');
+    var note = s.note;
+    var html =
+      '<div class="note-card">' +
+        '<span class="note-eyebrow">💡 ' + esc(t('grammarBannerTitle')) + '</span>' +
+        '<h3 class="note-title">' + esc(L(note.title)) + '</h3>' +
+        '<p class="note-body">' + esc(L(note.body)) + '</p>' +
+      '</div>' +
+      '<div class="vocab-head"><h3>' + esc(t('vocabSectionTitle')) + '</h3><p>' + esc(t('vocabTapHint')) + '</p></div>' +
+      '<div class="vocab-grid">';
+    s.vocab.forEach(function (v, i) {
+      html +=
+        '<article class="vocab-card" data-vocab="' + i + '" tabindex="0" role="button" aria-expanded="false">' +
+          '<div class="vocab-top">' +
+            '<div><span class="vocab-word">' + esc(v.word) + '</span><span class="vocab-ro">' + esc(v.ro) + '</span></div>' +
+            '<button type="button" class="speak-btn" data-speak-word="' + i + '" aria-label="' + esc(t('listenWordAria')) + '" title="' + esc(t('listenWordAria')) + '">🔊</button>' +
+          '</div>' +
+          '<p class="vocab-en">' + esc(v.en) + '</p>' +
+          '<div class="vocab-more">' +
+            '<span class="example-label">' + esc(t('exampleLabel')) + '</span>' +
+            '<p class="ex-ko">' + esc(v.ex.ko) + '</p>' +
+            '<p class="ex-ro">' + esc(v.ex.ro) + '</p>' +
+            '<p class="ex-en">' + esc(v.ex.en) + '</p>' +
+            '<button type="button" class="btn btn-soft btn-mini" data-speak-ex="' + i + '">🔊 ' + esc(t('listenExampleAria')) + '</button>' +
+          '</div>' +
+        '</article>';
+    });
+    html += '</div>';
+    host.innerHTML = html;
+  }
+
+  function quizState(songId) {
+    if (!state.quiz[songId] || state.quiz[songId].length !== 3) {
+      var prev = state.quiz[songId] || [];
+      state.quiz[songId] = [!!prev[0], !!prev[1], !!prev[2]];
+    }
+    return state.quiz[songId];
+  }
+
+  function feedbackHTML(q, alreadyHadXp) {
+    var ans = q.type === 'mc' ? L(q.options[q.answer]) : q.answer;
+    return '<div class="fb fb-ok">' +
+      '<p class="fb-title">' + esc(alreadyHadXp ? t('quizCorrectAgain') : t('quizCorrectTitle')) + '</p>' +
+      '<p class="fb-ans"><b>' + esc(t('quizAnswerLabel')) + '</b>' + esc(ans) + '</p>' +
+      '<p class="fb-explain"><b>' + esc(t('quizExplainLabel')) + '</b>' + esc(L(q.explain)) + '</p>' +
+    '</div>';
+  }
+
+  function renderQuiz() {
+    if (!currentSong) return;
+    var s = currentSong, host = $('#panelQuiz');
+    var qs = quizState(s.id);
+    var correct = qs.filter(Boolean).length;
+    var title = t('tabQuiz').replace(/^[^\w가-힣]+/, '');
+    var html =
+      '<div class="quiz-head">' +
+        '<div><h3>' + esc(title) + '</h3><p>' + esc(t('quizScoreLabel')) + ' <b id="quizScore">' + correct + ' / 3</b></p></div>' +
+        '<div class="quiz-dots">' + qs.map(function (ok, i) { return '<span class="qdot' + (ok ? ' ok' : '') + '">' + (ok ? '✓' : (i + 1)) + '</span>'; }).join('') + '</div>' +
+      '</div>' +
+      '<p class="quiz-done" id="quizDone"' + (correct === 3 ? '' : ' hidden') + '>' + esc(t('quizAllDone')) + '</p>';
+    s.quiz.forEach(function (q, qi) {
+      var done = qs[qi];
+      html += '<article class="q-card' + (done ? ' solved' : '') + '" data-q="' + qi + '">' +
+        '<div class="q-top"><span class="q-num">Q' + (qi + 1) + '</span><p class="q-text">' + esc(L(q.q)) + '</p></div>';
+      if (q.type === 'mc') {
+        html += '<div class="q-options">';
+        q.options.forEach(function (op, oi) {
+          html += '<button type="button" class="q-opt' + (done && oi === q.answer ? ' correct' : '') + '" data-opt="' + oi + '"' + (done ? ' disabled' : '') + '>' +
+            '<span class="opt-key">' + 'ABCD'.charAt(oi) + '</span><span class="opt-txt">' + esc(L(op)) + '</span></button>';
+        });
+        html += '</div>';
+      } else {
+        html += '<div class="q-fill">' +
+          '<div class="fill-line"><span>' + esc(q.before || '') + '</span>' +
+          '<input type="text" class="fill-input" id="fill-' + qi + '" placeholder="' + esc(t('quizFillPlaceholder')) + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (done ? ' disabled value="' + esc(q.answer) + '"' : '') + '>' +
+          '<span>' + esc(q.after || '') + '</span></div>' +
+          '<button type="button" class="btn btn-primary btn-mini" data-fill-submit="' + qi + '"' + (done ? ' disabled' : '') + '>' + esc(t('quizFillSubmit')) + '</button>' +
+        '</div>';
+      }
+      html += '<div class="q-feedback" data-feedback="' + qi + '">' + (done ? feedbackHTML(q, true) : '') + '</div></article>';
+    });
+    host.innerHTML = html;
+  }
+
+  function answerMC(qi, oi) {
+    if (!currentSong) return;
+    var q = currentSong.quiz[qi];
+    var qs = quizState(currentSong.id);
+    if (!q || qs[qi]) return;
+    var card = $('#panelQuiz .q-card[data-q="' + qi + '"]');
+    if (!card) return;
+    if (oi === q.answer) {
+      solveQuestion(qi);
+    } else {
+      var btn = card.querySelector('.q-opt[data-opt="' + oi + '"]');
+      if (btn) { btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong'); setTimeout(function () { btn.classList.remove('wrong'); }, 700); }
+      var fb = card.querySelector('[data-feedback]');
+      if (fb) fb.innerHTML = '<div class="fb fb-no"><p class="fb-title">' + esc(t('quizWrongTitle')) + '</p></div>';
+    }
+  }
+  function answerFill(qi) {
+    if (!currentSong) return;
+    var q = currentSong.quiz[qi];
+    var qs = quizState(currentSong.id);
+    if (!q || qs[qi]) return;
+    var input = document.getElementById('fill-' + qi);
+    if (!input) return;
+    var val = String(input.value || '').trim().replace(/\s+/g, ' ');
+    if (!val) { try { input.focus(); } catch (e) {} return; }
+    var compact = val.replace(/\s+/g, '');
+    var ok = (q.accept || [q.answer]).some(function (a) {
+      return String(a) === val || String(a).replace(/\s+/g, '') === compact;
+    });
+    if (ok) {
+      solveQuestion(qi);
+    } else {
+      input.classList.remove('wrong'); void input.offsetWidth; input.classList.add('wrong');
+      setTimeout(function () { input.classList.remove('wrong'); }, 800);
+      var card = $('#panelQuiz .q-card[data-q="' + qi + '"]');
+      var fb = card && card.querySelector('[data-feedback]');
+      if (fb) fb.innerHTML = '<div class="fb fb-no"><p class="fb-title">' + esc(t('quizWrongFill')) + '</p></div>';
+    }
+  }
+  function solveQuestion(qi) {
+    if (!currentSong) return;
+    var q = currentSong.quiz[qi];
+    var qs = quizState(currentSong.id);
+    var wasDone = !!qs[qi];
+    qs[qi] = true;
+    recordStudy();
+    if (!wasDone) awardXP(20);
+    save();
+    var card = $('#panelQuiz .q-card[data-q="' + qi + '"]');
+    if (card) {
+      card.classList.add('solved');
+      $$('.q-opt', card).forEach(function (b) {
+        b.disabled = true;
+        if (q.type === 'mc' && Number(b.getAttribute('data-opt')) === q.answer) b.classList.add('correct');
+      });
+      var input = card.querySelector('.fill-input');
+      if (input) { input.disabled = true; input.value = q.answer; input.classList.remove('wrong'); }
+      var sub = card.querySelector('[data-fill-submit]');
+      if (sub) sub.disabled = true;
+      var fb = card.querySelector('[data-feedback]');
+      if (fb) fb.innerHTML = feedbackHTML(q, wasDone);
+    }
+    var correct = qs.filter(Boolean).length;
+    var sc = $('#quizScore'); if (sc) sc.textContent = correct + ' / 3';
+    $$('#panelQuiz .qdot').forEach(function (d, i) { d.classList.toggle('ok', !!qs[i]); d.textContent = qs[i] ? '✓' : String(i + 1); });
+    var doneEl = $('#quizDone'); if (doneEl) doneEl.hidden = correct < 3;
+    if (!wasDone) toast(fmt('toastXp', { n: 20 }));
+  }
+
+  function masterSong() {
+    if (!currentSong) return;
+    if (state.mastered.indexOf(currentSong.id) >= 0) { toast(t('toastAlreadyMastered')); return; }
+    state.mastered.push(currentSong.id);
+    recordStudy();
+    awardXP(50);
+    save();
+    renderStats();
+    renderSongList();
+    renderLessonHeader();
+    toast(t('toastMaster'));
+  }
+
+  /* ---------------- Player UI ---------------- */
+  function updatePlayerUI() {
+    var lbl = $('#playLbl');
+    var playing = audio.isPlaying(), paused = audio.isPaused();
+    var text = playing ? t('pauseBtn') : (paused ? t('resumeBtn') : t('playBtn'));
+    if (lbl) lbl.textContent = text;
+    var playBtn = $('#playBtn');
+    if (playBtn) playBtn.setAttribute('aria-label', text);
+    var loopBtn = $('#loopBtn');
+    if (loopBtn) loopBtn.setAttribute('aria-pressed', playUI.loopOn ? 'true' : 'false');
+  }
+
+  function applyActiveLine(idx, doScroll) {
+    (uiRefs.rows || []).forEach(function (r, i) {
+      r.classList.toggle('active', i === idx);
+      r.classList.toggle('looped', playUI.loopOn && playUI.loopIdx === i);
+    });
+    if (uiRefs.lineInd && currentSong) {
+      uiRefs.lineInd.textContent = (idx >= 0 ? idx + 1 : 0) + ' / ' + currentSong.lines.length;
+    }
+    if (doScroll && audio.isPlaying() && idx >= 0 && uiRefs.rows && uiRefs.rows[idx]) {
+      var row = uiRefs.rows[idx];
+      try { row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { try { row.scrollIntoView(false); } catch (e2) {} }
+    }
+  }
+
+  function updatePlayheadUI(pos) {
+    if (!currentSong) return;
+    if (!uiRefs.bar || !uiRefs.rows || !uiRefs.rows.length) cacheLyrRefs();
+    var dur = audio.duration() || 0;
+    var pct = dur > 0 ? Math.min(100, Math.max(0, (pos / dur) * 100)) : 0;
+    if (uiRefs.bar) uiRefs.bar.style.width = pct + '%';
+    if (uiRefs.timeNow) uiRefs.timeNow.textContent = fmtTime(pos);
+    if (uiRefs.timeTotal) uiRefs.timeTotal.textContent = fmtTime(dur);
+    var idx = audio.lineAt(pos);
+    if (idx !== playUI.activeLine) {
+      playUI.activeLine = idx;
+      applyActiveLine(idx, true);
+    }
+  }
+
+  function syncSettingsUI() {
+    var tr = $('#tempoRange'), tv = $('#tempoVal');
+    if (tr) tr.value = String(state.settings.tempo);
+    if (tv) tv.textContent = Number(state.settings.tempo).toFixed(2).replace(/0$/, '') + '×';
+    $$('#timbreSeg button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-timbre') === state.settings.timbre);
+    });
+    $$('#showSeg button').forEach(function (b) {
+      var key = 'show' + b.getAttribute('data-show').charAt(0).toUpperCase() + b.getAttribute('data-show').slice(1);
+      b.setAttribute('aria-pressed', state.settings[key] ? 'true' : 'false');
+    });
+    applyShowToggles();
+    updatePlayerUI();
+  }
+
+  function setLoop(on, idx) {
+    playUI.loopOn = !!on;
+    playUI.loopIdx = on ? (idx != null ? idx : 0) : null;
+    state.settings.loop = !!on;
+    save();
+    audio.setLoop(playUI.loopIdx);
+    updatePlayerUI();
+    applyActiveLine(playUI.activeLine, false);
+  }
+
+  function setTab(name, silent) {
+    if (name !== 'sing' && name !== 'vocab' && name !== 'quiz') name = 'sing';
+    currentTab = name;
+    $$('#lessonTabs .tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var map = { sing: '#panelSing', vocab: '#panelVocab', quiz: '#panelQuiz' };
+    Object.keys(map).forEach(function (k) {
+      var p = $(map[k]);
+      if (p) p.hidden = (k !== name);
+    });
+    if (name === 'sing') {
+      cacheLyrRefs();
+      playUI.activeLine = -2;
+      updatePlayheadUI(audio.currentPosition());
+    }
+  }
+
+  function selectSong(id, opts) {
+    opts = opts || {};
+    var song = songById(id);
+    if (!song) return;
+    currentSong = song;
+    state.lastSong = song.id;
+    save();
+    var useTimbre = song.timbre || state.settings.timbre || 'marimba';
+    state.settings.timbre = useTimbre;
+    audio.load(song, state.settings.tempo, useTimbre);
+    playUI.activeLine = -1;
+    playUI.loopOn = !!state.settings.loop;
+    playUI.loopIdx = playUI.loopOn ? 0 : null;
+    audio.setLoop(playUI.loopIdx);
+    renderSongList();
+    renderLessonHeader();
+    renderLyrics();
+    renderVocab();
+    renderQuiz();
+    setTab(opts.tab || currentTab || 'sing', true);
+    syncSettingsUI();
+    updatePlayheadUI(0);
+    if (opts.scroll) {
+      var el = $('#lesson');
+      if (el && el.scrollIntoView) {
+        try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+      }
+    }
+  }
+
+  function playFromLine(i) {
+    if (!currentSong || !audio.supported()) return;
+    if (playUI.loopOn) { playUI.loopIdx = i; audio.setLoop(i); }
+    audio.seekToLine(i);
+    recordStudy();
+    if (!audio.isPlaying()) audio.play();
+    updatePlayerUI();
+    applyActiveLine(i, false);
+  }
+
+  function onPlayClick() {
+    if (!currentSong) return;
+    if (audio.isPlaying()) {
+      audio.pause();
+    } else {
+      if (!audio.supported()) return;
+      audio.setLoop(playUI.loopOn ? playUI.loopIdx : null);
+      var started = audio.play();
+      if (started) recordStudy();
+    }
+    updatePlayerUI();
+  }
+
+  audio.setHooks({
+    onState: function () { updatePlayerUI(); },
+    onUpdate: function (pos) { updatePlayheadUI(pos); },
+    onFinish: function () {
+      updatePlayerUI();
+      playUI.activeLine = -2;
+      updatePlayheadUI(audio.currentPosition());
+      toast(t('toastSongDone'));
+    }
+  });
+
+  /* ---------------- Language switch ---------------- */
+  function setLang(lang) {
+    if (lang !== 'ko' && lang !== 'en') return;
+    if (state.lang === lang) return;
+    state.lang = lang;
+    save();
+    applyI18n();
+    renderStats();
+    renderSongList();
+    if (currentSong) {
+      renderLessonHeader();
+      renderLyrics();
+      renderVocab();
+      renderQuiz();
+      syncSettingsUI();
+      playUI.activeLine = -2;
+      updatePlayheadUI(audio.currentPosition());
+      applyActiveLine(audio.lineAt(audio.currentPosition()), false);
+    }
+    renderJamoTabs();
+    renderJamoGrid();
+    renderJamoDetail();
+    updateSwChip();
+  }
+
+  /* ---------------- Jamo soundboard ---------------- */
+  var jamoState = { type: 'consonants', activeType: 'consonants', activeIdx: 0, selCons: 0, selVowel: 0 };
+  var CHO_LIST = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  var JUNG_LIST = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
+
+  function combineSyllable(c, v) {
+    if (!c || !v) return { syl: '', ro: '' };
+    var ci = CHO_LIST.indexOf(c.ch), vi = JUNG_LIST.indexOf(v.ch);
+    if (ci < 0 || vi < 0) return { syl: '', ro: '' };
+    return {
+      syl: String.fromCharCode(0xAC00 + ci * 21 * 28 + vi * 28),
+      ro: (c.rom || '') + (v.rom || '')
+    };
+  }
+
+  function renderJamoTabs() {
+    $$('#jamoTabs .tab').forEach(function (b) {
+      var on = b.getAttribute('data-jtype') === jamoState.type;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function renderJamoGrid() {
+    var host = $('#jamoGrid'); if (!host) return;
+    var list = JAMO[jamoState.type] || [];
+    host.innerHTML = list.map(function (it, i) {
+      var active = jamoState.type === jamoState.activeType && i === jamoState.activeIdx;
+      var isSel = jamoState.type === 'consonants' ? i === jamoState.selCons : i === jamoState.selVowel;
+      return '<button type="button" class="jamo-tile' + (active ? ' active' : '') + (isSel ? ' picked' : '') + '" data-jamo="' + i + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+        '<span class="jamo-ch">' + it.ch + '</span>' +
+        '<span class="jamo-nm">' + esc(it.name) + '</span>' +
+      '</button>';
+    }).join('');
+  }
+  function renderJamoDetail() {
+    var host = $('#jamoDetail'); if (!host) return;
+    var list = JAMO[jamoState.activeType] || [];
+    var it = list[jamoState.activeIdx] || list[0];
+    if (!it) { host.innerHTML = ''; return; }
+    var c = (JAMO.consonants || [])[jamoState.selCons];
+    var v = (JAMO.vowels || [])[jamoState.selVowel];
+    var comb = combineSyllable(c, v);
+    host.innerHTML =
+      '<div class="jd-top">' +
+        '<div class="jd-glyph" aria-hidden="true">' + it.ch + '</div>' +
+        '<div class="jd-info">' +
+          '<div class="jd-row"><span class="jd-label">' + esc(t('jamoNameLabel')) + '</span><b class="jd-name">' + esc(it.name) + '</b><span class="jd-ro">' + esc(it.ro) + '</span></div>' +
+          '<div class="jd-row"><span class="jd-label">' + esc(t('jamoSoundLabel')) + '</span><span class="jd-sound">[' + esc(it.sound) + ']</span></div>' +
+          '<button type="button" class="btn btn-soft btn-mini" data-say="' + esc(it.name) + '">🔊 ' + esc(t('jamoSpeakAria')) + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="jd-word">' +
+        '<span class="jd-label">' + esc(t('jamoWordLabel')) + '</span>' +
+        '<div class="jd-word-row">' +
+          '<span class="jd-word-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+          '<div><b>' + esc(it.word) + '</b> <span class="jd-ro">' + esc(it.wordRo) + '</span><br><small>' + esc(it.wordEn) + '</small></div>' +
+          '<button type="button" class="speak-btn" data-say="' + esc(it.word) + '" aria-label="' + esc(t('jamoSpeakAria')) + '">🔊</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="jd-combine">' +
+        '<span class="jd-label">' + esc(t('jamoCombineTitle')) + '</span>' +
+        '<div class="combo-eq">' +
+          '<span class="combo-part">' + (c ? c.ch : '') + '</span><span class="combo-op">+</span>' +
+          '<span class="combo-part">' + (v ? v.ch : '') + '</span><span class="combo-op">=</span>' +
+          '<span class="combo-res">' + comb.syl + '</span><span class="combo-ro">' + comb.ro + '</span>' +
+          '<button type="button" class="speak-btn" data-say="' + esc(comb.syl) + '" aria-label="' + esc(t('jamoSpeakAria')) + '">🔊</button>' +
+        '</div>' +
+        '<div class="combo-vowels">' + (JAMO.vowels || []).map(function (vv, i) {
+          return '<button type="button" class="vchip' + (i === jamoState.selVowel ? ' active' : '') + '" data-combo-vowel="' + i + '" aria-pressed="' + (i === jamoState.selVowel ? 'true' : 'false') + '">' + vv.ch + '</button>';
+        }).join('') + '</div>' +
+      '</div>';
+  }
+
+  /* ---------------- Install (PWA) ---------------- */
+  var deferredInstall = null, swReady = false;
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.navigator.standalone === true) return true;
+    } catch (e) {}
+    return false;
+  }
+  function updateSwChip() {
+    var chip = $('#swChip'); if (!chip) return;
+    chip.textContent = t(swReady ? 'installReadyChip' : 'installNotReadyChip');
+  }
+  function openInstallModal() {
+    var m = $('#installModal'); if (!m) return;
+    m.hidden = false;
+    var note = $('#installStandaloneNote');
+    if (note) note.hidden = !isStandalone();
+    updateSwChip();
+    var closeBtn = m.querySelector('.modal-x');
+    if (closeBtn) { try { closeBtn.focus(); } catch (e) {} }
+  }
+  function closeInstallModal() {
+    var m = $('#installModal'); if (!m) return;
+    m.hidden = true;
+  }
+  function isInstallModalOpen() {
+    var m = $('#installModal'); return !!m && !m.hidden;
+  }
+  function onInstallClick() {
+    if (deferredInstall) {
+      var ev = deferredInstall;
+      deferredInstall = null;
+      try {
+        ev['prompt']();
+        if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+          ev.userChoice.then(function (choice) {
+            if (!choice || choice.outcome !== 'accepted') openInstallModal();
+          })['catch'](function () { openInstallModal(); });
+        }
+      } catch (e) { openInstallModal(); }
+    } else {
+      openInstallModal();
+    }
+  }
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) { updateSwChip(); return; }
+    try {
+      navigator.serviceWorker.register('./sw.js').then(function () {
+        swReady = true; updateSwChip();
+      })['catch'](function () {
+        swReady = false; updateSwChip();
+      });
+    } catch (e) { updateSwChip(); }
+  }
+
+  /* ---------------- Events ---------------- */
+  function bindEvents() {
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-install]') : null;
+      if (el) { onInstallClick(); }
+    });
+
+    $$('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+
+    var heroStart = $('#heroStart');
+    if (heroStart) heroStart.addEventListener('click', function () {
+      selectSong(SONGS[0].id, { scroll: true, tab: 'sing' });
+    });
+    var cont = $('#continueBtn');
+    if (cont) cont.addEventListener('click', function () {
+      var id = (state.lastSong && songById(state.lastSong)) ? state.lastSong : SONGS[0].id;
+      selectSong(id, { scroll: true, tab: 'sing' });
+    });
+
+    var filter = $('#levelFilter');
+    if (filter) filter.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.filter-chip') : null;
+      if (!b) return;
+      activeLevel = b.getAttribute('data-level');
+      $$('.filter-chip', filter).forEach(function (c) {
+        var on = c === b;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderSongList();
+    });
+
+    var songList = $('#songList');
+    if (songList) songList.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.song-item') : null;
+      if (!b) return;
+      var isMobile = window.innerWidth <= 980;
+      selectSong(b.getAttribute('data-song'), { scroll: isMobile, tab: currentTab || 'sing' });
+    });
+
+    var tabs = $('#lessonTabs');
+    if (tabs) tabs.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.tab') : null;
+      if (!b) return;
+      setTab(b.getAttribute('data-tab'));
+    });
+
+    var head = $('#lessonHead');
+    if (head) head.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('#masterBtn') : null;
+      if (b) masterSong();
+    });
+
+    var lyrics = $('#lyrics');
+    if (lyrics) {
+      lyrics.addEventListener('click', function (e) {
+        var sp = e.target.closest ? e.target.closest('[data-speak-line]') : null;
+        if (sp) {
+          var li = Number(sp.getAttribute('data-speak-line'));
+          if (currentSong && currentSong.lines[li]) speak(currentSong.lines[li].ko, 0.8);
+          return;
+        }
+        var row = e.target.closest ? e.target.closest('.lyric-row') : null;
+        if (row) playFromLine(Number(row.getAttribute('data-line')));
+      });
+      lyrics.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        var row = e.target.closest ? e.target.closest('.lyric-row') : null;
+        if (!row) return;
+        if (e.target.closest && e.target.closest('.speak-btn')) return;
+        e.preventDefault();
+        playFromLine(Number(row.getAttribute('data-line')));
+      });
+    }
+
+    var playBtn = $('#playBtn'); if (playBtn) playBtn.addEventListener('click', onPlayClick);
+    var stopBtn = $('#stopBtn'); if (stopBtn) stopBtn.addEventListener('click', function () { audio.stop(); updatePlayerUI(); });
+    var loopBtn = $('#loopBtn'); if (loopBtn) loopBtn.addEventListener('click', function () {
+      var idx = playUI.activeLine >= 0 ? playUI.activeLine : 0;
+      setLoop(!playUI.loopOn, idx);
+    });
+
+    var tempo = $('#tempoRange');
+    if (tempo) tempo.addEventListener('input', function () {
+      var v = Math.min(1.2, Math.max(0.6, parseFloat(tempo.value) || 1));
+      state.settings.tempo = v;
+      save();
+      var tv = $('#tempoVal');
+      if (tv) tv.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+      audio.setTempo(v);
+    });
+
+    var timbreSeg = $('#timbreSeg');
+    if (timbreSeg) timbreSeg.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-timbre]') : null;
+      if (!b) return;
+      state.settings.timbre = b.getAttribute('data-timbre');
+      save();
+      audio.setTimbre(state.settings.timbre);
+      syncSettingsUI();
+    });
+
+    var showSeg = $('#showSeg');
+    if (showSeg) showSeg.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-show]') : null;
+      if (!b) return;
+      var key = 'show' + b.getAttribute('data-show').charAt(0).toUpperCase() + b.getAttribute('data-show').slice(1);
+      state.settings[key] = !state.settings[key];
+      save();
+      syncSettingsUI();
+    });
+
+    var panelVocab = $('#panelVocab');
+    if (panelVocab) {
+      panelVocab.addEventListener('click', function (e) {
+        if (!currentSong) return;
+        var sw = e.target.closest ? e.target.closest('[data-speak-word]') : null;
+        if (sw) {
+          var wi = Number(sw.getAttribute('data-speak-word'));
+          if (currentSong.vocab[wi]) speak(currentSong.vocab[wi].word, 0.78);
+          return;
+        }
+        var se = e.target.closest ? e.target.closest('[data-speak-ex]') : null;
+        if (se) {
+          var ei = Number(se.getAttribute('data-speak-ex'));
+          if (currentSong.vocab[ei]) speak(currentSong.vocab[ei].ex.ko, 0.82);
+          return;
+        }
+        var card = e.target.closest ? e.target.closest('.vocab-card') : null;
+        if (card) {
+          var open = card.classList.toggle('open');
+          card.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+      });
+      panelVocab.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target && e.target.closest && e.target.closest('button')) return;
+        var card = e.target && e.target.closest ? e.target.closest('.vocab-card') : null;
+        if (!card) return;
+        e.preventDefault();
+        var open = card.classList.toggle('open');
+        card.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    var panelQuiz = $('#panelQuiz');
+    if (panelQuiz) {
+      panelQuiz.addEventListener('click', function (e) {
+        var opt = e.target.closest ? e.target.closest('.q-opt') : null;
+        if (opt) {
+          var card = opt.closest('.q-card');
+          if (card) answerMC(Number(card.getAttribute('data-q')), Number(opt.getAttribute('data-opt')));
+          return;
+        }
+        var sub = e.target.closest ? e.target.closest('[data-fill-submit]') : null;
+        if (sub) answerFill(Number(sub.getAttribute('data-fill-submit')));
+      });
+      panelQuiz.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        if (e.target && e.target.classList && e.target.classList.contains('fill-input')) {
+          var id = e.target.id || '';
+          var qi = Number(id.replace('fill-', ''));
+          e.preventDefault();
+          answerFill(qi);
+        }
+      });
+    }
+
+    var jamoTabs = $('#jamoTabs');
+    if (jamoTabs) jamoTabs.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.tab') : null;
+      if (!b) return;
+      var type = b.getAttribute('data-jtype');
+      if (type !== 'consonants' && type !== 'vowels') return;
+      jamoState.type = type;
+      jamoState.activeType = type;
+      jamoState.activeIdx = type === 'consonants' ? jamoState.selCons : jamoState.selVowel;
+      renderJamoTabs();
+      renderJamoGrid();
+      renderJamoDetail();
+    });
+    var jamoGrid = $('#jamoGrid');
+    if (jamoGrid) jamoGrid.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.jamo-tile') : null;
+      if (!b) return;
+      var i = Number(b.getAttribute('data-jamo'));
+      if (jamoState.type === 'consonants') {
+        jamoState.selCons = i; jamoState.activeType = 'consonants'; jamoState.activeIdx = i;
+      } else {
+        jamoState.selVowel = i; jamoState.activeType = 'vowels'; jamoState.activeIdx = i;
+      }
+      renderJamoGrid();
+      renderJamoDetail();
+      var it = (JAMO[jamoState.type] || [])[i];
+      if (it) speak(it.name, 0.8);
+    });
+    var jamoDetail = $('#jamoDetail');
+    if (jamoDetail) jamoDetail.addEventListener('click', function (e) {
+      var sp = e.target.closest ? e.target.closest('[data-say]') : null;
+      if (sp) { speak(sp.getAttribute('data-say'), 0.8); return; }
+      var vc = e.target.closest ? e.target.closest('[data-combo-vowel]') : null;
+      if (vc) {
+        jamoState.selVowel = Number(vc.getAttribute('data-combo-vowel'));
+        renderJamoGrid();
+        renderJamoDetail();
+        var c = (JAMO.consonants || [])[jamoState.selCons];
+        var v = (JAMO.vowels || [])[jamoState.selVowel];
+        var comb = combineSyllable(c, v);
+        if (comb.syl) speak(comb.syl, 0.78);
+      }
+    });
+
+    var modal = $('#installModal');
+    if (modal) modal.addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('[data-close-modal]') : null;
+      if (c) closeInstallModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isInstallModalOpen()) closeInstallModal();
+    });
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      toast(t('toastInstalled'));
+    });
+
+    /* keep progress visible when returning to the tab */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      if (state.lastStudy && state.lastStudy !== dateStr() && state.lastStudy !== yesterdayStr() && state.streak !== 0) {
+        state.streak = 0; renderStats();
+      }
+    });
+  }
+
+  /* ---------------- Init ---------------- */
+  function init() {
+    applyI18n();
+    bindEvents();
+    renderStats();
+    renderJamoTabs();
+    renderJamoGrid();
+    renderJamoDetail();
+    var startId = (state.lastSong && songById(state.lastSong)) ? state.lastSong : (SONGS[0] ? SONGS[0].id : '');
+    if (startId) selectSong(startId, { tab: 'sing', scroll: false });
+    updateSwChip();
+    registerSW();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
