@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>K-Stay Travel — K-관광·숙소·여행 가이드</title>
+<meta name="description" content="K-Stay Travel: 외국인·국내 여행자를 위한 K-관광·숙소·여행 가이드 무료 웹앱(PWA). 서울·부산·경주·포항·제주·강원·전주 7개 권역 대표 명소와 1일·1박 2일 추천 코스, 숙박 유형 비교와 예약 체크리스트, 교통 Survival Guide, 큰 글씨 한국어 회화 카드 10개, 내 여행 플래너를 설치 없이 무료로. 경주 보문채펜션 최상단 고정 추천.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0F2540">
+<meta property="og:title" content="K-Stay Travel — K-관광·숙소·여행 가이드">
+<meta property="og:description" content="7개 권역 대표 명소와 추천 코스, 숙박 유형·예약 체크리스트, 교통 Survival Guide, 큰 글씨 회화 카드, 내 여행 플래너. 경주 보문채펜션 최상단 고정 추천.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K-Stay Travel">
+<style>
+/* K-Stay Travel — K-관광·숙소·여행 가이드
+   밝고 상쾌하고 고급스러운 부티크 트래블 톤:
+   순백 #FFFFFF · 웜 샌드 #FAF9F5 · 스카이 틴트 #EFF7FB · 딥 네이비 #0F2540 · 샴페인 골드 #B89352 · 오션 틸 #0B86BA */
+:root {
+  --white: #FFFFFF;
+  --sand: #FAF9F5;
+  --sky: #EFF7FB;
+  --sky-2: #DCEFF8;
+  --navy: #0F2540;
+  --navy-2: #1C3A5E;
+  --navy-3: #2B527D;
+  --gold: #B89352;
+  --gold-2: #96773E;
+  --gold-bg: #F8F2E7;
+  --gold-line: #E7D8BD;
+  --teal: #0B86BA;
+  --teal-2: #0A6E9A;
+  --teal-bg: #E7F4FA;
+  --ink: #1B2A3A;
+  --muted: #5E6E80;
+  --line: #EAE5DB;
+  --line-2: #DAD3C6;
+  --green: #1E7A54;
+  --green-bg: #E7F3EC;
+  --amber: #8B5C0A;
+  --amber-bg: #FBF2DC;
+  --red: #A9453A;
+  --red-bg: #F8E7E3;
+  --shadow-xs: 0 1px 2px rgba(15, 37, 64, .05);
+  --shadow-sm: 0 1px 2px rgba(15, 37, 64, .04), 0 8px 22px rgba(15, 37, 64, .05);
+  --shadow: 0 2px 4px rgba(15, 37, 64, .04), 0 16px 40px rgba(15, 37, 64, .08);
+  --shadow-lg: 0 2px 6px rgba(15, 37, 64, .05), 0 28px 64px rgba(15, 37, 64, .13);
+  --font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Segoe UI", sans-serif;
+  --radius: 22px;
+  --radius-sm: 14px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--sand);
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--teal-2); }
+button { font-family: inherit; cursor: pointer; }
+button, input { font-size: inherit; }
+:focus-visible { outline: 3px solid rgba(11, 134, 186, .45); outline-offset: 2px; border-radius: 8px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px;
+  text-decoration: none; font-weight: 700; transition: top .15s;
+}
+.skip-link:focus { top: 10px; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+/* ───────── Header ───────── */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(255, 255, 255, .93);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 70px; padding: 8px 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; min-width: 0; flex: 1 1 auto; }
+.brand-logo { width: 40px; height: 40px; border-radius: 12px; box-shadow: var(--shadow-xs); flex: 0 0 auto; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.brand-text strong { font-size: 1.06rem; letter-spacing: -.01em; color: var(--navy); font-weight: 800; white-space: nowrap; }
+.brand-text small { font-size: .72rem; color: var(--muted); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.lang-toggle {
+  display: inline-flex; padding: 3px; gap: 2px;
+  background: var(--sand); border: 1px solid var(--line-2); border-radius: 999px;
+}
+.lang-toggle button {
+  border: 0; background: transparent; color: var(--muted);
+  padding: 6px 11px; border-radius: 999px; font-weight: 700; font-size: .8rem; line-height: 1.2;
+  transition: background .15s, color .15s;
+}
+.lang-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: var(--shadow-xs); }
+
+/* ───────── Buttons ───────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; border: 1px solid transparent;
+  padding: 12px 20px; font-weight: 700; font-size: .95rem; line-height: 1.25;
+  text-decoration: none; transition: transform .12s, box-shadow .15s, background .15s, border-color .15s;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
+.btn-gold { background: linear-gradient(135deg, #C7A264, var(--gold) 55%, var(--gold-2)); color: #fff; box-shadow: 0 6px 18px rgba(184, 147, 82, .32); }
+.btn-gold:hover { box-shadow: 0 10px 24px rgba(184, 147, 82, .4); }
+.btn-navy { background: linear-gradient(135deg, var(--navy-3), var(--navy) 70%); color: #fff; box-shadow: 0 6px 18px rgba(15, 37, 64, .26); }
+.btn-navy:hover { box-shadow: 0 10px 24px rgba(15, 37, 64, .34); }
+.btn-teal { background: linear-gradient(135deg, #16A0D6, var(--teal) 60%, var(--teal-2)); color: #fff; box-shadow: 0 6px 18px rgba(11, 134, 186, .28); }
+.btn-outline { background: #fff; border-color: var(--line-2); color: var(--navy); }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal-2); }
+.btn-outline-gold { background: #fff; border-color: var(--gold); color: var(--gold-2); }
+.btn-outline-gold:hover { background: var(--gold-bg); }
+.btn-sm { padding: 8px 14px; font-size: .82rem; }
+.header-install { padding: 9px 14px; font-size: .84rem; }
+
+/* ───────── Hero ───────── */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%, rgba(11, 134, 186, .16), transparent 62%),
+    radial-gradient(720px 380px at 4% 6%, rgba(184, 147, 82, .15), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--sky) 52%, var(--sand) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(15, 37, 64, .06) 1px, transparent 1px);
+  background-size: 26px 26px; opacity: .5;
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: 30px; align-items: center; padding: 54px 0 46px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #fff; border: 1px solid var(--gold-line); color: var(--gold-2);
+  border-radius: 999px; padding: 6px 14px; font-size: .78rem; font-weight: 700; letter-spacing: .02em;
+  box-shadow: var(--shadow-xs);
+}
+.hero h1 {
+  margin: 16px 0 14px; font-size: clamp(1.85rem, 3.7vw, 2.75rem); line-height: 1.22;
+  color: var(--navy); letter-spacing: -.02em; font-weight: 800;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.hero h1 .hl {
+  background: linear-gradient(180deg, transparent 62%, rgba(184, 147, 82, .30) 62% 92%, transparent 92%);
+  padding: 0 2px;
+}
+.hero-lead { margin: 0 0 22px; color: var(--muted); font-size: 1.03rem; max-width: 60ch; word-break: keep-all; overflow-wrap: break-word; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, .82); border: 1px solid var(--line);
+  color: var(--navy-2); border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 600;
+}
+.hero-panel {
+  background: rgba(255, 255, 255, .9); border: 1px solid var(--line);
+  border-radius: 26px; padding: 22px 22px 18px; box-shadow: var(--shadow);
+  position: relative;
+}
+.hero-panel::before {
+  content: ""; position: absolute; inset: 8px; border: 1px solid var(--gold-line);
+  border-radius: 19px; pointer-events: none;
+}
+.hero-panel h2 {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 0 10px; font-size: 1rem; color: var(--navy); font-weight: 800;
+}
+.hero-panel h2 span {
+  font-size: .68rem; letter-spacing: .14em; color: var(--gold-2);
+  background: var(--gold-bg); border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px 9px;
+}
+.hero-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; position: relative; z-index: 1; }
+.hero-panel li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: .86rem; color: var(--ink); padding: 9px 11px;
+  background: linear-gradient(180deg, #fff, var(--sand)); border: 1px solid var(--line); border-radius: 13px;
+}
+.hero-panel li i { font-style: normal; font-size: 1.05rem; line-height: 1.4; }
+.hero-panel li b { color: var(--navy); }
+.hero-note { margin: 12px 2px 0; font-size: .74rem; color: var(--muted); position: relative; z-index: 1; }
+
+/* ───────── Notice strip ───────── */
+.notice-strip { background: var(--navy); color: #EAF1F8; font-size: .82rem; }
+.notice-strip .wrap { display: flex; align-items: center; gap: 10px; padding-top: 11px; padding-bottom: 11px; }
+.notice-strip b { color: #F0D9AC; }
+.notice-strip .notice-ico { flex: 0 0 auto; font-size: 1rem; }
+
+/* ───────── Main spacing ───────── */
+main { display: block; }
+.section-pad { padding: 28px 0; }
+
+/* ───────── Featured stay (Bomunchae, pinned top) ───────── */
+.featured-wrap { padding: 26px 0 8px; }
+.featured-card {
+  position: relative;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FDFBF6 48%, var(--gold-bg) 100%);
+  border: 1.5px solid var(--gold-line);
+  border-radius: 28px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.featured-card::before {
+  content: ""; position: absolute; top: -120px; right: -110px; width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(184, 147, 82, .20), transparent 68%); pointer-events: none;
+}
+.featured-top {
+  padding: 22px 26px 18px;
+  background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 62%, #24507E 100%);
+  color: #fff; position: relative;
+}
+.featured-top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, #E2CDA0 50%, var(--gold) 80%, transparent);
+}
+.featured-badge-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.featured-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(184, 147, 82, .22); border: 1px solid rgba(226, 205, 160, .65);
+  color: #F1DEB8; border-radius: 999px; padding: 4px 12px;
+  font-size: .72rem; font-weight: 800; letter-spacing: .12em;
+}
+.featured-pin {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .22);
+  color: #EAF1F8; border-radius: 999px; padding: 4px 10px; font-size: .7rem; font-weight: 700;
+}
+.featured-headline { display: flex; align-items: center; gap: 14px; }
+.featured-emblem {
+  width: 54px; height: 54px; flex: 0 0 auto; border-radius: 16px;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, #C9A567, var(--gold) 55%, var(--gold-2));
+  color: var(--navy); font-weight: 900; font-size: 1.5rem; letter-spacing: -.02em;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), 0 8px 18px rgba(0, 0, 0, .25);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.featured-headline h2 { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.8rem); letter-spacing: -.01em; line-height: 1.25; word-break: keep-all; }
+.featured-sub { margin: 2px 0 0; color: #C9D9E8; font-size: .84rem; letter-spacing: .02em; }
+.featured-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.fchip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .20);
+  border-radius: 999px; padding: 5px 11px; font-size: .78rem; font-weight: 600; color: #F2F7FB;
+}
+.featured-grid {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px; padding: 22px 26px 24px;
+}
+.mini-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.mini-head h3 { margin: 0; font-size: .98rem; color: var(--navy); font-weight: 800; letter-spacing: -.01em; }
+.mini-note { font-size: .72rem; color: var(--muted); }
+.room-table {
+  width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+.room-table th, .room-table td { padding: 10px 12px; text-align: right; font-size: .86rem; border-bottom: 1px solid var(--line); }
+.room-table th:first-child, .room-table td:first-child { text-align: left; width: 40%; }
+.room-table thead th { background: var(--navy); color: #EAF1F8; font-size: .76rem; letter-spacing: .02em; font-weight: 700; border-bottom: 0; }
+.room-table thead th:first-child { border-radius: 0; }
+.room-table tbody tr:last-child td { border-bottom: 0; }
+.room-table tbody tr:nth-child(even) td { background: var(--sand); }
+.room-table td:first-child { font-weight: 700; color: var(--navy); }
+.room-table td .sub { display: block; font-weight: 500; color: var(--muted); font-size: .74rem; }
+.room-table td.num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+.room-table td.num.fri { color: var(--teal-2); }
+.room-table td.num.sat { color: var(--gold-2); }
+.room-unit { margin: 8px 2px 0; font-size: .72rem; color: var(--muted); }
+.facility-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.facility-list li {
+  display: flex; gap: 9px; align-items: flex-start; font-size: .86rem; color: var(--ink);
+  background: rgba(255, 255, 255, .82); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px;
+}
+.facility-list li::before { content: "✦"; color: var(--gold); font-size: .8rem; line-height: 1.7; flex: 0 0 auto; }
+.facility-list li b { color: var(--navy); }
+.featured-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 12px; }
+.featured-actions .btn { flex: 1 1 auto; padding: 11px 16px; font-size: .88rem; white-space: normal; text-align: center; }
+.featured-disclaimer { margin: 0; font-size: .73rem; color: var(--muted); }
+
+/* ───────── Tabs ───────── */
+.tab-nav-wrap { margin-top: 18px; }
+.tab-nav {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 7px; box-shadow: var(--shadow-sm);
+}
+.tab-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; background: transparent; color: var(--muted);
+  border-radius: 14px; padding: 12px 10px; font-weight: 700; font-size: .9rem; line-height: 1.25;
+  transition: background .15s, color .15s, box-shadow .15s; position: relative; min-width: 0;
+}
+.tab-btn .tab-ico { font-size: 1.08rem; line-height: 1; }
+.tab-btn:hover { color: var(--navy); background: var(--sand); }
+.tab-btn[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--navy-3), var(--navy) 72%); color: #fff;
+  box-shadow: 0 8px 20px rgba(15, 37, 64, .24);
+}
+.tab-count {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: 999px; background: var(--gold); color: #fff; font-size: .7rem; font-weight: 800;
+}
+
+/* ───────── Panels & headings ───────── */
+.panel { padding: 26px 0 10px; }
+.panel-head { margin-bottom: 16px; }
+.eyebrow {
+  display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .12em;
+  color: var(--gold-2); text-transform: uppercase; margin-bottom: 6px;
+}
+.panel-head h2 { margin: 0 0 8px; font-size: clamp(1.35rem, 2.6vw, 1.75rem); color: var(--navy); letter-spacing: -.02em; line-height: 1.3; word-break: keep-all; overflow-wrap: break-word; }
+.panel-head p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 74ch; word-break: keep-all; overflow-wrap: break-word; }
+
+/* ───────── Tab 1: region toolbar & results ───────── */
+.toolbar { display: grid; gap: 12px; margin-bottom: 18px; }
+.searchbox {
+  display: flex; align-items: center; gap: 9px;
+  background: #fff; border: 1px solid var(--line-2); border-radius: 16px; padding: 0 14px;
+  box-shadow: var(--shadow-xs); max-width: 560px;
+}
+.searchbox:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(11, 134, 186, .14); }
+.searchbox span { font-size: 1.02rem; opacity: .7; }
+.searchbox input { flex: 1; border: 0; background: transparent; padding: 12px 0; font-size: .93rem; color: var(--ink); outline: none; min-width: 0; }
+.searchbox input::placeholder { color: #8A97A6; }
+.region-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line-2); background: #fff; color: var(--navy-2);
+  border-radius: 999px; padding: 8px 15px; font-weight: 700; font-size: .84rem;
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.chip:hover { border-color: var(--teal); color: var(--teal-2); }
+.chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, #16A0D6, var(--teal) 60%, var(--teal-2));
+  border-color: transparent; color: #fff; box-shadow: 0 6px 16px rgba(11, 134, 186, .26);
+}
+.result-meta { font-size: .8rem; color: var(--muted); }
+.region-section { margin-bottom: 30px; }
+.region-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.region-emoji {
+  width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-size: 1.4rem;
+  background: linear-gradient(145deg, #fff, var(--sky)); border: 1px solid var(--line); box-shadow: var(--shadow-xs);
+}
+.region-title { margin: 0; font-size: 1.25rem; color: var(--navy); letter-spacing: -.01em; line-height: 1.3; }
+.region-tag { margin: 1px 0 0; font-size: .82rem; color: var(--muted); }
+.region-count {
+  margin-left: auto; font-size: .74rem; font-weight: 700; color: var(--gold-2);
+  background: var(--gold-bg); border: 1px solid var(--gold-line); border-radius: 999px; padding: 4px 11px; white-space: nowrap;
+}
+.sub-label {
+  display: flex; align-items: center; gap: 8px; margin: 16px 0 10px;
+  font-size: .82rem; font-weight: 800; color: var(--navy-2); letter-spacing: .04em; text-transform: uppercase;
+}
+.sub-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.spot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); gap: 13px; }
+.spot-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 14px;
+  display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-xs);
+  transition: box-shadow .15s, border-color .15s, transform .12s;
+}
+.spot-card:hover { box-shadow: var(--shadow-sm); border-color: var(--line-2); }
+.spot-head { display: flex; align-items: center; gap: 8px; }
+.spot-emoji { font-size: 1.22rem; line-height: 1; }
+.spot-cat {
+  font-size: .7rem; font-weight: 700; color: var(--teal-2);
+  background: var(--teal-bg); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+}
+.spot-card h4 { margin: 0; font-size: 1.05rem; color: var(--navy); letter-spacing: -.01em; line-height: 1.35; word-break: keep-all; overflow-wrap: break-word; }
+.spot-desc { margin: 0; font-size: .86rem; color: var(--ink); }
+.spot-tip {
+  margin: 0; font-size: .78rem; color: var(--muted);
+  background: var(--sand); border-radius: 10px; padding: 8px 10px; line-height: 1.5;
+}
+.spot-tip b { color: var(--gold-2); font-weight: 800; margin-right: 4px; }
+.spot-card .btn-add { margin-top: auto; }
+.btn-add {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+  border: 1px dashed var(--teal); background: #fff; color: var(--teal-2);
+  border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: .82rem;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.btn-add:hover { background: var(--teal-bg); }
+.btn-add[aria-pressed="true"] {
+  border-style: solid; border-color: transparent;
+  background: linear-gradient(135deg, #16A0D6, var(--teal) 62%, var(--teal-2)); color: #fff;
+  box-shadow: 0 5px 14px rgba(11, 134, 186, .22);
+}
+.course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 13px; }
+.course-card {
+  background: linear-gradient(170deg, #FFFFFF 0%, #FCFAF5 100%);
+  border: 1px solid var(--gold-line); border-radius: 18px; padding: 16px;
+  display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-xs);
+}
+.course-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.course-type {
+  font-size: .7rem; font-weight: 800; letter-spacing: .05em; color: #fff;
+  background: linear-gradient(135deg, var(--navy-3), var(--navy)); border-radius: 999px; padding: 3px 10px;
+}
+.course-jid {
+  font-size: .7rem; font-weight: 700; color: var(--gold-2);
+  border: 1px solid var(--gold-line); background: var(--gold-bg); border-radius: 999px; padding: 3px 9px;
+}
+.course-card h4 { margin: 0; font-size: 1.04rem; color: var(--navy); line-height: 1.35; }
+.course-summary { margin: 0; font-size: .83rem; color: var(--muted); }
+.day-block { display: grid; gap: 6px; }
+.day-label { font-size: .72rem; font-weight: 800; color: var(--teal-2); letter-spacing: .04em; }
+.stops { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.stops li {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 10px 5px 6px; font-size: .8rem; font-weight: 600; color: var(--navy-2);
+}
+.stops li .n {
+  display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+  background: var(--teal-bg); color: var(--teal-2); font-size: .68rem; font-weight: 800;
+}
+.stops li .arrow { color: var(--gold); font-weight: 800; }
+.course-card .btn-add { margin-top: auto; }
+.empty-card {
+  background: #fff; border: 1px dashed var(--line-2); border-radius: 18px; padding: 28px 20px;
+  text-align: center; color: var(--muted);
+}
+.empty-card .big { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+.empty-card b { display: block; color: var(--navy); font-size: 1.02rem; margin-bottom: 4px; }
+
+/* ───────── Tab 2: stays ───────── */
+.lodge-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-bottom: 22px; }
+.lodge-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px;
+  display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-xs);
+}
+.lodge-top { display: flex; align-items: center; gap: 9px; }
+.lodge-emoji {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.15rem;
+  background: linear-gradient(145deg, #fff, var(--sky)); border: 1px solid var(--line);
+}
+.lodge-card h4 { margin: 0; font-size: 1rem; color: var(--navy); line-height: 1.3; }
+.lodge-card h4 small { display: block; font-weight: 600; color: var(--muted); font-size: .72rem; letter-spacing: .02em; }
+.lodge-feature { margin: 0; font-size: .86rem; color: var(--ink); }
+.lodge-best { margin: 0; font-size: .78rem; color: var(--teal-2); background: var(--teal-bg); border-radius: 10px; padding: 7px 10px; }
+.lodge-best b { font-weight: 800; }
+.lodge-tip { margin: 0; font-size: .78rem; color: var(--muted); }
+.lodge-tip b { color: var(--gold-2); }
+.stay-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 16px; align-items: start; }
+.check-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow-sm);
+}
+.check-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.check-head h3 { margin: 0; font-size: 1.08rem; color: var(--navy); }
+.check-head .progress-text { font-size: .8rem; font-weight: 800; color: var(--teal-2); white-space: nowrap; }
+.progress { height: 8px; background: var(--sky); border-radius: 999px; overflow: hidden; margin: 8px 0 14px; }
+.progress > span { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #16A0D6, var(--teal) 60%, var(--gold)); transition: width .25s ease; }
+.check-lead { margin: 0 0 12px; font-size: .84rem; color: var(--muted); }
+.check-list { display: grid; gap: 8px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 11px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 13px; background: var(--sand);
+  cursor: pointer; transition: border-color .15s, background .15s;
+}
+.check-item:hover { border-color: var(--line-2); }
+.check-item input[type="checkbox"] {
+  width: 20px; height: 20px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--teal); cursor: pointer;
+}
+.check-item input:checked ~ .check-text b { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(94, 110, 128, .5); }
+.check-item:has(input:checked) { background: var(--teal-bg); border-color: #BFDFEF; }
+.check-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.check-text b { font-size: .88rem; color: var(--navy); line-height: 1.4; }
+.check-text span { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+.direct-card {
+  background: linear-gradient(150deg, var(--navy) 0%, var(--navy-2) 58%, #22507F 100%);
+  color: #fff; border-radius: 20px; padding: 22px 20px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.direct-card::after {
+  content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(226, 205, 160, .28), transparent 68%); pointer-events: none;
+}
+.direct-kicker {
+  display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .1em;
+  color: #F1DEB8; border: 1px solid rgba(226, 205, 160, .55); background: rgba(184, 147, 82, .2);
+  border-radius: 999px; padding: 4px 11px; margin-bottom: 10px;
+}
+.direct-card h3 { margin: 0 0 8px; font-size: 1.16rem; line-height: 1.35; letter-spacing: -.01em; position: relative; z-index: 1; }
+.direct-card p { margin: 0 0 12px; font-size: .86rem; color: #D3E0EC; position: relative; z-index: 1; }
+.direct-card .btn { width: 100%; position: relative; z-index: 1; white-space: normal; }
+.direct-note { margin: 11px 0 0 !important; font-size: .72rem !important; color: #A9BED2 !important; }
+.direct-points { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 7px; position: relative; z-index: 1; }
+.direct-points li { display: flex; gap: 8px; font-size: .84rem; color: #EAF1F8; }
+.direct-points li::before { content: "✓"; color: #E2CDA0; font-weight: 800; flex: 0 0 auto; }
+
+/* ───────── Tab 3: transport & phrases ───────── */
+.transport-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-bottom: 20px; }
+.transport-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 17px 17px 15px;
+  box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 7px;
+}
+.transport-card.wide { grid-column: 1 / -1; }
+.t-head { display: flex; align-items: center; gap: 9px; }
+.t-emoji {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.15rem;
+  background: linear-gradient(145deg, #fff, var(--sky)); border: 1px solid var(--line); flex: 0 0 auto;
+}
+.t-head h4 { margin: 0; font-size: 1rem; color: var(--navy); line-height: 1.3; }
+.t-head h4 small { display: block; font-weight: 600; color: var(--muted); font-size: .72rem; }
+.transport-card p { margin: 0; font-size: .85rem; color: var(--ink); }
+.transport-card .t-tip { font-size: .78rem; color: var(--muted); background: var(--sand); border-radius: 10px; padding: 8px 10px; }
+.transport-card .t-tip b { color: var(--gold-2); margin-right: 4px; }
+.station-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 8px; margin-top: 4px; }
+.station-item { background: var(--sand); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: .8rem; color: var(--ink); }
+.station-item b { display: block; color: var(--navy); font-size: .82rem; margin-bottom: 1px; }
+.transport-note { margin: 10px 0 0; font-size: .76rem; color: var(--muted); }
+.phrase-block { margin-top: 8px; }
+.phrase-head { margin: 0 0 12px; }
+.phrase-head h3 { margin: 0 0 5px; font-size: 1.18rem; color: var(--navy); }
+.phrase-head p { margin: 0; font-size: .86rem; color: var(--muted); max-width: 72ch; }
+.phrase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.phrase-card {
+  background: linear-gradient(170deg, #fff 0%, #FCFAF6 100%); border: 1px solid var(--line);
+  border-radius: 18px; padding: 16px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: 7px;
+}
+.phrase-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.phrase-usage {
+  font-size: .7rem; font-weight: 700; color: var(--gold-2); background: var(--gold-bg);
+  border: 1px solid var(--gold-line); border-radius: 999px; padding: 3px 9px;
+}
+.phrase-num { font-size: .7rem; font-weight: 800; color: var(--muted); letter-spacing: .08em; }
+.phrase-ko { margin: 2px 0 0; font-size: 1.28rem; font-weight: 800; color: var(--navy); line-height: 1.35; letter-spacing: -.01em; word-break: keep-all; }
+.phrase-en { margin: 0; font-size: .85rem; color: var(--muted); }
+.phrase-rom { margin: 0; font-size: .78rem; color: var(--teal-2); font-style: italic; }
+.phrase-actions { display: flex; gap: 7px; margin-top: 5px; }
+.phrase-actions .btn { flex: 1 1 0; padding: 8px 10px; font-size: .78rem; white-space: nowrap; }
+.phrase-help {
+  margin-top: 14px; display: flex; gap: 10px; align-items: flex-start;
+  background: var(--teal-bg); border: 1px solid #BFDFEF; border-radius: 14px; padding: 12px 14px;
+  font-size: .82rem; color: var(--navy-2);
+}
+.phrase-help b { color: var(--teal-2); }
+
+/* ───────── Tab 4: planner ───────── */
+.planner-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.planner-count { font-size: .88rem; font-weight: 800; color: var(--navy-2); }
+.planner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.plan-list { display: grid; gap: 10px; }
+.plan-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 13px;
+  box-shadow: var(--shadow-xs);
+}
+.plan-order {
+  width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: .88rem; color: #fff;
+  background: linear-gradient(135deg, var(--navy-3), var(--navy)); box-shadow: var(--shadow-xs);
+}
+.plan-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.plan-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.plan-tag { font-size: .68rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; }
+.plan-tag.region { background: var(--sky); color: var(--teal-2); }
+.plan-tag.type-spot { background: var(--gold-bg); color: var(--gold-2); border: 1px solid var(--gold-line); }
+.plan-tag.type-course { background: var(--navy); color: #fff; }
+.plan-name { font-size: 1rem; font-weight: 800; color: var(--navy); line-height: 1.35; word-break: keep-all; overflow-wrap: break-word; }
+.plan-sub { font-size: .78rem; color: var(--muted); }
+.plan-note {
+  width: 100%; border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px;
+  font-size: .82rem; color: var(--ink); background: var(--sand); margin-top: 3px;
+}
+.plan-note:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(11, 134, 186, .12); }
+.plan-actions { display: flex; flex-direction: column; gap: 5px; flex: 0 0 auto; }
+.icon-btn {
+  width: 30px; height: 28px; border-radius: 9px; border: 1px solid var(--line-2); background: #fff;
+  color: var(--navy-2); font-weight: 800; font-size: .8rem; display: grid; place-items: center; padding: 0;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.icon-btn:hover { border-color: var(--teal); color: var(--teal-2); background: var(--teal-bg); }
+.icon-btn.danger:hover { border-color: var(--red); color: var(--red); background: var(--red-bg); }
+.icon-btn:disabled { opacity: .35; cursor: default; }
+.copy-fallback {
+  margin-top: 12px; background: var(--amber-bg); border: 1px solid #EAD9AE; border-radius: 14px; padding: 12px 14px;
+  font-size: .82rem; color: var(--amber);
+}
+.copy-fallback textarea {
+  width: 100%; margin-top: 8px; border: 1px solid #E0CFA2; border-radius: 10px; padding: 10px;
+  font-size: .82rem; color: var(--ink); background: #fff; resize: vertical; min-height: 110px; line-height: 1.5;
+}
+.plan-tip { margin: 14px 0 0; font-size: .78rem; color: var(--muted); }
+
+/* ───────── Footer ───────── */
+.site-footer { margin-top: 30px; background: #fff; border-top: 1px solid var(--line); padding: 26px 0 34px; }
+.footer-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.footer-top img { width: 30px; height: 30px; border-radius: 9px; }
+.footer-top b { color: var(--navy); font-size: .95rem; }
+.footer-text { margin: 0 0 12px; font-size: .8rem; color: var(--muted); max-width: 88ch; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer-links a {
+  display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; font-weight: 700;
+  color: var(--navy-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 13px;
+  text-decoration: none; background: var(--sand);
+}
+.footer-links a:hover { border-color: var(--teal); color: var(--teal-2); }
+
+/* ───────── Modals ───────── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 120; display: grid; place-items: center;
+  background: rgba(9, 22, 38, .55); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  padding: 18px; overflow-y: auto;
+}
+.modal-card {
+  width: 100%; max-width: 560px; background: #fff; border-radius: 24px; box-shadow: var(--shadow-lg);
+  padding: 22px 22px 20px; position: relative; margin: auto;
+  animation: pop .18s ease-out;
+}
+.modal-card.wide { max-width: 660px; }
+@keyframes pop { from { transform: translateY(8px) scale(.985); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.modal-head h3 { margin: 0; font-size: 1.22rem; color: var(--navy); letter-spacing: -.01em; line-height: 1.35; }
+.modal-close {
+  width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line-2);
+  background: var(--sand); color: var(--navy); font-weight: 800; font-size: 1rem; display: grid; place-items: center;
+}
+.modal-close:hover { background: var(--sky); border-color: var(--teal); }
+.modal-lead { margin: 0 0 14px; font-size: .88rem; color: var(--muted); }
+.install-now { width: 100%; margin-bottom: 12px; }
+.install-steps { display: grid; gap: 9px; margin-bottom: 12px; }
+.install-step {
+  display: flex; gap: 11px; align-items: flex-start; background: var(--sand);
+  border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px;
+}
+.install-step .os-ico {
+  width: 36px; height: 36px; flex: 0 0 auto; border-radius: 11px; display: grid; place-items: center; font-size: 1.1rem;
+  background: #fff; border: 1px solid var(--line);
+}
+.install-step b { display: block; font-size: .88rem; color: var(--navy); margin-bottom: 2px; }
+.install-step span { font-size: .8rem; color: var(--muted); line-height: 1.5; display: block; }
+.modal-note { margin: 0; font-size: .75rem; color: var(--muted); }
+.big-phrase-ko {
+  margin: 8px 0 10px; padding: 20px 16px; border-radius: 18px;
+  background: linear-gradient(150deg, var(--sky), #FFFFFF); border: 1.5px solid #BFDFEF;
+  font-size: clamp(1.7rem, 5.6vw, 2.4rem); font-weight: 800; color: var(--navy); line-height: 1.35;
+  text-align: center; letter-spacing: -.01em; word-break: keep-all;
+}
+.big-phrase-en { margin: 0 0 4px; text-align: center; font-size: 1rem; color: var(--ink); font-weight: 600; }
+.big-phrase-rom { margin: 0 0 10px; text-align: center; font-size: .88rem; color: var(--teal-2); font-style: italic; }
+.big-phrase-usage { margin: 0 0 14px; text-align: center; font-size: .8rem; color: var(--muted); }
+.big-actions { display: flex; gap: 8px; }
+.big-actions .btn { flex: 1 1 0; }
+
+/* ───────── Toast ───────── */
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 18px);
+  background: var(--navy); color: #fff; border: 1px solid rgba(226, 205, 160, .5);
+  padding: 11px 20px; border-radius: 999px; font-size: .86rem; font-weight: 700;
+  box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  z-index: 140; max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ───────── Responsive ───────── */
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr; padding: 40px 0 36px; gap: 24px; }
+  .featured-grid { grid-template-columns: 1fr; gap: 18px; }
+  .lodge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stay-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .brand-text small { display: none; }
+  .tab-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .transport-grid { grid-template-columns: 1fr; }
+  .phrase-grid { grid-template-columns: 1fr; }
+  .room-table th, .room-table td { padding: 9px 8px; font-size: .8rem; }
+  .room-table thead th { font-size: .7rem; }
+  .featured-top { padding: 18px 18px 16px; }
+  .featured-grid { padding: 18px; }
+  .course-grid { grid-template-columns: 1fr; }
+  .spot-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .header-inner { min-height: 60px; gap: 8px; padding: 7px 0; }
+  .brand { gap: 7px; }
+  .brand-logo { width: 32px; height: 32px; border-radius: 10px; }
+  .brand-text strong { font-size: .9rem; }
+  .lang-toggle button { padding: 5px 8px; font-size: .72rem; }
+  .header-install { padding: 7px 10px; font-size: .74rem; }
+  .header-actions { gap: 5px; }
+  .hero h1 { font-size: 1.72rem; }
+  .hero-lead { font-size: .94rem; }
+  .hero-ctas .btn { flex: 1 1 auto; padding: 11px 15px; font-size: .88rem; }
+  .lodge-grid { grid-template-columns: 1fr; }
+  .featured-headline { gap: 11px; }
+  .featured-emblem { width: 46px; height: 46px; font-size: 1.3rem; border-radius: 13px; }
+  .featured-actions .btn { flex: 1 1 100%; }
+  .tab-btn { padding: 10px 6px; font-size: .8rem; gap: 5px; }
+  .tab-btn .tab-ico { font-size: .98rem; }
+  .plan-item { padding: 12px 11px; gap: 9px; }
+  .plan-actions { flex-direction: row; flex-wrap: wrap; width: 30px; }
+  .panel-head h2 { font-size: 1.28rem; }
+  .notice-strip .wrap { font-size: .76rem; align-items: flex-start; }
+  .room-table th:first-child, .room-table td:first-child { width: 36%; }
+  .room-table td .sub { font-size: .68rem; }
+  .modal-card { padding: 18px 16px 16px; border-radius: 20px; }
+  .hero-chip { font-size: .72rem; padding: 5px 10px; }
+}
+@media (max-width: 380px) {
+  .brand-text strong { font-size: .84rem; }
+  .header-install { padding: 6px 8px; font-size: .7rem; }
+  .lang-toggle button { padding: 4px 6px; font-size: .68rem; }
+  .room-table th, .room-table td { padding: 8px 5px; font-size: .74rem; }
+  .room-table thead th { font-size: .64rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .site-header, .tab-nav, .modal-backdrop, .toast, .hero-ctas, .btn-add, .planner-actions { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skipLink">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="K-Stay Travel">
+      <img class="brand-logo" src="icons/icon-192.png" alt="" width="40" height="40">
+      <span class="brand-text">
+        <strong>K-Stay Travel</strong>
+        <small data-i18n="brandSub">K-관광·숙소·여행 가이드</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" data-i18n-aria="langAria" aria-label="표시 언어 선택">
+        <button type="button" id="langKo" aria-pressed="true" data-i18n="langKo">한국어</button>
+        <button type="button" id="langEn" aria-pressed="false" data-i18n="langEn">EN</button>
+      </div>
+      <button class="btn btn-gold header-install" id="installBtnTop" type="button" data-i18n="installBtn">📲 앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="hero-badge" data-i18n="heroBadge">✦ 무료 · 설치 가능한 여행 가이드 · 참고용 정보</span>
+      <h1 id="heroTitle" data-i18n="heroTitle">전국 K-관광 명소부터 숙소·교통까지<br><span class="hl">한 번에 준비하는 K-트립 가이드</span></h1>
+      <p class="hero-lead" data-i18n="heroLead">서울·부산·경주·포항·제주·강원·전주 7개 권역의 대표 명소와 추천 코스, 숙박 유형·예약 체크리스트, 교통 Survival Guide, 큰 글씨 회화 카드까지 — 설치 없이 브라우저에서 무료로, 한국어와 English로.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-gold" id="installBtnHero" type="button" data-i18n="installBtn">📲 앱 설치</button>
+        <button class="btn btn-outline" id="heroBrowse" type="button" data-i18n="heroCtaBrowse">🗺️ 권역별 명소 보기</button>
+      </div>
+      <div class="hero-chips">
+        <span class="hero-chip" data-i18n="heroChip1">🗺️ 7개 권역 · 60곳 명소</span>
+        <span class="hero-chip" data-i18n="heroChip2">🧳 숙박 유형 &amp; 체크리스트</span>
+        <span class="hero-chip" data-i18n="heroChip3">🗣️ 회화 카드 10개</span>
+        <span class="hero-chip" data-i18n="heroChip4">🔒 로그인 없음 · 기기 저장</span>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-labelledby="heroPanelTitle">
+      <h2 id="heroPanelTitle"><span data-i18n="heroPanelTitle">한눈에 보기</span><span class="sr-only"> </span><span data-i18n="heroPanelTag">4 TOOLS</span></h2>
+      <ul>
+        <li><i aria-hidden="true">🗺️</i><span data-i18n="heroList1"><b>권역별 명소 &amp; 코스</b> — 7개 권역 대표 명소와 1일·1박 2일 코스</span></li>
+        <li><i aria-hidden="true">🧳</i><span data-i18n="heroList2"><b>숙박 유형 &amp; 체크리스트</b> — 유형별 특징 비교와 예약 전 체크</span></li>
+        <li><i aria-hidden="true">🚆</i><span data-i18n="heroList3"><b>교통 Survival Guide</b> — KTX·공항버스·지하철·택시·렌터카</span></li>
+        <li><i aria-hidden="true">📝</i><span data-i18n="heroList4"><b>내 여행 플래너</b> — 담은 명소 순서·메모·텍스트 복사</span></li>
+      </ul>
+      <p class="hero-note" data-i18n="heroNote">모든 저장 내용은 이 기기 브라우저(localStorage)에만 보관되며 서버로 전송되지 않습니다.</p>
+    </aside>
+  </div>
+</section>
+
+<div class="notice-strip" role="note">
+  <div class="wrap">
+    <span class="notice-ico" aria-hidden="true">ℹ️</span>
+    <span data-i18n="noticeStrip"><b>참고용 안내입니다.</b> 여행·숙박 요금과 운영 정보는 변동될 수 있으니 방문·예약 전 공식 안내를 다시 확인하시길 권장합니다. 이 앱은 예약을 대행하지 않습니다.</span>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ═════════ 최상단 고정 추천: 경주 보문채펜션 (필터·검색과 무관하게 항상 상단 노출) ═════════ -->
+  <section class="featured-wrap wrap" aria-labelledby="bmName" id="bomunchaeBanner">
+    <article class="featured-card">
+      <div class="featured-top">
+        <div class="featured-badge-row">
+          <span class="featured-kicker" data-i18n="bmKicker">FEATURED STAY · 최상단 고정 추천</span>
+          <span class="featured-pin">📌 <span>TOP PICK</span></span>
+        </div>
+        <div class="featured-headline">
+          <div class="featured-emblem" aria-hidden="true">B</div>
+          <div>
+            <h2 id="bmName" data-i18n="bmName">경주 보문채펜션</h2>
+            <p class="featured-sub" data-i18n="bmSub">Gyeongju Bomunchae Pension</p>
+          </div>
+        </div>
+        <div class="featured-chips">
+          <span class="fchip">🏡 <span data-i18n="bmChip1">가족·단체형 펜션</span></span>
+          <span class="fchip">📍 <span data-i18n="bmChip2">경주 보문단지 인근</span></span>
+          <span class="fchip">🕒 <span data-i18n="bmChip3">입실 15:00 · 퇴실 11:00</span></span>
+        </div>
+      </div>
+
+      <div class="featured-grid">
+        <div class="featured-rooms">
+          <div class="mini-head">
+            <h3 data-i18n="bmRoomsTitle">객실 4종 참고 요금</h3>
+            <span class="mini-note" data-i18n="bmRoomsNote">2026-12-20 실시간 예약창 기준 · 참고용 · 변동 가능 / 성수기 별도 문의</span>
+          </div>
+          <table class="room-table" aria-labelledby="bmRoomsTitle">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="bmThRoom">객실</th>
+                <th scope="col" data-i18n="bmThWeekday">평일</th>
+                <th scope="col" data-i18n="bmThFri">금요일</th>
+                <th scope="col" data-i18n="bmThSat">토요일</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="bmRoom1">원룸형</td>
+                <td class="num">99,000</td>
+                <td class="num fri">119,000</td>
+                <td class="num sat">169,000</td>
+              </tr>
+              <tr>
+                <td data-i18n="bmRoom2">복층형 (최대 6인)</td>
+                <td class="num">119,000</td>
+                <td class="num fri">149,000</td>
+                <td class="num sat">179,000</td>
+              </tr>
+              <tr>
+                <td data-i18n="bmRoom3">A동 201·202호 (4~8인)</td>
+                <td class="num">149,000</td>
+                <td class="num fri">179,000</td>
+                <td class="num sat">229,000</td>
+              </tr>
+              <tr>
+                <td data-i18n="bmRoom4">B·C동 201호 (4~10인)</td>
+                <td class="num">209,000</td>
+                <td class="num fri">239,000</td>
+                <td class="num sat">289,000</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="room-unit" data-i18n="bmUnit">단위: 원 · 성수기 별도 문의 · 실제 요금은 예약 시점에 달라질 수 있어요</p>
+        </div>
+
+        <div class="featured-side">
+          <div class="mini-head">
+            <h3 data-i18n="bmFacilitiesTitle">시설 · 이용 안내</h3>
+          </div>
+          <ul class="facility-list">
+            <li data-i18n="bmFac1"><b>사계절 실내 대형 난로 숯불 바베큐장</b> — 4인 30,000원 · 17:00~23:00</li>
+            <li data-i18n="bmFac2"><b>무료 불멍</b> — 18:00~22:00</li>
+            <li data-i18n="bmFac3"><b>하절기 공용 수영장</b> — 5/30~10/31</li>
+            <li data-i18n="bmFac4"><b>입실 15:00 · 퇴실 11:00</b></li>
+          </ul>
+          <div class="featured-actions">
+            <a class="btn btn-navy" id="bmDirect" href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener noreferrer" data-i18n="bmBtnDirect">바로숙박 0%에서 직거래 보기 ↗</a>
+            <a class="btn btn-outline-gold" id="bmBlog" href="https://machomarine-pohang.blogspot.com/" target="_blank" rel="noopener noreferrer" data-i18n="bmBtnBlog">공식 블로그 ↗</a>
+          </div>
+          <p class="featured-disclaimer" data-i18n="bmDisclaimer">요금·운영 안내는 참고용이며, 방문·예약 전 공식 안내를 다시 확인하시길 권장합니다.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═════════ 탭 내비게이션 ═════════ -->
+  <div class="wrap tab-nav-wrap">
+    <nav class="tab-nav" role="tablist" aria-label="K-Stay Travel sections">
+      <button class="tab-btn" id="tab-guide" type="button" role="tab" aria-selected="true" aria-controls="panel-guide" data-tab="guide">
+        <span class="tab-ico" aria-hidden="true">🗺️</span><span data-i18n="tabGuide">권역별 명소</span>
+      </button>
+      <button class="tab-btn" id="tab-stay" type="button" role="tab" aria-selected="false" aria-controls="panel-stay" data-tab="stay">
+        <span class="tab-ico" aria-hidden="true">🧳</span><span data-i18n="tabStay">숙박 &amp; 체크리스트</span>
+      </button>
+      <button class="tab-btn" id="tab-transport" type="button" role="tab" aria-selected="false" aria-controls="panel-transport" data-tab="transport">
+        <span class="tab-ico" aria-hidden="true">🚆</span><span data-i18n="tabTransport">교통 Survival</span>
+      </button>
+      <button class="tab-btn" id="tab-planner" type="button" role="tab" aria-selected="false" aria-controls="panel-planner" data-tab="planner">
+        <span class="tab-ico" aria-hidden="true">📝</span><span data-i18n="tabPlanner">내 여행 플래너</span>
+        <span class="tab-count" id="planBadge" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ═════════ TAB 1: 권역별 명소 ═════════ -->
+  <section class="panel wrap" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide">
+    <div class="panel-head">
+      <span class="eyebrow" data-i18n="p1eyebrow">01 · K-Tourism by Region</span>
+      <h2 data-i18n="p1title">전국 K-관광 권역별 명소 &amp; 추천 코스</h2>
+      <p data-i18n="p1lead">서울·부산·경주·포항·제주·강원·전주 7개 권역의 대표 명소와 1일·1박 2일 코스를 모았습니다. 마음에 드는 명소나 코스를 눌러 내 여행 코스에 담아 보세요. 운영 시간·입장료는 방문 전 공식 안내를 확인하세요.</p>
+    </div>
+    <div class="toolbar">
+      <label class="searchbox">
+        <span aria-hidden="true">🔍</span>
+        <input id="spotSearch" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="명소·지역 검색 (예: 경복궁, 해변, 바베큐)" aria-label="명소·지역 검색">
+      </label>
+      <div class="region-chips" id="regionChips" role="group" aria-label="권역 필터"></div>
+      <div class="result-meta" id="regionMeta" aria-live="polite"></div>
+    </div>
+    <div id="regionResults"></div>
+    <div class="empty-card" id="searchEmpty" hidden>
+      <span class="big" aria-hidden="true">🔎</span>
+      <b data-i18n="p1EmptyTitle">검색 결과가 없어요</b>
+      <span data-i18n="p1EmptyBody">다른 검색어를 입력하거나 권역 필터를 ‘전체’로 바꿔 보세요.</span>
+    </div>
+  </section>
+
+  <!-- ═════════ TAB 2: 숙박 유형 & 체크리스트 ═════════ -->
+  <section class="panel wrap" id="panel-stay" role="tabpanel" aria-labelledby="tab-stay" hidden>
+    <div class="panel-head">
+      <span class="eyebrow" data-i18n="p2eyebrow">02 · Stays &amp; Booking</span>
+      <h2 data-i18n="p2title">숙박 유형 &amp; 예약 체크리스트</h2>
+      <p data-i18n="p2lead">한옥·펜션·호텔·게스트하우스·리조트·풀빌라의 특징을 비교하고, 예약 전에 확인할 항목을 체크해 보세요. 체크 상태는 이 기기에 저장됩니다.</p>
+    </div>
+    <h3 class="sub-label" data-i18n="p2LodgeTitle">숙박 유형 6가지 한눈에 비교</h3>
+    <div class="lodge-grid" id="lodgeGrid"></div>
+    <div class="stay-cols">
+      <div class="check-card">
+        <div class="check-head">
+          <h3 data-i18n="p2CheckTitle">외국인 숙박 체크리스트</h3>
+          <span class="progress-text" id="checkProgressText" aria-live="polite">0 / 10 완료</span>
+        </div>
+        <p class="check-lead" data-i18n="p2CheckLead">예약 전과 체크인 전에 하나씩 확인해 보세요. 항목을 누르면 체크돼요.</p>
+        <div class="progress" aria-hidden="true"><span id="checkProgressBar"></span></div>
+        <div class="check-list" id="checkList"></div>
+      </div>
+      <aside class="direct-card" aria-labelledby="directTitle">
+        <span class="direct-kicker" data-i18n="p2DirectKicker">수수료 0% 직거래 숙박</span>
+        <h3 id="directTitle" data-i18n="p2DirectTitle">바로숙박 0%에서 숙소와 직거래로 찾아보세요</h3>
+        <p data-i18n="p2DirectBody">숙소와 여행자가 중개 수수료 없이 직접 연결되는 직거래 숙박 안내예요. 상단 고정 배너의 경주 보문채펜션도 이곳에서 확인할 수 있어요.</p>
+        <ul class="direct-points">
+          <li data-i18n="p2DirectPoint1">수수료 0% 구조의 직거래 숙박 안내</li>
+          <li data-i18n="p2DirectPoint2">경주 보문채펜션 객실·요금 확인</li>
+          <li data-i18n="p2DirectPoint3">예약 전 공식 안내 재확인 권장</li>
+        </ul>
+        <a class="btn btn-gold" id="directBtn" href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener noreferrer" data-i18n="p2DirectBtn">바로숙박 0% 바로가기 ↗</a>
+        <p class="direct-note" data-i18n="p2DirectNote">요금과 운영 정보는 참고용이며, 실제 예약 조건은 바로숙박 0% 공식 페이지에서 확인하세요.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═════════ TAB 3: 교통·이동 Survival Guide ═════════ -->
+  <section class="panel wrap" id="panel-transport" role="tabpanel" aria-labelledby="tab-transport" hidden>
+    <div class="panel-head">
+      <span class="eyebrow" data-i18n="p3eyebrow">03 · Transport Survival Guide</span>
+      <h2 data-i18n="p3title">교통·이동 Survival Guide</h2>
+      <p data-i18n="p3lead">KTX·SRT, 공항버스, 지하철, 택시, 렌터카와 기차역에서 관광지로 이동하는 팁을 정리했습니다. 요금과 운행 시간은 변동될 수 있으니 출발 전 공식 안내를 확인하세요.</p>
+    </div>
+    <div class="transport-grid" id="transportGrid"></div>
+    <div class="transport-card wide">
+      <div class="t-head">
+        <span class="t-emoji" aria-hidden="true">🚉</span>
+        <h4 data-i18n="p3StationTitle">전국 기차역 ↔ 관광지 이동 팁</h4>
+      </div>
+      <div class="station-list" id="stationList"></div>
+      <p class="transport-note" data-i18n="p3StationNote">운행 노선·소요 시간·요금은 교통 상황과 계절에 따라 달라질 수 있어요. 출발 전 공식 교통 안내를 확인하세요.</p>
+    </div>
+
+    <div class="phrase-block" id="phraseBlock">
+      <div class="phrase-head">
+        <span class="eyebrow" data-i18n="p3eyebrow">03 · Transport Survival Guide</span>
+        <h3 data-i18n="p3PhraseTitle">큰 글씨 소통 카드 10</h3>
+        <p data-i18n="p3PhraseLead">기사님·프런트에 화면을 크게 보여 주세요. ‘발음 듣기’로 한국어 문장을 들을 수 있고, ‘크게 보기’를 누르면 더 큰 글씨로 보여 드려요.</p>
+      </div>
+      <div class="phrase-grid" id="phraseGrid"></div>
+      <div class="phrase-help"><span aria-hidden="true">☎️</span><span data-i18n="p3Help"><b>긴급</b> 화재·구급 119 · 경찰 112 &nbsp;|&nbsp; <b>여행 도움</b> 1330 관광통역안내(24시간)</span></div>
+    </div>
+  </section>
+
+  <!-- ═════════ TAB 4: 내 여행 플래너 ═════════ -->
+  <section class="panel wrap" id="panel-planner" role="tabpanel" aria-labelledby="tab-planner" hidden>
+    <div class="panel-head">
+      <span class="eyebrow" data-i18n="p4eyebrow">04 · My Trip Planner</span>
+      <h2 data-i18n="p4title">내 여행 플래너 &amp; 저장 코스</h2>
+      <p data-i18n="p4lead">1번 탭에서 담은 명소와 추천 코스를 순서대로 확인하고, 메모를 남기거나 텍스트로 복사해 다른 곳에 붙여 넣을 수 있어요. 저장 내용은 이 기기 브라우저(localStorage)에만 보관됩니다.</p>
+    </div>
+    <div class="planner-top">
+      <span class="planner-count" id="planCount" aria-live="polite">담은 항목 0개</span>
+      <div class="planner-actions">
+        <button class="btn btn-sm btn-teal" id="planCopy" type="button" data-i18n="planCopy">📋 텍스트 복사</button>
+        <button class="btn btn-sm btn-outline" id="planClear" type="button" data-i18n="planClear">전체 비우기</button>
+      </div>
+    </div>
+    <div class="plan-list" id="planList"></div>
+    <div class="empty-card" id="planEmpty">
+      <span class="big" aria-hidden="true">🧳</span>
+      <b data-i18n="planEmptyTitle">아직 담은 명소가 없어요</b>
+      <span data-i18n="planEmptyBody">‘권역별 명소’ 탭에서 마음에 드는 명소나 추천 코스의 ‘＋ 내 여행 코스에 담기’ 버튼을 눌러 보세요.</span>
+    </div>
+    <div class="copy-fallback" id="copyFallback" hidden>
+      <span id="copyFallbackMsg" data-i18n="planCopyFail">복사가 막혔어요. 아래 텍스트를 길게 눌러 복사해 주세요.</span>
+      <textarea id="copyFallbackText" readonly rows="7" aria-label="복사용 여행 코스 텍스트"></textarea>
+    </div>
+    <textarea id="copyArea" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+    <p class="plan-tip" data-i18n="planTip">담은 항목과 메모는 이 기기 브라우저(localStorage)에만 저장돼요. 새로고침해도 그대로 남아 있어요.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <img src="icons/icon-192.png" alt="" width="30" height="30">
+      <b>K-Stay Travel</b>
+    </div>
+    <p class="footer-text" data-i18n="footerText"><b>K-Stay Travel</b> — K-관광·숙소·여행 가이드. 이 웹앱은 일반 정보 제공용이며 예약 대행·결제를 하지 않습니다. 여행·숙박 요금과 운영 안내는 참고용이므로 방문·예약 전 공식 안내를 다시 확인하시길 권장합니다.</p>
+    <div class="footer-links">
+      <a href="../" data-i18n="footerHub">다모아0원 허브로</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═════════ 앱 설치 안내 모달 ═════════ -->
+<div class="modal-backdrop" id="installModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-head">
+      <h3 id="installTitle" data-i18n="installTitle">앱처럼 설치해서 쓰기</h3>
+      <button class="modal-close" id="installCloseBtn" type="button" data-i18n-aria="installClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-lead" data-i18n="installLead">홈 화면에 추가하면 주소창 없이 앱처럼 열리고, 한 번 열면 오프라인에서도 기본 화면이 열려요.</p>
+    <button class="btn btn-gold install-now" id="installNowBtn" type="button" data-i18n="installNow" hidden>지금 설치하기</button>
+    <div class="install-steps">
+      <div class="install-step">
+        <span class="os-ico" aria-hidden="true">🤖</span>
+        <div><b data-i18n="installAndroidTitle">Android (Chrome)</b><span data-i18n="installAndroidBody">오른쪽 위 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르세요.</span></div>
+      </div>
+      <div class="install-step">
+        <span class="os-ico" aria-hidden="true">🍎</span>
+        <div><b data-i18n="installIosTitle">iPhone · iPad (Safari)</b><span data-i18n="installIosBody">아래 공유 버튼(□↑) → ‘홈 화면에 추가’ → ‘추가’를 누르세요.</span></div>
+      </div>
+      <div class="install-step">
+        <span class="os-ico" aria-hidden="true">💻</span>
+        <div><b data-i18n="installPcTitle">PC (Chrome · Edge)</b><span data-i18n="installPcBody">주소창 오른쪽의 설치 아이콘을 누르거나, 브라우저 메뉴 → ‘앱 설치’를 선택하세요.</span></div>
+      </div>
+    </div>
+    <p class="modal-note" data-i18n="installNote">이미 설치했다면 이 안내는 필요 없어요. 설치 버튼은 브라우저가 설치를 제공할 때 바로 동작해요.</p>
+  </div>
+</div>
+
+<!-- ═════════ 큰 글씨 회화 모달 ═════════ -->
+<div class="modal-backdrop" id="bigModal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="bigKo">
+    <div class="modal-head">
+      <h3 id="bigTitle" data-i18n="p3PhraseTitle">큰 글씨 소통 카드 10</h3>
+      <button class="modal-close" id="bigCloseBtn" type="button" data-i18n-aria="bigClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="big-phrase-ko" id="bigKo">여기서 세워 주세요.</p>
+    <p class="big-phrase-en" id="bigEn">Please stop here.</p>
+    <p class="big-phrase-rom" id="bigRom">yeo-gi-seo se-wo ju-se-yo</p>
+    <p class="big-phrase-usage" id="bigUsage"></p>
+    <div class="big-actions">
+      <button class="btn btn-teal" id="bigSpeakBtn" type="button">🔊 발음 듣기</button>
+      <button class="btn btn-outline" id="bigCloseBtn2" type="button" data-i18n="bigClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* K-Stay Travel — region content part 1: Seoul · Busan · Gyeongju · Pohang */
+var REGIONS = [
+  {
+    id: 'seoul', emoji: '🏙️',
+    name: { ko: '서울', en: 'Seoul' },
+    tag: { ko: '고궁과 골목, 한강의 야경', en: 'Palaces, alleys & Han River nights' },
+    spots: [
+      { id: 'seoul-gyeongbokgung', emoji: '🏯', name: { ko: '경복궁', en: 'Gyeongbokgung Palace' }, cat: { ko: '고궁', en: 'Palace' },
+        desc: { ko: '조선 왕조의 법궁. 근정전과 경회루, 수문장 교대식이 대표 볼거리예요.', en: 'The main royal palace of the Joseon dynasty, known for Geunjeongjeon Hall, Gyeonghoeru Pavilion and the royal guard changing ceremony.' },
+        tip: { ko: '휴궁일과 관람 시간은 공식 안내를 확인하세요. 한복을 입으면 무료 입장 혜택이 있어요.', en: 'Check official hours and closing days. Wearing hanbok qualifies for free admission.' } },
+      { id: 'seoul-bukchon', emoji: '🏘️', name: { ko: '북촌한옥마을', en: 'Bukchon Hanok Village' }, cat: { ko: '전통마을', en: 'Traditional village' },
+        desc: { ko: '기와집 골목이 이어지는 주거 지역. 이른 아침 조용히 걷기 좋아요.', en: 'A residential neighborhood of tiled-roof alleys, best explored quietly in the early morning.' },
+        tip: { ko: '주민이 사는 곳이에요. 큰 소리와 사생활 침해는 삼가 주세요.', en: 'People live here — please keep voices low and respect residents’ privacy.' } },
+      { id: 'seoul-insadong', emoji: '🎨', name: { ko: '인사동 & 쌈지길', en: 'Insadong & Ssamziegil' }, cat: { ko: '문화·공예', en: 'Arts & crafts' },
+        desc: { ko: '전통 공예품, 찻집, 갤러리가 모인 거리. 기념품 고르기 좋아요.', en: 'A street of traditional crafts, tea houses and galleries — great for souvenirs.' },
+        tip: { ko: '쌈지길은 골목 안쪽으로 들어가면 나와요. 평일 오전이 한산해요.', en: 'Ssamziegil sits inside the alley; weekday mornings are quieter.' } },
+      { id: 'seoul-namsan', emoji: '🗼', name: { ko: '남산N서울타워', en: 'N Seoul Tower' }, cat: { ko: '전망', en: 'Viewpoint' },
+        desc: { ko: '서울 야경을 360도로 내려다보는 대표 전망대. 남산 케이블카로 오르기 좋아요.', en: 'An iconic tower with panoramic night views of Seoul, easily reached by the Namsan cable car.' },
+        tip: { ko: '해 질 무렵에 올라가면 낮과 야경을 함께 볼 수 있어요.', en: 'Go just before sunset to catch both daylight and the night skyline.' } },
+      { id: 'seoul-myeongdong', emoji: '🛍️', name: { ko: '명동 & 남대문시장', en: 'Myeongdong & Namdaemun Market' }, cat: { ko: '쇼핑·먹거리', en: 'Shopping & food' },
+        desc: { ko: '화장품 매장과 길거리 음식, 남대문시장 먹자골목이 이어지는 번화가.', en: 'A bustling shopping district with cosmetics stores, street food and the Namdaemun Market food alley.' },
+        tip: { ko: '길거리 음식은 현금을 준비하면 편해요.', en: 'Cash is handy for street food stalls.' } },
+      { id: 'seoul-hangang', emoji: '🌅', name: { ko: '한강공원(여의도)', en: 'Hangang Park (Yeouido)' }, cat: { ko: '자연·휴식', en: 'Park & river' },
+        desc: { ko: '강바람과 한강 유람선, 계절마다 열리는 야시장이 즐거운 도심 공원.', en: 'A riverside park for breezy walks, river cruises and seasonal night markets.' },
+        tip: { ko: '자전거·돗자리 대여는 공식 안내를 확인하세요. 저녁 노을이 아름다워요.', en: 'Check rental info for bikes and mats on site; the sunset is lovely.' } },
+      { id: 'seoul-ddp', emoji: '🏛️', name: { ko: '동대문디자인플라자(DDP)', en: 'Dongdaemun Design Plaza (DDP)' }, cat: { ko: '디자인', en: 'Design' },
+        desc: { ko: '곡선 외벽이 인상적인 디자인 복합 공간. 야간 조명과 전시가 볼거리예요.', en: 'A curving landmark for design and exhibitions, striking when lit at night.' },
+        tip: { ko: '전시 일정과 휴관일은 공식 안내를 확인하세요.', en: 'Check exhibition schedules and closing days on the official guide.' } },
+      { id: 'seoul-seongsu', emoji: '☕', name: { ko: '성수동 카페거리', en: 'Seongsu-dong Cafe Street' }, cat: { ko: '트렌드', en: 'Trendy district' },
+        desc: { ko: '옛 공장을 고친 카페와 편집숍이 모인 감각적인 거리.', en: 'A trendy quarter of converted factories, cafes and concept stores.' },
+        tip: { ko: '인기 카페는 주말 대기가 길어요. 평일 방문을 추천해요.', en: 'Popular cafes have long weekend queues — weekdays are calmer.' } }
+    ],
+    courses: [
+      { id: 'seoul-1day', type: '1day',
+        title: { ko: '고궁·골목·야경 1일 코스', en: 'Palaces, Alleys & Night Views in One Day' },
+        summary: { ko: '서울의 대표 명소를 도보와 지하철로 잇는 알찬 하루', en: 'A full day linking Seoul’s highlights on foot and by subway' },
+        stops: [
+          { day: 1, ko: '경복궁', en: 'Gyeongbokgung Palace' },
+          { day: 1, ko: '북촌한옥마을', en: 'Bukchon Hanok Village' },
+          { day: 1, ko: '인사동 & 쌈지길', en: 'Insadong & Ssamziegil' },
+          { day: 1, ko: '남산N서울타워', en: 'N Seoul Tower' }
+        ] },
+      { id: 'seoul-2d', type: '2d1n',
+        title: { ko: '고궁에서 한강까지 1박 2일', en: 'From Palaces to the Han River in Two Days' },
+        summary: { ko: '첫날은 고궁·시장, 둘째 날은 한강·디자인·카페 거리', en: 'Day 1 palaces and markets, Day 2 river, design and cafes' },
+        stops: [
+          { day: 1, ko: '경복궁', en: 'Gyeongbokgung Palace' },
+          { day: 1, ko: '북촌한옥마을', en: 'Bukchon Hanok Village' },
+          { day: 1, ko: '인사동 & 쌈지길', en: 'Insadong & Ssamziegil' },
+          { day: 1, ko: '명동 & 남대문시장', en: 'Myeongdong & Namdaemun Market' },
+          { day: 2, ko: '한강공원(여의도)', en: 'Hangang Park (Yeouido)' },
+          { day: 2, ko: '동대문디자인플라자(DDP)', en: 'Dongdaemun Design Plaza (DDP)' },
+          { day: 2, ko: '성수동 카페거리', en: 'Seongsu-dong Cafe Street' }
+        ] }
+    ]
+  },
+  {
+    id: 'busan', emoji: '🌊',
+    name: { ko: '부산', en: 'Busan' },
+    tag: { ko: '바다와 시장, 골목의 활기', en: 'Beaches, markets & lively alleys' },
+    spots: [
+      { id: 'busan-haeundae', emoji: '🏖️', name: { ko: '해운대해수욕장', en: 'Haeundae Beach' }, cat: { ko: '해변', en: 'Beach' },
+        desc: { ko: '부산을 대표하는 도심 해수욕장. 모래사장과 호텔 거리가 이어져요.', en: 'Busan’s signature city beach, backed by a lively strip of hotels and cafes.' },
+        tip: { ko: '여름 성수기에는 해수욕장 이용 시간과 안전 안내를 확인하세요.', en: 'In peak summer, check beach hours and safety notices.' } },
+      { id: 'busan-gwangalli', emoji: '🌉', name: { ko: '광안리해변 & 광안대교', en: 'Gwangalli Beach & Gwangandaegyo Bridge' }, cat: { ko: '해변·야경', en: 'Beach & night view' },
+        desc: { ko: '광안대교 야경을 바라보는 해변. 밤마다 불빛이 아름다워요.', en: 'A beach with a front-row view of the illuminated Gwangandaegyo Bridge at night.' },
+        tip: { ko: '불꽃축제 등 행사가 있는 날은 교통이 혼잡해요.', en: 'Traffic is heavy on event and fireworks nights.' } },
+      { id: 'busan-gamcheon', emoji: '🎨', name: { ko: '감천문화마을', en: 'Gamcheon Culture Village' }, cat: { ko: '마을', en: 'Culture village' },
+        desc: { ko: '알록달록한 계단식 집들과 벽화가 어우러진 언덕 마을.', en: 'A hillside village of colorful terraced houses and murals.' },
+        tip: { ko: '주민이 사는 곳이에요. 조용히 관람하고 쓰레기는 되가져가요.', en: 'Residents live here — visit quietly and take your trash with you.' } },
+      { id: 'busan-jagalchi', emoji: '🐟', name: { ko: '자갈치시장', en: 'Jagalchi Market' }, cat: { ko: '시장', en: 'Market' },
+        desc: { ko: '국내 대표 수산시장. 싱싱한 해산물과 먹자골목이 함께 있어요.', en: 'Korea’s best-known seafood market, with stalls and a lively eating alley.' },
+        tip: { ko: '시세에 따라 가격이 달라요. 주문 전에 가격을 확인하세요.', en: 'Prices vary by market rate — check before ordering.' } },
+      { id: 'busan-gukje', emoji: '🥟', name: { ko: '국제시장', en: 'Gukje Market' }, cat: { ko: '시장·먹거리', en: 'Market & food' },
+        desc: { ko: '옛 정취가 남은 재래시장. 길거리 음식과 옷·잡화 상점이 많아요.', en: 'A classic traditional market with street food, clothing and household stalls.' },
+        tip: { ko: 'BIFF 광장과 이어져 함께 둘러보기 좋아요.', en: 'It connects to BIFF Square, easy to combine in one walk.' } },
+      { id: 'busan-taejongdae', emoji: '🌊', name: { ko: '태종대', en: 'Taejongdae' }, cat: { ko: '자연·전망', en: 'Nature & view' },
+        desc: { ko: '기암절벽과 푸른 바다가 만나는 영도 끝자락 명소.', en: 'Dramatic cliffs and open sea at the tip of Yeongdo Island.' },
+        tip: { ko: '순환 도로 열차(다누비) 이용 여부를 현장에서 확인하세요.', en: 'Check on-site for the park tour train (Danubi).' } },
+      { id: 'busan-songdo', emoji: '🚡', name: { ko: '송도해수욕장 & 해상케이블카', en: 'Songdo Beach & Cable Car' }, cat: { ko: '해변·체험', en: 'Beach & ride' },
+        desc: { ko: '도심에서 가까운 해변과 바다 위를 지나는 해상케이블카.', en: 'A city beach paired with a cable car gliding over the water.' },
+        tip: { ko: '케이블카 운영 시간과 운임은 공식 안내를 확인하세요.', en: 'Check cable car hours and fares on the official guide.' } },
+      { id: 'busan-huinnyeoul', emoji: '🏘️', name: { ko: '흰여울문화마을', en: 'Huinnyeoul Culture Village' }, cat: { ko: '마을·바다', en: 'Village & sea' },
+        desc: { ko: '절벽 아래 바다를 따라 이어진 흰 벽 골목 마을.', en: 'White-walled alleys along the cliffs above the sea.' },
+        tip: { ko: '가파른 계단이 많아 편한 신발을 추천해요.', en: 'Steep stairs abound — comfortable shoes are a good idea.' } },
+      { id: 'busan-dongbaek', emoji: '🏝️', name: { ko: '동백섬', en: 'Dongbaekseom Island' }, cat: { ko: '산책', en: 'Coastal walk' },
+        desc: { ko: '해운대 앞바다를 도는 산책로와 동백나무 숲.', en: 'A camellia-lined coastal loop with views back over Haeundae Beach.' },
+        tip: { ko: '누리마루 APEC하우스 전망대가 사진 명소예요.', en: 'The Nurimaru APEC House terrace is a great photo spot.' } },
+      { id: 'busan-beomeosa', emoji: '🛕', name: { ko: '범어사', en: 'Beomeosa Temple' }, cat: { ko: '사찰', en: 'Temple' },
+        desc: { ko: '금정산 자락의 고찰. 고즈넉한 전각과 산책로가 이어져요.', en: 'A historic mountain temple on Geumjeongsan with quiet halls and trails.' },
+        tip: { ko: '사찰 예불 시간에는 조용히 관람해 주세요.', en: 'Please keep quiet during temple prayer times.' } }
+    ],
+    courses: [
+      { id: 'busan-1day', type: '1day',
+        title: { ko: '바다·시장·야경 1일 코스', en: 'Beach, Markets & Night View in One Day' },
+        summary: { ko: '해운대에서 시작해 시장을 거쳐 광안리 야경으로 마무리', en: 'Start at Haeundae, pass through the markets and finish with Gwangalli’s night view' },
+        stops: [
+          { day: 1, ko: '해운대해수욕장', en: 'Haeundae Beach' },
+          { day: 1, ko: '동백섬', en: 'Dongbaekseom Island' },
+          { day: 1, ko: '자갈치시장', en: 'Jagalchi Market' },
+          { day: 1, ko: '국제시장', en: 'Gukje Market' },
+          { day: 1, ko: '광안리해변 & 광안대교', en: 'Gwangalli Beach & Gwangandaegyo Bridge' }
+        ] },
+      { id: 'busan-2d', type: '2d1n',
+        title: { ko: '부산 바다와 골목 1박 2일', en: 'Busan’s Sea & Alleys in Two Days' },
+        summary: { ko: '첫날 해운대·광안리, 둘째 날 감천·송도·흰여울·태종대', en: 'Day 1 Haeundae and Gwangalli; Day 2 Gamcheon, Songdo, Huinnyeoul and Taejongdae' },
+        stops: [
+          { day: 1, ko: '해운대해수욕장', en: 'Haeundae Beach' },
+          { day: 1, ko: '동백섬', en: 'Dongbaekseom Island' },
+          { day: 1, ko: '광안리해변 & 광안대교', en: 'Gwangalli Beach & Gwangandaegyo Bridge' },
+          { day: 2, ko: '감천문화마을', en: 'Gamcheon Culture Village' },
+          { day: 2, ko: '송도해수욕장 & 해상케이블카', en: 'Songdo Beach & Cable Car' },
+          { day: 2, ko: '흰여울문화마을', en: 'Huinnyeoul Culture Village' },
+          { day: 2, ko: '태종대', en: 'Taejongdae' }
+        ] }
+    ]
+  },
+  {
+    id: 'gyeongju', emoji: '🏛️',
+    name: { ko: '경주', en: 'Gyeongju' },
+    tag: { ko: '신라 천년의 유적과 보문호', en: 'Silla heritage & Bomun Lake' },
+    spots: [
+      { id: 'gyeongju-bulguksa', emoji: '🛕', name: { ko: '불국사', en: 'Bulguksa Temple' }, cat: { ko: '사찰·세계유산', en: 'Temple & UNESCO' },
+        desc: { ko: '신라 불교 예술의 정수. 다보탑과 석가탑, 청운교·백운교가 유명해요.', en: 'A masterpiece of Silla Buddhist art, famed for Dabotap and Seokgatap pagodas and the Cheongungyo and Baegungyo bridges.' },
+        tip: { ko: '석굴암과 묶인 입장권이 있어요. 운영 시간은 공식 안내를 확인하세요.', en: 'Combined tickets with Seokguram are available; check official hours.' } },
+      { id: 'gyeongju-seokguram', emoji: '🗿', name: { ko: '석굴암', en: 'Seokguram Grotto' }, cat: { ko: '세계유산', en: 'UNESCO' },
+        desc: { ko: '토함산 중턱의 신라 석조 불상. 동해 일출을 향해 앉아 있어요.', en: 'A serene Silla stone Buddha carved in a grotto on Tohamsan.' },
+        tip: { ko: '불국사에서 차로 15분 남짓. 내부 촬영은 금지예요.', en: 'About a 15-minute drive from Bulguksa; photography inside is not allowed.' } },
+      { id: 'gyeongju-cheomseongdae', emoji: '🔭', name: { ko: '첨성대', en: 'Cheomseongdae Observatory' }, cat: { ko: '유적', en: 'Historic site' },
+        desc: { ko: '신라 시대의 천문 관측 시설로 알려진 동양 최고(最古)의 석조 관측대.', en: 'The oldest surviving astronomical observatory in East Asia, built in the Silla period.' },
+        tip: { ko: '해질 무렵 조명이 켜지면 더 아름다워요.', en: 'It looks its best when lit around dusk.' } },
+      { id: 'gyeongju-daereungwon', emoji: '🌿', name: { ko: '대릉원(천마총)', en: 'Daereungwon & Cheonmachong' }, cat: { ko: '유적', en: 'Royal tombs' },
+        desc: { ko: '신라 왕릉이 모인 고분 공원. 천마총 내부를 직접 둘러볼 수 있어요.', en: 'A park of Silla royal tombs; you can step inside Cheonmachong.' },
+        tip: { ko: '첨성대와 도보로 이어져 함께 보기 좋아요.', en: 'A short walk from Cheomseongdae — easy to combine.' } },
+      { id: 'gyeongju-donggung', emoji: '🌙', name: { ko: '동궁과 월지', en: 'Donggung Palace & Wolji Pond' }, cat: { ko: '야경·유적', en: 'Night view & site' },
+        desc: { ko: '신라 태자의 궁과 연못. 밤에 비치는 건물 그림자가 일품이에요.', en: 'A Silla crown prince’s palace and pond, famous for its mirror-like night reflections.' },
+        tip: { ko: '저녁 관람 시간이 따로 있으니 공식 안내를 확인하세요.', en: 'Evening hours are separate — check the official guide.' } },
+      { id: 'gyeongju-hwangridan', emoji: '🍽️', name: { ko: '황리단길', en: 'Hwangnidan-gil' }, cat: { ko: '먹거리·거리', en: 'Food street' },
+        desc: { ko: '한옥을 고친 식당·카페·소품숍이 이어지는 경주 대표 거리.', en: 'Gyeongju’s lively street of hanok cafes, eateries and boutiques.' },
+        tip: { ko: '주말 저녁에는 줄이 길어요. 예약 가능 여부를 확인해 보세요.', en: 'Weekend evenings get busy — check whether reservations are possible.' } },
+      { id: 'gyeongju-museum', emoji: '🏛️', name: { ko: '국립경주박물관', en: 'Gyeongju National Museum' }, cat: { ko: '박물관', en: 'Museum' },
+        desc: { ko: '성덕대왕신종, 천마도 등 신라 유물을 한자리에 볼 수 있어요.', en: 'Home to Silla treasures such as the Divine Bell of King Seongdeok and the Cheonmado painting.' },
+        tip: { ko: '무료 관람이에요. 월요일 휴관 여부는 공식 안내를 확인하세요.', en: 'Admission is free; check official notice for Monday closures.' } },
+      { id: 'gyeongju-woljeonggyo', emoji: '🌉', name: { ko: '월정교', en: 'Woljeonggyo Bridge' }, cat: { ko: '야경·유적', en: 'Night view' },
+        desc: { ko: '신라 왕궁터 남쪽에 복원한 목조 다리. 야간 조명이 아름다워요.', en: 'A reconstructed wooden bridge by the old palace site, lovely when illuminated at night.' },
+        tip: { ko: '동궁과 월지와 이어지는 야간 산책 코스예요.', en: 'Pairs well with Wolji Pond for an evening walk.' } },
+      { id: 'gyeongju-bomunho', emoji: '🛶', name: { ko: '보문호', en: 'Bomun Lake' }, cat: { ko: '호수·휴식', en: 'Lake & leisure' },
+        desc: { ko: '보문관광단지 중심의 호수. 산책로와 봄 벚꽃길이 유명해요.', en: 'The lake at the heart of Bomun Tourist Complex, known for walking paths and spring cherry blossoms.' },
+        tip: { ko: '자전거 대여와 주변 식당 영업 정보는 현장에서 확인하세요.', en: 'Check bike rentals and nearby restaurants on site.' } },
+      { id: 'gyeongju-yangdong', emoji: '🏡', name: { ko: '양동마을', en: 'Yangdong Village' }, cat: { ko: '전통마을·세계유산', en: 'Village & UNESCO' },
+        desc: { ko: '조선 시대 씨족 마을의 모습을 간직한 유네스코 세계유산.', en: 'A UNESCO-listed Joseon-era clan village with traditional houses and paths.' },
+        tip: { ko: '경주 시내에서 차로 40분 남짓. 편한 신발을 준비하세요.', en: 'About a 40-minute drive from central Gyeongju; wear comfortable shoes.' } }
+    ],
+    courses: [
+      { id: 'gyeongju-1day', type: '1day',
+        title: { ko: '신라 천년 핵심 1일 코스', en: 'Silla’s Millennium in One Day' },
+        summary: { ko: '불국사·석굴암에서 시작해 박물관과 야경까지', en: 'From Bulguksa and Seokguram to the museum and night views' },
+        stops: [
+          { day: 1, ko: '불국사', en: 'Bulguksa Temple' },
+          { day: 1, ko: '석굴암', en: 'Seokguram Grotto' },
+          { day: 1, ko: '국립경주박물관', en: 'Gyeongju National Museum' },
+          { day: 1, ko: '첨성대', en: 'Cheomseongdae Observatory' },
+          { day: 1, ko: '대릉원(천마총)', en: 'Daereungwon & Cheonmachong' },
+          { day: 1, ko: '동궁과 월지', en: 'Donggung Palace & Wolji Pond' }
+        ] },
+      { id: 'gyeongju-2d', type: '2d1n',
+        title: { ko: '신라 유적과 보문호 1박 2일', en: 'Silla Heritage & Bomun Lake in Two Days' },
+        summary: { ko: '첫날 불국사·석굴암·보문호, 둘째 날 시내 핵심 유적과 황리단길', en: 'Day 1 Bulguksa, Seokguram and Bomun Lake; Day 2 downtown treasures and Hwangnidan-gil' },
+        stops: [
+          { day: 1, ko: '불국사', en: 'Bulguksa Temple' },
+          { day: 1, ko: '석굴암', en: 'Seokguram Grotto' },
+          { day: 1, ko: '보문호', en: 'Bomun Lake' },
+          { day: 2, ko: '대릉원(천마총)', en: 'Daereungwon & Cheonmachong' },
+          { day: 2, ko: '첨성대', en: 'Cheomseongdae Observatory' },
+          { day: 2, ko: '국립경주박물관', en: 'Gyeongju National Museum' },
+          { day: 2, ko: '황리단길', en: 'Hwangnidan-gil' },
+          { day: 2, ko: '동궁과 월지', en: 'Donggung Palace & Wolji Pond' },
+          { day: 2, ko: '월정교', en: 'Woljeonggyo Bridge' }
+        ] }
+    ]
+  },
+  {
+    id: 'pohang', emoji: '🌅',
+    name: { ko: '포항', en: 'Pohang' },
+    tag: { ko: '영일만 바다와 동해안 일출', en: 'Yeongil Bay & East Sea sunrises' },
+    spots: [
+      { id: 'pohang-spacewalk', emoji: '🎢', name: { ko: '스페이스워크(환호공원)', en: 'Space Walk (Hwanho Park)' }, cat: { ko: '체험·전망', en: 'Walk & view' },
+        desc: { ko: '환호공원에 세워진 구불구불한 계단 조형물. 영일만 바다 전망이 시원해요.', en: 'A winding staircase sculpture in Hwanho Park with wide views over Yeongil Bay.' },
+        tip: { ko: '바람이 강한 날은 체감이 크니 여유 있게 올라가세요.', en: 'It gets windy at the top — take your time.' } },
+      { id: 'pohang-yeongildae', emoji: '🌊', name: { ko: '영일대해수욕장 & 해상스카이워크', en: 'Yeongildae Beach & Skywalk' }, cat: { ko: '해변·전망', en: 'Beach & skywalk' },
+        desc: { ko: '영일만을 바라보는 포항 대표 해변과 바다 위 스카이워크.', en: 'Pohang’s main beach with a glass-floored skywalk over the sea.' },
+        tip: { ko: '일몰 시간에 맞추면 영일대와 함께 노을을 볼 수 있어요.', en: 'Time it for sunset to catch the glow over Yeongildae.' } },
+      { id: 'pohang-homigot', emoji: '🌅', name: { ko: '호미곶', en: 'Homigot' }, cat: { ko: '해변·일출', en: 'Sunrise' },
+        desc: { ko: '한반도 최동단의 일출 명소. 바다 위 ’상생의 손’ 조형물이 상징이에요.', en: 'A sunrise landmark at the eastern tip of the Korean Peninsula, famous for the ’Hands of Harmony’ sculpture.' },
+        tip: { ko: '일출은 계절에 따라 시간이 크게 달라요. 기상 정보를 확인하세요.', en: 'Sunrise time shifts a lot by season — check the forecast.' } },
+      { id: 'pohang-jukdo', emoji: '🦑', name: { ko: '죽도시장', en: 'Jukdo Market' }, cat: { ko: '시장·해산물', en: 'Seafood market' },
+        desc: { ko: '포항을 대표하는 수산시장. 과메기·회·대게 등 해산물이 풍성해요.', en: 'Pohang’s main seafood market with fresh fish, gwamegi and seasonal crab.' },
+        tip: { ko: '시장 안 식당 이용 방식은 매장별로 달라요. 가격을 먼저 확인하세요.', en: 'Each stall works differently — check prices first.' } },
+      { id: 'pohang-guryongpo', emoji: '🐟', name: { ko: '구룡포 일본인가옥거리 & 과메기', en: 'Guryongpo & Gwamegi' }, cat: { ko: '근대문화·먹거리', en: 'Heritage & food' },
+        desc: { ko: '근대기 가옥과 골목이 남은 거리. 겨울 과메기로 유명해요.', en: 'A street of early modern houses, famous for winter gwamegi (semi-dried fish).' },
+        tip: { ko: '구룡포 시장과 함께 둘러보면 좋아요. 겨울 성수기에는 붐벼요.', en: 'Combine with Guryongpo Market; winter peak season is busy.' } },
+      { id: 'pohang-canal', emoji: '🚤', name: { ko: '포항운하', en: 'Pohang Canal' }, cat: { ko: '산책·야경', en: 'Canal walk' },
+        desc: { ko: '도심 속 물길을 따라 걷는 산책로. 유람선과 다리가 어우러져요.', en: 'A city waterway with walking paths, bridges and canal boats.' },
+        tip: { ko: '유람선 운항 시간은 계절·날씨에 따라 달라요.', en: 'Boat schedules vary with season and weather.' } },
+      { id: 'pohang-bogyeongsa', emoji: '🏔️', name: { ko: '내연산·보경사', en: 'Naeyeonsan & Bogyeongsa' }, cat: { ko: '산·사찰', en: 'Mountain & temple' },
+        desc: { ko: '내연산의 맑은 계곡과 보경사, 십이폭포 산책로가 이어져요.', en: 'A mountain temple with clear valleys and the Twelve Waterfalls trail.' },
+        tip: { ko: '계곡 산책은 미끄럼에 주의하세요. 등산화를 추천해요.', en: 'Trail surfaces can be slippery — hiking shoes are recommended.' } },
+      { id: 'pohang-oeosa', emoji: '🛕', name: { ko: '오어사', en: 'Oeosa Temple' }, cat: { ko: '사찰·호수', en: 'Temple & lake' },
+        desc: { ko: '운제산 자락 호수 옆 고찰. 봄 벚꽃과 가을 단풍이 아름다워요.', en: 'A quiet lakeside temple known for spring blossoms and autumn leaves.' },
+        tip: { ko: '호수 주변 산책로와 함께 둘러보기 좋아요.', en: 'Pair with the lakeside walking path.' } },
+      { id: 'pohang-yeonorang', emoji: '🌌', name: { ko: '연오랑세오녀테마공원', en: 'Yeonorang Seonyeo Theme Park' }, cat: { ko: '테마공원', en: 'Theme park' },
+        desc: { ko: '신라 설화 ’연오랑과 세오녀’를 담은 바닷가 테마 공원.', en: 'A seaside park themed on the Silla legend of Yeonorang and Seonyeo.' },
+        tip: { ko: '해안 산책로와 일몰이 어울리는 곳이에요.', en: 'A fine spot for the coastal trail and sunset.' } }
+    ],
+    courses: [
+      { id: 'pohang-1day', type: '1day',
+        title: { ko: '포항 바다·시장·운하 1일 코스', en: 'Pohang’s Sea, Market & Canal in One Day' },
+        summary: { ko: '스페이스워크에서 시작해 시장과 운하, 영일대 노을로 마무리', en: 'Start at Space Walk, pass the market and canal, and finish with sunset at Yeongildae' },
+        stops: [
+          { day: 1, ko: '스페이스워크(환호공원)', en: 'Space Walk (Hwanho Park)' },
+          { day: 1, ko: '죽도시장', en: 'Jukdo Market' },
+          { day: 1, ko: '포항운하', en: 'Pohang Canal' },
+          { day: 1, ko: '영일대해수욕장 & 해상스카이워크', en: 'Yeongildae Beach & Skywalk' }
+        ] },
+      { id: 'pohang-2d', type: '2d1n',
+        title: { ko: '포항 동해안 1박 2일', en: 'Pohang’s East Coast in Two Days' },
+        summary: { ko: '첫날 도심과 운하, 둘째 날 호미곶·구룡포·내연산', en: 'Day 1 downtown and canal; Day 2 Homigot, Guryongpo and Naeyeonsan' },
+        stops: [
+          { day: 1, ko: '스페이스워크(환호공원)', en: 'Space Walk (Hwanho Park)' },
+          { day: 1, ko: '죽도시장', en: 'Jukdo Market' },
+          { day: 1, ko: '포항운하', en: 'Pohang Canal' },
+          { day: 1, ko: '영일대해수욕장 & 해상스카이워크', en: 'Yeongildae Beach & Skywalk' },
+          { day: 2, ko: '호미곶', en: 'Homigot' },
+          { day: 2, ko: '구룡포 일본인가옥거리 & 과메기', en: 'Guryongpo & Gwamegi' },
+          { day: 2, ko: '내연산·보경사', en: 'Naeyeonsan & Bogyeongsa' }
+        ] }
+    ]
+  }
+];
+
+
+/* K-Stay Travel — region content part 2: Jeju · Gangwon · Jeonju */
+REGIONS.push(
+  {
+    id: 'jeju', emoji: '🌴',
+    name: { ko: '제주', en: 'Jeju' },
+    tag: { ko: '화산이 빚은 섬, 바다와 오름', en: 'Volcanic island, sea & oreum' },
+    spots: [
+      { id: 'jeju-seongsan', emoji: '🌋', name: { ko: '성산일출봉', en: 'Seongsan Ilchulbong' }, cat: { ko: '자연·일출', en: 'Sunrise peak' },
+        desc: { ko: '바다에서 솟은 거대한 화산 분화구. 유네스코 세계자연유산이에요.', en: 'A dramatic volcanic tuff cone rising from the sea, part of the UNESCO World Natural Heritage.' },
+        tip: { ko: '일출을 보려면 정상 입산 마감 시간을 꼭 확인하세요.', en: 'For sunrise, check the last entry time to the summit in advance.' } },
+      { id: 'jeju-hallasan', emoji: '🏔️', name: { ko: '한라산 국립공원(성판악·영실)', en: 'Hallasan National Park (Seongpanak · Yeongsil)' }, cat: { ko: '산·자연', en: 'Mountain' },
+        desc: { ko: '제주 중심의 한라산. 성판악 코스와 영실 코스가 대표적이에요.', en: 'Jeju’s central mountain, with the Seongpanak and Yeongsil trails as favorites.' },
+        tip: { ko: '탐방 예약제·입산 마감 시간이 있으니 공식 안내를 확인하세요. 날씨에 따라 통제될 수 있어요.', en: 'Some trails use reservations and entry cut-off times — check official notices; weather can close trails.' } },
+      { id: 'jeju-manjanggul', emoji: '🕳️', name: { ko: '만장굴', en: 'Manjanggul Cave' }, cat: { ko: '동굴·세계유산', en: 'Lava cave' },
+        desc: { ko: '길이 약 7km의 용암 동굴. 세계자연유산으로 등록된 명소예요.', en: 'A lava tube stretching roughly 7 km, listed as a UNESCO World Natural Heritage site.' },
+        tip: { ko: '동굴 안은 서늘해요. 겉옷을 챙기고 관람 구간을 확인하세요.', en: 'It is cool inside — bring a layer and check which section is open.' } },
+      { id: 'jeju-udo', emoji: '🏝️', name: { ko: '우도', en: 'Udo Island' }, cat: { ko: '섬', en: 'Island' },
+        desc: { ko: '성산항에서 배로 오가는 작은 섬. 해안 절경과 땅콩 아이스크림이 유명해요.', en: 'A small island reached by ferry from Seongsan Port, known for coastal views and peanut ice cream.' },
+        tip: { ko: '배편은 풍랑으로 결항될 수 있어요. 운항 정보를 미리 확인하세요.', en: 'Ferries can be cancelled in rough seas — check sailing updates ahead.' } },
+      { id: 'jeju-hyeopjae', emoji: '🏖️', name: { ko: '협재해수욕장', en: 'Hyeopjae Beach' }, cat: { ko: '해변', en: 'Beach' },
+        desc: { ko: '에메랄드빛 얕은 바다와 비양도 전망이 아름다운 해변.', en: 'A shallow turquoise beach with views of nearby Biyangdo Island.' },
+        tip: { ko: '성수기 주차장이 혼잡해요. 대중교통 시간표를 확인해 보세요.', en: 'Parking gets busy in peak season — check bus timetables.' } },
+      { id: 'jeju-cheonjiyeon', emoji: '💧', name: { ko: '천지연폭포', en: 'Cheonjiyeon Waterfall' }, cat: { ko: '폭포·자연', en: 'Waterfall' },
+        desc: { ko: '도심 가까이에서 만나는 시원한 폭포와 담팔수 숲길.', en: 'A cool waterfall and subtropical forest path just outside downtown Seogwipo.' },
+        tip: { ko: '야간 조명 관람 시간이 따로 운영될 수 있어요.', en: 'Evening illumination hours may be offered separately.' } },
+      { id: 'jeju-jusangjeolli', emoji: '🪨', name: { ko: '주상절리대(대포동)', en: 'Jusangjeolli Cliff (Daepo)' }, cat: { ko: '자연·해안', en: 'Coastal cliffs' },
+        desc: { ko: '육각형 돌기둥이 바닷가 절벽을 이룬 화산 지형.', en: 'Hexagonal basalt columns forming a dramatic coastal cliff.' },
+        tip: { ko: '전망대에서 바라보는 파도가 장관이에요. 안전선을 지켜 주세요.', en: 'The waves seen from the observatory are spectacular — stay behind the safety line.' } },
+      { id: 'jeju-aewol', emoji: '🛣️', name: { ko: '애월 해안도로', en: 'Aewol Coastal Road' }, cat: { ko: '드라이브·바다', en: 'Coastal drive' },
+        desc: { ko: '푸른 바다를 따라 이어지는 해안도로와 카페 거리.', en: 'A scenic coastal road and cafe strip tracing the blue shoreline.' },
+        tip: { ko: '운전 중 사진 촬영은 안전한 주차 공간에서 하세요.', en: 'Stop only in safe parking spots if you want photos.' } },
+      { id: 'jeju-osulloc', emoji: '🍵', name: { ko: '오설록 티뮤지엄', en: 'Osulloc Tea Museum' }, cat: { ko: '체험·차', en: 'Tea culture' },
+        desc: { ko: '제주 녹차밭과 차 문화를 볼 수 있는 공간.', en: 'A tea museum surrounded by green tea fields, showcasing Jeju tea culture.' },
+        tip: { ko: '방문 시간과 프로그램은 공식 안내를 확인하세요.', en: 'Check official info for hours and experiences.' } },
+      { id: 'jeju-dongmun', emoji: '🧺', name: { ko: '동문재래시장', en: 'Dongmun Market' }, cat: { ko: '시장·먹거리', en: 'Market & food' },
+        desc: { ko: '제주 시내의 대표 시장. 해산물과 감귤 간식, 야시장이 즐거워요.', en: 'Jeju City’s main market for seafood, tangerine treats and a lively night market.' },
+        tip: { ko: '야시장 운영 시간은 계절·요일에 따라 달라요.', en: 'Night market hours vary by season and day.' } }
+    ],
+    courses: [
+      { id: 'jeju-1day', type: '1day',
+        title: { ko: '제주 동부 핵심 1일 코스', en: 'Eastern Jeju in One Day' },
+        summary: { ko: '성산일출봉·우도·만장굴을 돌고 저녁은 동문시장에서', en: 'Seongsan, Udo and Manjanggul, with dinner at Dongmun Market' },
+        stops: [
+          { day: 1, ko: '성산일출봉', en: 'Seongsan Ilchulbong' },
+          { day: 1, ko: '우도', en: 'Udo Island' },
+          { day: 1, ko: '만장굴', en: 'Manjanggul Cave' },
+          { day: 1, ko: '동문재래시장', en: 'Dongmun Market' }
+        ] },
+      { id: 'jeju-2d', type: '2d1n',
+        title: { ko: '제주 동부·서부 1박 2일', en: 'East & West Jeju in Two Days' },
+        summary: { ko: '첫날 동부, 둘째 날 서부·남부 해안과 폭포', en: 'Day 1 east; Day 2 the west and south coast with waterfalls' },
+        stops: [
+          { day: 1, ko: '성산일출봉', en: 'Seongsan Ilchulbong' },
+          { day: 1, ko: '우도', en: 'Udo Island' },
+          { day: 1, ko: '만장굴', en: 'Manjanggul Cave' },
+          { day: 2, ko: '협재해수욕장', en: 'Hyeopjae Beach' },
+          { day: 2, ko: '오설록 티뮤지엄', en: 'Osulloc Tea Museum' },
+          { day: 2, ko: '천지연폭포', en: 'Cheonjiyeon Waterfall' },
+          { day: 2, ko: '주상절리대(대포동)', en: 'Jusangjeolli Cliff (Daepo)' }
+        ] }
+    ]
+  },
+  {
+    id: 'gangwon', emoji: '🏔️',
+    name: { ko: '강원', en: 'Gangwon' },
+    tag: { ko: '설악과 동해, 숲과 호수', en: 'Seoraksan, East Sea, forests & lakes' },
+    spots: [
+      { id: 'gangwon-seoraksan', emoji: '🏔️', name: { ko: '설악산 국립공원', en: 'Seoraksan National Park' }, cat: { ko: '산·자연', en: 'Mountain' },
+        desc: { ko: '기암 봉우리와 깊은 계곡의 명산. 신흥사와 울산바위가 대표적이에요.', en: 'A celebrated mountain of granite peaks and deep valleys, home to Sinheungsa Temple and Ulsanbawi Rock.' },
+        tip: { ko: '탐방로별 난이도와 통제 여부를 공식 안내로 확인하세요.', en: 'Check official notices for trail difficulty and closures.' } },
+      { id: 'gangwon-sokcho', emoji: '🦑', name: { ko: '속초 관광수산시장 & 속초아이', en: 'Sokcho Market & Sokcho Eye' }, cat: { ko: '시장·전망', en: 'Market & view' },
+        desc: { ko: '닭강정과 해산물이 가득한 시장, 바다를 내려다보는 대관람차.', en: 'A market packed with seafood and chicken gangjeong, plus a big wheel overlooking the sea.' },
+        tip: { ko: '대관람차 운행 여부는 날씨의 영향을 받을 수 있어요.', en: 'The wheel can close in bad weather.' } },
+      { id: 'gangwon-gyeongpo', emoji: '🏖️', name: { ko: '강릉 경포대 & 경포호', en: 'Gyeongpo Beach & Lake' }, cat: { ko: '호수·해변', en: 'Lake & beach' },
+        desc: { ko: '호수와 바다가 나란히 이어지는 강릉 대표 풍경.', en: 'Gangneung’s signature scenery where a lake meets the sea.' },
+        tip: { ko: '벚꽃·해돋이 시즌에는 교통이 매우 혼잡해요.', en: 'Traffic is very heavy during cherry blossom and sunrise seasons.' } },
+      { id: 'gangwon-anmok', emoji: '☕', name: { ko: '강릉 안목해변 커피거리', en: 'Gangneung Anmok Coffee Street' }, cat: { ko: '카페·바다', en: 'Cafe & sea' },
+        desc: { ko: '바다를 바라보며 커피를 즐기는 해변 카페 거리.', en: 'A beachfront row of cafes for coffee with an ocean view.' },
+        tip: { ko: '주말 오후에는 좌석이 금방 차요.', en: 'Seats fill quickly on weekend afternoons.' } },
+      { id: 'gangwon-woljeongsa', emoji: '🛕', name: { ko: '오대산 월정사', en: 'Woljeongsa Temple' }, cat: { ko: '사찰·숲', en: 'Temple & forest' },
+        desc: { ko: '오대산 전나무 숲길로 유명한 고찰.', en: 'A historic temple famed for its fir-tree forest path on Odaesan.' },
+        tip: { ko: '전나무 숲길 관람 시간을 확인하고 조용히 걸어요.', en: 'Check the forest path hours and walk quietly.' } },
+      { id: 'gangwon-soyang', emoji: '🌉', name: { ko: '춘천 소양강 스카이워크', en: 'Soyang River Skywalk' }, cat: { ko: '전망·체험', en: 'Skywalk' },
+        desc: { ko: '소양강 위를 걷는 유리바닥 전망 산책로.', en: 'A glass-floored walkway over the Soyang River.' },
+        tip: { ko: '운영 시간과 입장료는 공식 안내를 확인하세요.', en: 'Check official info for hours and admission.' } },
+      { id: 'gangwon-nami', emoji: '🌲', name: { ko: '남이섬', en: 'Nami Island' }, cat: { ko: '섬·산책', en: 'Island' },
+        desc: { ko: '가로수 길이 아름다운 섬. 계절마다 다른 풍경을 보여 줘요.', en: 'A tree-lined island with a different mood in every season.' },
+        tip: { ko: '입장권과 배 시간은 공식 안내를 확인하세요.', en: 'Check official info for tickets and ferry times.' } },
+      { id: 'gangwon-sheep', emoji: '🐑', name: { ko: '평창 대관령 양떼목장', en: 'Daegwallyeong Sheep Ranch' }, cat: { ko: '체험·초원', en: 'Ranch' },
+        desc: { ko: '능선 초원에서 양떼와 걷는 대관령 대표 목장.', en: 'A ridge-top meadow where you can walk among sheep.' },
+        tip: { ko: '고산이라 바람이 서늘해요. 겉옷을 챙기세요.', en: 'It is breezy at this altitude — bring a layer.' } },
+      { id: 'gangwon-jeongseon', emoji: '🚲', name: { ko: '정선 레일바이크 & 화암동굴', en: 'Jeongseon Rail Bike & Hwaam Cave' }, cat: { ko: '체험·동굴', en: 'Rail bike & cave' },
+        desc: { ko: '산과 계곡 사이를 달리는 레일바이크와 신비로운 동굴.', en: 'A rail bike ride through mountains and valleys, paired with a dramatic cave.' },
+        tip: { ko: '레일바이크는 예약제로 운영될 수 있어요. 시간을 미리 확인하세요.', en: 'Rail bikes may require reservations — check time slots ahead.' } }
+    ],
+    courses: [
+      { id: 'gangwon-1day', type: '1day',
+        title: { ko: '설악·속초 1일 코스', en: 'Seoraksan & Sokcho in One Day' },
+        summary: { ko: '설악산 산행 후 시장과 바다로 마무리', en: 'Hike Seoraksan, then finish at the market and the sea' },
+        stops: [
+          { day: 1, ko: '설악산 국립공원', en: 'Seoraksan National Park' },
+          { day: 1, ko: '속초 관광수산시장 & 속초아이', en: 'Sokcho Market & Sokcho Eye' }
+        ] },
+      { id: 'gangwon-2d', type: '2d1n',
+        title: { ko: '설악·강릉 동해안 1박 2일', en: 'Seoraksan & Gangneung in Two Days' },
+        summary: { ko: '첫날 설악산·속초, 둘째 날 경포대와 안목 커피거리', en: 'Day 1 Seoraksan and Sokcho; Day 2 Gyeongpo and Anmok Coffee Street' },
+        stops: [
+          { day: 1, ko: '설악산 국립공원', en: 'Seoraksan National Park' },
+          { day: 1, ko: '속초 관광수산시장 & 속초아이', en: 'Sokcho Market & Sokcho Eye' },
+          { day: 2, ko: '강릉 경포대 & 경포호', en: 'Gyeongpo Beach & Lake' },
+          { day: 2, ko: '강릉 안목해변 커피거리', en: 'Gangneung Anmok Coffee Street' }
+        ] }
+    ]
+  },
+  {
+    id: 'jeonju', emoji: '🏘️',
+    name: { ko: '전주', en: 'Jeonju' },
+    tag: { ko: '한옥마을과 맛의 도시', en: 'Hanok village & the city of flavor' },
+    spots: [
+      { id: 'jeonju-hanokmaeul', emoji: '🏘️', name: { ko: '전주한옥마을', en: 'Jeonju Hanok Village' }, cat: { ko: '전통마을', en: 'Hanok village' },
+        desc: { ko: '700여 채의 한옥이 모인 전주 대표 관광지. 골목마다 먹거리와 공방이 있어요.', en: 'A district of hundreds of hanok houses with food stalls and craft shops in every alley.' },
+        tip: { ko: '주민이 사는 곳이에요. 숙소 예약 시 정숙 시간을 확인하세요.', en: 'People live here — check quiet hours if you stay overnight.' } },
+      { id: 'jeonju-gyeonggijeon', emoji: '🏛️', name: { ko: '경기전', en: 'Gyeonggijeon' }, cat: { ko: '유적', en: 'Historic site' },
+        desc: { ko: '조선 태조 어진을 모신 곳. 고즈넉한 숲길이 아름다워요.', en: 'The shrine that houses the portrait of King Taejo of Joseon, with a serene wooded path.' },
+        tip: { ko: '관람 시간과 어진 박물관 휴관일을 확인하세요.', en: 'Check viewing hours and the portrait museum’s closing days.' } },
+      { id: 'jeonju-omokdae', emoji: '🌄', name: { ko: '오목대·이목대', en: 'Omokdae & Imokdae' }, cat: { ko: '전망·유적', en: 'Viewpoint' },
+        desc: { ko: '한옥마을이 내려다보이는 언덕. 사진 명소로 인기예요.', en: 'A hillside overlook with sweeping views of the hanok rooftops — a favorite photo spot.' },
+        tip: { ko: '해 질 무렵 방문하면 한옥 지붕과 노을이 어울려요.', en: 'Visit near sunset for rooftops against the golden sky.' } },
+      { id: 'jeonju-jeondong', emoji: '⛪', name: { ko: '전동성당', en: 'Jeondong Cathedral' }, cat: { ko: '근대건축', en: 'Historic church' },
+        desc: { ko: '로마네스크 양식의 아름다운 붉은 벽돌 성당.', en: 'A beautiful red-brick Romanesque cathedral in the heart of the old town.' },
+        tip: { ko: '예배 시간에는 관광객 출입이 제한될 수 있어요.', en: 'Visitor entry may be limited during services.' } },
+      { id: 'jeonju-jaman', emoji: '🎨', name: { ko: '자만벽화마을', en: 'Jaman Mural Village' }, cat: { ko: '마을·벽화', en: 'Mural village' },
+        desc: { ko: '언덕 골목 곳곳에 벽화와 작은 카페가 있는 마을.', en: 'A hillside village of murals and tiny cafes.' },
+        tip: { ko: '주민이 사는 곳이에요. 조용히 걸어 다녀요.', en: 'Residents live here — please walk quietly.' } },
+      { id: 'jeonju-nambu', emoji: '🥟', name: { ko: '남부시장·청년몰', en: 'Nambu Market & Youth Mall' }, cat: { ko: '시장·먹거리', en: 'Market & food' },
+        desc: { ko: '한옥마을 옆 재래시장. 야시장과 청년몰이 활기차요.', en: 'A traditional market beside the hanok village, lively with a night market and youth mall.' },
+        tip: { ko: '야시장 운영일은 계절에 따라 달라요. 공식 안내를 확인하세요.', en: 'Night market days vary by season — check official info.' } },
+      { id: 'jeonju-deokjin', emoji: '🌳', name: { ko: '덕진공원', en: 'Deokjin Park' }, cat: { ko: '공원·호수', en: 'Park & lake' },
+        desc: { ko: '여름 연꽃과 겨울 눈꽃이 유명한 도심 공원.', en: 'A city park known for summer lotus flowers and winter snow scenes.' },
+        tip: { ko: '연꽃 시즌에는 주말 오후가 특히 붐벼요.', en: 'Lotus season gets especially busy on weekend afternoons.' } },
+      { id: 'jeonju-hanbyeok', emoji: '🏯', name: { ko: '한벽당', en: 'Hanbyeokdang' }, cat: { ko: '누각·전망', en: 'Pavilion' },
+        desc: { ko: '절벽 위에서 전주천을 내려다보는 조선 시대 누각.', en: 'A Joseon-era pavilion perched on a cliff above the Jeoncheon stream.' },
+        tip: { ko: '전주향교와 이어지는 산책 코스로 좋아요.', en: 'A pleasant walk combines it with Jeonju Hyanggyo.' } },
+      { id: 'jeonju-hyanggyo', emoji: '🏫', name: { ko: '전주향교', en: 'Jeonju Hyanggyo' }, cat: { ko: '유적', en: 'Historic school' },
+        desc: { ko: '조선 시대 지방 교육 기관. 은행나무와 고즈넉한 마당이 아름다워요.', en: 'A Joseon-era local Confucian school with ginkgo trees and a quiet courtyard.' },
+        tip: { ko: '기념품점·카페가 안쪽에 있어요. 조용히 관람해 주세요.', en: 'Small shops and cafes sit inside — please visit quietly.' } }
+    ],
+    courses: [
+      { id: 'jeonju-1day', type: '1day',
+        title: { ko: '전주한옥마을 알찬 1일 코스', en: 'Jeonju Hanok Village in One Day' },
+        summary: { ko: '경기전에서 시작해 벽화마을·오목대·남부시장까지', en: 'From Gyeonggijeon to the mural village, Omokdae and Nambu Market' },
+        stops: [
+          { day: 1, ko: '경기전', en: 'Gyeonggijeon' },
+          { day: 1, ko: '전주한옥마을', en: 'Jeonju Hanok Village' },
+          { day: 1, ko: '전동성당', en: 'Jeondong Cathedral' },
+          { day: 1, ko: '자만벽화마을', en: 'Jaman Mural Village' },
+          { day: 1, ko: '오목대·이목대', en: 'Omokdae & Imokdae' },
+          { day: 1, ko: '남부시장·청년몰', en: 'Nambu Market & Youth Mall' }
+        ] },
+      { id: 'jeonju-2d', type: '2d1n',
+        title: { ko: '한옥마을과 전주천 1박 2일', en: 'Hanok Village & Jeoncheon in Two Days' },
+        summary: { ko: '첫날 한옥마을 핵심, 둘째 날 덕진공원·전주향교·한벽당', en: 'Day 1 the hanok village core; Day 2 Deokjin Park, Hyanggyo and Hanbyeokdang' },
+        stops: [
+          { day: 1, ko: '경기전', en: 'Gyeonggijeon' },
+          { day: 1, ko: '전주한옥마을', en: 'Jeonju Hanok Village' },
+          { day: 1, ko: '전동성당', en: 'Jeondong Cathedral' },
+          { day: 1, ko: '자만벽화마을', en: 'Jaman Mural Village' },
+          { day: 1, ko: '오목대·이목대', en: 'Omokdae & Imokdae' },
+          { day: 1, ko: '남부시장·청년몰', en: 'Nambu Market & Youth Mall' },
+          { day: 2, ko: '덕진공원', en: 'Deokjin Park' },
+          { day: 2, ko: '전주향교', en: 'Jeonju Hyanggyo' },
+          { day: 2, ko: '한벽당', en: 'Hanbyeokdang' }
+        ] }
+    ]
+  }
+);
+
+
+/* K-Stay Travel — stays, checklist, transport, phrases & UI dictionary */
+
+var LODGE_TYPES = [
+  { id: 'hanok', emoji: '🏯', ko: '한옥스테이', en: 'Hanok Stay', subKo: 'Hanok Stay', subEn: 'Hanok Stay',
+    feature: { ko: '기와집과 마루, 마당을 품은 전통 숙소. 온돌방과 고즈넉한 분위기를 경험해요.', en: 'Traditional tiled-roof houses with wooden verandas and courtyards, often with ondol heated rooms.' },
+    best: { ko: '전통 문화를 가까이에서 경험하고 싶은 여행자', en: 'Travellers who want to experience traditional culture up close' },
+    tip: { ko: '문턱이 높고 실내화 착용 등 이용 규칙이 있을 수 있어요. 밤에는 정숙 시간을 지켜요.', en: 'Expect raised thresholds and house rules such as indoor slippers; keep quiet at night.' } },
+  { id: 'pension', emoji: '🏡', ko: '펜션', en: 'Pension', subKo: 'Pension', subEn: 'Pension',
+    feature: { ko: '가족·단체 여행에 맞춘 공간과 바베큐·야외 시설을 갖춘 경우가 많아요.', en: 'Spaces built for families and groups, often with BBQ and outdoor facilities.' },
+    best: { ko: '가족·친구 단위 여행, 조용한 휴식', en: 'Family and friend groups, quiet getaways' },
+    tip: { ko: '시설과 객실 구성이 숙소마다 크게 달라요. 예약 전 공식 안내와 이용 시간을 확인하세요.', en: 'Facilities and rooms vary widely — check the official info and facility hours before booking.' } },
+  { id: 'hotel', emoji: '🏨', ko: '호텔', en: 'Hotel', subKo: 'Hotel', subEn: 'Hotel',
+    feature: { ko: '프런트 데스크와 객실 정리, 조식 등 서비스가 체계적이에요.', en: 'Structured services such as a front desk, daily housekeeping and breakfast.' },
+    best: { ko: '처음 온 여행자, 비즈니스, 도심 접근성', en: 'First-time visitors, business trips, easy city access' },
+    tip: { ko: '체크인 시 여권 확인을 요청할 수 있어요. 욕실 어메니티 제공 여부를 확인하세요.', en: 'Passports may be requested at check-in; check what bathroom amenities are provided.' } },
+  { id: 'guesthouse', emoji: '🛏️', ko: '게스트하우스', en: 'Guesthouse', subKo: 'Guesthouse', subEn: 'Guesthouse',
+    feature: { ko: '도미토리와 개인실, 공용 라운지와 간단한 조식이 흔해요.', en: 'Dormitories and private rooms, often with a shared lounge and simple breakfast.' },
+    best: { ko: '혼자 여행, 예산을 아끼고 여행자들과 교류하고 싶을 때', en: 'Solo travellers on a budget who want to meet other travellers' },
+    tip: { ko: '개인실과 도미토리의 요금·규칙이 달라요. 짐 보관 가능 여부도 확인하세요.', en: 'Private rooms and dorms have different rates and rules — check luggage storage too.' } },
+  { id: 'resort', emoji: '🏖️', ko: '리조트', en: 'Resort', subKo: 'Resort', subEn: 'Resort',
+    feature: { ko: '수영장·레저·식당 등 부대시설을 한 곳에서 즐기는 대형 숙소.', en: 'Large properties with pools, leisure facilities and restaurants all in one place.' },
+    best: { ko: '휴양 중심 여행, 아이와 함께하는 가족', en: 'Relaxation-focused trips and families with children' },
+    tip: { ko: '부대시설 이용료 포함 여부와 성수기 요금을 확인하세요.', en: 'Check whether facility fees are included and how peak-season rates apply.' } },
+  { id: 'poolvilla', emoji: '🏊', ko: '풀빌라', en: 'Pool Villa', subKo: 'Pool Villa', subEn: 'Pool Villa',
+    feature: { ko: '개별 수영장과 프라이빗한 공간이 특징인 독립형 숙소.', en: 'Private villas with their own pools and secluded spaces.' },
+    best: { ko: '친구·가족 단체, 특별한 기념일 여행', en: 'Groups of friends or family, special-occasion trips' },
+    tip: { ko: '수영장 운영 기간·온수 여부와 추가 인원 요금을 확인하세요.', en: 'Check pool operating dates, heating and extra-guest fees.' } }
+];
+
+var CHECKLIST = [
+  { id: 'ck1', title: { ko: '체크인 15:00 · 퇴실 11:00', en: 'Check-in 15:00 · Check-out 11:00' },
+    body: { ko: '일반적인 기준이에요. 숙소마다 시간이 다르니 공식 안내를 확인하세요.', en: 'A common standard — times vary by property, so check the official info.' } },
+  { id: 'ck2', title: { ko: '보증금·환불 규정', en: 'Deposit & refund policy' },
+    body: { ko: '취소 마감일과 수수료, 보증금 반환 조건을 예약 전에 확인해요.', en: 'Before booking, check the cancellation deadline, fees and deposit return terms.' } },
+  { id: 'ck3', title: { ko: '쓰레기 분리수거', en: 'Recycling & trash sorting' },
+    body: { ko: '숙소 안내문에 따라 일반·재활용·음식물 쓰레기를 분리해요.', en: 'Sort general, recyclable and food waste as the property guide explains.' } },
+  { id: 'ck4', title: { ko: '어메니티 제공 여부', en: 'Amenities provided' },
+    body: { ko: '수건·칫솔·세면도구·드라이어가 제공되는지 개수를 확인해요.', en: 'Check whether towels, toothbrushes, toiletries and a hairdryer are provided and how many.' } },
+  { id: 'ck5', title: { ko: '공용시설 이용 시간', en: 'Shared facility hours' },
+    body: { ko: '바베큐장·수영장·세탁실·라운지의 운영 시간과 이용료를 확인해요.', en: 'Check hours and fees for the BBQ area, pool, laundry and lounge.' } },
+  { id: 'ck6', title: { ko: '비상연락처', en: 'Emergency numbers' },
+    body: { ko: '화재·구급 119, 관광통역안내 1330(24시간), 경찰 112. 숙소 연락처도 저장해 두세요.', en: 'Fire & ambulance 119, tourist interpretation 1330 (24h), police 112. Save the property’s number too.' } },
+  { id: 'ck7', title: { ko: '여권·예약 확인서', en: 'Passport & booking confirmation' },
+    body: { ko: '외국인 투숙객은 여권 제시를 요청받을 수 있어요. 예약 확인 메시지를 저장해 두세요.', en: 'International guests may be asked to show a passport. Keep the booking confirmation handy.' } },
+  { id: 'ck8', title: { ko: '결제 수단·현장 결제', en: 'Payment method & on-site payment' },
+    body: { ko: '카드·현금·계좌이체 가능 여부와 잔금 결제 방식을 확인해요.', en: 'Check whether cards, cash or transfers are accepted and how the balance is paid.' } },
+  { id: 'ck9', title: { ko: '교통·주차', en: 'Transport & parking' },
+    body: { ko: '대중교통 경로, 주차 가능 여부와 요금, 늦은 도착 시 연락 방법을 확인해요.', en: 'Check transit routes, parking availability and fees, and how to call if you arrive late.' } },
+  { id: 'ck10', title: { ko: '정숙 시간·이용 규칙', en: 'Quiet hours & house rules' },
+    body: { ko: '조용한 시간, 흡연·취사·반려동물 관련 규정은 숙소마다 달라요.', en: 'Quiet hours and rules on smoking, cooking and pets differ by property.' } }
+];
+
+var TRANSPORT = [
+  { id: 'ktx', emoji: '🚄', titleKo: 'KTX · SRT', titleEn: 'KTX · SRT', subKo: '고속열차', subEn: 'High-speed rail',
+    body: { ko: '전국 주요 도시를 빠르게 잇는 고속열차예요. KORAIL(코레일) 또는 SR 공식 앱·홈페이지, 역 창구와 자동발매기에서 예매할 수 있어요.', en: 'High-speed trains linking major cities nationwide. Book through the official KORAIL or SR app or website, station counters or ticket machines.' },
+    tip: { ko: '출발 10~15분 전 승강장 도착을 권장해요. 좌석은 예매 시 지정하고, 여권을 챙기세요.', en: 'Arrive at the platform 10–15 minutes early, pick a seat when booking, and keep your passport with you.' } },
+  { id: 'airportbus', emoji: '🚌', titleKo: '공항버스', titleEn: 'Airport Limousine Bus', subKo: '인천·김포공항 ↔ 도심', subEn: 'Incheon · Gimpo ↔ city',
+    body: { ko: '인천공항·김포공항과 주요 호텔·터미널을 잇는 리무진 버스가 운행돼요. 노선마다 정차 지점과 소요 시간이 달라요.', en: 'Limousine buses connect Incheon and Gimpo airports with major hotels and terminals. Stops and travel times vary by route.' },
+    tip: { ko: '노선·배차·요금은 공항 공식 안내에서 확인하고, 표는 공항 매표소나 자동발매기에서 구매하세요.', en: 'Check routes, schedules and fares on the airport’s official guide; buy tickets at airport counters or machines.' } },
+  { id: 'subway', emoji: '🚇', titleKo: '지하철 · 티머니 교통카드', titleEn: 'Subway & T-money Card', subKo: '수도권·부산·대구·대전·광주', subEn: 'Seoul metro area · Busan · Daegu · Daejeon · Gwangju',
+    body: { ko: '주요 도시 지하철은 노선별 색과 번호가 표시되어 있어요. 교통카드(티머니 등)는 편의점에서 사고 충전할 수 있어요.', en: 'Major city subways use color-coded, numbered lines. Transit cards such as T-money are sold and topped up at convenience stores.' },
+    tip: { ko: '환승은 하차 후 표지를 따라 다른 노선으로 이동해요. 1회용 표는 역 자동발매기에서 구매하세요.', en: 'To transfer, get off and follow the signs to the next line. Single-journey tickets are sold at station machines.' } },
+  { id: 'taxi', emoji: '🚕', titleKo: '택시', titleEn: 'Taxi', subKo: '일반·모범 택시', subEn: 'Standard & deluxe taxis',
+    body: { ko: '미터기 요금으로 운행해요. 택시 호출 앱에 목적지를 미리 입력하면 언어 장벽을 줄일 수 있어요.', en: 'Taxis run on a meter. Entering your destination in a taxi-hailing app ahead of time reduces the language gap.' },
+    tip: { ko: '결제 전 카드 가능 여부를 확인하고, 영수증을 받아 두면 분실물 찾기에 좋아요.', en: 'Ask whether cards are accepted before the ride, and keep the receipt in case you leave something behind.' } },
+  { id: 'rental', emoji: '🚗', titleKo: '렌터카 · 국제운전면허', titleEn: 'Rental Car & International Driving Permit', subKo: 'IDP 지참', subEn: 'Bring your IDP',
+    body: { ko: '외국인 운전자는 국제운전면허(IDP)와 여권, 원국 면허를 함께 지참해야 하는 경우가 많아요. 제주·강원 등 이동이 많은 여행에 유용해요.', en: 'International drivers often need an International Driving Permit (IDP) plus their passport and home licence. Useful for trips with lots of movement, such as Jeju or Gangwon.' },
+    tip: { ko: '예약 전 국내 운전 가능 여부를 렌터카 회사에 확인하고, 목적지 영문 주소를 준비하세요.', en: 'Confirm with the rental company that your licence is valid in Korea, and save destinations in English.' } },
+  { id: 'phonenote', emoji: '☎️', titleKo: '전화·통역 도움', titleEn: 'Phone & Interpretation Help', subKo: '1330 관광통역안내', subEn: '1330 tourist helpline',
+    body: { ko: '여행 중 길·교통·숙소 문제로 막히면 1330(24시간 관광통역안내)에서 통역을 요청할 수 있어요. 긴급 상황은 119(화재·구급) 또는 112(경찰)로 연락하세요.', en: 'If you get stuck with directions, transport or a stay, call 1330 for 24-hour tourist interpretation. For emergencies, call 119 (fire & ambulance) or 112 (police).' },
+    tip: { ko: '119·112는 긴급 상황 전용이에요. 일반 문의는 1330을 이용하세요.', en: '119 and 112 are for emergencies only — use 1330 for general travel help.' } }
+];
+
+var STATION_TIPS = [
+  { ko: '인천공항 → 서울 도심', en: 'Incheon Airport → central Seoul',
+    tipKo: '공항철도(AREX)와 리무진 버스가 이어져요. 짐이 많으면 리무진 버스가 편해요.',
+    tipEn: 'The Airport Railroad (AREX) and limousine buses both connect to the city. Buses are easier with lots of luggage.' },
+  { ko: '서울역 → 경복궁·북촌', en: 'Seoul Station → Gyeongbokgung · Bukchon',
+    tipKo: '지하철 1호선 종각역 또는 3호선 경복궁역에서 도보로 이동해요. 택시로도 가까워요.',
+    tipEn: 'Take Line 1 to Jonggak or Line 3 to Gyeongbokgung, then walk. A taxi is also a short ride.' },
+  { ko: '부산역 → 해운대', en: 'Busan Station → Haeundae',
+    tipKo: '지하철 1호선을 타고 서면역에서 2호선으로 갈아타 해운대역에서 내려요.',
+    tipEn: 'Ride Line 1 to Seomyeon, transfer to Line 2 and get off at Haeundae.' },
+  { ko: '신경주역·경주역 → 불국사·보문단지', en: 'Singyeongju · Gyeongju Station → Bulguksa · Bomun',
+    tipKo: '버스나 택시로 이동해요. KTX는 신경주역에 정차해요.',
+    tipEn: 'Use a bus or taxi. KTX trains stop at Singyeongju Station.' },
+  { ko: '포항역 → 영일대·죽도시장', en: 'Pohang Station → Yeongildae · Jukdo Market',
+    tipKo: '택시로 10~15분 남짓 가까운 거리예요. 시내버스도 운행해요.',
+    tipEn: 'About a 10–15 minute taxi ride; city buses run too.' },
+  { ko: '제주공항 → 성산·애월', en: 'Jeju Airport → Seongsan · Aewol',
+    tipKo: '렌터카·공항버스·택시 중 이동 수단을 골라요. 성산 방향은 시간을 넉넉히 잡으세요.',
+    tipEn: 'Choose between a rental car, airport bus or taxi. Allow extra time toward Seongsan.' },
+  { ko: '강릉역·속초 → 경포대·설악산', en: 'Gangneung · Sokcho → Gyeongpo · Seoraksan',
+    tipKo: '시내·시외버스와 택시를 이용해요. 설악산 방향은 속초에서 환승해요.',
+    tipEn: 'Take city or intercity buses, or a taxi. For Seoraksan, transfer in Sokcho.' },
+  { ko: '전주역 → 전주한옥마을', en: 'Jeonju Station → Jeonju Hanok Village',
+    tipKo: '시내버스와 택시로 이동해요. 한옥마을 안은 걸어서 둘러보기 좋아요.',
+    tipEn: 'Take a city bus or taxi. The hanok village itself is easy to explore on foot.' }
+];
+
+var PHRASES = [
+  { id: 'p1', ko: '여기서 세워 주세요.', en: 'Please stop here.', rom: 'yeo-gi-seo se-wo ju-se-yo',
+    usage: { ko: '택시·버스에서 내릴 곳', en: 'Taxi or bus: where to stop' } },
+  { id: 'p2', ko: '이 주소로 가 주세요.', en: 'Please take me to this address.', rom: 'i ju-so-ro ga ju-se-yo',
+    usage: { ko: '주소·지도 화면과 함께', en: 'Show the address or map too' } },
+  { id: 'p3', ko: '공항까지 얼마나 걸리나요?', en: 'How long does it take to the airport?', rom: 'gong-hang-kka-ji eol-ma-na geol-li-na-yo',
+    usage: { ko: '이동 시간 확인', en: 'Asking travel time' } },
+  { id: 'p4', ko: '요금은 카드로 낼 수 있나요?', en: 'Can I pay by card?', rom: 'yo-geum-eun ka-deu-ro nael su it-na-yo',
+    usage: { ko: '결제 수단 확인', en: 'Payment method' } },
+  { id: 'p5', ko: '영수증 주세요.', en: 'Receipt, please.', rom: 'yeong-su-jeung ju-se-yo',
+    usage: { ko: '택시·매장에서 증빙 요청', en: 'Receipt in a taxi or shop' } },
+  { id: 'p6', ko: '짐을 좀 도와주실 수 있나요?', en: 'Could you help me with my luggage?', rom: 'jim-eul jom do-wa-ju-sil su it-na-yo',
+    usage: { ko: '무거운 짐을 들 때', en: 'Help with heavy bags' } },
+  { id: 'p7', ko: '체크인하러 왔습니다.', en: 'I’m here to check in.', rom: 'che-keu-in-ha-reo wat-seum-ni-da',
+    usage: { ko: '숙소 프런트에서', en: 'At the front desk' } },
+  { id: 'p8', ko: '짐을 맡길 수 있나요?', en: 'Can I leave my luggage here?', rom: 'jim-eul mat-gil su it-na-yo',
+    usage: { ko: '체크인 전·퇴실 후 보관', en: 'Bag storage before or after' } },
+  { id: 'p9', ko: '와이파이 비밀번호가 뭐예요?', en: 'What is the Wi-Fi password?', rom: 'wa-i-pa-i bi-mil-beon-ho-ga mwo-ye-yo',
+    usage: { ko: '와이파이 연결', en: 'Getting on the Wi-Fi' } },
+  { id: 'p10', ko: '천천히 말씀해 주세요.', en: 'Please speak slowly.', rom: 'cheon-cheon-hi mal-sseum-hae ju-se-yo',
+    usage: { ko: '대화가 잘 안 들릴 때', en: 'When you miss a word' } }
+];
+
+/* UI dictionary — every visible UI string is available in Korean and English */
+var I18N = {
+  ko: {
+    docTitle: 'K-Stay Travel — K-관광·숙소·여행 가이드',
+    skipLink: '본문으로 건너뛰기',
+    brandSub: 'K-관광·숙소·여행 가이드',
+    langKo: '한국어', langEn: 'EN', langAria: '표시 언어 선택',
+    installBtn: '📲 앱 설치',
+
+    tabGuide: '권역별 명소', tabStay: '숙박 & 체크리스트', tabTransport: '교통 Survival', tabPlanner: '내 여행 플래너',
+
+    heroBadge: '✦ 무료 · 설치 가능한 여행 가이드 · 참고용 정보',
+    heroTitle: '전국 K-관광 명소부터 숙소·교통까지<br><span class="hl">한 번에 준비하는 K-트립 가이드</span>',
+    heroLead: '서울·부산·경주·포항·제주·강원·전주 7개 권역의 대표 명소와 추천 코스, 숙박 유형·예약 체크리스트, 교통 Survival Guide, 큰 글씨 회화 카드까지 — 설치 없이 브라우저에서 무료로, 한국어와 English로.',
+    heroCtaBrowse: '🗺️ 권역별 명소 보기',
+    heroChip1: '🗺️ 7개 권역 · 60곳 명소', heroChip2: '🧳 숙박 유형 & 체크리스트', heroChip3: '🗣️ 회화 카드 10개', heroChip4: '🔒 로그인 없음 · 기기 저장',
+    heroPanelTitle: '한눈에 보기', heroPanelTag: '4 TOOLS',
+    heroList1: '<b>권역별 명소 & 코스</b> — 7개 권역 대표 명소와 1일·1박 2일 코스',
+    heroList2: '<b>숙박 유형 & 체크리스트</b> — 유형별 특징 비교와 예약 전 체크',
+    heroList3: '<b>교통 Survival Guide</b> — KTX·공항버스·지하철·택시·렌터카',
+    heroList4: '<b>내 여행 플래너</b> — 담은 명소 순서·메모·텍스트 복사',
+    heroNote: '모든 저장 내용은 이 기기 브라우저(localStorage)에만 보관되며 서버로 전송되지 않습니다.',
+
+    noticeStrip: '<b>참고용 안내입니다.</b> 여행·숙박 요금과 운영 정보는 변동될 수 있으니 방문·예약 전 공식 안내를 다시 확인하시길 권장합니다. 이 앱은 예약을 대행하지 않습니다.',
+
+    bmKicker: 'FEATURED STAY · 최상단 고정 추천',
+    bmName: '경주 보문채펜션', bmSub: 'Gyeongju Bomunchae Pension',
+    bmChip1: '가족·단체형 펜션', bmChip2: '경주 보문단지 인근', bmChip3: '입실 15:00 · 퇴실 11:00',
+    bmRoomsTitle: '객실 4종 참고 요금',
+    bmRoomsNote: '2026-12-20 실시간 예약창 기준 · 참고용 · 변동 가능 / 성수기 별도 문의',
+    bmThRoom: '객실', bmThWeekday: '평일', bmThFri: '금요일', bmThSat: '토요일',
+    bmUnit: '단위: 원 · 성수기 별도 문의 · 실제 요금은 예약 시점에 달라질 수 있어요',
+    bmRoom1: '원룸형', bmRoom2: '복층형 (최대 6인)', bmRoom3: 'A동 201·202호 (4~8인)', bmRoom4: 'B·C동 201호 (4~10인)',
+    bmFacilitiesTitle: '시설 · 이용 안내',
+    bmFac1: '<b>사계절 실내 대형 난로 숯불 바베큐장</b> — 4인 30,000원 · 17:00~23:00',
+    bmFac2: '<b>무료 불멍</b> — 18:00~22:00',
+    bmFac3: '<b>하절기 공용 수영장</b> — 5/30~10/31',
+    bmFac4: '<b>입실 15:00 · 퇴실 11:00</b>',
+    bmBtnDirect: '바로숙박 0%에서 직거래 보기 ↗', bmBtnBlog: '공식 블로그 ↗',
+    bmDisclaimer: '요금·운영 안내는 참고용이며, 방문·예약 전 공식 안내를 다시 확인하시길 권장합니다.',
+
+    p1eyebrow: '01 · K-Tourism by Region',
+    p1title: '전국 K-관광 권역별 명소 & 추천 코스',
+    p1lead: '서울·부산·경주·포항·제주·강원·전주 7개 권역의 대표 명소와 1일·1박 2일 코스를 모았습니다. 마음에 드는 명소나 코스를 눌러 내 여행 코스에 담아 보세요. 운영 시간·입장료는 방문 전 공식 안내를 확인하세요.',
+    searchPh: '명소·지역 검색 (예: 경복궁, 해변, 바베큐)',
+    chipAll: '전체',
+    resultMeta: '명소 {s}곳 · 추천 코스 {c}개', regionCount: '명소 {n}곳',
+    p1SpotsLabel: '대표 명소', p1CoursesLabel: '추천 코스',
+    p1Add: '＋ 내 여행 코스에 담기', p1Added: '✓ 담김 · 빼기',
+    p1Tip: 'Tip', day1: '1일차', day2: '2일차', c1day: '1일 코스', c2d: '1박 2일 코스',
+    p1EmptyTitle: '검색 결과가 없어요', p1EmptyBody: '다른 검색어를 입력하거나 권역 필터를 ‘전체’로 바꿔 보세요.',
+
+    p2eyebrow: '02 · Stays & Booking',
+    p2title: '숙박 유형 & 예약 체크리스트',
+    p2lead: '한옥·펜션·호텔·게스트하우스·리조트·풀빌라의 특징을 비교하고, 예약 전에 확인할 항목을 체크해 보세요. 체크 상태는 이 기기에 저장됩니다.',
+    p2LodgeTitle: '숙박 유형 6가지 한눈에 비교',
+    p2Best: '이런 여행에 잘 맞아요', p2Tip: '참고 팁',
+    p2CheckTitle: '외국인 숙박 체크리스트', p2CheckLead: '예약 전과 체크인 전에 하나씩 확인해 보세요. 항목을 누르면 체크돼요.',
+    p2CheckProgress: '{n} / {total} 완료',
+    p2DirectKicker: '수수료 0% 직거래 숙박',
+    p2DirectTitle: '바로숙박 0%에서 숙소와 직거래로 찾아보세요',
+    p2DirectBody: '숙소와 여행자가 중개 수수료 없이 직접 연결되는 직거래 숙박 안내예요. 상단 고정 배너의 경주 보문채펜션도 이곳에서 확인할 수 있어요.',
+    p2DirectPoint1: '수수료 0% 구조의 직거래 숙박 안내',
+    p2DirectPoint2: '경주 보문채펜션 객실·요금 확인',
+    p2DirectPoint3: '예약 전 공식 안내 재확인 권장',
+    p2DirectBtn: '바로숙박 0% 바로가기 ↗',
+    p2DirectNote: '요금과 운영 정보는 참고용이며, 실제 예약 조건은 바로숙박 0% 공식 페이지에서 확인하세요.',
+
+    p3eyebrow: '03 · Transport Survival Guide',
+    p3title: '교통·이동 Survival Guide',
+    p3lead: 'KTX·SRT, 공항버스, 지하철, 택시, 렌터카와 기차역에서 관광지로 이동하는 팁을 정리했습니다. 요금과 운행 시간은 변동될 수 있으니 출발 전 공식 안내를 확인하세요.',
+    tTip: 'Tip',
+    p3StationTitle: '전국 기차역 ↔ 관광지 이동 팁',
+    p3StationNote: '운행 노선·소요 시간·요금은 교통 상황과 계절에 따라 달라질 수 있어요. 출발 전 공식 교통 안내를 확인하세요.',
+    p3PhraseTitle: '큰 글씨 소통 카드 10',
+    p3PhraseLead: '기사님·프런트에 화면을 크게 보여 주세요. ‘발음 듣기’로 한국어 문장을 들을 수 있고, ‘크게 보기’를 누르면 더 큰 글씨로 보여 드려요.',
+    phraseSpeak: '🔊 발음 듣기', phraseSpeakStop: '🔇 멈추기',
+    phraseBig: '🔍 크게 보기', bigUsagePrefix: '상황',
+    phraseSpeakNo: '이 브라우저에서는 발음 듣기를 지원하지 않아요.',
+    p3Help: '<b>긴급</b> 화재·구급 119 · 경찰 112 &nbsp;|&nbsp; <b>여행 도움</b> 1330 관광통역안내(24시간)',
+
+    p4eyebrow: '04 · My Trip Planner',
+    p4title: '내 여행 플래너 & 저장 코스',
+    p4lead: '1번 탭에서 담은 명소와 추천 코스를 순서대로 확인하고, 메모를 남기거나 텍스트로 복사해 다른 곳에 붙여 넣을 수 있어요. 저장 내용은 이 기기 브라우저(localStorage)에만 보관됩니다.',
+    planCount: '담은 항목 {n}개',
+    planEmptyTitle: '아직 담은 명소가 없어요',
+    planEmptyBody: '‘권역별 명소’ 탭에서 마음에 드는 명소나 추천 코스의 ‘＋ 내 여행 코스에 담기’ 버튼을 눌러 보세요.',
+    planNotePh: '메모 입력 (예: 예약 시간, 함께 갈 사람)',
+    planMoveUp: '위로 이동', planMoveDown: '아래로 이동', planRemove: '삭제',
+    planCopy: '📋 텍스트 복사', planClear: '전체 비우기', planClearConfirm: '한 번 더 누르면 전체 삭제',
+    planCopied: '복사했어요!', planCopyFail: '복사가 막혔어요. 아래 텍스트를 길게 눌러 복사해 주세요.',
+    planClearedToast: '모두 비웠어요', planClearedEmpty: '비울 항목이 없어요',
+    planTip: '담은 항목과 메모는 이 기기 브라우저(localStorage)에만 저장돼요. 새로고침해도 그대로 남아 있어요.',
+    typeSpot: '명소', typeCourse: '코스',
+    planCopyTitle: 'K-Stay Travel — 내 여행 코스', planCopyNote: '메모', planCopyCount: '총 {n}개',
+
+    toastAdded: '내 여행 코스에 담았어요', toastRemoved: '코스에서 뺐어요',
+
+    installTitle: '앱처럼 설치해서 쓰기',
+    installLead: '홈 화면에 추가하면 주소창 없이 앱처럼 열리고, 한 번 열면 오프라인에서도 기본 화면이 열려요.',
+    installNow: '지금 설치하기',
+    installAndroidTitle: 'Android (Chrome)',
+    installAndroidBody: '오른쪽 위 메뉴(⋮) → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르세요.',
+    installIosTitle: 'iPhone · iPad (Safari)',
+    installIosBody: '아래 공유 버튼(□↑) → ‘홈 화면에 추가’ → ‘추가’를 누르세요.',
+    installPcTitle: 'PC (Chrome · Edge)',
+    installPcBody: '주소창 오른쪽의 설치 아이콘을 누르거나, 브라우저 메뉴 → ‘앱 설치’를 선택하세요.',
+    installNote: '이미 설치했다면 이 안내는 필요 없어요. 설치 버튼은 브라우저가 설치를 제공할 때 바로 동작해요.',
+    installClose: '닫기', bigClose: '닫기',
+    installedToast: '앱으로 설치되었어요',
+
+    footerText: '<b>K-Stay Travel</b> — K-관광·숙소·여행 가이드. 이 웹앱은 일반 정보 제공용이며 예약 대행·결제를 하지 않습니다. 여행·숙박 요금과 운영 안내는 참고용이므로 방문·예약 전 공식 안내를 다시 확인하시길 권장합니다.',
+    footerHub: '다모아0원 허브로'
+  },
+  en: {
+    docTitle: 'K-Stay Travel — Korea Travel, Stays & Transport Guide',
+    skipLink: 'Skip to content',
+    brandSub: 'Korea travel · stays · transport guide',
+    langKo: '한국어', langEn: 'EN', langAria: 'Choose display language',
+    installBtn: '📲 Install App',
+
+    tabGuide: 'Sights & Courses', tabStay: 'Stays & Checklist', tabTransport: 'Transport', tabPlanner: 'My Trip Planner',
+
+    heroBadge: '✦ Free · Installable travel guide · For reference',
+    heroTitle: 'Korea’s top sights, stays and transport<br><span class="hl">in one thoughtful travel guide</span>',
+    heroLead: 'Representative sights and 1-day / 2-day courses across 7 regions — Seoul, Busan, Gyeongju, Pohang, Jeju, Gangwon and Jeonju — plus stay types, a booking checklist, a transport survival guide and big-text Korean phrase cards. Free in your browser, in Korean and English.',
+    heroCtaBrowse: '🗺️ Browse sights',
+    heroChip1: '🗺️ 7 regions · 60+ sights', heroChip2: '🧳 Stay types & checklist', heroChip3: '🗣️ 10 phrase cards', heroChip4: '🔒 No login · saved on device',
+    heroPanelTitle: 'At a glance', heroPanelTag: '4 TOOLS',
+    heroList1: '<b>Sights & courses</b> — sights across 7 regions with 1-day and 2-day courses',
+    heroList2: '<b>Stay types & checklist</b> — compare types and check before you book',
+    heroList3: '<b>Transport survival guide</b> — KTX, airport bus, subway, taxi, rental car',
+    heroList4: '<b>My trip planner</b> — order, notes and copy as text',
+    heroNote: 'Everything you save stays only in this browser (localStorage) and is never sent to a server.',
+
+    noticeStrip: '<b>For reference only.</b> Travel and stay rates and opening information can change, so please check the official guide again before visiting or booking. This app does not take bookings.',
+
+    bmKicker: 'FEATURED STAY · PINNED ON TOP',
+    bmName: 'Gyeongju Bomunchae Pension', bmSub: '경주 보문채펜션 · Family & group pension',
+    bmChip1: 'Family & group pension', bmChip2: 'Near Bomun Complex, Gyeongju', bmChip3: 'Check-in 15:00 · Check-out 11:00',
+    bmRoomsTitle: 'Reference rates for 4 room types',
+    bmRoomsNote: 'Based on the live booking page on 2026-12-20 · For reference · Subject to change / peak season: inquire separately',
+    bmThRoom: 'Room', bmThWeekday: 'Weekday', bmThFri: 'Fri', bmThSat: 'Sat',
+    bmUnit: 'Unit: KRW · Peak season: inquire separately · Actual rates may differ at booking',
+    bmRoom1: 'Studio type', bmRoom2: 'Duplex (up to 6 guests)', bmRoom3: 'Bldg A, Rm 201·202 (4–8 guests)', bmRoom4: 'Bldg B·C, Rm 201 (4–10 guests)',
+    bmFacilitiesTitle: 'Facilities & info',
+    bmFac1: '<b>All-season indoor charcoal BBQ hall with a large stove</b> — ₩30,000 for 4 · 17:00–23:00',
+    bmFac2: '<b>Free fire pit (불멍)</b> — 18:00–22:00',
+    bmFac3: '<b>Summer shared pool</b> — May 30–Oct 31',
+    bmFac4: '<b>Check-in 15:00 · Check-out 11:00</b>',
+    bmBtnDirect: 'View direct deal on Barosukbak 0% ↗', bmBtnBlog: 'Official blog ↗',
+    bmDisclaimer: 'Rates and operating information are for reference — please check the official guide again before visiting or booking.',
+
+    p1eyebrow: '01 · K-Tourism by Region',
+    p1title: 'Korea’s top sights & suggested courses by region',
+    p1lead: 'Representative sights and 1-day / 2-day courses across 7 regions: Seoul, Busan, Gyeongju, Pohang, Jeju, Gangwon and Jeonju. Tap any sight or course to add it to your trip. Check official info for hours and admission before you go.',
+    searchPh: 'Search sights or regions (e.g. palace, beach)',
+    chipAll: 'All',
+    resultMeta: '{s} sights · {c} courses', regionCount: '{n} sights',
+    p1SpotsLabel: 'Top sights', p1CoursesLabel: 'Suggested courses',
+    p1Add: '＋ Add to my trip', p1Added: '✓ Added · Remove',
+    p1Tip: 'Tip', day1: 'Day 1', day2: 'Day 2', c1day: '1-day course', c2d: '2-day course',
+    p1EmptyTitle: 'No matches found', p1EmptyBody: 'Try another keyword or set the region filter back to “All”.',
+
+    p2eyebrow: '02 · Stays & Booking',
+    p2title: 'Stay types & booking checklist',
+    p2lead: 'Compare hanok stays, pensions, hotels, guesthouses, resorts and pool villas, then tick off what to check before booking. Your checks stay on this device.',
+    p2LodgeTitle: 'Six stay types at a glance',
+    p2Best: 'Best for', p2Tip: 'Tip',
+    p2CheckTitle: 'Stay checklist for international visitors', p2CheckLead: 'Check these off before booking and before check-in. Tap an item to tick it.',
+    p2CheckProgress: '{n} / {total} done',
+    p2DirectKicker: '0% FEE DIRECT-BOOKING STAYS',
+    p2DirectTitle: 'Find direct deals with hosts on Barosukbak 0%',
+    p2DirectBody: 'A direct-booking stay guide that connects travellers and hosts without a brokerage fee. You can also find Gyeongju Bomunchae Pension from the pinned banner above there.',
+    p2DirectPoint1: 'A 0%-fee direct-booking stay guide',
+    p2DirectPoint2: 'Rooms and rates for Gyeongju Bomunchae Pension',
+    p2DirectPoint3: 'Check the official info again before booking',
+    p2DirectBtn: 'Open Barosukbak 0% ↗',
+    p2DirectNote: 'Rates and operating information are for reference; confirm actual booking terms on the official Barosukbak 0% page.',
+
+    p3eyebrow: '03 · Transport Survival Guide',
+    p3title: 'Transport Survival Guide',
+    p3lead: 'KTX and SRT, airport buses, the subway, taxis, rental cars and tips for getting from train stations to sights. Fares and schedules can change — check official info before you travel.',
+    tTip: 'Tip',
+    p3StationTitle: 'Station ↔ sight transfer tips across Korea',
+    p3StationNote: 'Routes, travel times and fares vary with traffic and season. Check official transport information before departure.',
+    p3PhraseTitle: '10 big-text communication cards',
+    p3PhraseLead: 'Show the screen large to a driver or the front desk. Tap “Hear it” to listen to the Korean sentence, or “Show large” for even bigger text.',
+    phraseSpeak: '🔊 Hear it', phraseSpeakStop: '🔇 Stop',
+    phraseBig: '🔍 Show large', bigUsagePrefix: 'When',
+    phraseSpeakNo: 'This browser does not support audio pronunciation.',
+    p3Help: '<b>Emergency</b> fire & ambulance 119 · police 112 &nbsp;|&nbsp; <b>Travel help</b> 1330 tourist interpretation (24h)',
+
+    p4eyebrow: '04 · My Trip Planner',
+    p4title: 'My trip planner & saved course',
+    p4lead: 'Review the sights and courses you added from tab 1 in order, leave notes and copy everything as text to paste elsewhere. Your plan stays only in this browser (localStorage).',
+    planCount: '{n} saved items',
+    planEmptyTitle: 'Nothing added yet',
+    planEmptyBody: 'Go to the “Sights & Courses” tab and tap “＋ Add to my trip” on any sight or suggested course.',
+    planNotePh: 'Add a note (e.g. booking time, companions)',
+    planMoveUp: 'Move up', planMoveDown: 'Move down', planRemove: 'Remove',
+    planCopy: '📋 Copy as text', planClear: 'Clear all', planClearConfirm: 'Press again to delete all',
+    planCopied: 'Copied!', planCopyFail: 'Copy was blocked. Press and hold the text below to copy.',
+    planClearedToast: 'Cleared everything', planClearedEmpty: 'Nothing to clear',
+    planTip: 'Saved items and notes stay only in this browser (localStorage) and remain after a refresh.',
+    typeSpot: 'Sight', typeCourse: 'Course',
+    planCopyTitle: 'K-Stay Travel — My Trip Plan', planCopyNote: 'Note', planCopyCount: '{n} items',
+
+    toastAdded: 'Added to your trip', toastRemoved: 'Removed from your trip',
+
+    installTitle: 'Install and use it like an app',
+    installLead: 'Add it to your home screen to open it without the browser bar. After the first visit, the basic screen opens offline too.',
+    installNow: 'Install now',
+    installAndroidTitle: 'Android (Chrome)',
+    installAndroidBody: 'Open the menu (⋮) at the top right → “Install app” or “Add to Home screen”.',
+    installIosTitle: 'iPhone · iPad (Safari)',
+    installIosBody: 'Tap Share (□↑) → “Add to Home Screen” → “Add”.',
+    installPcTitle: 'PC (Chrome · Edge)',
+    installPcBody: 'Click the install icon at the right of the address bar, or choose Browser menu → “Install app”.',
+    installNote: 'If it is already installed, you can ignore this. The install button runs directly when the browser offers installation.',
+    installClose: 'Close', bigClose: 'Close',
+    installedToast: 'App installed',
+
+    footerText: '<b>K-Stay Travel</b> — Korea travel, stays & transport guide. This web app is for general information only and does not take bookings or payments. Travel and stay rates and operating information are for reference; please check the official guide again before visiting or booking.',
+    footerHub: 'Damoa0won hub'
+  }
+};
+
+
+/* K-Stay Travel — app logic
+   - localStorage['kstaytravel.v1'] : {v, lang, tab, region, plan:[{id,note}], checks:{}}
+   - Tabs: guide (regions & courses) · stay (types & checklist) · transport (guide & phrase cards) · planner
+   - No external requests. Copy uses execCommand('copy') with an inline fallback. */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'kstaytravel.v1';
+
+  /* ───────── item index ───────── */
+  var ITEM_INDEX = {};
+  var REGION_INDEX = {};
+  REGIONS.forEach(function (r) {
+    REGION_INDEX[r.id] = r;
+    r.spots.forEach(function (sp) {
+      ITEM_INDEX[sp.id] = { id: sp.id, type: 'spot', regionId: r.id, emoji: sp.emoji, name: sp.name, cat: sp.cat, desc: sp.desc };
+    });
+    r.courses.forEach(function (c) {
+      ITEM_INDEX[c.id] = { id: c.id, type: 'course', regionId: r.id, emoji: '🧭', name: c.title, cat: null, desc: c.summary };
+    });
+  });
+
+  /* ───────── state ───────── */
+  var state = { v: 1, lang: 'ko', tab: 'guide', region: 'all', q: '', plan: [], checks: {} };
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return;
+      if (s.lang === 'en' || s.lang === 'ko') state.lang = s.lang;
+      if (typeof s.tab === 'string' && ['guide', 'stay', 'transport', 'planner'].indexOf(s.tab) >= 0) state.tab = s.tab;
+      if (typeof s.region === 'string' && (s.region === 'all' || REGION_INDEX[s.region])) state.region = s.region;
+      if (Array.isArray(s.plan)) {
+        var seen = {};
+        state.plan = [];
+        s.plan.forEach(function (p) {
+          if (!p || typeof p.id !== 'string' || !ITEM_INDEX[p.id] || seen[p.id]) return;
+          seen[p.id] = true;
+          state.plan.push({ id: p.id, note: typeof p.note === 'string' ? p.note.slice(0, 140) : '' });
+        });
+      }
+      if (s.checks && typeof s.checks === 'object') {
+        CHECKLIST.forEach(function (c) { if (s.checks[c.id]) state.checks[c.id] = true; });
+      }
+    } catch (e) { /* ignore corrupt storage */ }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        v: 1, lang: state.lang, tab: state.tab, region: state.region, plan: state.plan, checks: state.checks
+      }));
+    } catch (e) { /* storage may be unavailable */ }
+  }
+
+  /* ───────── helpers ───────── */
+  function $(id) { return document.getElementById(id); }
+  function t(key) {
+    var d = I18N[state.lang] || I18N.ko;
+    if (d && d[key] !== undefined) return d[key];
+    if (I18N.ko[key] !== undefined) return I18N.ko[key];
+    return key;
+  }
+  function fmt(key, vars) {
+    var s = t(key);
+    Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(String(vars[k])); });
+    return s;
+  }
+  function L(obj) {
+    if (!obj) return '';
+    if (typeof obj === 'string') return obj;
+    return obj[state.lang] || obj.ko || obj.en || '';
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  /* ───────── dom refs ───────── */
+  var $langKo = $('langKo'), $langEn = $('langEn');
+  var $installModal = $('installModal'), $bigModal = $('bigModal');
+  var $toast = $('toast');
+  var $chips = $('regionChips'), $results = $('regionResults'), $meta = $('regionMeta');
+  var $search = $('spotSearch'), $searchEmpty = $('searchEmpty');
+  var $lodgeGrid = $('lodgeGrid'), $checkList = $('checkList');
+  var $checkProgressText = $('checkProgressText'), $checkProgressBar = $('checkProgressBar');
+  var $transportGrid = $('transportGrid'), $stationList = $('stationList'), $phraseGrid = $('phraseGrid');
+  var $planList = $('planList'), $planEmpty = $('planEmpty'), $planCount = $('planCount'), $planBadge = $('planBadge');
+  var $planCopy = $('planCopy'), $planClear = $('planClear');
+  var $copyFallback = $('copyFallback'), $copyFallbackMsg = $('copyFallbackMsg'), $copyFallbackText = $('copyFallbackText');
+  var $copyArea = $('copyArea');
+  var $bigKo = $('bigKo'), $bigEn = $('bigEn'), $bigRom = $('bigRom'), $bigUsage = $('bigUsage');
+  var $bigSpeakBtn = $('bigSpeakBtn');
+
+  /* ───────── toast ───────── */
+  var toastTimer = null;
+  function toast(msg) {
+    if (!$toast) return;
+    $toast.textContent = msg;
+    $toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ───────── static i18n ───────── */
+  function applyStaticI18n() {
+    document.documentElement.lang = state.lang;
+    document.title = t('docTitle');
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].innerHTML = t(nodes[i].getAttribute('data-i18n'));
+    }
+    var phs = document.querySelectorAll('[data-i18n-ph]');
+    for (var j = 0; j < phs.length; j++) {
+      phs[j].setAttribute('placeholder', t(phs[j].getAttribute('data-i18n-ph')));
+    }
+    var ar = document.querySelectorAll('[data-i18n-aria]');
+    for (var k = 0; k < ar.length; k++) {
+      ar[k].setAttribute('aria-label', t(ar[k].getAttribute('data-i18n-aria')));
+    }
+    $langKo.setAttribute('aria-pressed', state.lang === 'ko' ? 'true' : 'false');
+    $langEn.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
+    $search.setAttribute('aria-label', t('searchPh'));
+    if ($bigSpeakBtn) $bigSpeakBtn.textContent = t('phraseSpeak');
+    resetClearButton();
+    if ($copyFallbackMsg) $copyFallbackMsg.textContent = t('planCopyFail');
+  }
+
+  /* ───────── tabs ───────── */
+  function setTab(tab) {
+    if (['guide', 'stay', 'transport', 'planner'].indexOf(tab) < 0) tab = 'guide';
+    state.tab = tab;
+    save();
+    var panels = document.querySelectorAll('.panel');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].hidden = panels[i].id !== 'panel-' + tab;
+    }
+    var btns = document.querySelectorAll('.tab-btn');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute('aria-selected', btns[j].getAttribute('data-tab') === tab ? 'true' : 'false');
+    }
+    if (tab === 'planner') renderPlan();
+  }
+
+  /* ───────── plan helpers ───────── */
+  function planIndex(id) {
+    for (var i = 0; i < state.plan.length; i++) if (state.plan[i].id === id) return i;
+    return -1;
+  }
+  function isInPlan(id) { return planIndex(id) >= 0; }
+
+  function updatePlanBadge() {
+    var n = state.plan.length;
+    $planBadge.textContent = String(n);
+    $planBadge.hidden = n === 0;
+  }
+
+  function syncAddButtons(id) {
+    var added = isInPlan(id);
+    var btns = document.querySelectorAll('[data-add-id="' + id + '"]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', added ? 'true' : 'false');
+      btns[i].textContent = t(added ? 'p1Added' : 'p1Add');
+    }
+  }
+
+  function togglePlan(id) {
+    if (!ITEM_INDEX[id]) return;
+    var idx = planIndex(id);
+    if (idx >= 0) {
+      state.plan.splice(idx, 1);
+      save();
+      toast(t('toastRemoved'));
+    } else {
+      state.plan.push({ id: id, note: '' });
+      save();
+      toast(t('toastAdded'));
+    }
+    syncAddButtons(id);
+    renderPlan();
+  }
+
+  /* ───────── Tab 1: regions ───────── */
+  function renderChips() {
+    var html = '<button type="button" class="chip" data-region="all" aria-pressed="' + (state.region === 'all' ? 'true' : 'false') + '">🗺️ ' + esc(t('chipAll')) + '</button>';
+    REGIONS.forEach(function (r) {
+      html += '<button type="button" class="chip" data-region="' + r.id + '" aria-pressed="' + (state.region === r.id ? 'true' : 'false') + '">' + r.emoji + ' ' + esc(L(r.name)) + '</button>';
+    });
+    $chips.innerHTML = html;
+  }
+
+  function matches(hay, q) { return hay.toLowerCase().indexOf(q) !== -1; }
+
+  function spotCardHtml(sp) {
+    var added = isInPlan(sp.id);
+    return '<article class="spot-card" data-spot-id="' + sp.id + '">' +
+      '<div class="spot-head"><span class="spot-emoji" aria-hidden="true">' + sp.emoji + '</span><span class="spot-cat">' + esc(L(sp.cat)) + '</span></div>' +
+      '<h4>' + esc(L(sp.name)) + '</h4>' +
+      '<p class="spot-desc">' + esc(L(sp.desc)) + '</p>' +
+      '<p class="spot-tip"><b>' + esc(t('p1Tip')) + '</b>' + esc(L(sp.tip)) + '</p>' +
+      '<button type="button" class="btn-add" data-add-id="' + sp.id + '" aria-pressed="' + (added ? 'true' : 'false') + '">' + esc(t(added ? 'p1Added' : 'p1Add')) + '</button>' +
+      '</article>';
+  }
+
+  function courseCardHtml(c, r) {
+    var added = isInPlan(c.id);
+    var groups = {};
+    var order = [];
+    c.stops.forEach(function (s) {
+      if (!groups[s.day]) { groups[s.day] = []; order.push(s.day); }
+      groups[s.day].push(s);
+    });
+    var multi = order.length > 1;
+    var stopsHtml = '';
+    order.forEach(function (dayKey) {
+      var dayNum = Number(dayKey);
+      var label = multi ? (dayNum === 1 ? t('day1') : t('day2')) : '';
+      stopsHtml += '<div class="day-block">' + (label ? '<span class="day-label">' + esc(label) + '</span>' : '') + '<ol class="stops">';
+      groups[dayKey].forEach(function (s, i) {
+        stopsHtml += '<li><span class="n">' + (i + 1) + '</span>' + esc(state.lang === 'en' ? s.en : s.ko) + '</li>';
+      });
+      stopsHtml += '</ol></div>';
+    });
+    return '<article class="course-card" data-course-id="' + c.id + '">' +
+      '<div class="course-head"><span class="course-type">' + esc(t(c.type === '2d1n' ? 'c2d' : 'c1day')) + '</span><span class="course-jid">📍 ' + esc(L(r.name)) + '</span></div>' +
+      '<h4>' + esc(L(c.title)) + '</h4>' +
+      '<p class="course-summary">' + esc(L(c.summary)) + '</p>' +
+      stopsHtml +
+      '<button type="button" class="btn-add" data-add-id="' + c.id + '" aria-pressed="' + (added ? 'true' : 'false') + '">' + esc(t(added ? 'p1Added' : 'p1Add')) + '</button>' +
+      '</article>';
+  }
+
+  function renderRegions() {
+    var q = state.q.trim().toLowerCase();
+    var totalS = 0, totalC = 0;
+    var html = '';
+
+    REGIONS.forEach(function (r) {
+      if (state.region !== 'all' && state.region !== r.id) return;
+      var spots = r.spots.filter(function (sp) {
+        if (!q) return true;
+        var hay = (sp.name.ko + ' ' + sp.name.en + ' ' + sp.cat.ko + ' ' + sp.cat.en + ' ' + sp.desc.ko + ' ' + sp.desc.en + ' ' + sp.tip.ko + ' ' + sp.tip.en + ' ' + r.name.ko + ' ' + r.name.en).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      var courses = r.courses.filter(function (c) {
+        if (!q) return true;
+        var stops = c.stops.map(function (s) { return s.ko + ' ' + s.en; }).join(' ');
+        var hay = (c.title.ko + ' ' + c.title.en + ' ' + c.summary.ko + ' ' + c.summary.en + ' ' + stops + ' ' + r.name.ko + ' ' + r.name.en).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      if (q && spots.length === 0 && courses.length === 0) return;
+
+      totalS += spots.length;
+      totalC += courses.length;
+      html += '<section class="region-section" data-region-id="' + r.id + '">';
+      html += '<div class="region-head"><div class="region-emoji" aria-hidden="true">' + r.emoji + '</div><div><h3 class="region-title">' + esc(L(r.name)) + '</h3><p class="region-tag">' + esc(L(r.tag)) + '</p></div>' +
+        '<span class="region-count">' + esc(fmt('regionCount', { n: spots.length })) + '</span></div>';
+      if (spots.length) {
+        html += '<div class="sub-label">' + esc(t('p1SpotsLabel')) + '</div><div class="spot-grid">';
+        spots.forEach(function (sp) { html += spotCardHtml(sp); });
+        html += '</div>';
+      }
+      if (courses.length) {
+        html += '<div class="sub-label">' + esc(t('p1CoursesLabel')) + '</div><div class="course-grid">';
+        courses.forEach(function (c) { html += courseCardHtml(c, r); });
+        html += '</div>';
+      }
+      html += '</section>';
+    });
+
+    $results.innerHTML = html;
+    $meta.textContent = fmt('resultMeta', { s: totalS, c: totalC });
+    $searchEmpty.hidden = !(q && totalS === 0 && totalC === 0);
+  }
+
+  /* ───────── Tab 2: stay types & checklist ───────── */
+  function renderLodgeTypes() {
+    var html = '';
+    LODGE_TYPES.forEach(function (l) {
+      var other = state.lang === 'ko' ? l.en : l.ko;
+      html += '<article class="lodge-card">' +
+        '<div class="lodge-top"><span class="lodge-emoji" aria-hidden="true">' + l.emoji + '</span><h4>' + esc(l[state.lang]) + '<small>' + esc(other) + '</small></h4></div>' +
+        '<p class="lodge-feature">' + esc(L(l.feature)) + '</p>' +
+        '<p class="lodge-best"><b>' + esc(t('p2Best')) + '</b> · ' + esc(L(l.best)) + '</p>' +
+        '<p class="lodge-tip"><b>' + esc(t('p2Tip')) + '</b> · ' + esc(L(l.tip)) + '</p>' +
+        '</article>';
+    });
+    $lodgeGrid.innerHTML = html;
+  }
+
+  function updateCheckProgress() {
+    var done = 0;
+    CHECKLIST.forEach(function (c) { if (state.checks[c.id]) done++; });
+    $checkProgressText.textContent = fmt('p2CheckProgress', { n: done, total: CHECKLIST.length });
+    $checkProgressBar.style.width = Math.round(done / CHECKLIST.length * 100) + '%';
+  }
+
+  function renderChecklist() {
+    var html = '';
+    CHECKLIST.forEach(function (c) {
+      var checked = !!state.checks[c.id];
+      html += '<label class="check-item"><input type="checkbox" data-check="' + c.id + '"' + (checked ? ' checked' : '') + '>' +
+        '<span class="check-text"><b>' + esc(L(c.title)) + '</b><span>' + esc(L(c.body)) + '</span></span></label>';
+    });
+    $checkList.innerHTML = html;
+    updateCheckProgress();
+  }
+
+  /* ───────── Tab 3: transport & phrase cards ───────── */
+  function renderTransport() {
+    var html = '';
+    TRANSPORT.forEach(function (tr) {
+      var title = state.lang === 'ko' ? tr.titleKo : tr.titleEn;
+      var sub = state.lang === 'ko' ? tr.subKo : tr.subEn;
+      html += '<article class="transport-card">' +
+        '<div class="t-head"><span class="t-emoji" aria-hidden="true">' + tr.emoji + '</span><h4>' + esc(title) + '<small>' + esc(sub) + '</small></h4></div>' +
+        '<p>' + esc(L(tr.body)) + '</p>' +
+        '<p class="t-tip"><b>' + esc(t('tTip')) + '</b>' + esc(L(tr.tip)) + '</p>' +
+        '</article>';
+    });
+    $transportGrid.innerHTML = html;
+
+    var sHtml = '';
+    STATION_TIPS.forEach(function (st) {
+      var route = state.lang === 'ko' ? st.ko : st.en;
+      var tip = state.lang === 'ko' ? st.tipKo : st.tipEn;
+      sHtml += '<div class="station-item"><b>' + esc(route) + '</b>' + esc(tip) + '</div>';
+    });
+    $stationList.innerHTML = sHtml;
+  }
+
+  function renderPhrases() {
+    var html = '';
+    PHRASES.forEach(function (p, i) {
+      html += '<article class="phrase-card" data-phrase-id="' + p.id + '">' +
+        '<div class="phrase-top"><span class="phrase-usage">' + esc(L(p.usage)) + '</span><span class="phrase-num">' + pad2(i + 1) + '</span></div>' +
+        '<p class="phrase-ko" lang="ko">' + esc(p.ko) + '</p>' +
+        '<p class="phrase-en">' + esc(p.en) + '</p>' +
+        '<p class="phrase-rom">' + esc(p.rom) + '</p>' +
+        '<div class="phrase-actions">' +
+        '<button type="button" class="btn btn-teal" data-speak="' + p.id + '">' + esc(t('phraseSpeak')) + '</button>' +
+        '<button type="button" class="btn btn-outline-gold" data-big="' + p.id + '">' + esc(t('phraseBig')) + '</button>' +
+        '</div></article>';
+    });
+    $phraseGrid.innerHTML = html;
+  }
+
+  /* ───────── speech ───────── */
+  var speechOk = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof window.SpeechSynthesisUtterance !== 'undefined');
+
+  function speakKo(text) {
+    if (!speechOk) { toast(t('phraseSpeakNo')); return false; }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 0.92;
+      try {
+        var voices = window.speechSynthesis.getVoices() || [];
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('ko') === 0) { u.voice = voices[i]; break; }
+        }
+      } catch (e2) { /* voice list optional */ }
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { toast(t('phraseSpeakNo')); return false; }
+  }
+
+  function phraseById(id) {
+    for (var i = 0; i < PHRASES.length; i++) if (PHRASES[i].id === id) return PHRASES[i];
+    return null;
+  }
+
+  var bigPhraseId = null;
+  function openBig(id) {
+    var p = phraseById(id);
+    if (!p) return;
+    bigPhraseId = id;
+    $bigKo.textContent = p.ko;
+    $bigEn.textContent = p.en;
+    $bigRom.textContent = p.rom;
+    $bigUsage.textContent = t('bigUsagePrefix') + ' · ' + L(p.usage);
+    $bigSpeakBtn.textContent = t('phraseSpeak');
+    openModal($bigModal);
+    try { $('bigCloseBtn').focus(); } catch (e) { /* ignore */ }
+  }
+
+  /* ───────── modals ───────── */
+  var lastFocused = null;
+  function openModal(modal) {
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(modal) {
+    modal.hidden = true;
+    if ($installModal.hidden && $bigModal.hidden) document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') { try { lastFocused.focus(); } catch (e) { /* ignore */ } lastFocused = null; }
+  }
+  function closeAllModals() {
+    if (!$installModal.hidden) $installModal.hidden = true;
+    if (!$bigModal.hidden) $bigModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ───────── install ───────── */
+  var deferredInstall = null;
+  var $installNowBtn = $('installNowBtn');
+
+  function openInstall() {
+    if ($installNowBtn) $installNowBtn.hidden = !deferredInstall;
+    openModal($installModal);
+    try { $('installCloseBtn').focus(); } catch (e) { /* ignore */ }
+  }
+  function runDeferredInstall() {
+    if (!deferredInstall) { $installNowBtn.hidden = true; return; }
+    var ev = deferredInstall;
+    try {
+      var p = ev['prompt']();
+      deferredInstall = null;
+      $installNowBtn.hidden = true;
+      if (p && typeof p.then === 'function') {
+        p.then(function () { /* choice handled */ }).catch(function () {});
+      }
+      if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+        ev.userChoice.then(function () { /* no-op */ }).catch(function () {});
+      }
+    } catch (e) { deferredInstall = null; $installNowBtn.hidden = true; }
+  }
+
+  /* ───────── Tab 4: planner ───────── */
+  function renderPlan() {
+    if (!state.plan.length) {
+      $planList.innerHTML = '';
+      $planEmpty.hidden = false;
+    } else {
+      $planEmpty.hidden = true;
+      var html = '';
+      state.plan.forEach(function (item, i) {
+        var meta = ITEM_INDEX[item.id];
+        if (!meta) return;
+        var region = REGION_INDEX[meta.regionId];
+        var typeCls = meta.type === 'course' ? 'type-course' : 'type-spot';
+        var typeLabel = meta.type === 'course' ? t('typeCourse') : t('typeSpot');
+        html += '<div class="plan-item" data-plan-id="' + item.id + '">' +
+          '<div class="plan-order">' + (i + 1) + '</div>' +
+          '<div class="plan-main">' +
+          '<div class="plan-tags"><span class="plan-tag region">' + esc(region.emoji + ' ' + L(region.name)) + '</span><span class="plan-tag ' + typeCls + '">' + esc(typeLabel) + '</span></div>' +
+          '<div class="plan-name">' + esc(meta.emoji + ' ' + L(meta.name)) + '</div>' +
+          '<input class="plan-note" type="text" maxlength="140" data-note-id="' + item.id + '" value="' + esc(item.note) + '" placeholder="' + esc(t('planNotePh')) + '" aria-label="' + esc(t('planNotePh')) + '">' +
+          '</div>' +
+          '<div class="plan-actions">' +
+          '<button type="button" class="icon-btn" data-move="up" data-id="' + item.id + '" title="' + esc(t('planMoveUp')) + '" aria-label="' + esc(t('planMoveUp')) + '"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+          '<button type="button" class="icon-btn" data-move="down" data-id="' + item.id + '" title="' + esc(t('planMoveDown')) + '" aria-label="' + esc(t('planMoveDown')) + '"' + (i === state.plan.length - 1 ? ' disabled' : '') + '>↓</button>' +
+          '<button type="button" class="icon-btn danger" data-remove="' + item.id + '" title="' + esc(t('planRemove')) + '" aria-label="' + esc(t('planRemove')) + '">✕</button>' +
+          '</div></div>';
+      });
+      $planList.innerHTML = html;
+    }
+    $planCount.textContent = fmt('planCount', { n: state.plan.length });
+    $planCopy.disabled = state.plan.length === 0;
+    updatePlanBadge();
+  }
+
+  function movePlan(id, dir) {
+    var i = planIndex(id);
+    if (i < 0) return;
+    var j = dir === 'up' ? i - 1 : i + 1;
+    if (j < 0 || j >= state.plan.length) return;
+    var tmp = state.plan[i];
+    state.plan[i] = state.plan[j];
+    state.plan[j] = tmp;
+    save();
+    renderPlan();
+  }
+
+  function removePlan(id) {
+    var i = planIndex(id);
+    if (i < 0) return;
+    state.plan.splice(i, 1);
+    save();
+    syncAddButtons(id);
+    renderPlan();
+    toast(t('toastRemoved'));
+  }
+
+  function buildPlanText() {
+    if (!state.plan.length) return '';
+    var lines = [];
+    lines.push(t('planCopyTitle'));
+    lines.push(fmt('planCopyCount', { n: state.plan.length }));
+    lines.push('');
+    state.plan.forEach(function (item, i) {
+      var meta = ITEM_INDEX[item.id];
+      if (!meta) return;
+      var region = REGION_INDEX[meta.regionId];
+      var typeLabel = meta.type === 'course' ? t('typeCourse') : t('typeSpot');
+      lines.push((i + 1) + '. [' + L(region.name) + '] ' + L(meta.name) + ' (' + typeLabel + ')');
+      if (item.note && item.note.trim()) lines.push('   ' + t('planCopyNote') + ': ' + item.note.trim());
+    });
+    lines.push('');
+    lines.push('— K-Stay Travel');
+    return lines.join('\n');
+  }
+
+  function copyPlan() {
+    var text = buildPlanText();
+    if (!text) return;
+    $copyArea.value = text;
+    var ok = false;
+    try {
+      $copyArea.focus();
+      $copyArea.select();
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    try { $copyArea.blur(); } catch (e2) { /* ignore */ }
+    try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (e3) { /* ignore */ }
+    if (ok) {
+      $copyFallback.hidden = true;
+      toast(t('planCopied'));
+    } else {
+      $copyFallbackText.value = text;
+      $copyFallbackMsg.textContent = t('planCopyFail');
+      $copyFallback.hidden = false;
+      try { $copyFallbackText.focus(); $copyFallbackText.select(); } catch (e4) { /* ignore */ }
+    }
+  }
+
+  var clearArmed = false, clearTimer = null;
+  function resetClearButton() {
+    clearArmed = false;
+    if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; }
+    if ($planClear) $planClear.textContent = t('planClear');
+  }
+  function onClearClick() {
+    if (!state.plan.length) { toast(t('planClearedEmpty')); return; }
+    if (!clearArmed) {
+      clearArmed = true;
+      $planClear.textContent = t('planClearConfirm');
+      clearTimer = setTimeout(resetClearButton, 4000);
+      return;
+    }
+    var ids = state.plan.map(function (p) { return p.id; });
+    state.plan = [];
+    save();
+    ids.forEach(syncAddButtons);
+    resetClearButton();
+    renderPlan();
+    toast(t('planClearedToast'));
+  }
+
+  /* ───────── render all ───────── */
+  function renderAll() {
+    renderChips();
+    renderRegions();
+    renderLodgeTypes();
+    renderChecklist();
+    renderTransport();
+    renderPhrases();
+    renderPlan();
+  }
+
+  function setLang(lang) {
+    if (lang !== 'ko' && lang !== 'en') return;
+    if (lang === state.lang) return;
+    state.lang = lang;
+    save();
+    closeAllModals();
+    applyStaticI18n();
+    renderAll();
+  }
+
+  /* ───────── events ───────── */
+  function bind() {
+    $langKo.addEventListener('click', function () { setLang('ko'); });
+    $langEn.addEventListener('click', function () { setLang('en'); });
+
+    var installBtns = [$('installBtnTop'), $('installBtnHero')];
+    installBtns.forEach(function (b) { if (b) b.addEventListener('click', openInstall); });
+
+    var heroBrowse = $('heroBrowse');
+    if (heroBrowse) heroBrowse.addEventListener('click', function () {
+      setTab('guide');
+      var target = $('panel-guide');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    for (var i = 0; i < tabBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          setTab(btn.getAttribute('data-tab'));
+          var navWrap = document.querySelector('.tab-nav-wrap');
+          if (navWrap) {
+            var y = navWrap.getBoundingClientRect().top + window.pageYOffset - 78;
+            if (y > 0 && Math.abs(window.pageYOffset - y) > 4) {
+              try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+            }
+          }
+        });
+      })(tabBtns[i]);
+    }
+
+    $chips.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-region]') : null;
+      if (!btn) return;
+      var r = btn.getAttribute('data-region');
+      if (r !== 'all' && !REGION_INDEX[r]) return;
+      state.region = r;
+      save();
+      renderChips();
+      renderRegions();
+    });
+
+    $search.addEventListener('input', function () {
+      state.q = $search.value || '';
+      renderRegions();
+    });
+
+    $results.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-add-id]') : null;
+      if (!btn) return;
+      togglePlan(btn.getAttribute('data-add-id'));
+    });
+
+    $checkList.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input || !input.getAttribute) return;
+      var id = input.getAttribute('data-check');
+      if (!id) return;
+      if (input.checked) state.checks[id] = true; else delete state.checks[id];
+      save();
+      updateCheckProgress();
+    });
+
+    $phraseGrid.addEventListener('click', function (e) {
+      var sp = e.target && e.target.closest ? e.target.closest('[data-speak]') : null;
+      if (sp) {
+        var p = phraseById(sp.getAttribute('data-speak'));
+        if (p) speakKo(p.ko);
+        return;
+      }
+      var bg = e.target && e.target.closest ? e.target.closest('[data-big]') : null;
+      if (bg) openBig(bg.getAttribute('data-big'));
+    });
+
+    $bigSpeakBtn.addEventListener('click', function () {
+      var p = phraseById(bigPhraseId);
+      if (p) speakKo(p.ko);
+    });
+
+    $('installCloseBtn').addEventListener('click', function () { closeModal($installModal); });
+    $bigModal.querySelector('#bigCloseBtn').addEventListener('click', function () { closeModal($bigModal); });
+    $('bigCloseBtn2').addEventListener('click', function () { closeModal($bigModal); });
+    if ($installNowBtn) $installNowBtn.addEventListener('click', runDeferredInstall);
+
+    [$installModal, $bigModal].forEach(function (m) {
+      m.addEventListener('click', function (e) { if (e.target === m) closeModal(m); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    $planList.addEventListener('click', function (e) {
+      var mv = e.target && e.target.closest ? e.target.closest('[data-move]') : null;
+      if (mv) { movePlan(mv.getAttribute('data-id'), mv.getAttribute('data-move')); return; }
+      var rm = e.target && e.target.closest ? e.target.closest('[data-remove]') : null;
+      if (rm) removePlan(rm.getAttribute('data-remove'));
+    });
+
+    $planList.addEventListener('input', function (e) {
+      var input = e.target;
+      if (!input || !input.getAttribute) return;
+      var id = input.getAttribute('data-note-id');
+      if (!id) return;
+      var i = planIndex(id);
+      if (i < 0) return;
+      state.plan[i].note = input.value.slice(0, 140);
+      save();
+    });
+
+    $planCopy.addEventListener('click', copyPlan);
+    $planClear.addEventListener('click', onClearClick);
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      if ($installNowBtn && !$installModal.hidden) $installNowBtn.hidden = false;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      if ($installNowBtn) $installNowBtn.hidden = true;
+      toast(t('installedToast'));
+    });
+  }
+
+  /* ───────── init ───────── */
+  function init() {
+    loadState();
+    applyStaticI18n();
+    bind();
+    renderAll();
+    setTab(state.tab);
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) { /* ignore */ }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
