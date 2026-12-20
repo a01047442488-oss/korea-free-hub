@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콜아틀리에 설계기 (Call Atelier Studio) — AI 전화 응대 시나리오·대본·가상 전화 (무료)</title>
+<meta name="description" content="카페·펜션·공인중개사·병원·소규모 매장의 전화 응대 시나리오를 무료로 설계하는 오프라인 도구. 업종별 표준 빌더, 9단계 응대 플로우·대본 자동 생성, 발신자 상황 10종 가상 전화 시뮬레이터(실제 발신 없음), 고지·컴플라이언스 체크리스트 10항목, 부재중 콜백 문자 8종, HTML·TXT·JSON 내보내기와 인쇄, 글로벌·국내 서비스 비교를 로그인 없이 이 브라우저에서만 제공합니다.">
+<meta name="theme-color" content="#0B1B36">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="콜아틀리에 설계기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="콜아틀리에">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   콜아틀리에 설계기 (Call Atelier Studio)
+   Bright Editorial Luxury Theme
+   Pure White #FFFFFF · Light Sky #F4F8FF · Deep Navy #0B1B36
+   Blue Violet #453FE0 · Champagne Gold #B8924E
+   ========================================================= */
+:root {
+  --white: #FFFFFF;
+  --ice: #F4F8FF;
+  --ice-2: #E9F0FF;
+  --navy: #0B1B36;
+  --navy-2: #162C54;
+  --navy-soft: #E8EEF8;
+  --violet: #453FE0;
+  --violet-d: #2B25A8;
+  --violet-soft: #EEF0FF;
+  --violet-line: #D2D4FF;
+  --gold: #B8924E;
+  --gold-d: #8B6B2F;
+  --gold-soft: #FBF5E9;
+  --gold-line: #E9D9B7;
+  --ink: #12213A;
+  --muted: #5B6B84;
+  --line: #E1E9F4;
+  --line-2: #EEF3FA;
+  --ok: #1B7F5B;
+  --ok-soft: #E8F6EF;
+  --ok-line: #BFE3D2;
+  --warn: #94601A;
+  --warn-soft: #FDF4E4;
+  --warn-line: #F0DBB4;
+  --rose: #B23A3A;
+  --rose-soft: #FBEDED;
+  --rose-line: #EFC9C9;
+  --shadow-sm: 0 1px 2px rgba(11, 27, 54, .05), 0 2px 8px rgba(11, 27, 54, .04);
+  --shadow-md: 0 12px 32px rgba(11, 27, 54, .08);
+  --shadow-lg: 0 26px 70px rgba(11, 27, 54, .18);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --hdr: 66px;
+  --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  --display: Georgia, "Times New Roman", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html[data-fs="large"] { font-size: 18.5px; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--ink);
+  background-color: var(--ice);
+  background-image:
+    radial-gradient(1000px 520px at 90% -160px, rgba(69, 63, 224, .11), transparent 62%),
+    radial-gradient(820px 480px at -120px -80px, rgba(184, 146, 78, .14), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--ice) 420px);
+  background-repeat: no-repeat;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+[hidden] { display: none !important; }
+button, input, textarea, select { font-family: inherit; }
+a { color: var(--violet-d); }
+h1, h2, h3, h4 { margin: 0; line-height: 1.28; letter-spacing: -.02em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 200; padding: 10px 16px; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 800; text-decoration: none; }
+.skip-link:focus { left: 12px; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  appearance: none; -webkit-appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 10px 18px;
+  border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--white); color: var(--navy);
+  font-size: 0.9rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.3;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: transform .12s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.btn:hover { border-color: var(--violet-line); background: #F8FAFF; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .tab:focus-visible, .hdr-btn:focus-visible, .fs-toggle button:focus-visible, .ind-card:focus-visible, .scn-card:focus-visible, .copy-btn:focus-visible, .pgg-toggle:focus-visible, .export-btn:focus-visible {
+  outline: 3px solid rgba(69, 63, 224, .32); outline-offset: 2px;
+}
+.btn-primary { background: linear-gradient(135deg, var(--violet) 0%, var(--violet-d) 100%); color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(69, 63, 224, .28); }
+.btn-primary:hover { background: linear-gradient(135deg, #514BF0 0%, #312BB8 100%); border-color: transparent; }
+.btn-gold { background: linear-gradient(135deg, #C9A45C 0%, #A8823F 100%); color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(184, 146, 78, .26); }
+.btn-gold:hover { background: linear-gradient(135deg, #D2AE66 0%, #B08A46 100%); border-color: transparent; }
+.btn-sm { min-height: 36px; padding: 6px 13px; font-size: 0.8rem; }
+.btn-block { width: 100%; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 80;
+  background: rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-in { max-width: 1180px; margin: 0 auto; padding: 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { display: inline-flex; flex: none; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.brand-text strong { font-size: 1.02rem; font-weight: 900; color: var(--navy); letter-spacing: -.02em; white-space: nowrap; }
+.brand-text small { margin-top: 2px; font-size: 0.6rem; font-weight: 800; color: var(--gold-d); letter-spacing: .14em; white-space: nowrap; }
+.header-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.fs-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--ice); border: 1px solid var(--line); }
+.fs-toggle button { appearance: none; border: 0; background: transparent; color: var(--muted); padding: 6px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.fs-toggle button[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: 0 2px 8px rgba(11, 27, 54, .24); }
+.hdr-btn { appearance: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--navy); font-size: 0.8rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.hdr-btn:hover { border-color: var(--violet-line); background: #F8FAFF; }
+.hdr-btn.is-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+.hdr-btn.is-primary:hover { background: var(--navy-2); border-color: var(--navy-2); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 46px 0 26px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 34px; align-items: center; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 0.74rem; font-weight: 900; letter-spacing: .16em; color: var(--gold-d); text-transform: uppercase; }
+.eyebrow-line { display: inline-block; width: 34px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--violet)); border-radius: 2px; }
+.hero h1 { font-family: var(--display); font-size: clamp(2rem, 4.4vw, 3.15rem); font-weight: 700; color: var(--navy); letter-spacing: -.03em; line-height: 1.2; }
+.hero h1 em { font-style: normal; color: var(--violet); position: relative; z-index: 0; isolation: isolate; white-space: nowrap; }
+.hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 7px; background: linear-gradient(90deg, rgba(184, 146, 78, .38), rgba(69, 63, 224, .16)); border-radius: 4px; z-index: -1; }
+.hero-lead { margin: 18px 0 0; max-width: 58ch; font-size: 0.98rem; line-height: 1.78; color: #3C4D62; }
+.hero-lead b { color: var(--navy); font-weight: 800; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; list-style: none; }
+.hero-badges li { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .86); border: 1px solid var(--line); font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.hero-badges b { color: var(--navy); font-weight: 900; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+
+.hero-card { position: relative; padding: 22px; border-radius: 26px; background: linear-gradient(160deg, #FFFFFF 0%, #F3F6FF 58%, #FBF7EE 100%); border: 1px solid var(--line); box-shadow: var(--shadow-md); overflow: hidden; }
+.hero-card::before { content: ""; position: absolute; width: 240px; height: 240px; right: -80px; top: -90px; border-radius: 50%; background: radial-gradient(circle, rgba(69, 63, 224, .16), transparent 68%); pointer-events: none; }
+.hc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hc-kicker { font-size: 0.66rem; font-weight: 900; letter-spacing: .18em; color: var(--gold-d); }
+.hc-badge { padding: 4px 10px; border-radius: 999px; background: var(--violet-soft); border: 1px solid var(--violet-line); color: var(--violet-d); font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+.hc-main { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; }
+.hc-art { flex: none; }
+.hc-title { font-size: 1.1rem; font-weight: 900; color: var(--navy); }
+.hc-sub { margin-top: 4px; font-size: 0.82rem; line-height: 1.6; color: var(--muted); }
+.hc-steps { list-style: none; margin: 16px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.hc-steps li { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 12px; background: rgba(255, 255, 255, .8); border: 1px solid var(--line-2); font-size: 0.82rem; font-weight: 700; color: #2A3B55; line-height: 1.5; }
+.hc-no { flex: none; width: 22px; height: 22px; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--navy); color: #fff; font-size: 0.7rem; font-weight: 900; }
+.hc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
+.hc-stat { padding: 10px 6px; border-radius: 12px; background: rgba(255, 255, 255, .86); border: 1px solid var(--line-2); text-align: center; }
+.hc-stat b { display: block; font-size: 1.02rem; font-weight: 900; color: var(--violet-d); font-variant-numeric: tabular-nums; }
+.hc-stat span { display: block; margin-top: 2px; font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+
+/* ---------- pgg onboarding guide ---------- */
+.pgg-shell { width: 100%; max-width: 1180px; margin: 6px auto 0; padding: 0 22px; }
+#pgGuideBox.pgg { box-sizing: border-box; width: 100%; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #E1E9F4; border-radius: 20px; box-shadow: 0 14px 36px rgba(11, 27, 54, .08), 0 1px 2px rgba(11, 27, 54, .04); color: #0B1B36; font-family: inherit; font-size: 14px; line-height: 1.65; letter-spacing: -.01em; text-align: left; word-break: keep-all; overflow-wrap: anywhere; overflow: hidden; }
+#pgGuideBox.pgg *, #pgGuideBox.pgg *::before, #pgGuideBox.pgg *::after { box-sizing: border-box; }
+#pgGuideBox .pgg-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%); border-bottom: 1px solid #EEF3FA; }
+#pgGuideBox.pgg-collapsed .pgg-top { border-bottom-color: transparent; }
+#pgGuideBox .pgg-top-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+#pgGuideBox .pgg-eyebrow { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #EEF0FF; border: 1px solid #D2D4FF; color: #2B25A8; font-size: 11px; font-weight: 800; line-height: 1.3; letter-spacing: 0; white-space: nowrap; }
+#pgGuideBox .pgg-top-title { display: block; min-width: 0; font-size: 13.5px; font-weight: 800; line-height: 1.3; color: #0B1B36; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pgGuideBox .pgg-toggle { flex: none; appearance: none; -webkit-appearance: none; margin: 0; padding: 6px 13px; border: 1px solid #E1E9F4; border-radius: 999px; background: #FFFFFF; color: #0B1B36; font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; box-shadow: none; text-transform: none; transition: background-color .15s ease, border-color .15s ease; }
+#pgGuideBox .pgg-toggle:hover { background: #F4F8FF; border-color: #D2D4FF; }
+#pgGuideBox .pgg-toggle:focus-visible { outline: 3px solid rgba(69, 63, 224, .3); outline-offset: 2px; }
+#pgGuideBox .pgg-body { padding: 16px 16px 18px; }
+#pgGuideBox.pgg-collapsed .pgg-body { display: none !important; }
+#pgGuideBox .pgg-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.34fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
+#pgGuideBox .pgg-blk { min-width: 0; padding: 0 18px; margin: 0; }
+#pgGuideBox .pgg-blk:first-child { padding-left: 2px; }
+#pgGuideBox .pgg-blk:last-child { padding-right: 2px; }
+#pgGuideBox .pgg-blk + .pgg-blk { border-left: 1px solid #EEF3FA; }
+#pgGuideBox .pgg-h { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 13px; font-weight: 900; line-height: 1.35; letter-spacing: -.01em; color: #0B1B36; text-transform: none; }
+#pgGuideBox .pgg-h-ico { font-size: 14px; line-height: 1; }
+#pgGuideBox .pgg-what { margin: 0; padding: 0; font-size: 13px; line-height: 1.72; color: #3C4D62; }
+#pgGuideBox .pgg-what b { color: #0B1B36; font-weight: 800; }
+#pgGuideBox .pgg-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#pgGuideBox .pgg-steps li { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 0; font-size: 13px; line-height: 1.65; color: #3C4D62; }
+#pgGuideBox .pgg-num { flex: none; width: 22px; height: 22px; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; background: #EEF0FF; border: 1px solid #D2D4FF; color: #2B25A8; font-size: 11.5px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+#pgGuideBox .pgg-step-txt { display: block; min-width: 0; flex: 1; }
+#pgGuideBox .pgg-steps b { color: #0B1B36; font-weight: 800; }
+#pgGuideBox .pgg-who { margin: 0 0 9px; padding: 0; font-size: 13px; line-height: 1.68; color: #3C4D62; }
+#pgGuideBox .pgg-who b { color: #0B1B36; font-weight: 800; }
+#pgGuideBox .pgg-tip { margin: 0; padding: 9px 11px; border-radius: 11px; background: #FBF5E9; border: 1px solid #E9D9B7; font-size: 12.5px; line-height: 1.62; color: #5E4820; }
+#pgGuideBox .pgg-tip b { color: #4A3917; font-weight: 800; }
+
+/* ---------- Work area & tabs ---------- */
+#work { padding-top: 26px; padding-bottom: 30px; }
+.tabs { display: flex; gap: 6px; padding: 6px; border-radius: 20px; background: rgba(255, 255, 255, .86); border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 1 0 auto; appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 13px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: #43536C; font-size: 0.82rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; cursor: pointer; white-space: nowrap; transition: background-color .15s ease, color .15s ease, box-shadow .15s ease; }
+.tab:hover { background: #F4F7FF; color: var(--navy); }
+.tab.is-active { background: var(--navy); color: #fff; box-shadow: 0 8px 18px rgba(11, 27, 54, .22); }
+.tab-no { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 6px; background: var(--ice-2); color: var(--violet-d); font-size: 0.68rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.tab.is-active .tab-no { background: rgba(255, 255, 255, .18); color: #fff; }
+
+.panel { margin-top: 22px; animation: panelIn .22s ease; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.panel-head { margin: 0 0 16px; }
+.panel-kicker { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 0.68rem; font-weight: 900; letter-spacing: .16em; color: var(--gold-d); text-transform: uppercase; }
+.panel-head h2 { font-family: var(--display); font-size: clamp(1.45rem, 2.6vw, 1.95rem); font-weight: 700; color: var(--navy); letter-spacing: -.025em; }
+.panel-head p { margin-top: 8px; max-width: 76ch; font-size: 0.9rem; line-height: 1.72; color: var(--muted); }
+.panel-head p b { color: var(--navy); font-weight: 800; }
+
+.card { min-width: 0; padding: 20px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.card + .card { margin-top: 14px; }
+.card > h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; font-size: 1rem; font-weight: 900; color: var(--navy); }
+.card > h3 .h3-sub { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+
+/* ---------- Builder ---------- */
+.ind-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.ind-card { appearance: none; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 14px 13px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--white); text-align: left; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease; }
+.ind-card:hover { border-color: var(--violet-line); transform: translateY(-1px); }
+.ind-card.is-active { border-color: var(--violet); box-shadow: 0 10px 24px rgba(69, 63, 224, .18); background: linear-gradient(160deg, #FFFFFF 0%, #F1F2FF 100%); }
+.ic-emoji { font-size: 1.35rem; line-height: 1; }
+.ic-name { font-size: 0.88rem; font-weight: 900; color: var(--navy); letter-spacing: -.01em; }
+.ic-tag { font-size: 0.72rem; line-height: 1.45; color: var(--muted); word-break: keep-all; }
+.ind-card.is-active .ic-name { color: var(--violet-d); }
+
+.builder-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr); gap: 14px; align-items: start; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field.is-wide { grid-column: 1 / -1; }
+.field label { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+.field .req { display: inline-block; padding: 1px 6px; border-radius: 999px; background: var(--violet-soft); color: var(--violet-d); font-size: 0.62rem; font-weight: 900; }
+.field .opt { display: inline-block; padding: 1px 6px; border-radius: 999px; background: var(--ice); color: var(--muted); font-size: 0.62rem; font-weight: 800; }
+.field input, .field textarea { width: 100%; min-width: 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #FBFCFE; color: var(--ink); font-size: 0.87rem; line-height: 1.55; transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.field textarea { resize: vertical; min-height: 68px; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--violet); background: #fff; box-shadow: 0 0 0 4px rgba(69, 63, 224, .12); }
+.field input.is-missing, .field textarea.is-missing { border-color: #D79A9A; background: #FFF8F8; }
+.field .hint { font-size: 0.72rem; line-height: 1.5; color: var(--muted); }
+.builder-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.inline-msg { min-height: 1.2em; font-size: 0.78rem; font-weight: 700; color: var(--ok); }
+.inline-msg.is-warn { color: var(--warn); }
+.inline-msg.is-err { color: var(--rose); }
+.inline-msg.is-muted { color: var(--muted); }
+
+.preview-card { position: sticky; top: calc(var(--hdr) + 12px); }
+.mini-flow { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 0 0 12px; }
+.mf-item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px; border-radius: 12px; background: #F8FAFF; border: 1px solid var(--line-2); font-size: 0.8rem; line-height: 1.5; color: #2A3B55; }
+.mf-no { flex: none; width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; background: var(--white); border: 1px solid var(--violet-line); color: var(--violet-d); font-size: 0.68rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.mf-item.is-warn { background: var(--rose-soft); border-color: var(--rose-line); }
+.mf-item.is-warn .mf-no { border-color: var(--rose-line); color: var(--rose); background: #fff; }
+.greet-hints { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+.hint-chip { display: flex; align-items: flex-start; gap: 7px; padding: 8px 10px; border-radius: 11px; font-size: 0.78rem; font-weight: 700; line-height: 1.5; }
+.hint-chip.ok { background: var(--ok-soft); border: 1px solid var(--ok-line); color: #145C42; }
+.hint-chip.bad { background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn); }
+.preview-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.ps-item { padding: 10px; border-radius: 12px; background: #F8FAFF; border: 1px solid var(--line-2); }
+.ps-item b { display: block; font-size: 1.06rem; font-weight: 900; color: var(--violet-d); font-variant-numeric: tabular-nums; }
+.ps-item span { display: block; margin-top: 1px; font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+
+/* ---------- Script / flow ---------- */
+.script-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.76rem; font-weight: 800; color: var(--muted); }
+.meta-chip b { color: var(--navy); font-weight: 900; }
+.script-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.flow { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.flow-item { position: relative; padding: 0 0 16px 46px; }
+.flow-item::before { content: ""; position: absolute; left: 17px; top: 34px; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--violet-line), var(--line-2)); }
+.flow-item:last-child { padding-bottom: 2px; }
+.flow-item:last-child::before { display: none; }
+.fi-no { position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--navy); color: #fff; font-size: 0.84rem; font-weight: 900; font-variant-numeric: tabular-nums; box-shadow: 0 6px 14px rgba(11, 27, 54, .2); }
+.flow-item.is-warn .fi-no { background: var(--rose); box-shadow: 0 6px 14px rgba(178, 58, 58, .22); }
+.flow-item.is-greet .fi-no { background: linear-gradient(135deg, var(--violet), var(--violet-d)); }
+.fi-card { min-width: 0; padding: 14px 16px; border-radius: 16px; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.flow-item.is-warn .fi-card { border-color: var(--rose-line); background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F9 100%); }
+.fi-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 9px; }
+.fi-title { font-size: 0.95rem; font-weight: 900; color: var(--navy); }
+.fi-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 0.64rem; font-weight: 900; letter-spacing: .02em; border: 1px solid transparent; }
+.fi-badge.k-greet { background: var(--violet-soft); color: var(--violet-d); border-color: var(--violet-line); }
+.fi-badge.k-ask { background: var(--ice); color: #2B4D7E; border-color: var(--line); }
+.fi-badge.k-answer { background: var(--ok-soft); color: #145C42; border-color: var(--ok-line); }
+.fi-badge.k-collect { background: #EEF6FF; color: #1F5596; border-color: #CDE0F8; }
+.fi-badge.k-handoff { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-line); }
+.fi-badge.k-end { background: var(--gold-soft); color: var(--gold-d); border-color: var(--gold-line); }
+.fi-badge.k-notice { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-line); }
+.fi-body { display: flex; flex-direction: column; gap: 7px; }
+.say { padding: 9px 12px; border-radius: 12px; font-size: 0.85rem; line-height: 1.66; color: #22334D; word-break: keep-all; }
+.say .who { display: block; margin-bottom: 2px; font-size: 0.66rem; font-weight: 900; letter-spacing: .04em; }
+.say.ai { background: #F5F4FF; border: 1px solid var(--violet-line); }
+.say.ai .who { color: var(--violet-d); }
+.say.caller { background: #F7F9FC; border: 1px dashed var(--line); }
+.say.caller .who { color: var(--muted); }
+.fi-note { margin: 8px 0 0; font-size: 0.78rem; line-height: 1.62; color: var(--muted); }
+.fi-note b { color: var(--navy); font-weight: 800; }
+.fi-warn { display: flex; align-items: flex-start; gap: 7px; margin-top: 9px; padding: 9px 11px; border-radius: 11px; background: var(--rose-soft); border: 1px solid var(--rose-line); color: #8C2B2B; font-size: 0.79rem; font-weight: 700; line-height: 1.55; }
+.branch-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.branch-chip { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 0.72rem; font-weight: 800; color: #3F5370; }
+.collect-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.collect-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: #EEF6FF; border: 1px solid #CDE0F8; font-size: 0.72rem; font-weight: 800; color: #1F5596; }
+
+/* ---------- Simulator ---------- */
+.sim-layout { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 14px; align-items: start; }
+.scn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.scn-card { appearance: none; display: flex; align-items: flex-start; gap: 9px; min-width: 0; padding: 11px 11px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--white); text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease, transform .12s ease; }
+.scn-card:hover { border-color: var(--violet-line); transform: translateY(-1px); }
+.scn-card.is-active { border-color: var(--violet); background: linear-gradient(160deg, #FFFFFF 0%, #F1F2FF 100%); box-shadow: 0 8px 20px rgba(69, 63, 224, .16); }
+.scn-emoji { flex: none; font-size: 1.1rem; line-height: 1.2; }
+.scn-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.scn-title { font-size: 0.82rem; font-weight: 900; color: var(--navy); line-height: 1.35; }
+.scn-desc { font-size: 0.7rem; line-height: 1.45; color: var(--muted); }
+.scn-state { display: inline-flex; align-self: flex-start; margin-top: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.62rem; font-weight: 900; background: var(--ice); color: var(--muted); border: 1px solid var(--line); }
+.scn-card.is-done .scn-state { background: var(--ok-soft); color: #145C42; border-color: var(--ok-line); }
+.scn-card.is-active .scn-state { background: var(--violet-soft); color: var(--violet-d); border-color: var(--violet-line); }
+.sim-list-note { margin: 12px 0 0; font-size: 0.75rem; line-height: 1.6; color: var(--muted); }
+
+.sim-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+.phone { width: 100%; max-width: 430px; border-radius: 34px; background: #0C1526; padding: 10px; box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.phone-top { display: flex; align-items: center; justify-content: space-between; padding: 5px 14px 8px; color: #C9D6EE; font-size: 0.66rem; font-weight: 800; letter-spacing: .04em; }
+.phone-notch { width: 82px; height: 16px; border-radius: 999px; background: #060B14; }
+.phone-screen { background: linear-gradient(180deg, #FFFFFF 0%, #F6F9FF 100%); border-radius: 26px; padding: 16px 14px; min-height: 420px; display: flex; flex-direction: column; gap: 10px; }
+.phone-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.phone-bar-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: var(--rose-soft); border: 1px solid var(--rose-line); color: #8C2B2B; font-size: 0.64rem; font-weight: 900; }
+.phone-bar-step { font-size: 0.7rem; font-weight: 900; color: var(--muted); font-variant-numeric: tabular-nums; }
+.call-head { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.call-avatar { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(135deg, var(--violet-soft), #E4F1FF); border: 1px solid var(--violet-line); font-size: 1.1rem; }
+.call-meta { min-width: 0; }
+.call-meta b { display: block; font-size: 0.86rem; font-weight: 900; color: var(--navy); line-height: 1.3; }
+.call-meta span { display: block; font-size: 0.7rem; color: var(--muted); line-height: 1.4; }
+.bubbles { display: flex; flex-direction: column; gap: 8px; }
+.bubble { max-width: 92%; padding: 10px 12px; border-radius: 16px; font-size: 0.85rem; line-height: 1.62; word-break: keep-all; animation: bubbleIn .2s ease; }
+@keyframes bubbleIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.bubble .who { display: block; margin-bottom: 2px; font-size: 0.63rem; font-weight: 900; letter-spacing: .04em; }
+.bubble.caller { align-self: flex-start; background: #FFFFFF; border: 1px solid var(--line); border-bottom-left-radius: 5px; color: #22334D; box-shadow: var(--shadow-sm); }
+.bubble.caller .who { color: var(--muted); }
+.bubble.ai { align-self: flex-end; background: linear-gradient(135deg, var(--violet) 0%, var(--violet-d) 100%); border-bottom-right-radius: 5px; color: #fff; box-shadow: 0 8px 18px rgba(69, 63, 224, .22); }
+.bubble.ai .who { color: #DAD8FF; }
+.sim-warn { display: flex; align-items: flex-start; gap: 7px; padding: 9px 11px; border-radius: 12px; background: var(--rose-soft); border: 1px solid var(--rose-line); color: #8C2B2B; font-size: 0.78rem; font-weight: 700; line-height: 1.55; }
+.sim-warn.info { background: var(--warn-soft); border-color: var(--warn-line); color: var(--warn); }
+.phone-idle { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 26px 14px; }
+.phone-idle svg { flex: none; }
+.phone-idle b { font-size: 0.95rem; font-weight: 900; color: var(--navy); }
+.phone-idle p { max-width: 30ch; font-size: 0.8rem; line-height: 1.65; color: var(--muted); }
+.phone-controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 6px 4px; justify-content: center; }
+.phone-controls .btn { min-height: 40px; padding: 8px 16px; font-size: 0.82rem; }
+.phone-controls .btn-dark { background: #1B2947; color: #fff; border-color: transparent; }
+.phone-controls .btn-dark:hover { background: #24365C; border-color: transparent; }
+.sim-summary { width: 100%; max-width: 430px; }
+.sim-summary .sum-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 900; border: 1px solid transparent; }
+.sim-summary .sum-badge.ok { background: var(--ok-soft); color: #145C42; border-color: var(--ok-line); }
+.sim-summary .sum-badge.handoff { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-line); }
+.summary-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; }
+.summary-list li { display: flex; align-items: flex-start; gap: 7px; font-size: 0.82rem; line-height: 1.55; color: #2A3B55; }
+.summary-list li::before { content: "•"; color: var(--violet); font-weight: 900; }
+.summary-list li.warn { color: #8C2B2B; font-weight: 700; }
+
+/* ---------- Compliance ---------- */
+.check-progress { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.cp-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.cp-top b { font-size: 0.95rem; font-weight: 900; color: var(--navy); }
+.cp-top span { font-size: 0.8rem; font-weight: 800; color: var(--muted); }
+.bar { width: 100%; height: 12px; border-radius: 999px; background: var(--ice-2); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--violet) 0%, #7A75FF 55%, var(--gold) 100%); transition: width .25s ease; }
+.check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.check-item { display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 13px 14px; border-radius: 16px; background: var(--white); border: 1.5px solid var(--line); box-shadow: var(--shadow-sm); cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.check-item:hover { border-color: var(--violet-line); }
+.check-item.is-on { border-color: var(--ok-line); background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF7 100%); }
+.ci-box { flex: none; width: 24px; height: 24px; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; color: transparent; font-size: 0.8rem; font-weight: 900; transition: background-color .15s ease, border-color .15s ease; }
+.check-item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check-item input:focus-visible + .ci-box { outline: 3px solid rgba(69, 63, 224, .32); outline-offset: 2px; }
+.check-item.is-on .ci-box { background: var(--ok); border-color: var(--ok); color: #fff; }
+.ci-body { min-width: 0; flex: 1; }
+.ci-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+.ci-title { font-size: 0.87rem; font-weight: 900; color: var(--navy); line-height: 1.42; }
+.ci-desc { font-size: 0.78rem; line-height: 1.62; color: var(--muted); }
+.ci-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 0.62rem; font-weight: 900; border: 1px solid transparent; white-space: nowrap; }
+.ci-badge.must { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-line); }
+.ci-badge.rec { background: var(--gold-soft); color: var(--gold-d); border-color: var(--gold-line); }
+.ci-no { flex: none; font-size: 0.68rem; font-weight: 900; color: var(--violet-d); font-variant-numeric: tabular-nums; }
+.notice-card { margin-top: 14px; background: linear-gradient(160deg, #FFFFFF 0%, #FAFBFF 100%); }
+.notice-card p { font-size: 0.82rem; line-height: 1.7; color: #3C4D62; }
+.notice-card p + p { margin-top: 6px; }
+.notice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+
+/* ---------- SMS templates ---------- */
+.sms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sms-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sms-head { display: flex; align-items: center; gap: 8px; }
+.sms-emoji { flex: none; font-size: 1.1rem; line-height: 1; }
+.sms-title { font-size: 0.9rem; font-weight: 900; color: var(--navy); }
+.sms-desc { margin-left: auto; font-size: 0.68rem; font-weight: 800; color: var(--violet-d); background: var(--violet-soft); border: 1px solid var(--violet-line); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.sms-area { width: 100%; min-height: 108px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #FBFCFE; color: var(--ink); font-size: 0.85rem; line-height: 1.62; resize: vertical; }
+.sms-area:focus { outline: none; border-color: var(--violet); background: #fff; box-shadow: 0 0 0 4px rgba(69, 63, 224, .12); }
+.sms-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.sms-count { font-size: 0.72rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sms-count b { color: var(--navy); }
+
+/* ---------- Shelf / export ---------- */
+.export-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.export-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.export-btn { appearance: none; display: flex; align-items: center; gap: 9px; min-width: 0; padding: 12px 13px; border-radius: 14px; border: 1.5px solid var(--line); background: #FBFCFE; color: var(--navy); text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, transform .12s ease; }
+.export-btn:hover { border-color: var(--violet-line); background: #F6F8FF; transform: translateY(-1px); }
+.export-btn .eb-ico { flex: none; font-size: 1.15rem; }
+.export-btn b { display: block; font-size: 0.84rem; font-weight: 900; line-height: 1.3; }
+.export-btn span { display: block; font-size: 0.69rem; color: var(--muted); line-height: 1.4; }
+.shelf-list { display: flex; flex-direction: column; gap: 8px; }
+.shelf-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 14px; background: #F8FAFF; border: 1px solid var(--line-2); }
+.si-main { min-width: 0; }
+.si-title { font-size: 0.85rem; font-weight: 900; color: var(--navy); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
+.si-meta { font-size: 0.7rem; color: var(--muted); line-height: 1.4; }
+.si-actions { display: flex; gap: 6px; flex: none; }
+.empty-note { padding: 16px 12px; border-radius: 14px; border: 1px dashed var(--line); background: #FBFCFE; font-size: 0.82rem; line-height: 1.65; color: var(--muted); text-align: center; }
+.shelf-note { margin-top: 10px; font-size: 0.78rem; line-height: 1.65; color: var(--muted); }
+.shelf-note b { color: var(--navy); }
+
+/* ---------- Compare ---------- */
+.cmp-pos { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 14px; align-items: center; margin-bottom: 14px; background: linear-gradient(150deg, #FFFFFF 0%, #F1F4FF 55%, #FBF7EE 100%); }
+.cmp-pos h3 { margin: 0 0 6px; }
+.cmp-pos p { font-size: 0.86rem; line-height: 1.72; color: #3C4D62; }
+.cmp-pos p b { color: var(--navy); font-weight: 800; }
+.cmp-pos-facts { display: flex; flex-direction: column; gap: 7px; }
+.cmp-fact { display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border-radius: 12px; background: rgba(255, 255, 255, .85); border: 1px solid var(--line); font-size: 0.78rem; font-weight: 700; color: #2A3B55; line-height: 1.5; }
+.cmp-fact-ico { flex: none; }
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--line-2); }
+table.cmp { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.8rem; line-height: 1.58; }
+table.cmp thead th { position: sticky; top: 0; padding: 10px 11px; background: #F4F7FF; color: var(--navy); font-size: 0.74rem; font-weight: 900; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+table.cmp tbody td { padding: 11px; vertical-align: top; border-bottom: 1px solid var(--line-2); color: #33445D; }
+table.cmp tbody tr:last-child td { border-bottom: 0; }
+table.cmp tbody tr:nth-child(even) td { background: #FAFCFF; }
+.cmp-name { display: flex; flex-direction: column; gap: 4px; min-width: 118px; }
+.cmp-name a { font-size: 0.84rem; font-weight: 900; color: var(--violet-d); text-decoration: none; }
+.cmp-name a:hover { text-decoration: underline; }
+.cmp-name small { font-size: 0.68rem; color: var(--muted); }
+.cmp-price { font-weight: 700; color: var(--navy); }
+.cmp-tag { display: inline-flex; align-self: flex-start; padding: 1px 7px; border-radius: 999px; background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn); font-size: 0.64rem; font-weight: 900; white-space: nowrap; }
+.cmp-note { margin-top: 12px; font-size: 0.78rem; line-height: 1.68; color: var(--muted); }
+.cmp-note b { color: var(--navy); }
+
+/* ---------- Footer ---------- */
+.site-footer { margin-top: 30px; padding: 26px 0 34px; background: var(--navy); color: #C9D6EE; }
+.footer-in { max-width: 1180px; margin: 0 auto; padding: 0 22px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.foot-brand { display: flex; align-items: center; gap: 10px; }
+.foot-brand strong { display: block; font-size: 1rem; font-weight: 900; color: #fff; }
+.foot-brand small { display: block; margin-top: 2px; font-size: 0.62rem; font-weight: 800; letter-spacing: .14em; color: #D8BE8B; }
+.foot-note { margin-top: 10px; font-size: 0.78rem; line-height: 1.72; color: #AFC0DA; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.foot-links button { appearance: none; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); color: #E6EDF9; padding: 7px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+.foot-links button:hover { background: rgba(255, 255, 255, .14); }
+.foot-copy { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 0.72rem; color: #8FA3C2; }
+
+/* ---------- Install modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(11, 27, 54, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.modal-box { width: 100%; max-width: 480px; max-height: calc(100vh - 36px); overflow-y: auto; padding: 20px; border-radius: 22px; background: #fff; box-shadow: var(--shadow-lg); }
+.modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.modal-top h3 { font-size: 1.05rem; font-weight: 900; color: var(--navy); }
+.modal-top p { margin-top: 4px; font-size: 0.8rem; line-height: 1.6; color: var(--muted); }
+.modal-close { appearance: none; flex: none; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 1rem; font-weight: 900; cursor: pointer; }
+.insp-tabs { display: flex; gap: 6px; margin: 14px 0 12px; }
+.insp-tab { flex: 1; appearance: none; padding: 8px 8px; border-radius: 11px; border: 1.5px solid var(--line); background: #F8FAFF; color: var(--muted); font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+.insp-tab.is-active { border-color: var(--violet); background: var(--violet-soft); color: var(--violet-d); }
+.insp-pane { font-size: 0.84rem; line-height: 1.7; color: #33445D; }
+.insp-pane ol { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.insp-pane b { color: var(--navy); }
+.modal-note { margin-top: 12px; font-size: 0.76rem; line-height: 1.6; color: var(--muted); }
+
+/* ---------- Print ---------- */
+#printSheet { display: none; }
+.print-header { display: none; }
+@media print {
+  body { background: #fff !important; color: #000; }
+  body > *:not(#printSheet) { display: none !important; }
+  #printSheet { display: block !important; padding: 0; font-family: var(--font); color: #111; }
+  #printSheet .print-header { display: block !important; margin: 0 0 14px; border-bottom: 2px solid #0B1B36; padding-bottom: 8px; }
+  #printSheet .print-header h1 { margin: 0; font-size: 17pt; color: #0B1B36; }
+  #printSheet .print-header p { margin: 3px 0 0; font-size: 9.5pt; color: #555; }
+  #printSheet h2 { margin: 16px 0 6px; font-size: 12.5pt; color: #0B1B36; border-left: 4px solid #453FE0; padding-left: 8px; }
+  #printSheet h3 { margin: 11px 0 4px; font-size: 10.5pt; color: #0B1B36; }
+  #printSheet p, #printSheet li { font-size: 9.5pt; line-height: 1.6; }
+  #printSheet ul, #printSheet ol { padding-left: 18px; }
+  #printSheet .pstep { margin: 0 0 8px; page-break-inside: avoid; }
+  #printSheet .pstep .ptitle { font-weight: 800; }
+  #printSheet .pstep .pai { color: #222; }
+  #printSheet .pstep .pnote { color: #555; font-size: 8.8pt; }
+  #printSheet .pfoot { margin-top: 14px; border-top: 1px solid #ccc; padding-top: 6px; font-size: 8.4pt; color: #666; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .hero-card { max-width: 560px; }
+  .builder-grid { grid-template-columns: minmax(0, 1fr); }
+  .preview-card { position: static; }
+  .sim-layout { grid-template-columns: minmax(0, 1fr); }
+  .ind-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .export-grid { grid-template-columns: minmax(0, 1fr); }
+  .cmp-pos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  #pgGuideBox .pgg-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #pgGuideBox .pgg-blk { padding: 0; }
+  #pgGuideBox .pgg-blk + .pgg-blk { border-left: 0; border-top: 1px solid #EEF3FA; padding-top: 14px; }
+  .check-grid { grid-template-columns: minmax(0, 1fr); }
+  .sms-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-in { grid-template-columns: minmax(0, 1fr); }
+  .foot-links { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .wrap, .pgg-shell { padding: 0 14px; }
+  .header-in { padding: 8px 12px; gap: 8px; }
+  .brand-text small { display: none; }
+  .brand-text strong { font-size: 0.95rem; }
+  .header-tools { gap: 5px; }
+  .hdr-btn { padding: 6px 9px; font-size: 0.72rem; }
+  .hdr-btn .hb-txt { display: none; }
+  .fs-toggle button { padding: 6px 8px; font-size: 0.7rem; }
+  .hero { padding: 26px 0 18px; }
+  .hero-card { padding: 16px; border-radius: 20px; }
+  .hc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #pgGuideBox.pgg { border-radius: 16px; }
+  #pgGuideBox .pgg-top { padding: 10px 12px; gap: 8px; }
+  #pgGuideBox .pgg-eyebrow { padding: 3px 8px; font-size: 10px; }
+  #pgGuideBox .pgg-top-title { font-size: 12.5px; }
+  #pgGuideBox .pgg-toggle { padding: 5px 11px; font-size: 11.5px; }
+  #pgGuideBox .pgg-body { padding: 13px 12px 15px; }
+  #pgGuideBox .pgg-what, #pgGuideBox .pgg-steps li, #pgGuideBox .pgg-who { font-size: 12.8px; }
+  #pgGuideBox .pgg-tip { font-size: 12.2px; padding: 8px 10px; }
+  .ind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ind-card { padding: 11px 10px; }
+  .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 15px; border-radius: 18px; }
+  .flow-item { padding-left: 38px; }
+  .fi-no { width: 30px; height: 30px; border-radius: 10px; font-size: 0.78rem; }
+  .flow-item::before { left: 14px; top: 30px; }
+  .scn-grid { grid-template-columns: minmax(0, 1fr); }
+  .export-buttons { grid-template-columns: minmax(0, 1fr); }
+  .phone { border-radius: 28px; padding: 8px; }
+  .phone-screen { border-radius: 21px; padding: 13px 11px; min-height: 360px; }
+  .tab { padding: 9px 11px; font-size: 0.77rem; }
+  .tabs { border-radius: 16px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#work">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+          <rect x="1" y="1" width="38" height="38" rx="12" fill="#FFFFFF" stroke="#0B1B36" stroke-width="1.6"/>
+          <circle cx="20" cy="20" r="13.2" fill="#F4F8FF" stroke="#C6A15B" stroke-width="1.2"/>
+          <rect x="10.5" y="13" width="19" height="12" rx="5" fill="#453FE0"/>
+          <path d="M14 24.5 L12.4 29 L18 25 Z" fill="#453FE0"/>
+          <text x="20" y="21.8" text-anchor="middle" font-size="7.4" font-weight="800" fill="#FFFFFF" font-family="Arial, sans-serif">AI</text>
+          <path d="M31 15.5 Q33.4 20 31 24.5" stroke="#8A86FF" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+          <circle cx="32.2" cy="10.4" r="1.7" fill="#C6A15B"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>콜아틀리에 설계기</strong>
+        <small>CALL ATELIER STUDIO</small>
+      </span>
+    </div>
+    <div class="header-tools">
+      <div class="fs-toggle" role="group" aria-label="글씨 크기">
+        <button type="button" id="fsNormal" aria-pressed="true">보통</button>
+        <button type="button" id="fsLarge" aria-pressed="false">글씨 크게</button>
+      </div>
+      <button type="button" class="hdr-btn" id="btnPrintTop" title="현재 화면 인쇄"><span aria-hidden="true">🖨</span><span class="hb-txt"> 인쇄</span></button>
+      <button type="button" class="hdr-btn is-primary" id="btnInstall"><span aria-hidden="true">📲</span><span class="hb-txt"> 앱 설치</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span>AI Phone Reception Studio</p>
+      <h1>AI가 받는 전화,<br><em>대본 한 장</em>이면 준비 끝.</h1>
+      <p class="hero-lead">카페·펜션·공인중개사·병원·동네 가게를 위한 <b>업종별 전화 응대 시나리오 설계기</b>예요. 인사말·영업시간·주차·예약·가격·민원 규칙만 입력하면 <b>9단계 응대 플로우와 완성 대본</b>이 자동으로 만들어지고, <b>발신자 상황 10종 가상 전화</b>로 미리 연습할 수 있어요. 실제 전화 발신은 없고, 입력은 이 브라우저에만 저장됩니다.</p>
+      <ul class="hero-badges">
+        <li><b>100%</b> 무료</li>
+        <li><b>로그인</b> 없음</li>
+        <li>입력은 <b>내 브라우저에만</b></li>
+        <li><b>오프라인</b> 설치형 PWA</li>
+      </ul>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-goto="builder">설계 시작하기 →</button>
+        <button type="button" class="btn" data-goto="sim">가상 전화 연습</button>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="사용 흐름 요약">
+      <div class="hc-top">
+        <span class="hc-kicker">CALL ATELIER</span>
+        <span class="hc-badge">무료 · 오프라인</span>
+      </div>
+      <div class="hc-main">
+        <svg class="hc-art" viewBox="0 0 96 96" width="86" height="86" role="img" aria-label="AI 전화 응대 일러스트">
+          <circle cx="48" cy="48" r="44" fill="#FFFFFF" stroke="#0B1B36" stroke-width="2"/>
+          <circle cx="48" cy="48" r="36" fill="#F4F8FF" stroke="#C6A15B" stroke-width="1.4"/>
+          <rect x="22" y="30" width="40" height="25" rx="9" fill="#453FE0"/>
+          <path d="M30 54 L26 65 L40 55 Z" fill="#453FE0"/>
+          <text x="42" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF" font-family="Arial, sans-serif">AI</text>
+          <path d="M68 34 Q74 44 68 54" stroke="#8A86FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M75 28 Q85 44 75 60" stroke="#C6A15B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="76" cy="20" r="4" fill="#C6A15B"/>
+        </svg>
+        <div>
+          <h2 class="hc-title">전화 응대 설계 카드</h2>
+          <p class="hc-sub">빌더 → 플로우·대본 → 가상 전화 → 체크리스트 → 콜백 문자 → 보관함·내보내기 → 비교. 순서대로 따라오면 한 장의 응대 정책서가 완성됩니다.</p>
+        </div>
+      </div>
+      <ol class="hc-steps">
+        <li><span class="hc-no">1</span>응대 빌더 — 업종 선택 + 인사말·영업시간·주차·예약·가격·민원 규칙 입력</li>
+        <li><span class="hc-no">2</span>플로우·대본 — 9단계 응대 자동 생성 + HTML·TXT·JSON 내보내기·인쇄</li>
+        <li><span class="hc-no">3</span>가상 전화 — 발신자 상황 10종 단계별 연습 + 사람 연결 경고</li>
+        <li><span class="hc-no">4</span>컴플라이언스·문자 — 체크 10항목 + 부재중 콜백 문자 8종</li>
+      </ol>
+      <div class="hc-stats">
+        <div class="hc-stat"><b>9단계</b><span>응대 플로우</span></div>
+        <div class="hc-stat"><b>10종</b><span>가상 상황</span></div>
+        <div class="hc-stat"><b>10항목</b><span>고지·점검</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- pgg:begin : 처음 방문 온보딩 안내 카드 -->
+<div class="pgg-shell">
+<div id="pgGuideBox" class="pgg" role="region" aria-label="콜아틀리에 설계기 처음 방문 안내">
+  <div class="pgg-top">
+    <div class="pgg-top-l">
+      <span class="pgg-eyebrow">처음 오셨나요?</span>
+      <span class="pgg-top-title">콜아틀리에 설계기 사용 안내</span>
+    </div>
+    <button type="button" class="pgg-toggle" aria-expanded="true" aria-controls="pggBody">접기</button>
+  </div>
+  <div class="pgg-body" id="pggBody">
+    <div class="pgg-grid">
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">📖</span>이 플랫폼은?</h3>
+        <p class="pgg-what">카페·펜션·공인중개사·병원·소규모 매장의 전화 응대를 <b>AI가 받을 수 있도록 시나리오와 대본을 설계</b>하는 무료 도구예요. 업종을 고르고 인사말·영업시간·주차·예약·가격·민원 규칙을 입력하면 <b>9단계 응대 플로우와 완성 대본</b>이 자동으로 만들어지고, <b>발신자 상황 10종 가상 전화</b>로 연습할 수 있어요. 실제 전화 발신·수신·녹음은 하지 않고, 입력은 이 브라우저(localStorage)에만 저장돼요.</p>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🧭</span>따라 하기 4단계</h3>
+        <ol class="pgg-steps">
+          <li><span class="pgg-num" aria-hidden="true">1</span><span class="pgg-step-txt"><b>1 응대 빌더</b>에서 업종 카드를 고르고 업체명·인사말·영업시간·주차·예약·가격·민원 규칙을 확인·수정한 뒤 <b>[설계 반영하고 대본 보기 →]</b>를 누릅니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">2</span><span class="pgg-step-txt"><b>2 플로우·대본</b>에서 자동 생성된 9단계 응대와 대본을 확인하고, <b>[보관함에 저장]</b> 또는 <b>HTML·TXT·JSON 내보내기·인쇄</b>로 남깁니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">3</span><span class="pgg-step-txt"><b>3 가상 전화</b>에서 발신자 상황 10종을 골라 단계별 응대를 연습하고, 빨간 <b>사람 연결 필요 지점</b> 경고를 확인합니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">4</span><span class="pgg-step-txt"><b>4 컴플라이언스</b>의 10항목을 점검하고 <b>5 콜백 문자</b> 8종을 다듬어 복사한 뒤, <b>7 글로벌·국내 비교</b>에서 실제 도입할 서비스를 살펴봅니다.</span></li>
+        </ol>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">💡</span>추천 대상 &amp; 꿀팁</h3>
+        <p class="pgg-who"><b>이런 분께 추천해요.</b> 카페·펜션·부동산·병원·동네 가게를 혼자 또는 적은 인원으로 운영하며 전화를 자주 못 받는 분, AI 전화 응대를 도입하기 전에 대본·고지·사람 연결 규칙을 먼저 정리하고 싶은 분.</p>
+        <p class="pgg-tip"><b>꿀팁.</b> 글씨가 작으면 오른쪽 위 <b>[글씨 크게]</b>를 누르세요. 실제 통화를 붙이려면 7 글로벌·국내 비교의 서비스가 필요하며, 이 도구는 시나리오 설계·연습·문서화까지만 무료로 돕습니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- pgg:end -->
+
+<main id="work" class="wrap">
+  <nav class="tabs" role="tablist" aria-label="진행 단계">
+    <button class="tab is-active" id="tab-builder" data-tab="builder" role="tab" aria-selected="true" aria-controls="panel-builder" type="button"><span class="tab-no">1</span><span class="tab-txt">응대 빌더</span></button>
+    <button class="tab" id="tab-script" data-tab="script" role="tab" aria-selected="false" aria-controls="panel-script" type="button"><span class="tab-no">2</span><span class="tab-txt">플로우·대본</span></button>
+    <button class="tab" id="tab-sim" data-tab="sim" role="tab" aria-selected="false" aria-controls="panel-sim" type="button"><span class="tab-no">3</span><span class="tab-txt">가상 전화</span></button>
+    <button class="tab" id="tab-check" data-tab="check" role="tab" aria-selected="false" aria-controls="panel-check" type="button"><span class="tab-no">4</span><span class="tab-txt">컴플라이언스</span></button>
+    <button class="tab" id="tab-sms" data-tab="sms" role="tab" aria-selected="false" aria-controls="panel-sms" type="button"><span class="tab-no">5</span><span class="tab-txt">콜백 문자</span></button>
+    <button class="tab" id="tab-shelf" data-tab="shelf" role="tab" aria-selected="false" aria-controls="panel-shelf" type="button"><span class="tab-no">6</span><span class="tab-txt">보관함·내보내기</span></button>
+    <button class="tab" id="tab-compare" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare" type="button"><span class="tab-no">7</span><span class="tab-txt">글로벌·국내 비교</span></button>
+  </nav>
+
+  <!-- 1. Builder -->
+  <section class="panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder">
+    <div class="panel-head">
+      <p class="panel-kicker">Step 01 · Scenario Builder</p>
+      <h2>업종별 표준 전화 응대 시나리오 빌더</h2>
+      <p>업종 카드를 고르면 <b>표준 응대 기본값</b>이 채워집니다. 우리 매장에 맞게 고친 뒤 <b>[설계 반영하고 대본 보기 →]</b>를 누르면 플로우·대본·시뮬레이터·문자 템플릿에 바로 적용돼요. 입력 내용은 서버로 보내지 않고 이 브라우저에만 저장됩니다.</p>
+    </div>
+    <div class="ind-grid" id="indGrid" role="group" aria-label="업종 선택"></div>
+    <div class="builder-grid">
+      <div class="card form-card">
+        <h3>매장 정보와 응대 규칙 <span class="h3-sub" id="formSaved">자동 저장됨</span></h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="fBiz">업체명 <span class="req">필수</span></label>
+            <input id="fBiz" type="text" autocomplete="off" placeholder="예: 햇살카페">
+          </div>
+          <div class="field">
+            <label for="fHours">영업시간 <span class="req">필수</span></label>
+            <input id="fHours" type="text" autocomplete="off">
+          </div>
+          <div class="field is-wide">
+            <label for="fGreeting">첫 인사말 <span class="req">필수</span></label>
+            <textarea id="fGreeting" rows="2"></textarea>
+            <span class="hint">통화 첫머리에 AI 자동 응대 사실과 녹음 고지를 넣어요. 빠져 있으면 대본에서 자동으로 보완해 드려요.</span>
+          </div>
+          <div class="field">
+            <label for="fClosed">휴무일</label>
+            <input id="fClosed" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fAddress">위치·주소 <span class="opt">선택</span></label>
+            <input id="fAddress" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fParking">주차 안내</label>
+            <input id="fParking" type="text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fBooking">예약 규칙</label>
+            <input id="fBooking" type="text" autocomplete="off">
+          </div>
+          <div class="field is-wide">
+            <label for="fPrice">가격·메뉴 안내</label>
+            <input id="fPrice" type="text" autocomplete="off">
+          </div>
+          <div class="field is-wide">
+            <label for="fMiss">부재중·영업시간 외 응대</label>
+            <textarea id="fMiss" rows="2"></textarea>
+          </div>
+          <div class="field is-wide">
+            <label for="fComplaint">민원·사람 연결 규칙</label>
+            <textarea id="fComplaint" rows="2"></textarea>
+          </div>
+          <div class="field is-wide">
+            <label for="fFallback">확실하지 않을 때 안내 <span class="opt">선택</span></label>
+            <input id="fFallback" type="text" autocomplete="off">
+          </div>
+        </div>
+        <div class="builder-actions">
+          <button type="button" class="btn btn-primary" id="btnApply">설계 반영하고 대본 보기 →</button>
+          <button type="button" class="btn" id="btnResetIndustry">업종 기본값으로 되돌리기</button>
+          <button type="button" class="btn btn-gold" id="btnFixGreet">첫 인사에 고지 문구 넣기</button>
+        </div>
+        <p class="inline-msg" id="builderNote" role="status" aria-live="polite"></p>
+      </div>
+      <aside class="card preview-card">
+        <h3>설계 미리보기</h3>
+        <div class="preview-stats">
+          <div class="ps-item"><b id="psSteps">9</b><span>응대 단계</span></div>
+          <div class="ps-item"><b id="psFilled">0 / 9</b><span>핵심 입력 완료</span></div>
+        </div>
+        <div class="greet-hints" id="greetHints"></div>
+        <ol class="mini-flow" id="previewFlow"></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Script / flow -->
+  <section class="panel" id="panel-script" role="tabpanel" aria-labelledby="tab-script" hidden>
+    <div class="panel-head">
+      <p class="panel-kicker">Step 02 · Flow &amp; Script</p>
+      <h2>응대 플로우 · 완성 대본</h2>
+      <p>입력한 내용으로 만든 <b>9단계 응대 플로우와 대본</b>입니다. 첫머리에는 AI 사실 선고지와 녹음 고지가 들어가고, 민원·결제·계약·응급·사람 요청에는 <b>사람 연결 규칙</b>이 붙어요. 통화 요약은 참고용이며 확정 내용은 사람이 직접 확인합니다.</p>
+    </div>
+    <div class="script-toolbar">
+      <span class="meta-chip">업종 <b id="metaIndustry">-</b></span>
+      <span class="meta-chip">업체 <b id="metaBiz">-</b></span>
+      <span class="meta-chip">응대 단계 <b>9</b></span>
+      <span class="meta-chip">사람 연결·승인 <b id="metaWarn">0곳</b></span>
+    </div>
+    <div class="script-actions">
+      <button type="button" class="btn btn-sm btn-primary" id="btnCopyScript">📋 대본 전체 복사</button>
+      <button type="button" class="btn btn-sm" id="btnSaveShelf">💾 보관함에 저장</button>
+      <button type="button" class="btn btn-sm" id="btnGoExport">⬇ 내보내기·인쇄</button>
+      <button type="button" class="btn btn-sm btn-gold" id="btnGoSim">📞 가상 전화로 연습</button>
+    </div>
+    <p class="inline-msg" id="scriptMsg" role="status" aria-live="polite"></p>
+    <ol class="flow" id="flowList"></ol>
+  </section>
+
+  <!-- 3. Simulator -->
+  <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+    <div class="panel-head">
+      <p class="panel-kicker">Step 03 · Virtual Call</p>
+      <h2>가상 전화 시뮬레이터</h2>
+      <p>발신자 상황 10종을 골라, 대본대로 응대가 이어지는지 단계별로 확인하세요. <b>실제 전화 발신·수신은 없고</b>, 이 화면 안에서만 연습합니다. <b>사람 연결이 필요한 지점</b>은 빨간 경고로 표시돼요.</p>
+    </div>
+    <div class="sim-layout">
+      <div class="card sim-list">
+        <h3>발신자 상황 10종 <span class="h3-sub" id="simDoneCount">테스트 완료 0 / 10</span></h3>
+        <div class="scn-grid" id="simScenarios"></div>
+        <p class="sim-list-note">※ 응대 문구는 지금 <b>1 응대 빌더</b>에 입력된 내용을 그대로 사용합니다. 실제 전화는 발신되지 않습니다.</p>
+      </div>
+      <div class="sim-stage">
+        <div class="phone" id="phoneFrame">
+          <div class="phone-top">
+            <span>9:41</span>
+            <span class="phone-notch" aria-hidden="true"></span>
+            <span>가상 통화</span>
+          </div>
+          <div class="phone-screen" id="phoneScreen"></div>
+          <div class="phone-controls" id="phoneControls"></div>
+        </div>
+        <div class="card sim-summary" id="simSummary" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Compliance -->
+  <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+    <div class="panel-head">
+      <p class="panel-kicker">Step 04 · Notice &amp; Compliance</p>
+      <h2>고지·컴플라이언스 체크리스트 10항목</h2>
+      <p>AI 전화 응대를 도입하기 전에 꼭 챙겨야 할 <b>고지·개인정보·사람 승인·응급 전환</b> 항목입니다. 항목을 누르면 점검 완료로 표시되고 이 브라우저에 저장돼요. <b>필수 7항목</b>은 도입 전에 반드시 확인하세요.</p>
+    </div>
+    <div class="card check-progress">
+      <div class="cp-top">
+        <b>고지·컴플라이언스 점검표</b>
+        <span id="chkCount">0 / 10 통과</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="chkBarWrap"><i id="chkBar"></i></div>
+    </div>
+    <div class="check-grid" id="checkList"></div>
+    <div class="card notice-card">
+      <p><b>안내.</b> 이 체크리스트는 소상공인이 AI 전화 응대를 도입하기 전에 스스로 점검하도록 돕는 <b>일반 안내</b>예요. 법률·세무·의료 자문이 아니며, 실제 도입 시에는 개인정보 보호법·정보통신망법과 업종별 규정(의료광고·중개·숙박 등)을 최신 내용으로 확인해 주세요.</p>
+      <div class="notice-actions">
+        <button type="button" class="btn btn-sm btn-primary" id="btnFixGreet2">첫 인사에 고지 문구 넣기</button>
+        <button type="button" class="btn btn-sm" id="btnCheckReset">모두 해제</button>
+        <span class="inline-msg" id="checkMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SMS templates -->
+  <section class="panel" id="panel-sms" role="tabpanel" aria-labelledby="tab-sms" hidden>
+    <div class="panel-head">
+      <p class="panel-kicker">Step 05 · Callback SMS</p>
+      <h2>부재중 콜백 문자 템플릿 8종</h2>
+      <p>전화를 못 받았거나 영업시간이 지난 뒤 보낼 문자 8종입니다. <b>[대괄호]</b> 부분만 바꿔 쓰세요. 문자 발송 기능은 없고, <b>[복사]</b>를 눌러 쓰시는 문자 앱에 붙여넣으면 됩니다. 수정한 문구는 이 브라우저에 저장돼요.</p>
+    </div>
+    <p class="inline-msg" id="smsMsg" role="status" aria-live="polite"></p>
+    <div class="sms-grid" id="smsList"></div>
+  </section>
+
+  <!-- 6. Shelf / export -->
+  <section class="panel" id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" hidden>
+    <div class="panel-head">
+      <p class="panel-kicker">Step 06 · Save &amp; Export</p>
+      <h2>보관함 · 내보내기 · 인쇄</h2>
+      <p>지금 설계한 응대 플로우·대본·체크리스트·콜백 문자를 <b>HTML 정책서, TXT 대본, JSON 데이터</b>로 내려받거나 인쇄·PDF로 저장하세요. 보관함은 이 브라우저(localStorage)에만 저장됩니다.</p>
+    </div>
+    <div class="export-grid">
+      <div class="card">
+        <h3>현재 설계 내보내기</h3>
+        <div class="export-buttons">
+          <button type="button" class="export-btn" id="btnExportHtml"><span class="eb-ico" aria-hidden="true">📄</span><span><b>HTML 정책서</b><span>인쇄·공유용 한 장 문서</span></span></button>
+          <button type="button" class="export-btn" id="btnExportTxt"><span class="eb-ico" aria-hidden="true">📝</span><span><b>TXT 대본</b><span>UTF-8 BOM, 메모장에서 열기</span></span></button>
+          <button type="button" class="export-btn" id="btnExportJson"><span class="eb-ico" aria-hidden="true">🧩</span><span><b>JSON 데이터</b><span>플랫폼·개발 전달용 구조</span></span></button>
+          <button type="button" class="export-btn" id="btnPrintReport"><span class="eb-ico" aria-hidden="true">🖨️</span><span><b>인쇄 / PDF</b><span>브라우저 인쇄 창 열기</span></span></button>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="btnSaveShelf2">💾 현재 설계를 보관함에 저장</button>
+        <p class="inline-msg" id="exportNote" role="status" aria-live="polite"></p>
+        <p class="shelf-note" id="exportSummary"></p>
+      </div>
+      <div class="card">
+        <h3>보관함 <span class="h3-sub" id="shelfCount">0개</span></h3>
+        <div class="shelf-list" id="shelfList"></div>
+        <p class="shelf-note"><b>보관함은 이 브라우저에만</b> 저장됩니다. 다른 기기로 옮기려면 JSON 파일을 내보내 보관하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Compare -->
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+    <div class="panel-head">
+      <p class="panel-kicker">Benchmark · 2026-12-20 확인</p>
+      <h2>글로벌·국내 AI 전화 서비스 비교</h2>
+      <p>실제 전화를 받아 주는 <b>글로벌 6개·국내 6개 서비스</b>의 공개 기능과 가격을 정리했습니다. 이 도구는 설계·연습·문서화까지만 돕고, 실제 통화는 아래 서비스 중 하나를 이용해야 해요. 공식 페이지에서 가격을 확인하지 못한 항목은 <b>공개 미확인</b>으로 적었습니다.</p>
+    </div>
+    <div class="card cmp-pos">
+      <div>
+        <h3>이 도구(콜아틀리에 설계기)의 자리</h3>
+        <p><b>무료 · 로그인 없음 · 오프라인 · 실제 전화 발신 없음.</b> 업종별 표준 시나리오로 응대 플로우와 대본을 만들고, 발신자 상황 10종으로 미리 연습하며, 고지·컴플라이언스 10항목과 부재중 문자 8종, 정책서 내보내기까지 한곳에서 정리합니다. 실제 전화 응대·녹음·요약이 필요하면 아래 서비스의 공개 요금과 기능을 확인한 뒤 도입하세요.</p>
+      </div>
+      <div class="cmp-pos-facts">
+        <div class="cmp-fact"><span class="cmp-fact-ico" aria-hidden="true">✅</span><span>비용 0원 — 시나리오 설계·연습·문서화 무제한</span></div>
+        <div class="cmp-fact"><span class="cmp-fact-ico" aria-hidden="true">🔒</span><span>입력 내용은 서버로 전송하지 않고 브라우저에만 저장</span></div>
+        <div class="cmp-fact"><span class="cmp-fact-ico" aria-hidden="true">📵</span><span>전화 걸기·받기·녹음 기능은 없음 (안전한 설계 연습용)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🌍 글로벌 서비스 6</h3>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead><tr><th>서비스</th><th>주요 대상</th><th>핵심 기능</th><th>공개 가격 (2026-12-20 확인)</th></tr></thead>
+          <tbody id="cmpGlobalBody">
+<tr><td><div class="cmp-name"><a href="https://agentphone.ai/" target="_blank" rel="noopener noreferrer">AgentPhone</a></div></td><td>개발자·AI 에이전트</td><td>AI 에이전트 전용 US·Canada 번호, 통화·문자 단일 API, 실시간 전사, webhook·hosted 두 음성 모드, MCP 서버, 브라우저 웹콜</td><td class="cmp-price">번호 $3/월, 음성 $0.13/분(webhook)·$0.22/분(hosted), SMS $0.02/세그먼트, 통화 녹음 $5/월, 가입 크레딧 $5</td></tr>
+<tr><td><div class="cmp-name"><a href="https://www.bland.ai/" target="_blank" rel="noopener noreferrer">Bland AI</a></div></td><td>기업·규모 있는 운영팀</td><td>인바운드·아웃바운드 음성 에이전트, 대화 흐름(Pathways) 시각 빌더, 보이스 클로닝, 가드레일, 통화 분석</td><td class="cmp-price">Start $0.14/분(월정액 0, 하루 100건), Build $299/월 + $0.12/분, Agent Phone $19.99/월, 번호 $15/월, 기업 맞춤 견적</td></tr>
+<tr><td><div class="cmp-name"><a href="https://vapi.ai/" target="_blank" rel="noopener noreferrer">Vapi</a></div></td><td>개발자·빌더</td><td>200+ 모델·음성 연동, 도구 호출, 자동 평가·테스트, 멀티 에이전트, 100+ 언어, API 우선 구조</td><td class="cmp-price">Vapi 호스팅 $0.05/분 + STT·LLM·TTS 원가 별도, 시작 크레딧 $5, Core $29/월, Pro $999/월 최소</td></tr>
+<tr><td><div class="cmp-name"><a href="https://www.retellai.com/" target="_blank" rel="noopener noreferrer">Retell AI</a></div></td><td>개발자·성장 단계 팀</td><td>음성 에이전트 빌더, 지식베이스, 시뮬레이션 테스트, 웜·콜드 전환, IVR 탐색, 통화 후 분석</td><td class="cmp-price">종량제 $0.07~$0.44/분(예: Tell-1 약 $0.105/분), 음성 인프라 $0.055/분, 무료 크레딧 $10, 동시통화 20개 포함, 월 구독 없음</td></tr>
+<tr><td><div class="cmp-name"><a href="https://synthflow.ai/" target="_blank" rel="noopener noreferrer">Synthflow</a></div></td><td>엔터프라이즈·다지점 콜센터</td><td>음성 에이전트, Test Center 시뮬레이션, 200+ 연동, 사람 전환, SOC 2·ISO 27001·HIPAA 지원</td><td class="cmp-price"><span class="cmp-tag">공개 미확인</span> 공개 미확인 — 연간 엔터프라이즈 계약(상담 후 견적), 셀프서비스 요금제 없음</td></tr>
+<tr><td><div class="cmp-name"><a href="https://www.goodcall.com/" target="_blank" rel="noopener noreferrer">Goodcall</a></div></td><td>미국 소형 비즈니스</td><td>AI 전화 응대, 예약 접수, 리드 문자·이메일 전달, Google Calendar·Sheets·HighLevel 연동, 영어·스페인어</td><td class="cmp-price">Starter $79/월(고유 고객 100명), Growth $129/월(500명), Scale $299/월(2,000명), 분당 과금 없음, 무료 데모 에이전트</td></tr>
+</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🇰🇷 국내 서비스 6</h3>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead><tr><th>서비스</th><th>주요 대상</th><th>핵심 기능</th><th>공개 가격 (2026-12-20 확인)</th></tr></thead>
+          <tbody id="cmpKoreaBody">
+<tr><td><div class="cmp-name"><a href="https://www.skt-phone.co.kr/" target="_blank" rel="noopener noreferrer">SKT 에이닷 전화</a></div></td><td>개인·소상공인(통신사 고객)</td><td>통화 녹음·AI 요약, 통화 후 할 일 제안, 비즈연락처, 에이전트콜(ARS 메뉴·실시간 자막·상담원 대기), AI 추천</td><td class="cmp-price"><span class="cmp-tag">공개 미확인</span> 앱 기본 무료 — 통화 요약 월 30건 제공(공개 자료 기준), 유료 확장 요금은 공개 미확인</td></tr>
+<tr><td><div class="cmp-name"><a href="https://apps.apple.com/kr/app/id1615345993" target="_blank" rel="noopener noreferrer">SKT 에이닷올 — 전화 대신 걸기</a></div></td><td>개인(SKT 고객, 만 14세 이상)</td><td>내 번호로 AI가 대신 전화해 문의·확인, 결과 보고, 1532-1000 전화·문자 대화, 일정·노트 정리</td><td class="cmp-price"><span class="cmp-tag">공개 미확인</span> 앱 무료 — 대신 걸기 통화료·한도는 공개 미확인</td></tr>
+<tr><td><div class="cmp-name"><a href="https://www.ncloud.com/product/aiService/" target="_blank" rel="noopener noreferrer">NAVER CLOVA AiCall</a></div></td><td>소상공인·기업 콜센터</td><td>AI 전화 응대(인바운드·아웃바운드), AiCall 빌더로 응대 시나리오 구성, 상담원 연결, 예약·주문·안내</td><td class="cmp-price"><span class="cmp-tag">공개 미확인</span> 공개 미확인 — 사용량 기반 유료, 도입 상담·별도 견적 필요</td></tr>
+<tr><td><div class="cmp-name"><a href="https://product.kt.com/wDic/productDetail.do?ItemCode=1553" target="_blank" rel="noopener noreferrer">KT AI 전화 (AI통화비서)</a></div></td><td>소상공인 매장(유선전화 기반)</td><td>AI 인사말, 착신전환, AI 메모, 통화 녹음(100건)·텍스트 변환·자동 요약, 사장이지·AI통화비서 앱</td><td class="cmp-price">AI 전화 인사말 7,900원/월, AI 전화 통화편의 9,900원/월, AI 전화 통화녹음 12,100원/월 (3년 약정·VAT 포함)</td></tr>
+<tr><td><div class="cmp-name"><a href="https://www.lguplus.com/internet-iptv/soho/internet-phone-plan/1000003061" target="_blank" rel="noopener noreferrer">LG U+ AI전화</a></div></td><td>소상공인 매장·사무실</td><td>AI 콜봇 24시간 응대, 위치·주차·시설 등 자주 묻는 질문 응대, 응답 문구 수정, 월간 분석 리포트</td><td class="cmp-price">월 7,700원(3년 약정, VAT 포함) / 무약정 13,200원, 설치비 22,000원(3년 약정 면제), 50분 무료 통화</td></tr>
+<tr><td><div class="cmp-name"><a href="https://callmate.co.kr/" target="_blank" rel="noopener noreferrer">콜메이트 (캠프하이브)</a></div></td><td>소상공인·소규모 매장</td><td>050 대표번호 수신 전용, 17개 업종별 ARS 자동 안내, 필요한 통화만 사장님 휴대폰 연결, 통화 요약·녹음, 부재중 안내, 홍보 채널별 번호</td><td class="cmp-price">Lite 9,900원/월, Pro 29,000원/월, Plus 49,000원/월 (VAT 포함), 가입·안내 제작 무료</td></tr>
+</tbody>
+        </table>
+      </div>
+    </div>
+    <p class="cmp-note" id="cmpNote"></p>
+    <div class="card notice-card">
+      <p><b>이름 안내.</b> 당초 추천안 ‘콜메이트 설계기(CallMate Studio)’는 국내에 같은 이름의 소상공인 전화 응대 서비스(캠프하이브 ‘콜메이트’, callmate.co.kr)와 해외 ‘Callmate’ 서비스가 있어, 국내·해외 검색으로 중복을 확인한 뒤 <b>‘콜아틀리에(Call Atelier)’</b>로 바꿨습니다. 위 비교표는 공개 자료를 사실대로 정리한 것이며 특정 서비스를 비방하지 않습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-in">
+    <div>
+      <div class="foot-brand">
+        <svg viewBox="0 0 40 40" width="36" height="36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="12" fill="#162C54" stroke="#C6A15B" stroke-width="1.4"/>
+          <rect x="10" y="12.5" width="20" height="12.5" rx="5.5" fill="#453FE0"/>
+          <path d="M14 24.5 L12.4 29 L18 25 Z" fill="#453FE0"/>
+          <text x="20" y="21.5" text-anchor="middle" font-size="7.4" font-weight="800" fill="#FFFFFF" font-family="Arial, sans-serif">AI</text>
+          <path d="M31.5 15 Q34 19.5 31.5 24" stroke="#E7D3A8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <strong>콜아틀리에 설계기</strong>
+          <small>CALL ATELIER STUDIO</small>
+        </div>
+      </div>
+      <p class="foot-note">전화 응대 시나리오를 설계·연습·문서화하는 무료 오프라인 도구입니다. 실제 전화 발신·수신·녹음·결제 기능은 없으며, 입력 내용은 이 브라우저(localStorage)에만 저장됩니다. 법률·세무·의료 자문이 아닙니다. 비교·요금 기준일 2026-12-20.</p>
+    </div>
+    <div class="foot-links">
+      <button type="button" data-goto="builder">응대 빌더</button>
+      <button type="button" data-goto="script">플로우·대본</button>
+      <button type="button" data-goto="sim">가상 전화</button>
+      <button type="button" data-goto="check">컴플라이언스</button>
+      <button type="button" data-goto="sms">콜백 문자</button>
+      <button type="button" data-goto="shelf">보관함·내보내기</button>
+      <button type="button" data-goto="compare">글로벌·국내 비교</button>
+    </div>
+    <p class="foot-copy">© 2026 콜아틀리에 설계기 (Call Atelier Studio) · 다모아0원 무료 플랫폼 · 외부 자산 0건 · 개인정보 수집 없음</p>
+  </div>
+</footer>
+
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <h3 id="installTitle">📲 콜아틀리에 앱 설치</h3>
+        <p>홈 화면에 추가하면 인터넷이 없어도 설계·연습·내보내기를 그대로 쓸 수 있어요.</p>
+      </div>
+      <button type="button" class="modal-close" id="btnCloseInstall" aria-label="설치 안내 닫기">✕</button>
+    </div>
+    <div class="insp-tabs" role="group" aria-label="기기별 설치 방법">
+      <button type="button" class="insp-tab is-active" data-insp="android" aria-selected="true">Android</button>
+      <button type="button" class="insp-tab" data-insp="iphone" aria-selected="false">iPhone</button>
+      <button type="button" class="insp-tab" data-insp="pc" aria-selected="false">PC</button>
+    </div>
+    <div class="insp-pane" id="inspAndroid">
+      <ol>
+        <li>Chrome에서 이 페이지를 연 뒤 오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>
+        <li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 고릅니다.</li>
+        <li>설치를 누르면 다른 앱처럼 아이콘이 생기고, 오프라인에서도 열립니다.</li>
+      </ol>
+    </div>
+    <div class="insp-pane" id="inspIphone" hidden>
+      <ol>
+        <li>Safari에서 이 페이지를 연 뒤 아래 <b>공유</b> 버튼을 누릅니다.</li>
+        <li><b>홈 화면에 추가</b>를 고르고 <b>추가</b>를 누릅니다.</li>
+        <li>홈 화면 아이콘으로 열면 앱처럼 전체 화면으로 열려요.</li>
+      </ol>
+    </div>
+    <div class="insp-pane" id="inspPc" hidden>
+      <ol>
+        <li>Chrome·Edge 주소창 오른쪽의 <b>설치</b> 아이콘을 누르거나 메뉴의 <b>앱 설치</b>를 고릅니다.</li>
+        <li>바탕화면·시작 메뉴에 아이콘이 생기고, 오프라인에서도 열립니다.</li>
+      </ol>
+    </div>
+    <p class="modal-note" id="installNote">설치에는 로그인·결제가 필요 없어요. 브라우저가 설치 창을 지원하지 않으면 이 안내를 따라 홈 화면에 추가하세요.</p>
+  </div>
+</div>
+
+<div id="printSheet" aria-hidden="true"></div>
+
+<script>
+var CMP = {
+  "updated": "2026-12-20",
+  "global": [
+    {
+      "name": "AgentPhone",
+      "url": "https://agentphone.ai/",
+      "target": "개발자·AI 에이전트",
+      "features": "AI 에이전트 전용 US·Canada 번호, 통화·문자 단일 API, 실시간 전사, webhook·hosted 두 음성 모드, MCP 서버, 브라우저 웹콜",
+      "price": "번호 $3/월, 음성 $0.13/분(webhook)·$0.22/분(hosted), SMS $0.02/세그먼트, 통화 녹음 $5/월, 가입 크레딧 $5"
+    },
+    {
+      "name": "Bland AI",
+      "url": "https://www.bland.ai/",
+      "target": "기업·규모 있는 운영팀",
+      "features": "인바운드·아웃바운드 음성 에이전트, 대화 흐름(Pathways) 시각 빌더, 보이스 클로닝, 가드레일, 통화 분석",
+      "price": "Start $0.14/분(월정액 0, 하루 100건), Build $299/월 + $0.12/분, Agent Phone $19.99/월, 번호 $15/월, 기업 맞춤 견적"
+    },
+    {
+      "name": "Vapi",
+      "url": "https://vapi.ai/",
+      "target": "개발자·빌더",
+      "features": "200+ 모델·음성 연동, 도구 호출, 자동 평가·테스트, 멀티 에이전트, 100+ 언어, API 우선 구조",
+      "price": "Vapi 호스팅 $0.05/분 + STT·LLM·TTS 원가 별도, 시작 크레딧 $5, Core $29/월, Pro $999/월 최소"
+    },
+    {
+      "name": "Retell AI",
+      "url": "https://www.retellai.com/",
+      "target": "개발자·성장 단계 팀",
+      "features": "음성 에이전트 빌더, 지식베이스, 시뮬레이션 테스트, 웜·콜드 전환, IVR 탐색, 통화 후 분석",
+      "price": "종량제 $0.07~$0.44/분(예: Tell-1 약 $0.105/분), 음성 인프라 $0.055/분, 무료 크레딧 $10, 동시통화 20개 포함, 월 구독 없음"
+    },
+    {
+      "name": "Synthflow",
+      "url": "https://synthflow.ai/",
+      "target": "엔터프라이즈·다지점 콜센터",
+      "features": "음성 에이전트, Test Center 시뮬레이션, 200+ 연동, 사람 전환, SOC 2·ISO 27001·HIPAA 지원",
+      "price": "공개 미확인 — 연간 엔터프라이즈 계약(상담 후 견적), 셀프서비스 요금제 없음"
+    },
+    {
+      "name": "Goodcall",
+      "url": "https://www.goodcall.com/",
+      "target": "미국 소형 비즈니스",
+      "features": "AI 전화 응대, 예약 접수, 리드 문자·이메일 전달, Google Calendar·Sheets·HighLevel 연동, 영어·스페인어",
+      "price": "Starter $79/월(고유 고객 100명), Growth $129/월(500명), Scale $299/월(2,000명), 분당 과금 없음, 무료 데모 에이전트"
+    }
+  ],
+  "korea": [
+    {
+      "name": "SKT 에이닷 전화",
+      "url": "https://www.skt-phone.co.kr/",
+      "target": "개인·소상공인(통신사 고객)",
+      "features": "통화 녹음·AI 요약, 통화 후 할 일 제안, 비즈연락처, 에이전트콜(ARS 메뉴·실시간 자막·상담원 대기), AI 추천",
+      "price": "앱 기본 무료 — 통화 요약 월 30건 제공(공개 자료 기준), 유료 확장 요금은 공개 미확인"
+    },
+    {
+      "name": "SKT 에이닷올 — 전화 대신 걸기",
+      "url": "https://apps.apple.com/kr/app/id1615345993",
+      "target": "개인(SKT 고객, 만 14세 이상)",
+      "features": "내 번호로 AI가 대신 전화해 문의·확인, 결과 보고, 1532-1000 전화·문자 대화, 일정·노트 정리",
+      "price": "앱 무료 — 대신 걸기 통화료·한도는 공개 미확인"
+    },
+    {
+      "name": "NAVER CLOVA AiCall",
+      "url": "https://www.ncloud.com/product/aiService/",
+      "target": "소상공인·기업 콜센터",
+      "features": "AI 전화 응대(인바운드·아웃바운드), AiCall 빌더로 응대 시나리오 구성, 상담원 연결, 예약·주문·안내",
+      "price": "공개 미확인 — 사용량 기반 유료, 도입 상담·별도 견적 필요"
+    },
+    {
+      "name": "KT AI 전화 (AI통화비서)",
+      "url": "https://product.kt.com/wDic/productDetail.do?ItemCode=1553",
+      "target": "소상공인 매장(유선전화 기반)",
+      "features": "AI 인사말, 착신전환, AI 메모, 통화 녹음(100건)·텍스트 변환·자동 요약, 사장이지·AI통화비서 앱",
+      "price": "AI 전화 인사말 7,900원/월, AI 전화 통화편의 9,900원/월, AI 전화 통화녹음 12,100원/월 (3년 약정·VAT 포함)"
+    },
+    {
+      "name": "LG U+ AI전화",
+      "url": "https://www.lguplus.com/internet-iptv/soho/internet-phone-plan/1000003061",
+      "target": "소상공인 매장·사무실",
+      "features": "AI 콜봇 24시간 응대, 위치·주차·시설 등 자주 묻는 질문 응대, 응답 문구 수정, 월간 분석 리포트",
+      "price": "월 7,700원(3년 약정, VAT 포함) / 무약정 13,200원, 설치비 22,000원(3년 약정 면제), 50분 무료 통화"
+    },
+    {
+      "name": "콜메이트 (캠프하이브)",
+      "url": "https://callmate.co.kr/",
+      "target": "소상공인·소규모 매장",
+      "features": "050 대표번호 수신 전용, 17개 업종별 ARS 자동 안내, 필요한 통화만 사장님 휴대폰 연결, 통화 요약·녹음, 부재중 안내, 홍보 채널별 번호",
+      "price": "Lite 9,900원/월, Pro 29,000원/월, Plus 49,000원/월 (VAT 포함), 가입·안내 제작 무료"
+    }
+  ],
+  "note": "가격·기능은 2026-12-20 각 서비스 공식 페이지와 공개 자료에서 확인한 내용이며, 프로모션·환율·요금제 개편으로 달라질 수 있습니다. 공식 페이지에서 가격을 찾지 못한 항목은 ‘공개 미확인’으로 표시했습니다. 이 비교는 특정 서비스를 추천하거나 비방하려는 목적이 아니며, 실제 도입 전 최신 약관·요금을 확인하세요."
+};
+/* =========================================================
+   콜아틀리에 설계기 (Call Atelier Studio) — 데이터
+   모든 문구·표·수치는 2026-12-20 공개 페이지 기준으로 정리한 자체 작성 자료입니다.
+   ========================================================= */
+var D = {
+  product: {
+    name: '콜아틀리에 설계기',
+    en: 'Call Atelier Studio',
+    short: '콜아틀리에',
+    version: '1.0',
+    updated: '2026-12-20',
+    renameNote: '당초 추천명 ‘콜메이트 설계기(CallMate Studio)’는 국내에 같은 이름의 소상공인 전화 응대 서비스(캠프하이브 ‘콜메이트’, callmate.co.kr)와 해외 ‘Callmate’ 서비스가 있어 혼동을 피하고자 ‘콜아틀리에(Call Atelier)’로 바꿨습니다.'
+  },
+
+  industries: {
+    cafe: {
+      key: 'cafe', name: '카페·디저트', en: 'CAFE & DESSERT', emoji: '☕',
+      tagline: '영업시간·주차·단체석·케이크 예약 문의가 많은 매장',
+      term: '예약', peopleLabel: '인원', staff: '사장님',
+      priceQ: '아메리카노 얼마예요?', groupQ: '토요일에 20명 단체 모임 되나요?', emergencyQ: '지금 매장에 연기가 나요!',
+      handoff1: '환불·결제 오류·매장 불편', handoff2: '단체 예약의 보증금·메뉴 협의',
+      defaults: {
+        bizName: '햇살카페',
+        greeting: '안녕하세요, 햇살카페입니다. 저는 AI 안내 도우미예요. 원활한 응대 확인을 위해 통화 내용은 녹음됩니다.',
+        hours: '매일 10:00–21:00 (라스트오더 20:30)',
+        closed: '매주 화요일 휴무',
+        address: '시내 중심 상권 [도로명 주소]',
+        parking: '매장 앞 무료 주차 3대, 만차 시 인근 공영주차장 이용',
+        booking: '단체석·생일·케이크 예약은 하루 전까지 받아요',
+        price: '아메리카노 4,500원, 대표 디저트 6,000원부터 시작해요',
+        miss: '영업시간이 아니거나 연결이 어려우면 문자로 용건을 남겨 주세요. 다음 영업일 오전에 연락드려요',
+        complaint: '환불·결제 오류·불편 사항은 사장님께 바로 연결해 드려요',
+        fallback: '제가 확실히 아는 내용이 아니면 추측하지 않고, 사장님 확인 후 다시 안내드릴게요'
+      }
+    },
+    stay: {
+      key: 'stay', name: '펜션·숙박', en: 'PENSION & STAY', emoji: '🏡',
+      tagline: '체크인·기준 인원·입금·바비큐 이용 문의가 많은 숙소',
+      term: '숙박 예약', peopleLabel: '인원·객실 수', staff: '사장님',
+      priceQ: '주말 2인 요금이 얼마예요?', groupQ: '가족 10명 단체 예약 되나요?', emergencyQ: '지금 객실에 물이 새고 있어요!',
+      handoff1: '환불·시설 불편·결제 오류', handoff2: '단체·장기 숙박 요금 협의',
+      defaults: {
+        bizName: '바다마루펜션',
+        greeting: '안녕하세요, 바다마루펜션입니다. 저는 예약 안내를 돕는 AI 도우미예요. 통화 내용은 응대 확인을 위해 녹음됩니다.',
+        hours: '체크인 15:00, 체크아웃 11:00 (프런트 09:00–21:00)',
+        closed: '휴무 없이 연중 운영 (시설 점검일은 공지)',
+        address: '해안로 [도로명 주소]',
+        parking: '객실당 주차 1대 무료, 추가 차량은 사전 문의',
+        booking: '숙박 예약은 날짜·인원 확인 후 입금 순으로 확정돼요. 확정은 사장님 확인 후 문자로 안내해요',
+        price: '주중·주말·성수기 요금이 달라요. 희망 날짜를 알려주시면 요금 안내를 도와드려요',
+        miss: '프런트 운영시간이 지나면 문자로 남겨 주세요. 다음 날 오전에 연락드려요',
+        complaint: '환불·시설 불편·결제 오류는 사장님께 바로 연결해 드려요',
+        fallback: '제가 확실히 아는 내용이 아니면 추측하지 않고, 사장님 확인 후 다시 안내드릴게요'
+      }
+    },
+    realty: {
+      key: 'realty', name: '공인중개사·부동산', en: 'REAL ESTATE', emoji: '🏠',
+      tagline: '매물 문의·방문 상담·중개보수·계약 절차 문의',
+      term: '방문 상담 예약', peopleLabel: '관심 매물·예산', staff: '중개사(사장님)',
+      priceQ: '중개보수는 얼마예요?', groupQ: '상가 3층 통임대 매물 있나요?', emergencyQ: '어제 계약한 집에 큰 하자가 생겼어요!',
+      handoff1: '계약·권리관계·보증금 반환', handoff2: '매물 확인·현장 방문 일정 협의',
+      defaults: {
+        bizName: '한결공인중개사사무소',
+        greeting: '안녕하세요, 한결공인중개사사무소입니다. 저는 상담 접수를 돕는 AI 도우미예요. 통화 내용은 응대 확인을 위해 녹음됩니다.',
+        hours: '평일 09:30–18:30, 토요일 10:00–15:00',
+        closed: '일요일·공휴일 휴무 (방문 상담은 예약제)',
+        address: '중앙로 [도로명 주소]',
+        parking: '사무소 앞 30분 무료 주차, 만차 시 인근 공영주차장 이용',
+        booking: '방문 상담은 일정 조율 후 예약해요. 관심 매물·예산·희망 지역을 먼저 여쭤볼게요',
+        price: '중개보수는 거래 금액과 유형에 따라 달라 법정 요율 범위 안에서 상담 후 안내해요',
+        miss: '상담 중이거나 영업시간이 지나면 문자로 남겨 주세요. 확인 후 순서대로 연락드려요',
+        complaint: '계약·권리관계·보증금 반환 등 중요한 내용은 중개사가 직접 안내해요',
+        fallback: '제가 확실히 아는 내용이 아니면 추측하지 않고, 중개사 확인 후 다시 안내드릴게요'
+      }
+    },
+    clinic: {
+      key: 'clinic', name: '병원·요양·상담', en: 'CLINIC & CARE', emoji: '🩺',
+      tagline: '진료 예약·초진 안내·주차·비급여 문의, 응급은 즉시 전환',
+      term: '진료 예약', peopleLabel: '진료 항목·초진 여부', staff: '원무과·의료진',
+      priceQ: '진료비는 얼마예요?', groupQ: '단체 검진 예약 되나요?', emergencyQ: '지금 숨이 차고 가슴이 아파요!',
+      handoff1: '증상·진단·처방·응급 증상', handoff2: '비급여 진료비·검사 일정 협의',
+      defaults: {
+        bizName: '늘봄의원',
+        greeting: '안녕하세요, 늘봄의원입니다. 저는 예약과 안내를 돕는 AI 도우미예요. 통화 내용은 응대 확인을 위해 녹음됩니다.',
+        hours: '평일 09:00–18:00, 토요일 09:00–13:00 (점심시간 13:00–14:00)',
+        closed: '일요일·공휴일 휴무',
+        address: '건강로 [도로명 주소]',
+        parking: '건물 뒤편 환자 전용 주차장 5대, 진료 확인 시 무료',
+        booking: '진료 예약은 날짜·시간·성함·연락처를 접수하고, 확정은 접수 후 문자로 안내해요',
+        price: '진료비·비급여 항목은 진료 내용에 따라 달라요. 정확한 금액은 원무과에서 안내해요',
+        miss: '진료 중이거나 운영시간이 지나면 문자로 남겨 주세요. 다음 진료일에 연락드려요',
+        complaint: '증상 상담·진단·처방은 AI가 안내하지 않아요. 불편 사항과 응급 증상은 바로 원무과·의료진에게 연결해 드려요',
+        fallback: '제가 확실히 아는 내용이 아니면 추측하지 않고, 원무과·의료진 확인 후 다시 안내드릴게요'
+      }
+    },
+    shop: {
+      key: 'shop', name: '소규모 매장 일반', en: 'SMALL SHOP', emoji: '🛍️',
+      tagline: '영업시간·위치·예약·가격 문의가 많은 동네 가게',
+      term: '방문·픽업 예약', peopleLabel: '수량', staff: '사장님',
+      priceQ: '이거 얼마예요?', groupQ: '단체 주문 30개 되나요?', emergencyQ: '지금 가게 앞에 사람이 쓰러졌어요!',
+      handoff1: '환불·교환·결제 오류', handoff2: '단체 주문·견적·납기 협의',
+      defaults: {
+        bizName: '해오름가게',
+        greeting: '안녕하세요, 해오름가게입니다. 저는 전화 안내를 돕는 AI 도우미예요. 통화 내용은 응대 확인을 위해 녹음됩니다.',
+        hours: '평일 09:00–20:00, 토요일 10:00–18:00 (일요일 휴무)',
+        closed: '일요일·공휴일 휴무',
+        address: '시장길 [도로명 주소]',
+        parking: '매장 앞 주차 2대, 만차 시 골목 뒤 공영주차장 이용',
+        booking: '방문·픽업 예약은 날짜와 시간을 확인해 접수해요',
+        price: '대표 품목 가격은 매장 안내를 따르며, 정확한 금액은 사장님 확인 후 안내해요',
+        miss: '영업시간 외에는 문자로 남겨 주세요. 다음 영업일에 연락드려요',
+        complaint: '환불·교환·불편 사항은 사장님께 바로 연결해 드려요',
+        fallback: '제가 확실히 아는 내용이 아니면 추측하지 않고, 사장님 확인 후 다시 안내드릴게요'
+      }
+    }
+  },
+  industryOrder: ['cafe', 'stay', 'realty', 'clinic', 'shop'],
+
+  /* ---------- 발신자 상황 10종 (가상 전화 시뮬레이터) ---------- */
+  scenarios: [
+    {
+      id: 's1', emoji: '🕒', title: '영업시간 문의', desc: '오늘 몇 시까지 하는지 묻는 전화', handoff: false,
+      steps: function (p, ind) {
+        return [
+          { stage: '착신 인사 · 영업시간 안내', caller: '여보세요, 오늘 몇 시까지 영업해요?', ai: '안녕하세요, ' + (p.bizName || '매장') + '입니다. 저는 AI 안내 도우미예요. 영업시간은 ' + (p.hours || '확인 후 안내드릴게요') + '예요.' },
+          { stage: '휴무·위치 확인', caller: '휴무일은 언제예요?', ai: (p.closed || '휴무일은 사장님 확인 후 안내드릴게요') + '이에요.' + (p.address ? ' 위치는 ' + p.address + '예요.' : '') },
+          { stage: '변동 사항 안내', caller: '오늘 조기 마감할 수도 있나요?', ai: '임시 휴무나 조기 마감은 제가 미리 말씀드리기 어려워요. 방문 전 ' + ind.staff + ' 확인이 정확해요.' }
+        ];
+      },
+      summary: function () { return ['용건: 영업시간·휴무 문의', 'AI 처리 가능 — 사람 연결 불필요', '수집한 개인정보: 없음']; }
+    },
+    {
+      id: 's2', emoji: '🅿️', title: '위치·주차 문의', desc: '주차와 오시는 길을 묻는 전화', handoff: false,
+      steps: function (p, ind) {
+        return [
+          { stage: '주차 안내', caller: '주차 할 수 있나요?', ai: '네, ' + (p.parking || '주차 안내는 사장님 확인 후 말씀드릴게요') + '.' },
+          { stage: '위치·길 안내', caller: '대중교통으로 가면 어디서 내려요?', ai: (p.address || '가까운 정류장·역에서 내리신 뒤 업체명 검색') + ' 기준으로 안내드려요. 자세한 길 안내는 문자로 보내드릴게요.' },
+          { stage: '안내 문자 예약', caller: '그럼 주소를 문자로 보내 줄 수 있어요?', ai: '네, 위치·주차 안내 문자를 보내드릴게요. 방문 일정은 ' + ind.staff + ' 확인 후 다시 안내드려요.' }
+        ];
+      },
+      summary: function () { return ['용건: 위치·주차 문의', 'AI 처리 가능 — 사람 연결 불필요', '안내 문자 템플릿: 위치·길 안내 사용']; }
+    },
+    {
+      id: 's3', emoji: '📅', title: '예약 문의', desc: '예약·상담 일정을 잡으려는 전화', handoff: true,
+      steps: function (p, ind) {
+        return [
+          { stage: '예약 접수 시작', caller: '내일 오후에 ' + ind.term + '하고 싶어요.', ai: '네, ' + ind.term + ' 접수를 도와드릴게요. 성함, 연락처, 원하시는 날짜와 시간, ' + ind.peopleLabel + '을 말씀해 주세요. ' + (p.booking || '가능 여부는 확인 후 안내드려요') + '.' },
+          { stage: '접수 내용 되읽기', caller: '(성함·연락처·날짜·시간을 말한다)', ai: '확인했습니다. [날짜] [시간], [인원]으로 접수했어요. 아직 확정은 아니고, 사장님 확인 후 문자로 안내드려요.', warn: '예약 확정·좌석 배정·금액 약속은 사람 승인 후에만 안내해요.' },
+          { stage: '안내 약속', caller: '확정되면 언제 알려줘요?', ai: '사장님 확인이 끝나는 대로 문자로 안내드려요. 급하시면 사장님께 바로 연결해 드릴까요?' }
+        ];
+      },
+      summary: function (p, ind) { return ['용건: ' + ind.term + ' 접수', '수집: 성함·연락처·날짜·시간·' + ind.peopleLabel + ' (최소 수집)', '사람 확인 필요: 예약 확정', '부재중 문자: 예약 확인 템플릿 사용']; }
+    },
+    {
+      id: 's4', emoji: '💰', title: '가격·메뉴 문의', desc: '가격과 할인 여부를 묻는 전화', handoff: true,
+      steps: function (p, ind) {
+        return [
+          { stage: '가격 안내', caller: ind.priceQ, ai: (p.price || '가격은 사장님 확인 후 안내드릴게요') + '.' },
+          { stage: '할인·견적 문의', caller: '단체나 행사 할인도 되나요?', ai: '할인·견적은 제가 확정해 드리기 어려워요. ' + ind.staff + '께 연결해 드릴까요?', warn: '할인·견적·최종 금액 확정은 사람 승인 후에만 안내해요.' },
+          { stage: '사람 연결', caller: '네, 연결해 주세요.', ai: '잠시만 기다려 주세요. ' + ind.staff + '께 연결해 드릴게요.' }
+        ];
+      },
+      summary: function () { return ['용건: 가격·할인 문의', 'AI 안내: 기본 가격만', '사람 확인 필요: 할인·견적·최종 금액'] ; }
+    },
+    {
+      id: 's5', emoji: '🌙', title: '영업시간 외·부재중', desc: '문 닫은 시간에 걸려온 전화', handoff: false,
+      steps: function (p, ind) {
+        return [
+          { stage: '영업시간 외 안내', caller: '지금 거기죠? 문 닫았어요?', ai: '지금은 영업시간이 아니에요. 영업시간은 ' + (p.hours || '확인 후 안내드릴게요') + '이에요. ' + (p.miss || '문자로 용건을 남겨 주시면 다음 영업일에 연락드려요') + '.' },
+          { stage: '부재중 접수', caller: '내일 예약하고 싶은데 지금 말해도 돼요?', ai: '네, 성함·연락처·원하시는 시간·' + ind.peopleLabel + '을 말씀해 주세요. 다만 확정은 아니고, 다음 영업일에 사장님 확인 후 문자로 안내드려요.', warn: '영업시간 외에는 확정 약속·결제·입금 안내를 하지 않아요.' },
+          { stage: '콜백 약속', caller: '네, 그럼 문자로 남길게요.', ai: '감사합니다. 남겨 주신 내용 확인하고 다음 영업일에 연락드릴게요.' }
+        ];
+      },
+      summary: function () { return ['용건: 영업시간 외 문의·예약 접수', '부재중 문자 템플릿: 부재중 콜백 사용', '확정 안내: 다음 영업일 사람 확인 후']; }
+    },
+    {
+      id: 's6', emoji: '🎉', title: '단체·행사 문의', desc: '단체 예약·행사 가능 여부를 묻는 전화', handoff: true,
+      steps: function (p, ind) {
+        return [
+          { stage: '단체 문의 접수', caller: ind.groupQ, ai: '단체·행사 문의 접수 도와드릴게요. 날짜, 시간, ' + ind.peopleLabel + ', 원하시는 내용을 말씀해 주세요. ' + (p.booking || '가능 여부는 사장님 확인 후 안내드려요') + '.' },
+          { stage: '접수 확인', caller: '(날짜·인원·요청 사항을 말한다)', ai: '접수했습니다. 단체 건은 사장님 확인과 세부 협의가 필요해서, 확인 후 문자로 연락드려요.', warn: '단체 예약·보증금·메뉴·견적 협의는 사람 승인 후에만 확정해요.' },
+          { stage: '사람 연결', caller: '보증금은 얼마예요?', ai: '보증금과 조건은 제가 안내드릴 수 없어요. ' + ind.staff + '께 연결해 드릴게요.' }
+        ];
+      },
+      summary: function () { return ['용건: 단체·행사 문의', '수집: 날짜·인원·요청 사항', '사람 확인 필요: 보증금·견적·가능 여부']; }
+    },
+    {
+      id: 's7', emoji: '↩️', title: '취소·환불 민원', desc: '예약 취소와 환불을 요구하는 전화', handoff: true,
+      steps: function (p, ind) {
+        return [
+          { stage: '민원 감지 · 즉시 전환', caller: '어제 한 예약 취소하고 환불받고 싶어요.', ai: '불편을 드려 죄송합니다. 취소·환불은 제가 처리하거나 결정할 수 없어요. 바로 ' + ind.staff + '께 연결해 드릴게요.', warn: '환불·보상·분쟁 민원은 AI가 판단하지 않고 즉시 사람에게 전환해요.' },
+          { stage: '콜백 시간 확인', caller: '지금 바쁘면 나중에 전화받을 수 있어요?', ai: '네, 연락 가능한 시간과 용건을 메모해 둘게요. 통화 가능한 시간대를 말씀해 주세요.' },
+          { stage: '메모·전달', caller: '오후 3시 이후가 좋아요.', ai: '오후 3시 이후로 메모했습니다. ' + ind.staff + '이 확인 후 직접 연락드려요.' }
+        ];
+      },
+      summary: function () { return ['용건: 취소·환불 민원', 'AI 처리 범위: 접수·메모만', '사람 연결: 즉시 전환 필요']; }
+    },
+    {
+      id: 's8', emoji: '💳', title: '결제·계약 확정 요구', desc: '입금·결제로 확정되는지 묻는 전화', handoff: true,
+      steps: function (p, ind) {
+        return [
+          { stage: '결제·계약 문의 · 전환', caller: '계약금 입금하면 ' + ind.term + ' 확정이죠?', ai: '입금 확인과 확정 처리는 제가 답변드릴 수 없어요. ' + ind.staff + '께 연결해 드릴게요.', warn: '결제·입금·계약 확정은 AI가 단독으로 처리하지 않고 사람 승인을 받아요.' },
+          { stage: '결제 정보 안내 거절', caller: '계좌번호를 문자로 보내 줄 수 있어요?', ai: '계좌·결제 안내는 ' + ind.staff + '이 직접 드려요. 통화 가능한 시간을 남겨 주시면 전달할게요.' },
+          { stage: '사람 연결', caller: '네 알겠어요.', ai: '잠시만 기다려 주세요. ' + ind.staff + '께 연결해 드릴게요.' }
+        ];
+      },
+      summary: function () { return ['용건: 결제·입금 확정 문의', 'AI 처리 범위: 연결·메모만', '사람 승인 필요: 입금·계약 확정']; }
+    },
+    {
+      id: 's9', emoji: '🚨', title: '응급·긴급 상황', desc: '다치거나 위험한 상황을 알리는 전화', handoff: true,
+      steps: function (p, ind) {
+        var isClinic = ind.key === 'clinic';
+        return [
+          { stage: '긴급 감지 · 즉시 전환', caller: ind.emergencyQ, ai: isClinic ? '바로 원무과·의료진에게 연결해 드릴게요. 많이 위급하면 119에 먼저 연락해 주세요. 증상에 대한 판단이나 안내는 드리지 않아요.' : '바로 ' + ind.staff + '께 연결해 드릴게요. 사람이 다치거나 위험한 상황이면 119에 먼저 연락해 주세요.', warn: '응급·안전 상황은 AI가 응대를 이어가지 않고 즉시 사람과 긴급 기관(119)에 연결해요.' },
+          { stage: '긴급 안내 유지', caller: '빨리요!', ai: isClinic ? '지금 바로 연결 중이에요. 연결이 안 되면 119 또는 가까운 응급실에 연락해 주세요.' : '지금 바로 연결 중이에요. 연결이 안 되면 119 또는 가까운 응급실·소방서에 연락해 주세요.' }
+        ];
+      },
+      summary: function () { return ['용건: 응급·긴급 상황', 'AI 처리 범위: 즉시 전환·119 안내', '사람 연결: 지연 없이 즉시']; }
+    },
+    {
+      id: 's10', emoji: '🙋', title: '사람 연결 요청', desc: '"사장님 바꿔 주세요"라고 요청하는 전화', handoff: true,
+      steps: function (p, ind) {
+        return [
+          { stage: '사람 요청 · 즉시 전환', caller: '사장님 계세요? 바꿔 주세요.', ai: '네, 바로 ' + ind.staff + '께 연결해 드릴게요. 통화 중이면 잠시 후 다시 연락드려도 될까요?', warn: '고객이 사람을 요청하면 이유를 묻거나 다시 확인하지 않고 곧바로 전환해요.' },
+          { stage: '연결', caller: '네, 통화 중이면 문자 주세요.', ai: '알겠습니다. 바로 연결해 드릴게요.' }
+        ];
+      },
+      summary: function () { return ['용건: 사람 연결 요청', 'AI 처리 범위: 즉시 전환', '거절·재질문 없이 전환']; }
+    }
+  ],
+
+  /* ---------- 고지·컴플라이언스 체크리스트 10항목 ---------- */
+  checklist: [
+    { id: 'c1', badge: '필수', title: 'AI 자동 응대 사실을 통화 첫머리에 밝힌다', desc: '“저는 AI 안내 도우미입니다”처럼 통화 시작 시 자동 응대임을 알려요. 사람인 척하지 않아요.' },
+    { id: 'c2', badge: '필수', title: '통화 녹음·요약은 시작할 때 고지하고 거부하면 멈춘다', desc: '녹음 사실과 목적을 먼저 알리고, 원치 않는다는 말에는 녹음·요약을 하지 않아요.' },
+    { id: 'c3', badge: '필수', title: '개인정보는 목적에 필요한 최소 항목만 받는다', desc: '성함·연락처·용건 정도만 받아요. 주민등록번호·카드번호·상세 주소는 통화에서 받지 않아요.' },
+    { id: 'c4', badge: '권장', title: '보관 기간과 파기 방법을 정해 둔다', desc: '접수 메모는 정한 기간(예: 처리 후 30일)이 지나면 삭제하고, 그 내용을 안내문에 남겨요.' },
+    { id: 'c5', badge: '필수', title: '결제·계약·입금 확정은 사람이 승인한다', desc: 'AI는 안내와 접수만 하고, 입금 확인·계약 확정·결제 처리는 사장님(담당자) 승인 뒤에만 진행해요.' },
+    { id: 'c6', badge: '필수', title: '환불·보상·분쟁 민원은 즉시 사람에게 넘긴다', desc: 'AI가 환불 여부나 금액을 판단하지 않고, 바로 사장님(담당자)에게 연결해요.' },
+    { id: 'c7', badge: '필수', title: '응급·안전 상황은 즉시 사람과 긴급 기관에 연결한다', desc: '다쳤거나 아프다는 호소, 화재·누수 등은 응대를 이어가지 않고 119와 담당자에게 연결해요.' },
+    { id: 'c8', badge: '권장', title: '가격·진료비·중개보수는 확정 견적이 아님을 밝힌다', desc: '안내 금액은 참고용이며, 최종 금액·할인·조건은 사람이 확인한다고 안내해요.' },
+    { id: 'c9', badge: '권장', title: 'AI 통화 요약은 참고용임을 표시하고 원본을 남긴다', desc: '요약이 실제 통화와 다를 수 있음을 표시하고, 녹음·메모 원본을 함께 보관해요.' },
+    { id: 'c10', badge: '필수', title: '업종별 규정과 관련 법령을 도입 전에 확인한다', desc: '개인정보 보호법·통신 관련 규정, 의료광고·중개·숙박 등 업종별 표시 규정을 최신 내용으로 확인해요. 이 도구는 법률 자문이 아니에요.' }
+  ],
+
+  /* ---------- 부재중 콜백 문자 템플릿 8종 ---------- */
+  sms: [
+    {
+      id: 'm1', emoji: '✅', title: '예약 확인', desc: '예약 접수 직후',
+      build: function (p, ind) { return '[' + (p.bizName || '매장') + '] 예약 확인 문자입니다. 고객님, [날짜] [시간] ' + ind.term + ' 접수되었습니다. 확정 여부는 ' + ind.staff + ' 확인 후 다시 안내드립니다. 감사합니다.'; }
+    },
+    {
+      id: 'm2', emoji: '📞', title: '부재중 콜백 약속', desc: '못 받은 전화 후속',
+      build: function (p, ind) { return '안녕하세요, ' + (p.bizName || '매장') + '입니다. 전화 주셨는데 연결이 어려워 문자드립니다. [통화 가능한 시간]에 다시 연락드리겠습니다. 급한 용건은 이 문자로 답장해 주세요.'; }
+    },
+    {
+      id: 'm3', emoji: '🅿️', title: '주차 안내', desc: '방문 전 안내',
+      build: function (p, ind) { return '[' + (p.bizName || '매장') + '] 주차 안내입니다. ' + (p.parking || '[주차 안내]') + '. 방문 시 차량 번호를 말씀해 주시면 안내해 드립니다.'; }
+    },
+    {
+      id: 'm4', emoji: '🕒', title: '영업시간·휴무 안내', desc: '시간 문의 답장',
+      build: function (p, ind) { return '[' + (p.bizName || '매장') + '] 영업시간 안내입니다. ' + (p.hours || '[영업시간]') + '. ' + (p.closed || '') + '. 방문 전 확인이 필요하시면 이 번호로 전화 주세요.'; }
+    },
+    {
+      id: 'm5', emoji: '📄', title: '자료(메뉴·가격표) 발송', desc: '요청 자료 안내',
+      build: function (p, ind) { return '[' + (p.bizName || '매장') + '] 요청하신 [자료 이름] 안내입니다. ' + (p.price || '[가격·이용 안내]') + '. 최종 금액과 이용 조건은 방문·상담 시 다시 확인해 주세요.'; }
+    },
+    {
+      id: 'm6', emoji: '🗺️', title: '위치·길 안내', desc: '오시는 길 답장',
+      build: function (p, ind) { return '[' + (p.bizName || '매장') + '] 위치 안내입니다. ' + (p.address || '[주소]') + '. ' + (p.parking || '') + '. 대중교통 이용 시 [가까운 정류장·역]에서 내려 주세요.'; }
+    },
+    {
+      id: 'm7', emoji: '↩️', title: '취소·변경·환불 접수', desc: '민원 접수 후속',
+      build: function (p, ind) { return '[' + (p.bizName || '매장') + '] [날짜] [시간] 예약의 [취소/변경] 요청을 접수했습니다. 처리 결과와 환불 여부는 ' + ind.staff + ' 확인 후 안내드립니다.'; }
+    },
+    {
+      id: 'm8', emoji: '🎉', title: '단체·행사 문의 접수', desc: '단체 문의 후속',
+      build: function (p, ind) { return '[' + (p.bizName || '매장') + '] 단체·행사 문의를 접수했습니다. [날짜] [시간] [' + ind.peopleLabel + '] [요청 사항]. ' + ind.staff + ' 확인 후 연락드립니다.'; }
+    }
+  ]
+};
+
+/* =========================================================
+   콜아틀리에 설계기 (Call Atelier Studio) — 앱 로직
+   순수 바닐라 JS · 외부 요청 없음 · localStorage 저장
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var LS = {
+    profile: 'apd.profile.v1',
+    tab: 'apd.tab.v1',
+    fs: 'apd.fs.v1',
+    check: 'apd.check.v1',
+    sms: 'apd.sms.v1',
+    shelf: 'apd.shelf.v1',
+    sim: 'apd.sim.v1',
+    pgg: 'pgg.agent-phone-desk.v1'
+  };
+
+  var FIELDS = [
+    ['bizName', 'fBiz'],
+    ['greeting', 'fGreeting'],
+    ['hours', 'fHours'],
+    ['closed', 'fClosed'],
+    ['address', 'fAddress'],
+    ['parking', 'fParking'],
+    ['booking', 'fBooking'],
+    ['price', 'fPrice'],
+    ['miss', 'fMiss'],
+    ['complaint', 'fComplaint'],
+    ['fallback', 'fFallback']
+  ];
+  var CORE_KEYS = ['bizName', 'greeting', 'hours', 'closed', 'parking', 'booking', 'price', 'miss', 'complaint'];
+  var REQ_KEYS = ['bizName', 'greeting', 'hours'];
+
+  var state = {
+    industry: 'cafe',
+    profile: null,
+    tab: 'builder',
+    check: {},
+    sms: {},
+    shelf: [],
+    sim: { current: null, revealed: 0, done: {} },
+    deferredPrompt: null
+  };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fv(v, fallback) { var s = (v == null ? '' : String(v)).trim(); return s || fallback; }
+  function load(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (raw == null) return fallback;
+      return JSON.parse(raw);
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stamp() {
+    var d = new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+  function dateLabel(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso || '';
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function byteLen(s) {
+    var t = String(s || '');
+    var n = 0;
+    for (var i = 0; i < t.length; i++) { n += t.charCodeAt(i) > 127 ? 2 : 1; }
+    return n;
+  }
+
+  function currentInd() { return D.industries[state.industry] || D.industries.cafe; }
+  function defaultProfile(key) {
+    var ind = D.industries[key] || D.industries.cafe;
+    var p = clone(ind.defaults);
+    p.industry = ind.key;
+    return p;
+  }
+  function normalizeProfile(raw) {
+    var key = raw && D.industries[raw.industry] ? raw.industry : 'cafe';
+    var p = defaultProfile(key);
+    if (raw) {
+      for (var i = 0; i < FIELDS.length; i++) {
+        var k = FIELDS[i][0];
+        if (typeof raw[k] === 'string') p[k] = raw[k];
+      }
+    }
+    p.industry = key;
+    return p;
+  }
+
+  /* =========================================================
+     첫 인사 · 고지 판별
+     ========================================================= */
+  function greetFlags(p) {
+    var g = (p.greeting || '').trim();
+    return {
+      hasAI: /AI|인공지능|자동\s*응대|비서/i.test(g),
+      hasRec: /녹음/.test(g)
+    };
+  }
+  function mergedGreeting(p) {
+    var g = (p.greeting || '').trim();
+    var f = greetFlags(p);
+    var out = g;
+    if (!f.hasAI) out += (out ? ' ' : '') + '저는 자동 응대를 돕는 AI 도우미예요.';
+    if (!f.hasRec) out += (out ? ' ' : '') + '원활한 응대 확인을 위해 통화 내용은 녹음되며, 원치 않으시면 말씀해 주세요.';
+    return out;
+  }
+
+  /* =========================================================
+     대본 생성 (9단계)
+     ========================================================= */
+  function buildScript(p) {
+    var ind = D.industries[p.industry] || D.industries.cafe;
+    var biz = fv(p.bizName, '매장');
+    var flags = greetFlags(p);
+    var notice = '';
+    if (!flags.hasAI) notice += ' 저는 자동 응대를 돕는 AI 도우미예요.';
+    if (!flags.hasRec) notice += ' 원활한 응대 확인을 위해 통화 내용은 녹음되며, 원치 않으시면 말씀해 주세요.';
+    var greet = ((p.greeting || '').trim() || ('안녕하세요, ' + biz + '입니다.')) + notice;
+
+    var steps = [];
+    steps.push({
+      no: 1, kind: 'greet', badge: '첫 인사·고지', title: '착신 즉시 첫 인사 + AI·녹음 선고지',
+      ai: greet, caller: '여보세요?',
+      note: 'AI가 응대한다는 사실과 녹음 여부를 통화 첫머리에 알려요. 녹음을 원치 않으면 녹음·요약을 멈추고 응대만 이어가요.',
+      warn: null
+    });
+    steps.push({
+      no: 2, kind: 'ask', badge: '용건 듣기', title: '용건 듣기 · 의도 분류',
+      ai: '무엇을 도와드릴까요? 영업시간, 위치·주차, 예약, 가격·메뉴, 그 밖의 문의 중 어떤 내용인지 말씀해 주세요.',
+      caller: '오늘 몇 시까지 해요? / 예약하려고요 / 주차 되나요?',
+      note: '한 번에 하나씩 묻고, 고객이 말한 용건을 되읽어 확인해요.',
+      branches: ['영업시간·휴무', '위치·주차', '예약·변경', '가격·메뉴', '단체·행사', '민원·사람 연결'],
+      warn: null
+    });
+    steps.push({
+      no: 3, kind: 'answer', badge: '안내', title: '영업시간·휴무 안내',
+      ai: '영업시간은 ' + fv(p.hours, '사장님 확인 후 안내드릴게요') + (p.hours ? '이에요.' : '.') + (p.closed ? ' ' + p.closed + '이에요.' : ''),
+      caller: '오늘 몇 시까지 해요?',
+      note: '입력한 영업시간·휴무만 안내하고, 임시 휴무나 조기 마감은 추측하지 않아요.',
+      warn: null
+    });
+    steps.push({
+      no: 4, kind: 'answer', badge: '안내', title: '위치·주차 안내',
+      ai: (p.address ? '위치는 ' + p.address + '이에요. ' : '') + '주차는 ' + fv(p.parking, '사장님 확인 후 안내드릴게요') + '. 필요하시면 위치·주차 안내 문자를 보내드릴게요.',
+      caller: '주차 되나요?',
+      note: '주소와 주차 정보를 안내하고, 콜백 문자 템플릿의 위치·주차 안내로 이어 줄 수 있어요.',
+      warn: null
+    });
+    steps.push({
+      no: 5, kind: 'collect', badge: '접수', title: '예약·상담 접수 (최소 정보만)',
+      ai: '예약 접수를 도와드릴게요. 성함, 연락처, 원하시는 날짜와 시간, ' + ind.peopleLabel + '만 말씀해 주세요. ' + fv(p.booking, '가능 여부는 사장님 확인 후 안내드려요') + '. 접수만 해 드리고 확정은 사장님 확인 후 문자로 안내드려요.',
+      caller: '내일 오후에 ' + ind.term + '하고 싶어요.',
+      collect: ['성함', '연락처', '날짜·시간', ind.peopleLabel],
+      note: '목적에 필요한 최소 항목만 받아요. 주민등록번호·카드번호·상세 주소는 통화에서 받지 않아요.',
+      warn: '예약 확정·좌석 배정·금액 약속은 사람 승인 후에만 안내해요.'
+    });
+    steps.push({
+      no: 6, kind: 'answer', badge: '안내', title: '가격·메뉴 안내',
+      ai: fv(p.price, '가격은 사장님 확인 후 안내드릴게요') + '. 할인·견적·최종 금액은 사장님 확인 후 안내드려요.',
+      caller: ind.priceQ,
+      note: '기본 가격만 안내하고, 할인·견적·최종 금액 확정은 사람이 해요.',
+      warn: '할인·견적·최종 금액 확정은 사람 승인 후에만 안내해요.'
+    });
+    steps.push({
+      no: 7, kind: 'answer', badge: '부재중', title: '부재중·영업시간 외 응대',
+      ai: fv(p.miss, '영업시간이 아니면 문자로 용건을 남겨 주세요. 다음 영업일에 연락드려요') + '. 성함·연락처·용건을 남겨 주시면 부재중 콜백 문자를 보내드릴게요.',
+      caller: '(영업시간 외) 지금 문 닫았어요?',
+      note: '확정 약속·결제 안내는 하지 않고, 콜백 약속과 문자 접수만 해요.',
+      warn: null
+    });
+    steps.push({
+      no: 8, kind: 'handoff', badge: '사람 연결', title: '사람 연결 규칙 (즉시 전환)',
+      ai: fv(p.complaint, '민원·불편 사항은 사장님께 바로 연결해 드려요') + '. 잠시만 기다려 주세요, ' + ind.staff + '께 연결해 드릴게요.',
+      caller: '환불받고 싶어요 / 사장님 바꿔 주세요',
+      rules: [ind.handoff1, ind.handoff2, '고객이 사람을 요청할 때', '같은 질문을 두 번 되물을 때', '응급·안전 상황(119 우선 안내)'],
+      note: '민원·결제·계약·응급·요청 시에는 이유를 묻거나 재질문하지 않고 곧바로 사람에게 넘겨요.',
+      warn: '환불·결제·계약 확정·응급 상황·사람 요청은 AI가 판단하지 않고 즉시 사람에게 전환해요.'
+    });
+    steps.push({
+      no: 9, kind: 'end', badge: '마무리', title: '마무리 인사 · 통화 요약',
+      ai: '말씀해 주셔서 감사합니다. 통화 내용은 ' + ind.staff + '이 확인할 수 있게 요약해 둘게요. 좋은 하루 보내세요!',
+      caller: '네, 감사합니다.',
+      note: '통화 요약은 참고용이며 실제 통화와 다를 수 있어요. 확정 내용은 사람이 직접 확인해요.',
+      warn: null
+    });
+    return steps;
+  }
+
+  function buildScriptText(p, steps) {
+    var ind = D.industries[p.industry] || D.industries.cafe;
+    var out = [];
+    out.push('[' + D.product.name + ' (' + D.product.en + ')] 전화 응대 대본');
+    out.push('업체: ' + fv(p.bizName, '(미입력)') + ' · 업종: ' + ind.name);
+    out.push('생성일: ' + dateLabel(new Date().toISOString()));
+    out.push('================================================================');
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i];
+      out.push('');
+      out.push('STEP ' + s.no + '. ' + s.title + ' [' + s.badge + ']');
+      out.push('AI   : ' + s.ai);
+      out.push('고객 : ' + s.caller);
+      if (s.note) out.push('메모 : ' + s.note);
+      if (s.branches && s.branches.length) out.push('분기 : ' + s.branches.join(' / '));
+      if (s.collect && s.collect.length) out.push('수집 : ' + s.collect.join(', ') + ' (최소 수집)');
+      if (s.rules && s.rules.length) out.push('전환 : ' + s.rules.join(' / '));
+      if (s.warn) out.push('주의 : ' + s.warn);
+    }
+    out.push('');
+    out.push('================================================================');
+    out.push('안내: 이 대본은 전화 응대 설계용 참고 자료입니다. 실제 전화 발신·수신·녹음 기능은 없습니다.');
+    out.push('AI 자동 응대 사실·녹음 여부는 통화 첫머리에 알리고, 결제·계약·환불·응급은 사람이 처리합니다.');
+    return out.join('\n');
+  }
+
+  /* =========================================================
+     탭 · 글씨 크기 · 안내 카드 · 설치
+     ========================================================= */
+  function switchTab(name, noScroll) {
+    var found = false;
+    $$('.tab').forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      if (on) found = true;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (!found) name = 'builder';
+    $$('.panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    state.tab = name;
+    save(LS.tab, name);
+    if (name === 'script') renderStudio();
+    if (name === 'sms') refreshSmsDefaults();
+    if (name === 'shelf') { renderShelf(); renderExportSummary(); }
+    if (!noScroll) {
+      var work = $('#work');
+      if (work && work.scrollIntoView) {
+        try { work.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      }
+    }
+  }
+
+  function initTabs() {
+    $$('.tab').forEach(function (t) {
+      t.addEventListener('click', function () { switchTab(t.getAttribute('data-tab')); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var tabs = $$('.tab');
+        var i = tabs.indexOf(t);
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        if (next) { e.preventDefault(); next.focus(); switchTab(next.getAttribute('data-tab')); }
+      });
+    });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-goto]') : null;
+      if (!el) return;
+      switchTab(el.getAttribute('data-goto'));
+    });
+  }
+
+  function applyFs(fs) {
+    var large = fs === 'large';
+    document.documentElement.setAttribute('data-fs', large ? 'large' : 'normal');
+    var n = $('#fsNormal'), l = $('#fsLarge');
+    if (n) n.setAttribute('aria-pressed', large ? 'false' : 'true');
+    if (l) l.setAttribute('aria-pressed', large ? 'true' : 'false');
+    save(LS.fs, large ? 'large' : 'normal');
+  }
+  function initFs() {
+    var saved = load(LS.fs, 'normal');
+    applyFs(saved === 'large' ? 'large' : 'normal');
+    var n = $('#fsNormal'), l = $('#fsLarge');
+    if (n) n.addEventListener('click', function () { applyFs('normal'); });
+    if (l) l.addEventListener('click', function () { applyFs('large'); });
+  }
+
+  function initPgg() {
+    var box = document.getElementById('pgGuideBox');
+    if (!box) return;
+    var btn = box.querySelector('.pgg-toggle');
+    var body = box.querySelector('.pgg-body');
+    if (!btn || !body) return;
+    function apply(collapsed) {
+      box.classList.toggle('pgg-collapsed', collapsed);
+      btn.textContent = collapsed ? '사용법 보기' : '접기';
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      body.setAttribute('aria-hidden', collapsed ? 'true' : 'false');
+    }
+    var saved = null;
+    try { saved = window.localStorage.getItem(LS.pgg); } catch (e) {}
+    apply(saved === '1');
+    btn.addEventListener('click', function () {
+      var next = !box.classList.contains('pgg-collapsed');
+      apply(next);
+      try { window.localStorage.setItem(LS.pgg, next ? '1' : '0'); } catch (e) {}
+    });
+  }
+
+  function openInstallModal() {
+    var m = $('#installModal');
+    if (!m) return;
+    m.hidden = false;
+    var close = $('#btnCloseInstall');
+    if (close) close.focus();
+  }
+  function closeInstallModal() {
+    var m = $('#installModal');
+    if (m) m.hidden = true;
+  }
+  function initInstall() {
+    var btn = $('#btnInstall');
+    if (btn) btn.addEventListener('click', function () {
+      if (state.deferredPrompt) {
+        try {
+          state.deferredPrompt.prompt();
+          var p = state.deferredPrompt;
+          state.deferredPrompt = null;
+          if (p.userChoice && p.userChoice.then) p.userChoice.then(function () {}, function () {});
+        } catch (e) { openInstallModal(); }
+      } else { openInstallModal(); }
+    });
+    var close = $('#btnCloseInstall');
+    if (close) close.addEventListener('click', closeInstallModal);
+    var modal = $('#installModal');
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeInstallModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeInstallModal(); });
+    $$('[data-insp]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-insp');
+        $$('[data-insp]').forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        [['android', '#inspAndroid'], ['iphone', '#inspIphone'], ['pc', '#inspPc']].forEach(function (pair) {
+          var el = $(pair[1]); if (el) el.hidden = pair[0] !== key;
+        });
+      });
+    });
+    if (window && window.addEventListener) {
+      window.addEventListener('beforeinstallprompt', function (e) {
+        try { e.preventDefault(); } catch (err) {}
+        state.deferredPrompt = e;
+        var note = $('#installNote');
+        if (note) note.textContent = '이 브라우저에서는 [앱 설치]를 누르면 바로 설치 창이 열립니다.';
+      });
+    }
+  }
+
+  /* =========================================================
+     1. 응대 빌더
+     ========================================================= */
+  function renderIndustryCards() {
+    var grid = $('#indGrid');
+    if (!grid) return;
+    var html = '';
+    D.industryOrder.forEach(function (key) {
+      var ind = D.industries[key];
+      var on = key === state.industry;
+      html += '<button type="button" class="ind-card' + (on ? ' is-active' : '') + '" data-ind="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">';
+      html += '<span class="ic-emoji" aria-hidden="true">' + ind.emoji + '</span>';
+      html += '<span class="ic-name">' + esc(ind.name) + '</span>';
+      html += '<span class="ic-tag">' + esc(ind.tagline) + '</span>';
+      html += '</button>';
+    });
+    grid.innerHTML = html;
+  }
+
+  function fillForm() {
+    var p = state.profile;
+    for (var i = 0; i < FIELDS.length; i++) {
+      var el = document.getElementById(FIELDS[i][1]);
+      if (el) { el.value = p[FIELDS[i][0]] || ''; el.classList.remove('is-missing'); }
+    }
+  }
+
+  function readForm() {
+    var p = state.profile;
+    for (var i = 0; i < FIELDS.length; i++) {
+      var el = document.getElementById(FIELDS[i][1]);
+      if (el) p[FIELDS[i][0]] = el.value;
+    }
+    p.industry = state.industry;
+    return p;
+  }
+
+  function setMsg(el, text, cls) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'inline-msg' + (cls ? ' ' + cls : '');
+  }
+
+  function renderGreetHints() {
+    var el = $('#greetHints');
+    if (!el) return;
+    var f = greetFlags(state.profile);
+    var html = '';
+    html += '<div class="hint-chip ' + (f.hasAI ? 'ok' : 'bad') + '"><span aria-hidden="true">' + (f.hasAI ? '✅' : '⚠️') + '</span><span><b>AI 선고지</b> — ' + (f.hasAI ? '첫 인사에 AI 자동 응대 사실이 들어 있어요.' : '빠져 있어요. 대본에서 자동으로 보완합니다.') + '</span></div>';
+    html += '<div class="hint-chip ' + (f.hasRec ? 'ok' : 'bad') + '"><span aria-hidden="true">' + (f.hasRec ? '✅' : '⚠️') + '</span><span><b>녹음 고지</b> — ' + (f.hasRec ? '녹음 사실이 안내되고 거부 시 중단 규칙이 있어요.' : '빠져 있어요. 대본에서 자동으로 보완합니다.') + '</span></div>';
+    el.innerHTML = html;
+  }
+
+  function renderPreview() {
+    var p = state.profile;
+    var ind = currentInd();
+    var filled = 0;
+    for (var i = 0; i < CORE_KEYS.length; i++) { if ((p[CORE_KEYS[i]] || '').trim()) filled++; }
+    var psFilled = $('#psFilled'); if (psFilled) psFilled.textContent = filled + ' / ' + CORE_KEYS.length;
+    renderGreetHints();
+    var items = [
+      ['1', '착신 인사 + AI·녹음 선고지', false],
+      ['2', '용건 듣기 · 의도 분류', false],
+      ['3', '영업시간·휴무 안내', false],
+      ['4', '위치·주차 안내', false],
+      ['5', '예약·상담 접수 (최소 정보)', true],
+      ['6', '가격·메뉴 안내', true],
+      ['7', '부재중·영업시간 외 응대', false],
+      ['8', '사람 연결 규칙 (즉시 전환)', true],
+      ['9', '마무리 인사 · 통화 요약', false]
+    ];
+    var html = '';
+    for (var j = 0; j < items.length; j++) {
+      html += '<li class="mf-item' + (items[j][2] ? ' is-warn' : '') + '"><span class="mf-no">' + items[j][0] + '</span><span>' + esc(items[j][1]) + '</span></li>';
+    }
+    var pf = $('#previewFlow'); if (pf) pf.innerHTML = html;
+  }
+
+  function onProfileInput() {
+    readForm();
+    save(LS.profile, state.profile);
+    renderPreview();
+    renderStudio();
+    refreshSmsDefaults();
+    renderExportSummary();
+    var saved = $('#formSaved'); if (saved) saved.textContent = '저장됨 · ' + dateLabel(new Date().toISOString()).slice(11);
+    var note = $('#builderNote');
+    if (note && note.classList.contains('is-err')) setMsg(note, '', '');
+  }
+
+  function applyIndustry(key, silent) {
+    if (!D.industries[key]) key = 'cafe';
+    state.industry = key;
+    state.profile = defaultProfile(key);
+    state.sms = {};
+    save(LS.sms, state.sms);
+    save(LS.profile, state.profile);
+    renderIndustryCards();
+    fillForm();
+    renderPreview();
+    renderStudio();
+    renderSms();
+    renderExportSummary();
+    if (!silent) setMsg($('#builderNote'), '‘' + D.industries[key].name + '’ 표준 응대 기본값을 불러왔어요. 우리 매장에 맞게 고쳐 보세요.', '');
+  }
+
+  function validateProfile(show) {
+    var missing = [];
+    for (var i = 0; i < REQ_KEYS.length; i++) {
+      var k = REQ_KEYS[i];
+      var el = document.getElementById(FIELDS[i < 3 ? i : 0][1]);
+      var map = { bizName: 'fBiz', greeting: 'fGreeting', hours: 'fHours' };
+      el = document.getElementById(map[k]);
+      var empty = !(state.profile[k] || '').trim();
+      if (el) el.classList.toggle('is-missing', show && empty);
+      if (empty) missing.push(k);
+    }
+    return missing;
+  }
+
+  function fixGreeting() {
+    readForm();
+    var merged = mergedGreeting(state.profile);
+    var f = greetFlags({ greeting: state.profile.greeting });
+    state.profile.greeting = merged;
+    var el = $('#fGreeting');
+    if (el) { el.value = merged; el.classList.remove('is-missing'); }
+    save(LS.profile, state.profile);
+    renderPreview();
+    renderStudio();
+    var msg = (f.hasAI && f.hasRec) ? '첫 인사에 이미 AI 선고지와 녹음 고지가 모두 들어 있어요.' : '첫 인사에 AI 선고지·녹음 고지 문구를 넣었어요.';
+    var note = $('#builderNote');
+    if (note) setMsg(note, msg, '');
+    var cmsg = $('#checkMsg');
+    if (cmsg) setMsg(cmsg, msg, '');
+  }
+
+  /* =========================================================
+     2. 플로우 · 대본
+     ========================================================= */
+  function renderStudio() {
+    var list = $('#flowList');
+    if (!list) return;
+    var p = state.profile;
+    var ind = currentInd();
+    var steps = buildScript(p);
+    var warnCount = 0;
+    for (var i = 0; i < steps.length; i++) if (steps[i].warn) warnCount++;
+    var mInd = $('#metaIndustry'); if (mInd) mInd.textContent = ind.name;
+    var mBiz = $('#metaBiz'); if (mBiz) mBiz.textContent = fv(p.bizName, '(미입력)');
+    var mWarn = $('#metaWarn'); if (mWarn) mWarn.textContent = warnCount + '곳';
+
+    var html = '';
+    for (var k = 0; k < steps.length; k++) {
+      var s = steps[k];
+      var cls = 'flow-item' + (s.kind === 'greet' ? ' is-greet' : '') + (s.warn ? ' is-warn' : '');
+      html += '<li class="' + cls + '">';
+      html += '<span class="fi-no">' + s.no + '</span>';
+      html += '<div class="fi-card">';
+      html += '<div class="fi-head"><span class="fi-title">' + esc(s.title) + '</span><span class="fi-badge k-' + s.kind + '">' + esc(s.badge) + '</span></div>';
+      html += '<div class="fi-body">';
+      html += '<div class="say ai"><span class="who">AI 대본</span>' + esc(s.ai) + '</div>';
+      html += '<div class="say caller"><span class="who">고객 예시</span>' + esc(s.caller) + '</div>';
+      if (s.collect && s.collect.length) {
+        html += '<div class="collect-row">';
+        for (var c = 0; c < s.collect.length; c++) html += '<span class="collect-chip">📥 ' + esc(s.collect[c]) + '</span>';
+        html += '</div>';
+      }
+      if (s.branches && s.branches.length) {
+        html += '<div class="branch-row">';
+        for (var b = 0; b < s.branches.length; b++) html += '<span class="branch-chip">↳ ' + esc(s.branches[b]) + '</span>';
+        html += '</div>';
+      }
+      if (s.rules && s.rules.length) {
+        html += '<div class="branch-row">';
+        for (var r = 0; r < s.rules.length; r++) html += '<span class="branch-chip">☎ ' + esc(s.rules[r]) + '</span>';
+        html += '</div>';
+      }
+      if (s.note) html += '<p class="fi-note"><b>운영 메모.</b> ' + esc(s.note) + '</p>';
+      if (s.warn) html += '<div class="fi-warn"><span aria-hidden="true">⚠️</span><span>' + esc(s.warn) + '</span></div>';
+      html += '</div></div></li>';
+    }
+    list.innerHTML = html;
+  }
+
+  /* =========================================================
+     3. 가상 전화 시뮬레이터
+     ========================================================= */
+  function getScenario(id) {
+    for (var i = 0; i < D.scenarios.length; i++) if (D.scenarios[i].id === id) return D.scenarios[i];
+    return null;
+  }
+  function idleHTML() {
+    return '<div class="phone-idle">' +
+      '<svg viewBox="0 0 96 96" width="84" height="84" aria-hidden="true">' +
+      '<circle cx="48" cy="48" r="44" fill="#FFFFFF" stroke="#0B1B36" stroke-width="2"/>' +
+      '<circle cx="48" cy="48" r="35" fill="#F4F8FF" stroke="#C6A15B" stroke-width="1.4"/>' +
+      '<rect x="24" y="31" width="36" height="23" rx="8" fill="#453FE0"/>' +
+      '<path d="M31 53 L27 63 L40 54 Z" fill="#453FE0"/>' +
+      '<text x="42" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF" font-family="Arial, sans-serif">AI</text>' +
+      '<path d="M66 35 Q72 44 66 53" stroke="#8A86FF" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '</svg>' +
+      '<b>왼쪽에서 발신자 상황을 골라 주세요</b>' +
+      '<p>10가지 상황 중 하나를 누르면 가상 통화가 시작됩니다. 실제 전화 발신은 없고, 빌더에 입력한 우리 매장 문구로 단계별 응대를 보여 드려요.</p>' +
+      '</div>';
+  }
+
+  function simDoneCount() {
+    var n = 0;
+    for (var id in state.sim.done) if (state.sim.done[id]) n++;
+    return n;
+  }
+
+  function renderSimDoneCount() {
+    var el = $('#simDoneCount');
+    if (el) el.textContent = '테스트 완료 ' + simDoneCount() + ' / ' + D.scenarios.length;
+  }
+
+  function renderScenarios() {
+    var grid = $('#simScenarios');
+    if (!grid) return;
+    var html = '';
+    for (var i = 0; i < D.scenarios.length; i++) {
+      var s = D.scenarios[i];
+      var active = state.sim.current === s.id;
+      var done = !!state.sim.done[s.id];
+      var cls = 'scn-card' + (active ? ' is-active' : '') + (done ? ' is-done' : '');
+      var stateTxt = active ? '선택됨' : (done ? '✓ 테스트 완료' : '눌러서 시작');
+      html += '<button type="button" class="' + cls + '" data-scn="' + s.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">';
+      html += '<span class="scn-emoji" aria-hidden="true">' + s.emoji + '</span>';
+      html += '<span class="scn-body"><span class="scn-title">' + (i + 1) + '. ' + esc(s.title) + '</span><span class="scn-desc">' + esc(s.desc) + '</span><span class="scn-state">' + stateTxt + '</span></span>';
+      html += '</button>';
+    }
+    grid.innerHTML = html;
+    renderSimDoneCount();
+  }
+
+  function startSim(id) {
+    var scn = getScenario(id);
+    if (!scn) return;
+    state.sim.current = id;
+    state.sim.revealed = 1;
+    renderScenarios();
+    renderPhone();
+    var frame = $('#phoneFrame');
+    if (frame && frame.scrollIntoView) {
+      try { frame.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
+  }
+
+  function renderSimSummary(scn, steps) {
+    var el = $('#simSummary');
+    if (!el) return;
+    var ind = currentInd();
+    var lines = scn.summary(state.profile, ind);
+    var html = '';
+    html += '<h3>' + esc(scn.title) + ' — 통화 요약 카드 <span class="sum-badge ' + (scn.handoff ? 'handoff' : 'ok') + '">' + (scn.handoff ? '⚠ 사람 확인·연결 필요 지점 있음' : '✅ AI 처리 가능') + '</span></h3>';
+    html += '<ul class="summary-list">';
+    for (var i = 0; i < lines.length; i++) html += '<li>' + esc(lines[i]) + '</li>';
+    var wc = 0;
+    for (var j = 0; j < steps.length; j++) {
+      if (steps[j].warn) { wc++; html += '<li class="warn">⚠ ' + esc(steps[j].warn) + '</li>'; }
+    }
+    if (!wc) html += '<li>사람 연결 필요 지점: 없음</li>';
+    html += '</ul>';
+    html += '<p class="shelf-note">※ AI 통화 요약은 참고용이며 실제 통화와 다를 수 있어요. 확정 내용은 사람이 직접 확인하세요.</p>';
+    el.innerHTML = html;
+  }
+
+  function renderPhone() {
+    var screen = $('#phoneScreen'), controls = $('#phoneControls'), summary = $('#simSummary');
+    if (!screen) return;
+    if (!state.sim.current) {
+      screen.innerHTML = idleHTML();
+      if (controls) controls.innerHTML = '';
+      if (summary) { summary.hidden = true; summary.innerHTML = ''; }
+      return;
+    }
+    var scn = getScenario(state.sim.current);
+    if (!scn) { state.sim.current = null; renderPhone(); return; }
+    var ind = currentInd();
+    var steps = scn.steps(state.profile, ind);
+    var total = steps.length;
+    var revealed = Math.max(1, Math.min(state.sim.revealed || 1, total));
+    state.sim.revealed = revealed;
+
+    var html = '';
+    html += '<div class="phone-bar"><span class="phone-bar-tag">📵 실제 발신 없음 · 가상 통화</span><span class="phone-bar-step">' + revealed + ' / ' + total + ' 단계</span></div>';
+    html += '<div class="call-head"><span class="call-avatar" aria-hidden="true">' + scn.emoji + '</span><div class="call-meta"><b>발신자 · ' + esc(scn.title) + '</b><span>' + esc(scn.desc) + '</span></div></div>';
+    html += '<div class="bubbles">';
+    for (var i = 0; i < revealed; i++) {
+      var st = steps[i];
+      html += '<div class="bubble caller"><span class="who">발신자</span>' + esc(st.caller) + '</div>';
+      html += '<div class="bubble ai"><span class="who">AI 응대 · ' + esc(st.stage || ('단계 ' + (i + 1))) + '</span>' + esc(st.ai) + '</div>';
+      if (st.warn) html += '<div class="sim-warn"><span aria-hidden="true">⚠️</span><span><b>사람 연결 필요 지점</b> — ' + esc(st.warn) + '</span></div>';
+    }
+    html += '</div>';
+    screen.innerHTML = html;
+
+    if (revealed < total) {
+      if (controls) controls.innerHTML = '<button type="button" class="btn btn-primary phone-btn" id="btnSimNext">다음 응대 단계 →</button><button type="button" class="btn phone-btn" id="btnSimAll">전체 펼치기</button>';
+      if (summary) { summary.hidden = true; summary.innerHTML = ''; }
+    } else {
+      if (!state.sim.done[scn.id]) {
+        state.sim.done[scn.id] = true;
+        save(LS.sim, state.sim.done);
+        renderScenarios();
+      }
+      if (controls) controls.innerHTML = '<button type="button" class="btn phone-btn" id="btnSimRestart">처음부터 다시 연습</button><button type="button" class="btn btn-dark phone-btn" id="btnSimList">다음 상황 고르기</button>';
+      renderSimSummary(scn, steps);
+      if (summary) summary.hidden = false;
+    }
+  }
+
+  /* =========================================================
+     4. 컴플라이언스 체크리스트
+     ========================================================= */
+  function renderCheck() {
+    var list = $('#checkList');
+    if (!list) return;
+    var html = '';
+    for (var i = 0; i < D.checklist.length; i++) {
+      var it = D.checklist[i];
+      var on = !!state.check[it.id];
+      html += '<label class="check-item' + (on ? ' is-on' : '') + '" for="chk_' + it.id + '">';
+      html += '<input type="checkbox" id="chk_' + it.id + '" data-cid="' + it.id + '"' + (on ? ' checked' : '') + '>';
+      html += '<span class="ci-box" aria-hidden="true">✓</span>';
+      html += '<span class="ci-body"><span class="ci-head"><span class="ci-no">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="ci-title">' + esc(it.title) + '</span><span class="ci-badge ' + (it.badge === '필수' ? 'must' : 'rec') + '">' + esc(it.badge) + '</span></span>';
+      html += '<span class="ci-desc">' + esc(it.desc) + '</span></span>';
+      html += '</label>';
+    }
+    list.innerHTML = html;
+    updateCheckProgress();
+
+    $$('#checkList input[type="checkbox"]').forEach(function (box) {
+      box.addEventListener('change', function () {
+        var id = box.getAttribute('data-cid');
+        state.check[id] = box.checked;
+        save(LS.check, state.check);
+        var label = box.closest ? box.closest('.check-item') : box.parentNode;
+        if (label && label.classList) label.classList.toggle('is-on', box.checked);
+        updateCheckProgress();
+      });
+    });
+  }
+
+  function updateCheckProgress() {
+    var n = 0;
+    for (var id in state.check) if (state.check[id]) n++;
+    var total = D.checklist.length;
+    var bar = $('#chkBar'); if (bar) bar.style.width = Math.round((n / total) * 100) + '%';
+    var wrap = $('#chkBarWrap'); if (wrap) wrap.setAttribute('aria-valuenow', String(n));
+    var cnt = $('#chkCount'); if (cnt) cnt.textContent = n + ' / ' + total + ' 통과';
+  }
+
+  /* =========================================================
+     5. 부재중 콜백 문자 8종
+     ========================================================= */
+  function smsText(tpl, p) {
+    if (typeof state.sms[tpl.id] === 'string') return state.sms[tpl.id];
+    return tpl.build(p, currentInd());
+  }
+  function smsCountText(v) {
+    var chars = String(v || '').length;
+    var bytes = byteLen(v);
+    var sms = Math.max(1, Math.ceil(bytes / 90));
+    return chars + '자 · ' + bytes + '바이트 · SMS(90바이트) 기준 ' + sms + '건';
+  }
+  function renderSms() {
+    var list = $('#smsList');
+    if (!list) return;
+    var html = '';
+    for (var i = 0; i < D.sms.length; i++) {
+      var t = D.sms[i];
+      var v = smsText(t, state.profile);
+      html += '<div class="card sms-card">';
+      html += '<div class="sms-head"><span class="sms-emoji" aria-hidden="true">' + t.emoji + '</span><span class="sms-title">' + (i + 1) + '. ' + esc(t.title) + '</span><span class="sms-desc">' + esc(t.desc) + '</span></div>';
+      html += '<label class="sr-only" for="sms_' + t.id + '">' + esc(t.title) + ' 문자 템플릿</label>';
+      html += '<textarea class="sms-area" id="sms_' + t.id + '" data-sid="' + t.id + '" rows="4">' + esc(v) + '</textarea>';
+      html += '<div class="sms-foot"><span class="sms-count" id="smsc_' + t.id + '">' + esc(smsCountText(v)) + '</span><button type="button" class="btn btn-sm copy-btn" data-copy="' + t.id + '">📋 복사</button></div>';
+      html += '</div>';
+    }
+    list.innerHTML = html;
+
+    $$('#smsList .sms-area').forEach(function (ta) {
+      ta.addEventListener('input', function () {
+        var id = ta.getAttribute('data-sid');
+        state.sms[id] = ta.value;
+        save(LS.sms, state.sms);
+        var c = document.getElementById('smsc_' + id);
+        if (c) c.textContent = smsCountText(ta.value);
+      });
+    });
+    $$('#smsList .copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-copy');
+        var ta = document.getElementById('sms_' + id);
+        if (!ta) return;
+        var ok = copyText(ta.value, $('#smsMsg'), '문자 템플릿을 복사했습니다. 쓰시는 문자 앱에 붙여넣으세요.');
+        if (ok) {
+          var old = btn.textContent;
+          btn.textContent = '✓ 복사됨';
+          window.setTimeout(function () { btn.textContent = old; }, 1500);
+        }
+      });
+    });
+  }
+  function refreshSmsDefaults() {
+    for (var i = 0; i < D.sms.length; i++) {
+      var t = D.sms[i];
+      if (typeof state.sms[t.id] === 'string') continue;
+      var ta = document.getElementById('sms_' + t.id);
+      if (!ta) continue;
+      var v = t.build(state.profile, currentInd());
+      ta.value = v;
+      var c = document.getElementById('smsc_' + t.id);
+      if (c) c.textContent = smsCountText(v);
+    }
+  }
+
+  /* =========================================================
+     복사 · 다운로드
+     ========================================================= */
+  function copyText(text, msgEl, okMsg) {
+    var ta = document.getElementById('copyHelper');
+    if (!ta) {
+      ta = document.createElement('textarea');
+      ta.id = 'copyHelper';
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+    }
+    ta.value = text;
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (e2) {}
+    if (msgEl) {
+      msgEl.textContent = ok ? (okMsg || '복사했습니다.') : '복사가 어려운 환경입니다. 내용을 직접 선택해 복사해 주세요.';
+      msgEl.className = 'inline-msg' + (ok ? '' : ' is-warn');
+    }
+    return ok;
+  }
+
+  function downloadFile(filename, content, mime, withBom) {
+    try {
+      var parts = withBom ? ['\uFEFF', content] : [content];
+      var blob = new Blob(parts, { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* =========================================================
+     보고서 (HTML · TXT · JSON · 인쇄)
+     ========================================================= */
+  function buildReportData() {
+    var p = state.profile;
+    var ind = currentInd();
+    var steps = buildScript(p);
+    return {
+      app: D.product.name + ' (' + D.product.en + ')',
+      version: D.product.version,
+      generatedAt: new Date().toISOString(),
+      industry: { key: ind.key, name: ind.name },
+      profile: {
+        bizName: p.bizName, greeting: p.greeting, hours: p.hours, closed: p.closed,
+        address: p.address, parking: p.parking, booking: p.booking, price: p.price,
+        miss: p.miss, complaint: p.complaint, fallback: p.fallback
+      },
+      steps: steps,
+      complianceChecklist: D.checklist.map(function (it) { return { id: it.id, badge: it.badge, title: it.title, desc: it.desc, checked: !!state.check[it.id] }; }),
+      smsTemplates: D.sms.map(function (t) { return { id: t.id, title: t.title, text: smsText(t, p) }; }),
+      disclaimer: '이 문서는 전화 응대 시나리오 설계용 참고 자료입니다. 실제 전화 발신·수신·녹음·결제 기능은 없으며, 법률·세무·의료 자문이 아닙니다. AI 자동 응대 사실과 녹음 여부는 통화 첫머리에 알리고, 결제·계약·환불·응급 상황은 사람이 처리합니다.',
+      benchmarkDate: (window.CMP && CMP.updated) || '2026-12-20'
+    };
+  }
+
+  function reportBodyHTML() {
+    var data = buildReportData();
+    var p = state.profile;
+    var ind = currentInd();
+    var h = '';
+    h += '<h2>1. 응대 플로우 · 대본 (9단계)</h2>';
+    for (var i = 0; i < data.steps.length; i++) {
+      var s = data.steps[i];
+      h += '<div class="pstep">';
+      h += '<div class="ptitle">STEP ' + s.no + '. ' + esc(s.title) + ' [' + esc(s.badge) + ']</div>';
+      h += '<p class="pai"><b>AI:</b> ' + esc(s.ai) + '</p>';
+      h += '<p class="pcaller"><b>고객 예시:</b> ' + esc(s.caller) + '</p>';
+      if (s.collect && s.collect.length) h += '<p class="plist"><b>수집(최소):</b> ' + esc(s.collect.join(', ')) + '</p>';
+      if (s.branches && s.branches.length) h += '<p class="plist"><b>분기:</b> ' + esc(s.branches.join(' / ')) + '</p>';
+      if (s.rules && s.rules.length) h += '<p class="plist"><b>사람 전환:</b> ' + esc(s.rules.join(' / ')) + '</p>';
+      if (s.note) h += '<p class="pnote"><b>운영 메모:</b> ' + esc(s.note) + '</p>';
+      if (s.warn) h += '<p class="pwarn"><b>주의:</b> ' + esc(s.warn) + '</p>';
+      h += '</div>';
+    }
+    h += '<h2>2. 고지·컴플라이언스 체크리스트 (10항목)</h2><ul>';
+    for (var c = 0; c < data.complianceChecklist.length; c++) {
+      var it = data.complianceChecklist[c];
+      h += '<li>[' + (it.checked ? '✓' : ' ') + '] (' + esc(it.badge) + ') ' + esc(it.title) + ' — ' + esc(it.desc) + '</li>';
+    }
+    h += '</ul>';
+    h += '<h2>3. 부재중 콜백 문자 템플릿 (8종)</h2>';
+    for (var m = 0; m < data.smsTemplates.length; m++) {
+      h += '<h3>' + esc(data.smsTemplates[m].title) + '</h3><p>' + esc(data.smsTemplates[m].text) + '</p>';
+    }
+    h += '<h2>4. 안내 및 면책</h2>';
+    h += '<p>' + esc(data.disclaimer) + '</p>';
+    h += '<p>입력한 매장 정보는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 비교·요금 기준일: ' + esc(data.benchmarkDate) + '.</p>';
+    h += '<div class="pfoot">' + esc(D.product.name) + ' (' + esc(D.product.en) + ') v' + esc(D.product.version) + ' · 생성 ' + esc(dateLabel(data.generatedAt)) + ' · 무료 오프라인 도구 · 외부 자산 0건</div>';
+    return h;
+  }
+
+  function reportHeaderHTML() {
+    var p = state.profile;
+    var ind = currentInd();
+    return '<div class="print-header"><h1>' + esc(fv(p.bizName, '매장')) + ' — 전화 응대 정책서</h1><p>업종: ' + esc(ind.name) + ' · 생성: ' + esc(dateLabel(new Date().toISOString())) + ' · ' + esc(D.product.name) + ' (' + esc(D.product.en) + ')</p></div>';
+  }
+
+  function buildReportHTML() {
+    var css = '' +
+      'body{margin:0 auto;padding:32px 28px;max-width:820px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#12213A;line-height:1.68;font-size:14px;background:#fff}' +
+      '.print-header{margin:0 0 18px;border-bottom:2px solid #0B1B36;padding-bottom:10px}' +
+      '.print-header h1{margin:0;font-size:24px;color:#0B1B36;letter-spacing:-.02em}' +
+      '.print-header p{margin:4px 0 0;font-size:12px;color:#5B6B84}' +
+      'h2{margin:22px 0 8px;font-size:16px;color:#0B1B36;border-left:4px solid #453FE0;padding-left:9px}' +
+      'h3{margin:14px 0 4px;font-size:13.5px;color:#0B1B36}' +
+      'p{margin:3px 0}' +
+      '.pstep{margin:0 0 12px;padding:10px 12px;border:1px solid #E1E9F4;border-radius:10px;page-break-inside:avoid}' +
+      '.ptitle{font-weight:800;color:#0B1B36;margin-bottom:4px}' +
+      '.pai{color:#1F2B44}' +
+      '.pcaller{color:#5B6B84}' +
+      '.pnote{color:#5B6B84;font-size:12.5px}' +
+      '.pwarn{color:#B23A3A;font-weight:700}' +
+      '.plist{color:#2B25A8;font-size:12.5px}' +
+      'ul{padding-left:18px;margin:6px 0}' +
+      'li{margin:3px 0}' +
+      '.pfoot{margin-top:20px;border-top:1px solid #ccd6e6;padding-top:8px;font-size:11px;color:#5B6B84}' +
+      '@media print{body{padding:0;max-width:none}}';
+    var t = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(fv(state.profile.bizName, '매장')) + ' — 전화 응대 정책서 (' + esc(D.product.short) + ')</title><style>' + css + '</style></head><body>' + reportHeaderHTML() + reportBodyHTML() + '</body></html>';
+    return t;
+  }
+
+  function printReport() {
+    var sheet = $('#printSheet');
+    if (!sheet) return;
+    sheet.innerHTML = reportHeaderHTML() + reportBodyHTML();
+    try { window.print(); } catch (e) {}
+  }
+
+  /* =========================================================
+     6. 보관함
+     ========================================================= */
+  function renderExportSummary() {
+    var el = $('#exportSummary');
+    if (!el) return;
+    var p = state.profile;
+    var ind = currentInd();
+    var n = 0;
+    for (var id in state.check) if (state.check[id]) n++;
+    el.innerHTML = '<b>' + esc(fv(p.bizName, '(업체명 미입력)')) + '</b> · ' + esc(ind.name) + ' · 9단계 플로우 · 체크리스트 ' + n + '/10 · 콜백 문자 8종 준비됨. 내보내기 파일은 이 브라우저의 다운로드 폴더에 저장됩니다.';
+  }
+
+  function snapshot() {
+    return {
+      id: 's' + Date.now(),
+      savedAt: new Date().toISOString(),
+      industry: state.industry,
+      industryName: currentInd().name,
+      bizName: fv(state.profile.bizName, '(업체명 미입력)'),
+      profile: clone(state.profile),
+      check: clone(state.check),
+      sms: clone(state.sms)
+    };
+  }
+
+  function saveShelf(msgEl) {
+    readForm();
+    var missing = validateProfile(true);
+    if (missing.length) {
+      setMsg(msgEl || $('#scriptMsg'), '업체명·첫 인사말·영업시간을 먼저 채워 주세요.', 'is-err');
+      if (msgEl !== $('#builderNote')) switchTab('builder');
+      return;
+    }
+    var snap = snapshot();
+    state.shelf.unshift(snap);
+    if (state.shelf.length > 20) state.shelf = state.shelf.slice(0, 20);
+    save(LS.shelf, state.shelf);
+    renderShelf();
+    renderExportSummary();
+    setMsg(msgEl || $('#scriptMsg'), '보관함에 저장했습니다. (‘' + snap.bizName + ' · ' + snap.industryName + '’)', '');
+  }
+
+  function renderShelf() {
+    var list = $('#shelfList');
+    if (!list) return;
+    var cnt = $('#shelfCount');
+    if (cnt) cnt.textContent = state.shelf.length + '개';
+    if (!state.shelf.length) {
+      list.innerHTML = '<div class="empty-note">아직 저장한 설계가 없어요.<br>[플로우·대본]의 <b>보관함에 저장</b> 또는 위 버튼을 눌러 보관해 보세요.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < state.shelf.length; i++) {
+      var s = state.shelf[i];
+      html += '<div class="shelf-item">';
+      html += '<div class="si-main"><div class="si-title">' + esc(s.bizName || '(업체명 없음)') + ' · ' + esc(s.industryName || '') + '</div><div class="si-meta">' + esc(dateLabel(s.savedAt)) + '</div></div>';
+      html += '<div class="si-actions"><button type="button" class="btn btn-sm btn-primary" data-open="' + esc(s.id) + '">열기</button><button type="button" class="btn btn-sm" data-del="' + esc(s.id) + '">삭제</button></div>';
+      html += '</div>';
+    }
+    list.innerHTML = html;
+  }
+
+  function openShelfItem(id) {
+    var item = null;
+    for (var i = 0; i < state.shelf.length; i++) if (state.shelf[i].id === id) item = state.shelf[i];
+    if (!item) return;
+    state.industry = D.industries[item.industry] ? item.industry : 'cafe';
+    state.profile = normalizeProfile(item.profile);
+    state.check = item.check && typeof item.check === 'object' ? item.check : {};
+    state.sms = item.sms && typeof item.sms === 'object' ? item.sms : {};
+    save(LS.profile, state.profile);
+    save(LS.check, state.check);
+    save(LS.sms, state.sms);
+    renderIndustryCards();
+    fillForm();
+    renderPreview();
+    renderStudio();
+    renderCheck();
+    renderSms();
+    renderExportSummary();
+    switchTab('script');
+    setMsg($('#scriptMsg'), '보관함에서 불러왔어요. (‘' + (item.bizName || '') + '’)', '');
+  }
+
+  function deleteShelfItem(id) {
+    state.shelf = state.shelf.filter(function (s) { return s.id !== id; });
+    save(LS.shelf, state.shelf);
+    renderShelf();
+    setMsg($('#exportNote'), '보관함에서 삭제했습니다.', 'is-muted');
+  }
+
+  /* =========================================================
+     7. 글로벌·국내 비교
+     ========================================================= */
+  function renderCompare() {
+    var n = $('#cmpNote');
+    if (n && window.CMP) n.innerHTML = '<b>비교 기준일 ' + esc(CMP.updated) + '.</b> ' + esc(CMP.note);
+  }
+
+  /* =========================================================
+     초기화
+     ========================================================= */
+  function initServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', function () {
+      try {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      } catch (e) {}
+    });
+  }
+
+  function initEvents() {
+    // industry cards
+    var indGrid = $('#indGrid');
+    if (indGrid) indGrid.addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('.ind-card') : null;
+      if (!card) return;
+      applyIndustry(card.getAttribute('data-ind'));
+    });
+
+    // profile inputs
+    FIELDS.forEach(function (pair) {
+      var el = document.getElementById(pair[1]);
+      if (el) el.addEventListener('input', onProfileInput);
+    });
+
+    var btnApply = $('#btnApply');
+    if (btnApply) btnApply.addEventListener('click', function () {
+      readForm();
+      var missing = validateProfile(true);
+      if (missing.length) {
+        setMsg($('#builderNote'), '업체명·첫 인사말·영업시간을 먼저 채워 주세요.', 'is-err');
+        var first = document.getElementById('f' + (missing[0] === 'bizName' ? 'Biz' : (missing[0] === 'greeting' ? 'Greeting' : 'Hours')));
+        if (first) first.focus();
+        return;
+      }
+      save(LS.profile, state.profile);
+      renderStudio();
+      renderSms();
+      renderExportSummary();
+      switchTab('script');
+    });
+    var btnReset = $('#btnResetIndustry');
+    if (btnReset) btnReset.addEventListener('click', function () { applyIndustry(state.industry); });
+    var btnFix1 = $('#btnFixGreet');
+    if (btnFix1) btnFix1.addEventListener('click', fixGreeting);
+    var btnFix2 = $('#btnFixGreet2');
+    if (btnFix2) btnFix2.addEventListener('click', fixGreeting);
+
+    // script actions
+    var btnCopyScript = $('#btnCopyScript');
+    if (btnCopyScript) btnCopyScript.addEventListener('click', function () {
+      readForm();
+      copyText(buildScriptText(state.profile, buildScript(state.profile)), $('#scriptMsg'), '대본 전체를 복사했습니다.');
+    });
+    var btnSaveShelf = $('#btnSaveShelf');
+    if (btnSaveShelf) btnSaveShelf.addEventListener('click', function () { saveShelf($('#scriptMsg')); });
+    var btnSaveShelf2 = $('#btnSaveShelf2');
+    if (btnSaveShelf2) btnSaveShelf2.addEventListener('click', function () { saveShelf($('#exportNote')); });
+    var btnGoExport = $('#btnGoExport');
+    if (btnGoExport) btnGoExport.addEventListener('click', function () { switchTab('shelf'); });
+    var btnGoSim = $('#btnGoSim');
+    if (btnGoSim) btnGoSim.addEventListener('click', function () { switchTab('sim'); });
+
+    // simulator
+    var simGrid = $('#simScenarios');
+    if (simGrid) simGrid.addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('.scn-card') : null;
+      if (!card) return;
+      startSim(card.getAttribute('data-scn'));
+    });
+    var controls = $('#phoneControls');
+    if (controls) controls.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#btnSimNext')) {
+        state.sim.revealed = (state.sim.revealed || 1) + 1;
+        renderPhone();
+      } else if (t.closest('#btnSimAll')) {
+        state.sim.revealed = 99;
+        renderPhone();
+      } else if (t.closest('#btnSimRestart')) {
+        state.sim.revealed = 1;
+        renderPhone();
+      } else if (t.closest('#btnSimList')) {
+        var first = $('#simScenarios');
+        if (first && first.scrollIntoView) {
+          try { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+        }
+      }
+    });
+
+    // checklist
+    var btnChkReset = $('#btnCheckReset');
+    if (btnChkReset) btnChkReset.addEventListener('click', function () {
+      state.check = {};
+      save(LS.check, state.check);
+      renderCheck();
+      setMsg($('#checkMsg'), '모든 점검 표시를 해제했습니다.', 'is-muted');
+    });
+
+    // export
+    var btnHtml = $('#btnExportHtml');
+    if (btnHtml) btnHtml.addEventListener('click', function () {
+      readForm();
+      var ok = downloadFile('callatelier-policy-' + stamp() + '.html', buildReportHTML(), 'text/html;charset=utf-8', false);
+      setMsg($('#exportNote'), ok ? 'HTML 정책서를 내려받았습니다.' : '다운로드를 지원하지 않는 환경입니다.', ok ? '' : 'is-warn');
+    });
+    var btnTxt = $('#btnExportTxt');
+    if (btnTxt) btnTxt.addEventListener('click', function () {
+      readForm();
+      var steps = buildScript(state.profile);
+      var txt = buildScriptText(state.profile, steps) + '\n\n' + '--- 부재중 콜백 문자 8종 ---\n' + D.sms.map(function (t) { return '[' + t.title + '] ' + smsText(t, state.profile); }).join('\n');
+      var ok = downloadFile('callatelier-script-' + stamp() + '.txt', txt, 'text/plain;charset=utf-8', true);
+      setMsg($('#exportNote'), ok ? 'TXT 대본을 내려받았습니다. (UTF-8 BOM)' : '다운로드를 지원하지 않는 환경입니다.', ok ? '' : 'is-warn');
+    });
+    var btnJson = $('#btnExportJson');
+    if (btnJson) btnJson.addEventListener('click', function () {
+      readForm();
+      var json = JSON.stringify(buildReportData(), null, 2);
+      var ok = downloadFile('callatelier-design-' + stamp() + '.json', json, 'application/json;charset=utf-8', false);
+      setMsg($('#exportNote'), ok ? 'JSON 데이터를 내려받았습니다.' : '다운로드를 지원하지 않는 환경입니다.', ok ? '' : 'is-warn');
+    });
+    var btnPrint = $('#btnPrintReport');
+    if (btnPrint) btnPrint.addEventListener('click', function () { readForm(); printReport(); });
+    var btnPrintTop = $('#btnPrintTop');
+    if (btnPrintTop) btnPrintTop.addEventListener('click', function () { readForm(); printReport(); });
+
+    // shelf actions
+    var shelfList = $('#shelfList');
+    if (shelfList) shelfList.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var openBtn = t.closest('[data-open]');
+      if (openBtn) { openShelfItem(openBtn.getAttribute('data-open')); return; }
+      var delBtn = t.closest('[data-del]');
+      if (delBtn) { deleteShelfItem(delBtn.getAttribute('data-del')); }
+    });
+  }
+
+  function initState() {
+    var saved = load(LS.profile, null);
+    state.profile = normalizeProfile(saved);
+    state.industry = state.profile.industry;
+    var savedCheck = load(LS.check, null);
+    state.check = savedCheck && typeof savedCheck === 'object' ? savedCheck : {};
+    var savedSms = load(LS.sms, null);
+    state.sms = savedSms && typeof savedSms === 'object' ? savedSms : {};
+    var savedShelf = load(LS.shelf, null);
+    state.shelf = Array.isArray(savedShelf) ? savedShelf : [];
+    var savedDone = load(LS.sim, null);
+    state.sim = { current: null, revealed: 0, done: savedDone && typeof savedDone === 'object' ? savedDone : {} };
+    var savedTab = load(LS.tab, 'builder');
+    if (typeof savedTab !== 'string' || !document.getElementById('panel-' + savedTab)) savedTab = 'builder';
+    state.tab = savedTab;
+  }
+
+  function init() {
+    initState();
+    initTabs();
+    initFs();
+    initPgg();
+    initInstall();
+    initServiceWorker();
+    renderIndustryCards();
+    fillForm();
+    renderPreview();
+    renderStudio();
+    renderScenarios();
+    renderPhone();
+    renderCheck();
+    renderSms();
+    renderShelf();
+    renderExportSummary();
+    renderCompare();
+    initEvents();
+    switchTab(state.tab, true);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
