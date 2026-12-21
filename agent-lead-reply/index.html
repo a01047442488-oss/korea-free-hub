@@ -1,0 +1,3224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>임장데스크 (ImjangDesk) — 1인 공인중개사 '원탭 승인' 리드 응답·임장 예약 비서</title>
+<meta name="description" content="1인 공인중개사를 위한 무료 오프라인 PWA. 문의 문자·카톡을 붙여넣으면 매물 유형 5종(아파트 매매·전세/월세·원룸/투룸·상가/사무실·토지/빌딩) 프리셋으로 조건을 정리하고, 임장 시간 2개를 넣은 답장 초안을 '원탭 승인' 안전 잠금과 함께 만듭니다. 임장 당일 브리핑 카드·현장 체크리스트, 법정 중개보수 상한 참고 계산기, D+1·D+3·D+7·D+14 팔로업, 임대인·공동중개 조율 문자, 고객 파이프라인, 공인중개사법 가드레일, 글로벌·국내 서비스 비교표를 로그인·서버 없이 이 브라우저에서만 제공합니다.">
+<meta name="theme-color" content="#5546F0">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="임장데스크">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="임장데스크">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+/* ==========================================================================
+   임장데스크 (ImjangDesk) v1.0 — flagship stylesheet
+   100% self-contained · no external fonts · bright luxury palette
+   ========================================================================== */
+:root{
+  --ink:#14142B; --ink2:#33365A; --muted:#5E6285; --line:#E6E5F5; --line2:#F0EFFA;
+  --bg:#FBFAFF; --card:#FFFFFF;
+  --violet:#5B4BFF; --violet-d:#3E30D4; --violet-l:#EEEBFF;
+  --coral:#FF5A6E; --coral-d:#E23A54; --coral-l:#FFE9EC;
+  --mint:#0BBF8A; --mint-d:#058C66; --mint-l:#DFFAF1;
+  --amber:#F59E0B; --amber-d:#B45309; --amber-l:#FFF3D6;
+  --sky:#0EA5E9; --sky-d:#0369A1; --sky-l:#E0F3FE;
+  --pink:#EC4899; --pink-l:#FDE7F3;
+  --red:#D61F45; --red-l:#FFE4EA;
+  --slate:#64748B; --slate-l:#EEF2F7;
+  --radius:24px; --radius-sm:16px; --radius-xs:12px;
+  --shadow:0 18px 44px rgba(43,36,120,.10), 0 2px 6px rgba(43,36,120,.05);
+  --shadow-sm:0 8px 20px rgba(43,36,120,.08), 0 1px 3px rgba(43,36,120,.05);
+  --font:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --ff-tab: 0 0 0 3px rgba(91,75,255,.20);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:16px}
+html.large{font-size:18.5px}
+body{
+  margin:0; color:var(--ink); font-family:var(--font); line-height:1.62; letter-spacing:-.012em;
+  background:
+    radial-gradient(1100px 560px at 88% -8%, rgba(255,176,146,.42) 0%, rgba(255,176,146,0) 62%),
+    radial-gradient(900px 520px at -6% 6%, rgba(140,124,255,.34) 0%, rgba(140,124,255,0) 60%),
+    radial-gradient(760px 520px at 55% 34%, rgba(102,224,196,.20) 0%, rgba(102,224,196,0) 62%),
+    radial-gradient(820px 520px at 100% 62%, rgba(124,196,255,.24) 0%, rgba(124,196,255,0) 60%),
+    var(--bg);
+  background-attachment:fixed;
+  min-height:100vh; overflow-x:hidden; word-break:keep-all; overflow-wrap:anywhere;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--violet-d)}
+img,svg{max-width:100%}
+[hidden]{display:none !important}
+::selection{background:#DCD6FF}
+:focus-visible{outline:3px solid rgba(91,75,255,.55); outline-offset:2px; border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.wrap{width:100%;max-width:1220px;margin:0 auto;padding:0 22px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.80);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(226,224,246,.9)}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:70px;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit}
+.brand-logo{width:48px;height:48px;flex:none;filter:drop-shadow(0 8px 12px rgba(91,75,255,.28))}
+.brand-txt{min-width:0}
+.brand-name{display:flex;align-items:baseline;gap:7px;font-weight:900;font-size:1.26rem;letter-spacing:-.035em;line-height:1.15;white-space:nowrap}
+.brand-name small{font-size:.68rem;font-weight:800;color:var(--violet-d);letter-spacing:.02em;background:var(--violet-l);padding:2px 7px;border-radius:999px}
+.brand-sub{font-size:.74rem;color:var(--muted);font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.chip-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:.85rem;color:var(--ink2);box-shadow:var(--shadow-sm);transition:transform .15s ease, box-shadow .15s ease, border-color .15s}
+.chip-btn:hover{transform:translateY(-1px);border-color:#C9C4FA}
+.chip-btn.is-on{background:linear-gradient(180deg,#6E5BFF,#5546F0);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(85,70,240,.30)}
+.chip-btn svg{width:18px;height:18px;flex:none}
+.font-btn b{font-weight:900}
+.font-btn .f-big{font-size:1.05em}
+.font-btn .f-sep{opacity:.4;margin:0 1px}
+
+/* ---------- Onboarding guide (pgGuideBox) ---------- */
+.pgg-shell{width:100%;max-width:1220px;margin:20px auto 0;padding:0 22px}
+#pgGuideBox.pgg{width:100%;background:linear-gradient(180deg,#FFFFFF 0%,#FAF9FF 100%);border:1px solid #E3E1F8;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+#pgGuideBox .pgg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid #EFEEFA;background:linear-gradient(90deg,rgba(255,236,230,.65),rgba(238,235,255,.75) 55%,rgba(223,250,241,.65))}
+#pgGuideBox.pgg-collapsed .pgg-top{border-bottom-color:transparent}
+#pgGuideBox .pgg-top-l{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap;flex:1}
+#pgGuideBox .pgg-eyebrow{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:#fff;border:1px solid #DAD5FF;color:var(--violet-d);font-size:.7rem;font-weight:900;white-space:nowrap}
+#pgGuideBox .pgg-top-title{font-weight:900;font-size:.95rem;letter-spacing:-.02em}
+#pgGuideBox .pgg-toggle{flex:none;white-space:nowrap;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:.8rem;color:var(--ink2)}
+#pgGuideBox .pgg-body{padding:18px}
+#pgGuideBox.pgg-collapsed .pgg-body{display:none}
+#pgGuideBox .pgg-grid{display:grid;grid-template-columns:1.25fr 1.35fr 1fr;gap:18px}
+#pgGuideBox .pgg-blk{min-width:0}
+#pgGuideBox .pgg-h{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:.92rem;font-weight:900;letter-spacing:-.02em}
+#pgGuideBox .pgg-h-ico{font-size:1.1rem}
+#pgGuideBox .pgg-what,#pgGuideBox .pgg-who,#pgGuideBox .pgg-tip{margin:0 0 8px;font-size:.82rem;color:var(--ink2);line-height:1.68}
+#pgGuideBox .pgg-steps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#pgGuideBox .pgg-steps li{display:flex;gap:8px;align-items:flex-start;font-size:.8rem;color:var(--ink2);line-height:1.55}
+#pgGuideBox .pgg-num{flex:none;width:21px;height:21px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;color:#fff;background:linear-gradient(180deg,#7B6AFF,#5546F0);box-shadow:0 3px 6px rgba(85,70,240,.3);margin-top:1px}
+#pgGuideBox .pgg-tip{background:var(--amber-l);border:1px solid #FBE3A8;border-radius:12px;padding:9px 11px;color:#5B3A03}
+#pgGuideBox .pgg-tip b{color:#8A4B04}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:34px 0 34px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid #E0DCFA;box-shadow:var(--shadow-sm);font-size:.78rem;font-weight:900;color:var(--violet-d);letter-spacing:-.01em}
+.hero-kicker .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(180deg,#FF8A7A,#FF4D67);box-shadow:0 0 0 4px rgba(255,90,110,.18)}
+.hero h1{margin:14px 0 12px;font-size:clamp(2rem,4.1vw,3.3rem);line-height:1.17;letter-spacing:-.045em;font-weight:900;color:var(--ink)}
+.hero h1 .hl{background:linear-gradient(92deg,#5546F0 0%,#8B5CF6 38%,#FF4D67 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{margin:0 0 18px;font-size:1.03rem;color:var(--ink2);max-width:560px;line-height:1.7}
+.hero-lead b{color:var(--ink);font-weight:900;background:linear-gradient(180deg,transparent 58%,rgba(255,214,120,.65) 58%)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px}
+.hstat{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid var(--line);font-size:.78rem;font-weight:800;color:var(--ink2);box-shadow:var(--shadow-sm)}
+.hstat b{color:var(--ink);font-weight:900}
+
+.hero-visual{position:relative;min-width:0}
+.hv-card{position:relative;background:linear-gradient(160deg,#FFFFFF 0%,#F7F5FF 58%,#FFF4EF 100%);border:1px solid #E6E2FA;border-radius:30px;padding:20px;box-shadow:0 30px 70px rgba(68,52,180,.18), 0 4px 14px rgba(68,52,180,.08)}
+.hv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hv-title{display:flex;align-items:center;gap:9px;font-weight:900;font-size:.95rem;letter-spacing:-.02em}
+.hv-title svg{width:34px;height:34px}
+.hv-live{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--mint-l);color:var(--mint-d);font-size:.68rem;font-weight:900}
+.hv-live .pulse{width:7px;height:7px;border-radius:50%;background:#0BBF8A;box-shadow:0 0 0 0 rgba(11,191,138,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(11,191,138,.5)}70%{box-shadow:0 0 0 8px rgba(11,191,138,0)}100%{box-shadow:0 0 0 0 rgba(11,191,138,0)}}
+.hv-flow{display:grid;gap:10px}
+.hv-step{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:18px;background:#fff;border:1px solid #ECE9FB;box-shadow:0 8px 18px rgba(58,46,160,.07)}
+.hv-step .ico{width:42px;height:42px;flex:none}
+.hv-step-t{min-width:0;flex:1}
+.hv-step-t b{display:block;font-size:.86rem;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.hv-step-t span{display:block;font-size:.72rem;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-step .num{flex:none;min-width:34px;height:30px;padding:0 8px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.86rem;color:var(--violet-d);background:var(--violet-l);font-variant-numeric:tabular-nums}
+.hv-step.s-coral .num{color:var(--coral-d);background:var(--coral-l)}
+.hv-step.s-amber .num{color:var(--amber-d);background:var(--amber-l)}
+.hv-step.s-mint .num{color:var(--mint-d);background:var(--mint-l)}
+.hv-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed #E3DFF8;font-size:.72rem;font-weight:800;color:var(--muted)}
+.hv-foot b{color:var(--violet-d)}
+.hv-float{position:absolute;z-index:3;right:8px;top:-18px;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:16px;background:#fff;border:1px solid #EAE6FB;box-shadow:0 14px 30px rgba(68,52,180,.18);font-size:.72rem;font-weight:900;transform:rotate(3deg)}
+.hv-float svg{width:26px;height:26px}
+.hv-float.left{left:-6px;right:auto;top:auto;bottom:-10px;transform:rotate(-2deg)}
+
+/* ---------- Tabs ---------- */
+.tabbar-shell{position:sticky;top:70px;z-index:50;padding:14px 0 6px;background:linear-gradient(180deg,rgba(251,250,255,.94) 65%,rgba(251,250,255,0))}
+.tabbar{display:flex;gap:6px;background:rgba(255,255,255,.86);border:1px solid #E5E2F8;border-radius:22px;padding:6px;box-shadow:var(--shadow-sm);backdrop-filter:blur(10px);overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 14px;border:0;border-radius:16px;background:transparent;font-weight:900;font-size:.86rem;color:var(--ink2);white-space:nowrap;transition:background .18s ease, color .18s ease, transform .18s ease}
+.tab-short{display:none}
+.tab .tab-no{display:inline-flex;width:22px;height:22px;border-radius:8px;align-items:center;justify-content:center;font-size:.68rem;font-weight:900;background:var(--slate-l);color:var(--muted)}
+.tab .tab-ico{width:24px;height:24px;flex:none}
+.tab:hover{background:#F4F2FF}
+.tab.is-active{background:linear-gradient(180deg,#6E5BFF 0%,#5546F0 100%);color:#fff;box-shadow:0 10px 22px rgba(85,70,240,.32), inset 0 1px 0 rgba(255,255,255,.28)}
+.tab.is-active .tab-no{background:rgba(255,255,255,.22);color:#fff}
+
+/* ---------- Panels & cards ---------- */
+main{padding-bottom:70px}
+.panel{display:none;padding-top:18px;animation:panelIn .28s ease}
+.panel.is-active{display:block}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-head{margin:4px 2px 16px}
+.panel-kicker{margin:0 0 4px;font-size:.73rem;font-weight:900;letter-spacing:.09em;color:var(--violet-d);text-transform:uppercase}
+.panel-head h2{margin:0 0 5px;font-size:clamp(1.35rem,2.4vw,1.85rem);font-weight:900;letter-spacing:-.04em;line-height:1.25}
+.panel-head p{margin:0;color:var(--muted);font-size:.9rem;max-width:800px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;min-width:0}
+.card + .card{margin-top:16px}
+.card-h{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.card-h .cico{width:44px;height:44px;flex:none}
+.card-h h3{margin:0;font-size:1.06rem;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.card-h .sub{font-size:.76rem;color:var(--muted);font-weight:700;margin-left:auto}
+.card-soft{background:linear-gradient(160deg,#FAF9FF 0%,#F4F2FF 100%);border:1px solid #E5E1FA;border-radius:18px;padding:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.split-58{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.stack{display:grid;gap:14px}
+.mt-14{margin-top:14px}.mt-10{margin-top:10px}.mb-10{margin-bottom:10px}
+.hint{font-size:.76rem;color:var(--muted);line-height:1.55;margin:6px 0 0}
+.hint b{color:var(--ink2)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:16px;border:1px solid var(--line);background:#fff;font-weight:900;font-size:.9rem;color:var(--ink2);letter-spacing:-.015em;box-shadow:var(--shadow-sm);transition:transform .14s ease, box-shadow .14s ease, filter .14s ease;text-decoration:none}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:linear-gradient(180deg,#6E5BFF 0%,#5546F0 100%);color:#fff;border-color:transparent;box-shadow:0 12px 24px rgba(85,70,240,.32), inset 0 1px 0 rgba(255,255,255,.30)}
+.btn-primary:hover{filter:brightness(1.04)}
+.btn-coral{background:linear-gradient(180deg,#FF7B88 0%,#FF4D67 100%);color:#fff;border-color:transparent;box-shadow:0 12px 24px rgba(255,77,103,.30), inset 0 1px 0 rgba(255,255,255,.30)}
+.btn-mint{background:linear-gradient(180deg,#26D3A2 0%,#0BBF8A 100%);color:#fff;border-color:transparent;box-shadow:0 12px 24px rgba(11,191,138,.28), inset 0 1px 0 rgba(255,255,255,.30)}
+.btn-soft{background:var(--violet-l);border-color:#D9D3FF;color:var(--violet-d)}
+.btn-sm{min-height:44px;padding:0 13px;border-radius:13px;font-size:.8rem}
+.btn-xs{min-height:40px;padding:0 11px;border-radius:11px;font-size:.76rem}
+.btn-block{width:100%}
+.btn:disabled,.btn[disabled]{opacity:.45;filter:grayscale(.45);cursor:not-allowed;box-shadow:none;transform:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- Form fields ---------- */
+.field{display:grid;gap:6px;min-width:0}
+.field label,.field .lbl{font-size:.78rem;font-weight:900;color:var(--ink2);letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.field .req{font-size:.66rem;font-weight:900;color:var(--coral-d);background:var(--coral-l);border-radius:999px;padding:1px 7px}
+.field input[type=text],.field input[type=tel],.field input[type=number],.field input[type=date],.field input[type=datetime-local],.field select,.field textarea,select.ctl,input.ctl,textarea.ctl{
+  width:100%;min-height:46px;padding:10px 13px;border-radius:13px;border:1.5px solid #DEDCF2;background:#FCFBFF;font-size:.92rem;font-weight:600;color:var(--ink);transition:border-color .15s ease, box-shadow .15s ease, background .15s ease}
+.field textarea,textarea.ctl{line-height:1.65;resize:vertical}
+.field input:focus,select.ctl:focus,input.ctl:focus,textarea.ctl:focus{outline:none;border-color:#7C6BFF;background:#fff;box-shadow:var(--ff-tab)}
+.field input::placeholder,textarea::placeholder{color:#9A9DBB;font-weight:500}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field-grid .is-wide{grid-column:1/-1}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.counter{margin-left:auto;font-size:.72rem;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px 6px 8px;border-radius:999px;border:1.5px solid #E3E0F6;background:#fff;font-weight:800;font-size:.82rem;color:var(--ink2);transition:all .15s ease}
+.tchip svg{width:28px;height:28px;flex:none}
+.tchip:hover{border-color:#C3BAFB;transform:translateY(-1px)}
+.tchip.is-on{background:linear-gradient(180deg,#F1EEFF,#E6E1FF);border-color:#8F7FFF;color:var(--violet-d);box-shadow:0 8px 16px rgba(91,75,255,.18)}
+.tchip.plain{padding:0 14px;min-height:42px}
+.tchip.plain.is-on{background:linear-gradient(180deg,#6E5BFF,#5546F0);border-color:transparent;color:#fff}
+.tchip.is-coral.is-on{background:linear-gradient(180deg,#FFF0F1,#FFE0E4);border-color:#FF8B98;color:var(--coral-d)}
+.tchip.is-amber.is-on{background:linear-gradient(180deg,#FFF7E3,#FFEDC2);border-color:#F3BE4E;color:#8A4B04}
+.tchip.is-mint.is-on{background:linear-gradient(180deg,#E6FCF5,#D3F8EC);border-color:#4FD5B0;color:var(--mint-d)}
+.tchip.is-sky.is-on{background:linear-gradient(180deg,#EAF7FF,#D7EEFF);border-color:#6BC1F2;color:var(--sky-d)}
+
+/* ---------- Desk / intake ---------- */
+.parsed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.parsed-grid .is-wide{grid-column:1/-1}
+.parsed-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:26px 14px;border:2px dashed #DCD8F4;border-radius:18px;color:var(--muted);background:linear-gradient(180deg,#FBFAFF,#F6F4FF)}
+.parsed-empty svg{width:72px;height:72px}
+.parsed-empty b{color:var(--ink2);font-size:.95rem}
+.parsed-empty span{font-size:.8rem;max-width:340px}
+.temp-meter{display:flex;align-items:center;gap:10px;margin-top:12px}
+.temp-bar{flex:1;height:12px;border-radius:999px;background:#EDEBF9;overflow:hidden}
+.temp-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#59D8AE 0%,#FFB648 55%,#FF4D67 100%);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.temp-num{font-weight:900;font-size:.86rem;color:var(--coral-d);min-width:88px;text-align:right;font-variant-numeric:tabular-nums}
+.parsed-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ptag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:800;background:var(--violet-l);color:var(--violet-d)}
+.ptag.warn{background:var(--amber-l);color:var(--amber-d)}
+.ptag.ok{background:var(--mint-l);color:var(--mint-d)}
+.ptag.coral{background:var(--coral-l);color:var(--coral-d)}
+.ptag.sky{background:var(--sky-l);color:var(--sky-d)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat-card{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 13px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm);text-align:left;min-height:96px;transition:transform .15s ease, box-shadow .15s ease}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.stat-card .s-ico{position:absolute;right:9px;top:9px;width:30px;height:30px;opacity:.95}
+.stat-card b{font-size:1.72rem;font-weight:900;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat-card span{font-size:.74rem;font-weight:800;color:var(--muted)}
+.stat-card.t-new b{color:var(--sky-d)} .stat-card.t-draft b{color:var(--amber-d)} .stat-card.t-approved b{color:var(--violet-d)}
+.stat-card.t-showing b{color:var(--coral-d)} .stat-card.t-contract b{color:var(--mint-d)} .stat-card.t-hold b{color:var(--slate)}
+.recent-list{display:grid;gap:9px}
+.recent-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:16px;border:1px solid var(--line2);background:#FCFBFF}
+.recent-item .r-ico{width:36px;height:36px;flex:none}
+.recent-item .r-main{min-width:0;flex:1}
+.recent-item .r-main b{display:block;font-size:.88rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-item .r-main span{display:block;font-size:.74rem;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.68rem;font-weight:900;white-space:nowrap;background:var(--slate-l);color:var(--slate)}
+.badge.b-new{background:var(--sky-l);color:var(--sky-d)} .badge.b-draft{background:var(--amber-l);color:var(--amber-d)}
+.badge.b-approved{background:var(--violet-l);color:var(--violet-d)} .badge.b-showing{background:var(--coral-l);color:var(--coral-d)}
+.badge.b-contract{background:var(--mint-l);color:var(--mint-d)} .badge.b-hold{background:var(--slate-l);color:var(--slate)}
+.badge.b-type{background:#F1EFFF;color:#4B3DCB}
+
+/* ---------- Draft / approval ---------- */
+.lead-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:13px 15px;border-radius:18px;background:linear-gradient(90deg,#F3F1FF,#FFF3F0);border:1px solid #E3DFFA;margin-bottom:14px}
+.lead-bar .lb-txt{font-size:.84rem;font-weight:800;color:var(--ink2);min-width:160px;flex:1}
+.lead-bar .lb-txt b{color:var(--ink);font-weight:900}
+.lead-bar select{max-width:300px;min-height:44px}
+.draft-text{width:100%;min-height:290px;padding:16px;border-radius:18px;border:1.5px solid #DCD8F3;background:#FCFBFF;font-size:.95rem;line-height:1.78;font-weight:600;resize:vertical}
+.draft-text:focus{outline:none;border-color:#7C6BFF;background:#fff;box-shadow:var(--ff-tab)}
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slot-box{padding:12px;border-radius:16px;border:1px solid #E3DFF7;background:linear-gradient(180deg,#FCFBFF,#F6F4FF)}
+.slot-box .slot-no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:9px;background:linear-gradient(180deg,#6E5BFF,#5546F0);color:#fff;font-weight:900;font-size:.76rem;margin-right:6px}
+.phone-preview{background:linear-gradient(170deg,#1B1B3A 0%,#2A2656 100%);border-radius:26px;padding:18px 14px 16px;box-shadow:0 24px 50px rgba(27,27,58,.28);color:#fff}
+.phone-top{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.72rem;font-weight:800;color:#C9C5FF}
+.phone-top .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#FF9B84,#FF4D67);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.76rem;color:#fff}
+.phone-top .off{margin-left:auto;color:#8E8AB8;font-weight:700}
+.bubble{background:#fff;color:var(--ink);border-radius:18px 18px 18px 6px;padding:13px 14px;font-size:.86rem;line-height:1.7;font-weight:600;white-space:pre-wrap;box-shadow:0 10px 22px rgba(0,0,0,.18);max-height:420px;overflow:auto}
+.phone-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:.7rem;color:#C9C5FF;font-weight:800}
+
+.safety-card{border:1.5px solid #FFD2D9;background:linear-gradient(180deg,#FFF9FA,#FFF2F4);border-radius:20px;padding:16px;margin-top:14px}
+.safety-card.is-clear{border-color:#BFEEDD;background:linear-gradient(180deg,#F7FEFB,#EDFBF6)}
+.safety-h{display:flex;align-items:center;gap:9px;font-weight:900;font-size:.96rem;letter-spacing:-.02em;margin-bottom:6px}
+.safety-h svg{width:30px;height:30px;flex:none}
+.safety-desc{font-size:.79rem;color:var(--ink2);margin:0 0 10px;line-height:1.6}
+.flag-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.flag-item{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:10px;background:#fff;border:1px solid #FFBFC9;color:#A8122E;font-size:.74rem;font-weight:900}
+.flag-item small{font-weight:700;color:#C25467}
+.gate-box{margin-top:12px;padding:14px;border-radius:18px;background:#fff;border:1.5px solid #E2DEF8}
+.gate-box.is-locked{background:#FBF9FF}
+.gate-check{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;font-weight:800;color:var(--ink);line-height:1.55;cursor:pointer;min-height:44px;padding:2px 0}
+.gate-check input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:#5546F0;cursor:pointer}
+.gate-check.risk{color:#A8122E;margin-top:8px;padding-top:10px;border-top:1px dashed #F2C4CD}
+.gate-check.risk input{accent-color:#D61F45}
+.gate-status{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:9px 12px;border-radius:12px;background:#F6F4FF;font-size:.78rem;font-weight:900;color:var(--violet-d);line-height:1.45}
+.gate-status.locked{background:var(--amber-l);color:#7A4302}
+.gate-status.open{background:var(--mint-l);color:var(--mint-d)}
+.gate-actions{margin-top:12px}
+
+/* ---------- Showing briefing ---------- */
+.show-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.check-list{display:grid;gap:9px}
+.chk-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px 12px;border-radius:15px;border:1px solid var(--line2);background:#FCFBFF}
+.chk-row.is-ok{border-color:#C5EFE0;background:#F6FEFB}
+.chk-row.is-warn{border-color:#FADFA8;background:#FFFBF1}
+.chk-row.is-bad{border-color:#F6C3CD;background:#FFF5F7}
+.chk-row input[type=checkbox]{width:24px;height:24px;accent-color:#0BBF8A;cursor:pointer}
+.chk-main{min-width:0}
+.chk-main b{display:block;font-size:.86rem;font-weight:900;letter-spacing:-.02em}
+.chk-main span{display:block;font-size:.72rem;color:var(--muted);font-weight:700;line-height:1.45}
+.chk-row .chk-memo{grid-column:2/-1;width:100%;min-height:40px;border-radius:11px;border:1px solid #DFDCF2;background:#fff;padding:7px 10px;font-size:.8rem}
+.chk-row select{min-height:40px;border-radius:11px;border:1px solid #DFDCF2;background:#fff;padding:0 8px;font-size:.78rem;font-weight:800}
+.chk-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:.64rem;font-weight:900;background:var(--violet-l);color:var(--violet-d);vertical-align:middle}
+.chk-tag.t-land{background:var(--mint-l);color:var(--mint-d)} .chk-tag.t-commercial{background:var(--amber-l);color:var(--amber-d)}
+.fb-chips{display:flex;gap:8px;flex-wrap:wrap}
+.saved-ind{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;color:var(--mint-d)}
+.saved-ind::before{content:"";width:8px;height:8px;border-radius:50%;background:#0BBF8A}
+.entry-warn{display:flex;gap:8px;align-items:flex-start;margin-top:7px;padding:9px 11px;border-radius:12px;background:var(--coral-l);border:1px solid #FFC7D0;font-size:.74rem;font-weight:800;color:#9B1530;line-height:1.5}
+
+/* ---------- Follow-up & partner ---------- */
+.fu-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px;box-shadow:var(--shadow-sm)}
+.fu-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fu-day{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:30px;border-radius:10px;background:linear-gradient(180deg,#6E5BFF,#5546F0);color:#fff;font-weight:900;font-size:.78rem;padding:0 8px}
+.fu-card.d3 .fu-day{background:linear-gradient(180deg,#38BDF8,#0EA5E9)} .fu-card.d7 .fu-day{background:linear-gradient(180deg,#FBBF24,#F59E0B)} .fu-card.d14 .fu-day{background:linear-gradient(180deg,#FF7B88,#FF4D67)}
+.fu-head b{font-size:.86rem;font-weight:900}
+.fu-head .btn{margin-left:auto}
+.fu-card textarea{width:100%;min-height:120px;padding:10px 12px;border-radius:13px;border:1.5px solid #E1DEF4;background:#FCFBFF;font-size:.84rem;line-height:1.65;font-weight:600;resize:vertical}
+.partner-card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#FFFFFF,#FAF9FF);padding:14px}
+.partner-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
+.partner-head .pico{width:34px;height:34px;flex:none}
+.partner-head b{font-size:.9rem;font-weight:900}
+.partner-head .badge{margin-left:auto}
+.partner-card textarea{width:100%;min-height:130px;padding:10px 12px;border-radius:13px;border:1.5px solid #E1DEF4;background:#fff;font-size:.84rem;line-height:1.65;font-weight:600}
+.partner-actions{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.partner-actions label{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;color:var(--muted);cursor:pointer}
+.partner-actions input{width:20px;height:20px;accent-color:#5546F0}
+
+/* ---------- CRM ---------- */
+.crm-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.crm-toolbar input[type=search]{flex:1;min-width:200px;min-height:46px;padding:0 14px;border-radius:14px;border:1.5px solid #DEDCF2;background:#FCFBFF;font-weight:700}
+.crm-toolbar select{min-height:46px;border-radius:14px;border:1.5px solid #DEDCF2;background:#FCFBFF;padding:0 10px;font-weight:800;font-size:.82rem}
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.fchip{min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid #E3E0F6;background:#fff;font-weight:800;font-size:.78rem;color:var(--ink2)}
+.fchip.is-on{background:linear-gradient(180deg,#6E5BFF,#5546F0);border-color:transparent;color:#fff;box-shadow:0 8px 16px rgba(85,70,240,.24)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bcol{background:linear-gradient(180deg,#FBFAFF,#F5F3FE);border:1px solid #E6E3F8;border-radius:20px;padding:11px;min-width:0}
+.bcol-h{display:flex;align-items:center;gap:7px;padding:3px 4px 9px;font-weight:900;font-size:.84rem}
+.bcol-h .dot{width:10px;height:10px;border-radius:50%}
+.bcol-h .cnt{margin-left:auto;min-width:26px;height:24px;padding:0 7px;border-radius:8px;background:#fff;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:.74rem;font-variant-numeric:tabular-nums}
+.bcol-body{display:grid;gap:9px;min-height:54px}
+.lead-card{background:#fff;border:1px solid #E6E3F8;border-radius:16px;padding:12px;box-shadow:var(--shadow-sm);display:grid;gap:6px}
+.lead-card.is-current{border-color:#8F7FFF;box-shadow:0 0 0 3px rgba(91,75,255,.16), var(--shadow-sm)}
+.lead-card-top{display:flex;align-items:center;gap:7px;min-width:0}
+.lead-card-top b{font-size:.9rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead-card-top .badge{margin-left:auto;flex:none}
+.lead-card-meta{font-size:.76rem;color:var(--ink2);font-weight:700;line-height:1.5}
+.lead-card-meta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead-card-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lead-card-acts .btn{flex:1 0 auto}
+.lead-card select{min-height:40px;border-radius:11px;border:1px solid #DFDCF2;background:#FCFBFF;font-size:.76rem;font-weight:800;padding:0 8px}
+.crm-empty{padding:30px 18px;text-align:center;border:2px dashed #DCD8F4;border-radius:20px;background:#FBFAFF;color:var(--muted)}
+.crm-empty b{display:block;color:var(--ink2);font-size:1rem;margin-bottom:4px}
+
+/* ---------- Tools ---------- */
+.calc-out{margin-top:14px;border-radius:20px;padding:18px;background:linear-gradient(150deg,#1E1B4B 0%,#312E81 55%,#4C1D95 100%);color:#fff;box-shadow:0 22px 44px rgba(49,46,129,.28)}
+.calc-out .co-k{font-size:.72rem;font-weight:800;color:#C7D2FE;letter-spacing:.02em}
+.calc-out .co-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.calc-out .co-main b{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.calc-out .co-main span{font-size:.82rem;color:#C7D2FE;font-weight:800}
+.calc-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.calc-row{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.09);font-size:.76rem;font-weight:800}
+.calc-row span{color:#C7D2FE;font-weight:700}
+.calc-row b{font-variant-numeric:tabular-nums;text-align:right}
+.calc-note{margin-top:12px;padding:11px 13px;border-radius:13px;background:#FFFBEB;border:1px solid #FDE68A;color:#713F12;font-size:.78rem;font-weight:900;line-height:1.55}
+.calc-basis{margin-top:8px;font-size:.72rem;color:#C7D2FE;line-height:1.6}
+.guard-list{display:grid;gap:9px}
+.guard-item{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;border:1px solid var(--line2);background:#FCFBFF;cursor:pointer}
+.guard-item input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:#0BBF8A}
+.guard-item b{display:block;font-size:.86rem;font-weight:900;letter-spacing:-.02em}
+.guard-item span{display:block;font-size:.75rem;color:var(--muted);font-weight:600;line-height:1.55}
+.guard-item em{display:inline-block;font-style:normal;font-size:.66rem;font-weight:900;color:var(--violet-d);background:var(--violet-l);border-radius:999px;padding:1px 8px;margin-left:5px}
+.progress-line{display:flex;align-items:center;gap:10px;font-size:.78rem;font-weight:900;color:var(--ink2);margin-bottom:10px}
+.progress-line .pbar{flex:1;height:10px;border-radius:999px;background:#EDEBF9;overflow:hidden}
+.progress-line .pfill{height:100%;width:0;background:linear-gradient(90deg,#3ED3A6,#0BBF8A);transition:width .3s ease}
+.cmp-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--line)}
+table.cmp{width:100%;min-width:780px;border-collapse:collapse;font-size:.8rem}
+table.cmp th,table.cmp td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2);line-height:1.55}
+table.cmp thead th{background:#F5F3FF;font-weight:900;font-size:.76rem;color:var(--ink2);position:sticky;top:0}
+table.cmp tbody tr:nth-child(even){background:#FCFBFF}
+table.cmp tbody tr.is-me{background:linear-gradient(90deg,#F0EDFF,#FFF4F0)}
+table.cmp tbody tr.is-me td{font-weight:800}
+table.cmp tbody tr.is-me td:first-child{box-shadow:inset 4px 0 0 #5B4BFF}
+table.cmp b.svc{display:block;font-weight:900;color:var(--ink)}
+table.cmp small{display:block;color:var(--muted);font-weight:700;font-size:.7rem}
+.bench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bench-card{padding:14px;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm)}
+.bench-card .bico{width:36px;height:36px;margin-bottom:6px}
+.bench-card b{display:block;font-size:.86rem;font-weight:900;margin-bottom:3px}
+.bench-card span{display:block;font-size:.75rem;color:var(--muted);font-weight:600;line-height:1.6}
+.src-note{font-size:.7rem;color:var(--muted);line-height:1.65;margin-top:10px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:200;opacity:0;pointer-events:none;padding:12px 18px;border-radius:16px;background:#18183A;color:#fff;font-weight:800;font-size:.84rem;box-shadow:0 18px 40px rgba(24,24,58,.35);max-width:min(90vw,460px);text-align:center;transition:opacity .2s ease, transform .2s ease}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* footer */
+.foot{margin-top:26px;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem;line-height:1.7}
+.foot b{color:var(--ink2)}
+.foot-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+
+/* ---------- print sheet ---------- */
+#printSheet{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff !important}
+  body > *:not(#printSheet){display:none !important}
+  #printSheet{display:block !important;color:#111;font-family:var(--font);font-size:11pt;line-height:1.55}
+  #printSheet h1{font-size:17pt;margin:0 0 4pt;letter-spacing:-.03em}
+  #printSheet h2{font-size:12pt;margin:14pt 0 5pt;padding-bottom:3pt;border-bottom:1.5pt solid #333}
+  #printSheet .ps-sub{font-size:9pt;color:#555;margin:0 0 8pt}
+  #printSheet table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  #printSheet th,#printSheet td{border:0.6pt solid #999;padding:4pt 6pt;text-align:left;vertical-align:top}
+  #printSheet th{background:#f1f1f1;width:24%;font-weight:700}
+  #printSheet .ps-chk{display:inline-block;width:9pt;height:9pt;border:0.7pt solid #333;margin-right:4pt;vertical-align:-1pt}
+  #printSheet .ps-foot{margin-top:16pt;font-size:8pt;color:#666;border-top:0.5pt solid #bbb;padding-top:5pt}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .hero-visual{max-width:640px}
+}
+@media (max-width:900px){
+  #pgGuideBox .pgg-grid{grid-template-columns:1fr;gap:14px}
+  .grid-2,.split-58,.show-grid{grid-template-columns:1fr}
+  .bench-grid{grid-template-columns:1fr 1fr}
+  .hv-float{display:none}
+}
+@media (max-width:760px){
+  html{font-size:16px}
+  .wrap{padding:0 14px}
+  .pgg-shell{padding:0 14px;margin-top:14px}
+  .topbar-in{min-height:60px;gap:9px}
+  .brand-logo{width:40px;height:40px}
+  .brand-name{font-size:1.08rem}
+  .brand-sub{display:none}
+  .tabbar-shell{top:60px;padding:10px 0 4px}
+  .tabbar{border-radius:18px;padding:5px;gap:2px}
+  .tab{flex:1 1 0;min-width:0;min-height:46px;padding:0 4px;font-size:.8rem;gap:0}
+  .tab .tab-ico{display:none}
+  .tab .tab-no{display:none}
+  .tab-full{display:none}
+  .tab-short{display:inline}
+  main{padding-bottom:36px}
+  .card{padding:17px;border-radius:20px}
+  .hero{padding:22px 0 4px}
+  .hero h1{font-size:clamp(1.85rem,9vw,2.5rem)}
+  .hero-lead{font-size:.95rem}
+  .field-grid,.field-grid.cols-3,.parsed-grid,.slot-grid,.settings-grid,.calc-rows{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board{grid-template-columns:1fr}
+  .bench-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
+  .chk-row{grid-template-columns:auto 1fr}
+  .chk-row select{grid-column:2/3}
+  .card-h .sub{margin-left:0;flex-basis:100%}
+  .topbar-actions{gap:6px}
+  .chip-btn{padding:0 11px;font-size:.78rem}
+  .chip-btn .lbl-long{display:none}
+  .toast{bottom:20px}
+  .hv-float{display:none}
+}
+@media (max-width:390px){
+  .brand-name small{display:none}
+  .tab{font-size:.78rem;padding:0 3px}
+  .btn{padding:0 14px;font-size:.86rem}
+  .stat-card b{font-size:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+
+</style>
+</head>
+<body>
+<!-- ========== 3D glossy / clay inline SVG sprite (100% self-drawn, no external assets) ========== -->
+<svg id="svgSprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="gVio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A99CFF"/><stop offset=".48" stop-color="#5B4BFF"/><stop offset="1" stop-color="#3726BE"/></linearGradient>
+    <linearGradient id="gVioD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7B6AFF"/><stop offset="1" stop-color="#4435D8"/></linearGradient>
+    <linearGradient id="gCor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB09C"/><stop offset=".5" stop-color="#FF5A6E"/><stop offset="1" stop-color="#D4264A"/></linearGradient>
+    <linearGradient id="gCorD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8391"/><stop offset="1" stop-color="#E53554"/></linearGradient>
+    <linearGradient id="gMint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CF4D6"/><stop offset=".5" stop-color="#0BBF8A"/><stop offset="1" stop-color="#047A58"/></linearGradient>
+    <linearGradient id="gAmb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE0FF"/><stop offset=".5" stop-color="#0EA5E9"/><stop offset="1" stop-color="#0369A1"/></linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB5DC"/><stop offset=".5" stop-color="#EC4899"/><stop offset="1" stop-color="#A61E68"/></linearGradient>
+    <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E1FA"/></linearGradient>
+    <linearGradient id="gPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDEBFC"/></linearGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".78"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9E8A"/><stop offset=".42" stop-color="#FF4D67"/><stop offset=".74" stop-color="#7B5CFF"/><stop offset="1" stop-color="#4A36E0"/></linearGradient>
+    <radialGradient id="gShine" cx=".3" cy=".22" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <filter id="fSoft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.7" flood-color="#231A7A" flood-opacity=".30"/></filter>
+    <filter id="fSoftSm" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#231A7A" flood-opacity=".26"/></filter>
+  </defs>
+
+  <!-- chat / 응대 -->
+  <symbol id="ico-chat" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="6" y="10" width="38" height="28" rx="13" fill="url(#gVio)"/>
+      <path d="M15 36 L11 47 L25 38 Z" fill="#4435D8"/>
+      <ellipse cx="19" cy="17" rx="14" ry="6" fill="url(#gGlass)"/>
+      <rect x="26" y="24" width="34" height="26" rx="12" fill="url(#gCor)"/>
+      <path d="M49 48 L54 57 L41 50 Z" fill="#D4264A"/>
+      <ellipse cx="38" cy="30" rx="11" ry="4.5" fill="url(#gGlass)"/>
+      <circle cx="36" cy="37" r="2.4" fill="#fff"/><circle cx="43" cy="37" r="2.4" fill="#fff" opacity=".85"/><circle cx="50" cy="37" r="2.4" fill="#fff" opacity=".7"/>
+    </g>
+  </symbol>
+
+  <!-- calendar check / 임장 예약 -->
+  <symbol id="ico-cal" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="12" width="48" height="44" rx="12" fill="url(#gVio)"/>
+      <rect x="8" y="12" width="48" height="16" rx="12" fill="#8F80FF"/>
+      <rect x="8" y="22" width="48" height="6" fill="#8F80FF"/>
+      <rect x="18" y="6" width="7" height="14" rx="3.5" fill="url(#gAmb)"/>
+      <rect x="39" y="6" width="7" height="14" rx="3.5" fill="url(#gAmb)"/>
+      <rect x="16" y="34" width="9" height="7" rx="2.4" fill="#fff" opacity=".92"/>
+      <rect x="28" y="34" width="9" height="7" rx="2.4" fill="#fff" opacity=".55"/>
+      <rect x="16" y="44" width="9" height="7" rx="2.4" fill="#fff" opacity=".55"/>
+      <circle cx="46" cy="45" r="11" fill="url(#gMint)"/>
+      <path d="M41 45.6 L44.6 49.2 L51.4 41.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+
+  <!-- shield lock / 원탭 승인 -->
+  <symbol id="ico-shield" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 5 L55 13 V30 C55 44 45 54 32 59 C19 54 9 44 9 30 V13 Z" fill="url(#gMint)"/>
+      <path d="M32 5 L55 13 V22 C46 15 38 13 32 13 Z" fill="url(#gGlass)"/>
+      <rect x="22" y="29" width="20" height="17" rx="5" fill="#fff"/>
+      <path d="M25 29 V24.5 C25 20.4 28.1 17.5 32 17.5 C35.9 17.5 39 20.4 39 24.5 V29" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+      <circle cx="32" cy="36" r="3" fill="#0A8F68"/><rect x="30.6" y="37" width="2.8" height="5" rx="1.4" fill="#0A8F68"/>
+    </g>
+  </symbol>
+
+  <!-- house / 매물 -->
+  <symbol id="ico-home" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <ellipse cx="32" cy="56" rx="24" ry="4.4" fill="#231A7A" opacity=".14"/>
+      <rect x="14" y="30" width="36" height="26" rx="5" fill="url(#gPaper)"/>
+      <path d="M32 6 L59 31 H53 V35 H11 V31 H5 Z" fill="url(#gCor)" stroke="#E53554" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M32 6 L48 21 C41 17 34 17 25 21 Z" fill="url(#gGlass)"/>
+      <rect x="27" y="38" width="10" height="18" rx="3" fill="url(#gVio)"/>
+      <circle cx="34.4" cy="47.5" r="1.3" fill="#fff"/>
+      <rect x="40" y="36" width="8" height="8" rx="2" fill="url(#gSky)"/>
+      <rect x="16" y="36" width="8" height="8" rx="2" fill="url(#gSky)"/>
+      <rect x="16" y="48" width="8" height="8" rx="2" fill="url(#gSky)" opacity=".55"/>
+    </g>
+  </symbol>
+
+  <!-- calculator / 중개보수 -->
+  <symbol id="ico-calc" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="12" y="5" width="40" height="54" rx="11" fill="url(#gVioD)"/>
+      <rect x="16" y="9" width="32" height="10" rx="5" fill="url(#gGlass)"/>
+      <rect x="18" y="14" width="28" height="12" rx="4" fill="#F3F0FF"/>
+      <rect x="35" y="18" width="8" height="4" rx="2" fill="#5546F0"/>
+      <rect x="18" y="31" width="8" height="7" rx="2.2" fill="#fff" opacity=".92"/>
+      <rect x="28" y="31" width="8" height="7" rx="2.2" fill="#fff" opacity=".92"/>
+      <rect x="38" y="31" width="8" height="7" rx="2.2" fill="url(#gAmb)"/>
+      <rect x="18" y="41" width="8" height="7" rx="2.2" fill="#fff" opacity=".92"/>
+      <rect x="28" y="41" width="8" height="7" rx="2.2" fill="#fff" opacity=".92"/>
+      <rect x="38" y="41" width="8" height="7" rx="2.2" fill="url(#gCor)"/>
+      <rect x="18" y="51" width="18" height="4" rx="2" fill="#fff" opacity=".55"/>
+      <rect x="38" y="51" width="8" height="4" rx="2" fill="url(#gMint)"/>
+    </g>
+  </symbol>
+
+  <!-- clipboard / 현장 체크 -->
+  <symbol id="ico-clip" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="11" y="9" width="42" height="50" rx="10" fill="url(#gMint)"/>
+      <rect x="17" y="16" width="30" height="37" rx="5" fill="url(#gPaper)"/>
+      <rect x="22" y="4" width="20" height="11" rx="5" fill="url(#gAmb)"/>
+      <circle cx="32" cy="9.5" r="2.4" fill="#fff" opacity=".85"/>
+      <circle cx="23" cy="26" r="3.2" fill="url(#gMint)"/><path d="M21.3 26.2 L22.7 27.6 L25 24.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="29" y="24" width="13" height="3.4" rx="1.7" fill="#C9C4EE"/>
+      <circle cx="23" cy="36" r="3.2" fill="url(#gMint)"/><path d="M21.3 36.2 L22.7 37.6 L25 34.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="29" y="34" width="13" height="3.4" rx="1.7" fill="#C9C4EE"/>
+      <circle cx="23" cy="46" r="3.2" fill="#D9D5F3"/><rect x="29" y="44" width="13" height="3.4" rx="1.7" fill="#C9C4EE"/>
+    </g>
+  </symbol>
+
+  <!-- bell / 팔로업 -->
+  <symbol id="ico-bell" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 7 C21 7 17 16 17 26 C17 36 13 40 10 44 C9 46 10 49 14 49 H50 C54 49 55 46 54 44 C51 40 47 36 47 26 C47 16 43 7 32 7 Z" fill="url(#gAmb)"/>
+      <path d="M24 13 C22 16 21 20 21 26 C21 31 21 34 23 38 C21 27 23 18 29 12 Z" fill="url(#gGlass)"/>
+      <rect x="25" y="47" width="14" height="5" rx="2.5" fill="#8A4B04"/>
+      <circle cx="32" cy="56" r="4.4" fill="url(#gCor)"/>
+      <circle cx="49" cy="15" r="6.5" fill="url(#gCor)"/><circle cx="47.4" cy="13.4" r="2" fill="#fff" opacity=".6"/>
+    </g>
+  </symbol>
+
+  <!-- link / 파트너 조율 -->
+  <symbol id="ico-link" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="7" y="21" width="31" height="22" rx="11" fill="none" stroke="url(#gCor)" stroke-width="8.5" transform="rotate(-18 22 32)"/>
+      <rect x="26" y="21" width="31" height="22" rx="11" fill="none" stroke="url(#gVio)" stroke-width="8.5" transform="rotate(-18 42 32)"/>
+      <circle cx="18" cy="22" r="4.6" fill="url(#gGlass)"/>
+    </g>
+  </symbol>
+
+  <!-- board / 파이프라인 -->
+  <symbol id="ico-board" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="6" y="10" width="16" height="44" rx="6" fill="url(#gSky)"/>
+      <rect x="24" y="18" width="16" height="36" rx="6" fill="url(#gVio)"/>
+      <rect x="42" y="14" width="16" height="40" rx="6" fill="url(#gCor)"/>
+      <rect x="8" y="14" width="6" height="16" rx="3" fill="url(#gGlass)"/>
+      <rect x="26" y="22" width="6" height="14" rx="3" fill="url(#gGlass)"/>
+      <rect x="44" y="18" width="6" height="16" rx="3" fill="url(#gGlass)"/>
+      <rect x="10" y="24" width="8" height="4" rx="2" fill="#fff" opacity=".92"/><rect x="10" y="32" width="8" height="4" rx="2" fill="#fff" opacity=".62"/><rect x="10" y="40" width="8" height="4" rx="2" fill="#fff" opacity=".62"/>
+      <rect x="28" y="32" width="8" height="4" rx="2" fill="#fff" opacity=".92"/><rect x="28" y="40" width="8" height="4" rx="2" fill="#fff" opacity=".62"/><rect x="28" y="48" width="8" height="4" rx="2" fill="#fff" opacity=".4"/>
+      <rect x="46" y="28" width="8" height="4" rx="2" fill="#fff" opacity=".92"/><rect x="46" y="36" width="8" height="4" rx="2" fill="#fff" opacity=".62"/><rect x="46" y="44" width="8" height="4" rx="2" fill="#fff" opacity=".62"/>
+    </g>
+  </symbol>
+
+  <!-- book / 비교·안내 -->
+  <symbol id="ico-book" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 14 C25 9 15 9 6 12 V51 C15 48 25 48 32 53 Z" fill="url(#gSky)"/>
+      <path d="M32 14 C39 9 49 9 58 12 V51 C49 48 39 48 32 53 Z" fill="url(#gVio)"/>
+      <path d="M32 14 V53" stroke="#fff" stroke-width="2.4" opacity=".7"/>
+      <path d="M11 18 C17 17 23 18 28 21 V24 C23 21 17 21 11 21 Z" fill="#fff" opacity=".85"/>
+      <path d="M11 28 C17 27 23 28 28 31 V34 C23 31 17 31 11 31 Z" fill="#fff" opacity=".55"/>
+      <path d="M36 21 C41 18 47 17 53 18 V21 C47 21 41 21 36 24 Z" fill="#fff" opacity=".85"/>
+      <path d="M36 31 C41 28 47 27 53 28 V31 C47 31 41 31 36 34 Z" fill="#fff" opacity=".55"/>
+    </g>
+  </symbol>
+
+  <!-- spark / AI -->
+  <symbol id="ico-spark" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M30 6 C32.5 19 37 24 50 28 C37 32 32.5 37 30 50 C27.5 37 23 32 10 28 C23 24 27.5 19 30 6 Z" fill="url(#gPink)"/>
+      <path d="M50 36 C51.4 42 54 44.6 60 46 C54 47.4 51.4 50 50 56 C48.6 50 46 47.4 40 46 C46 44.6 48.6 42 50 36 Z" fill="url(#gAmb)"/>
+      <path d="M19 12 C20 16 21.6 17.6 25 18.6 C21.6 19.6 16 19 15 23 C14 19 12.4 17.4 9 16.4 C12.4 15.4 18 16 19 12 Z" fill="url(#gVio)" opacity=".85"/>
+    </g>
+  </symbol>
+
+  <!-- pin / 위치 -->
+  <symbol id="ico-pin" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 5 C20 5 12 14 12 25 C12 40 32 59 32 59 C32 59 52 40 52 25 C52 14 44 5 32 5 Z" fill="url(#gCor)"/>
+      <path d="M24 12 C20 15 18 19 17.5 24 C20 18 25 14 31 12 Z" fill="url(#gGlass)"/>
+      <circle cx="32" cy="25" r="9.5" fill="#fff"/><circle cx="32" cy="25" r="4.6" fill="url(#gVio)"/>
+    </g>
+  </symbol>
+
+  <!-- user / 고객 -->
+  <symbol id="ico-user" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="27" fill="url(#gSky)"/>
+      <circle cx="32" cy="24" r="10.5" fill="#fff"/>
+      <path d="M13 52 C15 40 23 35 32 35 C41 35 49 40 51 52 C45 57 39 59 32 59 C25 59 19 57 13 52 Z" fill="#fff"/>
+      <ellipse cx="23" cy="14" rx="13" ry="6" fill="url(#gGlass)"/>
+    </g>
+  </symbol>
+
+  <!-- doc / 서류 -->
+  <symbol id="ico-doc" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M14 6 H40 L52 18 V56 C52 58 50 60 48 60 H14 C12 60 10 58 10 56 V10 C10 8 12 6 14 6 Z" fill="url(#gPaper)"/>
+      <path d="M40 6 L52 18 H44 C42 18 40 16 40 14 Z" fill="#BCB4F5"/>
+      <rect x="18" y="26" width="26" height="4" rx="2" fill="#D4CFF2"/>
+      <rect x="18" y="34" width="26" height="4" rx="2" fill="#D4CFF2"/>
+      <rect x="18" y="42" width="16" height="4" rx="2" fill="#D4CFF2"/>
+      <circle cx="44" cy="46" r="11" fill="url(#gMint)"/><path d="M39 46.6 L42.6 50.2 L49.4 42.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+
+  <!-- lock / 안전 잠금 -->
+  <symbol id="ico-lock" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M18 29 V22 C18 13 24 7 32 7 C40 7 46 13 46 22 V29" fill="none" stroke="url(#gAmb)" stroke-width="8" stroke-linecap="round"/>
+      <rect x="10" y="26" width="44" height="32" rx="10" fill="url(#gVioD)"/>
+      <rect x="13" y="29" width="38" height="8" rx="6" fill="url(#gGlass)"/>
+      <circle cx="32" cy="40" r="4.4" fill="#fff"/><rect x="30" y="41" width="4" height="9" rx="2" fill="#fff"/>
+    </g>
+  </symbol>
+
+  <!-- compass / 안내 -->
+  <symbol id="ico-compass" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gSky)"/>
+      <circle cx="32" cy="32" r="18" fill="#fff" opacity=".92"/>
+      <path d="M41 22 L35 36 L23 42 L29 28 Z" fill="url(#gCor)"/>
+      <circle cx="32" cy="32" r="3.2" fill="url(#gVio)"/>
+      <ellipse cx="23" cy="14" rx="12" ry="5" fill="url(#gGlass)"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ========== TOP BAR ========== -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" id="brandHome" aria-label="임장데스크 홈">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA28D"/><stop offset=".42" stop-color="#FF4D67"/><stop offset=".76" stop-color="#7B5CFF"/><stop offset="1" stop-color="#4532DB"/></linearGradient>
+        </defs>
+        <rect x="3" y="3" width="58" height="58" rx="19" fill="url(#lgBody)"/>
+        <rect x="6" y="6" width="52" height="25" rx="16" fill="url(#gGlass)" opacity=".75"/>
+        <path d="M15 31 L32 16 L49 31 V47 C49 49.2 47.2 51 45 51 H19 C16.8 51 15 49.2 15 47 Z" fill="#fff"/>
+        <path d="M26 40 H38 M32 34 V46" stroke="#5B4BFF" stroke-width="4.2" stroke-linecap="round" opacity="0"/>
+        <rect x="24" y="33" width="16" height="12" rx="4" fill="#5B4BFF"/>
+        <path d="M27 44.5 L30.6 48 L37.6 40.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="45" cy="18" r="6.6" fill="#F59E0B"/><circle cx="43.4" cy="16.4" r="2.2" fill="#fff" opacity=".65"/>
+      </svg>
+      <span class="brand-txt">
+        <span class="brand-name">임장데스크 <small>ImjangDesk</small></span>
+        <span class="brand-sub">1인 공인중개사 '원탭 승인' 리드 응답·임장 예약 비서 · v1.0</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <button type="button" class="chip-btn font-btn" id="btnFont" aria-pressed="false" title="글씨 크게/기본"><span class="f-big">가</span><span class="f-sep">/</span><span>가+</span></button>
+      <button type="button" class="chip-btn" id="btnSettings" aria-expanded="false" aria-controls="secSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm8.2 4.5c-.1-.6-.2-1.2-.4-1.7l1.7-1.3-1.6-2.8-2 .8c-.4-.4-.9-.8-1.4-1l-.3-2.1h-3.2l-.3 2.1c-.5.2-1 .6-1.4 1l-2-.8L7.7 10l1.7 1.3c-.2.5-.3 1.1-.4 1.7H7v3.2h2c.1.6.2 1.2.4 1.7l-1.7 1.3 1.6 2.8 2-.8c.4.4.9.8 1.4 1l.3 2.1h3.2l.3-2.1c.5-.2 1-.6 1.4-1l2 .8 1.6-2.8-1.7-1.3c.1-.5.2-1.1.3-1.7h2V13h-2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" transform="translate(-2 -1)"/></svg><span class="lbl-long">사무소 정보</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== ONBOARDING GUIDE (#pgGuideBox) ========== -->
+<div class="pgg-shell" id="top">
+<div id="pgGuideBox" class="pgg" role="region" aria-label="임장데스크 처음 방문 안내">
+  <div class="pgg-top">
+    <div class="pgg-top-l">
+      <span class="pgg-eyebrow">처음 오셨나요?</span>
+      <span class="pgg-top-title">임장데스크 (ImjangDesk) v1.0 사용 안내</span>
+    </div>
+    <button type="button" class="pgg-toggle" id="pggToggle" aria-expanded="true" aria-controls="pggBody">접기</button>
+  </div>
+  <div class="pgg-body" id="pggBody">
+    <div class="pgg-grid">
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">📖</span>이 플랫폼은?</h3>
+        <p class="pgg-what">1인 공인중개사가 <b>넘어온 매물 문의를 붙여넣으면 조건을 정리하고, 임장 시간 2개를 넣은 답장 초안을 '원탭 승인'으로 확인해 보내는</b> 무료 업무 데스크예요. <b>매물 유형 5종(아파트 매매·전세/월세·원룸/투룸·상가/사무실·토지/빌딩) 실무 프리셋</b>, <b>임장 당일 브리핑 카드·현장 체크리스트</b>, <b>법정 중개보수 상한 참고 계산기</b>, <b>침묵 고객 D+1·D+3·D+7·D+14 팔로업</b>, <b>임대인·공동중개 조율 문자</b>, <b>고객 파이프라인</b>이 한곳에 있습니다. 수수료·계약금·계좌번호·확정 가격·특약이 들어간 문구는 <b>안전 잠금</b>이 걸려 직접 확인 전에는 복사·승인할 수 없고, 입력은 서버가 아닌 이 브라우저(localStorage)에만 저장돼요. 실제 문자·카카오톡 자동 발송은 하지 않습니다(복사해서 직접 발송).</p>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🧭</span>따라 하기 4단계</h3>
+        <ol class="pgg-steps">
+          <li><span class="pgg-num" aria-hidden="true">1</span><span class="pgg-step-txt"><b>접수 데스크</b>에서 매물 유형을 고르고 문의 문자·카톡을 붙여넣은 뒤 <b>[문의 분석하기]</b>를 누르면 예산·지역·입주시기·긴급도·문의 온도가 정리됩니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">2</span><span class="pgg-step-txt"><b>원탭 승인 초안</b>에서 말투(정중·친근·신속전문)와 임장 시간 2개를 확인·수정하고, 안전 잠금 항목을 직접 확인한 뒤 <b>승인 체크 → [복사하기]</b>로 보냅니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">3</span><span class="pgg-step-txt"><b>임장 브리핑</b>에서 당일 주차·출입 메모와 현장 체크리스트(채광·누수·결로·권리관계·건축물대장·토지이음 등)를 기록하고 <b>.ics 캘린더 저장·A4 인쇄</b>로 현장에 나갑니다.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">4</span><span class="pgg-step-txt"><b>팔로업·조율</b>의 D+1/D+3/D+7/D+14 시퀀스와 임대인·공동중개 문자를 활용하고, <b>보수·안전·비교</b>에서 법정 중개보수 상한과 공인중개사법 가드레일을 점검합니다.</span></li>
+        </ol>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">💡</span>추천 대상 &amp; 꿀팁</h3>
+        <p class="pgg-who"><b>이런 분께 추천해요.</b> 혼자 사무소를 운영해 임장·계약 중에 문의 전화를 못 받는 공인중개사님, 매물 유형이 아파트·원룸·상가·토지로 다양해 응대 문구를 매번 새로 쓰는 분, 법정 중개보수 상한과 표시·광고 기준을 바로 확인하고 싶은 분.</p>
+        <p class="pgg-tip"><b>꿀팁.</b> 글씨가 작으면 오른쪽 위 <b>[가/가+]</b>를 누르세요. 사무소명·성명·연락처는 <b>[사무소 정보]</b>에 한 번만 저장하면 모든 초안 서명에 자동으로 들어갑니다. 매물 유형을 바꾸면 파서 키워드·초안·체크리스트·팔로업이 함께 바뀝니다. 법정 보수는 <b>승인 체크를 통과한 뒤에만</b> 초안에 넣을 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero wrap" aria-label="임장데스크 소개">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-kicker"><span class="dot"></span>1인 공인중개사 · 원탭 승인 리드 응답·임장 예약 비서</span>
+      <h1>먼저 답하는 중개사가<br><span class="hl">임장을 잡습니다.</span></h1>
+      <p class="hero-lead">문의 문자·카톡을 그대로 붙여넣으면 <b>조건 정리 → 임장 시간 2개 제안 → 승인 전 발송 잠금</b>까지 30초. 매물 유형 5종 실무 프리셋, 임장 당일 브리핑 카드, 법정 중개보수 상한 참고 계산기까지 — <b>가입 0원, 설치 없이 브라우저·PWA</b>로 바로 씁니다.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary" id="heroStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>문의 접수하러 가기</button>
+        <button type="button" class="btn" id="heroGuide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Zm-7 9.5 7 3.9 7-3.9M5 16.5l7 3.9 7-3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>사용 방법 보기</button>
+      </div>
+      <div class="hero-stats">
+        <span class="hstat"><b>5종</b> 매물 유형 프리셋</span>
+        <span class="hstat"><b>12항목</b> 임장 현장 체크</span>
+        <span class="hstat"><b>법정</b> 중개보수 상한 계산</span>
+        <span class="hstat"><b>0원</b> · 서버 전송 없음</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-float left"><svg aria-hidden="true"><use href="#ico-shield"/></svg>승인 전에는 나가지 않습니다</div>
+      <div class="hv-float"><svg aria-hidden="true"><use href="#ico-spark"/></svg>D+1·3·7·14 자동 팔로업 문구</div>
+      <div class="hv-card">
+        <div class="hv-top">
+          <div class="hv-title"><svg aria-hidden="true"><use href="#ico-board"/></svg>오늘의 임장 데스크</div>
+          <span class="hv-live"><span class="pulse"></span>이 브라우저에만 저장</span>
+        </div>
+        <div class="hv-flow">
+          <div class="hv-step"><svg class="ico" aria-hidden="true"><use href="#ico-chat"/></svg><div class="hv-step-t"><b>신규 문의</b><span>문자를 붙여넣으면 조건이 자동 정리</span></div><span class="num" id="heroNew">0</span></div>
+          <div class="hv-step s-amber"><svg class="ico" aria-hidden="true"><use href="#ico-lock"/></svg><div class="hv-step-t"><b>초안 대기 · 승인 잠금</b><span>수수료·계약금·계좌·확정가 확인 전 잠금</span></div><span class="num" id="heroDraft">0</span></div>
+          <div class="hv-step s-coral"><svg class="ico" aria-hidden="true"><use href="#ico-cal"/></svg><div class="hv-step-t"><b>임장 예정</b><span>브리핑 카드 · 현장 체크 · .ics 저장</span></div><span class="num" id="heroShowing">0</span></div>
+          <div class="hv-step s-mint"><svg class="ico" aria-hidden="true"><use href="#ico-home"/></svg><div class="hv-step-t"><b>계약 검토</b><span>확인·설명서 · 중개보수 참고 계산</span></div><span class="num" id="heroContract">0</span></div>
+        </div>
+        <div class="hv-foot"><span>매물 유형 <b>아파트 매매 · 전세/월세 · 원룸/투룸 · 상가/사무실 · 토지/빌딩</b></span><b>ImjangDesk</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TABS ========== -->
+<div class="tabbar-shell wrap">
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="임장데스크 작업 단계">
+    <button type="button" class="tab is-active" data-tab="desk" role="tab" aria-selected="true" aria-controls="panel-desk"><span class="tab-no">1</span><span class="tab-full">접수 데스크</span><span class="tab-short">접수</span></button>
+    <button type="button" class="tab" data-tab="draft" role="tab" aria-selected="false" aria-controls="panel-draft"><span class="tab-no">2</span><span class="tab-full">원탭 승인 초안</span><span class="tab-short">초안</span></button>
+    <button type="button" class="tab" data-tab="show" role="tab" aria-selected="false" aria-controls="panel-show"><span class="tab-no">3</span><span class="tab-full">임장 브리핑</span><span class="tab-short">임장</span></button>
+    <button type="button" class="tab" data-tab="follow" role="tab" aria-selected="false" aria-controls="panel-follow"><span class="tab-no">4</span><span class="tab-full">팔로업·조율</span><span class="tab-short">팔로업</span></button>
+    <button type="button" class="tab" data-tab="crm" role="tab" aria-selected="false" aria-controls="panel-crm"><span class="tab-no">5</span><span class="tab-full">파이프라인</span><span class="tab-short">고객</span></button>
+    <button type="button" class="tab" data-tab="tools" role="tab" aria-selected="false" aria-controls="panel-tools"><span class="tab-no">6</span><span class="tab-full">보수·안전·비교</span><span class="tab-short">보수·안전</span></button>
+  </nav>
+</div>
+
+<main class="wrap" id="work">
+
+  <!-- ================= 1. DESK ================= -->
+  <section class="panel is-active" id="panel-desk" data-panel="desk" role="tabpanel" aria-label="접수 데스크">
+    <div class="panel-head">
+      <p class="panel-kicker">Step 01 · Inquiry Desk</p>
+      <h2>넘어온 문의, 붙여넣고 한 번에 정리</h2>
+      <p>네이버부동산·직방·다방·카카오톡·문자로 온 문의를 그대로 붙여넣으세요. 매물 유형 키워드에 맞춰 예산·지역·입주시기·긴급도·문의 온도를 뽑아냅니다. 연락처는 가운데 자리를 자동으로 가립니다.</p>
+    </div>
+
+    <div class="split-58">
+      <div class="card">
+        <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-chat"/></svg><h3>문의 접수</h3><span class="sub">매물 유형을 먼저 골라 주세요</span></div>
+        <div class="field">
+          <span class="lbl">매물 유형 프리셋 <span class="req">파서·초안·체크리스트 연동</span></span>
+          <div class="chips" id="typeChips" role="group" aria-label="매물 유형 선택"></div>
+        </div>
+        <div class="field mt-14">
+          <label for="channelSel">문의 채널</label>
+          <select id="channelSel" class="ctl">
+            <option value="네이버부동산">네이버부동산</option>
+            <option value="직방">직방</option>
+            <option value="다방">다방</option>
+            <option value="카카오톡">카카오톡</option>
+            <option value="문자(SMS)">문자(SMS)</option>
+            <option value="전화 메모">전화 메모</option>
+            <option value="아실·기타">아실·기타</option>
+          </select>
+        </div>
+        <div class="field mt-14">
+          <label for="inquiryRaw">문의 원문 <span class="req">붙여넣기</span></label>
+          <textarea id="inquiryRaw" rows="7" placeholder="예: 안녕하세요, 네이버부동산 보고 연락드려요. 포항 북구 장성동 래미안 24평 매매 6억 5천 정도 생각하고 있어요. 다음 달 초 입주 가능하면 좋고 이번 주말 임장 가능할까요?"></textarea>
+          <div class="form-actions" style="margin-top:8px">
+            <div class="chips" id="sampleChips" role="group" aria-label="예시 문의 불러오기"></div>
+            <span class="counter" id="rawCount">0자</span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="btnParse"><svg aria-hidden="true"><use href="#ico-spark"/></svg>문의 분석하기</button>
+          <button type="button" class="btn" id="btnClear">지우기</button>
+          <span class="hint" style="margin:0">입력한 내용은 이 브라우저 밖으로 나가지 않습니다.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-doc"/></svg><h3>분석 결과</h3><span class="sub" id="parsedChannelTag">채널 미선택</span></div>
+        <div class="parsed-empty" id="parsedEmpty">
+          <svg aria-hidden="true"><use href="#ico-spark"/></svg>
+          <b>아직 분석한 문의가 없어요</b>
+          <span>왼쪽에 문의를 붙여넣거나 예시 문의를 눌러 불러온 뒤 <b>[문의 분석하기]</b>를 누르세요. 결과는 언제든 직접 고칠 수 있습니다.</span>
+        </div>
+        <div id="parsedResult" hidden>
+          <div class="parsed-grid">
+            <div class="field"><label for="pName">고객명</label><input id="pName" type="text" placeholder="예: 김민수"></div>
+            <div class="field"><label for="pPhone">연락처 (자동 마스킹)</label><input id="pPhone" type="text" placeholder="010-****-5678"></div>
+            <div class="field"><label for="pType">매물 유형</label><select id="pType" class="ctl"></select></div>
+            <div class="field"><label for="pDeal">거래 유형</label><input id="pDeal" type="text" placeholder="매매 / 전세 / 월세"></div>
+            <div class="field is-wide"><label for="pBudget">예산 · 보증금/월세 · 매매가</label><input id="pBudget" type="text" placeholder="예: 매매 6억 5천 / 보증금 3천 · 월 180"></div>
+            <div class="field"><label for="pArea">희망 지역</label><input id="pArea" type="text" placeholder="예: 포항 북구 장성동"></div>
+            <div class="field"><label for="pMoveIn">입주 시기</label><input id="pMoveIn" type="text" placeholder="예: 다음 달 초 / 즉시"></div>
+            <div class="field"><label for="pUrgency">긴급도</label><select id="pUrgency" class="ctl"><option value="긴급">긴급 · 오늘~즉시</option><option value="이번 주">이번 주 · 주말</option><option value="여유" selected>여유 · 협의</option></select></div>
+            <div class="field"><label for="pInterest">관심 매물 · 단지/동호수</label><input id="pInterest" type="text" placeholder="예: 래미안 103동 1204호"></div>
+            <div class="field is-wide"><label for="pNotes">추가 조건 · 특이사항 (쉼표 구분)</label><input id="pNotes" type="text" placeholder="예: 신혼, 주차 1대, 반려견"></div>
+          </div>
+          <div class="temp-meter"><div class="temp-bar"><div class="temp-fill" id="tempFill"></div></div><span class="temp-num" id="tempNum">문의 온도 0°</span></div>
+          <div class="parsed-tags" id="parsedTags"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-block" id="btnToDraft"><svg aria-hidden="true"><use href="#ico-shield"/></svg>원탭 승인 초안 만들기 →</button>
+          </div>
+          <p class="hint" id="parsedHint"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-14">
+      <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-board"/></svg><h3>오늘의 데스크 — 파이프라인 한눈에</h3><span class="sub">카드를 누르면 파이프라인으로 이동</span></div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="card-h" style="margin-top:20px;margin-bottom:10px"><h3 style="font-size:.95rem">최근 문의</h3><span class="sub" id="recentCount">0건</span></div>
+      <div class="recent-list" id="recentList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 2. DRAFT ================= -->
+  <section class="panel" id="panel-draft" data-panel="draft" role="tabpanel" aria-label="원탭 승인 초안">
+    <div class="panel-head">
+      <p class="panel-kicker">Step 02 · One-Tap Approval</p>
+      <h2>원탭 승인 초안 — 확인 전에는 아무것도 나가지 않습니다</h2>
+      <p>말투를 고르면 매물 유형에 맞는 답장과 임장 시간 2개가 만들어집니다. 수수료·계약금·계좌번호·확정 가격·특약이 들어가면 <b>안전 잠금</b>이 걸리고, 아래 승인 체크를 직접 통과해야 복사·승인할 수 있습니다.</p>
+    </div>
+
+    <div class="lead-bar">
+      <span class="lb-txt" id="draftLeadTxt">작업할 문의를 선택하세요</span>
+      <select id="draftLeadSel" class="ctl" aria-label="작업할 문의 선택"><option value="">— 문의 선택 —</option></select>
+    </div>
+
+    <div class="split-58">
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-spark"/></svg><h3>말투 · 임장 시간 2개</h3><span class="sub" id="toneDesc">정중하게</span></div>
+          <span class="lbl" style="font-size:.78rem;font-weight:900;color:var(--ink2)">말투 선택</span>
+          <div class="chips mt-10" id="toneChips" role="group" aria-label="말투 선택">
+            <button type="button" class="tchip plain is-on" data-tone="polite">정중 · 신뢰</button>
+            <button type="button" class="tchip plain" data-tone="warm">친근 · 편안</button>
+            <button type="button" class="tchip plain" data-tone="fast">신속전문 · 간결</button>
+          </div>
+          <div class="slot-grid mt-14">
+            <div class="slot-box">
+              <label class="lbl" for="slot1"><span class="slot-no">1</span>임장 제안 시간 ①</label>
+              <input type="datetime-local" id="slot1" style="margin-top:7px">
+            </div>
+            <div class="slot-box">
+              <label class="lbl" for="slot2"><span class="slot-no">2</span>임장 제안 시간 ②</label>
+              <input type="datetime-local" id="slot2" style="margin-top:7px">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-sm" id="btnSlots">시간 다시 제안</button>
+            <span class="hint" style="margin:0">영업시간 기준 다음 영업일 2개 시간을 자동 제안합니다. 직접 바꿔도 됩니다.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-chat"/></svg><h3>답장 초안</h3><span class="sub" id="draftMeta">—</span></div>
+          <textarea id="draftText" class="draft-text" spellcheck="false" aria-label="답장 초안" placeholder="접수 데스크에서 문의를 분석하면 여기에 유형·말투에 맞는 초안이 만들어집니다."></textarea>
+          <div class="form-actions">
+            <button type="button" class="btn btn-sm" id="btnRegen"><svg aria-hidden="true"><use href="#ico-spark"/></svg>초안 다시 쓰기</button>
+            <button type="button" class="btn btn-sm" id="btnGoShow"><svg aria-hidden="true"><use href="#ico-clip"/></svg>임장 브리핑 열기 →</button>
+            <span class="counter" id="draftCount">0자</span>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;border:0;box-shadow:none;background:transparent">
+          <div class="safety-card" id="safetyCard">
+            <div class="safety-h"><svg aria-hidden="true"><use href="#ico-lock"/></svg><span id="safetyTitle">안전 잠금 · 원탭 승인</span></div>
+            <p class="safety-desc" id="safetyDesc">초안을 만든 뒤 자동으로 위험 표현을 검사합니다. 발송 전 아래 승인 체크를 직접 눌러야 복사·승인 버튼이 열립니다.</p>
+            <div class="flag-list" id="flagList"></div>
+            <div class="gate-box is-locked" id="gateBox">
+              <label class="gate-check" for="gateApprove"><input type="checkbox" id="gateApprove"><span>위 초안을 <b>직접 읽고 확인</b>했습니다. 공인중개사 본인 명의로 제가 직접 발송합니다. <small style="display:block;font-weight:700;color:var(--muted)">허위·과장, 확정수익, 확인되지 않은 가격·권리관계를 단정하지 않았는지 확인했습니다.</small></span></label>
+              <label class="gate-check risk" for="gateRisk" id="gateRiskWrap" hidden><input type="checkbox" id="gateRisk"><span><b>표시된 금전·계약 항목</b>(수수료·계약금·계좌번호·확정 가격·특약 등)을 직접 확인했고, 법정 기준과 실제 사실에 맞게 기재했습니다.</span></label>
+              <p class="gate-status locked" id="gateStatus">🔒 승인 체크 전 — 복사·승인·보수 넣기가 잠겨 있습니다.</p>
+            </div>
+            <div class="btn-row gate-actions">
+              <button type="button" class="btn btn-primary" id="btnCopyDraft" disabled><svg aria-hidden="true"><use href="#ico-doc"/></svg>초안 복사하기</button>
+              <button type="button" class="btn btn-mint" id="btnApprove" disabled><svg aria-hidden="true"><use href="#ico-shield"/></svg>승인 완료 표시</button>
+              <button type="button" class="btn" id="btnInsertCommission" disabled><svg aria-hidden="true"><use href="#ico-calc"/></svg>법정 중개보수 참고 넣기</button>
+            </div>
+            <p class="hint" id="approvalLog">승인 기록 없음 · 이 앱은 실제 발송을 하지 않고 복사 후 직접 보내도록 돕습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-user"/></svg><h3>고객이 받게 될 문자</h3><span class="sub">미리보기</span></div>
+          <div class="phone-preview">
+            <div class="phone-top"><span class="avatar" id="phoneAvatar">임</span><span id="phoneName">고객명</span><span class="off" id="phoneChannel">문자</span></div>
+            <div class="bubble" id="draftPreview">문의를 분석하면 고객이 받게 될 문자 모양으로 여기에 보입니다.</div>
+            <div class="phone-foot"><span id="phoneType">매물 유형</span><span id="phoneSlots">임장 2개 시간</span></div>
+          </div>
+          <p class="hint">실제 문자·카카오톡·네이버부동산 답장은 <b>[초안 복사하기]</b>로 복사한 뒤 쓰시는 앱에서 직접 보내시면 됩니다.</p>
+        </div>
+        <div class="card card-soft" style="box-shadow:none">
+          <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-compass"/></svg><h3>안전한 응대 한 줄 원칙</h3></div>
+          <p class="hint" style="margin:0;font-size:.8rem">빠르게 답하되 <b>확인되지 않은 것</b>은 “확인 후 안내드리겠습니다”로 멈추고, 가격·수수료·계약금·계좌·특약은 <b>본인 승인</b> 없이 보내지 않습니다. 매물 현황은 등기부등본·건축물대장을 확인한 뒤 안내하고, 거래 완료 매물은 광고에서 바로 내립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. SHOWING ================= -->
+  <section class="panel" id="panel-show" data-panel="show" role="tabpanel" aria-label="임장 브리핑">
+    <div class="panel-head">
+      <p class="panel-kicker">Step 03 · Showing Briefing</p>
+      <h2>임장 당일 브리핑 카드 &amp; 현장 체크리스트</h2>
+      <p>주소·주차·출입 메모와 현장 점검 항목을 한 장에 정리합니다. 고객 피드백은 localStorage에 저장되고, A4 인쇄·브리핑 복사·.ics 캘린더 파일로 바로 내보냅니다.</p>
+    </div>
+
+    <div class="lead-bar">
+      <span class="lb-txt" id="showLeadTxt">임장할 문의를 선택하세요</span>
+      <select id="showLeadSel" class="ctl" aria-label="임장할 문의 선택"><option value="">— 문의 선택 —</option></select>
+    </div>
+
+    <div class="show-grid">
+      <div class="stack">
+        <div class="card" id="briefingCard">
+          <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-clip"/></svg><h3>브리핑 카드</h3><span class="sub" id="showSaved" hidden></span></div>
+          <div class="field-grid">
+            <div class="field is-wide"><label for="shAddr">매물명 · 주소</label><input id="shAddr" type="text" placeholder="예: 장성동 래미안 24평 · 103동 1204호"></div>
+            <div class="field"><label for="shWhen">임장 일시</label><input id="shWhen" type="datetime-local"></div>
+            <div class="field"><label for="shMeet">만날 장소</label><input id="shMeet" type="text" placeholder="예: 단지 정문 관리사무소 앞"></div>
+            <div class="field"><label for="shPark">주차 메모</label><input id="shPark" type="text" placeholder="예: 방문차량 2시간 무료 등록"></div>
+            <div class="field"><label for="shEntry">출입 메모</label><input id="shEntry" type="text" placeholder="예: 관리사무소에서 열쇠 수령"></div>
+            <div class="field is-wide"><label for="shPrep">준비물 · 기타</label><input id="shPrep" type="text" placeholder="예: 등기부등본 출력, 줄자, 손전등"></div>
+          </div>
+          <div class="entry-warn"><span aria-hidden="true">🔐</span><span><b>비밀번호는 저장하지 마세요.</b> 공동현관·도어락 비밀번호, 계좌번호, 주민등록번호는 이 칸에 적지 말고 현장에서 통화로만 확인하세요. 이 브라우저(localStorage)에 남습니다.</span></div>
+          <div class="btn-row mt-14">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveShowing">브리핑 저장</button>
+            <button type="button" class="btn btn-sm" id="btnCopyBrief">브리핑 복사</button>
+            <button type="button" class="btn btn-sm" id="btnPrintShowing">A4 인쇄</button>
+            <button type="button" class="btn btn-coral btn-sm" id="btnICS">.ics 캘린더 저장</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-board"/></svg><h3>현장 체크리스트</h3><span class="sub" id="showProgress">0 / 0 확인</span></div>
+          <div class="check-list" id="showChecklist"></div>
+          <p class="hint">유형별 항목이 자동으로 추가됩니다(토지·빌딩: 토지이음 용도지역·건폐율·용적률 / 상가: 권리금·업종 제한·소방). 지적된 권리관계는 계약 전 <b>등기부등본·건축물대장</b>으로 다시 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-user"/></svg><h3>고객 피드백 메모</h3><span class="sub">저장됨 · localStorage</span></div>
+          <span class="lbl" style="font-size:.78rem;font-weight:900;color:var(--ink2)">관심도</span>
+          <div class="fb-chips mt-10" id="fbInterest" role="group" aria-label="관심도">
+            <button type="button" class="tchip plain is-mint is-on" data-fb="높음">높음</button>
+            <button type="button" class="tchip plain is-amber" data-fb="보통">보통</button>
+            <button type="button" class="tchip plain is-coral" data-fb="낮음">낮음</button>
+          </div>
+          <div class="field-grid mt-14" style="grid-template-columns:1fr">
+            <div class="field"><label for="fbGood">좋았던 점</label><textarea id="fbGood" rows="2" placeholder="예: 거실 채광 좋음, 주차 편함"></textarea></div>
+            <div class="field"><label for="fbConcern">고민·보완할 점</label><textarea id="fbConcern" rows="2" placeholder="예: 관리비가 조금 높음, 베란다 결로 흔적"></textarea></div>
+            <div class="field"><label for="fbNext">다음 액션</label><input id="fbNext" type="text" placeholder="예: 배우자와 주말 재방문, 등기부등본 재확인"></div>
+            <div class="field"><label for="fbDate">다음 연락 예정일</label><input id="fbDate" type="date"></div>
+          </div>
+          <p class="hint" id="fbSavedHint">입력하면 자동으로 저장됩니다.</p>
+        </div>
+
+        <div class="card card-soft" style="box-shadow:none">
+          <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-shield"/></svg><h3>현장 30초 안전 확인</h3></div>
+          <p class="hint" style="margin:0;font-size:.8rem">① 등기부등본 갑구·을구(소유자·근저당·가압류·신탁) ② 건축물대장 위반건축물 표시 ③ 토지이용계획(토지이음) 용도지역·건폐율·용적률 ④ 계약 전 <b>중개대상물 확인·설명서</b> 근거자료 제시 ⑤ 중개보수는 법정 상한 내 협의·부가세 별도. 확인 못 한 항목은 <b>확인필요</b>로 남기고 고객에게 단정하지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. FOLLOW-UP & PARTNER ================= -->
+  <section class="panel" id="panel-follow" data-panel="follow" role="tabpanel" aria-label="팔로업과 조율">
+    <div class="panel-head">
+      <p class="panel-kicker">Step 04 · Follow-up &amp; Coordination</p>
+      <h2>침묵 고객 팔로업 시퀀스 &amp; 임대인·공동중개 조율 문자</h2>
+      <p>답이 없는 고객에게는 D+1·D+3·D+7·D+14 순서로 부담 없는 메시지를, 임대인·매도인과 공동중개 파트너에게는 시간 요청·출입 확인·서류 안내 문자를 유형에 맞게 준비합니다.</p>
+    </div>
+
+    <div class="lead-bar">
+      <span class="lb-txt" id="followLeadTxt">불러올 문의를 선택하세요 (선택)</span>
+      <select id="followLeadSel" class="ctl" aria-label="불러올 문의 선택"><option value="">— 문의 선택 —</option></select>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-bell"/></svg><h3>침묵 고객 팔로업 시퀀스</h3><span class="sub">수정 내용은 이 브라우저에 자동 저장</span></div>
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <span class="lbl" style="font-size:.78rem;font-weight:900;color:var(--ink2)">받는 사람 역할</span>
+          <div class="chips mt-10" id="fuRole" role="group" aria-label="역할 선택">
+            <button type="button" class="tchip plain is-on" data-role="buyer">매수인 · 임차인</button>
+            <button type="button" class="tchip plain" data-role="owner">임대인 · 매도인</button>
+          </div>
+        </div>
+        <div>
+          <span class="lbl" style="font-size:.78rem;font-weight:900;color:var(--ink2)">매물 유형</span>
+          <div class="chips mt-10" id="fuTypeChips" role="group" aria-label="팔로업 매물 유형"></div>
+        </div>
+      </div>
+      <div class="btn-row mt-14">
+        <button type="button" class="btn btn-sm" id="btnFuReset"><svg aria-hidden="true"><use href="#ico-spark"/></svg>이 조합 기본 문구로 되돌리기</button>
+        <span class="hint" style="margin:0">D+1·D+3·D+7·D+14 각 단계는 역할·매물 유형에 따라 내용이 달라집니다.</span>
+      </div>
+      <div class="stack mt-14" id="fuList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-link"/></svg><h3>임대인·매도인 / 공동중개 파트너 조율 문자</h3><span class="sub">복사 전 [확인] 체크</span></div>
+      <div class="stack" id="partnerList"></div>
+      <p class="hint">출입 비밀번호는 문자로 주고받지 말고 통화로 확인하세요. 이 앱은 어떤 비밀번호도 저장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 5. CRM ================= -->
+  <section class="panel" id="panel-crm" data-panel="crm" role="tabpanel" aria-label="고객 파이프라인">
+    <div class="panel-head">
+      <p class="panel-kicker">Step 05 · Mini CRM Pipeline</p>
+      <h2>고객 파이프라인 — 신규부터 계약검토까지</h2>
+      <p>신규 → 초안대기 → 승인완료 → 임장예정 → 계약검토 → 보류. 카드에서 상태를 바꾸고, 검색·필터·CSV·TXT·HTML 내보내기까지 한 번에 합니다. 모든 기록은 이 브라우저에 저장됩니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="crm-toolbar">
+        <input type="search" id="crmSearch" placeholder="이름 · 지역 · 매물 · 예산 검색" aria-label="고객 검색">
+        <select id="crmTypeFilter" aria-label="매물 유형 필터"><option value="">전체 유형</option></select>
+        <button type="button" class="btn btn-sm" id="btnCsv">CSV 저장</button>
+        <button type="button" class="btn btn-sm" id="btnTxt">TXT 저장</button>
+        <button type="button" class="btn btn-sm" id="btnHtml">HTML 저장</button>
+        <button type="button" class="btn btn-sm" id="btnPrintCrm">A4 인쇄</button>
+      </div>
+      <div class="filter-chips" id="crmFilter" role="group" aria-label="상태 필터"></div>
+      <div id="crmSummary" class="hint" style="margin:0 0 10px"></div>
+      <div class="crm-empty" id="crmEmpty" hidden><b>아직 등록된 문의가 없어요</b>1단계 접수 데스크에서 문의를 분석하고 [원탭 승인 초안 만들기]를 누르면 여기에 자동으로 쌓입니다.</div>
+      <div class="board" id="crmBoard"></div>
+    </div>
+  </section>
+
+  <!-- ================= 6. TOOLS ================= -->
+  <section class="panel" id="panel-tools" data-panel="tools" role="tabpanel" aria-label="보수·안전·비교">
+    <div class="panel-head">
+      <p class="panel-kicker">Step 06 · Commission · Guardrails · Benchmark</p>
+      <h2>법정 중개보수 참고 계산 · 실무 가드레일 · 글로벌/국내 비교</h2>
+      <p>2021년 10월 19일 시행 공인중개사법 시행규칙 상한요율 기준의 참고 계산기, 공인중개사법 표시·광고·확인설명 가드레일, 해외·국내 서비스 비교표를 한곳에 정리했습니다.</p>
+    </div>
+
+    <div class="card" id="secCommission">
+      <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-calc"/></svg><h3>법정 중개보수 상한 참고 계산기</h3><span class="sub">2021.10.19 시행 상한요율</span></div>
+      <div class="field-grid cols-3">
+        <div class="field"><label for="calcKind">물건 · 거래 구분</label>
+          <select id="calcKind" class="ctl">
+            <option value="house-sale">주택 · 매매/교환</option>
+            <option value="house-lease">주택 · 임대차(전세·월세)</option>
+            <option value="officetel-sale">오피스텔(주거용 85㎡ 이하) · 매매/교환</option>
+            <option value="officetel-lease">오피스텔(주거용 85㎡ 이하) · 임대차</option>
+            <option value="other">주택 외(상가·토지·빌딩 등) · 매매/임대차</option>
+          </select></div>
+        <div class="field" id="calcPriceWrap"><label for="calcPrice">거래금액 (만원)</label><input id="calcPrice" type="number" inputmode="numeric" min="0" step="100" value="60000" placeholder="예: 60000 = 6억"><span class="hint" style="margin:0">만원 단위로 입력하세요. 6억 = 60000</span></div>
+        <div class="field" id="calcDepWrap" hidden><label for="calcDeposit">보증금 (만원)</label><input id="calcDeposit" type="number" inputmode="numeric" min="0" step="100" value="3000"></div>
+        <div class="field" id="calcRentWrap" hidden><label for="calcRent">월세 (만원)</label><input id="calcRent" type="number" inputmode="numeric" min="0" step="10" value="70"></div>
+      </div>
+      <div class="calc-out" id="calcOut">
+        <div class="co-k">법정 상한 참고 <span id="calcKindLabel">주택 · 매매/교환</span></div>
+        <div class="co-main"><b id="calcCap">240만 원</b><span id="calcRate">상한요율 0.4%</span></div>
+        <div class="calc-rows">
+          <div class="calc-row"><span>거래금액</span><b id="calcDeal">6억 원</b></div>
+          <div class="calc-row"><span>상한요율</span><b id="calcRate2">1천분의 4</b></div>
+          <div class="calc-row"><span>한도액</span><b id="calcLimit">해당 없음</b></div>
+          <div class="calc-row"><span>부가세(10%) 별도 시</span><b id="calcVat">264만 원</b></div>
+        </div>
+        <div class="calc-note" id="calcDisclaimer">법정 상한 참고 계산 · 최종 보수는 한도 내 협의 · 부가세 별도 안내</div>
+        <div class="calc-basis" id="calcBasis"></div>
+      </div>
+      <div class="btn-row mt-14">
+        <button type="button" class="btn" id="btnInsertCalc" disabled><svg aria-hidden="true"><use href="#ico-shield"/></svg>이 보수 참고를 초안에 넣기 (승인 통과 후)</button>
+        <span class="hint" id="insertGateHint" style="margin:0">2단계 원탭 승인 체크를 통과하면 활성화됩니다. (변경 후 재승인 필요)</span>
+      </div>
+      <p class="hint"><b>적용 기준.</b> 주택 임대차 거래금액 = 보증금 + (월차임 × 100), 다만 그 금액이 5천만 원 미만이면 보증금 + (월차임 × 70)으로 다시 계산합니다(시행규칙 제20조제5항). 주택 매매·교환은 5천만 미만 0.6%(한도 25만), 5천만~2억 0.5%(한도 80만), 2억~9억 0.4%, 9억~12억 0.5%, 12억~15억 0.6%, 15억 이상 0.7% / 주택 임대차는 5천만 미만 0.5%(한도 20만), 5천만~1억 0.4%(한도 30만), 1억~6억 0.3%, 6억~12억 0.4%, 12억~15억 0.5%, 15억 이상 0.6% / 주거용 오피스텔(전용 85㎡ 이하·전용입식 부엌·전용수세식 화장실 및 목욕시설) 매매 0.5%·임대차 0.4% / 주택 외 0.9% 이내 협의. 시·도 조례·법령 개정 및 개별 조건에 따라 달라질 수 있으니 계약 전 최신 기준을 확인하세요.</p>
+    </div>
+
+    <div class="card" id="secGuard">
+      <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-shield"/></svg><h3>실무 신뢰 · 법규 가드레일 체크리스트</h3><span class="sub">점검은 자동 저장</span></div>
+      <div class="progress-line"><span id="guardCount">0 / 9</span><div class="pbar"><div class="pfill" id="guardFill"></div></div></div>
+      <div class="guard-list" id="guardList"></div>
+      <p class="hint">근거: 공인중개사법 제18조의2(표시·광고), 같은 법 시행령 제17조의2·제17조의3, 국토교통부고시 제2024-748호(중개대상물의 표시·광고 명시사항 세부기준, 2025.1.1 시행), 공인중개사법 제25조(확인·설명서), 제32조 및 시행규칙 제20조(중개보수), 부동산 거래신고 등에 관한 법률 제3조, 개인정보보호법 최소 수집 원칙. 이 앱은 일반 안내이며 법률 자문이 아닙니다.</p>
+    </div>
+
+    <div class="card" id="secCompare">
+      <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-book"/></svg><h3>글로벌 · 국내 경쟁 서비스 비교</h3><span class="sub">2026년 12월 공개 정보 기준</span></div>
+      <div class="bench-grid">
+        <div class="bench-card"><svg class="bico" aria-hidden="true"><use href="#ico-shield"/></svg><b>해외에서 확인한 핵심 설계</b><span>Real Extent형 'Ask first' 승인 대기, 실제 열려 있는 시간 2개 제안, 답이 없으면 D+1·3·7·14 팔로업, 수수료·계약·계좌·가격 언급 시 별도 확인.</span></div>
+        <div class="bench-card"><svg class="bico" aria-hidden="true"><use href="#ico-pin"/></svg><b>국내 실무에 맞춘 것</b><span>네이버부동산·직방·다방·카톡 문의 말투, 매물 유형 5종 프리셋, 임장 브리핑·현장 체크, 법정 중개보수 상한 계산, 공인중개사법 가드레일, 임대인·공동중개 조율 문자.</span></div>
+        <div class="bench-card"><svg class="bico" aria-hidden="true"><use href="#ico-lock"/></svg><b>이 앱의 정직한 한계</b><span>서버·계정 연동이 없어 자동 발송(문자·카톡·이메일)과 실시간 캘린더 동기화는 하지 않습니다. 복사·내보내기 중심의 0원 클라이언트 도구이며 입력은 이 브라우저에만 저장됩니다.</span></div>
+      </div>
+      <div class="cmp-wrap mt-14">
+        <table class="cmp">
+          <thead><tr><th>서비스</th><th>기준 시장</th><th>공개된 핵심 기능</th><th>공개 요금 (2026.12 기준)</th><th>성격</th></tr></thead>
+          <tbody>
+            <tr class="is-me"><td><b class="svc">임장데스크 (ImjangDesk)</b><small>이 앱 · 대한민국 1인 공인중개사</small></td><td>한국</td><td>원탭 승인 초안·임장 시간 2개·매물 유형 5종 프리셋·임장 브리핑/체크·법정 보수 참고 계산·팔로업 D+1/3/7/14·파이프라인·가드레일. 브라우저 localStorage, 자동 발송 없음.</td><td><b>0원</b> (서버·가입 없음)</td><td>오프라인 PWA</td></tr>
+            <tr><td><b class="svc">Real Extent</b><small>미국</small></td><td>미국</td><td>이메일 리드 답장 초안(사람 승인 후 발송), 캘린더 연동 임장 예약, 내장 CRM, 팔로업. 수수료·계약·금융 약속·계좌 정보는 승인 대기.</td><td>Starter $19 · Pro $49 · Team $99/월 (최대 5인)</td><td>AI 이메일 비서</td></tr>
+            <tr><td><b class="svc">Follow Up Boss</b><small>미국</small></td><td>미국</td><td>250+ 리드 소스 연동 CRM, 라우팅, 통화·문자, AI 요약·메시지·우선순위 제안.</td><td>Grow $69/사용자/월 · Pro $499/월(10인) · Platform $1,000/월</td><td>부동산 CRM</td></tr>
+            <tr><td><b class="svc">Lofty</b><small>미국(구 Chime)</small></td><td>미국</td><td>CRM·IDX 웹사이트·리드 캡처·AI Sales Agent(문자·이메일·통화 자동 응대), Smart Plans, 파이프라인.</td><td>데모 후 견적(공개 가격 없음)</td><td>올인원 CRM·마케팅</td></tr>
+            <tr><td><b class="svc">Ylopo</b><small>미국</small></td><td>미국</td><td>기존 DB 대상 AI 텍스트(상위 플랜 AI 보이스 전환)·이메일·소셜 육성, IDX 사이트·광고.</td><td>AI Text $250/월~(최대 1만 연락처), 전체 플랫폼 별도 견적</td><td>AI 리드 육성</td></tr>
+            <tr><td><b class="svc">CINC</b><small>미국</small></td><td>미국</td><td>리드 생성·광고·CRM·다이얼러, CINC AI 대화형 응대·육성(add-on).</td><td>플랫폼 견적제 · CINC AI $200/월~ · 광고비 별도</td><td>리드 생성·CRM</td></tr>
+            <tr><td><b class="svc">콜비 (Callvy)</b><small>한국</small></td><td>한국</td><td>공인중개사 AI 전화비서 — 못 받은 전화 응대, 매물 엑셀 업로드, 실거래·건축물대장 조회, 임장 일정 접수, 카톡 요약, 매물 초안.</td><td>월 53,900 / 108,900 / 196,900원 (부가세 포함)</td><td>AI 전화 응대</td></tr>
+            <tr><td><b class="svc">브링톡 (BringTalk)</b><small>한국</small></td><td>한국</td><td>부동산 매물 문의 전화 AI 상담원 — 희망 조건 확인, 임장 시간 접수, 담당 중개사 인계.</td><td>도입 문의·견적</td><td>AI 전화 상담</td></tr>
+            <tr><td><b class="svc">톡담 (TalkDam)</b><small>한국 · 블루버튼</small></td><td>한국</td><td>부동산 매물 문의 자동 응답 — 영업시간·지역·중개보수 안내, 개별 매물·가격·임장은 사람에게 인계.</td><td>공개 가격 없음(문의)</td><td>자동 응답</td></tr>
+            <tr><td><b class="svc">중개비서</b><small>한국</small></td><td>한국</td><td>공인중개사 마케팅·실무 올인원(매물 정리·일정·고객 응대) 안내.</td><td>공개 가격 없음(문의)</td><td>마케팅·실무 솔루션</td></tr>
+            <tr><td><b class="svc">이실장</b><small>한국</small></td><td>한국</td><td>네이버부동산 매물 광고·모니터링, AI 전화비서(통화 기록), 디지털 매물장, 임장도우미.</td><td>유료 멤버십</td><td>중개 실무 플랫폼</td></tr>
+            <tr><td><b class="svc">네이버부동산 · 직방 · 다방 · 아실</b><small>한국</small></td><td>한국</td><td>매물 검색·광고 플랫폼(직방 'AI 중개사', 다방 'AI 방찾기', 네이버 'AI 집찾기' 등 소비자용 AI 탐색). 중개사 응대 도구와는 영역이 다름.</td><td>광고·제휴 상품별 상이</td><td>매물 포털</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src-note">※ 위 표는 각 서비스의 공식 홈페이지·도움말·공개 보도에서 2026년 12월 확인한 사실만 정리한 것이며, 가격·기능은 수시로 바뀔 수 있습니다(가격은 각 사 기준·부가세 등 별도 가능). 우열을 주장하지 않으며, 자세한 조건은 해당 서비스에 확인하세요. 참고 출처: realextent.com, followupboss.com, ylopo.com, cincpro.com, callvy.kr, bringtalk.ai, talkdam.com, joonggaebiseo.kr, entpmkt.com, law.go.kr(공인중개사법 시행규칙 별표1·별표2).</p>
+    </div>
+
+    <div class="card" id="secSettings">
+      <div class="card-h"><svg class="cico" aria-hidden="true"><use href="#ico-doc"/></svg><h3>내 사무소 정보 (초안 서명에 자동 입력)</h3><span class="sub" id="settingsSaved"></span></div>
+      <div class="settings-grid">
+        <div class="field"><label for="stOffice">중개사무소 명칭</label><input id="stOffice" type="text" placeholder="예: 흥해공인중개사사무소"></div>
+        <div class="field"><label for="stAgent">개업공인중개사 성명</label><input id="stAgent" type="text" placeholder="예: 홍길동"></div>
+        <div class="field"><label for="stPhone">사무소 연락처</label><input id="stPhone" type="text" placeholder="예: 054-000-0000"></div>
+        <div class="field"><label for="stReg">중개사무소 등록번호</label><input id="stReg" type="text" placeholder="예: 12345-2026-00001"></div>
+        <div class="field is-wide" style="grid-column:1/-1"><label for="stAddr">사무소 소재지</label><input id="stAddr" type="text" placeholder="예: 경상북도 포항시 북구 흥해읍 …"></div>
+      </div>
+      <div class="btn-row mt-14">
+        <button type="button" class="btn btn-primary btn-sm" id="btnSaveSettings">사무소 정보 저장</button>
+        <span class="hint" style="margin:0">비워 두면 초안에 <b>[중개사무소명]</b> 같은 자리표시가 들어갑니다. 입력값은 이 브라우저에만 저장됩니다.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-row">
+    <div><b>임장데스크 (ImjangDesk) v1.0</b> · 1인 공인중개사 '원탭 승인' 리드 응답·임장 예약 비서 · 앱부티크 패밀리 · 자체 제작(외부 폰트·이미지·CDN 0건)</div>
+    <div>모든 입력은 이 브라우저(localStorage)에만 저장 · 서버 전송·자동 발송 없음 · 일반 안내이며 법률 자문이 아닙니다</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printSheet" aria-hidden="true"></div>
+
+<script>
+/* ==========================================================================
+   임장데스크 (ImjangDesk) v1.0 — application script
+   100% client-side · localStorage only · zero external requests
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------- utils */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+  const K = {
+    leads: 'imjangdesk.v1.leads',
+    settings: 'imjangdesk.v1.settings',
+    ui: 'imjangdesk.v1.ui',
+    follow: 'imjangdesk.v1.follow',
+    guard: 'imjangdesk.v1.guard'
+  };
+
+  function loadJSON(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function saveJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('is-on'), 2900);
+  }
+
+  function copyText(text, okMsg) {
+    const done = () => toast(okMsg || '복사되었습니다.');
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) done(); else toast('복사가 막혔습니다. 직접 선택해 복사해 주세요.');
+      } catch (e) { toast('복사가 막혔습니다. 직접 선택해 복사해 주세요.'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  function download(filename, content, mime) {
+    const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 900);
+  }
+
+  /* ------------------------------------------------------- money helpers */
+  function fmtWon(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+
+  // 650000000 -> "6억 5,000만 원" / 2400000 -> "240만 원" / 165000 -> "165,000원"
+  function fmtKoreanWon(w) {
+    w = Math.round(Number(w) || 0);
+    if (w <= 0) return '0원';
+    if (w >= 1e6) {
+      const eok = Math.floor(w / 1e8);
+      const man = Math.round((w % 1e8) / 1e4);
+      const parts = [];
+      if (eok) parts.push(eok.toLocaleString('ko-KR') + '억');
+      if (man) parts.push(man.toLocaleString('ko-KR') + '만');
+      if (!parts.length) return '0원';
+      return parts.join(' ') + ' 원';
+    }
+    if (w >= 1e4 && w % 1e4 === 0) return (w / 1e4).toLocaleString('ko-KR') + '만 원';
+    return fmtWon(w) + '원';
+  }
+  // compact budget text: 650000000 -> "6억 5,000만"
+  function fmtShort(w) {
+    w = Math.round(Number(w) || 0);
+    if (w <= 0) return '';
+    if (w >= 1e8) {
+      const eok = Math.floor(w / 1e8); const man = Math.round((w % 1e8) / 1e4);
+      return eok + '억' + (man ? ' ' + man.toLocaleString('ko-KR') + '만' : '');
+    }
+    if (w >= 1e4) return Math.round(w / 1e4).toLocaleString('ko-KR') + '만';
+    return fmtWon(w) + '원';
+  }
+
+  /* ---------------------------------------------------- property presets */
+  const PROP_TYPES = {
+    'apt-sale': {
+      name: '아파트 매매', icon: 'ico-home', deal: '매매', toneClass: 'is-coral',
+      keywords: ['아파트', '매매', '분양권', '입주권', '재건축', '리모델링', '평형', '동호수', '로얄층', '단지', '세대', '매수'],
+      sample: '안녕하세요, 네이버부동산 보고 연락드려요. 포항 북구 장성동 래미안 24평 매매 6억 5천 정도 생각하고 있어요. 103동 1204호 아직 있나요? 다음 달 초 입주 가능하면 좋겠고, 급해서 이번 주말에 임장 가능할까요? 연락처 010-1234-5678 김민수입니다.',
+      opener: '네이버부동산에서 문의 주신 {interest} 매물 관련해서 연락드립니다.',
+      body: '말씀하신 {area} {interest} / 희망가 {budget} 조건 확인했습니다. 해당 단지는 동·층·향과 등기부등본 권리관계를 확인한 뒤 정확히 안내드리겠습니다.',
+      question: '혹시 대출·자금 계획과 희망 입주 시기, 그리고 꼭 챙기고 싶은 조건(학군·주차·층)이 있을까요?',
+      tip: '아파트 매매는 같은 단지라도 동·층·향에 따라 시세 차이가 커서, 등기부등본과 건축물대장을 먼저 확인한 뒤 안내드립니다.',
+      checklistExtra: [
+        { id: 'apt-royal', label: '동·층·향·로얄층 확인', desc: '같은 평형이라도 향·층·조망에 따른 시세 차이' },
+        { id: 'apt-hoa', label: '관리비·장기수선충당금', desc: '관리사무소 고지서 기준 최근 3개월 평균' },
+        { id: 'apt-redev', label: '재건축·리모델링·학군', desc: '정비사업 계획, 통학구역은 교육지원청 기준' },
+        { id: 'apt-park', label: '주차 1세대당 대수', desc: '등록 차량·방문 차량 운영 시간' }
+      ]
+    },
+    'jeonse': {
+      name: '전세·월세', icon: 'ico-doc', deal: '전세·월세', toneClass: 'is-sky',
+      keywords: ['전세', '월세', '반전세', '보증금', '전세자금', '전세대출', '확정일자', '전입신고', '관리비', '옵션', '임차', '임대차'],
+      sample: '흥해읍 전세 찾고 있습니다. 보증금 3억 2천, 25평 아파트요. 2월 초 이사 계획이고 신혼이라 주차 1대 꼭 필요해요. 가능한 매물 있으면 카톡 주세요.',
+      opener: '문의 주신 {area} {deal} 매물({budget}) 관련해서 연락드립니다.',
+      body: '말씀하신 {area} / {budget} 조건 확인했습니다. 전세·월세는 임대인분과의 조건 협의, 전입신고·확정일자 일정이 중요해서 관리비·옵션·주차까지 함께 확인한 뒤 안내드리겠습니다.',
+      question: '혹시 전세자금 대출 일정과 관리비 포함 범위, 반려동물 여부도 알려주시면 조건에 맞는 매물을 추려드리겠습니다.',
+      tip: '전입신고와 확정일자는 대항력·우선변제권의 기본입니다. 계약 전 등기부등본과 임대인의 세금 체납 여부도 함께 확인하세요.',
+      checklistExtra: [
+        { id: 'lease-right', label: '전입신고·확정일자·보증보험', desc: '대항력 요건, 전세보증금 반환보증 가입 가능 여부' },
+        { id: 'lease-owner-tax', label: '임대인 세금·보증금 반환 능력', desc: '국세·지방세 완납증명서, 기존 임대차 현황' },
+        { id: 'lease-option', label: '옵션·관리비 포함 범위', desc: '에어컨·세탁기·냉장고, 관리비에 포함된 항목' }
+      ]
+    },
+    'studio': {
+      name: '원룸·투룸', icon: 'ico-pin', deal: '월세', toneClass: 'is-mint',
+      keywords: ['원룸', '투룸', '원투룸', '오피스텔', '빌라', '자취', '방 한 개', '방 두 개', '에어컨', '세탁기', '풀옵션', '즉시 입주', '즉시입주', '보증금', '월세'],
+      sample: '용흥동 원룸 월세 구해요. 보증금 500에 월 45만, 즉시 입주 가능한 곳이요. 에어컨·세탁기 옵션 있는 원룸 원합니다. 010-9876-5432',
+      opener: '문의 주신 {area} {deal} 매물({budget}) 관련해서 연락드립니다.',
+      body: '말씀하신 {area} / {budget} 조건 확인했습니다. 원룸·투룸은 즉시 입주 가능 여부와 옵션(에어컨·세탁기 등), 관리비가 계약을 빨리 결정하니 직접 확인한 뒤 안내드리겠습니다.',
+      question: '희망 입주일과 꼭 필요한 옵션(에어컨·세탁기·냉장고·주차), 관리비 예산도 알려주시면 바로 추려드리겠습니다.',
+      tip: '원룸·투룸은 사진과 실물 차이가 큰 경우가 있어 채광·결로·방음·보안을 직접 확인하는 것이 좋습니다.',
+      checklistExtra: [
+        { id: 'studio-opt', label: '옵션 작동 확인', desc: '에어컨·세탁기·냉장고·인덕션·온수 작동' },
+        { id: 'studio-sec', label: '방음·보안·공동현관', desc: '현관 잠금장치, CCTV, 창문 방음, 이웃 소음' },
+        { id: 'studio-fee', label: '관리비·공과금 포함 항목', desc: '전기·수도·가스·인터넷 포함 여부와 정산 방식' }
+      ]
+    },
+    'commercial': {
+      name: '상가·사무실', icon: 'ico-board', deal: '임대', toneClass: 'is-amber',
+      keywords: ['상가', '사무실', '점포', '매장', '권리금', '임대료', '1층', '유동인구', '프랜차이즈', '업종', '커피숍', '카페', '전면', '층', '사무실 임대', '상가 임대'],
+      sample: '죽도시장 근처 1층 상가 임대 문의드립니다. 보증금 3천에 월세 180만, 권리금 없이 25평 정도요. 커피숍 할 예정이고 주차 2대 가능한지 궁금해요. 이번 주 안에 보고 싶습니다.',
+      opener: '문의 주신 {area} {interest} 상가·사무실({deal} {budget}) 관련해서 연락드립니다.',
+      body: '말씀하신 {area} / {budget} 조건 확인했습니다. 상가·사무실은 업종 제한·권리금·층·전면 노출·주차와 소방 시설이 중요해, 임대인분께 확인한 뒤 정확히 안내드리겠습니다.',
+      question: '영업 예정 업종과 희망 입주일, 주차 필요 대수와 시설(수도·환기·전기 용량) 조건도 알려주시면 확인해 드리겠습니다.',
+      tip: '상가는 표시·광고에 소재지·면적(㎡)·가격·거래형태가 정확히 표시되어야 하며, 업종 제한과 권리금은 반드시 임대인 확인 후 안내하세요.',
+      checklistExtra: [
+        { id: 'comm-premium', label: '권리금·업종 제한·영업 가능 여부', desc: '임대인의 업종 제한, 권리금 범위, 위반 업종 여부' },
+        { id: 'comm-front', label: '층·전면 노출·유동인구', desc: '1층 노출, 주 출입구, 계단·엘리베이터·소방' },
+        { id: 'comm-facility', label: '수도·전기·환기·주차', desc: '업종별 필요 용량, 주차 2대 가능 여부' }
+      ]
+    },
+    'land': {
+      name: '토지·빌딩', icon: 'ico-compass', deal: '매매', toneClass: 'is-coral',
+      keywords: ['토지', '대지', '임야', '용도지역', '건폐율', '용적률', '지목', '필지', '빌딩', '건물', '계획관리지역', '농림지역', '자연녹지', '공장', '대송면', '토지이음'],
+      sample: '포항시 남구 대송면 대지 500평 매매 알아보고 있어요. 용도지역이 계획관리지역이고 건폐율 확인하고 싶어요. 예산은 5억 정도입니다.',
+      opener: '문의 주신 {area} {interest} 토지·빌딩({budget}) 관련해서 연락드립니다.',
+      body: '말씀하신 {area} / 예산 {budget} 조건 확인했습니다. 토지·빌딩은 용도지역·건폐율·용적률·지목·도로 접면과 건축 가능 여부를 토지이음·토지대장으로 확인한 뒤 안내드리겠습니다.',
+      question: '원하시는 용도(주거·상업·공장·농업·개발)와 희망 면적, 도로 접면 조건도 알려주시면 맞는 필지를 추려드리겠습니다.',
+      tip: '토지는 용도지역과 건폐율·용적률, 도로 접면·지형을 반드시 토지이음·토지대장으로 확인하고, 건축 가능 여부는 관할 관청에 확인하세요.',
+      checklistExtra: [
+        { id: 'land-zone', label: '토지이음 — 용도지역·지구·건폐율·용적률', desc: '용도지역, 용도지구, 도시계획시설, 건폐율·용적률 상한' },
+        { id: 'land-road', label: '지목·도로 접면·도로 폭·지형', desc: '지목(대지·임야 등), 접면 도로 폭, 경사·배수·형상' },
+        { id: 'land-reg', label: '토지대장·등기부·경계', desc: '면적·지번·소유자·근저당, 현장 경계 표시' }
+      ]
+    }
+  };
+  const TYPE_KEYS = Object.keys(PROP_TYPES);
+
+  /* ---------------------------------------------------- follow-up templates */
+  const FU_TITLES = {
+    buyer: ['첫 확인 — 부담 없이 안부', '임장 시간 재제안', '새 매물·조건 업데이트', '마지막 정중한 인사'],
+    owner: ['접수 확인 — 조건 재확인', '광고·임장 반응 공유', '조건 조정 제안', '정리·인사']
+  };
+  const FU = {
+    'apt-sale': {
+      buyer: [
+        "{name}님, 아까 문의 주신 {area} {interest} 건 확인 잘 하셨을까요? 말씀하신 예산({budget}) 기준으로 동·층·향을 비교해 보고 있습니다. 간단히 '네'만 답 주셔도 이어서 정리해 드릴게요.",
+        "{name}님, 주말 임장 가능한 시간이 아직 열려 있어 연락드립니다. ① {slot1} ② {slot2} 중 편하신 때가 있으실까요? 어려우시면 평일 저녁도 맞춰드릴 수 있습니다.",
+        "{name}님, {area} 쪽에 조건에 맞는 매물이 새로 나와 짧게 알려드립니다. 지금 보고 계신 곳과 비교해 보시면 좋을 것 같아, 원하실 때 시간 두 가지만 말씀해 주세요.",
+        "{name}님, 그동안 연락이 어려우셨을 수 있어 다시 부담 없이 인사드립니다. 조건이 바뀌었거나 보류 중이시면 편하게 말씀해 주시고, 관심이 없으시면 이 번호 저장 해제하셔도 괜찮습니다."
+      ],
+      owner: [
+        "{landlord}님, {area} {interest} 매물 접수 관련해서 다시 확인드립니다. 희망 매매가·입주 가능일·특이사항(거주 여부·주차·관리비) 중 바뀐 내용이 있으실까요?",
+        "{landlord}님, 접수하신 매물 광고를 보고 문의가 들어오고 있습니다. 현재 조건 그대로 광고를 유지해도 될지, 조정할 부분이 있는지 알려주시면 바로 반영하겠습니다.",
+        "{landlord}님, 이번 주 임장 반응을 간단히 정리했습니다. 관심 보인 고객이 있어 조건 협의 가능 범위(가격·입주일)를 여쭙고 싶습니다. 편하실 때 통화 가능한 시간을 알려주세요.",
+        "{landlord}님, 매물 광고를 계속 유지할지 정리차 연락드렸습니다. 거래 완료·보류·조건 변경이 있으시면 말씀해 주시고, 그대로 두셔도 된다고 하시면 정기적으로 반응만 정리해 전해드리겠습니다."
+      ]
+    },
+    'jeonse': {
+      buyer: [
+        "{name}님, 문의 주신 {area} {deal} 조건({budget}) 확인했습니다. 관리비·옵션·주차까지 맞는 매물을 추리고 있어요. 전세자금 대출 일정과 입주 희망일이 정해져 있으실까요?",
+        "{name}님, 임장 가능한 시간 두 가지를 열어두었습니다. ① {slot1} ② {slot2} 중 편하신 때가 있으실까요? 직장·학교 일정에 맞춰 저녁이나 주말도 조정해 드릴 수 있습니다.",
+        "{name}님, {area} 쪽 {deal} 매물이 새로 나와 알려드립니다. 전입신고·확정일자까지 챙겨야 하니, 직접 보실 시간을 두 가지만 알려주시면 나머지는 제가 정리해 드리겠습니다.",
+        "{name}님, 혹시 계약이 급하지 않으셔서 보류 중이신 걸까요? 조건(보증금·지역·입주일)이 바뀌셨다면 편하게 말씀해 주세요. 다시 연락드리지 않기를 원하시면 알려주셔도 괜찮습니다."
+      ],
+      owner: [
+        "{landlord}님, {area} {interest} {deal} 매물 접수 확인드립니다. 보증금·월세·입주 가능일·옵션 중 바뀐 내용이 있으실까요?",
+        "{landlord}님, 접수하신 매물로 문의가 들어오고 있습니다. 현재 조건(보증금·월세·관리비)으로 광고를 유지해도 될지 알려주시면 바로 반영하겠습니다.",
+        "{landlord}님, 임장 반응을 정리해 전해드립니다. 고객이 조건 조정(보증금·입주일·옵션)을 여쭤보고 있어, 가능하신 범위를 알려주시면 협의해 보겠습니다.",
+        "{landlord}님, 매물 광고 유지 여부를 정리차 연락드렸습니다. 계약 완료·보류·조건 변경이 있으시면 알려주시고, 유지하시면 반응만 계속 정리해 전해드리겠습니다."
+      ]
+    },
+    'studio': {
+      buyer: [
+        "{name}님, {area} {deal} 문의({budget}) 확인했습니다. 즉시 입주와 옵션(에어컨·세탁기 등) 조건을 함께 보고 있어요. 희망 입주일과 꼭 필요한 옵션이 있을까요?",
+        "{name}님, 보실 수 있는 시간을 두 가지로 잡아두었습니다. ① {slot1} ② {slot2} — 언제가 편하실까요? 원룸·투룸은 보고 바로 계약되는 경우가 많아 시간을 빨리 잡아드리는 게 좋습니다.",
+        "{name}님, 같은 조건으로 새로 나온 원룸·투룸이 있어 알려드립니다. 옵션과 관리비까지 확인한 뒤 두 시간 중 편하신 때로 잡아드릴게요.",
+        "{name}님, 그동안 다른 곳에서 계약하셨을 수도 있어 부담 없이 연락드립니다. 아직 보시고 계시거나 조건(보증금·월세)이 바뀌셨다면 편하게 말씀해 주세요."
+      ],
+      owner: [
+        "{landlord}님, {area} {interest} 방 접수 확인드립니다. 보증금·월세·관리비·옵션·즉시 입주 가능 여부 중 바뀐 점이 있을까요?",
+        "{landlord}님, 접수하신 방으로 문의가 꾸준히 들어오고 있습니다. 현재 조건 그대로 광고를 유지할지, 조정할 부분이 있는지 알려주세요.",
+        "{landlord}님, 임장 다녀간 고객 반응을 정리했습니다. 조건 조정(보증금·월세·옵션)을 문의하는 분이 있어 가능 범위를 여쭙습니다.",
+        "{landlord}님, 광고 유지 여부를 정리차 연락드렸습니다. 계약 완료·보류·조건 변경이 있으시면 알려주시고, 유지하시면 반응만 계속 전해드리겠습니다."
+      ]
+    },
+    'commercial': {
+      buyer: [
+        "{name}님, {area} {interest} 상가·사무실 문의({budget}) 확인했습니다. 업종과 권리금, 층·주차 조건을 정리 중입니다. 영업 예정 업종과 희망 입주일을 알려주실 수 있을까요?",
+        "{name}님, 임장 가능한 시간 두 가지를 잡아두었습니다. ① {slot1} ② {slot2} — 상가는 유동인구·전면 노출·층 조건이 중요해 직접 보시는 게 가장 정확합니다.",
+        "{name}님, {area} 주변에 같은 조건의 상가가 새로 나와 알려드립니다. 업종 제한·권리금·주차 여부를 확인한 뒤 두 시간 중 편하신 때로 잡아드릴게요.",
+        "{name}님, 상가 물건은 조건이 자주 바뀌어 다시 인사드립니다. 희망 업종·예산이 바뀌셨거나 보류 중이시면 편하게 알려주시고, 원치 않으시면 연락드리지 않겠습니다."
+      ],
+      owner: [
+        "{landlord}님, {area} {interest} 상가·사무실 임대 접수 확인드립니다. 보증금·월세·권리금·관리비·업종 제한·입주 가능일 중 바뀐 내용이 있을까요?",
+        "{landlord}님, 접수하신 상가로 문의가 들어오고 있습니다. 현재 조건 그대로 광고를 유지해도 될까요? 가능 업종·주차·층 조건도 다시 한번 확인드립니다.",
+        "{landlord}님, 임장 반응을 정리해 전해드립니다. 업종·권리금 조건을 조정할 수 있는지 문의가 있어, 가능하신 범위를 여쭙습니다.",
+        "{landlord}님, 광고 유지 여부를 정리차 연락드렸습니다. 계약 완료·보류·조건 변경이 있으시면 알려주시고, 유지하시면 반응만 계속 정리해 전해드리겠습니다."
+      ]
+    },
+    'land': {
+      buyer: [
+        "{name}님, {area} {interest} 토지·빌딩 문의({budget}) 확인했습니다. 용도지역·건폐율·지목·도로 접면을 정리 중입니다. 원하시는 용도(주거·상업·공장·농업)와 희망 면적을 알려주실 수 있을까요?",
+        "{name}님, 현장 임장 가능한 시간 두 가지를 잡아두었습니다. ① {slot1} ② {slot2} — 토지는 경계·도로·지형을 눈으로 확인하는 게 중요합니다. 편하신 때 알려주세요.",
+        "{name}님, {area} 쪽에 예산({budget})에 맞는 필지가 새로 나와 알려드립니다. 토지이음으로 용도지역·건폐율을 먼저 확인한 뒤 시간을 잡아드릴게요.",
+        "{name}님, 토지 매입을 서두르지 않고 보시는 경우가 많아 부담 없이 인사드립니다. 조건(용도·면적·예산)이 바뀌셨으면 편하게 말씀해 주세요."
+      ],
+      owner: [
+        "{landlord}님, {area} {interest} 토지·빌딩 접수 확인드립니다. 면적·지목·용도지역·도로 접면·희망 가격 중 바뀐 내용이 있을까요?",
+        "{landlord}님, 접수하신 토지·건물 광고를 유지할지 확인차 연락드렸습니다. 토지이음 기준 용도지역·건폐율·용적률도 함께 정리해 드릴 수 있습니다.",
+        "{landlord}님, 문의·임장 반응을 정리해 전해드립니다. 가격·면적 분할·도로 조건 조정 여부를 여쭙고 싶습니다.",
+        "{landlord}님, 매물 광고를 계속 유지할지 정리차 연락드렸습니다. 거래·보류·조건 변경이 있으시면 알려주시고, 유지하시면 반응만 계속 전해드리겠습니다."
+      ]
+    }
+  };
+
+  const PARTNER_TEMPLATES = [
+    {
+      id: 'p-showing', icon: 'ico-cal', title: '임대인·매도인 임장 시간 요청', badge: '일정 조율', needCheck: false,
+      text: "안녕하세요, {landlord}님. {office} {agent}입니다.\n오늘 {area} {interest} 매물 관련해서 문의 주신 분이 있어 연락드렸습니다. 직접 보시는 임장을 원하셔서, 아래 두 시간 중 편하신 때가 있으실까요?\n① {slot1}\n② {slot2}\n가능한 시간을 알려주시면 방문 전에 미리 연락드리고, 다녀오신 뒤에는 고객 반응도 정리해서 전해드리겠습니다. 감사합니다."
+    },
+    {
+      id: 'p-key', icon: 'ico-lock', title: '출입·열쇠 확인 요청 (비밀번호 저장 금지)', badge: '출입 확인', needCheck: true,
+      text: "안녕하세요, {landlord}님. {office} {agent}입니다.\n{shWhen} 임장 예정인데, 현장 출입 방법만 확인 부탁드립니다. 공동현관·도어락 비밀번호는 문자로 남기지 마시고, 통화 가능하실 때 편하게 알려주시면 제가 직접 확인하겠습니다. 열쇠는 관리사무소 보관인지도 함께 알려주시면 감사하겠습니다.\n※ 비밀번호는 메시지로 주고받지 않으며, 이 앱에도 저장하지 않습니다."
+    },
+    {
+      id: 'p-cobroker', icon: 'ico-link', title: '공동중개 문의 조율', badge: '파트너 조율', needCheck: false,
+      text: "안녕하세요, {office} {agent}입니다. {area} {interest} 매물 관련해서 공동중개 문의드립니다.\n① 의뢰인(임대인·매도인)의 공동중개 동의 여부\n② 중개보수 분담 비율\n③ 중개대상물 확인·설명서 작성·교부 담당\n④ 광고 게재 주체와 문구\n네 가지를 확인해 주시면 진행하겠습니다. 편하실 때 회신 부탁드립니다. 감사합니다."
+    },
+    {
+      id: 'p-docs', icon: 'ico-doc', title: '계약 준비 서류 안내', badge: '금전·계약 확인', needCheck: true,
+      text: "안녕하세요, {customer}님. 계약 진행에 앞서 준비하실 서류를 안내드립니다.\n• 매도인·임대인: 신분증, 도장(본인 확인 가능한 인감/도장), 등기권리증 또는 등기사항증명서, 기존 임대차계약서(임대차의 경우), 국세·지방세 완납증명서\n• 매수인·임차인: 신분증, 도장, 자금 조달 계획(대출 승인서 등)\n서류 확인 후 중개대상물 확인·설명서와 함께 계약 일정을 잡겠습니다. 계약금·잔금 관련 안내는 통화로 다시 확인드리겠습니다."
+    },
+    {
+      id: 'p-feedback', icon: 'ico-bell', title: '임장 후 임대인·매도인 반응 전달', badge: '피드백', needCheck: false,
+      text: "안녕하세요, {landlord}님. {office} {agent}입니다.\n{shWhen} 임장 다녀온 고객 반응을 정리해 전해드립니다.\n• 관심도: {fbInterest}\n• 좋았던 점: {fbGood}\n• 고민되는 점: {fbConcern}\n• 다음 단계: {fbNext}\n추가로 조정 가능한 조건이 있으시면 편하게 말씀해 주세요. 다음 방문 일정도 잡히는 대로 바로 알려드리겠습니다. 감사합니다."
+    }
+  ];
+
+  /* ---------------------------------------------------------- guardrails */
+  const GUARD_ITEMS = [
+    { id: 'g1', title: '표시·광고 명시사항', ref: '공인중개사법 제18조의2 ①', desc: '모든 매물 광고에 중개사무소 명칭·소재지·연락처·등록번호, 개업공인중개사 성명을 표시하고, 중개보조원에 관한 사항은 표시하지 않았습니다.' },
+    { id: 'g2', title: '인터넷 매물 광고 필수 항목', ref: '국토교통부고시 제2024-748호', desc: '소재지·면적(㎡)·가격·중개대상물 종류·거래형태·총 층수·입주가능일·방 수/욕실 수·사용승인일·주차대수·관리비·방향을 확인해 기재했습니다.' },
+    { id: 'g3', title: '허위·과장 매물 금지', ref: '제18조의2 ④', desc: '존재하지 않거나 실제 거래할 수 없는 매물, 거짓·과장 표시·광고를 하지 않았고, 거래 완료·조건 변경 매물은 광고에서 즉시 내렸습니다.' },
+    { id: 'g4', title: '확정수익·수익률 보장 금지', ref: '부당한 표시·광고 금지', desc: '"확정수익", "원금 보장", "수익률 보장", "절대 오릅니다" 같은 단정적·과장 광고 문구를 쓰지 않았습니다.' },
+    { id: 'g5', title: '개인정보 최소 수집·파기', ref: '개인정보보호법 최소 수집', desc: '문의 응대에 필요한 성명·연락처 등만 수집하고 연락처를 가리며, 보유 기간 경과 시 파기합니다. 비밀번호·주민등록번호·계좌번호는 저장하지 않습니다.' },
+    { id: 'g6', title: '중개대상물 확인·설명 의무', ref: '공인중개사법 제25조', desc: '계약 체결 전 중개대상물 확인·설명서를 작성·교부하고, 등기사항증명서·건축물대장 등 설명 근거자료를 제시했습니다.' },
+    { id: 'g7', title: '권리관계·공법상 이용제한 확인', ref: '확인·설명서 Ⅰ', desc: '등기부등본(소유자·근저당·가압류·신탁), 건축물대장(위반건축물), 토지이용계획(용도지역·건폐율·용적률)을 확인하고, 확인 못 한 사항은 단정하지 않았습니다.' },
+    { id: 'g8', title: '중개보수 상한·부가세 안내', ref: '제32조·시행규칙 제20조', desc: '시·도 조례와 시행규칙 상한 이내에서 협의해 정하고, 부가세 별도 여부와 지급 시기를 안내했습니다.' },
+    { id: 'g9', title: '거래신고·광고 관리', ref: '부동산 거래신고법 제3조', desc: '계약 체결일부터 30일 이내 거래신고를 안내하고, 조건 변경·계약 해제 시 광고를 즉시 수정·삭제합니다.' }
+  ];
+
+  /* --------------------------------------------------------- status meta */
+  const STATUSES = [
+    { key: 'new', label: '신규', color: '#0EA5E9' },
+    { key: 'draft', label: '초안대기', color: '#F59E0B' },
+    { key: 'approved', label: '승인완료', color: '#5B4BFF' },
+    { key: 'showing', label: '임장예정', color: '#FF5A6E' },
+    { key: 'contract', label: '계약검토', color: '#0BBF8A' },
+    { key: 'hold', label: '보류', color: '#64748B' }
+  ];
+  const STATUS_LABEL = {};
+  STATUSES.forEach((s) => { STATUS_LABEL[s.key] = s.label; });
+
+  /* ------------------------------------------------------ safety scanner */
+  const SAFETY_RULES = [
+    { key: 'fee', label: '수수료·중개보수', pat: '수수료|중개보수|복비' },
+    { key: 'deposit', label: '계약금·가계약금', pat: '계약금|가계약|착수금|위약금' },
+    { key: 'account', label: '계좌번호·입금', pat: '계좌\\s?번호|계좌|입금|\\d{3,4}-\\d{2,6}-\\d{2,7}' },
+    { key: 'price', label: '확정 가격·수익 보장', pat: '확정\\s?(?:가|가격|금액|수익)|확정수익|최저가|절대\\s?|보장|수익률|네고|할인|협의\\s?가능' },
+    { key: 'terms', label: '특약·약정', pat: '특약|약정|해지|배상|양도|승계' },
+    { key: 'privacy', label: '개인정보·비밀번호', pat: '주민(?:등록)?번호|도어락|비밀번호|비번' }
+  ];
+
+  function scanSafety(text) {
+    const src = String(text || '');
+    const flags = [];
+    SAFETY_RULES.forEach((rule) => {
+      const re = new RegExp(rule.pat, 'g');
+      const found = src.match(re);
+      if (found && found.length) {
+        const uniq = Array.from(new Set(found.map((s) => s.trim()))).slice(0, 6);
+        flags.push({ key: rule.key, label: rule.label, matches: uniq });
+      }
+    });
+    return flags;
+  }
+
+  /* ------------------------------------------------ commission calculator */
+  const HOUSE_SALE = [
+    { lt: 5e7, ppm: 6000, cap: 250000 }, { lt: 2e8, ppm: 5000, cap: 800000 },
+    { lt: 9e8, ppm: 4000 }, { lt: 1.2e9, ppm: 5000 }, { lt: 1.5e9, ppm: 6000 }, { lt: Infinity, ppm: 7000 }
+  ];
+  const HOUSE_LEASE = [
+    { lt: 5e7, ppm: 5000, cap: 200000 }, { lt: 1e8, ppm: 4000, cap: 300000 },
+    { lt: 6e8, ppm: 3000 }, { lt: 1.2e9, ppm: 4000 }, { lt: 1.5e9, ppm: 5000 }, { lt: Infinity, ppm: 6000 }
+  ];
+  const CALC_KINDS = {
+    'house-sale': { label: '주택 · 매매/교환', lease: false, table: HOUSE_SALE },
+    'house-lease': { label: '주택 · 임대차(전세·월세)', lease: true, table: HOUSE_LEASE },
+    'officetel-sale': { label: '오피스텔(주거용 85㎡ 이하) · 매매/교환', lease: false, ppm: 5000 },
+    'officetel-lease': { label: '오피스텔(주거용 85㎡ 이하) · 임대차', lease: true, ppm: 4000 },
+    'other': { label: '주택 외(상가·토지·빌딩 등)', lease: false, ppm: 9000 }
+  };
+
+  function computeCommission(kind, opts) {
+    opts = opts || {};
+    const k = CALC_KINDS[kind] || CALC_KINDS['house-sale'];
+    let dealWon = 0; let note = '';
+    if (k.lease) {
+      const dep = Math.max(0, Number(opts.deposit) || 0);
+      const rent = Math.max(0, Number(opts.rent) || 0);
+      dealWon = dep + rent * 100;
+      if (rent > 0 && dealWon < 5e7) {
+        dealWon = dep + rent * 70;
+        note = '거래금액 = 보증금 + (월차임 × 100) 결과가 5천만 원 미만 → 보증금 + (월차임 × 70)으로 재계산';
+      } else if (rent > 0) {
+        note = '거래금액 = 보증금 + (월차임 × 100)';
+      }
+    } else {
+      dealWon = Math.max(0, Number(opts.price) || 0);
+    }
+    let ppm = 0; let limit = null; let ratePct = '0%'; let capWon = 0; let rateText = '';
+    if (k.table) {
+      const row = k.table.find((r) => dealWon < r.lt) || k.table[k.table.length - 1];
+      ppm = row.ppm; limit = row.cap || null;
+    } else {
+      ppm = k.ppm;
+    }
+    ratePct = parseFloat((ppm / 10000).toFixed(2)) + '%';
+    rateText = '1천분의 ' + (ppm / 1000);
+    capWon = Math.floor(dealWon * ppm / 1000000);
+    if (limit && capWon > limit) capWon = limit;
+    return {
+      kind: kind, kindLabel: k.label, isLease: k.lease, dealWon: dealWon, ppm: ppm, ratePct: ratePct,
+      rateText: rateText, limit: limit, capWon: capWon, vatWon: Math.floor(capWon * 0.1), note: note, table: !!k.table
+    };
+  }
+
+  /* --------------------------------------------------------- ICS builder */
+  function icsEscape(s) {
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  function toICSDate(date) {
+    const d = date instanceof Date ? date : new Date(date);
+    if (isNaN(d.getTime())) return null;
+    return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  }
+  function buildICS(opts) {
+    const start = new Date(opts.start);
+    const end = new Date(start.getTime() + (opts.minutes || 60) * 60000);
+    const dtStart = toICSDate(start); const dtEnd = toICSDate(end);
+    const now = toICSDate(new Date());
+    const lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ImjangDesk//KR//v1.0', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT', 'UID:' + (opts.uid || ('imjangdesk-' + Date.now() + '@local')), 'DTSTAMP:' + now,
+      'DTSTART:' + dtStart, 'DTEND:' + dtEnd,
+      'SUMMARY:' + icsEscape(opts.summary || '임장'), 'LOCATION:' + icsEscape(opts.location || ''),
+      'DESCRIPTION:' + icsEscape(opts.description || ''),
+      'BEGIN:VALARM', 'TRIGGER:-PT60M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape('임장 1시간 전 알림'), 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  /* --------------------------------------------------------- date helpers */
+  function dtLocalString(d, hm) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(hm[0]) + ':' + pad2(hm[1]);
+  }
+  function getDefaultSlots() {
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    const sat = d.getDay() === 6;
+    return [dtLocalString(d, sat ? [11, 0] : [10, 30]), dtLocalString(d, sat ? [14, 0] : [14, 0])];
+  }
+  function parseSlot(s) {
+    if (!s) return null;
+    const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+  }
+  function fmtSlotLabel(s) {
+    const d = parseSlot(s);
+    if (!d) return '협의 가능';
+    const h = d.getHours(); const mi = d.getMinutes();
+    const ampm = h < 12 ? '오전' : '오후';
+    let hh = h % 12; if (hh === 0) hh = 12;
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[d.getDay()] + ') ' + ampm + ' ' + hh + ':' + pad2(mi);
+  }
+  function fmtDateTimeKo(s) {
+    const d = parseSlot(s);
+    if (!d) return '미정';
+    const h = d.getHours(); const mi = d.getMinutes();
+    const ampm = h < 12 ? '오전' : '오후';
+    let hh = h % 12; if (hh === 0) hh = 12;
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[d.getDay()] + ') ' + ampm + ' ' + hh + ':' + pad2(mi);
+  }
+
+  /* ====================================================================== */
+  /*                           INQUIRY PARSER                               */
+  /* ====================================================================== */
+  const AREA_STOP = ['공동', '노동', '운동', '활동', '자동', '변동', '이동', '행동', '유동', '부동', '진동', '감동', '대동', '소동', '협동', '원동', '반동', '작동', '구동', '시동', '거동', '출동', '전동', '수동', '강동', '송동', '정동', '합동', '검동', '충동', '폭동', '동동'];
+
+  function toWon(numStr, unit) {
+    const n = parseFloat(String(numStr).replace(/,/g, ''));
+    if (!isFinite(n)) return null;
+    switch (unit || '') {
+      case '억': return n * 1e8;
+      case '천만': case '천': return n * 1e7;
+      case '만': return n * 1e4;
+      default: return null;
+    }
+  }
+  // "3억 2천" -> 320,000,000 / "45만" -> 450,000 / "500" -> 5,000,000 (만원 단위 plain)
+  function parseCompound(str) {
+    const s = String(str || '').replace(/,/g, '').trim();
+    let total = 0; let any = false;
+    const re = /(\d+(?:\.\d+)?)\s*(억|천만|천|만)/g; let m;
+    while ((m = re.exec(s))) { total += toWon(m[1], m[2]); any = true; }
+    if (!any) {
+      const n = parseFloat(s);
+      if (isFinite(n)) return { won: n * 1e4, plain: true };
+      return null;
+    }
+    return { won: total, plain: false };
+  }
+
+  function parseBudget(raw) {
+    const t = String(raw || '').replace(/\s+/g, ' ');
+    const out = { depositWon: 0, rentWon: 0, priceWon: 0, budgetText: '', dealHint: null, source: '' };
+    // 1) 보증금 + 월세 (e.g. "보증금 500에 월 45만", "보 1000/월 60", "보증금 3천에 월세 180만")
+    let m = t.match(/(?:보증금|보(?=\s*\d))\s*(?:은|는|:)?\s*([\d,.]+\s*(?:천만|억|천|만)?)\s*(?:에|,|\/|·|\s)*\s*월세?\s*(?:은|는|:)?\s*([\d,.]+\s*(?:천만|억|천|만)?)/);
+    if (!m) m = t.match(/월세?\s*(?:은|는|:)?\s*([\d,.]+\s*(?:천만|억|천|만)?)\s*(?:에|,|\/|·|\s)*\s*보증금\s*([\d,.]+\s*(?:천만|억|천|만)?)/);
+    if (m) {
+      const a = parseCompound(m[1]); const b = parseCompound(m[2]);
+      if (a && b) {
+        const isFirstRent = /^월세/.test(m[0]);
+        out.depositWon = isFirstRent ? b.won : a.won;
+        out.rentWon = isFirstRent ? a.won : b.won;
+        out.dealHint = '월세'; out.source = m[0];
+        out.budgetText = '보증금 ' + fmtShort(out.depositWon) + ' · 월 ' + fmtShort(out.rentWon);
+        return out;
+      }
+    }
+    // 2) 월세 only (e.g. "월세 65만")
+    const mRent = t.match(/월세?\s*(?:은|는|:)?\s*([\d,.]+\s*(?:천만|천|만)?)/);
+    // collect compound amounts with context
+    const amtRe = /(\d+(?:\.\d+)?\s*(?:억|천만|천|만)(?:\s*\d+(?:\.\d+)?\s*(?:천만|천|만))?)/g;
+    const amounts = []; let am;
+    while ((am = amtRe.exec(t))) {
+      const start = am.index; const before = t.slice(Math.max(0, start - 14), start);
+      amounts.push({ text: am[1], didx: am.index, before: before });
+    }
+    let price = null; let deposit = null; let rent = null;
+    amounts.forEach((a) => {
+      const b = a.before;
+      const v = parseCompound(a.text);
+      if (!v) return;
+      if (/매매|예산|시세|가격|분양|매수/.test(b) && !/보증금|전세|월세/.test(b)) { if (!price) price = v; }
+      else if (/전세|보증금|보(?=\s|$|:)/.test(b)) { if (!deposit) deposit = v; }
+      else if (/월세?|월\s?/.test(b)) { if (!rent) rent = v; }
+    });
+    if (!deposit && !rent && !price) {
+      // fallback: biggest amount = price; if deal hint 전세/월세 then deposit
+      const isLease = /전세|월세|보증금/.test(t);
+      if (amounts.length) {
+        const v = parseCompound(amounts[0].text);
+        if (v) { if (isLease) deposit = v; else price = v; }
+      }
+    }
+    if (rent && rent.won > 0 && (deposit || true)) {
+      out.depositWon = deposit ? deposit.won : 0; out.rentWon = rent.won; out.dealHint = '월세';
+      out.budgetText = '보증금 ' + fmtShort(out.depositWon) + ' · 월 ' + fmtShort(out.rentWon);
+    } else if (mRent && !deposit && !price) {
+      const v = parseCompound(mRent[1]);
+      if (v) { out.rentWon = v.won; out.dealHint = '월세'; out.budgetText = '월 ' + fmtShort(v.won); }
+    } else if (deposit && deposit.won > 0) {
+      out.depositWon = deposit.won;
+      out.budgetText = fmtShort(deposit.won);
+    } else if (price && price.won > 0) {
+      out.priceWon = price.won;
+      out.budgetText = fmtShort(price.won);
+    }
+    return out;
+  }
+
+  function detectDeal(raw, budget) {
+    const r = String(raw || '');
+    if (/반\s?전세/.test(r)) return '반전세';
+    if ((budget && budget.rentWon > 0) || /월세|월\s*\d/.test(r)) return '월세';
+    if (/전세/.test(r) || (budget && budget.depositWon > 0 && /보증금/.test(r) && !/매매|매수/.test(r))) return '전세';
+    if (/매매|매수|분양권|입주권/.test(r)) return '매매';
+    if (/임대\s*문의|임대\s*놓|임대\s*구함|임대해|임대할/.test(r)) return '임대';
+    if (/매도|내놓|팔고/.test(r)) return '매도';
+    return null;
+  }
+
+  function detectType(raw) {
+    const r = String(raw || '');
+    let best = null; let bestScore = 0;
+    TYPE_KEYS.forEach((k) => {
+      let score = 0;
+      PROP_TYPES[k].keywords.forEach((kw) => {
+        if (r.indexOf(kw) >= 0) score += (kw.length >= 3 ? 3 : 2);
+      });
+      // distinctive boosts
+      if (k === 'land' && /(대지|토지|임야|용도지역|건폐율|용적률|필지|지목)/.test(r)) score += 3;
+      if (k === 'commercial' && /(상가|사무실|점포|권리금|매장)/.test(r)) score += 3;
+      if (k === 'studio' && /(원룸|투룸|오피스텔|빌라|자취)/.test(r)) score += 3;
+      if (k === 'jeonse' && /(전세|월세|반전세|보증금)/.test(r)) score += 2;
+      if (k === 'apt-sale' && /(아파트)/.test(r) && /(매매|매수)/.test(r)) score += 2;
+      if (score > bestScore) { bestScore = score; best = k; }
+    });
+    return bestScore > 0 ? best : null;
+  }
+
+  function detectArea(raw) {
+    const r = String(raw || '');
+    let prefix = '';
+    const cg = r.match(/([가-힣]{2,4}시)\s*([가-힣]{1,4}구)/);
+    if (cg) prefix = cg[1] + ' ' + cg[2];
+    let dong = '';
+    const re = /(?:^|[\s,(])([가-힣]{1,5}(?:동|읍|면))(?=[\s,.)]|의|에|은|는|로|에서|쪽|$)/g;
+    let m;
+    while ((m = re.exec(r))) {
+      const cand = m[1];
+      if (AREA_STOP.indexOf(cand) >= 0) continue;
+      if (/^\d/.test(cand)) continue;
+      dong = cand; break;
+    }
+    if (!dong) {
+      const lm = r.match(/([가-힣]{2,8}(?:시장|터미널|대학교|역|병원|초등학교|중학교|고등학교))(?: 근처| 앞| 주변)?/);
+      if (lm) dong = lm[1];
+    }
+    if (prefix && dong && prefix.indexOf(dong) < 0) return prefix + ' ' + dong;
+    if (dong) return dong;
+    return prefix;
+  }
+
+  function detectInterest(raw, typeKey) {
+    const r = String(raw || '');
+    const dongho = r.match(/(\d{1,3}\s?동\s?\d{1,4}\s?호)/);
+    const brand = r.match(/([가-힣A-Za-z0-9]{0,8}(?:아파트|래미안|자이|힐스테이트|푸르지오|롯데캐슬|e편한세상|더샵|아이파크|파크리오|주공))/);
+    if (brand && dongho) return brand[1] + ' ' + dongho[1].replace(/\s+/g, ' ');
+    if (dongho) return dongho[1].replace(/\s+/g, ' ');
+    if (brand) return brand[1];
+    if (typeKey === 'commercial') {
+      const fl = r.match(/(지하\s?\d?층|\d{1,2}층)[^,.!?]{0,8}(상가|사무실|점포|매장)/);
+      if (fl) return fl[0].replace(/\s+/g, ' ').trim();
+      const use = r.match(/(커피숍|카페|음식점|식당|미용실|약국|편의점|학원|사무실|프랜차이즈)/);
+      if (use) return use[1] + ' 상가';
+    }
+    if (typeKey === 'land') {
+      const land = r.match(/(대지|토지|임야|전|답|공장용지)\s*[\d,]+\s*평?/);
+      if (land) return land[0].replace(/\s+/g, ' ');
+    }
+    return '';
+  }
+
+  function detectMoveIn(raw) {
+    const r = String(raw || '');
+    const pats = [
+      /(즉시\s?입주|즉시|당장\s?입주)/,
+      /(다음\s?달\s?(?:초순|중순|말순|초|중순|말))/,
+      /(이번\s?달\s?(?:초순|중순|말순|초|중순|말))/,
+      /((?:내년\s?)?\d{1,2}월\s?(?:초순|중순|말순|초|중순|말))/,
+      /((?:내년\s?)?\d{1,2}월)/
+    ];
+    for (let i = 0; i < pats.length; i++) {
+      const m = r.match(pats[i]);
+      if (m) return m[1].replace(/\s+/g, ' ').trim();
+    }
+    return '';
+  }
+
+  function detectUrgency(raw) {
+    const r = String(raw || '');
+    if (/급해|급함|급하|즉시|당장|오늘|최대한\s?빨리|빨리\s?보|바로\s?보/.test(r)) return '긴급';
+    if (/이번\s?주|주말|내일|모레|토요일|일요일/.test(r)) return '이번 주';
+    return '여유';
+  }
+
+  function detectName(raw) {
+    const r = String(raw || '');
+    const bad = ['부동산', '공인중개사', '사무소', '매물', '문의', '연락', '감사', '안녕하세요', '연락드립니다', '입니다', '고객', '정도', '이상', '이하', '가능', '예정', '희망', '조건', '생각', '확인', '정말', '진짜', '우선', '일단', '혹시', '그래서', '하지만', '그런데', '여기', '거기']; 
+    const pats = [
+      /(?:성함|이름|문의자|고객명)\s*[:：]?\s*([가-힣]{2,4})/,
+      /([가-힣]{2,4})\s*(?:입니다|이에요|이라고\s?합니다|라고\s?합니다)/,
+      /([가-힣]{2,4})\s*님(?:이|께서|이\s)?\s*(?:문의|연락|보고|찾)/,
+      /(?:저는|제\s?이름은)\s*([가-힣]{2,4})/
+    ];
+    for (let i = 0; i < pats.length; i++) {
+      const m = r.match(pats[i]);
+      if (m) {
+        const nm = m[1].trim();
+        if (bad.indexOf(nm) >= 0) continue;
+        if (nm.length < 2) continue;
+        return nm;
+      }
+    }
+    return '';
+  }
+
+  function detectPhone(raw) {
+    const r = String(raw || '');
+    let m = r.match(/(01[016789])[-.\s]?(\d{3,4})[-.\s]?(\d{4})/);
+    if (m) return m[1] + '-****-' + m[3];
+    m = r.match(/(0\d{1,2})[-.\s](\d{3,4})[-.\s](\d{4})/);
+    if (m) return m[1] + '-****-' + m[3];
+    m = r.match(/(01[016789]\d{7,8})/);
+    if (m) { const p = m[1]; return p.slice(0, 3) + '-****-' + p.slice(-4); }
+    return '';
+  }
+
+  function detectNotes(raw) {
+    const r = String(raw || '');
+    const keys = ['신혼', '신혼부부', '반려견', '반려동물', '강아지', '고양이', '주차', '학군', '남향', '에어컨', '세탁기', '냉장고', '풀옵션', '권리금', '전입신고', '확정일자', '대출', '전세자금', '층간소음', '엘리베이터', '리모델링', '신축', '올수리', '채광', '역세권', '즉시 입주', '커피숍', '사무실', '주말'];
+    const found = [];
+    keys.forEach((k) => { if (r.indexOf(k) >= 0 && found.indexOf(k) < 0) found.push(k); });
+    return found.join(', ');
+  }
+
+  function parseInquiry(raw, fallbackType) {
+    const text = String(raw || '').trim();
+    const budget = parseBudget(text);
+    let deal = detectDeal(text, budget);
+    const typeKey = detectType(text) || fallbackType || 'apt-sale';
+    const t = PROP_TYPES[typeKey];
+    const area = detectArea(text);
+    const interest = detectInterest(text, typeKey);
+    const moveIn = detectMoveIn(text);
+    const urgency = detectUrgency(text);
+    const name = detectName(text);
+    const phone = detectPhone(text);
+    const notes = detectNotes(text);
+    if (!deal) deal = budget.rentWon > 0 ? '월세' : (budget.depositWon > 0 ? '전세' : (budget.priceWon > 0 ? '매매' : t.deal));
+    let budgetText = budget.budgetText;
+    if (!budgetText) {
+      if (budget.priceWon) budgetText = fmtShort(budget.priceWon);
+      else if (budget.depositWon) budgetText = fmtShort(budget.depositWon);
+      else budgetText = '';
+    } else if (deal === '매매' && budget.priceWon && budgetText.indexOf('매매') !== 0) {
+      // keep compact number only; UI prefixes with 거래유형
+    }
+    // temperature score (문의 온도)
+    let temp = 38;
+    if (budgetText) temp += 15;
+    if (area) temp += 15;
+    if (moveIn) temp += 8;
+    if (phone) temp += 8;
+    if (interest) temp += 6;
+    if (urgency === '긴급') temp += 8; else if (urgency === '이번 주') temp += 5;
+    if (notes) temp += 3;
+    if (temp > 99) temp = 99;
+    // missing info
+    const missing = [];
+    if (!budgetText) missing.push('예산');
+    if (!area) missing.push('희망 지역');
+    if (!moveIn) missing.push('입주 시기');
+    if (!phone) missing.push('연락처');
+    return {
+      raw: text, name: name, phone: phone, typeKey: typeKey, typeName: t.name, deal: deal,
+      budgetText: budgetText, priceWon: budget.priceWon || 0, depositWon: budget.depositWon || 0, rentWon: budget.rentWon || 0,
+      area: area, moveIn: moveIn, urgency: urgency, interest: interest, notes: notes,
+      missing: missing, temp: temp
+    };
+  }
+
+  /* ====================================================================== */
+  /*                              APP STATE                                 */
+  /* ====================================================================== */
+  const state = {
+    tab: 'desk',
+    typeKey: 'apt-sale',
+    parsed: null,
+    parsedLeadId: null,
+    leads: [],
+    currentId: '',
+    tone: 'polite',
+    draft: '',
+    draftEdited: false,
+    slots: getDefaultSlots(),
+    showLeadId: '',
+    fuRole: 'buyer',
+    fuType: 'apt-sale',
+    followEdits: {},
+    partnerChecks: {},
+    crmFilter: 'all',
+    crmSearch: '',
+    crmType: '',
+    settings: { office: '', agent: '', phone: '', reg: '', addr: '' },
+    guard: {},
+    guardDate: '',
+    ui: { big: false, guideCollapsed: false }
+  };
+
+  function persistLeads() { saveJSON(K.leads, state.leads); }
+  function getLead(id) { return state.leads.find((l) => l.id === id) || null; }
+  function currentLead() { return getLead(state.currentId); }
+  function nowISO() { return new Date().toISOString(); }
+
+  function initials(name) { const n = (name || '').trim(); return n ? n.slice(0, 1) : '임'; }
+
+  function ctxFor(lead, slots) {
+    const t = PROP_TYPES[(lead && lead.ptype) || state.typeKey] || PROP_TYPES['apt-sale'];
+    const s = state.settings;
+    const sl = slots || (lead && lead.slots) || state.slots;
+    const fb = (lead && lead.showing && lead.showing.fb) || {};
+    return {
+      name: (lead && lead.name) || '고객',
+      customer: (lead && lead.name) || '고객',
+      landlord: (lead && lead.landlord) || '소유주',
+      area: (lead && lead.area) || (t.name + ' 희망 지역'),
+      interest: (lead && lead.interest) || t.name,
+      budget: (lead && lead.budget) || '말씀하신 조건',
+      deal: (lead && lead.deal) || t.deal,
+      typeName: t.name,
+      slot1: fmtSlotLabel(sl[0]),
+      slot2: fmtSlotLabel(sl[1]),
+      office: s.office || '[중개사무소명]',
+      agent: s.agent || '[공인중개사 성명]',
+      phone: s.phone || '[연락처]',
+      reg: s.reg || '[등록번호]',
+      shWhen: fmtDateTimeKo((lead && lead.showing && lead.showing.when) || sl[0]),
+      fbInterest: fb.interest || '미정',
+      fbGood: fb.good || '미정',
+      fbConcern: fb.concern || '미정',
+      fbNext: fb.next || '미정'
+    };
+  }
+  function fillTpl(str, ctx) {
+    return String(str || '').replace(/\{(\w+)\}/g, (m, k) => (Object.prototype.hasOwnProperty.call(ctx, k) ? String(ctx[k]) : m));
+  }
+
+  /* --------------------------------------------------------- draft builder */
+  function buildDraftFor(lead, tone, slots) {
+    const t = PROP_TYPES[lead.ptype] || PROP_TYPES['apt-sale'];
+    const ctx = ctxFor(lead, slots);
+    const S = state.settings;
+    const officeLine = (S.office || '[중개사무소명]') + ' ' + (S.agent || '[공인중개사 성명]') + '입니다.';
+    const sig = (S.office || '[중개사무소명]') + '\n' + (S.agent || '[공인중개사 성명]') + ' · ' + (S.phone || '[연락처]');
+    const opener = fillTpl(t.opener, ctx);
+    const body = fillTpl(t.body, ctx);
+    const question = fillTpl(t.question, ctx);
+    const tip = fillTpl(t.tip, ctx);
+    const s1 = '① ' + ctx.slot1;
+    const s2 = '② ' + ctx.slot2;
+    let out = '';
+    if (tone === 'warm') {
+      out = '안녕하세요, ' + ctx.name + '님! ' + officeLine + '\n바쁘신 중에 문의 주셔서 감사합니다.\n\n' +
+        opener + '\n' + body + '\n\n' +
+        '직접 보시면 훨씬 이해가 빠르실 것 같아, 편하실 만한 시간을 두 가지로 잡아봤어요.\n' + s1 + '\n' + s2 + '\n\n' +
+        question + '\n\n' +
+        '둘 중 편하신 때 알려주시면 주소와 주차 안내를 바로 보내드릴게요. 편하게 답 주세요. 감사합니다!\n\n' + sig;
+    } else if (tone === 'fast') {
+      out = '안녕하세요, ' + ctx.name + '님. ' + officeLine + '\n\n' +
+        opener + '\n' + body + '\n\n' +
+        '임장 가능 시간 2개입니다.\n' + s1 + '\n' + s2 + '\n\n' +
+        question + '\n\n' +
+        '가능한 시간 한 가지를 회신 주시면 주소·주차 안내를 바로 드리겠습니다. 감사합니다.\n\n' + sig;
+    } else {
+      out = '안녕하세요, ' + ctx.name + '님. ' + officeLine + '\n\n' +
+        opener + '\n' + body + '\n\n' +
+        '임장 가능한 시간은 아래 두 가지로 제안드립니다.\n' + s1 + '\n' + s2 + '\n\n' +
+        question + '\n\n' +
+        '편하신 시간을 회신해 주시면 주소와 주차 안내를 바로 드리겠습니다.\n※ ' + tip + '\n\n' + sig;
+    }
+    return out;
+  }
+
+  /* ====================================================================== */
+  /*                                  UI                                    */
+  /* ====================================================================== */
+  function setTab(tab) {
+    state.tab = tab;
+    $$('#tabbar .tab').forEach((b) => {
+      const on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.panel').forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-panel') === tab));
+    if (tab === 'crm') renderCrm();
+    if (tab === 'show') { renderLeadSelects(); loadShowing(state.showLeadId || state.currentId); }
+    if (tab === 'draft') { renderLeadSelects(); updateGate(); }
+    if (tab === 'follow') { renderLeadSelects(); renderFollow(); renderPartners(); }
+    if (tab === 'tools') { updateCalc(); renderGuard(); renderSettings(); }
+    try {
+      const panel = document.querySelector('.panel.is-active');
+      if (panel) {
+        const headerH = window.innerWidth <= 760 ? 60 : 70;
+        const y = panel.getBoundingClientRect().top + window.scrollY - headerH - 78;
+        window.scrollTo(0, Math.max(0, y));
+      }
+    } catch (e) { /* noop */ }
+  }
+
+  function applyFont(big) {
+    state.ui.big = !!big;
+    document.documentElement.classList.toggle('large', !!big);
+    const btn = $('#btnFont');
+    if (btn) { btn.classList.toggle('is-on', !!big); btn.setAttribute('aria-pressed', big ? 'true' : 'false'); }
+    saveJSON(K.ui, state.ui);
+  }
+
+  /* ------------------------- type / sample chips ------------------------- */
+  function renderTypeChips() {
+    const box = $('#typeChips');
+    if (!box) return;
+    box.innerHTML = TYPE_KEYS.map((k) => {
+      const t = PROP_TYPES[k];
+      return '<button type="button" class="tchip ' + t.toneClass + (state.typeKey === k ? ' is-on' : '') + '" data-type="' + k + '" aria-pressed="' + (state.typeKey === k) + '"><svg aria-hidden="true"><use href="#' + t.icon + '"/></svg>' + esc(t.name) + '</button>';
+    }).join('');
+    const sel = $('#pType');
+    if (sel) {
+      sel.innerHTML = TYPE_KEYS.map((k) => '<option value="' + k + '">' + esc(PROP_TYPES[k].name) + '</option>').join('');
+      sel.value = state.typeKey;
+    }
+    const ft = $('#crmTypeFilter');
+    if (ft) {
+      const cur = ft.value;
+      ft.innerHTML = '<option value="">전체 유형</option>' + TYPE_KEYS.map((k) => '<option value="' + k + '">' + esc(PROP_TYPES[k].name) + '</option>').join('');
+      ft.value = cur;
+    }
+    const fu = $('#fuTypeChips');
+    if (fu) {
+      fu.innerHTML = TYPE_KEYS.map((k) => '<button type="button" class="tchip plain ' + PROP_TYPES[k].toneClass + (state.fuType === k ? ' is-on' : '') + '" data-futype="' + k + '" aria-pressed="' + (state.fuType === k) + '">' + esc(PROP_TYPES[k].name) + '</button>').join('');
+    }
+  }
+
+  function renderSampleChips() {
+    const box = $('#sampleChips');
+    if (!box) return;
+    box.innerHTML = TYPE_KEYS.map((k) => '<button type="button" class="tchip plain" data-sample="' + k + '">예시 · ' + esc(PROP_TYPES[k].name) + '</button>').join('');
+  }
+
+  /* ------------------------------ parser UI ------------------------------ */
+  function renderParsed() {
+    const p = state.parsed;
+    if (!p) { $('#parsedEmpty').hidden = false; $('#parsedResult').hidden = true; return; }
+    $('#parsedEmpty').hidden = true;
+    $('#parsedResult').hidden = false;
+    $('#pName').value = p.name || '';
+    $('#pPhone').value = p.phone || '';
+    $('#pType').value = p.typeKey;
+    $('#pDeal').value = p.deal || '';
+    $('#pBudget').value = p.budgetText || '';
+    $('#pArea').value = p.area || '';
+    $('#pMoveIn').value = p.moveIn || '';
+    $('#pUrgency').value = p.urgency || '여유';
+    $('#pInterest').value = p.interest || '';
+    $('#pNotes').value = p.notes || '';
+    $('#parsedChannelTag').textContent = '채널 · ' + ($('#channelSel').value || '미선택');
+    const fill = $('#tempFill'); if (fill) fill.style.width = Math.max(0, Math.min(100, p.temp)) + '%';
+    const tn = $('#tempNum'); if (tn) tn.textContent = '문의 온도 ' + p.temp + '°';
+    const tags = [];
+    tags.push('<span class="ptag coral">유형 · ' + esc(p.typeName) + '</span>');
+    if (p.deal) tags.push('<span class="ptag">거래 · ' + esc(p.deal) + '</span>');
+    if (p.budgetText) tags.push('<span class="ptag ok">예산 · ' + esc(p.budgetText) + '</span>');
+    if (p.area) tags.push('<span class="ptag">지역 · ' + esc(p.area) + '</span>');
+    if (p.moveIn) tags.push('<span class="ptag sky">입주 · ' + esc(p.moveIn) + '</span>');
+    if (p.urgency) tags.push('<span class="ptag ' + (p.urgency === '긴급' ? 'coral' : (p.urgency === '이번 주' ? 'warn' : 'ok')) + '">긴급도 · ' + esc(p.urgency) + '</span>');
+    if (p.phone) tags.push('<span class="ptag ok">연락처 자동 마스킹</span>');
+    if (p.notes) tags.push('<span class="ptag">메모 · ' + esc(p.notes) + '</span>');
+    (p.missing || []).forEach((m) => tags.push('<span class="ptag warn">확인 필요 · ' + esc(m) + '</span>'));
+    $('#parsedTags').innerHTML = tags.join('');
+    $('#parsedHint').innerHTML = (p.missing && p.missing.length)
+      ? '<b>비어 있는 항목:</b> ' + esc(p.missing.join(', ')) + ' — 직접 채우거나 초안에서 질문으로 확인하세요. 연락처는 가운데 자리를 가린 상태로만 저장됩니다.'
+      : '필요한 조건이 모두 확인되었습니다. [원탭 승인 초안 만들기]를 누르면 임장 시간 2개가 들어간 초안이 만들어집니다.';
+  }
+
+  function runParse() {
+    const raw = ($('#inquiryRaw').value || '').trim();
+    if (raw.length < 5) { toast('문의 내용을 먼저 붙여넣어 주세요.'); $('#inquiryRaw').focus(); return; }
+    const p = parseInquiry(raw, state.typeKey);
+    state.parsed = p;
+    state.parsedLeadId = null;
+    state.typeKey = p.typeKey;
+    renderTypeChips();
+    renderParsed();
+    toast('문의를 분석했습니다. 결과를 확인하고 필요하면 고쳐 주세요.');
+  }
+
+  /* ------------------------------ lead flow ------------------------------ */
+  function leadFromParsed(p) {
+    const now = nowISO();
+    return {
+      id: 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: p.name || '고객', phone: p.phone || '', channel: $('#channelSel').value || '문자(SMS)',
+      ptype: p.typeKey, deal: p.deal || PROP_TYPES[p.typeKey].deal, budget: p.budgetText || '',
+      priceWon: p.priceWon || 0, depositWon: p.depositWon || 0, rentWon: p.rentWon || 0,
+      area: p.area || '', moveIn: p.moveIn || '', urgency: p.urgency || '여유', interest: p.interest || '',
+      notes: p.notes || '', raw: p.raw || '', temp: p.temp || 0,
+      status: 'draft', tone: state.tone, draft: '', slots: (getDefaultSlots()), showing: null,
+      createdAt: now, updatedAt: now, approvedAt: '', history: [{ at: now, event: '문의 접수 · 초안 생성' }]
+    };
+  }
+
+  function readParsedFields() {
+    const p = state.parsed;
+    if (!p) return;
+    p.name = $('#pName').value.trim();
+    p.phone = $('#pPhone').value.trim();
+    p.typeKey = $('#pType').value;
+    p.typeName = PROP_TYPES[p.typeKey].name;
+    p.deal = $('#pDeal').value.trim();
+    p.budgetText = $('#pBudget').value.trim();
+    p.area = $('#pArea').value.trim();
+    p.moveIn = $('#pMoveIn').value.trim();
+    p.urgency = $('#pUrgency').value;
+    p.interest = $('#pInterest').value.trim();
+    p.notes = $('#pNotes').value.trim();
+    state.typeKey = p.typeKey;
+    renderTypeChips();
+  }
+
+  function goDraftFromParsed() {
+    if (!state.parsed) { toast('먼저 문의를 분석해 주세요.'); return; }
+    readParsedFields();
+    const p = state.parsed;
+    let lead = state.parsedLeadId ? getLead(state.parsedLeadId) : null;
+    if (!lead) {
+      lead = leadFromParsed(p);
+      state.leads.unshift(lead);
+      state.parsedLeadId = lead.id;
+    } else {
+      lead.name = p.name || '고객'; lead.phone = p.phone || ''; lead.ptype = p.typeKey; lead.deal = p.deal || PROP_TYPES[p.typeKey].deal;
+      lead.budget = p.budgetText || ''; lead.area = p.area || ''; lead.moveIn = p.moveIn || ''; lead.urgency = p.urgency || '여유';
+      lead.interest = p.interest || ''; lead.notes = p.notes || ''; lead.temp = p.temp || lead.temp;
+    }
+    state.currentId = lead.id;
+    state.tone = lead.tone || 'polite';
+    state.slots = (lead.slots && lead.slots.length === 2) ? lead.slots.slice() : getDefaultSlots();
+    lead.slots = state.slots.slice();
+    lead.status = (lead.status === 'new' || !lead.status) ? 'draft' : (lead.status === 'draft' ? 'draft' : lead.status);
+    applyDraftProgrammatic(buildDraftFor(lead, state.tone, state.slots), true);
+    lead.draft = state.draft;
+    lead.tone = state.tone;
+    lead.updatedAt = nowISO();
+    persistLeads();
+    syncCalcFromLead(lead);
+    renderLeadSelects();
+    renderTone();
+    renderSlots();
+    renderDraftMeta();
+    updateStats();
+    renderCrm();
+    setTab('draft');
+    toast('초안이 만들어졌습니다. 안전 잠금을 확인하고 승인해 주세요.');
+  }
+
+  /* -------------------------- draft tab rendering ------------------------ */
+  function renderTone() {
+    $$('#toneChips .tchip').forEach((b) => b.classList.toggle('is-on', b.getAttribute('data-tone') === state.tone));
+    const d = { polite: '정중하게 · 신뢰감 있는 기본 문체', warm: '친근하게 · 부담 없는 말투, 공감 먼저', fast: '신속전문 · 짧고 핵심만' };
+    const el = $('#toneDesc'); if (el) el.textContent = d[state.tone] || '';
+  }
+  function renderSlots() {
+    $('#slot1').value = state.slots[0] || '';
+    $('#slot2').value = state.slots[1] || '';
+  }
+  function renderDraftMeta() {
+    const t = currentLead();
+    const txt = $('#draftLeadTxt');
+    if (t) {
+      txt.innerHTML = '<b>' + esc(t.name) + '</b> · ' + esc(PROP_TYPES[t.ptype].name) + ' · ' + esc(t.deal || '') + (t.budget ? ' · ' + esc(t.budget) : '') + ' <span class="badge b-' + esc(t.status) + '">' + esc(STATUS_LABEL[t.status] || t.status) + '</span>';
+      $('#draftMeta').textContent = PROP_TYPES[t.ptype].name + ' · ' + ({ polite: '정중', warm: '친근', fast: '신속전문' }[state.tone] || '정중');
+    } else {
+      txt.textContent = '작업할 문의를 선택하세요';
+      $('#draftMeta').textContent = '—';
+    }
+  }
+
+  function syncPreview() {
+    const box = $('#draftPreview');
+    const t = currentLead();
+    if (box) box.textContent = state.draft || '문의를 분석하면 고객이 받게 될 문자 모양으로 여기에 보입니다.';
+    const c = $('#draftCount'); if (c) c.textContent = (state.draft || '').length + '자';
+    const av = $('#phoneAvatar'); if (av) av.textContent = initials(t ? t.name : '');
+    const nm = $('#phoneName'); if (nm) nm.textContent = t ? (t.name || '고객') : '고객명';
+    const ch = $('#phoneChannel'); if (ch) ch.textContent = t ? (t.channel || '문자') : '문자';
+    const pt = $('#phoneType'); if (pt) pt.textContent = t ? PROP_TYPES[t.ptype].name : '매물 유형';
+    const ps = $('#phoneSlots'); if (ps) ps.textContent = '임장 ②개 제안';
+  }
+
+  function updateGate() {
+    const text = state.draft || '';
+    const flags = scanSafety(text);
+    const hasRisk = flags.length > 0;
+    const approve = $('#gateApprove').checked;
+    const risk = $('#gateRisk').checked;
+    const ok = !!text.trim() && approve && (!hasRisk || risk);
+
+    const card = $('#safetyCard');
+    card.classList.toggle('is-clear', text.trim() && !hasRisk);
+    $('#safetyTitle').textContent = hasRisk ? '안전 잠금 · 확인이 필요한 항목 ' + flags.length + '개' : '안전 잠금 · 원탭 승인';
+    $('#safetyDesc').textContent = text.trim()
+      ? (hasRisk
+        ? '금전·계약·권리에 영향을 주는 표현이 감지되었습니다. 해당 항목을 직접 확인하고 아래 두 체크를 모두 통과해야 복사·승인할 수 있습니다.'
+        : '위험 표현이 감지되지 않았습니다. 아래 승인 체크를 직접 눌러야 복사·승인 버튼이 열립니다.')
+      : '초안을 만든 뒤 자동으로 위험 표현을 검사합니다. 발송 전 아래 승인 체크를 직접 눌러야 복사·승인 버튼이 열립니다.';
+    $('#flagList').innerHTML = flags.map((f) => '<span class="flag-item">⚠ ' + esc(f.label) + ' <small>' + esc(f.matches.join(', ')) + '</small></span>').join('');
+    $('#gateRiskWrap').hidden = !hasRisk;
+    if (!hasRisk) $('#gateRisk').checked = false;
+
+    const box = $('#gateBox');
+    box.classList.toggle('is-locked', !ok);
+    const status = $('#gateStatus');
+    if (!text.trim()) {
+      status.className = 'gate-status locked';
+      status.textContent = '🔒 초안이 비어 있습니다 — 문의를 분석하고 초안을 만든 뒤 승인할 수 있습니다.';
+    } else if (ok) {
+      status.className = 'gate-status open';
+      status.textContent = '🔓 승인 완료 — 아래 복사·승인·보수 넣기 버튼이 열렸습니다.';
+    } else if (!approve) {
+      status.className = 'gate-status locked';
+      status.textContent = '🔒 승인 체크 전 — 복사·승인·보수 넣기가 잠겨 있습니다.';
+    } else {
+      status.className = 'gate-status locked';
+      status.textContent = '🔒 표시된 금전·계약 항목 확인 체크가 필요합니다.';
+    }
+    const dis = !ok;
+    ['#btnCopyDraft', '#btnApprove', '#btnInsertCommission', '#btnInsertCalc'].forEach((s) => { const b = $(s); if (b) b.disabled = dis; });
+    const ig = $('#insertGateHint');
+    if (ig) ig.textContent = ok ? '승인 통과 — 초안에 법정 보수 참고 문구를 넣을 수 있습니다. (넣으면 문구가 바뀌므로 재승인 필요)' : '2단계 원탭 승인 체크를 통과하면 활성화됩니다. (변경 후 재승인 필요)';
+  }
+
+  function applyDraftProgrammatic(text, resetEdited) {
+    state.draft = text || '';
+    state.draftEdited = resetEdited ? false : true;
+    const ta = $('#draftText');
+    if (ta) ta.value = state.draft;
+    $('#gateApprove').checked = false;
+    $('#gateRisk').checked = false;
+    syncPreview();
+    updateGate();
+  }
+
+  function regenDraft() {
+    const lead = currentLead();
+    if (!lead) { toast('먼저 접수 데스크에서 문의를 분석해 주세요.'); return; }
+    const text = buildDraftFor(lead, state.tone, state.slots);
+    applyDraftProgrammatic(text, true);
+    lead.draft = text; lead.tone = state.tone; lead.slots = state.slots.slice(); lead.updatedAt = nowISO();
+    if (lead.status === 'new') lead.status = 'draft';
+    persistLeads();
+    renderDraftMeta(); renderCrm(); updateStats();
+    toast('초안을 다시 썼습니다. 승인 체크를 다시 확인해 주세요.');
+  }
+
+  function copyDraft() {
+    if ($('#btnCopyDraft').disabled) { toast('승인 체크를 먼저 통과해 주세요.'); return; }
+    copyText(state.draft, '초안이 복사되었습니다. 쓰시는 문자·카톡에 붙여넣어 보내세요.');
+    const lead = currentLead();
+    if (lead) {
+      lead.history = lead.history || [];
+      lead.history.push({ at: nowISO(), event: '승인 후 초안 복사' });
+      lead.updatedAt = nowISO();
+      persistLeads();
+    }
+    const log = $('#approvalLog');
+    if (log) log.textContent = '승인 기록 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 승인 후 복사 완료 (실제 발송은 직접)';
+  }
+
+  function approveDraft() {
+    if ($('#btnApprove').disabled) { toast('승인 체크를 먼저 통과해 주세요.'); return; }
+    const lead = currentLead();
+    if (!lead) return;
+    lead.draft = state.draft; lead.tone = state.tone; lead.slots = state.slots.slice();
+    lead.status = (lead.status === 'new' || lead.status === 'draft') ? 'approved' : lead.status;
+    lead.approvedAt = nowISO(); lead.updatedAt = nowISO();
+    lead.history = lead.history || [];
+    lead.history.push({ at: nowISO(), event: '원탭 승인 완료 (초안 확인)' });
+    persistLeads();
+    const log = $('#approvalLog');
+    if (log) log.textContent = '승인 기록 · ' + new Date().toLocaleString('ko-KR') + ' · 승인완료 → 다음 단계는 임장 브리핑/.ics 저장입니다.';
+    renderDraftMeta(); renderLeadSelects(); renderCrm(); updateStats();
+    toast('승인 완료! 파이프라인에서 [승인완료]로 이동했습니다. 임장 일정을 .ics로 저장하면 [임장예정]이 됩니다.');
+  }
+
+  /* ------------------------------ commission UI -------------------------- */
+  function readCalcInputs() {
+    const kind = $('#calcKind').value;
+    const k = CALC_KINDS[kind];
+    const out = { kind: kind };
+    if (k.lease) {
+      out.deposit = (Number($('#calcDeposit').value) || 0) * 10000;
+      out.rent = (Number($('#calcRent').value) || 0) * 10000;
+    } else {
+      out.price = (Number($('#calcPrice').value) || 0) * 10000;
+    }
+    return out;
+  }
+  function toggleCalcFields() {
+    const k = CALC_KINDS[$('#calcKind').value];
+    $('#calcPriceWrap').hidden = k.lease;
+    $('#calcDepWrap').hidden = !k.lease;
+    $('#calcRentWrap').hidden = !k.lease;
+  }
+  function updateCalc() {
+    if (!$('#calcKind')) return;
+    toggleCalcFields();
+    const inp = readCalcInputs();
+    const c = computeCommission(inp.kind, inp);
+    $('#calcKindLabel').textContent = c.kindLabel;
+    $('#calcCap').textContent = fmtKoreanWon(c.capWon);
+    $('#calcRate').textContent = '상한요율 ' + c.ratePct;
+    $('#calcDeal').textContent = fmtKoreanWon(c.dealWon);
+    $('#calcRate2').textContent = c.rateText + ' (' + c.ratePct + ')';
+    $('#calcLimit').textContent = c.limit ? fmtKoreanWon(c.limit) + ' 한도' : '해당 없음';
+    $('#calcVat').textContent = fmtKoreanWon(c.vatWon);
+    $('#calcDisclaimer').textContent = '법정 상한 참고 계산 · 최종 보수는 한도 내 협의 · 부가세 별도 안내';
+    let basis = '근거: 공인중개사법 시행규칙 별표1·별표2(2021.10.19 시행) · 부가세는 별도(중개보수의 10%)입니다.';
+    if (!c.table) basis = (inp.kind === 'other' ? '주택 외(상가·토지·빌딩 등)는 거래금액의 1천분의 9 이내에서 중개의뢰인과 개업공인중개사가 협의하여 결정합니다. ' : '주거용 오피스텔(전용 85㎡ 이하·전용입식 부엌·전용수세식 화장실 및 목욕시설) 요율 적용. ') + basis;
+    if (c.note) basis = c.note + ' · ' + basis;
+    $('#calcBasis').textContent = basis;
+    return c;
+  }
+  function syncCalcFromLead(lead) {
+    if (!lead) return;
+    const kindMap = {
+      'apt-sale': lead.deal === '매매' ? 'house-sale' : 'house-lease',
+      'jeonse': lead.deal === '매매' ? 'house-sale' : 'house-lease',
+      'studio': lead.deal === '매매' ? 'house-sale' : 'house-lease',
+      'commercial': 'other',
+      'land': 'other'
+    };
+    const kind = kindMap[lead.ptype] || 'house-sale';
+    $('#calcKind').value = kind;
+    const k = CALC_KINDS[kind];
+    if (k.lease) {
+      $('#calcDeposit').value = Math.round((lead.depositWon || 0) / 10000);
+      $('#calcRent').value = Math.round((lead.rentWon || 0) / 10000);
+    } else {
+      let price = lead.priceWon || 0;
+      if ((lead.ptype === 'commercial' || lead.ptype === 'land') && lead.deal !== '매매') {
+        const dep = lead.depositWon || 0; const rent = lead.rentWon || 0;
+        if (dep || rent) price = dep + rent * ((dep + rent * 100) < 5e7 ? 70 : 100);
+      }
+      if (!price) price = (lead.priceWon || lead.depositWon || 0);
+      $('#calcPrice').value = Math.round(price / 10000);
+    }
+    updateCalc();
+  }
+
+  function insertCalcText() {
+    const g = updateGate();
+    const ok = !$('#btnCopyDraft').disabled; // gate state derived from buttons
+    if (!ok) { toast('먼저 원탭 승인 체크를 통과해 주세요.'); return; }
+    if (!state.draft.trim()) { toast('초안이 비어 있습니다.'); return; }
+    const c = updateCalc();
+    const line = '※ 참고: 이 거래의 법정 중개보수 상한은 ' + fmtKoreanWon(c.capWon) + '입니다(거래금액 ' + fmtKoreanWon(c.dealWon) + ', 상한요율 ' + c.ratePct + '). 최종 보수는 한도 내 협의이며 부가세는 별도입니다.';
+    let next = state.draft.replace(/\n*※ 참고: 이 거래의 법정 중개보수 상한은[^\n]*/g, '').replace(/\s+$/, '');
+    next = next + '\n\n' + line;
+    applyDraftProgrammatic(next, false);
+    const lead = currentLead();
+    if (lead) { lead.draft = state.draft; lead.updatedAt = nowISO(); persistLeads(); }
+    setTab('draft');
+    toast('보수 참고 문구를 초안에 넣었습니다. 문구가 바뀌었으니 승인 체크를 다시 통과해 주세요.');
+  }
+
+  /* ====================================================================== */
+  /*                          SHOWING BRIEFING                              */
+  /* ====================================================================== */
+  const BASE_CHECKS = [
+    { id: 'light', label: '채광 · 일조', desc: '주실 방향, 앞 건물 가림, 시간대별 밝기' },
+    { id: 'leak', label: '누수 · 결로', desc: '천장·베란다·창틀 물자국, 곰팡이 흔적' },
+    { id: 'parking', label: '주차', desc: '입주민·방문 차량 동선, 1세대당 주차 대수' },
+    { id: 'hoa', label: '관리비', desc: '최근 3개월 평균, 포함·별도 부과 항목' },
+    { id: 'noise', label: '주변 소음', desc: '도로·층간·상가·학교 소음' },
+    { id: 'registry', label: '권리관계 — 등기부등본', desc: '갑구·을구: 소유자·근저당·가압류·신탁' },
+    { id: 'building', label: '건축물대장', desc: '전용면적·용도·위반건축물 표시 확인' },
+    { id: 'illegal', label: '불법증축 · 무허가 시설', desc: '베란다 확장, 옥탑·창고 무허가 증축 여부' }
+  ];
+  const CHECK_SCOPE = {
+    'apt-sale': ['apt-royal', 'apt-hoa', 'apt-redev', 'apt-park', 'lease-right'],
+    'jeonse': ['lease-right', 'lease-owner-tax', 'lease-option', 'apt-hoa'],
+    'studio': ['studio-opt', 'studio-sec', 'studio-fee'],
+    'commercial': ['comm-premium', 'comm-front', 'comm-facility'],
+    'land': ['land-zone', 'land-road', 'land-reg']
+  };
+  function checklistFor(typeKey) {
+    const extra = [];
+    (PROP_TYPES[typeKey] ? PROP_TYPES[typeKey].checklistExtra : []).forEach((x) => extra.push(x));
+    const base = BASE_CHECKS.slice();
+    // place type-specific land/commercial checks after base
+    return base.concat(extra).map((c) => {
+      let tag = '';
+      if (/^apt-|^lease-|^studio-|^comm-|^land-/.test(c.id)) tag = PROP_TYPES[typeKey] ? PROP_TYPES[typeKey].name : '';
+      return Object.assign({}, c, { tag: tag });
+    });
+  }
+
+  function defaultShowFor(lead) {
+    const t = PROP_TYPES[lead.ptype] || PROP_TYPES['apt-sale'];
+    const addr = [lead.area, lead.interest].filter(Boolean).join(' ') || t.name;
+    return {
+      addr: addr, when: (lead.slots && lead.slots[0]) || '', meet: '', park: '', entry: '', prep: '',
+      checks: {}, fb: { interest: '보통', good: '', concern: '', next: '', date: '' }
+    };
+  }
+
+  function ensureShowing(lead) {
+    if (!lead) return null;
+    if (!lead.showing) lead.showing = defaultShowFor(lead);
+    if (!lead.showing.checks) lead.showing.checks = {};
+    if (!lead.showing.fb) lead.showing.fb = { interest: '보통', good: '', concern: '', next: '', date: '' };
+    return lead.showing;
+  }
+
+  function loadShowing(id) {
+    const lead = getLead(id || state.showLeadId || state.currentId) || state.leads[0] || null;
+    state.showLeadId = lead ? lead.id : '';
+    state.currentId = state.currentId || (lead ? lead.id : '');
+    const sel = $('#showLeadSel');
+    if (sel) sel.value = state.showLeadId;
+    const txt = $('#showLeadTxt');
+    if (!lead) {
+      txt.textContent = '임장할 문의가 없습니다 — 먼저 접수 데스크에서 문의를 분석해 주세요.';
+      $('#showChecklist').innerHTML = '';
+      return;
+    }
+    const sh = ensureShowing(lead);
+    txt.innerHTML = '<b>' + esc(lead.name) + '</b> · ' + esc(PROP_TYPES[lead.ptype].name) + ' · ' + esc(lead.deal || '') + ' <span class="badge b-' + esc(lead.status) + '">' + esc(STATUS_LABEL[lead.status] || lead.status) + '</span>';
+    $('#shAddr').value = sh.addr || '';
+    $('#shWhen').value = sh.when || '';
+    $('#shMeet').value = sh.meet || '';
+    $('#shPark').value = sh.park || '';
+    $('#shEntry').value = sh.entry || '';
+    $('#shPrep').value = sh.prep || '';
+    const fb = sh.fb;
+    $$('#fbInterest .tchip').forEach((b) => b.classList.toggle('is-on', b.getAttribute('data-fb') === fb.interest));
+    $('#fbGood').value = fb.good || '';
+    $('#fbConcern').value = fb.concern || '';
+    $('#fbNext').value = fb.next || '';
+    $('#fbDate').value = fb.date || '';
+    renderChecklist(lead);
+    $('#showSaved').hidden = true;
+  }
+
+  function renderChecklist(lead) {
+    const list = checklistFor(lead.ptype);
+    const checks = ensureShowing(lead).checks || {};
+    const box = $('#showChecklist');
+    box.innerHTML = list.map((c) => {
+      const st = checks[c.id] || { done: false, status: '미확인', memo: '' };
+      const cls = st.status === '양호' ? 'is-ok' : (st.status === '확인필요' ? 'is-warn' : (st.status === '문제있음' ? 'is-bad' : ''));
+      return '<div class="chk-row ' + cls + '" data-chk="' + c.id + '">' +
+        '<input type="checkbox" class="chk-done" ' + (st.done ? 'checked' : '') + ' aria-label="' + esc(c.label) + ' 확인">' +
+        '<div class="chk-main"><b>' + esc(c.label) + (c.tag ? '<span class="chk-tag">' + esc(c.tag) + '</span>' : '') + '</b><span>' + esc(c.desc) + '</span></div>' +
+        '<select class="chk-status" aria-label="' + esc(c.label) + ' 상태">' +
+        ['미확인', '양호', '확인필요', '문제있음'].map((o) => '<option value="' + o + '"' + (st.status === o ? ' selected' : '') + '>' + o + '</option>').join('') +
+        '</select>' +
+        '<input type="text" class="chk-memo" placeholder="메모 (예: 천장 물자국, 관리비 18만)" value="' + esc(st.memo || '') + '" aria-label="' + esc(c.label) + ' 메모">' +
+        '</div>';
+    }).join('');
+    updateShowProgress(lead);
+  }
+
+  function updateShowProgress(lead) {
+    if (!lead) return;
+    const list = checklistFor(lead.ptype);
+    const checks = (lead.showing && lead.showing.checks) || {};
+    let n = 0;
+    list.forEach((c) => { const st = checks[c.id]; if (st && (st.done || (st.status && st.status !== '미확인') || (st.memo || '').trim())) n++; });
+    const el = $('#showProgress'); if (el) el.textContent = n + ' / ' + list.length + ' 확인';
+  }
+
+  let showSaveTimer = null;
+  function saveShowing(silent) {
+    const lead = getLead(state.showLeadId);
+    if (!lead) { if (!silent) toast('저장할 문의가 없습니다.'); return; }
+    const sh = ensureShowing(lead);
+    sh.addr = $('#shAddr').value.trim();
+    sh.when = $('#shWhen').value;
+    sh.meet = $('#shMeet').value.trim();
+    sh.park = $('#shPark').value.trim();
+    sh.entry = $('#shEntry').value.trim();
+    sh.prep = $('#shPrep').value.trim();
+    sh.fb = sh.fb || {};
+    const active = $('#fbInterest .tchip.is-on');
+    sh.fb.interest = active ? active.getAttribute('data-fb') : '보통';
+    sh.fb.good = $('#fbGood').value.trim();
+    sh.fb.concern = $('#fbConcern').value.trim();
+    sh.fb.next = $('#fbNext').value.trim();
+    sh.fb.date = $('#fbDate').value;
+    lead.updatedAt = nowISO();
+    persistLeads();
+    const ind = $('#showSaved'); if (ind) { ind.hidden = false; ind.className = 'saved-ind'; ind.textContent = '저장됨 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }); }
+    updateShowProgress(lead);
+    if (!silent) { toast('브리핑과 체크리스트를 저장했습니다.'); renderCrm(); }
+  }
+  function scheduleShowingSave() {
+    clearTimeout(showSaveTimer);
+    showSaveTimer = setTimeout(() => saveShowing(true), 350);
+  }
+
+  function briefTextFor(lead) {
+    const t = PROP_TYPES[lead.ptype];
+    const sh = ensureShowing(lead);
+    const list = checklistFor(lead.ptype);
+    const counts = { 양호: 0, 확인필요: 0, 문제있음: 0 };
+    const issues = [];
+    list.forEach((c) => {
+      const st = sh.checks[c.id];
+      if (st && st.status && st.status !== '미확인') counts[st.status] = (counts[st.status] || 0) + 1;
+      if (st && ((st.status === '확인필요' || st.status === '문제있음') || (st.memo || '').trim())) {
+        issues.push(' - ' + c.label + (st.status && st.status !== '미확인' ? ' [' + st.status + ']' : '') + ((st.memo || '').trim() ? ' : ' + st.memo.trim() : ''));
+      }
+    });
+    const lines = [];
+    lines.push('[임장 브리핑] ' + (lead.name || '고객') + ' 고객 · ' + t.name + ' · ' + (lead.deal || t.deal));
+    lines.push('■ 임장 일시: ' + fmtDateTimeKo(sh.when));
+    lines.push('■ 매물: ' + (sh.addr || '미정'));
+    lines.push('■ 만날 곳: ' + (sh.meet || '미정'));
+    lines.push('■ 주차: ' + (sh.park || '미정'));
+    lines.push('■ 출입: ' + (sh.entry || '미정 (비밀번호는 메시지·앱에 저장하지 않음)'));
+    lines.push('■ 준비물: ' + (sh.prep || '명함, 줄자, 손전등, 등기부등본 출력'));
+    lines.push('■ 현장 체크: ' + list.filter((c) => sh.checks[c.id] && (sh.checks[c.id].done || (sh.checks[c.id].status && sh.checks[c.id].status !== '미확인'))).length + '/' + list.length + ' 확인 (양호 ' + (counts['양호'] || 0) + ' · 확인필요 ' + (counts['확인필요'] || 0) + ' · 문제있음 ' + (counts['문제있음'] || 0) + ')');
+    if (issues.length) lines.push(issues.join('\n'));
+    const fb = sh.fb || {};
+    lines.push('■ 고객 피드백: 관심도 ' + (fb.interest || '미정') + ' / 좋음: ' + (fb.good || '-') + ' / 고민: ' + (fb.concern || '-') + ' / 다음: ' + (fb.next || '-') + (fb.date ? ' (' + fb.date + ')' : ''));
+    return lines.join('\n');
+  }
+
+  function downloadICS() {
+    const lead = getLead(state.showLeadId);
+    if (!lead) { toast('먼저 임장할 문의를 선택해 주세요.'); return; }
+    saveShowing(true);
+    const sh = ensureShowing(lead);
+    const when = sh.when || (lead.slots && lead.slots[0]) || getDefaultSlots()[0];
+    const d = parseSlot(when);
+    if (!d) { toast('임장 일시를 먼저 입력해 주세요.'); return; }
+    const t = PROP_TYPES[lead.ptype];
+    const ics = buildICS({
+      start: d, minutes: 60,
+      uid: 'imjangdesk-' + lead.id + '-' + when.replace(/[^0-9]/g, '') + '@local',
+      summary: '[임장] ' + (lead.name || '고객') + ' 고객 · ' + (sh.addr || t.name),
+      location: sh.addr || '',
+      description: briefTextFor(lead)
+    });
+    const fname = 'imjangdesk-' + (lead.name || 'lead').replace(/[^\w가-힣-]/g, '') + '-' + when.slice(0, 10) + '.ics';
+    download(fname, ics, 'text/calendar;charset=utf-8');
+    if (lead.status === 'new' || lead.status === 'draft' || lead.status === 'approved') {
+      lead.status = 'showing';
+      lead.updatedAt = nowISO();
+      lead.history = lead.history || [];
+      lead.history.push({ at: nowISO(), event: '임장 일정 확정 · .ics 저장' });
+    } else {
+      lead.updatedAt = nowISO();
+    }
+    persistLeads();
+    renderCrm(); updateStats(); renderLeadSelects(); renderDraftMeta();
+    toast('.ics 캘린더 파일을 저장했습니다. 파이프라인에서 [임장예정]으로 이동했습니다.');
+  }
+
+  function buildShowingSheetHTML(lead) {
+    const t = PROP_TYPES[lead.ptype];
+    const sh = ensureShowing(lead);
+    const list = checklistFor(lead.ptype);
+    const rows = [];
+    rows.push('<h1>임장 브리핑 카드</h1><p class="ps-sub">' + esc((state.settings.office || '임장데스크')) + ' · ' + esc(t.name) + ' · ' + esc(lead.deal || '') + ' · ' + esc(lead.name || '고객') + ' 고객</p>');
+    rows.push('<h2>1. 임장 정보</h2><table>');
+    [['임장 일시', fmtDateTimeKo(sh.when)], ['매물명 · 주소', sh.addr || '미정'], ['만날 장소', sh.meet || '미정'], ['주차 메모', sh.park || '미정'], ['출입 메모', (sh.entry || '미정') + ' (비밀번호는 저장하지 않음)'], ['준비물', sh.prep || '명함, 줄자, 손전등, 등기부등본 출력']].forEach((r) => {
+      rows.push('<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>');
+    });
+    rows.push('</table>');
+    rows.push('<h2>2. 현장 체크리스트</h2><table><tr><th style="width:44%">점검 항목</th><th style="width:16%">상태</th><th>메모</th></tr>');
+    list.forEach((c) => {
+      const st = sh.checks[c.id] || {};
+      rows.push('<tr><td><span class="ps-chk"></span>' + esc(c.label) + '</td><td>' + esc(st.status && st.status !== '미확인' ? st.status : '') + '</td><td>' + esc(st.memo || '') + '</td></tr>');
+    });
+    rows.push('</table>');
+    const fb = sh.fb || {};
+    rows.push('<h2>3. 고객 피드백</h2><table>');
+    [['관심도', fb.interest || ''], ['좋았던 점', fb.good || ''], ['고민·보완할 점', fb.concern || ''], ['다음 액션', fb.next || ''], ['다음 연락일', fb.date || '']].forEach((r) => {
+      rows.push('<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1] || ' ') + '</td></tr>');
+    });
+    rows.push('</table>');
+    rows.push('<p class="ps-foot">법정 중개보수 참고 · 최종 보수는 한도 내 협의 · 부가세 별도 안내 | 공인중개사법 제18조의2 표시·광고 기준 및 제25조 확인·설명 의무에 따라 확인된 사실만 안내합니다. 비밀번호·주민등록번호·계좌번호는 기록하지 않습니다. · 임장데스크 v1.0</p>');
+    return rows.join('');
+  }
+
+  function printSheet(html) {
+    $('#printSheet').innerHTML = html;
+    try { window.print(); } catch (e) { /* noop */ }
+  }
+
+  /* ====================================================================== */
+  /*                         FOLLOW-UP & PARTNER                            */
+  /* ====================================================================== */
+  function fuKey(role, typeKey, idx) { return typeKey + '|' + role + '|' + idx; }
+
+  function followLead() {
+    const sel = $('#followLeadSel');
+    const id = sel ? sel.value : '';
+    return getLead(id) || currentLead() || (state.parsed ? {
+      name: state.parsed.name, area: state.parsed.area, interest: state.parsed.interest, budget: state.parsed.budgetText,
+      deal: state.parsed.deal, ptype: state.parsed.typeKey, slots: state.slots
+    } : null);
+  }
+
+  function renderFollow() {
+    const box = $('#fuList');
+    if (!box) return;
+    const role = state.fuRole;
+    const tk = state.fuType;
+    const t = PROP_TYPES[tk];
+    const lead = followLead();
+    const ctx = ctxFor(lead ? Object.assign({ ptype: tk }, lead) : { ptype: tk }, state.slots);
+    box.innerHTML = [0, 1, 2, 3].map((i) => {
+      const day = ['D+1', 'D+3', 'D+7', 'D+14'][i];
+      const key = fuKey(role, tk, i);
+      const base = FU[tk][role][i];
+      const edited = state.followEdits[key];
+      const txt = fillTpl(edited != null ? edited : base, ctx);
+      return '<div class="fu-card d' + (i + 1) + '">' +
+        '<div class="fu-head"><span class="fu-day">' + day + '</span><b>' + esc(FU_TITLES[role][i]) + '</b>' +
+        '<button type="button" class="btn btn-xs" data-fu-copy="' + key + '">복사</button></div>' +
+        '<textarea data-fu-key="' + key + '" aria-label="' + esc(day + ' 팔로업 문구') + '">' + esc(txt) + '</textarea>' +
+        '<p class="hint">' + esc(day) + ' · ' + esc(t.name) + ' · ' + (role === 'buyer' ? '매수인·임차인' : '임대인·매도인') + (edited != null ? ' (수정됨)' : '') + '</p>' +
+        '</div>';
+    }).join('');
+    const ft = $('#followLeadTxt');
+    if (ft) ft.innerHTML = lead ? '<b>' + esc(lead.name || '고객') + '</b> 기준으로 {이름}·{지역}·{시간} 자리표시가 채워졌습니다' : '불러올 문의를 선택하세요 (선택) — 자리표시는 그대로 표시됩니다';
+  }
+
+  function renderPartners() {
+    const box = $('#partnerList');
+    if (!box) return;
+    const lead = followLead();
+    const ctx = ctxFor(lead, state.slots);
+    box.innerHTML = PARTNER_TEMPLATES.map((p) => {
+      const key = 'partner|' + p.id;
+      const edited = state.followEdits[key];
+      const txt = fillTpl(edited != null ? edited : p.text, ctx);
+      const checked = !!state.partnerChecks[p.id];
+      return '<div class="partner-card" data-partner="' + p.id + '">' +
+        '<div class="partner-head"><svg class="pico" aria-hidden="true"><use href="#' + p.icon + '"/></svg><b>' + esc(p.title) + '</b><span class="badge ' + (p.needCheck ? 'b-draft' : 'b-approved') + '">' + esc(p.badge) + '</span></div>' +
+        '<textarea data-partner-key="' + key + '" aria-label="' + esc(p.title) + ' 문구">' + esc(txt) + '</textarea>' +
+        '<div class="partner-actions"><label><input type="checkbox" data-partner-check="' + p.id + '" ' + (checked ? 'checked' : '') + '> 내용 확인함</label>' +
+        '<button type="button" class="btn btn-sm" data-partner-copy="' + p.id + '" ' + (checked ? '' : 'disabled') + '>복사</button>' +
+        '<span class="hint" style="margin:0">법정 상한 내 협의·확정 사실만 기재</span></div></div>';
+    }).join('');
+  }
+
+  /* ====================================================================== */
+  /*                               CRM                                      */
+  /* ====================================================================== */
+  function renderLeadSelects() {
+    const opts = state.leads.map((l) => '<option value="' + l.id + '">' + esc((l.name || '고객') + ' · ' + PROP_TYPES[l.ptype].name + ' · ' + (l.deal || '') + (l.budget ? ' · ' + l.budget : '')) + '</option>').join('');
+    const mk = (sel, id, emptyLabel) => {
+      const el = $(sel); if (!el) return;
+      el.innerHTML = '<option value="">' + emptyLabel + '</option>' + opts;
+      el.value = id || '';
+    };
+    mk('#draftLeadSel', state.currentId, '— 문의 선택 —');
+    mk('#showLeadSel', state.showLeadId || state.currentId, '— 문의 선택 —');
+    mk('#followLeadSel', $('#followLeadSel') ? $('#followLeadSel').value : '', '— 문의 선택 —');
+    $('#draftLeadTxt') && renderDraftMeta();
+  }
+
+  function renderCrmFilters() {
+    const box = $('#crmFilter');
+    if (!box) return;
+    const items = [{ key: 'all', label: '전체' }].concat(STATUSES);
+    box.innerHTML = items.map((s) => '<button type="button" class="fchip' + (state.crmFilter === s.key ? ' is-on' : '') + '" data-cfilter="' + s.key + '">' + esc(s.label) + '</button>').join('');
+  }
+
+  function crmFiltered() {
+    const q = (state.crmSearch || '').trim().toLowerCase();
+    return state.leads.filter((l) => {
+      if (state.crmFilter !== 'all' && l.status !== state.crmFilter) return false;
+      if (state.crmType && l.ptype !== state.crmType) return false;
+      if (q) {
+        const hay = [l.name, l.area, l.interest, l.budget, l.deal, PROP_TYPES[l.ptype].name, l.notes].join(' ').toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  }
+
+  function renderCrm() {
+    const board = $('#crmBoard');
+    if (!board) return;
+    renderCrmFilters();
+    const list = crmFiltered();
+    const empty = $('#crmEmpty');
+    if (empty) empty.hidden = state.leads.length > 0;
+    board.style.display = state.leads.length ? '' : 'none';
+    const total = state.leads.length;
+    const sum = $('#crmSummary');
+    if (sum) sum.innerHTML = '전체 <b>' + total + '건</b> · 화면 <b>' + list.length + '건</b> · 임장예정 <b>' + state.leads.filter((l) => l.status === 'showing').length + '건</b> · 계약검토 <b>' + state.leads.filter((l) => l.status === 'contract').length + '건</b>';
+    board.innerHTML = STATUSES.map((st) => {
+      const col = list.filter((l) => l.status === st.key);
+      const cards = col.map((l) => {
+        const t = PROP_TYPES[l.ptype];
+        return '<div class="lead-card' + (l.id === state.currentId ? ' is-current' : '') + '" data-lead="' + l.id + '">' +
+          '<div class="lead-card-top"><b>' + esc(l.name || '고객') + '</b><span class="badge b-type">' + esc(t.name) + '</span></div>' +
+          '<div class="lead-card-meta"><span>' + esc(l.deal || '') + (l.budget ? ' · ' + esc(l.budget) : '') + '</span><span>' + esc(l.area || '지역 미정') + (l.moveIn ? ' · ' + esc(l.moveIn) : '') + ' · ' + esc(l.urgency || '여유') + (l.temp ? ' · ' + l.temp + '°' : '') + '</span></div>' +
+          '<select data-lead-status="' + l.id + '" aria-label="상태 변경">' + STATUSES.map((o) => '<option value="' + o.key + '"' + (l.status === o.key ? ' selected' : '') + '>' + o.label + '</option>').join('') + '</select>' +
+          '<div class="lead-card-acts"><button type="button" class="btn btn-xs" data-lead-act="draft" data-id="' + l.id + '">초안</button><button type="button" class="btn btn-xs" data-lead-act="show" data-id="' + l.id + '">임장</button><button type="button" class="btn btn-xs" data-lead-act="del" data-id="' + l.id + '">삭제</button></div>' +
+          '</div>';
+      }).join('');
+      return '<div class="bcol" data-col="' + st.key + '"><div class="bcol-h"><span class="dot" style="background:' + st.color + '"></span>' + esc(st.label) + '<span class="cnt" data-count="' + st.key + '">' + col.length + '</span></div><div class="bcol-body">' + (cards || '<span class="hint" style="padding:6px 4px;margin:0">없음</span>') + '</div></div>';
+    }).join('');
+    $$('#crmBoard [data-count]').forEach((el) => { /* counts already rendered */ });
+  }
+
+  function setLeadStatus(id, status) {
+    const lead = getLead(id); if (!lead) return;
+    lead.status = status; lead.updatedAt = nowISO();
+    lead.history = lead.history || [];
+    lead.history.push({ at: nowISO(), event: '상태 변경 → ' + (STATUS_LABEL[status] || status) });
+    persistLeads();
+    renderCrm(); updateStats(); renderLeadSelects(); renderDraftMeta();
+    toast('상태를 [' + (STATUS_LABEL[status] || status) + ']로 바꿨습니다.');
+  }
+
+  function deleteLead(id) {
+    const lead = getLead(id); if (!lead) return;
+    if (!window.confirm('[' + (lead.name || '고객') + '] 문의를 삭제할까요? 이 브라우저에서만 삭제됩니다.')) return;
+    state.leads = state.leads.filter((l) => l.id !== id);
+    if (state.currentId === id) state.currentId = '';
+    if (state.showLeadId === id) state.showLeadId = '';
+    if (state.parsedLeadId === id) state.parsedLeadId = null;
+    persistLeads(); renderCrm(); updateStats(); renderLeadSelects(); renderDraftMeta();
+    toast('삭제했습니다.');
+  }
+
+  function leadsToCSV() {
+    const head = ['고객명', '연락처(마스킹)', '채널', '매물유형', '거래유형', '예산', '희망지역', '입주시기', '긴급도', '문의온도', '상태', '관심매물', '메모', '최근수정'];
+    const escCsv = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const rows = [head.map(escCsv).join(',')];
+    state.leads.forEach((l) => {
+      rows.push([l.name, l.phone, l.channel, PROP_TYPES[l.ptype].name, l.deal, l.budget, l.area, l.moveIn, l.urgency, l.temp, STATUS_LABEL[l.status] || l.status, l.interest, l.notes, (l.updatedAt || '').slice(0, 16).replace('T', ' ')].map(escCsv).join(','));
+    });
+    return '\uFEFF' + rows.join('\r\n') + '\r\n';
+  }
+  function leadsToTXT() {
+    const lines = ['임장데스크 고객 파이프라인 내보내기 · ' + new Date().toLocaleString('ko-KR'), '='.repeat(48)];
+    state.leads.forEach((l, i) => {
+      lines.push((i + 1) + '. ' + (l.name || '고객') + ' [' + (STATUS_LABEL[l.status] || l.status) + ']');
+      lines.push('   유형: ' + PROP_TYPES[l.ptype].name + ' / ' + (l.deal || '') + ' / ' + (l.budget || '예산 미정'));
+      lines.push('   지역: ' + (l.area || '미정') + ' / 입주: ' + (l.moveIn || '미정') + ' / 긴급도: ' + (l.urgency || '여유') + ' / 온도: ' + (l.temp || 0) + '°');
+      lines.push('   연락처: ' + (l.phone || '미수집') + ' / 채널: ' + (l.channel || '') + ' / 관심: ' + (l.interest || '미정'));
+      if (l.notes) lines.push('   메모: ' + l.notes);
+      lines.push('');
+    });
+    return '\uFEFF' + lines.join('\r\n');
+  }
+  function leadsToHTML() {
+    const rows = state.leads.map((l) => '<tr><td>' + esc(l.name) + '</td><td>' + esc(PROP_TYPES[l.ptype].name) + '</td><td>' + esc(l.deal) + '</td><td>' + esc(l.budget) + '</td><td>' + esc(l.area) + '</td><td>' + esc(l.moveIn) + '</td><td>' + esc(l.urgency) + '</td><td>' + esc(STATUS_LABEL[l.status] || l.status) + '</td><td>' + esc((l.updatedAt || '').slice(0, 10)) + '</td></tr>').join('');
+    return '\uFEFF<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>임장데스크 고객 파이프라인</title><style>body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:24px;color:#14142B}h1{font-size:20px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left}th{background:#f3f1ff}</style></head><body><h1>임장데스크 고객 파이프라인</h1><p>내보낸 시각: ' + esc(new Date().toLocaleString('ko-KR')) + ' · 총 ' + state.leads.length + '건</p><table><thead><tr><th>고객명</th><th>매물유형</th><th>거래</th><th>예산</th><th>지역</th><th>입주</th><th>긴급도</th><th>상태</th><th>최근수정</th></tr></thead><tbody>' + rows + '</tbody></table><p style="font-size:11px;color:#666">모든 내용은 이 브라우저(localStorage)에서 내보낸 참고 자료입니다. 개인정보는 최소 수집·파기 원칙에 따라 관리하세요.</p></body></html>';
+  }
+  function buildCrmSheetHTML() {
+    const rows = state.leads.map((l, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(l.name) + '</td><td>' + esc(PROP_TYPES[l.ptype].name) + '</td><td>' + esc(l.deal) + '</td><td>' + esc(l.budget) + '</td><td>' + esc(l.area) + '</td><td>' + esc(l.moveIn) + '</td><td>' + esc(STATUS_LABEL[l.status] || l.status) + '</td><td>' + esc(l.phone || '') + '</td></tr>').join('');
+    return '<h1>고객 파이프라인</h1><p class="ps-sub">' + esc(state.settings.office || '임장데스크') + ' · ' + new Date().toLocaleDateString('ko-KR') + ' · 총 ' + state.leads.length + '건</p><table><tr><th>#</th><th>고객명</th><th>매물유형</th><th>거래</th><th>예산</th><th>지역</th><th>입주</th><th>상태</th><th>연락처</th></tr>' + rows + '</table><p class="ps-foot">개인정보 최소 수집·파기 원칙에 따라 보유 기간이 지난 연락처는 파기하세요. · 임장데스크 v1.0</p>';
+  }
+
+  /* ====================================================================== */
+  /*                         GUARDRAILS / SETTINGS                          */
+  /* ====================================================================== */
+  function renderGuard() {
+    const box = $('#guardList');
+    if (!box) return;
+    box.innerHTML = GUARD_ITEMS.map((g) =>
+      '<label class="guard-item" for="' + g.id + '"><input type="checkbox" id="' + g.id + '" data-guard="' + g.id + '" ' + (state.guard[g.id] ? 'checked' : '') + '>' +
+      '<span><b>' + esc(g.title) + '<em>' + esc(g.ref) + '</em></b><span>' + esc(g.desc) + '</span></span></label>'
+    ).join('');
+    const done = GUARD_ITEMS.filter((g) => state.guard[g.id]).length;
+    $('#guardCount').textContent = done + ' / ' + GUARD_ITEMS.length;
+    $('#guardFill').style.width = Math.round(done / GUARD_ITEMS.length * 100) + '%';
+  }
+  function saveGuard() {
+    const g = {};
+    $$('#guardList [data-guard]').forEach((el) => { if (el.checked) g[el.getAttribute('data-guard')] = true; });
+    state.guard = g; state.guardDate = nowISO();
+    saveJSON(K.guard, { items: g, date: state.guardDate });
+    renderGuard();
+  }
+
+  function renderSettings() {
+    $('#stOffice').value = state.settings.office || '';
+    $('#stAgent').value = state.settings.agent || '';
+    $('#stPhone').value = state.settings.phone || '';
+    $('#stReg').value = state.settings.reg || '';
+    $('#stAddr').value = state.settings.addr || '';
+  }
+  function saveSettings() {
+    state.settings = {
+      office: $('#stOffice').value.trim(), agent: $('#stAgent').value.trim(), phone: $('#stPhone').value.trim(),
+      reg: $('#stReg').value.trim(), addr: $('#stAddr').value.trim()
+    };
+    saveJSON(K.settings, state.settings);
+    const el = $('#settingsSaved'); if (el) el.textContent = '저장됨 · ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    toast('사무소 정보를 저장했습니다. 새 초안 서명에 자동으로 들어갑니다.');
+  }
+
+  /* ====================================================================== */
+  /*                              STATS / HERO                              */
+  /* ====================================================================== */
+  function updateStats() {
+    const counts = { new: 0, draft: 0, approved: 0, showing: 0, contract: 0, hold: 0 };
+    state.leads.forEach((l) => { if (counts[l.status] != null) counts[l.status]++; });
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    set('#heroNew', counts.new); set('#heroDraft', counts.draft + counts.approved); set('#heroShowing', counts.showing); set('#heroContract', counts.contract);
+    const grid = $('#statGrid');
+    if (grid) {
+      grid.innerHTML = STATUSES.map((s) => '<button type="button" class="stat-card t-' + s.key + '" data-stat="' + s.key + '"><svg class="s-ico" aria-hidden="true"><use href="#' + ({ new: 'ico-spark', draft: 'ico-chat', approved: 'ico-shield', showing: 'ico-cal', contract: 'ico-home', hold: 'ico-lock' }[s.key]) + '"/></svg><b>' + counts[s.key] + '</b><span>' + s.label + '</span></button>').join('');
+    }
+    const rec = $('#recentList');
+    if (rec) {
+      const sorted = state.leads.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 5);
+      rec.innerHTML = sorted.length ? sorted.map((l) => '<div class="recent-item" data-recent="' + l.id + '"><svg class="r-ico" aria-hidden="true"><use href="#' + PROP_TYPES[l.ptype].icon + '"/></svg><div class="r-main"><b>' + esc(l.name || '고객') + ' · ' + esc(PROP_TYPES[l.ptype].name) + '</b><span>' + esc(l.deal || '') + (l.budget ? ' · ' + esc(l.budget) : '') + ' · ' + esc(l.area || '지역 미정') + (l.moveIn ? ' · ' + esc(l.moveIn) : '') + '</span></div><span class="badge b-' + esc(l.status) + '">' + esc(STATUS_LABEL[l.status] || l.status) + '</span></div>').join('')
+        : '<p class="hint" style="margin:0">아직 접수한 문의가 없습니다. 위에서 예시 문의를 눌러 보거나 문의 문자를 붙여넣어 보세요.</p>';
+      $('#recentCount').textContent = state.leads.length + '건';
+    }
+  }
+
+  /* ====================================================================== */
+  /*                              LOAD / INIT                               */
+  /* ====================================================================== */
+  let uiWasSaved = false;
+  function loadState() {
+    uiWasSaved = localStorage.getItem(K.ui) !== null;
+    state.leads = loadJSON(K.leads, []) || [];
+    if (!Array.isArray(state.leads)) state.leads = [];
+    state.settings = Object.assign({ office: '', agent: '', phone: '', reg: '', addr: '' }, loadJSON(K.settings, null) || {});
+    state.ui = Object.assign({ big: false, guideCollapsed: false }, loadJSON(K.ui, null) || {});
+    state.followEdits = loadJSON(K.follow, null) || {};
+    const gd = loadJSON(K.guard, null);
+    if (gd && gd.items) { state.guard = gd.items; state.guardDate = gd.date || ''; }
+    state.slots = getDefaultSlots();
+    state.tone = 'polite';
+  }
+
+  let draftSaveTimer = null;
+  function bindEvents() {
+    // guide
+    $('#pggToggle').addEventListener('click', () => {
+      const box = $('#pgGuideBox');
+      const col = !box.classList.contains('pgg-collapsed');
+      box.classList.toggle('pgg-collapsed', col);
+      $('#pggToggle').textContent = col ? '펼치기' : '접기';
+      $('#pggToggle').setAttribute('aria-expanded', col ? 'false' : 'true');
+      state.ui.guideCollapsed = col; saveJSON(K.ui, state.ui);
+    });
+
+    // tabs
+    $$('#tabbar .tab').forEach((b) => b.addEventListener('click', () => setTab(b.getAttribute('data-tab'))));
+
+    // header buttons
+    $('#btnFont').addEventListener('click', () => applyFont(!state.ui.big));
+    $('#btnSettings').addEventListener('click', () => {
+      const open = $('#btnSettings').getAttribute('aria-expanded') !== 'true';
+      $('#btnSettings').setAttribute('aria-expanded', open ? 'true' : 'false');
+      setTab('tools');
+      const sec = $('#secSettings');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (open) setTimeout(() => { const i = $('#stOffice'); if (i) i.focus({ preventScroll: true }); }, 350);
+    });
+    $('#heroStart').addEventListener('click', () => { setTab('desk'); const i = $('#inquiryRaw'); if (i) i.focus(); });
+    $('#heroGuide').addEventListener('click', () => {
+      const box = $('#pgGuideBox');
+      if (box.classList.contains('pgg-collapsed')) $('#pggToggle').click();
+      $('#top').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // type chips / samples (delegated)
+    $('#typeChips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-type]'); if (!b) return;
+      state.typeKey = b.getAttribute('data-type');
+      renderTypeChips();
+      if (state.parsed) { state.parsed.typeKey = state.typeKey; state.parsed.typeName = PROP_TYPES[state.typeKey].name; renderParsed(); setTypeDirty(); }
+    });
+    $('#sampleChips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-sample]'); if (!b) return;
+      const k = b.getAttribute('data-sample');
+      state.typeKey = k; renderTypeChips();
+      $('#inquiryRaw').value = PROP_TYPES[k].sample;
+      $('#rawCount').textContent = $('#inquiryRaw').value.length + '자';
+      runParse();
+      $('#inquiryRaw').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    $('#inquiryRaw').addEventListener('input', () => { $('#rawCount').textContent = ($('#inquiryRaw').value || '').length + '자'; });
+    $('#channelSel').addEventListener('change', () => { if (state.parsed) $('#parsedChannelTag').textContent = '채널 · ' + $('#channelSel').value; });
+    $('#btnParse').addEventListener('click', runParse);
+    $('#btnClear').addEventListener('click', () => {
+      $('#inquiryRaw').value = ''; $('#rawCount').textContent = '0자';
+      state.parsed = null; state.parsedLeadId = null; renderParsed();
+      toast('입력을 지웠습니다.');
+    });
+    $('#pType').addEventListener('change', () => {
+      state.typeKey = $('#pType').value; renderTypeChips();
+      if (state.parsed) { state.parsed.typeKey = state.typeKey; state.parsed.typeName = PROP_TYPES[state.typeKey].name; renderParsed(); }
+      setTypeDirty();
+    });
+    $('#btnToDraft').addEventListener('click', goDraftFromParsed);
+
+    // draft
+    $('#draftLeadSel').addEventListener('change', () => {
+      const id = $('#draftLeadSel').value; if (!id) return;
+      loadLead(id);
+    });
+    $('#toneChips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tone]'); if (!b) return;
+      state.tone = b.getAttribute('data-tone'); renderTone();
+      const lead = currentLead();
+      if (lead) { lead.tone = state.tone; regenDraft(); } else toast('문의를 먼저 선택해 주세요.');
+    });
+    const onSlotChange = () => {
+      state.slots = [$('#slot1').value, $('#slot2').value];
+      const lead = currentLead();
+      if (lead) { lead.slots = state.slots.slice(); persistLeads(); }
+      if (!state.draftEdited) { if (lead) regenDraft(); }
+      else { syncPreview(); toast('시간이 바뀌었습니다. 초안에 반영하려면 [초안 다시 쓰기]를 누르세요.'); }
+    };
+    $('#slot1').addEventListener('change', onSlotChange);
+    $('#slot2').addEventListener('change', onSlotChange);
+    $('#btnSlots').addEventListener('click', () => {
+      state.slots = getDefaultSlots(); renderSlots();
+      const lead = currentLead();
+      if (lead) { lead.slots = state.slots.slice(); if (!state.draftEdited) regenDraft(); else { persistLeads(); toast('새 시간이 입력되었습니다. [초안 다시 쓰기]를 누르면 반영됩니다.'); } }
+    });
+    $('#btnRegen').addEventListener('click', regenDraft);
+    $('#draftText').addEventListener('input', () => {
+      const wasApproved = $('#gateApprove').checked || $('#gateRisk').checked;
+      state.draft = $('#draftText').value;
+      state.draftEdited = true;
+      $('#gateApprove').checked = false; $('#gateRisk').checked = false;
+      clearTimeout(draftSaveTimer);
+      draftSaveTimer = setTimeout(() => {
+        const lead = currentLead();
+        if (lead) { lead.draft = state.draft; if (lead.status === 'new') lead.status = 'draft'; lead.updatedAt = nowISO(); persistLeads(); renderCrm(); updateStats(); }
+      }, 450);
+      syncPreview(); updateGate();
+      if (wasApproved) toast('초안이 수정되어 승인이 해제되었습니다. 다시 확인해 주세요.');
+    });
+    $('#gateApprove').addEventListener('change', updateGate);
+    $('#gateRisk').addEventListener('change', updateGate);
+    $('#btnCopyDraft').addEventListener('click', copyDraft);
+    $('#btnApprove').addEventListener('click', approveDraft);
+    $('#btnInsertCommission').addEventListener('click', insertCalcText);
+    $('#btnGoShow').addEventListener('click', () => { state.showLeadId = state.currentId || state.showLeadId; setTab('show'); loadShowing(state.showLeadId); });
+    $('#btnInsertCalc').addEventListener('click', insertCalcText);
+
+    // showing
+    $('#showLeadSel').addEventListener('change', () => { state.showLeadId = $('#showLeadSel').value; loadShowing(state.showLeadId); });
+    ['shAddr', 'shWhen', 'shMeet', 'shPark', 'shEntry', 'shPrep'].forEach((id) => $('#' + id).addEventListener('input', scheduleShowingSave));
+    $('#shWhen').addEventListener('change', scheduleShowingSave);
+    $('#showChecklist').addEventListener('change', (e) => {
+      const row = e.target.closest('[data-chk]'); if (!row) return;
+      const lead = getLead(state.showLeadId); if (!lead) return;
+      const sh = ensureShowing(lead); const id = row.getAttribute('data-chk');
+      sh.checks[id] = sh.checks[id] || { done: false, status: '미확인', memo: '' };
+      if (e.target.classList.contains('chk-done')) {
+        sh.checks[id].done = e.target.checked;
+        if (e.target.checked && sh.checks[id].status === '미확인') sh.checks[id].status = '양호';
+        if (!e.target.checked && sh.checks[id].status === '양호') sh.checks[id].status = '미확인';
+      }
+      if (e.target.classList.contains('chk-status')) {
+        sh.checks[id].status = e.target.value;
+        if (e.target.value !== '미확인') sh.checks[id].done = true;
+      }
+      renderChecklist(lead); saveShowing(true);
+    });
+    $('#showChecklist').addEventListener('input', (e) => {
+      if (!e.target.classList.contains('chk-memo')) return;
+      const row = e.target.closest('[data-chk]'); const lead = getLead(state.showLeadId); if (!row || !lead) return;
+      const sh = ensureShowing(lead); const id = row.getAttribute('data-chk');
+      sh.checks[id] = sh.checks[id] || { done: false, status: '미확인', memo: '' };
+      sh.checks[id].memo = e.target.value;
+      scheduleShowingSave();
+    });
+    $('#fbInterest').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-fb]'); if (!b) return;
+      $$('#fbInterest .tchip').forEach((x) => x.classList.toggle('is-on', x === b));
+      scheduleShowingSave();
+    });
+    ['fbGood', 'fbConcern', 'fbNext', 'fbDate'].forEach((id) => $('#' + id).addEventListener('input', scheduleShowingSave));
+    $('#fbDate').addEventListener('change', scheduleShowingSave);
+    $('#btnSaveShowing').addEventListener('click', () => saveShowing(false));
+    $('#btnCopyBrief').addEventListener('click', () => {
+      const lead = getLead(state.showLeadId); if (!lead) { toast('먼저 문의를 선택해 주세요.'); return; }
+      saveShowing(true);
+      copyText(briefTextFor(lead), '임장 브리핑 카드를 복사했습니다.');
+    });
+    $('#btnPrintShowing').addEventListener('click', () => {
+      const lead = getLead(state.showLeadId); if (!lead) { toast('먼저 문의를 선택해 주세요.'); return; }
+      saveShowing(true);
+      printSheet(buildShowingSheetHTML(lead));
+      toast('A4 인쇄 화면을 열었습니다.');
+    });
+    $('#btnICS').addEventListener('click', downloadICS);
+
+    // follow-up
+    $('#followLeadSel').addEventListener('change', () => { renderFollow(); renderPartners(); });
+    $('#fuRole').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-role]'); if (!b) return;
+      state.fuRole = b.getAttribute('data-role');
+      $$('#fuRole .tchip').forEach((x) => x.classList.toggle('is-on', x === b));
+      renderFollow();
+    });
+    $('#fuTypeChips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-futype]'); if (!b) return;
+      state.fuType = b.getAttribute('data-futype'); renderTypeChips(); renderFollow();
+    });
+    $('#fuList').addEventListener('input', (e) => {
+      const ta = e.target.closest('textarea[data-fu-key]'); if (!ta) return;
+      state.followEdits[ta.getAttribute('data-fu-key')] = ta.value;
+      saveJSON(K.follow, state.followEdits);
+    });
+    $('#fuList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-fu-copy]'); if (!b) return;
+      const ta = b.closest('.fu-card').querySelector('textarea');
+      copyText(ta ? ta.value : '', '팔로업 문구를 복사했습니다.');
+    });
+    $('#btnFuReset').addEventListener('click', () => {
+      [0, 1, 2, 3].forEach((i) => { delete state.followEdits[fuKey(state.fuRole, state.fuType, i)]; });
+      saveJSON(K.follow, state.followEdits);
+      renderFollow();
+      toast('이 조합의 기본 문구로 되돌렸습니다.');
+    });
+
+    // partner
+    $('#partnerList').addEventListener('input', (e) => {
+      const ta = e.target.closest('textarea[data-partner-key]'); if (!ta) return;
+      state.followEdits[ta.getAttribute('data-partner-key')] = ta.value;
+      saveJSON(K.follow, state.followEdits);
+    });
+    $('#partnerList').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-partner-check]'); if (!cb) return;
+      const id = cb.getAttribute('data-partner-check');
+      state.partnerChecks[id] = cb.checked;
+      const btn = cb.closest('.partner-card').querySelector('[data-partner-copy]');
+      if (btn) btn.disabled = !cb.checked;
+    });
+    $('#partnerList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-partner-copy]'); if (!b) return;
+      const card = b.closest('.partner-card'); const cb = card.querySelector('[data-partner-check]');
+      if (!cb || !cb.checked) { toast('내용 확인 체크를 먼저 눌러 주세요.'); return; }
+      const ta = card.querySelector('textarea');
+      copyText(ta ? ta.value : '', '조율 문구를 복사했습니다.');
+    });
+
+    // crm
+    $('#crmSearch').addEventListener('input', () => { state.crmSearch = $('#crmSearch').value; renderCrm(); });
+    $('#crmTypeFilter').addEventListener('change', () => { state.crmType = $('#crmTypeFilter').value; renderCrm(); });
+    $('#crmFilter').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cfilter]'); if (!b) return;
+      state.crmFilter = b.getAttribute('data-cfilter'); renderCrm();
+    });
+    $('#crmBoard').addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-lead-status]'); if (!sel) return;
+      setLeadStatus(sel.getAttribute('data-lead-status'), sel.value);
+    });
+    $('#crmBoard').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-lead-act]'); if (!b) return;
+      const id = b.getAttribute('data-id'); const act = b.getAttribute('data-lead-act');
+      if (act === 'del') { deleteLead(id); return; }
+      if (act === 'draft') { loadLead(id); setTab('draft'); }
+      if (act === 'show') { state.showLeadId = id; state.currentId = state.currentId || id; setTab('show'); loadShowing(id); }
+    });
+    $('#btnCsv').addEventListener('click', () => { download('imjangdesk-pipeline-' + new Date().toISOString().slice(0, 10) + '.csv', leadsToCSV(), 'text/csv;charset=utf-8'); toast('CSV 파일을 저장했습니다.'); });
+    $('#btnTxt').addEventListener('click', () => { download('imjangdesk-pipeline-' + new Date().toISOString().slice(0, 10) + '.txt', leadsToTXT(), 'text/plain;charset=utf-8'); toast('TXT 파일을 저장했습니다.'); });
+    $('#btnHtml').addEventListener('click', () => { download('imjangdesk-pipeline-' + new Date().toISOString().slice(0, 10) + '.html', leadsToHTML(), 'text/html;charset=utf-8'); toast('HTML 파일을 저장했습니다.'); });
+    $('#btnPrintCrm').addEventListener('click', () => { printSheet(buildCrmSheetHTML()); toast('A4 인쇄 화면을 열었습니다.'); });
+
+    // stats shortcuts
+    $('#statGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-stat]'); if (!b) return;
+      state.crmFilter = b.getAttribute('data-stat'); setTab('crm'); renderCrm();
+    });
+    $('#recentList').addEventListener('click', (e) => {
+      const it = e.target.closest('[data-recent]'); if (!it) return;
+      loadLead(it.getAttribute('data-recent')); setTab('draft');
+    });
+
+    // tools: calc, guard, settings
+    ['calcKind', 'calcPrice', 'calcDeposit', 'calcRent'].forEach((id) => $('#' + id).addEventListener('input', updateCalc));
+    $('#calcKind').addEventListener('change', updateCalc);
+    $('#secGuard').addEventListener('change', (e) => { if (e.target.closest('[data-guard]')) saveGuard(); });
+    $('#btnSaveSettings').addEventListener('click', saveSettings);
+    ['stOffice', 'stAgent', 'stPhone', 'stReg', 'stAddr'].forEach((id) => $('#' + id).addEventListener('change', saveSettings));
+  }
+
+  function setTypeDirty() { /* reserved: type change refreshes state.typeKey for next draft/show */ state.fuType = state.typeKey; renderTypeChips(); }
+
+  function loadLead(id) {
+    const lead = getLead(id); if (!lead) return;
+    state.currentId = lead.id;
+    state.tone = lead.tone || 'polite';
+    state.slots = (lead.slots && lead.slots.length === 2) ? lead.slots.slice() : getDefaultSlots();
+    lead.slots = state.slots.slice();
+    renderTone(); renderSlots();
+    renderDraftMeta();
+    const sel = $('#draftLeadSel'); if (sel) sel.value = lead.id;
+    if (lead.draft) { applyDraftProgrammatic(lead.draft, true); state.draftEdited = true; }
+    else { applyDraftProgrammatic(buildDraftFor(lead, state.tone, state.slots), true); lead.draft = state.draft; persistLeads(); }
+    syncCalcFromLead(lead);
+    updateStats(); renderCrm(); renderLeadSelects();
+  }
+
+  function init() {
+    loadState();
+    renderTypeChips();
+    renderSampleChips();
+    renderTone();
+    renderSlots();
+    renderSettings();
+    renderGuard();
+    renderParsed();
+    renderCrm();
+    updateStats();
+    updateCalc();
+    renderFollow();
+    renderPartners();
+    renderLeadSelects();
+    renderDraftMeta();
+    syncPreview();
+    updateGate();
+    applyFont(state.ui.big);
+    if (!uiWasSaved && window.innerWidth < 700) state.ui.guideCollapsed = true;
+    if (state.ui.guideCollapsed) { $('#pgGuideBox').classList.add('pgg-collapsed'); $('#pggToggle').textContent = '펼치기'; $('#pggToggle').setAttribute('aria-expanded', 'false'); }
+    bindEvents();
+
+    // if there are leads, default selectors point to most recent
+    if (!state.currentId && state.leads.length) { state.currentId = state.leads[0].id; }
+    if (!state.showLeadId && state.currentId) state.showLeadId = state.currentId;
+    state.fuType = state.typeKey;
+    if (state.currentId) { const lead = currentLead(); if (lead && !lead.draft) loadLead(lead.id); }
+    renderLeadSelects();
+    renderDraftMeta();
+
+    // PWA service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // test / power-user API
+    window.__imjangdesk = {
+      version: '1.0',
+      state: state,
+      parseInquiry: parseInquiry,
+      computeCommission: computeCommission,
+      scanSafety: scanSafety,
+      buildICS: buildICS,
+      buildShowingSheetHTML: buildShowingSheetHTML,
+      buildCrmSheetHTML: buildCrmSheetHTML,
+      briefTextFor: briefTextFor,
+      leadsToCSV: leadsToCSV, leadsToTXT: leadsToTXT, leadsToHTML: leadsToHTML,
+      compare: computeCommission,
+      reload: function () { state.leads = loadJSON(K.leads, []); }
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
