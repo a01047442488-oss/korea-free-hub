@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ko" data-font="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상권해독 (TradeDecode) — 상권 입지·손익분기·학군·생활선호도 해독 무료 도우미</title>
+<meta name="description" content="상권해독 (TradeDecode) v1.0 — 공인중개사·소상공인·고객 응대용 상권 입지 해독 웹앱. 종합 입지 지수(산식 공개), 12개 권역 프리셋, 인구·연령·가구, 학군·육아, 10항목 생활 선호도 가중치, 업종 적합도·손익분기 시뮬레이터, 후보지 3곳 비교, 공공 CSV/JSON 로컬 분석, A4 인쇄 리포트, 임장 체크리스트를 무료로 제공합니다.">
+<meta name="theme-color" content="#1D4ED8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="상권해독">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<!-- ========== 3D 글로시 인라인 SVG 아이콘 스프라이트 (100% 자체 제작 · 외부 자산 0건) ========== -->
+<svg id="svgSprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+  <defs>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset=".5" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+    <linearGradient id="gBlueD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+    <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset=".5" stop-color="#0EA5E9"/><stop offset="1" stop-color="#0369A1"/></linearGradient>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5F3FC"/><stop offset=".5" stop-color="#06B6D4"/><stop offset="1" stop-color="#0E7490"/></linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset=".5" stop-color="#14B8A6"/><stop offset="1" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset=".5" stop-color="#10B981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B21B6"/></linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D5FF"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#6B21A8"/></linearGradient>
+    <linearGradient id="gCoral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset=".5" stop-color="#F43F5E"/><stop offset="1" stop-color="#9F1239"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FECDD3"/><stop offset=".5" stop-color="#FB7185"/><stop offset="1" stop-color="#BE123C"/></linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset=".5" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></linearGradient>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset=".5" stop-color="#F97316"/><stop offset="1" stop-color="#C2410C"/></linearGradient>
+    <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE7FA"/></linearGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".88"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></linearGradient>
+    <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".38" stop-color="#2563EB"/><stop offset=".74" stop-color="#7C3AED"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+    <linearGradient id="gGauge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06B6D4"/><stop offset=".5" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+    <linearGradient id="gRadar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA" stop-opacity=".55"/><stop offset="1" stop-color="#34D399" stop-opacity=".32"/></linearGradient>
+    <linearGradient id="gBarBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+    <linearGradient id="gBarViolet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+    <linearGradient id="gBarEmerald" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#059669"/></linearGradient>
+    <linearGradient id="gBarCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDA4AF"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+    <linearGradient id="gBarAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="gBarSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0284C7"/></linearGradient>
+    <radialGradient id="gShine" cx=".3" cy=".22" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <filter id="fSoft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.7" flood-color="#1E3A8A" flood-opacity=".28"/></filter>
+    <filter id="fSoftSm" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#1E3A8A" flood-opacity=".24"/></filter>
+  </defs>
+
+  <!-- 01 로고: 돋보기 + 상승 막대 + 입지 핀 -->
+  <symbol id="ico-logo" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="29" cy="29" r="23" fill="url(#gLogo)"/>
+      <circle cx="29" cy="29" r="16.5" fill="#fff" opacity=".95"/>
+      <rect x="19" y="28" width="5" height="10" rx="2.5" fill="url(#gSky)"/>
+      <rect x="26" y="22" width="5" height="16" rx="2.5" fill="url(#gBlue)"/>
+      <rect x="33" y="17" width="5" height="21" rx="2.5" fill="url(#gViolet)"/>
+      <path d="M46 40 L57 51" stroke="url(#gBlueD)" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="22" cy="14" rx="11" ry="4.5" fill="url(#gGlass)" opacity=".75"/>
+    </g>
+  </symbol>
+  <!-- 02 공유 -->
+  <symbol id="ico-share" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="12" width="48" height="44" rx="14" fill="url(#gBlue)"/>
+      <rect x="13" y="16" width="38" height="18" rx="9" fill="url(#gGlass)" opacity=".35"/>
+      <path d="M32 45 V26" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M21.5 34 L32 22.5 L42.5 34" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <!-- 03 글씨 크기 -->
+  <symbol id="ico-font" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="8" width="48" height="48" rx="15" fill="url(#gViolet)"/>
+      <ellipse cx="24" cy="17" rx="12" ry="5" fill="url(#gGlass)" opacity=".4"/>
+      <text x="32" y="45" text-anchor="middle" font-size="35" font-weight="900" fill="#fff" font-family="sans-serif">가</text>
+    </g>
+  </symbol>
+  <!-- 04 인쇄 -->
+  <symbol id="ico-print" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="9" y="25" width="46" height="24" rx="9" fill="url(#gTeal)"/>
+      <rect x="16" y="10" width="32" height="20" rx="5" fill="url(#gWhite)"/>
+      <rect x="19" y="36" width="26" height="18" rx="4" fill="url(#gSky)"/>
+      <rect x="23" y="40" width="18" height="3" rx="1.5" fill="#fff" opacity=".9"/>
+      <rect x="23" y="46" width="12" height="3" rx="1.5" fill="#fff" opacity=".75"/>
+      <circle cx="46" cy="32" r="2.5" fill="#6EE7B7"/>
+      <ellipse cx="24" cy="28" rx="12" ry="3" fill="url(#gGlass)" opacity=".4"/>
+    </g>
+  </symbol>
+  <!-- 05 종합지수 게이지 -->
+  <symbol id="ico-gauge" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M8 44 A24 24 0 0 1 56 44" fill="none" stroke="url(#gBlue)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M40 24 L52 15" stroke="#fff" stroke-width="0" />
+      <circle cx="32" cy="44" r="6" fill="url(#gAmber)"/>
+      <path d="M32 44 L45 26" stroke="url(#gCoral)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="32" cy="44" r="2.5" fill="#fff"/>
+      <ellipse cx="21" cy="24" rx="8" ry="3" fill="#fff" opacity=".45"/>
+    </g>
+  </symbol>
+  <!-- 06 입지 핀 -->
+  <symbol id="ico-pin" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 6 C19 6 10 16 10 28 C10 44 32 58 32 58 C32 58 54 44 54 28 C54 16 45 6 32 6 Z" fill="url(#gCoral)"/>
+      <circle cx="32" cy="27" r="10" fill="url(#gWhite)"/>
+      <circle cx="32" cy="27" r="4.5" fill="url(#gBlue)"/>
+      <ellipse cx="24" cy="14" rx="11" ry="4" fill="url(#gGlass)" opacity=".6"/>
+    </g>
+  </symbol>
+  <!-- 07 레이더 -->
+  <symbol id="ico-radar" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gSky)"/>
+      <circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>
+      <circle cx="32" cy="32" r="11" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>
+      <path d="M32 32 L32 8 A24 24 0 0 1 52 20 Z" fill="#fff" opacity=".55"/>
+      <circle cx="42" cy="24" r="4" fill="url(#gCoral)"/>
+      <circle cx="32" cy="32" r="3" fill="#fff"/>
+      <ellipse cx="22" cy="15" rx="11" ry="4" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 08 인구·가구 -->
+  <symbol id="ico-users" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="22" cy="22" r="9" fill="url(#gSky)"/>
+      <path d="M6 52 C6 40 13 34 22 34 C31 34 38 40 38 52 Z" fill="url(#gBlue)"/>
+      <circle cx="43" cy="20" r="8" fill="url(#gViolet)"/>
+      <path d="M32 50 C33 40 38 35 45 35 C52 35 58 40 58 50 Z" fill="url(#gPurple)"/>
+      <ellipse cx="19" cy="15" rx="5" ry="2.2" fill="#fff" opacity=".55"/>
+    </g>
+  </symbol>
+  <!-- 09 학군·졸업모 -->
+  <symbol id="ico-school" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 8 L60 22 L32 36 L4 22 Z" fill="url(#gViolet)"/>
+      <path d="M14 30 V44 C14 50 22 55 32 55 C42 55 50 50 50 44 V30 L32 39 Z" fill="url(#gBlue)"/>
+      <path d="M58 23 V40" stroke="url(#gAmber)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="58" cy="43" r="4.5" fill="url(#gAmber)"/>
+      <ellipse cx="24" cy="15" rx="11" ry="3.4" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 10 하트 -->
+  <symbol id="ico-heart" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 55 C14 43 6 32 6 21 C6 12 13 6 21 6 C26 6 30 9 32 13 C34 9 38 6 43 6 C51 6 58 12 58 21 C58 32 50 43 32 55 Z" fill="url(#gCoral)"/>
+      <ellipse cx="21" cy="16" rx="8" ry="4" fill="url(#gGlass)" opacity=".6"/>
+    </g>
+  </symbol>
+  <!-- 11 슬라이더 -->
+  <symbol id="ico-sliders" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="6" y="10" width="52" height="44" rx="12" fill="url(#gBlue)"/>
+      <rect x="13" y="19" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/>
+      <rect x="13" y="30" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/>
+      <rect x="13" y="41" width="34" height="5" rx="2.5" fill="#fff" opacity=".6"/>
+      <circle cx="26" cy="21.5" r="5" fill="url(#gAmber)"/>
+      <circle cx="41" cy="32.5" r="5" fill="url(#gEmerald)"/>
+      <circle cx="21" cy="43.5" r="5" fill="url(#gCoral)"/>
+    </g>
+  </symbol>
+  <!-- 12 원화 코인 -->
+  <symbol id="ico-coin" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gAmber)"/>
+      <circle cx="32" cy="32" r="20" fill="url(#gGlass)" opacity=".45"/>
+      <circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"/>
+      <text x="32" y="41" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="sans-serif">₩</text>
+    </g>
+  </symbol>
+  <!-- 13 비교 -->
+  <symbol id="ico-compare" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="7" y="14" width="20" height="42" rx="7" fill="url(#gBlue)"/>
+      <rect x="37" y="24" width="20" height="32" rx="7" fill="url(#gViolet)"/>
+      <rect x="12" y="21" width="10" height="6" rx="3" fill="#fff" opacity=".65"/>
+      <rect x="42" y="31" width="10" height="6" rx="3" fill="#fff" opacity=".65"/>
+      <path d="M28 10 L36 10 L36 6 L45 13 L36 20 L36 16 L28 16 Z" fill="url(#gEmerald)"/>
+    </g>
+  </symbol>
+  <!-- 14 업로드 -->
+  <symbol id="ico-upload" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="34" width="48" height="18" rx="9" fill="url(#gTeal)"/>
+      <path d="M32 40 V10" stroke="url(#gBlue)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M20 21 L32 9 L44 21" fill="none" stroke="url(#gBlue)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="22" cy="38" rx="11" ry="3" fill="url(#gGlass)" opacity=".4"/>
+    </g>
+  </symbol>
+  <!-- 15 지구본 -->
+  <symbol id="ico-globe" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gSky)"/>
+      <ellipse cx="32" cy="32" rx="11" ry="26" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"/>
+      <path d="M6 32 H58 M10 19 H54 M10 45 H54" stroke="#fff" stroke-width="2.5" opacity=".85"/>
+      <ellipse cx="22" cy="15" rx="12" ry="4" fill="url(#gGlass)" opacity=".55"/>
+    </g>
+  </symbol>
+  <!-- 16 리포트 -->
+  <symbol id="ico-report" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="12" y="5" width="40" height="54" rx="8" fill="url(#gWhite)"/>
+      <rect x="12" y="5" width="40" height="14" rx="8" fill="url(#gBlue)"/>
+      <rect x="18" y="27" width="18" height="5" rx="2.5" fill="#93C5FD"/>
+      <rect x="18" y="36" width="28" height="4" rx="2" fill="#C7D9F6"/>
+      <rect x="18" y="44" width="24" height="4" rx="2" fill="#C7D9F6"/>
+      <rect x="38" y="25" width="9" height="10" rx="2" fill="url(#gEmerald)"/>
+      <rect x="40" y="36" width="0" height="0" fill="none"/>
+      <ellipse cx="24" cy="11" rx="9" ry="2.4" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 17 백업 -->
+  <symbol id="ico-backup" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="26" width="48" height="30" rx="10" fill="url(#gViolet)"/>
+      <path d="M20 30 V18 C20 12 25 8 32 8 C39 8 44 12 44 18 V30" fill="none" stroke="url(#gSky)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M32 36 V48 M24 42 L32 35 L40 42" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 32 42)"/>
+      <ellipse cx="24" cy="31" rx="12" ry="3" fill="url(#gGlass)" opacity=".4"/>
+    </g>
+  </symbol>
+  <!-- 18 체크리스트 -->
+  <symbol id="ico-checklist" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="11" y="9" width="42" height="50" rx="9" fill="url(#gWhite)"/>
+      <rect x="22" y="4" width="20" height="10" rx="4" fill="url(#gBlue)"/>
+      <path d="M19 26 L23 30 L30 22" fill="none" stroke="url(#gEmerald)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19 40 L23 44 L30 36" fill="none" stroke="url(#gEmerald)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="34" y="25" width="13" height="4" rx="2" fill="#AED0FA"/>
+      <rect x="34" y="39" width="13" height="4" rx="2" fill="#AED0FA"/>
+      <rect x="34" y="50" width="9" height="4" rx="2" fill="#C7D9F6"/>
+    </g>
+  </symbol>
+  <!-- 19 항아리(한식) -->
+  <symbol id="ico-bowl" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M6 28 H58 C58 44 46 54 32 54 C18 54 6 44 6 28 Z" fill="url(#gCoral)"/>
+      <ellipse cx="32" cy="28" rx="26" ry="7" fill="url(#gWhite)"/>
+      <ellipse cx="32" cy="27" rx="20" ry="4.5" fill="url(#gAmber)"/>
+      <path d="M20 14 C18 10 22 8 20 4 M32 13 C30 9 34 7 32 3 M44 14 C42 10 46 8 44 4" fill="none" stroke="#B6C8EE" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="20" cy="38" rx="8" ry="3" fill="url(#gGlass)" opacity=".35"/>
+    </g>
+  </symbol>
+  <!-- 20 기차/역 -->
+  <symbol id="ico-train" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="12" y="6" width="40" height="42" rx="12" fill="url(#gSky)"/>
+      <rect x="18" y="14" width="28" height="16" rx="6" fill="url(#gWhite)"/>
+      <circle cx="22" cy="38" r="4" fill="url(#gAmber)"/>
+      <circle cx="42" cy="38" r="4" fill="url(#gAmber)"/>
+      <path d="M18 48 L12 58 M46 48 L52 58 M22 52 H42" stroke="url(#gBlueD)" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="24" cy="10" rx="10" ry="2.6" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 21 카메라 -->
+  <symbol id="ico-camera" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="6" y="16" width="52" height="38" rx="11" fill="url(#gCoral)"/>
+      <path d="M20 16 L24 8 H40 L44 16 Z" fill="url(#gAmber)"/>
+      <circle cx="32" cy="35" r="12" fill="url(#gWhite)"/>
+      <circle cx="32" cy="35" r="7" fill="url(#gBlue)"/>
+      <circle cx="49" cy="24" r="3" fill="#FDE68A"/>
+      <ellipse cx="22" cy="21" rx="9" ry="2.6" fill="url(#gGlass)" opacity=".45"/>
+    </g>
+  </symbol>
+  <!-- 22 주거/집 -->
+  <symbol id="ico-home" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 6 L60 30 H52 V56 H12 V30 H4 Z" fill="url(#gEmerald)"/>
+      <rect x="26" y="36" width="12" height="20" rx="4" fill="url(#gWhite)"/>
+      <rect x="16" y="32" width="8" height="8" rx="2.5" fill="#A7F3D0"/>
+      <rect x="40" y="32" width="8" height="8" rx="2.5" fill="#A7F3D0"/>
+      <ellipse cx="23" cy="22" rx="10" ry="3" fill="url(#gGlass)" opacity=".5" transform="rotate(-33 23 22)"/>
+    </g>
+  </symbol>
+  <!-- 23 오피스 -->
+  <symbol id="ico-office" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="12" y="8" width="28" height="50" rx="6" fill="url(#gViolet)"/>
+      <rect x="38" y="26" width="18" height="32" rx="5" fill="url(#gBlue)"/>
+      <rect x="18" y="15" width="6" height="6" rx="2" fill="#fff" opacity=".7"/>
+      <rect x="28" y="15" width="6" height="6" rx="2" fill="#fff" opacity=".7"/>
+      <rect x="18" y="26" width="6" height="6" rx="2" fill="#fff" opacity=".7"/>
+      <rect x="28" y="26" width="6" height="6" rx="2" fill="#fff" opacity=".7"/>
+      <rect x="18" y="37" width="6" height="10" rx="2" fill="url(#gAmber)"/>
+      <rect x="43" y="33" width="8" height="5" rx="2" fill="#fff" opacity=".65"/>
+      <rect x="43" y="42" width="8" height="5" rx="2" fill="#fff" opacity=".65"/>
+    </g>
+  </symbol>
+  <!-- 24 카페 -->
+  <symbol id="ico-cafe" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M10 24 H44 V40 C44 48 38 54 30 54 H24 C16 54 10 48 10 40 Z" fill="url(#gCoral)"/>
+      <path d="M44 28 H50 C56 28 58 33 58 37 C58 42 54 44 44 44" fill="none" stroke="url(#gAmber)" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="27" cy="24" rx="17" ry="5" fill="url(#gWhite)"/>
+      <ellipse cx="27" cy="24" rx="12" ry="3.2" fill="#8B5A2B" opacity=".8"/>
+      <path d="M22 16 C20 12 24 10 22 6 M32 16 C30 12 34 10 32 6" fill="none" stroke="#B6C8EE" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="18" cy="34" rx="5" ry="2.5" fill="url(#gGlass)" opacity=".45"/>
+    </g>
+  </symbol>
+  <!-- 25 매장 -->
+  <symbol id="ico-store" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M10 24 L16 10 H48 L54 24 Z" fill="url(#gCoral)"/>
+      <path d="M10 24 H54 V29 C54 33 50 35 46 35 C42 35 39 33 38 30 C37 33 34 35 30 35 C26 35 23 33 22 30 C21 33 18 35 14 35 C11 35 10 32 10 29 Z" fill="url(#gAmber)"/>
+      <rect x="14" y="34" width="36" height="22" rx="5" fill="url(#gBlue)"/>
+      <rect x="19" y="39" width="11" height="17" rx="3" fill="url(#gWhite)"/>
+      <rect x="34" y="39" width="12" height="10" rx="2.5" fill="#A5C8FA"/>
+      <ellipse cx="27" cy="15" rx="13" ry="3" fill="url(#gGlass)" opacity=".45"/>
+    </g>
+  </symbol>
+  <!-- 26 치킨 -->
+  <symbol id="ico-chicken" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M38 8 C50 8 58 18 56 30 C54 42 42 48 32 44 C26 41 22 36 18 32 L8 40 C5 42 2 37 6 34 L16 26 C20 14 28 8 38 8 Z" fill="url(#gAmber)"/>
+      <path d="M46 20 C52 24 52 34 46 38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <ellipse cx="34" cy="17" rx="10" ry="4" fill="url(#gGlass)" opacity=".5"/>
+      <circle cx="8" cy="38" r="4.5" fill="url(#gWhite)"/>
+      <circle cx="4" cy="43" r="4" fill="url(#gWhite)"/>
+    </g>
+  </symbol>
+  <!-- 27 미용실(가위) -->
+  <symbol id="ico-beauty" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="17" cy="46" r="9" fill="none" stroke="url(#gViolet)" stroke-width="6"/>
+      <circle cx="47" cy="46" r="9" fill="none" stroke="url(#gViolet)" stroke-width="6"/>
+      <path d="M23 40 L46 8 M41 40 L18 8" stroke="url(#gCoral)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="32" cy="27" r="3.5" fill="url(#gAmber)"/>
+      <ellipse cx="28" cy="10" rx="9" ry="2.4" fill="url(#gGlass)" opacity=".4"/>
+    </g>
+  </symbol>
+  <!-- 28 부동산 -->
+  <symbol id="ico-realty" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="10" y="10" width="34" height="46" rx="7" fill="url(#gEmerald)"/>
+      <rect x="16" y="17" width="8" height="8" rx="2.5" fill="#fff" opacity=".8"/>
+      <rect x="29" y="17" width="8" height="8" rx="2.5" fill="#fff" opacity=".8"/>
+      <rect x="16" y="30" width="8" height="8" rx="2.5" fill="#fff" opacity=".8"/>
+      <circle cx="46" cy="42" r="11" fill="url(#gAmber)"/>
+      <circle cx="46" cy="42" r="4" fill="#fff"/>
+      <path d="M46 30 V34 M46 50 V54" stroke="url(#gAmber)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M54 42 H50 M42 42 H38" stroke="url(#gAmber)" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <!-- 29 숙박 -->
+  <symbol id="ico-lodging" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="6" y="30" width="52" height="20" rx="7" fill="url(#gViolet)"/>
+      <rect x="10" y="22" width="16" height="10" rx="5" fill="url(#gWhite)"/>
+      <rect x="24" y="26" width="34" height="9" rx="4.5" fill="url(#gSky)"/>
+      <rect x="6" y="48" width="8" height="8" rx="3" fill="url(#gAmber)"/>
+      <rect x="50" y="48" width="8" height="8" rx="3" fill="url(#gAmber)"/>
+      <circle cx="42" cy="18" r="6" fill="url(#gAmber)"/>
+      <path d="M28 14 H38 M28 19 H36" stroke="#C7D9F6" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <!-- 30 대중교통 버스 -->
+  <symbol id="ico-transit" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="10" y="8" width="44" height="42" rx="11" fill="url(#gBlue)"/>
+      <rect x="16" y="15" width="32" height="16" rx="5" fill="url(#gWhite)"/>
+      <circle cx="21" cy="40" r="4" fill="url(#gAmber)"/>
+      <circle cx="43" cy="40" r="4" fill="url(#gAmber)"/>
+      <rect x="14" y="48" width="10" height="8" rx="3.5" fill="url(#gBlueD)"/>
+      <rect x="40" y="48" width="10" height="8" rx="3.5" fill="url(#gBlueD)"/>
+      <ellipse cx="24" cy="11" rx="10" ry="2.4" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 31 주차 P -->
+  <symbol id="ico-parking" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="8" width="48" height="48" rx="15" fill="url(#gBlue)"/>
+      <ellipse cx="24" cy="17" rx="12" ry="5" fill="url(#gGlass)" opacity=".4"/>
+      <text x="32" y="44" text-anchor="middle" font-size="34" font-weight="900" fill="#fff" font-family="sans-serif">P</text>
+    </g>
+  </symbol>
+  <!-- 32 의료 -->
+  <symbol id="ico-medical" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="12" y="12" width="40" height="40" rx="12" fill="url(#gWhite)"/>
+      <path d="M24 10 H40 V24 H54 V40 H40 V54 H24 V40 H10 V24 H24 Z" fill="url(#gCoral)"/>
+      <rect x="8" y="8" width="48" height="48" rx="15" fill="none" stroke="#FBC8D2" stroke-width="0"/>
+      <ellipse cx="24" cy="17" rx="10" ry="4" fill="url(#gGlass)" opacity=".45"/>
+    </g>
+  </symbol>
+  <!-- 33 마트/장바구니 -->
+  <symbol id="ico-mart" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M6 10 H15 L22 40 H50 L56 18 H19" fill="none" stroke="url(#gBlue)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="25" cy="51" r="6" fill="url(#gEmerald)"/>
+      <circle cx="47" cy="51" r="6" fill="url(#gEmerald)"/>
+      <rect x="25" y="22" width="9" height="13" rx="2.5" fill="url(#gAmber)"/>
+      <rect x="37" y="20" width="9" height="15" rx="2.5" fill="url(#gCoral)"/>
+      <rect x="49" y="20" width="6" height="15" rx="2.5" fill="url(#gSky)"/>
+    </g>
+  </symbol>
+  <!-- 34 공원/나무 -->
+  <symbol id="ico-park" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="24" r="18" fill="url(#gEmerald)"/>
+      <circle cx="20" cy="30" r="11" fill="url(#gTeal)"/>
+      <circle cx="44" cy="30" r="11" fill="url(#gTeal)"/>
+      <rect x="28" y="38" width="8" height="18" rx="4" fill="url(#gAmber)"/>
+      <ellipse cx="26" cy="15" rx="10" ry="4" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 35 문화/음악 -->
+  <symbol id="ico-culture" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M24 46 V12 L54 6 V40" fill="none" stroke="url(#gViolet)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M24 22 L54 16" stroke="url(#gViolet)" stroke-width="6"/>
+      <ellipse cx="16" cy="47" rx="10" ry="8" fill="url(#gCoral)"/>
+      <ellipse cx="46" cy="41" rx="10" ry="8" fill="url(#gCoral)"/>
+      <ellipse cx="36" cy="12" rx="9" ry="3" fill="url(#gGlass)" opacity=".4"/>
+    </g>
+  </symbol>
+  <!-- 36 치안/안전 -->
+  <symbol id="ico-safety" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 5 L55 13 V31 C55 44 45 54 32 59 C19 54 9 44 9 31 V13 Z" fill="url(#gBlue)"/>
+      <path d="M32 12 L48 18 V31 C48 40 41 47 32 51 Z" fill="url(#gGlass)" opacity=".35"/>
+      <path d="M32 22 L35.5 30 L44 30.8 L37.6 36.4 L39.4 45 L32 40.4 L24.6 45 L26.4 36.4 L20 30.8 L28.5 30 Z" fill="url(#gAmber)"/>
+      <ellipse cx="22" cy="14" rx="8" ry="3" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 37 경관/눈 -->
+  <symbol id="ico-view" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M4 32 C14 16 26 10 32 10 C38 10 50 16 60 32 C50 48 38 54 32 54 C26 54 14 48 4 32 Z" fill="url(#gWhite)"/>
+      <circle cx="32" cy="32" r="15" fill="url(#gSky)"/>
+      <circle cx="32" cy="32" r="8" fill="url(#gBlueD)"/>
+      <circle cx="27" cy="27" r="3.5" fill="#fff" opacity=".85"/>
+      <ellipse cx="24" cy="16" rx="10" ry="3" fill="url(#gGlass)" opacity=".4"/>
+    </g>
+  </symbol>
+  <!-- 38 막대 차트 -->
+  <symbol id="ico-chart" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="6" y="8" width="52" height="48" rx="13" fill="url(#gWhite)"/>
+      <rect x="14" y="30" width="9" height="18" rx="4" fill="url(#gSky)"/>
+      <rect x="27" y="22" width="9" height="26" rx="4" fill="url(#gBlue)"/>
+      <rect x="40" y="14" width="9" height="34" rx="4" fill="url(#gViolet)"/>
+      <path d="M12 18 H52" stroke="#DCE7FA" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <!-- 39 라인 차트 -->
+  <symbol id="ico-line" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="6" y="8" width="52" height="48" rx="13" fill="url(#gWhite)"/>
+      <path d="M12 44 L24 30 L34 36 L44 20 L52 24" fill="none" stroke="url(#gEmerald)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="24" cy="30" r="4" fill="url(#gBlue)"/>
+      <circle cx="44" cy="20" r="4" fill="url(#gCoral)"/>
+      <path d="M12 48 H52" stroke="#DCE7FA" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <!-- 40 도넛 차트 -->
+  <symbol id="ico-donut" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#E8EFFA" stroke-width="12"/>
+      <path d="M32 10 A22 22 0 0 1 51 21" fill="none" stroke="url(#gBlue)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M53 29 A22 22 0 0 1 40 51" fill="none" stroke="url(#gEmerald)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M32 54 A22 22 0 0 1 12 34" fill="none" stroke="url(#gCoral)" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="9" fill="url(#gWhite)"/>
+      <circle cx="32" cy="32" r="4" fill="url(#gViolet)"/>
+    </g>
+  </symbol>
+  <!-- 41 돋보기 -->
+  <symbol id="ico-magnify" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="27" cy="27" r="19" fill="url(#gSky)"/>
+      <circle cx="27" cy="27" r="13" fill="url(#gGlass)" opacity=".7"/>
+      <path d="M41 41 L56 56" stroke="url(#gBlueD)" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="20" cy="17" rx="9" ry="4" fill="url(#gGlass)" opacity=".8"/>
+    </g>
+  </symbol>
+  <!-- 42 반짝임 -->
+  <symbol id="ico-sparkle" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M26 4 L32 20 L48 26 L32 32 L26 48 L20 32 L4 26 L20 20 Z" fill="url(#gAmber)"/>
+      <path d="M48 34 L51 42 L59 45 L51 48 L48 56 L45 48 L37 45 L45 42 Z" fill="url(#gViolet)"/>
+      <path d="M46 6 L48 12 L54 14 L48 16 L46 22 L44 16 L38 14 L44 12 Z" fill="url(#gCoral)"/>
+    </g>
+  </symbol>
+  <!-- 43 방패 체크 -->
+  <symbol id="ico-shield" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 5 L55 13 V31 C55 44 45 54 32 59 C19 54 9 44 9 31 V13 Z" fill="url(#gTeal)"/>
+      <path d="M20 32 L29 41 L45 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="22" cy="14" rx="8" ry="3" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 44 캘린더 -->
+  <symbol id="ico-calendar" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="12" width="48" height="44" rx="11" fill="url(#gWhite)"/>
+      <rect x="8" y="12" width="48" height="16" rx="11" fill="url(#gCoral)"/>
+      <rect x="18" y="5" width="7" height="14" rx="3.5" fill="url(#gBlue)"/>
+      <rect x="39" y="5" width="7" height="14" rx="3.5" fill="url(#gBlue)"/>
+      <rect x="17" y="36" width="8" height="8" rx="2.5" fill="url(#gAmber)"/>
+      <rect x="29" y="36" width="8" height="8" rx="2.5" fill="#C7D9F6"/>
+      <rect x="41" y="36" width="8" height="8" rx="2.5" fill="#C7D9F6"/>
+    </g>
+  </symbol>
+  <!-- 45 메모 -->
+  <symbol id="ico-memo" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="8" width="42" height="48" rx="9" fill="url(#gWhite)"/>
+      <rect x="9" y="9" width="40" height="14" rx="8" fill="url(#gBlue)"/>
+      <rect x="16" y="30" width="24" height="4" rx="2" fill="#C7D9F6"/>
+      <rect x="16" y="39" width="18" height="4" rx="2" fill="#C7D9F6"/>
+      <path d="M38 52 L50 34 L57 39 L45 57 L36 58 Z" fill="url(#gAmber)"/>
+      <path d="M50 34 L57 39" stroke="#fff" stroke-width="2.5"/>
+    </g>
+  </symbol>
+  <!-- 46 다운로드 -->
+  <symbol id="ico-download" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="36" width="48" height="18" rx="9" fill="url(#gBlue)"/>
+      <path d="M32 8 V38" stroke="url(#gEmerald)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M20 28 L32 40 L44 28" fill="none" stroke="url(#gEmerald)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="22" cy="40" rx="11" ry="3" fill="url(#gGlass)" opacity=".4"/>
+    </g>
+  </symbol>
+  <!-- 47 복사 -->
+  <symbol id="ico-copy" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <rect x="8" y="8" width="34" height="40" rx="9" fill="url(#gSky)"/>
+      <rect x="20" y="16" width="34" height="40" rx="9" fill="url(#gViolet)"/>
+      <rect x="27" y="25" width="20" height="4" rx="2" fill="#fff" opacity=".75"/>
+      <rect x="27" y="34" width="20" height="4" rx="2" fill="#fff" opacity=".75"/>
+      <rect x="27" y="43" width="12" height="4" rx="2" fill="#fff" opacity=".6"/>
+    </g>
+  </symbol>
+  <!-- 48 체크 -->
+  <symbol id="ico-check" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gEmerald)"/>
+      <path d="M19 33 L28 42 L46 22" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="22" cy="16" rx="11" ry="4" fill="url(#gGlass)" opacity=".55"/>
+    </g>
+  </symbol>
+  <!-- 49 정보 -->
+  <symbol id="ico-info" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gSky)"/>
+      <circle cx="32" cy="19" r="4.5" fill="#fff"/>
+      <rect x="27.5" y="27" width="9" height="20" rx="4.5" fill="#fff"/>
+      <ellipse cx="22" cy="16" rx="11" ry="4" fill="url(#gGlass)" opacity=".55"/>
+    </g>
+  </symbol>
+  <!-- 50 주의 -->
+  <symbol id="ico-warn" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M32 6 L60 54 C61.5 56.5 59.5 59 57 59 H7 C4.5 59 2.5 56.5 4 54 Z" fill="url(#gAmber)"/>
+      <rect x="28.5" y="22" width="7" height="20" rx="3.5" fill="#fff"/>
+      <circle cx="32" cy="49" r="4" fill="#fff"/>
+      <ellipse cx="25" cy="20" rx="8" ry="2.6" fill="url(#gGlass)" opacity=".4"/>
+    </g>
+  </symbol>
+  <!-- 51 새로고침 -->
+  <symbol id="ico-refresh" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gWhite)"/>
+      <path d="M50 32 C50 42 42 50 32 50 C22 50 14 42 14 32 C14 22 22 14 32 14 C39 14 45 18 48 24" fill="none" stroke="url(#gBlue)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M48 10 V25 H34" fill="none" stroke="url(#gBlue)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <!-- 52 삭제 -->
+  <symbol id="ico-trash" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M12 18 H52 L48 56 C47.6 58.4 45.6 60 43 60 H21 C18.4 60 16.4 58.4 16 56 Z" fill="url(#gCoral)"/>
+      <rect x="8" y="12" width="48" height="9" rx="4.5" fill="url(#gRose)"/>
+      <rect x="24" y="4" width="16" height="10" rx="4" fill="url(#gRose)"/>
+      <rect x="25" y="28" width="5" height="22" rx="2.5" fill="#fff" opacity=".7"/>
+      <rect x="35" y="28" width="5" height="22" rx="2.5" fill="#fff" opacity=".7"/>
+    </g>
+  </symbol>
+  <!-- 53 저장 -->
+  <symbol id="ico-save" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M8 12 C8 8 10 6 14 6 H46 L58 18 V52 C58 56 56 58 52 58 H12 C8 58 6 56 6 52 V12 Z" fill="url(#gBlue)"/>
+      <rect x="18" y="8" width="24" height="16" rx="3" fill="url(#gWhite)"/>
+      <rect x="16" y="34" width="32" height="20" rx="4" fill="url(#gSky)"/>
+      <rect x="33" y="12" width="5" height="10" rx="2" fill="url(#gAmber)"/>
+    </g>
+  </symbol>
+  <!-- 54 화살표 -->
+  <symbol id="ico-arrow" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="24" fill="url(#gBlue)"/>
+      <path d="M20 32 H44 M34 21 L45 32 L34 43" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="24" cy="16" rx="10" ry="3.4" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 55 트로피 -->
+  <symbol id="ico-trophy" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M16 10 H48 V28 C48 38 41 45 32 45 C23 45 16 38 16 28 Z" fill="url(#gAmber)"/>
+      <path d="M16 14 H8 C8 26 12 30 18 30 M48 14 H56 C56 26 52 30 46 30" fill="none" stroke="url(#gAmber)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="28" y="44" width="8" height="10" fill="url(#gAmber)"/>
+      <rect x="20" y="52" width="24" height="8" rx="3.5" fill="url(#gOrange)"/>
+      <path d="M32 16 L35 24 L43 24.5 L37 29.5 L39 37 L32 33 L25 37 L27 29.5 L21 24.5 L29 24 Z" fill="#fff" opacity=".75"/>
+      <ellipse cx="24" cy="14" rx="8" ry="2.6" fill="url(#gGlass)" opacity=".5"/>
+    </g>
+  </symbol>
+  <!-- 56 타깃 -->
+  <symbol id="ico-target" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gCoral)"/>
+      <circle cx="32" cy="32" r="18" fill="url(#gWhite)"/>
+      <circle cx="32" cy="32" r="11" fill="url(#gBlue)"/>
+      <circle cx="32" cy="32" r="5" fill="#fff"/>
+      <ellipse cx="22" cy="14" rx="9" ry="3" fill="url(#gGlass)" opacity=".45"/>
+    </g>
+  </symbol>
+  <!-- 57 CSV -->
+  <symbol id="ico-csv" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <path d="M12 5 H38 L52 19 V55 C52 58 50 60 47 60 H16 C13 60 11 58 11 55 V10 C11 7 13 5 12 5 Z" fill="url(#gWhite)"/>
+      <path d="M38 5 L52 19 H42 C39 19 38 18 38 15 Z" fill="url(#gEmerald)"/>
+      <rect x="19" y="28" width="26" height="4" rx="2" fill="url(#gEmerald)"/>
+      <rect x="19" y="37" width="26" height="4" rx="2" fill="#9DDDC9"/>
+      <rect x="19" y="46" width="26" height="4" rx="2" fill="#9DDDC9"/>
+      <rect x="30" y="28" width="4" height="22" fill="#fff"/>
+    </g>
+  </symbol>
+  <!-- 58 나침반 -->
+  <symbol id="ico-compass" viewBox="0 0 64 64">
+    <g filter="url(#fSoft)">
+      <circle cx="32" cy="32" r="26" fill="url(#gLogo)"/>
+      <circle cx="32" cy="32" r="19" fill="#fff" opacity=".94"/>
+      <path d="M32 15 L37.4 28.4 L32 32 L26.6 28.4 Z" fill="url(#gCoral)"/>
+      <path d="M32 49 L26.6 35.6 L32 32 L37.4 35.6 Z" fill="url(#gTeal)"/>
+      <circle cx="32" cy="32" r="3.4" fill="#1E3A8A"/>
+      <ellipse cx="24" cy="18" rx="12" ry="5" fill="url(#gGlass)" opacity=".65"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ========== TOP BAR ========== -->
+<header class="topbar" id="top">
+  <div class="topbar-in wrap">
+    <a class="brand" href="#secHome" aria-label="상권해독 (TradeDecode) 홈으로">
+      <svg class="brand-logo" aria-hidden="true"><use href="#ico-logo"/></svg>
+      <span class="brand-txt">
+        <span class="brand-name">상권해독 <small>TradeDecode</small></span>
+        <span class="brand-sub">상권 입지·손익분기·학군·생활선호도 해독 무료 도우미</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <button type="button" class="chip-btn share-btn" id="btnHeaderShare" title="상권해독 공유하기" aria-label="상권해독 공유하기">
+        <svg aria-hidden="true"><use href="#ico-share"/></svg><span>공유</span>
+      </button>
+      <button type="button" class="chip-btn font-btn" id="btnFont" title="글씨 크기: 보통 / 크게 / 아주 크게" aria-label="글씨 크기 바꾸기">
+        <svg aria-hidden="true"><use href="#ico-font"/></svg><span id="fontLabel">글씨 보통</span>
+      </button>
+      <button type="button" class="chip-btn print-btn" id="btnTopPrint" title="A4 리포트 인쇄·PDF 저장">
+        <svg aria-hidden="true"><use href="#ico-print"/></svg><span class="lbl-long">A4 인쇄</span>
+      </button>
+    </div>
+  </div>
+  <nav class="sec-nav" aria-label="섹션 바로가기">
+    <a href="#secHome"><b>01</b> 해독 홈</a>
+    <a href="#secRegions"><b>02</b> 권역 프리셋</a>
+    <a href="#secDemo"><b>03</b> 인구·가구</a>
+    <a href="#secSchool"><b>04</b> 학군·육아</a>
+    <a href="#secPref"><b>05</b> 생활 선호도</a>
+    <a href="#secSim"><b>06</b> 손익분기</a>
+    <a href="#secCompare"><b>07</b> 3곳 비교</a>
+    <a href="#secCsv"><b>08</b> CSV 분석</a>
+    <a href="#secPortals"><b>09</b> 공공 포털</a>
+    <a href="#secReport"><b>10</b> 리포트·백업</a>
+  </nav>
+</header>
+
+<!-- ========== ONBOARDING GUIDE (#pgGuideBox) ========== -->
+<div class="pgg-shell">
+<div id="pgGuideBox" role="region" aria-label="상권해독 처음 방문 안내">
+  <div class="pgg-top">
+    <div class="pgg-top-l">
+      <span class="pgg-eyebrow">처음 오셨나요?</span>
+      <span class="pgg-top-title">상권해독 (TradeDecode) v1.0 사용 안내</span>
+    </div>
+    <button type="button" class="pgg-toggle" id="pggToggle" aria-expanded="true" aria-controls="pggBody">접기</button>
+  </div>
+  <div class="pgg-body" id="pggBody">
+    <div class="pgg-grid">
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">📖</span>이 플랫폼은?</h3>
+        <p class="pgg-what">공인중개사·소상공인·고객 상담용 <b>상권 입지 해독 무료 도우미</b>예요. 12개 대표 권역의 <b>종합 입지 지수(산식 공개)</b>, 인구·연령·가구, 학군·육아, 10항목 생활 선호도 가중치, <b>업종 적합도·손익분기 시뮬레이터</b>, 후보지 3곳 비교, 공공 CSV/JSON 로컬 분석, <b>A4 인쇄 리포트</b>와 현장 임장 체크리스트를 한곳에서 무료로 제공합니다. 가입·서버 전송 없이 브라우저와 PWA로 씁니다.</p>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🧭</span>사용 방법 3단계</h3>
+        <ol class="pgg-steps">
+          <li><span class="pgg-num" aria-hidden="true">1</span><span class="pgg-step-txt"><b>01 해독 홈·02 권역 프리셋</b>에서 권역을 고르면 종합 지수와 5축 레이더·강점·주의 신호가 바로 갱신됩니다. <b>[산식 보기]</b>로 점수 계산식을 투명하게 확인하세요.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">2</span><span class="pgg-step-txt"><b>05 생활 선호도</b> 슬라이더로 고객 유형별 가중치를 조절해 권역 순위를 다시 매기고, <b>06 손익분기</b>에서 임대료·객단가·원가율을 넣어 <b>일 최소 손님 수·월 순수익·회수 개월</b>을 계산한 뒤 <b>07 3곳 비교</b>로 나란히 놓아 보세요.</span></li>
+          <li><span class="pgg-num" aria-hidden="true">3</span><span class="pgg-step-txt"><b>08 CSV 분석</b>으로 내려받은 공공 데이터를 불러오고, <b>10 리포트·백업</b>에서 임장 체크리스트 15항목과 중개인 메모를 적어 <b>[A4 인쇄]</b>로 고객에게 건넬 요약 리포트를 만들고 JSON으로 백업하세요.</span></li>
+        </ol>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">💡</span>추천 대상 &amp; 꿀팁</h3>
+        <p class="pgg-who"><b>이런 분께 추천해요.</b> 임대차 계약·상가 중개 상담을 하는 <b>공인중개사</b>, 창업·이전 자리를 비교하는 <b>소상공인·예비 창업자</b>, 고객에게 상권 요약을 빠르게 건네야 하는 <b>영업·상권 담당자</b>.</p>
+        <p class="pgg-tip"><b>꿀팁.</b> 글씨가 작으면 오른쪽 위 <b>[글씨 보통]</b>을 눌러 보통 → 크게 → 아주 크게로 바꾸세요. 상단 <b>[공유]</b>로 이 앱을 바로 전달할 수 있고, 08의 <b>[샘플 CSV 불러오기]</b>를 누르면 준비 없이 로컬 분석을 바로 체험해 볼 수 있어요.</p>
+      </div>
+      <div class="pgg-blk">
+        <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🛡️</span>정직한 한계 &amp; 개인정보</h3>
+        <p class="pgg-lim"><b>실시간 공공 API 미연동.</b> GitHub Pages 정적 웹앱이라 정부 API 키·CORS 제한으로 공공 API를 뒤에서 직접 호출하지 않습니다. 내장 수치는 <b>구조화 예시·참고 시뮬레이션 모델</b>이며 실제 통계가 아니므로, <b>계약·출점 전 09 공공 포털에서 최종 실측</b>하세요. CSV/JSON 분석은 브라우저 안에서만 처리(외부 전송 0건)하고, 입력 내용은 이 브라우저(localStorage)에만 저장됩니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero wrap" aria-label="상권해독 소개">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-kicker"><span class="dot"></span>상권 입지 해독 · 무료 · 가입 0원</span>
+      <h1>숫자로 읽는 상권,<br><span class="hl">계약 전에 해독</span>하세요.</h1>
+      <p class="hero-lead">임대료·배후 인구·학군·생활 선호도·손익분기를 한 화면에서 해독합니다. <b>산식 공개 입지 지수</b>, <b>12개 권역 프리셋</b>, <b>업종별 손익분기</b>, <b>후보지 3곳 비교</b>, <b>공공 CSV 로컬 분석</b>, 고객에게 바로 건네는 <b>A4 리포트</b>까지 — 서버 전송 없이 이 브라우저와 PWA로 씁니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#secHome"><svg aria-hidden="true"><use href="#ico-gauge"/></svg>상권 해독 시작</a>
+        <a class="btn btn-soft" href="#secCompare"><svg aria-hidden="true"><use href="#ico-compare"/></svg>후보지 3곳 비교</a>
+      </div>
+      <div class="hero-stats">
+        <span class="hstat"><b>12개</b> 권역 프리셋</span>
+        <span class="hstat"><b>9개</b> 업종 손익분기</span>
+        <span class="hstat"><b>10항목</b> 선호도 가중치</span>
+        <span class="hstat"><b>15항목</b> 임장 체크리스트</span>
+        <span class="hstat"><b>0원</b> · 외부 전송 없음</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-card">
+        <div class="hv-top">
+          <div class="hv-title"><svg aria-hidden="true"><use href="#ico-compass"/></svg>오늘의 해독 미리보기 (예시 모델)</div>
+          <span class="hv-live"><span class="pulse"></span>선택 권역 실시간</span>
+        </div>
+        <div id="heroPreview"></div>
+        <div class="hv-foot">
+          <span>예시·참고 시뮬레이션 모델 · 공식 통계 아님</span>
+          <span class="hv-badge">계약 전 공공 포털 실측 필수</span>
+        </div>
+      </div>
+      <div class="hv-floats">
+        <span class="hv-float"><svg aria-hidden="true"><use href="#ico-shield"/></svg>이 브라우저에만 저장</span>
+        <span class="hv-float"><svg aria-hidden="true"><use href="#ico-sparkle"/></svg>산식 100% 공개</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- ========== 01 DASHBOARD ========== -->
+<section class="sec wrap" id="secHome" aria-labelledby="hHome">
+  <div class="sec-head">
+    <span class="sec-eyebrow">01 · Dashboard</span>
+    <h2 class="sec-title" id="hHome"><svg aria-hidden="true"><use href="#ico-gauge"/></svg>상권 종합 대시보드 — 해독 홈</h2>
+    <p class="sec-lead">권역을 고르면 <b>종합 입지 지수(0~100)</b>, 상권 유형, <b>배후수요·경쟁 여유·학군·생활선호도·안정성 5축 레이더</b>, 강점과 주의 신호가 한 번에 갱신됩니다.</p>
+  </div>
+
+  <div class="notice" role="note">
+    <svg aria-hidden="true"><use href="#ico-warn"/></svg>
+    <div><b>데이터 정직성 안내.</b> 이 앱은 GitHub Pages 정적 웹앱이라 공공 API를 실시간으로 직접 호출하지 않습니다. 내장 권역 수치는 공개 통계의 구조를 참고해 자체 구성한 <b>“구조화 예시·참고 시뮬레이션 모델”</b>이며 실제 공식 통계가 아닙니다. 실제 계약·출점 전에는 <a href="#secPortals">09 공공 포털</a>에서 최종 실측하세요. <span class="badge badge-example" style="margin-left:4px"><svg aria-hidden="true"><use href="#ico-info"/></svg>예시·참고 모델</span></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="row-between">
+      <div class="field" style="flex:1;min-width:220px">
+        <label for="districtSelect">해독할 권역 선택</label>
+        <select class="sel" id="districtSelect" aria-label="권역 선택"></select>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-sm btn-soft" id="btnFormula"><svg aria-hidden="true"><use href="#ico-magnify"/></svg>산식 보기</button>
+        <button type="button" class="btn btn-sm btn-emerald" id="btnToggleCand"><svg aria-hidden="true"><use href="#ico-compare"/></svg><span id="toggleCandLabel">후보지에 추가</span></button>
+        <a class="btn btn-sm" href="#secCompare"><svg aria-hidden="true"><use href="#ico-arrow"/></svg>3곳 비교로</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-grid" style="margin-top:14px">
+    <div class="card" id="dashIndexCard" aria-live="polite"></div>
+    <div class="card" id="dashRadarCard"></div>
+    <div class="card" id="dashSignalCard"></div>
+  </div>
+</section>
+
+<!-- ========== 02 REGIONS ========== -->
+<section class="sec wrap" id="secRegions" aria-labelledby="hRegions">
+  <div class="sec-head">
+    <span class="sec-eyebrow">02 · Regions</span>
+    <h2 class="sec-title" id="hRegions"><svg aria-hidden="true"><use href="#ico-pin"/></svg>전국·로컬 권역 프리셋 (12곳)</h2>
+    <p class="sec-lead">포항 흥해읍·장량동·두호동, 경주 보문·황남, 서울 연남·성수·역삼, 부산 해운대 우동, 대구 범어, 인천 송도, 세종 도담 — 12개 권역의 <b>구조화 참고 모델</b>입니다. 카드를 누르면 01 해독 홈의 선택 권역이 바뀝니다.</p>
+  </div>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:10px">
+      <span class="badge badge-example"><svg aria-hidden="true"><use href="#ico-info"/></svg>구조화 예시·참고 모델 (공식 통계 아님)</span>
+      <span class="small muted">카드를 누르면 선택 · <span style="color:#059669;font-weight:900">후보</span> 표시는 07 비교에 포함된 권역</span>
+    </div>
+    <div class="district-grid" id="districtGrid"></div>
+  </div>
+</section>
+
+<!-- ========== 03 DEMOGRAPHICS ========== -->
+<section class="sec wrap" id="secDemo" aria-labelledby="hDemo">
+  <div class="sec-head">
+    <span class="sec-eyebrow">03 · Population</span>
+    <h2 class="sec-title" id="hDemo"><svg aria-hidden="true"><use href="#ico-users"/></svg>인구·연령·가구 분포 해독</h2>
+    <p class="sec-lead">연령대별 가로 막대, 1인·2인·3~4인·5인 이상 가구 도넛, 상주·직장·유동 시간대별 수요 곡선, 업종별 핵심 타깃 적합도를 확인합니다.</p>
+  </div>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:10px">
+      <div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-users"/></svg><span id="demoTitle">권역</span> 인구 구조</div>
+      <span class="badge badge-example"><svg aria-hidden="true"><use href="#ico-info"/></svg>예시·참고 모델</span>
+    </div>
+    <div class="kpi-grid" id="demoKpis"></div>
+    <div style="margin-top:14px" class="chart-box" id="ageChart"></div>
+    <div class="small muted" style="margin-top:6px">※ 연령대 비율은 예시 모델 값이며, 공식 연령별 인구는 KOSIS·SGIS에서 확인하세요.</div>
+  </div>
+  <div class="grid-2" style="margin-top:14px">
+    <div class="card">
+      <div class="card-title"><svg aria-hidden="true"><use href="#ico-donut"/></svg>가구 유형 도넛</div>
+      <div class="chart-box" id="householdChart"></div>
+      <div class="legend-dots" id="householdLegend"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><svg aria-hidden="true"><use href="#ico-line"/></svg>시간대별 수요 곡선 (상주·직장·유동)</div>
+      <div class="chart-box" id="demandChart"></div>
+      <div class="legend" id="demandLegend">
+        <span><i style="background:#2563EB"></i>상주 수요</span>
+        <span><i style="background:#7C3AED"></i>직장 수요</span>
+        <span><i style="background:#10B981"></i>유동 수요</span>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="row-between">
+      <div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-target"/></svg>업종별 핵심 타깃 적합도 판정</div>
+      <div class="row">
+        <label for="bizSelectDemo" class="small muted" style="font-weight:800">기준 업종</label>
+        <select class="sel" id="bizSelectDemo" style="width:auto;min-width:170px"></select>
+      </div>
+    </div>
+    <p class="card-sub" style="margin-top:8px">적합도 = <b>연령 25% · 가구 15% · 시간대 수요 25% · 생활환경 20% · 학군 가중(업종별 2~25%)</b>를 권역 데이터에 적용해 계산합니다. 업종을 누르면 06 손익분기와도 연동됩니다.</p>
+    <div class="grid-2">
+      <div id="fitSummary"></div>
+      <div class="fit-list" id="fitList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 04 SCHOOL ========== -->
+<section class="sec wrap" id="secSchool" aria-labelledby="hSchool">
+  <div class="sec-head">
+    <span class="sec-eyebrow">04 · School &amp; Care</span>
+    <h2 class="sec-title" id="hSchool"><svg aria-hidden="true"><use href="#ico-school"/></svg>학군·교육·육아 인프라 해독</h2>
+    <p class="sec-lead">초·중·고 접근성, 배정·통학 편의 체크, 학원가·도서관·키즈/돌봄 밀도, 학령인구 선호도 점수를 확인하고 <b>학교알리미 공식 직링크</b>로 실측하세요. 권역별 메모도 저장됩니다.</p>
+  </div>
+  <div class="card" id="schoolBody"></div>
+</section>
+
+<!-- ========== 05 PREFERENCE ========== -->
+<section class="sec wrap" id="secPref" aria-labelledby="hPref">
+  <div class="sec-head">
+    <span class="sec-eyebrow">05 · Lifestyle Weights</span>
+    <h2 class="sec-title" id="hPref"><svg aria-hidden="true"><use href="#ico-sliders"/></svg>생활 선호도·집객 시설 10항목 레이더</h2>
+    <p class="sec-lead">10개 생활 선호 항목의 <b>가중치 슬라이더</b>를 직접 조절하거나 고객 유형 프리셋을 고르면, 12개 권역의 맞춤 순위가 <b>실시간으로 다시 계산</b>됩니다.</p>
+  </div>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:8px">
+      <div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-heart"/></svg>고객 유형별 가중치 프리셋</div>
+      <button type="button" class="btn btn-xs btn-warm" id="btnResetWeights"><svg aria-hidden="true"><use href="#ico-refresh"/></svg>가중치 초기화</button>
+    </div>
+    <div class="preset-row" id="presetRow"></div>
+    <div class="pref-grid">
+      <div class="card" style="box-shadow:none;background:rgba(246,250,255,.8)">
+        <div class="card-title"><svg aria-hidden="true"><use href="#ico-sliders"/></svg>항목별 가중치 (0~5)</div>
+        <div class="slider-list" id="sliderList"></div>
+      </div>
+      <div>
+        <div class="card" style="box-shadow:none;background:rgba(246,250,255,.8)">
+          <div class="card-title"><svg aria-hidden="true"><use href="#ico-radar"/></svg><span id="prefRadarTitle">권역</span> 10항목 생활 선호도</div>
+          <div class="chart-box" id="prefRadar"></div>
+          <div class="legend"><span><i style="background:#2563EB"></i>권역 점수(0~100)</span><span><i style="background:#F43F5E"></i>내 가중치(정규화 점선)</span></div>
+        </div>
+        <div class="card" style="box-shadow:none;background:rgba(246,250,255,.8);margin-top:14px">
+          <div class="card-title"><svg aria-hidden="true"><use href="#ico-trophy"/></svg>가중치 반영 실시간 권역 순위</div>
+          <div class="rank-list" id="rankList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 06 SIMULATOR ========== -->
+<section class="sec wrap" id="secSim" aria-labelledby="hSim">
+  <div class="sec-head">
+    <span class="sec-eyebrow">06 · Break-even Simulator</span>
+    <h2 class="sec-title" id="hSim"><svg aria-hidden="true"><use href="#ico-coin"/></svg>업종 적합도·경쟁 밀도 &amp; 손익분기 시뮬레이터</h2>
+    <p class="sec-lead">업종과 임대 조건·원가율·객단가를 넣으면 <b>일 최소 필요 손님 수</b>, <b>월 예상 순수익</b>, <b>매출 -20%~+20% 5시나리오</b>, <b>보증금 회수 개월 수</b>를 자동 계산합니다.</p>
+  </div>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:10px">
+      <div class="row">
+        <label for="bizSelectSim" class="small muted" style="font-weight:800">업종</label>
+        <select class="sel" id="bizSelectSim" style="width:auto;min-width:180px"></select>
+        <span class="badge badge-blue" id="simFitBadge"></span>
+      </div>
+      <button type="button" class="btn btn-xs btn-warm" id="btnResetSim"><svg aria-hidden="true"><use href="#ico-refresh"/></svg>권역·업종 기본값으로 되돌리기</button>
+    </div>
+    <div class="sim-grid">
+      <div>
+        <div class="form-grid cols3">
+          <div class="field"><label for="simDeposit">보증금 (만원)</label><input class="inp" id="simDeposit" type="number" inputmode="numeric" min="0" step="100"></div>
+          <div class="field"><label for="simMonthly">월세 (만원)</label><input class="inp" id="simMonthly" type="number" inputmode="numeric" min="0" step="10"></div>
+          <div class="field"><label for="simMaint">관리비 (만원)</label><input class="inp" id="simMaint" type="number" inputmode="numeric" min="0" step="5"></div>
+          <div class="field"><label for="simStaff">인건비 (월, 만원)</label><input class="inp" id="simStaff" type="number" inputmode="numeric" min="0" step="10"></div>
+          <div class="field"><label for="simCostRate">원가율 (%)</label><input class="inp" id="simCostRate" type="number" inputmode="decimal" min="0" max="100" step="1"></div>
+          <div class="field"><label for="simAvgPrice">객단가 (원)</label><input class="inp" id="simAvgPrice" type="number" inputmode="numeric" min="0" step="500"></div>
+          <div class="field"><label for="simDailyCustomers">하루 예상 손님 (명)</label><input class="inp" id="simDailyCustomers" type="number" inputmode="numeric" min="0" step="1"></div>
+          <div class="field"><label for="simDays">월 영업일 (일)</label><input class="inp" id="simDays" type="number" inputmode="numeric" min="1" max="31" step="1"></div>
+        </div>
+        <div class="small muted" style="margin-top:8px;line-height:1.6">※ 고정비 = 월세 + 관리비 + 인건비. 순수익 = 매출 × (1 − 원가율) − 고정비. 회수 개월은 <b>보증금 기준</b>이며 시설·인테리어·권리금 투자는 제외합니다. 단가·물가 상승률·세금은 반영하지 않은 단순 시뮬레이션입니다.</div>
+        <div class="bep-flag" id="simTip" style="display:none"></div>
+      </div>
+      <div>
+        <div class="result-grid" id="simResults"></div>
+        <div class="chart-box" id="simChart" style="margin-top:12px"></div>
+        <div class="legend"><span><i style="background:#10B981"></i>흑자(순수익 +)</span><span><i style="background:#F43F5E"></i>적자(순수익 −)</span><span class="muted">매출 -20% · -10% · 기준 · +10% · +20%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 07 COMPARE ========== -->
+<section class="sec wrap" id="secCompare" aria-labelledby="hCompare">
+  <div class="sec-head">
+    <span class="sec-eyebrow">07 · Compare 3</span>
+    <h2 class="sec-title" id="hCompare"><svg aria-hidden="true"><use href="#ico-compare"/></svg>후보지 최대 3곳 나란히 비교표</h2>
+    <p class="sec-lead">저장한 후보 권역(또는 직접 입력한 자리) 최대 3곳을 인구·학군·선호도·임대료·손익분기·강점/주의 항목으로 나란히 비교합니다. <b>유리한 항목은 초록색 “우위”</b>로 표시됩니다.</p>
+  </div>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:8px">
+      <div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-pin"/></svg>비교 후보 (<span id="candCount">0</span>/3)</div>
+      <div class="row">
+        <button type="button" class="btn btn-sm btn-emerald" id="btnAddCand2"><svg aria-hidden="true"><use href="#ico-check"/></svg>현재 권역 후보에 추가</button>
+        <button type="button" class="btn btn-sm btn-warm" id="btnClearCands"><svg aria-hidden="true"><use href="#ico-trash"/></svg>후보 비우기</button>
+      </div>
+    </div>
+    <div class="cand-chips" id="candChips"></div>
+
+    <details class="card" style="box-shadow:none;background:rgba(246,250,255,.85);margin-top:6px">
+      <summary style="cursor:pointer;font-weight:900;font-size:.84rem">＋ 직접 입력한 자리(커스텀 후보) 추가</summary>
+      <div class="form-grid" style="margin-top:10px">
+        <div class="field"><label for="custName">후보 이름 *</label><input class="inp" id="custName" type="text" maxlength="30" placeholder="예: 흥해읍 OO로 1층"></div>
+        <div class="field"><label for="custPop">배후 인구 (명)</label><input class="inp" id="custPop" type="number" min="0" step="100" placeholder="예: 30000"></div>
+        <div class="field"><label for="custSchool">학군 점수 (0~100)</label><input class="inp" id="custSchool" type="number" min="0" max="100" placeholder="예: 70"></div>
+        <div class="field"><label for="custPref">생활 선호도 (0~100)</label><input class="inp" id="custPref" type="number" min="0" max="100" placeholder="예: 75"></div>
+        <div class="field"><label for="custDeposit">보증금 (만원)</label><input class="inp" id="custDeposit" type="number" min="0" step="100" placeholder="예: 2000"></div>
+        <div class="field"><label for="custRent">월세 (만원)</label><input class="inp" id="custRent" type="number" min="0" step="10" placeholder="예: 150"></div>
+        <div class="field"><label for="custStrengths">강점 메모</label><input class="inp" id="custStrengths" type="text" maxlength="80" placeholder="예: 초등 도보 5분"></div>
+        <div class="field"><label for="custCautions">주의 메모</label><input class="inp" id="custCautions" type="text" maxlength="80" placeholder="예: 저녁 유동 감소"></div>
+      </div>
+      <div style="margin-top:8px"><button type="button" class="btn btn-sm btn-primary" id="btnAddCustom"><svg aria-hidden="true"><use href="#ico-check"/></svg>커스텀 후보 추가</button></div>
+    </details>
+    <div id="customChips" class="cand-chips" style="margin-top:8px"></div>
+
+    <div class="chart-box" id="compareChart" style="margin-top:12px"></div>
+    <div class="legend"><span><i style="background:#2563EB"></i>종합 입지 지수</span><span><i style="background:#7C3AED"></i>학군 점수</span><span><i style="background:#10B981"></i>가중 생활 선호도</span></div>
+    <div class="tbl-wrap" style="margin-top:12px" id="compareTable"></div>
+    <div class="tbl-note">※ 비교표는 현재 06의 업종·원가율·객단가·영업일 설정을 후보별 임대료(보증금·월세·관리비)에 적용해 계산합니다. 초록 “우위”는 숫자가 높을수록 유리한 항목(지수·인구·학군·선호도·순수익)은 최댓값, 부담이 큰 항목(월세·보증금·최소 손님·회수 개월)은 최솟값 기준입니다. 고정비가 높은 직접 입력 후보는 06의 관리비·인건비를 그대로 적용합니다.</div>
+  </div>
+</section>
+
+<!-- ========== 08 CSV ========== -->
+<section class="sec wrap" id="secCsv" aria-labelledby="hCsv">
+  <div class="sec-head">
+    <span class="sec-eyebrow">08 · Local CSV/JSON Analyzer</span>
+    <h2 class="sec-title" id="hCsv"><svg aria-hidden="true"><use href="#ico-csv"/></svg>공공 CSV/JSON 로컬 데이터 분석기</h2>
+    <p class="sec-lead">소상공인365·서울열린데이터·KOSIS·SGIS·공공데이터포털에서 내려받은 CSV/JSON 파일을 끌어 놓으면 <b>브라우저 안에서만</b> 컬럼을 자동 감지해 요약 통계·분포 차트를 만듭니다. <b>외부 전송 0건.</b></p>
+  </div>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:10px">
+      <span class="badge badge-teal"><svg aria-hidden="true"><use href="#ico-shield"/></svg>브라우저 내 처리 · 외부 전송 0건</span>
+      <div class="row">
+        <button type="button" class="btn btn-sm btn-emerald" id="btnCsvSample"><svg aria-hidden="true"><use href="#ico-sparkle"/></svg>샘플 CSV 불러오기 (원클릭 체험)</button>
+        <button type="button" class="btn btn-sm btn-soft" id="btnCsvDownload"><svg aria-hidden="true"><use href="#ico-download"/></svg>샘플 CSV 내려받기</button>
+      </div>
+    </div>
+    <div class="drop-zone" id="csvDrop" tabindex="0" role="button" aria-label="CSV 또는 JSON 파일 끌어 놓기 또는 눌러서 선택">
+      <svg aria-hidden="true"><use href="#ico-upload"/></svg>
+      <div class="dz-title">CSV/JSON 파일을 여기로 끌어 놓거나 눌러서 선택</div>
+      <div class="dz-sub">지원: .csv (쉼표 구분, 첫 줄 헤더) · .json (객체 배열) · 파일은 이 브라우저 밖으로 나가지 않습니다</div>
+      <input type="file" id="csvFile" accept=".csv,.json,text/csv,application/json" class="sr-only" aria-label="CSV 또는 JSON 파일 선택">
+    </div>
+    <div id="csvResult" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ========== 09 PORTALS ========== -->
+<section class="sec wrap" id="secPortals" aria-labelledby="hPortals">
+  <div class="sec-head">
+    <span class="sec-eyebrow">09 · Public Portals &amp; Compare</span>
+    <h2 class="sec-title" id="hPortals"><svg aria-hidden="true"><use href="#ico-globe"/></svg>공공 포털 원클릭 딥링크 허브 &amp; 일반 카테고리 비교표</h2>
+    <p class="sec-lead">공식 정부·공공기관 포털 6곳으로 바로 이동해 최신 실측 데이터를 확인하세요. 아래 비교표는 특정 민간 서비스 실명 없이 <b>일반 카테고리</b>로만 비교했습니다.</p>
+  </div>
+  <div class="portal-grid" id="portalGrid"></div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-title"><svg aria-hidden="true"><use href="#ico-compare"/></svg>상권해독 vs 일반 카테고리 비교표</div>
+    <p class="card-sub">2026-12-21 확인 기준 · 공개 정보와 일반적 특성에 근거한 요약이며, 개별 서비스의 요금·기능은 달라질 수 있습니다.</p>
+    <div class="tbl-wrap" id="compareCatTable"></div>
+    <div class="tbl-note">출처·한계: 상권해독의 내장 수치는 <b>예시 모델</b>이며, 공공 포털 수치는 각 기관의 공식 발표 기준입니다. 일반 민간 지도형 앱·유료 구독형 분석 툴의 가격과 데이터 범위는 서비스별로 상이하므로 계약 전 각 서비스의 공식 안내를 직접 확인하세요.</div>
+  </div>
+</section>
+
+<!-- ========== 10 REPORT ========== -->
+<section class="sec wrap" id="secReport" aria-labelledby="hReport">
+  <div class="sec-head">
+    <span class="sec-eyebrow">10 · Report &amp; Backup</span>
+    <h2 class="sec-title" id="hReport"><svg aria-hidden="true"><use href="#ico-report"/></svg>고객 응대용 A4 리포트 · 임장 체크리스트 · 백업/복원</h2>
+    <p class="sec-lead">현장 임장 체크리스트 15항목과 중개인 메모를 적고, 확인일을 넣으면 <b>고객에게 바로 건넬 A4 리포트</b>가 자동으로 만들어집니다. HTML·TXT·CSV(BOM)·JSON으로 백업·복원하세요.</p>
+  </div>
+
+  <div class="card">
+    <div class="row-between">
+      <div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-checklist"/></svg>현장 임장 체크리스트 15항목</div>
+      <span class="cl-progress" id="clProgress">0 / 15 확인</span>
+    </div>
+    <div class="checklist-grid" id="checklistList" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><svg aria-hidden="true"><use href="#ico-memo"/></svg>리포트 설정 (중개인 메모·확인일)</div>
+    <div class="form-grid">
+      <div class="field"><label for="reportDate">확인일</label><input class="inp" id="reportDate" type="date"></div>
+      <div class="field" style="grid-column:span 3"><label for="reportMemo">중개인 메모 (고객 상담 메모·현장 특이사항)</label><textarea class="inp" id="reportMemo" rows="2" maxlength="600" placeholder="예: 1층 모서리 상가, 앞 주차 2대 가능, 저녁 9시 이후 유동 감소 — 주말 재방문 예정"></textarea></div>
+    </div>
+    <div class="report-tools" style="margin-top:12px">
+      <button type="button" class="btn btn-primary" id="btnPrint"><svg aria-hidden="true"><use href="#ico-print"/></svg>A4 인쇄 / PDF 저장</button>
+      <button type="button" class="btn btn-sm btn-soft" id="btnShareReport"><svg aria-hidden="true"><use href="#ico-share"/></svg>리포트 공유 문구 복사</button>
+      <button type="button" class="btn btn-sm" id="btnHtml"><svg aria-hidden="true"><use href="#ico-download"/></svg>HTML 저장</button>
+      <button type="button" class="btn btn-sm" id="btnTxt"><svg aria-hidden="true"><use href="#ico-download"/></svg>TXT 저장</button>
+      <button type="button" class="btn btn-sm" id="btnCsv"><svg aria-hidden="true"><use href="#ico-csv"/></svg>CSV(BOM) 저장</button>
+      <button type="button" class="btn btn-sm btn-violet" id="btnBackup"><svg aria-hidden="true"><use href="#ico-save"/></svg>JSON 백업</button>
+      <button type="button" class="btn btn-sm btn-emerald" id="btnRestore"><svg aria-hidden="true"><use href="#ico-backup"/></svg>JSON 복원</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" class="sr-only" aria-label="JSON 백업 파일 선택">
+      <button type="button" class="btn btn-sm btn-warm" id="btnResetAll"><svg aria-hidden="true"><use href="#ico-trash"/></svg>전체 초기화</button>
+    </div>
+    <div class="small muted" style="margin-top:4px">입력한 내용은 이 브라우저(localStorage)에 자동 저장됩니다. 기기 변경·브라우저 정리 전에는 <b>JSON 백업</b>을 받아 두세요.</div>
+  </div>
+
+  <div class="card">
+    <div class="row-between no-print" style="margin-bottom:10px">
+      <div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-report"/></svg>A4 리포트 미리보기</div>
+      <span class="badge badge-example"><svg aria-hidden="true"><use href="#ico-info"/></svg>예시·참고 모델 고지 자동 포함</span>
+    </div>
+    <div class="report-sheet" id="reportSheet"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <b>상권해독 (TradeDecode) v1.0</b> · 상권 입지·손익분기·학군·생활선호도 해독 무료 도우미 · GitHub Pages 정적 웹앱 / 오프라인 PWA<br>
+  외부 CDN·웹폰트·외부 이미지 0건 · 100% 자체 제작 3D 인라인 SVG 아이콘 · 서버 전송 없음(브라우저 localStorage 저장)<br>
+  내장 데이터는 <b>구조화 예시·참고 시뮬레이션 모델</b>입니다. 계약·출점 전 소상공인365·서울시 우리마을가게 상권분석·KOSIS·SGIS·학교알리미·공공데이터포털에서 최종 실측하세요.
+</footer>
+
+<!-- ========== FORMULA MODAL ========== -->
+<div class="modal" id="formulaModal" hidden role="dialog" aria-modal="true" aria-labelledby="formulaTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="formulaTitle"><svg aria-hidden="true"><use href="#ico-magnify"/></svg>종합 입지 지수 산식 (투명 공개)</h3>
+      <button type="button" class="btn btn-xs" id="btnCloseFormula">닫기 ✕</button>
+    </div>
+    <div id="formulaBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
