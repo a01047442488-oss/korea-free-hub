@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ko" data-fs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시드머니 점프 (SeedMoney Jump) — 1,000만 → 2,000만 → 4,000만 시드머니 점프 로드맵</title>
+<meta name="description" content="시드머니 점프 (SeedMoney Jump) v1.0 — 1,000만 원 → 2,000만 원 → 4,000만 원 성장 로드맵, 추천 시드머니 점프 프로그램 5선, 복리 회전 시뮬레이터, 1/3 안전 집행 플래너, 정부 지원금 매칭 타임라인, 손실 방어 계산기, 무기 진단 매칭, 합법성 체크, A4 실행계획서를 제공하는 무료 오프라인 PWA. 주식·코인·확정수익 없이 합법적인 실전 사업 프로그램만 다룹니다.">
+<meta name="theme-color" content="#059669">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="시드머니 점프">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 공용 3D 글로시 아이콘 그라데이션 정의 (외부 자산 0건, 전부 인라인 SVG) -->
+<svg id="smjDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="smjg-em" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="smjg-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="smjg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="smjg-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <linearGradient id="smjg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="smjg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#9d174d"/></linearGradient>
+    <linearGradient id="smjg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="smjg-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#3730a3"/></linearGradient>
+    <linearGradient id="smjg-lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bef264"/><stop offset=".5" stop-color="#84cc16"/><stop offset="1" stop-color="#3f6212"/></linearGradient>
+    <linearGradient id="smjg-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".5" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <filter id="smjg-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#0f172a" flood-opacity=".32"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="시드머니 점프 홈">
+      <span class="brand-logo" id="brandLogo"></span>
+      <span class="brand-text">
+        <strong>시드머니 점프</strong>
+        <small>SeedMoney Jump · v1.0</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="fs-group" role="group" aria-label="큰 글씨 설정">
+        <button type="button" class="fs-btn" data-size="0">보통</button>
+        <button type="button" class="fs-btn" data-size="1" title="글자 1.15배">크게</button>
+      </div>
+      <button type="button" id="btnShare" class="share-pill" aria-label="공유하기">
+        <span class="share-ic" id="shareIcon"></span><span class="share-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="eyebrow"><span id="heroEyebrowIc"></span> 합법 · 비주식 · 비코인 · 실전 사업 시드 성장 로드맵</span>
+      <h1><span class="grad-text">1,000만</span> → <span class="grad-text2">2,000만</span> → <span class="grad-text3">4,000만</span><br>시드머니, <em>점프</em>할 수 있을까?</h1>
+      <p>확정 수익도, 주식·코인도 없습니다. <b>추천 시드머니 점프 프로그램 5선</b>과
+        <b>복리 회전 시뮬레이터</b>, <b>1/3 안전 집행 플래너</b>, <b>2026~2027 정부 지원금 캘린더</b>로
+        내 시드머니가 어디서 어떻게 불어나는지 숫자와 근거로 직접 확인하고 계산합니다.
+        결과는 <b>가상 시뮬레이션</b>이며 미래 수익을 보장하지 않습니다.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn primary big" id="btnHeroPrograms"><span class="btn-ic" data-ic="star"></span> 추천 프로그램 5선 보기</button>
+        <button type="button" class="btn ghost big" id="btnHeroSim"><span class="btn-ic" data-ic="refresh"></span> 내 시드머니로 시뮬레이션</button>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">추천 프로그램 5선</span>
+        <span class="chip">2× · 4× · 10× 역산</span>
+        <span class="chip">1/3 분할 + 25~30% 비상금</span>
+        <span class="chip">지원금 3단계 트랙</span>
+        <span class="chip">30% 손실 컷</span>
+        <span class="chip">무료 · 회원가입 없음</span>
+        <span class="chip">외부 전송 0건</span>
+        <span class="chip">오프라인 PWA</span>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual" aria-hidden="true">
+      <svg class="hero-svg" viewBox="0 0 440 330" role="img" aria-label="1,000만 원, 2,000만 원, 4,000만 원으로 이어지는 성장 계단 그래픽">
+        <defs>
+          <linearGradient id="smj-hsb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+          <linearGradient id="smj-hsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+          <linearGradient id="smj-hse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#047857"/></linearGradient>
+          <linearGradient id="smj-harrow" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0ea5e9"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#84cc16"/></linearGradient>
+          <filter id="smj-hsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0f172a" flood-opacity=".22"/></filter>
+        </defs>
+        <ellipse cx="220" cy="300" rx="190" ry="18" fill="#0f172a" opacity=".10"/>
+        <g filter="url(#smj-hsh)">
+          <rect x="34" y="120" width="356" height="170" rx="30" fill="#ffffff" opacity=".92"/>
+          <rect x="34" y="120" width="356" height="170" rx="30" fill="none" stroke="#fff" stroke-width="3"/>
+        </g>
+        <g stroke="#6366f1" stroke-opacity=".14" stroke-width="2">
+          <line x1="58" y1="200" x2="368" y2="200"/><line x1="58" y1="236" x2="368" y2="236"/><line x1="58" y1="266" x2="368" y2="266"/>
+        </g>
+        <g>
+          <rect x="76" y="198" width="74" height="72" rx="14" fill="url(#smj-hsb)"/>
+          <rect x="86" y="208" width="14" height="52" rx="7" fill="#fff" opacity=".35"/>
+          <text x="113" y="188" text-anchor="middle" font-size="15" font-weight="800" fill="#be123c">1,000만</text>
+        </g>
+        <g>
+          <rect x="176" y="150" width="74" height="120" rx="14" fill="url(#smj-hsg)"/>
+          <rect x="186" y="160" width="14" height="100" rx="7" fill="#fff" opacity=".38"/>
+          <rect x="178" y="124" width="70" height="23" rx="9" fill="#fff" opacity=".86"/>
+          <text x="213" y="141" text-anchor="middle" font-size="15" font-weight="800" fill="#b45309">2,000만</text>
+        </g>
+        <g>
+          <rect x="276" y="82" width="74" height="188" rx="14" fill="url(#smj-hse)"/>
+          <rect x="286" y="92" width="14" height="164" rx="7" fill="#fff" opacity=".38"/>
+          <text x="313" y="72" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">4,000만</text>
+        </g>
+        <path d="M64 262 C 150 240, 190 170, 300 96" fill="none" stroke="url(#smj-harrow)" stroke-width="11" stroke-linecap="round"/>
+        <path d="M272 84 L 322 70 L 320 122 Z" fill="#84cc16"/>
+        <path d="M64 258 C 150 232, 180 170, 270 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <g transform="translate(338 196)">
+          <ellipse cx="0" cy="16" rx="34" ry="13" fill="#b45309"/>
+          <ellipse cx="0" cy="9" rx="34" ry="13" fill="#fde047"/>
+          <ellipse cx="0" cy="1" rx="34" ry="13" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+          <path d="M-18 -2 A 18 8 0 0 1 6 -8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <path d="M68 78 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4z" fill="#fff" opacity=".95"/>
+        <path d="M392 60 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#fde68a"/>
+        <text x="38" y="322" font-size="12" font-weight="700" fill="#64748b">가상 예시 · 수익 보장 아님</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="pgGuideBox" class="guide-box" aria-label="온보딩 안내">
+    <div class="guide-head">
+      <span class="guide-ic" id="guideIc"></span>
+      <h2>처음 오셨나요? <small>이 플랫폼은? · 사용 방법 · 추천 대상</small></h2>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-col">
+        <h3><span class="guide-num">1</span> 이 플랫폼은?</h3>
+        <p><b>시드머니 점프 (SeedMoney Jump)</b>는 1,000만 원 같은 씨앗 자금을
+          <b>2,000만 → 4,000만</b>으로 키우는 <b>합법적 사업 프로그램 5선</b>과
+          <b>복리 회전·1/3 분할·손실 한도·지원금 매칭</b>을 숫자로 계산해 보는
+          <b>무료 시드 성장 시뮬레이터</b>입니다. 주식·코인·확정수익 상품은 다루지 않습니다.</p>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">2</span> 사용 방법 (3단계)</h3>
+        <ol>
+          <li><b>프로그램 5선 보기</b> — 내 상황에 맞는 프로그램을 고르고 [시뮬레이터에 적용]을 누릅니다.</li>
+          <li><b>숫자로 확인</b> — 시드머니·순마진·회전 주기·재투자율을 넣어 2×·4× 도달 회전 수와 개월 수를 확인하고, 1/3 플래너와 손실 방어로 안전선을 잡습니다.</li>
+          <li><b>실행서로 저장</b> — A4 1장 실행계획서를 인쇄·PNG·복사로 남기고, 시나리오를 저장·JSON 백업합니다.</li>
+        </ol>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">3</span> 추천 대상</h3>
+        <ul>
+          <li>1,000만 원 안팎의 씨앗 자금으로 <b>합법적인 제2의 수입</b>을 만들고 싶은 분</li>
+          <li>자격증·경력·매장·고객 네트워크를 <b>어떤 프로그램에 쓸지</b> 정하지 못한 분</li>
+          <li>정부 지원금 <b>예비→초기→도약 3단계 트랙</b>을 준비하는 예비·초기 창업자, 소상공인</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="honestBanner" class="honest-banner" aria-label="정직한 한계 안내">
+    <span class="honest-ic" data-ic="warn"></span>
+    <div>
+      <b>정직한 한계 안내</b> — 모든 수치는 입력값으로 계산한 <b>가상 시뮬레이션</b>이며 미래 수익을 보장하지 않습니다.
+      이 앱은 <b>주식·코인·펀드·확정수익 상품을 권유하지 않습니다.</b> 정부 지원금 규모·비율·일정은 반드시
+      <b>공식 공고문</b>으로 확인하세요. 계산 결과는 참고용이며 투자·사업 판단의 최종 책임은 본인에게 있습니다.
+    </div>
+  </section>
+
+  <nav id="tabbar" class="tabs" role="tablist" aria-label="주요 기능 탭"></nav>
+
+  <!-- ============ TAB 1: 종합 대시보드 ============ -->
+  <section class="tab-panel active" data-panel="dashboard" role="tabpanel" aria-label="종합 대시보드">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="home"></span> 종합 대시보드 <small>1,000만 → 2,000만 → 4,000만 점프 로드맵</small></h2>
+    </div>
+    <div id="dashKpis" class="kpi-grid"></div>
+
+    <div class="grid-2">
+      <div class="card" id="roadmapCard">
+        <div class="card-head">
+          <h3><span class="ci" data-ic="rocket"></span> 점프 로드맵</h3>
+          <span class="badge soft" id="roadmapBadge">가상 시뮬레이션</span>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>현재 시드머니 (원)</span>
+            <input type="number" id="seedInput" min="1000000" max="100000000" step="100000" value="10000000" inputmode="numeric">
+          </label>
+          <div class="field">
+            <span>목표 배수</span>
+            <div class="seg" id="dashMult" role="group" aria-label="목표 배수">
+              <button type="button" data-mult="2">2×</button>
+              <button type="button" data-mult="4">4×</button>
+              <button type="button" data-mult="10">10×</button>
+            </div>
+          </div>
+        </div>
+        <div class="chips-row" id="seedChips">
+          <button type="button" class="chip-btn" data-seed="10000000">1,000만</button>
+          <button type="button" class="chip-btn" data-seed="20000000">2,000만</button>
+          <button type="button" class="chip-btn" data-seed="50000000">5,000만</button>
+          <button type="button" class="chip-btn" data-seed="100000000">1억</button>
+        </div>
+        <div id="roadmapSteps" class="roadmap-steps"></div>
+        <p class="hint">※ 도달 회전 수·기간은 3번 [복리 회전 시뮬레이터]의 입력값(순마진·회전 주기·재투자율)으로 계산됩니다.</p>
+      </div>
+
+      <div class="card" id="riskCard">
+        <div class="card-head">
+          <h3><span class="ci" data-ic="shield"></span> 성공 / 실패 리스크 게이지</h3>
+          <span class="badge soft">참고 지표</span>
+        </div>
+        <div id="riskGauge" class="gauge-wrap"></div>
+        <div id="riskLabel" class="gauge-label"></div>
+        <ul id="riskFactors" class="factor-list"></ul>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="dashRuleCard">
+        <div class="card-head">
+          <h3><span class="ci" data-ic="pie"></span> 1/3 분할 집행 원칙</h3>
+          <button type="button" class="btn ghost small" id="btnDashPlanner">1/3 플래너 열기 →</button>
+        </div>
+        <div id="dashSplitBar" class="split-bar"></div>
+        <div id="dashSplitText" class="split-text"></div>
+        <ul class="rule-bullets">
+          <li><b>첫 1/3</b>만 먼저 써서 "팔릴까?"를 검증합니다.</li>
+          <li>매출이 확인되면 <b>둘째 1/3</b>로 증액합니다.</li>
+          <li><b>마지막 1/3</b>은 비상금 보존선 — 시드의 <b>25~30%</b>는 절대 잠급니다.</li>
+        </ul>
+      </div>
+      <div class="card" id="dashRec">
+        <div class="card-head">
+          <h3><span class="ci" data-ic="bulb"></span> 지금 내게 맞는 프로그램</h3>
+          <button type="button" class="btn ghost small" id="btnDashWeapon">무기 진단 →</button>
+        </div>
+        <div id="dashRecBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: 추천 프로그램 5선 ============ -->
+  <section class="tab-panel" data-panel="programs" role="tabpanel" aria-label="추천 시드머니 점프 프로그램 5선">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="star"></span> ⭐ 추천 시드머니 점프 프로그램 5선 <small>2026 국내외 실전 데이터 기반 · 100% 합법 비주식·비코인</small></h2>
+    </div>
+    <p class="lead">카드의 <b>[시뮬레이터에 적용]</b>을 누르면 해당 프로그램의 마진·회전 주기·재투자 가정이 3번 시뮬레이터에 자동 입력되고 대시보드·실행서에도 반영됩니다. 카드를 누르면 아래 상세가 펼쳐집니다.</p>
+    <div id="programCards" class="program-grid"></div>
+    <div id="programDetail" class="card program-detail" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ TAB 3: 복리 회전 시뮬레이터 ============ -->
+  <section class="tab-panel" data-panel="sim" role="tabpanel" aria-label="복리 회전 시뮬레이터">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="refresh"></span> 복리 회전율 × 순마진 시뮬레이터 <small>2× · 4× · 10× 역산기</small></h2>
+    </div>
+    <div class="grid-2 sim-grid">
+      <div class="card" id="simInputCard">
+        <div class="card-head">
+          <h3><span class="ci" data-ic="tool"></span> 입력</h3>
+          <button type="button" class="btn ghost small" id="simReset">기본값으로</button>
+        </div>
+        <label class="field">
+          <span>시드금액 (100만 ~ 1억) — <b id="simSeedLabel">1,000만 원</b></span>
+          <input type="range" id="simSeed" min="1000000" max="100000000" step="100000" value="10000000">
+          <input type="number" id="simSeedNum" min="1000000" max="100000000" step="100000" value="10000000" inputmode="numeric" aria-label="시드금액 직접 입력 (원)">
+        </label>
+        <div class="sim-margin-grid">
+          <label class="field"><span>매출총마진 (%)</span><input type="range" id="simGross" min="5" max="95" step="1" value="45"><b class="rv" id="simGrossVal">45%</b></label>
+          <label class="field"><span>광고비 (%)</span><input type="range" id="simAd" min="0" max="30" step="1" value="8"><b class="rv" id="simAdVal">8%</b></label>
+          <label class="field"><span>반품·수수료 (%)</span><input type="range" id="simFee" min="0" max="20" step="1" value="6"><b class="rv" id="simFeeVal">6%</b></label>
+          <label class="field"><span>세금 (%)</span><input type="range" id="simTax" min="0" max="30" step="1" value="12"><b class="rv" id="simTaxVal">12%</b></label>
+        </div>
+        <div class="net-box">차감 후 1회전 <b>순마진</b>: <span id="simNet" class="net-value">19%</span> <small>(매출총마진 − 광고 − 반품·수수료 − 세금)</small></div>
+        <div class="field-row">
+          <label class="field"><span>회전 주기</span><input type="number" id="simCycleVal" min="1" max="365" step="1" value="1" inputmode="numeric"></label>
+          <label class="field"><span>주기 단위</span>
+            <select id="simCycleUnit">
+              <option value="day">일</option>
+              <option value="week">주</option>
+              <option value="month" selected>월</option>
+            </select>
+          </label>
+          <label class="field"><span>재투자 비율 (%)</span><input type="range" id="simReinvest" min="0" max="100" step="5" value="100"><b class="rv" id="simReinvestVal">100%</b></label>
+        </div>
+        <div class="presets-row" id="simPresets" aria-label="프로그램 프리셋 적용"></div>
+      </div>
+      <div class="card" id="simOutCard">
+        <div class="card-head">
+          <h3><span class="ci" data-ic="target"></span> 2× · 4× · 10× 역산 결과</h3>
+          <span class="badge soft" id="simAnnual">연환산 —</span>
+        </div>
+        <div id="simWarn" class="warn-box" hidden></div>
+        <div id="simOutCards" class="out-grid"></div>
+        <div id="simChart" class="chart-wrap"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="list"></span> 회전별 자본 추이</h3></div>
+        <div class="table-wrap"><table class="data-table" id="simTable"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="doc"></span> 투명 산식 공개</h3></div>
+        <div id="simFormulas" class="formula-list"></div>
+        <p class="hint">재투자하지 않은 이익(인출분)은 자본에서 빠지므로 "누적 인출"로 따로 표시됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4: 1/3 안전 집행 플래너 ============ -->
+  <section class="tab-panel" data-panel="planner" role="tabpanel" aria-label="1/3 안전 집행 플래너">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="pie"></span> 1,000만 원 3단계 안전 집행 플래너 <small>1/3 Rule · Go / Stop 게이트</small></h2>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ci" data-ic="wallet"></span> 시드 분배</h3>
+        <span class="badge" id="plSeedLabel">시드 1,000만 원</span>
+      </div>
+      <label class="field">
+        <span>비상금 보존 비율 (시드의 25~30%) — <b id="emergencyVal">28%</b></span>
+        <input type="range" id="emergencyPct" min="25" max="30" step="1" value="28">
+      </label>
+      <div id="splitBar" class="split-bar big"></div>
+      <div id="splitCards" class="split-cards"></div>
+      <p class="hint">마지막 1/3은 비상금 보존선입니다. 그중 시드의 25~30%를 <b>절대 잠금 비상금</b>으로 두고, 남은 몫만 2차 증액 예비금으로 씁니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ci" data-ic="flag"></span> 단계별 Go / Stop 게이트</h3>
+        <span class="badge" id="plannerStatus">—</span>
+      </div>
+      <div id="gatesWrap" class="gates-wrap"></div>
+      <div class="stop-rule"><span class="ci" data-ic="warn"></span> <b>Stop 규칙:</b> 각 단계에서 체크가 절반 미만이거나 누적 손실이 시드의 30%에 닿으면 즉시 중단하고 6번 [손실 한도 방어]로 다시 계산합니다.</div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 5: 지원금 매칭 타임라인 ============ -->
+  <section class="tab-panel" data-panel="grants" role="tabpanel" aria-label="지원금 매칭 타임라인">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="calendar"></span> 지원금 매칭 타임라인 <small>2026~2027 연간 달력 · 예비→초기→도약</small></h2>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="calendar"></span> 연간 흐름 한눈에</h3><span class="badge soft">2026.12 ~ 2027.12</span></div>
+      <div id="grantTimeline" class="timeline-wrap"></div>
+      <div id="grantPhases" class="phase-cards"></div>
+    </div>
+    <div id="grantCards" class="grant-grid"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="coins"></span> 자부담 매칭 계산기</h3></div>
+        <div class="field-row">
+          <label class="field"><span>내 자부담 현금 (만 원)</span><input type="number" id="grantSelf" min="0" max="100000" step="50" value="800" inputmode="numeric"></label>
+          <label class="field"><span>트랙</span>
+            <select id="grantType">
+              <option value="10">예비창업패키지 · 자부담 10% (10배 매칭)</option>
+              <option value="20">초기창업패키지 · 자부담 20% (5배 매칭)</option>
+              <option value="30">초기창업패키지 · 자부담 30% (3.3배 매칭)</option>
+              <option value="0">신사업창업사관학교 · 무상 (자부담 0)</option>
+            </select>
+          </label>
+        </div>
+        <div id="grantMatchOut" class="match-out"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="scale"></span> 꼭 지킬 3가지 원칙</h3></div>
+        <div id="grantRules" class="rule-cards"></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="check"></span> 12월 준비 체크리스트</h3><span class="badge soft" id="grantChkCount">0 / 8</span></div>
+        <ul id="grantChecklist" class="check-list"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="link"></span> 공식 공고 확인 경로</h3></div>
+        <div id="grantLinks" class="link-list"></div>
+        <p class="hint">지원 규모·비율·일정은 해마다 달라질 수 있으므로 접수 전에 반드시 해당 연도 공고문 원문을 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 6: 실패·손실 한도 방어 계산기 ============ -->
+  <section class="tab-panel" data-panel="loss" role="tabpanel" aria-label="실패·손실 한도 방어 계산기">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="shield"></span> 실패·손실 한도 방어 계산기 <small>파산 방지 · 최대 30% 손실 컷</small></h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="tool"></span> 손실 시나리오 입력</h3><span class="badge soft" id="lossInvested">투입액 —</span></div>
+        <div class="sim-margin-grid">
+          <label class="field"><span>월 광고비 (만 원)</span><input type="range" id="lossAd" min="0" max="300" step="5" value="50"><b class="rv" id="lossAdVal">50만</b></label>
+          <label class="field"><span>매출 없는 광고 비율 (%)</span><input type="range" id="lossAdFail" min="0" max="100" step="5" value="40"><b class="rv" id="lossAdFailVal">40%</b></label>
+          <label class="field"><span>재고·도구 투입 비중 (%)</span><input type="range" id="lossInvPct" min="0" max="100" step="5" value="60"><b class="rv" id="lossInvPctVal">60%</b></label>
+          <label class="field"><span>재고 악성화율 (%)</span><input type="range" id="lossBadStock" min="0" max="100" step="5" value="30"><b class="rv" id="lossBadStockVal">30%</b></label>
+          <label class="field"><span>악성 재고 처분 손실률 (%)</span><input type="range" id="lossDisposal" min="0" max="100" step="5" value="60"><b class="rv" id="lossDisposalVal">60%</b></label>
+          <label class="field"><span>환불률 (%)</span><input type="range" id="lossRefund" min="0" max="50" step="1" value="8"><b class="rv" id="lossRefundVal">8%</b></label>
+          <label class="field"><span>환불 시 못 돌려받는 비중 (%)</span><input type="range" id="lossRefundLoss" min="0" max="100" step="5" value="70"><b class="rv" id="lossRefundLossVal">70%</b></label>
+          <label class="field"><span>단가 하락률 (%)</span><input type="range" id="lossPriceDrop" min="0" max="50" step="1" value="10"><b class="rv" id="lossPriceDropVal">10%</b></label>
+        </div>
+        <p class="hint">투입액은 시드의 첫 1/3(검증비) 기준입니다. 광고 손실은 검증 기간 3개월을 가정합니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="fire"></span> 최대 손실 판정</h3><span class="badge" id="lossGrade">—</span></div>
+        <div class="loss-total"><small>최대 총손실 (검증비 기준)</small><b id="lossTotal">—</b><span id="lossPct">시드 대비 —</span></div>
+        <div class="meter" aria-hidden="true"><div class="meter-bar" id="lossMeterBar"></div><div class="meter-mark"><span>30% 컷</span></div></div>
+        <div id="lossBreakdown" class="breakdown"></div>
+        <div id="lossAdvice" class="warn-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 7: 내 무기 진단 & 맞춤 프로그램 매칭 ============ -->
+  <section class="tab-panel" data-panel="weapon" role="tabpanel" aria-label="내 무기 진단과 맞춤 프로그램 매칭">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="medal"></span> 내 무기 진단 &amp; 맞춤 프로그램 매칭 <small>7가지 보유 자원 → 5개 프로그램 적합도 점수</small></h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="list"></span> 보유 자원 체크</h3><span class="badge soft">0 없음 · 1 기초 · 2 보통 · 3 강함</span></div>
+        <div id="weaponList" class="weapon-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="target"></span> 프로그램 적합도 점수 (0~100)</h3><span class="badge soft">가중 평균 · 참고 지표</span></div>
+        <div id="weaponTop"></div>
+        <div id="weaponResults" class="score-list"></div>
+        <p class="hint">점수는 입력한 보유 자원에 프로그램별 중요도(가중치)를 곱해 평균한 참고 지표입니다.</p>
+      </div>
+    </div>
+    <div class="card"><div id="weaponRoadmap"></div></div>
+  </section>
+
+  <!-- ============ TAB 8: 비교표 · 합법성·주의 체크 ============ -->
+  <section class="tab-panel" data-panel="compare" role="tabpanel" aria-label="일반 카테고리 비교표와 합법성 체크">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="scale"></span> 일반 카테고리 비교표 · 합법성·주의 체크 <small>5개 유형 비교 · 사기·다단계 9종 판별</small></h2>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="grid"></span> 5개 유형 비교표</h3><span class="badge soft">2026 공개 자료 기준 정리</span></div>
+      <div class="table-wrap"><table class="data-table compare-table" id="compareTable"></table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="scale"></span> 합법성 · 법적 주의 6가지</h3></div>
+      <div id="legalCards" class="legal-grid"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="warn"></span> 사기 · 다단계 · 확정수익 미끼 9종 판별 체크리스트</h3><span class="badge" id="scamResult">0 / 9</span></div>
+      <p class="lead">떠오르는 사업 제안이 아래 항목에 <b>하나라도</b> 해당되면 즉시 멈추고 확인하세요.</p>
+      <ul id="scamList" class="check-list scam-list"></ul>
+      <div id="scamBanner" class="warn-box"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 9: A4 1장 실행 계획서 생성기 ============ -->
+  <section class="tab-panel" data-panel="plan" role="tabpanel" aria-label="A4 1장 실행 계획서 생성기">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="doc"></span> A4 1장 실행 계획서 생성기 <small>인쇄 · PNG · 복사</small></h2>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="btn primary" id="btnPrint"><span class="btn-ic" data-ic="print"></span> 인쇄 / PDF 저장</button>
+      <button type="button" class="btn" id="btnPng"><span class="btn-ic" data-ic="download"></span> PNG 저장</button>
+      <button type="button" class="btn ghost" id="btnCopy"><span class="btn-ic" data-ic="copy"></span> 텍스트 복사</button>
+      <span class="toolbar-note" id="planProgramNote"></span>
+    </div>
+    <div class="plane-wrap">
+      <article id="planSheet" class="plan-sheet" aria-label="A4 1장 실행 계획서"></article>
+    </div>
+  </section>
+
+  <!-- ============ TAB 10: 업데이트 히스토리 & 프로젝트 저장소 ============ -->
+  <section class="tab-panel" data-panel="store" role="tabpanel" aria-label="업데이트 히스토리와 프로젝트 저장소">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="save"></span> 업데이트 히스토리 &amp; 프로젝트 저장소 <small>버전 배지 · 시나리오 최대 20개 · JSON/CSV 백업</small></h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="flag"></span> 버전 배지</h3><span class="badge version-badge" id="versionBadge">v1.0 · 2026-12-21 초판</span></div>
+        <div id="nextUpdate" class="next-update"></div>
+        <div id="versionList" class="version-list"></div>
+        <p class="hint">정기 업데이트 슬롯: 매주 월·목 오전 8시. 새 버전이 배포되면 이 자리에 버전·날짜·변경 내용이 추가됩니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="save"></span> 내 시나리오 저장</h3><span class="badge soft" id="scenarioCount">0 / 20</span></div>
+        <div class="field-row">
+          <label class="field grow"><span>시나리오 이름</span><input type="text" id="scenarioName" maxlength="40" placeholder="예: 템플릿 패키지 4× 플랜"></label>
+          <button type="button" class="btn primary" id="btnSaveScenario"><span class="btn-ic" data-ic="save"></span> 저장</button>
+        </div>
+        <div id="scenarioList" class="scenario-list"></div>
+        <div class="toolbar">
+          <button type="button" class="btn ghost" id="btnExportJson"><span class="btn-ic" data-ic="download"></span> JSON 백업</button>
+          <button type="button" class="btn ghost" id="btnExportCsv"><span class="btn-ic" data-ic="doc"></span> CSV 내보내기</button>
+          <label class="btn ghost file-btn" for="importJson"><span class="btn-ic" data-ic="upload"></span> JSON 불러오기</label>
+          <input type="file" id="importJson" accept="application/json,.json" hidden>
+        </div>
+        <p class="hint">모든 저장은 이 브라우저의 <b>localStorage</b>에만 남습니다. 서버 전송은 0건이며, 백업 파일은 내 기기에 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-logo small" id="footerLogo"></span>
+      <div>
+        <b>시드머니 점프 (SeedMoney Jump)</b> <span>v1.0 · 2026-12-21 초판</span>
+        <p>합법 · 비주식 · 비코인 시드 성장 시뮬레이터 · 외부 자산 0건 · 외부 전송 0건 · 서비스워커 캐시 <code>seedmoneyjump-shell-v1.0.0</code></p>
+        <p class="foot-note">이 앱의 모든 계산은 가상 시뮬레이션이며 수익을 보장하지 않습니다. 정부 지원금·세금·법률 정보는 공식 공고와 전문가 확인을 거치세요.</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
