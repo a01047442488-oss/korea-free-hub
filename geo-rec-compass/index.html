@@ -3404,8 +3404,9 @@ img,svg{max-width:100%}
     for (var w = 0; w < 5; w++) {
       var threshold = 2 + w * 1.1; // 2, 3.1, 4.2, 5.3, 6.4 out of 10
       for (var i = 0; i < 6; i++) {
-        var eng = ENGINES[(w * 6 + i) % ENGINES.length];
-        var mentioned = ((w * 3 + i * 2) % 10) < threshold;
+        var engIdx = (w * 6 + i) % ENGINES.length;
+        var eng = ENGINES[engIdx];
+        var mentioned = ((w + i * 3 + engIdx * 9) % 10) < threshold;
         var rank = mentioned ? ((i % 3) + 1) : null;
         var brandCount = mentioned ? 1 : 0;
         var compCounts = comps.map(function (c, ci) { return { name: c, count: 1 + ((w + i + ci * 2) % 4), isBrand: false }; });
