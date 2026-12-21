@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="ko" data-fs="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>팀지도 (TeamJido) — 1인 사업자 AI 직원 조직도·승인 규칙 빌더 (무료)</title>
+<meta name="description" content="업종 프리셋을 고르면 직무별 AI 직원 조직도가 완성! 직원마다 자동 실행 범위와 사람 승인 항목을 4단계 자율 등급(관찰·초안만 / 소액·저위험 자동 / 사람 승인 필수 / 절대 금지)으로 정리하고, 민감한 실행은 자동 위험 경고로 점검합니다. 단체 체크인 시뮬레이터(승인/보류), 시스템 프롬프트·승인 규정 문서·주간 점검 체크리스트 생성, TXT·HTML·A4 인쇄·JSON 백업, 월 절감 시간 시뮬레이터와 글로벌·국내 비교표를 로그인 없이 이 브라우저에서만 제공하는 무료 오프라인 PWA. 외부 AI·메신저·결제 연동이나 실제 자동 실행·메시지 발송은 하지 않습니다.">
+<meta name="theme-color" content="#6D5DFF">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="팀지도">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="팀지도">
+<meta property="og:title" content="팀지도 (TeamJido) — AI 직원 조직도·승인 규칙 빌더">
+<meta property="og:description" content="사장님은 승인만, 일은 AI 직원이 나눠서 · 업종 프리셋 6종 · 4단계 승인 게이트 · 체크인 시뮬레이터 · 프롬프트·규정 팩 · 무료 PWA">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* ===== 팀지도 (TeamJido) — 100% 자체 제작 스타일 ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html[data-fs="large"] { font-size: 19px; }
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #22224a;
+  background-color: #F5F4FF;
+  background-image:
+    radial-gradient(900px 520px at 88% -120px, rgba(236, 72, 153, .16), transparent 62%),
+    radial-gradient(820px 540px at -10% 8%, rgba(99, 102, 241, .18), transparent 62%),
+    radial-gradient(760px 520px at 50% 105%, rgba(45, 212, 191, .13), transparent 62%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+button, input, select, textarea { font-family: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid rgba(109, 74, 255, .55); outline-offset: 2px; border-radius: 8px; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.muted { color: #8a8ab0; font-weight: 600; font-size: .84rem; }
+.grad-text { background: linear-gradient(100deg, #5B4BFF, #8B5CF6 45%, #C026D3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad-text2 { background: linear-gradient(100deg, #FF5E7A, #FF9F1C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.ic3 { width: 2.6rem; height: 2.6rem; flex: none; display: inline-block; vertical-align: middle; }
+.ic3.sm { width: 1.4rem; height: 1.4rem; }
+.ic3.lg { width: 3.2rem; height: 3.2rem; }
+
+/* ---------- 헤더 ---------- */
+.app-header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(109, 74, 255, .12);
+  box-shadow: 0 6px 24px rgba(70, 50, 170, .06);
+}
+.header-in { display: flex; align-items: center; gap: 12px; padding: 10px 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; flex: none; }
+.brand-logo { width: 44px; height: 44px; filter: drop-shadow(0 6px 12px rgba(109, 74, 255, .35)); }
+.brand-txt { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-txt b { font-size: 1.32rem; font-weight: 900; letter-spacing: -.02em; background: linear-gradient(100deg, #4F3DD8, #C026D3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-txt small { font-size: .68rem; color: #6d6d96; font-weight: 700; letter-spacing: .01em; }
+
+.tabs { display: flex; gap: 4px; align-items: center; background: rgba(241, 239, 255, .9); border: 1.5px solid #E1DEFA; border-radius: 999px; padding: 4px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; border: none; background: transparent; border-radius: 999px; padding: 8px 13px; font-size: .86rem; font-weight: 800; color: #55557e; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; min-height: 38px; white-space: nowrap; transition: background .15s, color .15s, box-shadow .15s; }
+.tab:hover { background: rgba(255, 255, 255, .8); }
+.tab.is-active { background: linear-gradient(135deg, #6D5DFF, #8B5CF6 55%, #C026D3); color: #fff; box-shadow: 0 6px 16px rgba(109, 74, 255, .38); }
+.header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.fs-btn { width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid #DDD9F8; background: #fff; color: #4F3DD8; font-weight: 900; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 1px; box-shadow: 0 4px 10px rgba(70, 50, 170, .08); }
+.fs-btn small { font-size: .7rem; font-weight: 900; transform: translateY(-3px); }
+.fs-btn[aria-pressed="true"] { background: linear-gradient(135deg, #6D5DFF, #C026D3); color: #fff; border-color: transparent; }
+.install-btn { min-height: 44px; padding: 8px 12px; font-size: .82rem; }
+
+/* ---------- 히어로 ---------- */
+.hero { display: grid; grid-template-columns: 1.22fr .78fr; gap: 26px; align-items: center; padding: 34px 0 22px; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; color: #5B3FD8; background: linear-gradient(135deg, #EDEAFF, #FFEFF7); border: 1.5px solid #DDD6FE; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+.hero h1 { margin: 0 0 12px; font-size: clamp(1.85rem, 4.4vw, 3.3rem); line-height: 1.18; letter-spacing: -.035em; font-weight: 900; color: #1c1a46; }
+.hero-sub { margin: 0 0 18px; font-size: 1rem; line-height: 1.75; color: #4c4c74; max-width: 40rem; word-break: keep-all; }
+.hero-sub b { color: #3a2bb8; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.hstat { background: rgba(255, 255, 255, .92); border: 1.5px solid #E7E4FB; border-radius: 16px; padding: 8px 14px; min-width: 104px; box-shadow: 0 6px 16px rgba(70, 50, 170, .07); display: flex; flex-direction: column; line-height: 1.2; }
+.hstat b { font-size: 1.45rem; font-weight: 900; color: #3a2bb8; }
+.hstat span { font-size: .72rem; color: #6d6d96; font-weight: 700; }
+.hstat.warn b { color: #E11D48; }
+
+.hero-art { position: relative; height: 330px; }
+.float-card { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 18px; padding: 10px 16px 10px 10px; border: 1.5px solid #E7E4FB; box-shadow: 0 14px 34px rgba(70, 50, 170, .16); white-space: nowrap; animation: floaty 4.5s ease-in-out infinite; }
+.float-card b { display: block; font-size: .95rem; font-weight: 900; color: #221f52; }
+.float-card small { display: block; font-size: .7rem; color: #6d6d96; font-weight: 700; }
+.fc-owner { top: 8px; background: linear-gradient(135deg, #FFFDF5, #FFF5DC); border-color: #FFE19A; }
+.fc-owner .ic3 { width: 2.5rem; height: 2.5rem; }
+.fc-lead { top: 106px; background: linear-gradient(135deg, #F8F5FF, #EEE9FF); border-color: #CFC3FF; animation-delay: .5s; }
+.fc-lead .ic3 { width: 2.5rem; height: 2.5rem; }
+.float-line { position: absolute; left: 50%; top: 74px; width: 3px; height: 34px; transform: translateX(-50%); background: linear-gradient(#FFC24B, #8B5CF6); border-radius: 2px; }
+.float-row { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 10px; }
+.float-chip { width: 58px; height: 58px; border-radius: 18px; background: #fff; border: 1.5px solid #E7E4FB; box-shadow: 0 10px 24px rgba(70, 50, 170, .14); display: grid; place-items: center; animation: floaty 4s ease-in-out infinite; }
+.float-chip .ic3 { width: 44px; height: 44px; }
+.float-chip.c1 { animation-delay: .1s; }
+.float-chip.c2 { animation-delay: .7s; }
+.float-chip.c3 { animation-delay: 1.2s; }
+.float-chip.c4 { animation-delay: 1.8s; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.float-card { animation-name: floatyC; }
+@keyframes floatyC { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-5px); } }
+.float-row::before { content: ""; position: absolute; left: 50%; top: -22px; width: 3px; height: 22px; transform: translateX(-50%); background: linear-gradient(#8B5CF6, #C4B5FD); border-radius: 2px; }
+
+/* ---------- 온보딩 가이드 (#pgGuideBox) ---------- */
+.pgg-shell { margin: 4px 0 8px; }
+.pgg { background: linear-gradient(135deg, #FFFFFF, #FAF8FF 55%, #FFF7FB); border: 1.5px solid #E2DEFC; border-radius: 22px; padding: 14px 18px; box-shadow: 0 12px 30px rgba(70, 50, 170, .08); }
+.pgg-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pgg-top-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pgg-eyebrow { font-size: .7rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #6D5DFF, #C026D3); padding: 3px 9px; border-radius: 999px; }
+.pgg-top-title { font-size: 1.02rem; font-weight: 900; color: #26225c; }
+.pgg-toggle { border: 1.5px solid #DDD9F8; background: #fff; color: #4F3DD8; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 36px; }
+.pgg-body { padding-top: 14px; margin-top: 12px; border-top: 1.5px dashed #E4E1FA; }
+.pgg-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 12px; }
+.pgg-blk { background: #F8F7FF; border: 1px solid #ECEAFB; border-radius: 16px; padding: 12px 14px; }
+.pgg-h { margin: 0 0 8px; font-size: .95rem; font-weight: 900; color: #2a2660; display: flex; align-items: center; gap: 6px; }
+.pgg-h-ico { font-size: 1.05rem; }
+.pgg-what, .pgg-who, .pgg-tip { margin: 0 0 6px; font-size: .84rem; line-height: 1.68; color: #4c4c74; }
+.pgg-who b, .pgg-tip b { color: #3a2bb8; }
+.pgg-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.pgg-steps li { display: flex; gap: 8px; align-items: flex-start; }
+.pgg-num { flex: none; width: 22px; height: 22px; border-radius: 8px; background: linear-gradient(135deg, #6D5DFF, #C026D3); color: #fff; font-size: .72rem; font-weight: 900; display: grid; place-items: center; margin-top: 1px; }
+.pgg-step-txt { font-size: .82rem; line-height: 1.62; color: #4c4c74; }
+.pgg-step-txt b { color: #2a2660; }
+
+/* ---------- 패널 공통 ---------- */
+.panel { display: none; padding-bottom: 10px; scroll-margin-top: 78px; }
+.panel.is-active { display: block; animation: fadeUp .28s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.sec-head { display: flex; align-items: center; gap: 12px; margin: 22px 0 14px; }
+.sec-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, #EFEAFF, #FFEFF7); border: 1.5px solid #E2DDFB; flex: none; }
+.sec-ico .ic3 { width: 38px; height: 38px; }
+.sec-head h2 { margin: 0; font-size: 1.42rem; font-weight: 900; letter-spacing: -.02em; color: #1e1b4b; }
+.sec-head p { margin: 2px 0 0; font-size: .85rem; color: #5b5b84; line-height: 1.55; }
+
+.card { background: #fff; border: 1px solid rgba(99, 91, 220, .1); border-radius: 22px; padding: 18px 20px; box-shadow: 0 10px 28px rgba(70, 50, 170, .07); margin-bottom: 16px; }
+.card-h { margin: 0 0 12px; font-size: 1.02rem; font-weight: 900; color: #24205a; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.card-head-row .card-h { margin: 0; }
+.mini-note { font-size: .76rem; color: #7a7aa2; font-weight: 600; }
+.note { font-size: .78rem; color: #77779c; line-height: 1.65; margin: 8px 0 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 14px; padding: 10px 16px; font-size: .9rem; font-weight: 800; cursor: pointer; min-height: 44px; white-space: nowrap; text-decoration: none; transition: transform .12s, box-shadow .12s, background .12s; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: linear-gradient(135deg, #6D5DFF, #8B5CF6 55%, #C026D3); color: #fff; box-shadow: 0 8px 20px rgba(109, 74, 255, .34); }
+.btn-primary:hover { box-shadow: 0 10px 26px rgba(109, 74, 255, .45); }
+.btn-soft { background: #F1EEFF; color: #4F3DD8; border: 1.5px solid #DDD6FE; }
+.btn-soft:hover { background: #E9E4FF; }
+.btn-ghost { background: #fff; color: #55557a; border: 1.5px solid #E3E1F7; }
+.btn-ghost:hover { background: #F8F7FF; }
+.btn-lg { padding: 14px 22px; font-size: 1rem; border-radius: 16px; min-height: 52px; }
+.btn.danger { color: #DC2626; border-color: #FECACA; }
+.file-btn { cursor: pointer; }
+
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field > span { font-size: .8rem; font-weight: 800; color: #4a4a74; display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+.field > span em { color: #E11D48; font-style: normal; }
+.field > span small { font-weight: 600; color: #8a8ab0; font-size: .72rem; }
+.field input, .field select, .field textarea { width: 100%; border: 1.5px solid #E3E0F8; border-radius: 12px; padding: 10px 12px; font-size: .94rem; color: #22224a; background: #FBFBFF; transition: border-color .15s, box-shadow .15s; }
+.field textarea { resize: vertical; line-height: 1.55; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #6D4AFF; box-shadow: 0 0 0 3px rgba(109, 74, 255, .18); background: #fff; }
+.field.sm input { padding: 8px 10px; font-size: .9rem; }
+
+/* ---------- 프리셋 ---------- */
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(172px, 1fr)); gap: 10px; }
+.preset-card { position: relative; display: flex; align-items: center; gap: 10px; text-align: left; border: 1.5px solid #E7E4FA; background: #FBFBFF; border-radius: 16px; padding: 10px 12px; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s, background .15s; min-height: 64px; }
+.preset-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(70, 50, 170, .12); border-color: #C4B5FD; }
+.preset-card .ic3 { width: 2.5rem; height: 2.5rem; }
+.preset-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.preset-txt b { font-size: .88rem; font-weight: 900; color: #26225c; word-break: keep-all; }
+.preset-txt small { font-size: .72rem; color: #6d6d96; font-weight: 700; word-break: keep-all; }
+.preset-check { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #6D5DFF, #C026D3); color: #fff; font-size: .7rem; font-weight: 900; display: none; place-items: center; }
+.preset-card.is-on { border-color: #6D4AFF; background: linear-gradient(135deg, #F1EEFF, #FFF0F8); box-shadow: 0 8px 20px rgba(109, 74, 255, .18); }
+.preset-card.is-on .preset-check { display: grid; }
+
+/* ---------- 조직도 ---------- */
+.org-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.org-fields { display: flex; gap: 10px; flex-wrap: wrap; flex: 1 1 380px; }
+.org-fields .field.sm { flex: 1 1 130px; }
+.org-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.count-pill { font-size: .8rem; font-weight: 800; color: #4F3DD8; background: #F1EEFF; border: 1.5px solid #DDD6FE; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+
+.org-chart { margin-top: 16px; padding: 20px 14px 16px; border: 1.5px dashed #DCD7FB; border-radius: 20px; background: linear-gradient(180deg, #FAF9FF 0%, #F5F2FF 100%); }
+.org-root-wrap { display: flex; flex-direction: column; align-items: center; }
+.org-node { position: relative; display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #E7E4FA; border-radius: 18px; padding: 9px 16px 9px 10px; box-shadow: 0 8px 20px rgba(70, 50, 170, .1); max-width: 100%; }
+.org-node-txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.org-node-txt b { font-size: .98rem; font-weight: 900; color: #221f52; }
+.org-node-txt small { font-size: .72rem; color: #6d6d96; font-weight: 700; }
+.org-root { background: linear-gradient(135deg, #FFFDF5, #FFF4D6); border-color: #FFD98A; }
+.org-lead { background: linear-gradient(135deg, #F8F5FF, #ECE7FF); border-color: #C9BCFF; }
+.org-crown { font-size: 1.15rem; }
+.org-tag { font-size: .66rem; font-weight: 900; color: #fff; background: linear-gradient(135deg, #7C5CFF, #C026D3); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.org-stem { display: block; width: 3px; height: 20px; background: linear-gradient(#C4B5FD, #8B5CF6); border-radius: 2px; }
+.org-bus { width: 72%; height: 3px; margin: 0 auto; background: linear-gradient(90deg, transparent, #C4B5FD 14%, #C4B5FD 86%, transparent); border-radius: 2px; }
+.org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 16px 12px; margin-top: 0; }
+.emp-card { position: relative; background: #fff; border: 1.5px solid #E9E6FB; border-radius: 18px; padding: 11px 13px 10px; box-shadow: 0 6px 18px rgba(80, 60, 180, .07); transition: transform .15s, box-shadow .15s, border-color .15s; margin-top: 12px; display: flex; flex-direction: column; min-width: 0; }
+.emp-card::before { content: ""; position: absolute; top: -13px; left: 50%; width: 3px; height: 12px; transform: translateX(-50%); background: #C4B5FD; border-radius: 2px; }
+.emp-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(70, 50, 170, .14); }
+.emp-card.risk-danger { border-color: #FB9AA6; box-shadow: 0 8px 22px rgba(225, 29, 72, .14); }
+.emp-card.risk-warn { border-color: #FBD068; }
+.emp-top { display: flex; gap: 9px; align-items: flex-start; }
+.emp-top > .ic3 { width: 2.55rem; height: 2.55rem; }
+.emp-id { flex: 1; min-width: 0; }
+.emp-name { font-size: .98rem; font-weight: 900; color: #201d4e; line-height: 1.25; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.emp-role { font-size: .76rem; color: #66668f; font-weight: 700; line-height: 1.35; }
+.emp-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.tier-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.tier-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tier-badge.t1 { background: #EAF2FF; color: #1D4ED8; }
+.tier-badge.t2 { background: #E4F9F0; color: #047857; }
+.tier-badge.t3 { background: #FFF2DC; color: #B45309; }
+.tier-badge.t4 { background: #FFE7E9; color: #BE123C; }
+.risk-badge { display: inline-flex; align-items: center; gap: 3px; font-size: .67rem; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; white-space: nowrap; }
+.risk-badge.warn { background: #FFF6DB; color: #92400E; border-color: #FCD34D; }
+.emp-duty { margin: 7px 0 0; font-size: .82rem; line-height: 1.55; color: #3f3f66; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.emp-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.chip { font-size: .68rem; font-weight: 800; color: #55558a; background: #F3F2FF; border-radius: 8px; padding: 2px 7px; white-space: nowrap; }
+.chip.red { background: #FFE9EB; color: #B4123F; }
+.emp-actions { display: flex; justify-content: flex-end; gap: 4px; margin-top: 8px; }
+.mini-btn { width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid #E7E5FA; background: #F8F7FF; color: #55557a; cursor: pointer; font-size: .78rem; font-weight: 800; display: inline-grid; place-items: center; padding: 0; }
+.mini-btn:hover { background: #EFECFF; border-color: #C4B5FD; }
+.mini-btn:disabled { opacity: .3; cursor: default; }
+.mini-btn.del:hover { background: #FFF1F2; border-color: #FECACA; color: #BE123C; }
+.org-empty { text-align: center; padding: 26px 14px 12px; color: #5b5b84; font-size: .9rem; }
+.org-empty p { margin: 0; }
+
+/* ---------- 승인 게이트 ---------- */
+.tier-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.tier-card { position: relative; border-radius: 16px; padding: 12px 14px 12px; border: 1.5px solid #E7E4FA; background: #fff; box-shadow: 0 6px 16px rgba(70, 50, 170, .05); }
+.tier-card b { display: flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 900; color: #24205a; }
+.tier-card p { margin: 5px 0 0; font-size: .76rem; line-height: 1.55; color: #55557a; padding-right: 44px; }
+.tier-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tier-card.t1 { background: #F3F8FF; border-color: #BFDBFE; } .tier-card.t1 .tier-dot { background: #3B82F6; }
+.tier-card.t2 { background: #F0FDF7; border-color: #A7F3D0; } .tier-card.t2 .tier-dot { background: #10B981; }
+.tier-card.t3 { background: #FFFBEB; border-color: #FDE68A; } .tier-card.t3 .tier-dot { background: #F59E0B; }
+.tier-card.t4 { background: #FEF2F2; border-color: #FECACA; } .tier-card.t4 .tier-dot { background: #EF4444; }
+.tier-count { position: absolute; top: 10px; right: 10px; font-size: .72rem; font-weight: 900; color: #24205a; background: #fff; border: 1px solid #E7E4FA; border-radius: 999px; padding: 2px 8px; }
+.risk-card { border-color: #FDE2E4; }
+.risk-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px; margin-bottom: 8px; font-size: .85rem; line-height: 1.55; }
+.risk-item:last-child { margin-bottom: 0; }
+.risk-item.danger { background: #FFF1F2; border: 1.5px solid #FECDD3; color: #881337; }
+.risk-item.warn { background: #FFFBEB; border: 1.5px solid #FDE68A; color: #78350F; }
+.risk-item.ok { background: #ECFDF5; border: 1.5px solid #A7F3D0; color: #065F46; }
+.risk-item .risk-txt { flex: 1; min-width: 0; }
+.risk-item .risk-txt b { font-weight: 900; }
+.risk-fix { flex: none; border: none; border-radius: 10px; padding: 7px 11px; font-size: .76rem; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #F43F5E, #E11D48); color: #fff; min-height: 36px; box-shadow: 0 4px 12px rgba(225, 29, 72, .3); white-space: nowrap; }
+.risk-fix.amber { background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 4px 12px rgba(217, 119, 6, .3); }
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid #EEECFB; max-width: 100%; }
+.gate-table, .calc-table, .cmp-table { width: 100%; border-collapse: collapse; }
+.gate-table { min-width: 820px; }
+.gate-table th, .calc-table th, .cmp-table th { text-align: left; font-size: .74rem; font-weight: 800; color: #62628c; background: #F7F6FF; padding: 9px 10px; white-space: nowrap; border-bottom: 1px solid #E9E7FA; }
+.gate-table td { padding: 10px; border-top: 1px solid #F0EEFB; vertical-align: top; font-size: .83rem; line-height: 1.5; color: #3a3a62; }
+.gate-emp { display: flex; align-items: center; gap: 7px; min-width: 132px; }
+.gate-emp .ic3 { width: 1.9rem; height: 1.9rem; }
+.gate-emp b { display: block; font-size: .86rem; color: #221f52; font-weight: 900; }
+.gate-emp small { font-size: .7rem; color: #6d6d96; font-weight: 700; }
+.tier-select { border: 1.5px solid #DDDAF6; border-radius: 10px; padding: 6px 8px; font-size: .8rem; font-weight: 800; color: #2c2a5c; background: #fff; min-width: 138px; }
+.gate-status { display: inline-flex; align-items: center; gap: 3px; font-size: .7rem; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.gate-status.ok { background: #E4F9F0; color: #047857; }
+.gate-status.danger { background: #FFE4E6; color: #BE123C; }
+.gate-status.warn { background: #FFF6DB; color: #92400E; }
+.gate-edit { border: 1.5px solid #DDD9F8; background: #F8F7FF; color: #4F3DD8; border-radius: 9px; padding: 5px 10px; font-size: .74rem; font-weight: 800; cursor: pointer; white-space: nowrap; min-height: 32px; }
+
+/* ---------- 체크인 ---------- */
+.sim-banner { background: linear-gradient(135deg, #FFF8E6, #FFEFF5); border: 1.5px solid #FFE0A3; border-radius: 16px; padding: 11px 14px; font-size: .84rem; line-height: 1.65; color: #6b4a00; margin-bottom: 12px; }
+.sim-banner b { color: #8a4b00; }
+.checkin-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.checkin-summary { font-size: .82rem; font-weight: 800; color: #4a4a74; background: #fff; border: 1.5px solid #E7E4FA; padding: 7px 12px; border-radius: 999px; }
+.chat-wrap { max-width: 880px; border-radius: 22px; overflow: hidden; border: 1.5px solid #E1DDFB; box-shadow: 0 16px 38px rgba(70, 50, 170, .14); background: #fff; margin-bottom: 16px; }
+.chat-head { display: flex; align-items: center; gap: 10px; padding: 11px 16px; background: linear-gradient(135deg, #6D5DFF, #8B5CF6 55%, #C026D3); color: #fff; }
+.chat-av { width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, .22); display: grid; place-items: center; flex: none; }
+.chat-head b { display: block; font-size: .95rem; font-weight: 900; line-height: 1.25; }
+.chat-head small { display: block; font-size: .72rem; opacity: .86; font-weight: 700; }
+.chat-badge { margin-left: auto; font-size: .66rem; font-weight: 900; letter-spacing: .08em; background: rgba(255, 255, 255, .24); padding: 3px 9px; border-radius: 999px; }
+.chat-log { background: linear-gradient(180deg, #F7F6FF, #FDFBFF); padding: 14px; min-height: 250px; max-height: 580px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+.chat-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 28px 14px; color: #67678f; font-size: .86rem; line-height: 1.7; }
+.chat-empty p { margin: 0; }
+.msg { display: flex; gap: 8px; align-items: flex-start; }
+.msg-av { width: 36px; height: 36px; flex: none; }
+.msg-av .ic3 { width: 36px; height: 36px; }
+.msg-body { max-width: calc(100% - 46px); min-width: 0; }
+.msg-meta { font-size: .72rem; color: #77779c; font-weight: 600; margin-bottom: 3px; }
+.msg-meta b { color: #26225c; font-size: .82rem; font-weight: 900; margin-right: 5px; }
+.bubble { word-break: keep-all; background: #fff; border: 1.5px solid #EAE8FB; border-radius: 4px 16px 16px 16px; padding: 9px 12px; font-size: .86rem; line-height: 1.62; color: #2c2c52; white-space: pre-line; box-shadow: 0 3px 10px rgba(80, 60, 180, .06); overflow-wrap: anywhere; }
+.msg-leader .bubble { background: linear-gradient(135deg, #F4F1FF, #FFF0F8); border-color: #DDD6FE; }
+.msg-owner { justify-content: flex-end; }
+.msg-owner .bubble { background: linear-gradient(135deg, #EEF2FF, #F5F3FF); border-color: #C7D2FE; border-radius: 16px 4px 16px 16px; }
+.msg-system { justify-content: center; text-align: center; }
+.msg-system span { font-size: .73rem; font-weight: 800; color: #4f46e5; background: #EEF0FF; border: 1px solid #DDD6FE; padding: 3px 10px; border-radius: 999px; display: inline-block; line-height: 1.5; }
+.msg-system.alert span { color: #9F1239; background: #FFE9EC; border-color: #FDA4AF; }
+.req-card { background: #fff; border: 2px solid #FDBA74; border-radius: 14px; padding: 10px 12px; margin-top: 5px; box-shadow: 0 4px 12px rgba(180, 83, 9, .1); }
+.req-head { font-size: .78rem; font-weight: 900; color: #B45309; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.req-tier { font-size: .64rem; background: #FFF2DC; border: 1px solid #FCD34D; padding: 1px 6px; border-radius: 999px; }
+.req-item { margin: 6px 0 8px; font-size: .9rem; font-weight: 800; color: #2c2c52; line-height: 1.45; }
+.req-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.btn-ok, .btn-hold { border-radius: 10px; padding: 6px 12px; font-size: .78rem; font-weight: 900; cursor: pointer; min-height: 34px; }
+.btn-ok { border: none; background: linear-gradient(135deg, #22D3A5, #10B981); color: #fff; box-shadow: 0 4px 10px rgba(16, 185, 129, .3); }
+.btn-hold { border: 1.5px solid #FCD34D; background: #FFF8E8; color: #B45309; }
+.req-state { font-size: .74rem; color: #8888aa; font-weight: 700; }
+.req-card.done-approved { border-color: #6EE7B7; background: #F0FDF9; }
+.req-card.done-approved .req-state { color: #047857; }
+.req-card.done-held { border-color: #FCD34D; background: #FFFBEB; }
+.req-card.done-held .req-state { color: #B45309; }
+.req-done-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.chat-input-row { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1.5px solid #EEECFB; background: #fff; }
+.chat-input-fake { flex: 1; background: #F6F5FF; border: 1.5px solid #E7E4FA; border-radius: 999px; padding: 8px 14px; font-size: .78rem; color: #8a8ab0; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-send-fake { font-size: .78rem; font-weight: 800; color: #b9b8d8; flex: none; }
+
+/* ---------- 규정 팩 ---------- */
+.pack-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.pack-tab { border: 1.5px solid #E4E2FA; background: #FBFBFF; color: #55557a; border-radius: 999px; padding: 8px 14px; font-size: .84rem; font-weight: 800; cursor: pointer; min-height: 40px; }
+.pack-tab.is-active { background: linear-gradient(135deg, #6D5DFF, #C026D3); color: #fff; border-color: transparent; box-shadow: 0 6px 14px rgba(109, 74, 255, .3); }
+.pack-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.pack-head-row .card-h { margin: 0; }
+.pack-out { margin: 0 0 12px; background: #191640; color: #EAE8FF; border-radius: 16px; padding: 15px 16px; font-size: .8rem; line-height: 1.68; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 460px; overflow-y: auto; font-family: ui-monospace, "Droid Sans Mono", "Malgun Gothic", "Apple SD Gothic Neo", monospace; border: 1.5px solid #2D2868; }
+.pack-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.backup-card .pack-actions { margin-top: 10px; }
+
+/* ---------- 절감 계산 ---------- */
+.calc-grid { display: grid; grid-template-columns: 1fr 1.12fr; gap: 16px; margin-bottom: 16px; align-items: start; }
+.calc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi { background: #F8F7FF; border: 1.5px solid #EAE8FB; border-radius: 14px; padding: 10px 12px; min-width: 0; }
+.kpi-l { font-size: .74rem; color: #62628c; font-weight: 800; }
+.kpi strong { display: block; font-size: 1.32rem; font-weight: 900; color: #2a1d6e; margin: 2px 0; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.kpi small { font-size: .68rem; color: #8a8ab0; font-weight: 600; }
+.calc-break { margin-top: 12px; }
+.cbar-row { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; font-weight: 700; color: #4a4a74; padding: 4px 0; }
+.cbar-track { height: 9px; background: #EFEDFB; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+.cbar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6D5DFF, #C026D3); }
+.cbar-fill.coral { background: linear-gradient(90deg, #FF9F1C, #FF5E7A); }
+.calc-table { min-width: 620px; }
+.calc-table td { padding: 8px 10px; border-top: 1px solid #F0EEFB; font-size: .82rem; color: #3a3a62; vertical-align: middle; }
+.calc-table .ic3 { width: 1.8rem; height: 1.8rem; }
+.calc-min-input { width: 86px; border: 1.5px solid #DDDAF6; border-radius: 10px; padding: 6px 8px; font-size: .84rem; font-weight: 800; color: #2c2a5c; text-align: right; }
+.calc-emp { display: flex; align-items: center; gap: 6px; font-weight: 800; color: #221f52; white-space: nowrap; }
+
+/* ---------- 비교표 ---------- */
+.compare-note { background: #F3F1FF; border: 1.5px solid #DDD6FE; border-radius: 14px; padding: 10px 14px; font-size: .8rem; line-height: 1.65; color: #4a3f8a; margin-bottom: 12px; }
+.cmp-table { min-width: 940px; }
+.cmp-table td { padding: 10px; border-top: 1px solid #F0EEFB; vertical-align: top; font-size: .8rem; line-height: 1.58; color: #3a3a62; word-break: keep-all; overflow-wrap: anywhere; }
+.cmp-row.is-this td { background: linear-gradient(135deg, #F7F4FF, #FFF4FA); font-weight: 600; }
+.cmp-name b { display: block; font-size: .86rem; font-weight: 900; color: #221f52; line-height: 1.3; }
+.cmp-name small { display: block; font-size: .7rem; color: #6d6d96; font-weight: 700; }
+.tag-self { display: inline-block; font-size: .64rem; font-weight: 900; color: #fff; background: linear-gradient(135deg, #6D5DFF, #C026D3); border-radius: 999px; padding: 1px 7px; margin-top: 3px; }
+.cmp-link { color: #5B4BFF; font-weight: 700; font-size: .76rem; overflow-wrap: anywhere; word-break: break-word; text-decoration: none; }
+.cmp-link:hover { text-decoration: underline; }
+.price-basis { display: block; font-size: .7rem; color: #8a8ab0; font-weight: 600; margin-top: 2px; }
+.src-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.src-list li { font-size: .79rem; line-height: 1.6; color: #4c4c74; padding-left: 14px; position: relative; overflow-wrap: anywhere; }
+.src-list li::before { content: "•"; position: absolute; left: 2px; color: #8B5CF6; font-weight: 900; }
+.src-list a { color: #5B4BFF; font-weight: 700; text-decoration: none; }
+.src-list a:hover { text-decoration: underline; }
+.src-date { color: #8a8ab0; font-weight: 700; font-size: .72rem; white-space: nowrap; }
+.honesty-card { background: linear-gradient(135deg, #FFF9F2, #FFF4F8); border-color: #FFE0C2; }
+.honesty-list { margin: 0; padding-left: 1.15rem; font-size: .85rem; line-height: 1.7; color: #4a4466; word-break: keep-all; }
+.honesty-list li { margin-bottom: 6px; }
+.honesty-list b { color: #7c2d12; }
+
+/* ---------- 푸터 ---------- */
+.app-footer { padding: 26px 0 42px; text-align: center; color: #77779c; font-size: .78rem; }
+.app-footer p { margin: 0 0 4px; }
+.app-footer b { color: #4F3DD8; }
+.foot-small { font-size: .7rem; color: #9090b4; }
+
+/* ---------- 모달 ---------- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(22, 17, 60, .58); backdrop-filter: blur(3px); z-index: 60; display: flex; align-items: flex-start; justify-content: center; padding: 22px 12px; overflow-y: auto; }
+.modal { background: #fff; border-radius: 24px; max-width: 650px; width: 100%; margin: auto; box-shadow: 0 30px 80px rgba(20, 10, 80, .38); overflow: hidden; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: linear-gradient(135deg, #F4F1FF, #FFF0F7); border-bottom: 1px solid #ECE9FB; }
+.modal-title-row { display: flex; align-items: center; gap: 10px; }
+.modal-ico { width: 42px; height: 42px; display: grid; place-items: center; }
+.modal-ico .ic3 { width: 40px; height: 40px; }
+.modal-head h3 { margin: 0; font-size: 1.08rem; font-weight: 900; color: #221f52; }
+.modal-close { width: 38px; height: 38px; border-radius: 50%; border: none; background: #fff; color: #55557a; font-size: .95rem; font-weight: 900; cursor: pointer; box-shadow: 0 4px 10px rgba(70, 50, 170, .1); }
+.modal-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+.tier-field { border: none; padding: 0; margin: 0; min-width: 0; }
+.tier-field legend { font-size: .8rem; font-weight: 800; color: #4a4a74; margin-bottom: 6px; padding: 0; }
+.tier-field legend em { color: #E11D48; font-style: normal; }
+.tier-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tier-opt { display: flex; flex-direction: column; gap: 2px; border: 1.5px solid #E4E2FA; border-radius: 12px; padding: 8px 10px; cursor: pointer; background: #FBFBFF; }
+.tier-opt input { width: 15px; height: 15px; accent-color: #6D4AFF; margin: 0 0 2px; }
+.tier-opt b { font-size: .8rem; font-weight: 900; color: #26225c; }
+.tier-opt small { font-size: .7rem; color: #77779c; font-weight: 600; }
+.tier-opt:has(input:checked) { border-color: #6D4AFF; background: #F1EEFF; box-shadow: 0 0 0 3px rgba(109, 74, 255, .14); }
+.icon-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.ic-pick { width: 42px; height: 42px; border-radius: 12px; border: 2px solid transparent; background: #F6F5FF; padding: 3px; cursor: pointer; display: grid; place-items: center; }
+.ic-pick .ic3 { width: 100%; height: 100%; }
+.ic-pick.is-on { border-color: #6D4AFF; background: #EDE9FF; }
+.modal-risk { border-radius: 12px; padding: 8px 12px; font-size: .8rem; line-height: 1.55; background: #FFF1F2; border: 1.5px solid #FECDD3; color: #9F1239; font-weight: 700; }
+.modal-risk.warn { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+.modal-foot { display: flex; gap: 8px; align-items: center; margin-top: 2px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+/* ---------- 토스트 ---------- */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: #1E1B4B; color: #fff; padding: 12px 18px; border-radius: 14px; font-size: .85rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 99; max-width: calc(100vw - 32px); text-align: center; box-shadow: 0 12px 30px rgba(20, 10, 80, .35); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 인쇄 시트 ---------- */
+#printArea { display: none; }
+@media print {
+  html, body { background: #fff !important; overflow: visible !important; }
+  body > *:not(#printArea) { display: none !important; }
+  #printArea { display: block !important; padding: 0; margin: 0; color: #111; font-size: 10.5pt; line-height: 1.55; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  #printArea .pr-sheet { max-width: 190mm; margin: 0 auto; }
+  #printArea h1 { font-size: 19pt; margin: 0 0 4pt; letter-spacing: -.02em; }
+  #printArea .pr-sub { font-size: 9.5pt; color: #444; margin: 0 0 12pt; }
+  #printArea h2 { font-size: 12.5pt; margin: 14pt 0 5pt; padding-bottom: 2pt; border-bottom: 1.5pt solid #444; }
+  #printArea h3 { font-size: 11pt; margin: 9pt 0 3pt; }
+  #printArea p { margin: 0 0 4pt; }
+  #printArea ul, #printArea ol { margin: 2pt 0 5pt; padding-left: 16pt; }
+  #printArea li { margin-bottom: 2pt; }
+  #printArea table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 9pt; }
+  #printArea th, #printArea td { border: .75pt solid #888; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+  #printArea th { background: #eee; }
+  #printArea .pr-chip { display: inline-block; border: .75pt solid #555; border-radius: 6pt; padding: 0 5pt; font-size: 8pt; margin-right: 3pt; }
+  #printArea .pr-foot { margin-top: 14pt; font-size: 8pt; color: #666; border-top: .75pt solid #aaa; padding-top: 4pt; }
+  #printArea .pr-check li { list-style: none; margin-left: -12pt; }
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1040px) {
+  .hero { grid-template-columns: 1fr; padding-top: 26px; }
+  .hero-art { height: 320px; max-width: 480px; width: 100%; margin: 0 auto; }
+  .pgg-grid { grid-template-columns: 1fr 1fr; }
+  .calc-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .header-in { padding: 9px 16px; gap: 8px; }
+  .tabs { order: 3; width: 100%; border-radius: 16px; justify-content: flex-start; }
+  .brand-txt small { display: none; }
+  .wrap { padding: 0 16px; }
+  .panel { scroll-margin-top: 126px; }
+}
+@media (max-width: 640px) {
+  .tab { padding: 7px 10px; font-size: .8rem; min-height: 36px; }
+  .pgg-grid { grid-template-columns: 1fr; }
+  .sec-head h2 { font-size: 1.24rem; }
+  .card { padding: 14px 14px; border-radius: 18px; }
+  .hero-art { height: 286px; }
+  .float-chip { width: 50px; height: 50px; } .float-chip .ic3 { width: 38px; height: 38px; }
+  .org-grid { grid-template-columns: 1fr; }
+  .org-bus { width: 86%; }
+  .tier-pick { grid-template-columns: 1fr; }
+  .form-grid, .form-grid.three { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .calc-fields { grid-template-columns: 1fr 1fr; }
+  .chat-log { padding: 10px; }
+  .msg-body { max-width: calc(100% - 44px); }
+  .org-node { padding: 8px 12px 8px 8px; }
+  .org-node .ic3.lg { width: 2.6rem; height: 2.6rem; }
+  .bubble { font-size: .83rem; }
+  .modal-body { padding: 14px 14px 18px; }
+  .modal-head { padding: 12px 14px; }
+  .btn { padding: 9px 13px; font-size: .86rem; }
+  .btn-lg { padding: 12px 16px; font-size: .92rem; }
+}
+@media (max-width: 400px) {
+  .wrap { padding: 0 12px; }
+  .header-in { padding: 8px 12px; }
+  .brand-logo { width: 38px; height: 38px; }
+  .brand-txt b { font-size: 1.18rem; }
+  .install-btn { padding: 8px 9px; }
+  .hero { padding-top: 20px; }
+  .hero-stats { gap: 6px; }
+  .hstat { min-width: 0; flex: 1 1 calc(50% - 6px); padding: 8px 10px; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .kpi strong { font-size: 1.12rem; }
+  .calc-fields { grid-template-columns: 1fr; }
+  .preset-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .preset-card { padding: 8px 9px; gap: 7px; min-height: 58px; }
+  .preset-card .ic3 { width: 2rem; height: 2rem; }
+  .preset-txt b { font-size: .8rem; }
+  .preset-txt small { font-size: .66rem; }
+  .org-fields .field.sm { flex: 1 1 100%; }
+  .checkin-controls .btn { flex: 1 1 calc(50% - 4px); }
+  .checkin-summary { flex: 1 1 100%; text-align: center; }
+  .pack-actions .btn { flex: 1 1 calc(50% - 4px); }
+  .pack-actions .file-btn { flex: 1 1 calc(50% - 4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+</style>
+</head>
+<body>
+<!-- ===== 팀지도 (TeamJido) SVG 스프라이트: 100% 자체 제작 3D 글로시 아이콘 ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D5DFF"/><stop offset=".55" stop-color="#7C3AED"/><stop offset="1" stop-color="#C026D3"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#6D4AFF"/></linearGradient>
+    <linearGradient id="gCoral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA98F"/><stop offset="1" stop-color="#FF5E7A"/></linearGradient>
+    <linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD36B"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9A8D4"/><stop offset="1" stop-color="#DB2777"/></linearGradient>
+    <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#2F80FF"/></linearGradient>
+    <linearGradient id="gMint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+    <linearGradient id="gIndigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5B4FC"/><stop offset="1" stop-color="#4338CA"/></linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0F766E"/></linearGradient>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#EA580C"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8FD0"/><stop offset="1" stop-color="#E2319B"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#16A34A"/></linearGradient>
+  </defs>
+
+  <symbol id="icOwner" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gGold)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#5a3200" opacity=".18"/>
+    <path d="M10 31 L8 15 L17.5 22 L24 11 L30.5 22 L40 15 L38 31 Z" fill="#fff"/>
+    <rect x="11" y="33.5" width="26" height="4.6" rx="2.3" fill="#fff"/>
+    <circle cx="24" cy="11" r="2.5" fill="#FFF3C4"/>
+  </symbol>
+
+  <symbol id="icLeader" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gViolet)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#1e0b5a" opacity=".2"/>
+    <rect x="12" y="16" width="24" height="21" rx="7.5" fill="#fff"/>
+    <rect x="22.6" y="10" width="2.8" height="6" rx="1.4" fill="#fff"/>
+    <circle cx="24" cy="9" r="2.7" fill="#FFE07A"/>
+    <circle cx="19" cy="25" r="2.5" fill="#6D4AFF"/>
+    <circle cx="29" cy="25" r="2.5" fill="#6D4AFF"/>
+    <rect x="19.5" y="30" width="9" height="2.7" rx="1.35" fill="#6D4AFF"/>
+  </symbol>
+
+  <symbol id="icCup" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gCoral)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#5a0e1e" opacity=".18"/>
+    <path d="M13 19 H31 L29.2 35.5 A3 3 0 0 1 26.2 38 H17.8 A3 3 0 0 1 14.8 35.5 Z" fill="#fff"/>
+    <path d="M30.5 22.5 H34.5 A4.6 4.6 0 0 1 34.5 31.7 H30.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="10.5" y="39.4" width="24" height="3.2" rx="1.6" fill="#fff"/>
+    <path d="M18 15 C17 13 19 12 18 10 M24 15 C23 13 25 12 24 10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".92"/>
+  </symbol>
+
+  <symbol id="icBread" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gAmber)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#5a2c00" opacity=".18"/>
+    <path d="M10 26 Q10 17.5 18 17.5 H30 Q38 17.5 38 26 Q38 34.5 30 34.5 H18 Q10 34.5 10 26 Z" fill="#fff"/>
+    <path d="M18 21.5 L21 31 M24 20.5 L27 31 M30 21.5 L32 30" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  </symbol>
+
+  <symbol id="icMegaphone" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gPink)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#4a0a30" opacity=".18"/>
+    <path d="M10 20 L30 12.5 V33.5 L10 26 Z" fill="#fff"/>
+    <rect x="12" y="26" width="5" height="10" rx="2.4" fill="#fff"/>
+    <path d="M34.5 18 A8 8 0 0 1 34.5 29.5 M32 21.5 A4.6 4.6 0 0 1 32 26.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icChat" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gSky)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#0a2250" opacity=".18"/>
+    <rect x="9" y="11" width="30" height="23" rx="9" fill="#fff"/>
+    <path d="M16 31 L14 39.5 L23.5 33 Z" fill="#fff"/>
+    <circle cx="17" cy="22.5" r="2.3" fill="#2F80FF"/>
+    <circle cx="24" cy="22.5" r="2.3" fill="#2F80FF"/>
+    <circle cx="31" cy="22.5" r="2.3" fill="#2F80FF"/>
+  </symbol>
+
+  <symbol id="icCoin" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gMint)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#053a2a" opacity=".18"/>
+    <circle cx="24" cy="24" r="14.5" fill="#fff"/>
+    <circle cx="24" cy="24" r="10.8" fill="none" stroke="#10B981" stroke-width="2" opacity=".55"/>
+    <text x="24" y="30.2" text-anchor="middle" font-size="17" font-weight="900" fill="#0E9F6E" font-family="system-ui, -apple-system, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif">₩</text>
+  </symbol>
+
+  <symbol id="icCalendar" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gIndigo)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#0d0a46" opacity=".2"/>
+    <rect x="8" y="13" width="32" height="27" rx="6.5" fill="#fff"/>
+    <path d="M8 19.5 A6.5 6.5 0 0 1 14.5 13 H33.5 A6.5 6.5 0 0 1 40 19.5 V22 H8 Z" fill="#C7D2FE"/>
+    <rect x="15" y="8.5" width="3.4" height="8.5" rx="1.7" fill="#fff"/>
+    <rect x="29.6" y="8.5" width="3.4" height="8.5" rx="1.7" fill="#fff"/>
+    <g fill="#4F46E5"><circle cx="16.5" cy="28.5" r="2"/><circle cx="24" cy="28.5" r="2"/><circle cx="31.5" cy="28.5" r="2"/><circle cx="16.5" cy="34.5" r="2"/><circle cx="24" cy="34.5" r="2"/></g>
+    <path d="M28.6 34.8 L31.4 37.4 L36.2 31.6" fill="none" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icHouse" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gTeal)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#052e2b" opacity=".2"/>
+    <path d="M24 8.5 L42 24 H36.5 V38 Q36.5 40 34.5 40 H13.5 Q11.5 40 11.5 38 V24 H6 Z" fill="#fff"/>
+    <rect x="20.5" y="28" width="7" height="12" rx="2.4" fill="#0F766E"/>
+  </symbol>
+
+  <symbol id="icKey" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gGold)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#5a3200" opacity=".18"/>
+    <circle cx="16.5" cy="24" r="8.5" fill="#fff"/>
+    <circle cx="16.5" cy="24" r="3.6" fill="#D97706"/>
+    <rect x="22" y="21" width="19" height="6" rx="3" fill="#fff"/>
+    <rect x="31" y="27" width="4.5" height="7" rx="2" fill="#fff"/>
+    <rect x="37" y="27" width="4.5" height="5" rx="2" fill="#fff"/>
+  </symbol>
+
+  <symbol id="icBox" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gOrange)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#5a2300" opacity=".18"/>
+    <path d="M10 18 L24 11 L38 18 L24 25 Z" fill="#fff"/>
+    <path d="M10 18 L24 25 V39 L10 32 Z" fill="#fff" opacity=".93"/>
+    <path d="M38 18 L24 25 V39 L38 32 Z" fill="#fff" opacity=".7"/>
+    <path d="M17 14.5 L31 21.5" stroke="#FDBA74" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icTruck" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gSky)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#0a2250" opacity=".18"/>
+    <rect x="7" y="18" width="21" height="17" rx="3.5" fill="#fff"/>
+    <path d="M28 23 H35.5 L41 28.5 V35 H28 Z" fill="#fff" opacity=".9"/>
+    <circle cx="14" cy="36" r="4.4" fill="#fff"/><circle cx="14" cy="36" r="2" fill="#2F80FF"/>
+    <circle cx="33" cy="36" r="4.4" fill="#fff"/><circle cx="33" cy="36" r="2" fill="#2F80FF"/>
+  </symbol>
+
+  <symbol id="icPen" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gRose)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#4a0a30" opacity=".18"/>
+    <path d="M30.5 11.5 L36.5 17.5 L20 34 L11.5 36.5 L14 28 Z" fill="#fff"/>
+    <path d="M14.6 29.4 L18.6 33.4 L12 35.2 Z" fill="#E2319B" opacity=".55"/>
+  </symbol>
+
+  <symbol id="icChart" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gGreen)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#0a3a14" opacity=".18"/>
+    <rect x="10" y="27" width="6.5" height="12" rx="2" fill="#fff"/>
+    <rect x="20.8" y="20" width="6.5" height="19" rx="2" fill="#fff"/>
+    <rect x="31.6" y="12" width="6.5" height="27" rx="2" fill="#fff"/>
+    <rect x="8" y="39.8" width="32" height="2.4" rx="1.2" fill="#fff" opacity=".7"/>
+  </symbol>
+
+  <symbol id="icCamera" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gCoral)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#5a0e1e" opacity=".18"/>
+    <rect x="8" y="15" width="32" height="23" rx="7" fill="#fff"/>
+    <path d="M17 15 L19.5 10.5 H28.5 L31 15 Z" fill="#fff"/>
+    <circle cx="24" cy="26.5" r="7.5" fill="#FF6B81"/>
+    <circle cx="24" cy="26.5" r="4.5" fill="#fff"/>
+    <circle cx="34" cy="20" r="1.6" fill="#FF6B81"/>
+  </symbol>
+
+  <symbol id="icShield" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gMint)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#053a2a" opacity=".18"/>
+    <path d="M24 8.5 L39 13.5 V24.5 C39 33.5 32.5 39 24 42 C15.5 39 9 33.5 9 24.5 V13.5 Z" fill="#fff"/>
+    <path d="M17 24.5 L22 29.5 L31.5 19.5" fill="none" stroke="#10B981" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icSpark" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gViolet)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#1e0b5a" opacity=".2"/>
+    <path d="M24 7 C25.4 17 30 21.6 40 23 C30 24.4 25.4 29 24 39 C22.6 29 18 24.4 8 23 C18 21.6 22.6 17 24 7 Z" fill="#fff"/>
+    <circle cx="36" cy="12" r="2.6" fill="#FFE07A"/>
+  </symbol>
+
+  <symbol id="icSearch" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gIndigo)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#0d0a46" opacity=".2"/>
+    <circle cx="21" cy="21" r="9.5" fill="none" stroke="#fff" stroke-width="5"/>
+    <line x1="28.5" y1="28.5" x2="38" y2="38" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="icUsers" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gTeal)"/>
+    <ellipse cx="17" cy="11.5" rx="13" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="24" cy="42" rx="17" ry="3.4" fill="#052e2b" opacity=".2"/>
+    <circle cx="18" cy="17" r="5.5" fill="#fff"/>
+    <path d="M8 37 C8 29.5 12.5 26 18 26 C23.5 26 28 29.5 28 37 Z" fill="#fff"/>
+    <circle cx="31.5" cy="19" r="4.5" fill="#fff" opacity=".85"/>
+    <path d="M27 36 C27.5 30.5 31 28 35 28.5 C38.5 29 41 32 41 37 Z" fill="#fff" opacity=".85"/>
+  </symbol>
+</svg>
+
+<!-- ===== 헤더 ===== -->
+<header class="app-header" id="appHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="팀지도 홈">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#gLogo)"/>
+        <ellipse cx="16" cy="10.5" rx="13" ry="5" fill="#fff" opacity=".3"/>
+        <line x1="24" y1="15" x2="24" y2="23" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="14" y1="24" x2="34" y2="24" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="14" y1="24" x2="14" y2="30" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="34" y1="24" x2="34" y2="30" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="24" cy="13" r="5" fill="#fff"/>
+        <circle cx="14" cy="33" r="4.2" fill="#fff"/>
+        <circle cx="34" cy="33" r="4.2" fill="#fff"/>
+        <circle cx="38.5" cy="38" r="6.4" fill="#FFD36B"/>
+        <path d="M35.6 38.2 L37.6 40.2 L41.6 35.8" fill="none" stroke="#5a3200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-txt"><b>팀지도</b><small>AI 직원 조직도·승인 규칙 빌더</small></span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="주요 메뉴">
+      <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="map" id="tab-map"><span aria-hidden="true">🗺️</span> 조직도</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="gate" id="tab-gate"><span aria-hidden="true">🛡️</span> 승인 게이트</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="checkin" id="tab-checkin"><span aria-hidden="true">💬</span> 체크인</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="pack" id="tab-pack"><span aria-hidden="true">📦</span> 규정 팩</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="calc" id="tab-calc"><span aria-hidden="true">⏱️</span> 절감 계산</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="compare" id="tab-compare"><span aria-hidden="true">📊</span> 비교·출처</button>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="btnBigText" class="fs-btn" aria-pressed="false" title="글자 크게 보기">가<small>+</small></button>
+      <button type="button" id="installBtn" class="btn btn-ghost install-btn" aria-label="앱 설치 안내">📲 설치</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <!-- ===== 히어로 ===== -->
+    <section class="hero" aria-label="소개">
+      <div class="hero-copy">
+        <span class="hero-kicker">1인 사업자·소상공인 AI 직원 워크스페이스 · 100% 무료</span>
+        <h1>사장님은 <span class="grad-text">승인만</span>,<br>일은 <span class="grad-text2">AI 직원</span>이 나눠서.</h1>
+        <p class="hero-sub">업종만 고르면 직무별 AI 직원 조직도가 뚝딱. 직원마다 <b>자동 실행 범위</b>와 <b>사람 승인 항목</b>을 정하고, 단체 체크인·운영 규정 문서·주간 점검표까지 한 번에 뽑아 ChatGPT·Claude·Gemini에 바로 붙여 넣으세요.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="btnHeroPreset">🚀 업종 프리셋으로 시작</button>
+          <button type="button" class="btn btn-soft btn-lg" id="btnHeroCheckin">💬 체크인 미리보기</button>
+        </div>
+        <div class="hero-stats" id="heroStats" aria-live="polite">
+          <div class="hstat"><b id="statEmps">0</b><span>AI 직원</span></div>
+          <div class="hstat"><b id="statAuto">0</b><span>자동 실행 등급</span></div>
+          <div class="hstat"><b id="statNeed">0</b><span>사람 승인 필수</span></div>
+          <div class="hstat warn"><b id="statWarn">0</b><span>위험 경고</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="float-card fc-owner"><svg class="ic3"><use href="#icOwner"/></svg><div><b>사장님</b><small>최종 승인권자</small></div></div>
+        <div class="float-line"></div>
+        <div class="float-card fc-lead"><svg class="ic3"><use href="#icLeader"/></svg><div><b>AI 팀장</b><small>체크인·승인 요청 취합</small></div></div>
+        <div class="float-row">
+          <div class="float-chip c1"><svg class="ic3"><use href="#icCup"/></svg></div>
+          <div class="float-chip c2"><svg class="ic3"><use href="#icMegaphone"/></svg></div>
+          <div class="float-chip c3"><svg class="ic3"><use href="#icCoin"/></svg></div>
+          <div class="float-chip c4"><svg class="ic3"><use href="#icShield"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- pgg:begin : 처음 방문 온보딩 안내 카드 -->
+    <div class="pgg-shell">
+      <div id="pgGuideBox" class="pgg" role="region" aria-label="팀지도 처음 방문 안내">
+        <div class="pgg-top">
+          <div class="pgg-top-l">
+            <span class="pgg-eyebrow">처음 오셨나요?</span>
+            <span class="pgg-top-title">팀지도 사용 안내</span>
+          </div>
+          <button type="button" class="pgg-toggle" id="pggToggle" aria-expanded="true" aria-controls="pggBody">접기</button>
+        </div>
+        <div class="pgg-body" id="pggBody">
+          <div class="pgg-grid">
+            <div class="pgg-blk">
+              <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">📖</span>이 플랫폼은?</h3>
+              <p class="pgg-what">1인 사업자·소상공인이 <b>직무별 AI 직원 조직도</b>를 그리고, 직원마다 <b>자동으로 해도 되는 일</b>과 <b>반드시 사람이 승인할 일</b>을 4단계 안전 등급으로 정리해 주는 무료 PWA예요. 조직도·승인 규정·시스템 프롬프트·주간 점검표를 문서로 뽑아 실제 AI 대화창에 붙여 넣어 쓰면 됩니다.</p>
+            </div>
+            <div class="pgg-blk">
+              <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🧭</span>따라 하기 4단계</h3>
+              <ol class="pgg-steps">
+                <li><span class="pgg-num" aria-hidden="true">1</span><span class="pgg-step-txt"><b>업종 프리셋</b>(카페·베이커리 / 숙박·펜션 / 공인중개사 / 1인 쇼핑몰 / 프리랜서·콘텐츠 / 음식점·배달)을 누르면 AI 직원 조직도가 한 번에 채워져요. 카드를 눌러 이름·직무·승인 항목을 우리 가게에 맞게 고치세요.</span></li>
+                <li><span class="pgg-num" aria-hidden="true">2</span><span class="pgg-step-txt"><b>🛡️ 승인 게이트</b>에서 직원별 자율 등급(관찰·초안만 → 소액·저위험 자동 → 사람 승인 필수 → 절대 금지)을 정하고, <b>결제·환불·계약·개인정보·대외 발송</b>이 자동으로 되어 있으면 빨간 경고를 확인해 고치세요.</span></li>
+                <li><span class="pgg-num" aria-hidden="true">3</span><span class="pgg-step-txt"><b>💬 체크인</b>에서 우리 직원들이 단체 채팅방처럼 아침·주간 보고를 올리고 승인 요청을 보내는 모습을 미리 보고, <b>승인 / 보류</b>를 눌러 보세요. (이 기기 안에서만 돌아가는 시뮬레이션이에요.)</span></li>
+                <li><span class="pgg-num" aria-hidden="true">4</span><span class="pgg-step-txt"><b>📦 규정 팩</b>에서 <b>시스템 프롬프트 · 승인 규정 문서 · 주간 점검 체크리스트</b>를 복사하거나 TXT·HTML·A4 인쇄·JSON 백업으로 내려받아 AI 대화창에 붙여 넣으세요.</span></li>
+              </ol>
+            </div>
+            <div class="pgg-blk">
+              <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">💡</span>추천 대상 &amp; 꿀팁</h3>
+              <p class="pgg-who"><b>이런 분께 추천해요.</b> 직원 없이 마케팅·CS·예약·정산까지 혼자 처리하는 동네 카페·펜션·공인중개사·1인 쇼핑몰·프리랜서·식당 사장님. AI를 "만능 챗봇"이 아니라 <b>역할이 있는 직원</b>처럼 쓰고 싶은 분께 좋아요.</p>
+              <p class="pgg-tip"><b>꿀팁 · 정직 안내.</b> 이 앱은 외부 AI·메신저·결제 시스템에 연결하지 않아요. 모든 데이터는 이 브라우저(localStorage)에만 저장되고, 체크인 대화는 설정값으로 만든 <b>클라이언트 시뮬레이션</b>입니다. 기기를 바꾸기 전에는 규정 팩 탭의 <b>⬇️ JSON 백업</b>을 받아 두세요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- pgg:end -->
+
+    <!-- ===== 패널 1: 조직도 ===== -->
+    <section class="panel is-active" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+      <div class="sec-head">
+        <span class="sec-ico"><svg class="ic3"><use href="#icUsers"/></svg></span>
+        <div><h2>업종 프리셋 &amp; AI 직원 조직도</h2><p>프리셋을 고르고, 카드를 눌러 우리 사업에 맞게 고치세요. 사장님 → AI 팀장 → 직무별 AI 직원.</p></div>
+      </div>
+
+      <div class="card preset-card-wrap">
+        <div class="card-head-row">
+          <h3 class="card-h"><svg class="ic3 sm"><use href="#icSpark"/></svg> 업종 프리셋 <span class="muted">— 한 번에 조직도 채우기</span></h3>
+          <span class="mini-note">프리셋을 누르면 현재 조직도가 그 프리셋으로 바뀝니다.</span>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+
+      <div class="card org-card">
+        <div class="org-top">
+          <div class="org-fields">
+            <label class="field sm"><span>상호·조직 이름</span><input type="text" id="orgShop" maxlength="30" placeholder="우리 가게"></label>
+            <label class="field sm"><span>사장님 호칭</span><input type="text" id="orgOwner" maxlength="14" placeholder="사장님"></label>
+            <label class="field sm"><span>AI 팀장 이름</span><input type="text" id="orgLeader" maxlength="14" placeholder="하루"></label>
+          </div>
+          <div class="org-top-actions">
+            <span class="count-pill" id="empCountLabel">AI 직원 0명</span>
+            <button type="button" class="btn btn-primary" id="btnAddEmp">＋ AI 직원 추가</button>
+          </div>
+        </div>
+
+        <div class="org-chart" id="orgChart" aria-live="polite">
+          <div class="org-root-wrap">
+            <div class="org-node org-root" id="orgRoot">
+              <svg class="ic3 lg"><use href="#icOwner"/></svg>
+              <div class="org-node-txt"><b id="orgRootName">사장님</b><small id="orgRootSub">우리 가게 · 최종 승인권자</small></div>
+              <span class="org-crown">👑</span>
+            </div>
+            <span class="org-stem" aria-hidden="true"></span>
+            <div class="org-node org-lead" id="orgLead">
+              <svg class="ic3 lg"><use href="#icLeader"/></svg>
+              <div class="org-node-txt"><b id="orgLeadName">하루</b><small>AI 팀장 · 체크인 진행 · 승인 요청 취합</small></div>
+              <span class="org-tag">AI 팀장</span>
+            </div>
+            <span class="org-stem" aria-hidden="true"></span>
+          </div>
+          <div class="org-bus" aria-hidden="true"></div>
+          <div class="org-grid" id="orgGrid"></div>
+          <div class="org-empty" id="orgEmpty" hidden>
+            <p><b>아직 AI 직원이 없어요.</b> 위에서 업종 프리셋을 누르거나 <b>＋ AI 직원 추가</b>로 첫 직원을 채용해 보세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 패널 2: 승인 게이트 ===== -->
+    <section class="panel" id="panel-gate" role="tabpanel" aria-labelledby="tab-gate">
+      <div class="sec-head">
+        <span class="sec-ico emerald"><svg class="ic3"><use href="#icShield"/></svg></span>
+        <div><h2>권한·승인 안전 등급 게이트</h2><p>AI 직원이 어디까지 자동으로 하고, 어디서 멈춰 사장님 승인을 받을지 점검합니다. 문구 기준 자동 점검이며 최종 판단은 사장님 몫이에요.</p></div>
+      </div>
+
+      <div class="tier-legend" id="tierLegend">
+        <div class="tier-card t1" data-tier="1"><span class="tier-dot"></span><b>1 · 관찰·초안만</b><p>조사·읽기·초안 작성까지만. 외부로 나가거나 기록을 바꾸는 실행은 하지 않아요.</p><span class="tier-count" data-count="1">0명</span></div>
+        <div class="tier-card t2" data-tier="2"><span class="tier-dot"></span><b>2 · 소액·저위험 자동</b><p>정해 둔 범위 안의 반복 업무만 자동 실행. 범위 밖은 승인 요청으로 멈춰요.</p><span class="tier-count" data-count="2">0명</span></div>
+        <div class="tier-card t3" data-tier="3"><span class="tier-dot"></span><b>3 · 사람 승인 필수</b><p>초안·준비는 AI가, 실행 버튼은 사장님이. 승인 항목이 비어 있으면 위험해요.</p><span class="tier-count" data-count="3">0명</span></div>
+        <div class="tier-card t4" data-tier="4"><span class="tier-dot"></span><b>4 · 절대 금지</b><p>어떤 경우에도 AI가 대신하지 않아요. 사장님이 직접 처리합니다.</p><span class="tier-count" data-count="4">0명</span></div>
+      </div>
+
+      <div class="card risk-card" id="riskCard">
+        <h3 class="card-h"><svg class="ic3 sm"><use href="#icShield"/></svg> 자동 안전 점검 결과</h3>
+        <div id="riskAudit"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">직원별 권한 매트릭스 <span class="muted">— 등급을 바꾸면 바로 저장됩니다</span></h3>
+        <div class="table-wrap">
+          <table class="gate-table" id="gateTable">
+            <thead><tr><th>AI 직원</th><th>자율 등급</th><th>자동 실행 범위</th><th>사람 승인 항목</th><th>점검</th><th></th></tr></thead>
+            <tbody id="gateTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 패널 3: 체크인 시뮬레이터 ===== -->
+    <section class="panel" id="panel-checkin" role="tabpanel" aria-labelledby="tab-checkin">
+      <div class="sec-head">
+        <span class="sec-ico sky"><svg class="ic3"><use href="#icChat"/></svg></span>
+        <div><h2>단체 채팅방 체크인 시뮬레이터</h2><p>아침·주간 체크인에서 AI 직원들이 보고하고, 고위험 실행은 사장님 승인을 요청하는 장면을 미리 봅니다.</p></div>
+      </div>
+
+      <div class="sim-banner" id="simBanner" role="note">
+        <b>🧪 클라이언트 시뮬레이션 미리보기</b> 가상의 AI 직원이 아니라, 위에서 설정한 조직도와 규칙으로 이 기기 안에서 만든 미리보기 대화예요. 실제 LLM 호출·메신저 연결·메시지 발송은 하지 않습니다.
+      </div>
+
+      <div class="checkin-controls">
+        <button type="button" class="btn btn-primary" id="btnCheckinMorning">☀️ 아침 체크인 시작</button>
+        <button type="button" class="btn btn-soft" id="btnCheckinWeekly">📅 주간 체크인 시작</button>
+        <button type="button" class="btn btn-ghost" id="btnCheckinReset">↺ 대화 초기화</button>
+        <span class="checkin-summary" id="chatSummary">체크인을 시작해 보세요.</span>
+      </div>
+
+      <div class="chat-wrap" id="chatWrap">
+        <div class="chat-head">
+          <div class="chat-av"><svg class="ic3 sm"><use href="#icLeader"/></svg></div>
+          <div><b id="chatTitle"># 우리 가게 AI 팀 체크인</b><small id="chatSub">AI 직원 0명 · 시뮬레이션</small></div>
+          <span class="chat-badge">SIM</span>
+        </div>
+        <div class="chat-log" id="chatLog" aria-live="polite">
+          <div class="chat-empty" id="chatEmpty">
+            <svg class="ic3 lg"><use href="#icChat"/></svg>
+            <p><b>아직 대화가 없어요.</b><br>위의 <b>☀️ 아침 체크인 시작</b> 또는 <b>📅 주간 체크인 시작</b>을 눌러 AI 직원들의 보고와 승인 요청을 확인해 보세요.</p>
+          </div>
+        </div>
+        <div class="chat-input-row" aria-hidden="true">
+          <div class="chat-input-fake">시뮬레이션 대화방입니다 — 실제 메시지는 전송되지 않아요</div>
+          <span class="chat-send-fake">전송</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 패널 4: 프롬프트·운영 규정 팩 ===== -->
+    <section class="panel" id="panel-pack" role="tabpanel" aria-labelledby="tab-pack">
+      <div class="sec-head">
+        <span class="sec-ico rose"><svg class="ic3"><use href="#icPen"/></svg></span>
+        <div><h2>프롬프트 · 운영 규정 팩 생성기</h2><p>조직도 전체를 ChatGPT·Claude·Gemini에 바로 붙여 넣을 수 있는 문서 3종으로 묶어 드립니다.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="pack-tabs" id="packTabs" role="tablist" aria-label="규정 팩 종류">
+          <button type="button" class="pack-tab is-active" data-pack="prompt" role="tab" aria-selected="true">🧠 시스템 프롬프트</button>
+          <button type="button" class="pack-tab" data-pack="rule" role="tab" aria-selected="false">📜 승인 규정 문서</button>
+          <button type="button" class="pack-tab" data-pack="checklist" role="tab" aria-selected="false">✅ 주간 점검 체크리스트</button>
+        </div>
+        <div class="pack-head-row">
+          <h3 class="card-h" id="packTitle">시스템 프롬프트</h3>
+          <span class="mini-note" id="packMeta">0자</span>
+        </div>
+        <pre class="pack-out" id="packOut" tabindex="0" aria-label="생성된 문서 내용"></pre>
+        <div class="pack-actions">
+          <button type="button" class="btn btn-primary" id="btnPackCopy">📋 복사</button>
+          <button type="button" class="btn btn-soft" id="btnPackTxt">⬇️ TXT 다운로드</button>
+          <button type="button" class="btn btn-soft" id="btnPackHtml">⬇️ HTML 다운로드</button>
+          <button type="button" class="btn btn-soft" id="btnPackPrint">🖨️ A4 인쇄 시트</button>
+        </div>
+      </div>
+
+      <div class="card backup-card">
+        <h3 class="card-h">💾 백업 · 불러오기 · 초기화</h3>
+        <p class="mini-note">모든 설정은 이 브라우저(localStorage)에만 저장됩니다. 기기를 바꾸기 전에 JSON 백업을 받아 두세요.</p>
+        <div class="pack-actions">
+          <button type="button" class="btn btn-soft" id="btnBackupJson">⬇️ JSON 백업</button>
+          <label class="btn btn-soft file-btn" for="fileImport">📤 JSON 불러오기</label>
+          <input type="file" id="fileImport" accept="application/json,.json" hidden>
+          <button type="button" class="btn btn-ghost" id="btnResetAll">♻️ 처음 상태로</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 패널 5: 비용·시간 절감 시뮬레이터 ===== -->
+    <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+      <div class="sec-head">
+        <span class="sec-ico green"><svg class="ic3"><use href="#icChart"/></svg></span>
+        <div><h2>비용·시간 절감 시뮬레이터</h2><p>직원별 주당 반복 업무 시간을 바탕으로, AI가 줄여 주는 시간과 사장님 검토 시간을 계산합니다.</p></div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="card">
+          <h3 class="card-h">⚙️ 가정값 <span class="muted">— 자유롭게 바꿔 보세요</span></h3>
+          <div class="calc-fields">
+            <label class="field"><span>AI 처리율 (%)</span><input type="number" id="calcRate" min="0" max="100" step="1" inputmode="numeric"></label>
+            <label class="field"><span>사장님 검토 비율 (%)</span><input type="number" id="calcReview" min="0" max="100" step="1" inputmode="numeric"></label>
+            <label class="field"><span>사장님 시급 (원)</span><input type="number" id="calcWage" min="0" step="1000" inputmode="numeric"></label>
+            <label class="field"><span>월 AI 도구 비용 (원)</span><input type="number" id="calcTool" min="0" step="1000" inputmode="numeric"></label>
+          </div>
+          <p class="note">※ <b>AI 처리율</b>은 반복 업무 중 AI가 초안·정리까지 해 주는 비율, <b>검토 비율</b>은 AI가 처리한 일을 사장님이 다시 확인하는 데 드는 비율입니다. 월 환산은 4.345주 기준이에요.</p>
+        </div>
+
+        <div class="card result-card">
+          <h3 class="card-h"><svg class="ic3 sm"><use href="#icSpark"/></svg> 월간 절감 효과</h3>
+          <div class="kpi-grid">
+            <div class="kpi"><span class="kpi-l">월 순 절감 시간</span><strong id="calcNetHours">—</strong><small>AI 처리 − 사장님 검토</small></div>
+            <div class="kpi"><span class="kpi-l">월 절감 가치</span><strong id="calcNetValue">—</strong><small>순 절감 시간 × 시급</small></div>
+            <div class="kpi"><span class="kpi-l">월 순이익</span><strong id="calcNetProfit">—</strong><small>절감 가치 − 도구 비용</small></div>
+            <div class="kpi"><span class="kpi-l">연간 절감 시간</span><strong id="calcYearHours">—</strong><small>참고용 추정치</small></div>
+          </div>
+          <div class="calc-break" id="calcBreak"></div>
+          <p class="note" id="calcNote">※ 투명한 <b>참고용 추정치</b>입니다. 실제 절감은 업무 난이도·AI 품질·검토 시간에 따라 달라질 수 있으며, 노동법·세무상 보장 수치가 아닙니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">직원별 주당 반복 업무 시간 <span class="muted">— 분 단위로 고치면 바로 다시 계산</span></h3>
+        <div class="table-wrap">
+          <table class="calc-table" id="calcTable">
+            <thead><tr><th>AI 직원</th><th>직무</th><th>주당(분)</th><th>월 업무(시간)</th><th>월 순 절감(시간)</th></tr></thead>
+            <tbody id="calcTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 패널 6: 비교표·출처·한계 ===== -->
+    <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare">
+      <div class="sec-head">
+        <span class="sec-ico indigo"><svg class="ic3"><use href="#icSearch"/></svg></span>
+        <div><h2>글로벌·국내 비교표 &amp; 출처</h2><p>AI 직원·멀티 에이전트 조직 서비스 12종과 이 앱을 객관적으로 비교했습니다. (확인일 2026-12-21)</p></div>
+      </div>
+
+      <div class="compare-note">가격·기능은 각 사 공식 페이지와 보도 자료를 <b>2026-12-21</b>에 확인한 내용으로, 변경될 수 있습니다. <b>'별도 문의'</b>는 공개 가격이 확인되지 않은 경우, <b>'베타'</b>는 출시 전·무료 기간임을 뜻합니다. 이 앱의 가격은 <b>0원(무료)</b>입니다.</div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="cmp-table" id="cmpTable">
+            <thead><tr><th>서비스 (국가)</th><th>무엇을 하는가</th><th>승인·권한 방식</th><th>공개 가격 (2026-12-21 확인)</th><th>공식 주소</th></tr></thead>
+            <tbody id="cmpTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-h">🔗 확인한 출처</h3>
+        <ul class="src-list" id="srcList"></ul>
+      </div>
+
+      <div class="card honesty-card" id="honestyBox">
+        <h3 class="card-h">🧾 정직한 한계 안내 — 이 앱이 하지 않는 일</h3>
+        <ul class="honesty-list">
+          <li><b>외부 AI·메신저·결제 연동 없음.</b> 이 앱은 서버도 계정도 없이 이 브라우저에서만 동작합니다. 체크인 대화와 승인 요청은 설정값으로 만든 <b>클라이언트 시뮬레이션</b>이며, 실제 LLM 호출·메일·문자·슬랙 발송·결제·예약 확정을 하지 않습니다.</li>
+          <li><b>실제 자동화 실행 대행 없음.</b> 여기서 만든 프롬프트·규정 문서를 ChatGPT·Claude·Gemini·노트앱 등에 <b>사장님이 직접 붙여 넣어</b> 사용하는 설계 도구입니다.</li>
+          <li><b>위험 경고는 문구 기준 자동 점검.</b> '결제·환불·계약·개인정보·발송·게시' 등 민감 단어가 자동 실행 범위에 있는지 글자로 점검하는 휴리스틱이라, 표현에 따라 놓치거나 과하게 잡을 수 있습니다. 최종 판단은 사장님이 하세요.</li>
+          <li><b>법률·세무·노동 자문 아님.</b> 승인 규정은 운영 참고용 템플릿이며, 계약·세무·개인정보 보호 등 법적 의무의 이행을 보장하지 않습니다.</li>
+          <li><b>데이터는 이 기기에만.</b> 모든 입력은 브라우저 localStorage에 저장됩니다. 브라우저 데이터 삭제·기기 변경·시크릿 모드에서는 사라지므로 JSON 백업을 받아 두세요. 어디에도 전송되지 않습니다.</li>
+          <li><b>절감 수치는 참고용.</b> 시뮬레이터 결과는 입력한 가정값에 따른 단순 산술 추정치입니다.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap">
+    <p><b>팀지도 (TeamJido)</b> · 1인 사업자를 위한 AI 직원 조직도·승인 규칙 빌더 · 100% 무료 · 로그인 없음 · 이 브라우저에만 저장</p>
+    <p class="foot-small">외부 CDN·글꼴·이미지 0건, 모든 아이콘·문구 자체 제작 · 회사명·서비스명은 각사의 상표이며 비교·설명 목적으로만 언급합니다 · 2026-12-21</p>
+  </div>
+</footer>
+
+<!-- ===== 직원 편집 모달 ===== -->
+<div class="modal-overlay" id="empModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div class="modal-title-row">
+        <span class="modal-ico" id="modalIco"><svg class="ic3"><use href="#icSpark"/></svg></span>
+        <h3 id="modalTitle">AI 직원 추가</h3>
+      </div>
+      <button type="button" class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+    </div>
+    <form class="modal-body" id="empForm" novalidate>
+      <div class="form-grid">
+        <label class="field"><span>이름 <em>*</em></span><input type="text" id="fName" maxlength="16" placeholder="예: 모카" required></label>
+        <label class="field"><span>직무 <em>*</em></span><input type="text" id="fRole" maxlength="30" placeholder="예: 마케팅 콘텐츠 담당" required></label>
+      </div>
+      <label class="field"><span>담당 업무 <em>*</em></span><textarea id="fDuty" rows="2" maxlength="240" placeholder="이 직원이 맡는 일을 한두 줄로 적어 주세요." required></textarea></label>
+
+      <fieldset class="tier-field">
+        <legend>자율 등급 <em>*</em></legend>
+        <div class="tier-pick" id="fTierRow">
+          <label class="tier-opt t1"><input type="radio" name="fTier" value="1"><b>1 · 관찰·초안만</b><small>조사·읽기·초안까지만</small></label>
+          <label class="tier-opt t2"><input type="radio" name="fTier" value="2"><b>2 · 소액·저위험 자동</b><small>정해 둔 범위만 자동 실행</small></label>
+          <label class="tier-opt t3"><input type="radio" name="fTier" value="3" checked><b>3 · 사람 승인 필수</b><small>준비 후 사장님 승인 뒤 실행</small></label>
+          <label class="tier-opt t4"><input type="radio" name="fTier" value="4"><b>4 · 절대 금지</b><small>AI가 대신하지 않음</small></label>
+        </div>
+      </fieldset>
+
+      <label class="field"><span>자동 실행 가능 범위 <small>— 승인 없이 바로 해도 되는 일</small></span><textarea id="fAuto" rows="2" maxlength="240" placeholder="예: 메뉴 소개 문구 초안 작성, 재고표 읽기"></textarea></label>
+      <label class="field"><span>반드시 사람 승인 필요한 항목 <small>— 한 줄에 하나씩</small></span><textarea id="fApprovals" rows="3" maxlength="400" placeholder="예:&#10;SNS·블로그 게시&#10;광고 집행&#10;결제·환불"></textarea></label>
+
+      <div class="form-grid three">
+        <label class="field"><span>주간 체크인 요일</span>
+          <select id="fDay"><option>월</option><option>화</option><option>수</option><option>목</option><option>금</option><option>토</option><option>일</option></select>
+        </label>
+        <label class="field"><span>체크인 시각</span><input type="time" id="fTime"></label>
+        <label class="field"><span>보고 채널</span><input type="text" id="fChannel" list="channelList" maxlength="30" placeholder="카카오톡 단체방"><datalist id="channelList"><option value="카카오톡 단체방"><option value="네이버 밴드"><option value="슬랙"><option value="이메일"><option value="문자·전화"><option value="직접 보고"></datalist></label>
+      </div>
+      <div class="form-grid">
+        <label class="field"><span>성과 지표 (KPI)</span><input type="text" id="fKpi" maxlength="60" placeholder="예: 주 3편 콘텐츠 초안 · 저장 수"></label>
+        <label class="field"><span>주당 반복 업무 시간 (분)</span><input type="number" id="fMinutes" min="0" max="3000" step="5" inputmode="numeric" placeholder="60"></label>
+      </div>
+
+      <div class="field"><span>직원 아이콘</span><div class="icon-picker" id="iconPicker"></div></div>
+
+      <div class="modal-risk" id="modalRiskPreview" hidden></div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost danger" id="btnEmpDelete" hidden>🗑 삭제</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="btnEmpCancel">취소</button>
+        <button type="submit" class="btn btn-primary" id="btnEmpSave">💾 저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 팀지도 (TeamJido) 데이터: 등급 정의 · 업종 프리셋 6종 · 비교표/출처 ===== */
+'use strict';
+
+var TIERS = {
+  1: { name: '관찰·초안만', short: '관찰·초안', desc: '자료 조사·읽기·초안 작성까지만. 외부로 나가거나 기록을 바꾸는 실행은 하지 않아요.' },
+  2: { name: '소액·저위험 자동', short: '저위험 자동', desc: '정해 둔 범위 안의 반복 업무만 자동 실행. 범위 밖은 승인 요청으로 멈춰요.' },
+  3: { name: '사람 승인 필수', short: '승인 필수', desc: '초안·준비는 AI가, 실행 버튼은 사장님이. 승인 항목이 비어 있으면 위험해요.' },
+  4: { name: '절대 금지', short: '절대 금지', desc: '어떤 경우에도 AI가 대신하지 않아요. 사장님이 직접 처리합니다.' }
+};
+
+var ICON_LIST = [
+  { id: 'icCup', label: '카페' }, { id: 'icBread', label: '베이커리' }, { id: 'icMegaphone', label: '마케팅' },
+  { id: 'icChat', label: 'CS·응대' }, { id: 'icCoin', label: '정산·세무' }, { id: 'icCalendar', label: '예약·일정' },
+  { id: 'icHouse', label: '숙박·시설' }, { id: 'icKey', label: '부동산·계약' }, { id: 'icBox', label: '상품·재고' },
+  { id: 'icTruck', label: '배송·발주' }, { id: 'icPen', label: '글·콘텐츠' }, { id: 'icChart', label: '데이터' },
+  { id: 'icCamera', label: '사진·영상' }, { id: 'icShield', label: '안전·점검' }, { id: 'icSpark', label: 'AI·기획' },
+  { id: 'icSearch', label: '리서치' }, { id: 'icUsers', label: '고객관리' }
+];
+
+var PRESETS = [
+  {
+    id: 'cafe', name: '카페·베이커리', sub: '동네 카페·베이커리', icon: 'icCup',
+    shop: '우리 카페', owner: '사장님', leader: '하루',
+    employees: [
+      { name: '모카', role: '메뉴·응대 가이드', duty: '오늘의 원두·시그니처 메뉴 소개글과 손님 응대 스크립트 초안 작성', auto: '메뉴 소개 문구 초안 작성, 원두·재고표 읽기', approvals: [], tier: 1, day: '월', time: '09:00', channel: '카카오톡 단체방', kpi: '주 3회 메뉴 문의 응대 초안', minutes: 60, icon: 'icCup' },
+      { name: '버터', role: '신메뉴·베이커리 기획', duty: '계절 신메뉴 아이디어와 원가 계산표 초안 작성', auto: '레시피·원가표 초안 작성, 시식 후기 정리', approvals: ['신메뉴 최종 가격 확정', '식자재 발주 결제'], tier: 3, day: '월', time: '10:00', channel: '카카오톡 단체방', kpi: '월 신메뉴 시안 2개', minutes: 90, icon: 'icBread' },
+      { name: '루비', role: 'SNS·플레이스 마케팅', duty: '인스타그램·네이버 플레이스 콘텐츠 초안과 예약 카드뉴스 기획', auto: '게시물 초안과 해시태그 작성, 예약 현황 정리', approvals: ['SNS·블로그 게시', '광고 집행'], tier: 3, day: '수', time: '11:00', channel: '카카오톡 단체방', kpi: '주 3편 콘텐츠 초안 · 저장 수', minutes: 120, icon: 'icMegaphone' },
+      { name: '코코', role: '단골·리뷰 응대', duty: '리뷰 답글과 단골 고객 안내 문자 작성', auto: '단골 고객에게 쿠폰 문자 발송, 리뷰 답글 게시', approvals: ['문자 발송'], tier: 2, day: '화', time: '09:30', channel: '카카오톡 단체방', kpi: '리뷰 답글 100%', minutes: 80, icon: 'icChat' },
+      { name: '민트', role: '정산·세무 정리', duty: '일매출 정리와 부가세 신고 자료 준비', auto: '일매출 표 정리, 영수증 분류', approvals: ['세금 신고 제출', '정산 이체'], tier: 3, day: '금', time: '16:00', channel: '카카오톡 단체방', kpi: '월 마감 오류 0건', minutes: 70, icon: 'icCoin' },
+      { name: '밀크', role: '예약·재고 알림', duty: '예약 현황표 갱신과 재고 부족 알림', auto: '예약 현황표 갱신, 재고 5개 이하 알림', approvals: ['식자재 발주 확정'], tier: 2, day: '목', time: '09:00', channel: '카카오톡 단체방', kpi: '품절 예방 90%', minutes: 60, icon: 'icCalendar' }
+    ]
+  },
+  {
+    id: 'stay', name: '숙박·펜션', sub: '펜션·게스트하우스', icon: 'icHouse',
+    shop: '우리 펜션', owner: '사장님', leader: '하루',
+    employees: [
+      { name: '달빛', role: '예약 비서', duty: '예약 문의 분류와 체크인 안내문 초안 작성', auto: '예약 문의 요약, 체크인 안내문 초안', approvals: ['예약 확정', '예약 취소·환불'], tier: 3, day: '월', time: '09:00', channel: '카카오톡 단체방', kpi: '문의 첫 응답 10분 이내', minutes: 90, icon: 'icCalendar' },
+      { name: '소금', role: '객실 점검·청소', duty: '퇴실 후 청소 체크리스트와 비품 점검표', auto: '객실 체크리스트 생성, 비품 부족 알림', approvals: ['청소 외주 비용 결제'], tier: 2, day: '화', time: '10:00', channel: '카카오톡 단체방', kpi: '객실 점검 누락 0건', minutes: 70, icon: 'icSpark' },
+      { name: '별이', role: '채널·요금 분석', duty: '채널별 요금 비교와 주말 요금제 제안', auto: '주말 요금제 초안, 채널 예약 현황 정리', approvals: ['방 요금·할인 확정', 'OTA 채널 등록'], tier: 3, day: '수', time: '11:00', channel: '카카오톡 단체방', kpi: '주말 객실 점유율', minutes: 60, icon: 'icChart' },
+      { name: '보라', role: '후기·민원 응대', duty: '후기 답글과 민원 응대문 작성', auto: '후기 답글 초안, 민원 응대 스크립트 작성', approvals: ['후기 답글 게시', '고객 문자 발송'], tier: 3, day: '목', time: '14:00', channel: '카카오톡 단체방', kpi: '후기 답글 48시간 이내', minutes: 45, icon: 'icChat' },
+      { name: '코인', role: '정산·신고 자료', duty: '채널 정산표와 사업자 신고 자료 정리', auto: '정산표 정리, 수수료 계산', approvals: ['정산 이체', '세금 신고', '카드 결제 취소'], tier: 3, day: '금', time: '16:00', channel: '카카오톡 단체방', kpi: '월 정산 오류 0건', minutes: 50, icon: 'icCoin' },
+      { name: '든든', role: '시설·안전 점검', duty: '시설 점검표와 안전 안내문 관리', auto: '시설 점검표 갱신, 수리비 결제', approvals: ['수리 업체 계약'], tier: 2, day: '금', time: '09:00', channel: '카카오톡 단체방', kpi: '시설 점검 누락 0건', minutes: 40, icon: 'icHouse' }
+    ]
+  },
+  {
+    id: 'realty', name: '공인중개사·부동산', sub: '개업 공인중개사 사무소', icon: 'icKey',
+    shop: '우리 공인중개사사무소', owner: '사장님', leader: '하루',
+    employees: [
+      { name: '클로버', role: '매물 정리·전단', duty: '매물 사진·설명 정리와 전단 문구 작성', auto: '매물 설명 초안, 사진 파일 이름 정리', approvals: ['매물 광고 게시', '가격·조건 확정'], tier: 3, day: '월', time: '09:00', channel: '카카오톡 단체방', kpi: '신규 매물 등록 24시간 이내', minutes: 80, icon: 'icKey' },
+      { name: '민들레', role: '임대 문의 응대', duty: '임차인·임대인 문의 분류와 답장 초안', auto: '문의 요약, 답장 문자·메일 발송', approvals: ['문자·메일 발송', '방문 일정 확정'], tier: 2, day: '월', time: '10:00', channel: '카카오톡 단체방', kpi: '문의 당일 응답률', minutes: 90, icon: 'icChat' },
+      { name: '도토리', role: '계약서·특약 검토', duty: '계약 특약 초안과 등기·건축물대장 확인 정리', auto: '특약 사항 초안 작성, 공부 열람 정리', approvals: ['계약서 서명·날인', '보증금 이체 확인'], tier: 3, day: '화', time: '10:00', channel: '카카오톡 단체방', kpi: '특약 누락 0건', minutes: 70, icon: 'icPen' },
+      { name: '해바라기', role: '블로그·숏츠 마케팅', duty: '네이버 블로그·유튜브 숏츠 원고와 대본 작성', auto: '블로그 원고 초안, 숏츠 대본 작성', approvals: ['블로그·SNS 게시', '광고 집행'], tier: 3, day: '수', time: '11:00', channel: '카카오톡 단체방', kpi: '주 2편 콘텐츠 발행', minutes: 60, icon: 'icMegaphone' },
+      { name: '참나무', role: '행정·세무 정리', duty: '중개수수료 정산과 부가세·종합소득세 자료 준비', auto: '정산표 작성, 지출 증빙 분류', approvals: ['세금 신고', '정산 이체'], tier: 3, day: '금', time: '15:00', channel: '카카오톡 단체방', kpi: '신고 기한 준수', minutes: 50, icon: 'icCoin' },
+      { name: '별무리', role: '고객 관리', duty: '장기 고객 연락처 관리와 재방문·만료 안내 초안', auto: '고객 연락처 정리, 계약 만료 안내 초안', approvals: ['고객 개인정보 제3자 제공', '문자 발송'], tier: 3, day: '목', time: '13:00', channel: '카카오톡 단체방', kpi: '재계약·소개 건수', minutes: 40, icon: 'icUsers' }
+    ]
+  },
+  {
+    id: 'shop', name: '1인 쇼핑몰·스마트스토어', sub: '1인 쇼핑몰·스마트스토어', icon: 'icBox',
+    shop: '우리 스토어', owner: '사장님', leader: '하루',
+    employees: [
+      { name: '옥수수', role: '상품 페이지 기획', duty: '상세페이지 카피와 썸네일 문구 작성', auto: '상세페이지 카피 초안, 키워드 정리', approvals: ['상품 등록·가격 확정', '상품 옵션 변경'], tier: 3, day: '월', time: '09:00', channel: '카카오톡 단체방', kpi: '상품 클릭률', minutes: 80, icon: 'icBox' },
+      { name: '보송', role: 'CS·리뷰 응대', duty: '배송 문의 응대와 리뷰 답글 작성', auto: '리뷰 답글 게시, 환불 처리', approvals: ['환불·교환 승인', '고객 문자 발송'], tier: 2, day: '월', time: '10:00', channel: '카카오톡 단체방', kpi: '문의 응대 24시간 이내', minutes: 100, icon: 'icChat' },
+      { name: '두부', role: '발주·재고 관리', duty: '재고표와 거래처 발주서 초안 작성', auto: '재고 현황표 갱신, 발주서 초안', approvals: ['발주 결제', '거래처 계약'], tier: 3, day: '화', time: '10:00', channel: '카카오톡 단체방', kpi: '결품률 1% 이하', minutes: 60, icon: 'icTruck' },
+      { name: '체리', role: '릴스·광고 마케팅', duty: '인스타·릴스 콘텐츠와 광고 소재 기획', auto: '콘텐츠 초안과 광고 카피 작성', approvals: ['광고 집행', 'SNS 게시'], tier: 3, day: '수', time: '11:00', channel: '카카오톡 단체방', kpi: '주 3편 · ROAS', minutes: 90, icon: 'icMegaphone' },
+      { name: '쌀알', role: '정산·세무 정리', duty: '매출 정산과 세금 신고 자료 정리', auto: '매출·수수료 표 정리, 증빙 분류', approvals: ['세금 신고', '정산 이체'], tier: 3, day: '금', time: '16:00', channel: '카카오톡 단체방', kpi: '월 마감 오류 0건', minutes: 50, icon: 'icCoin' },
+      { name: '라임', role: '상품 사진·촬영 기획', duty: '상품 사진 촬영 목록과 보정 요청서 작성', auto: '촬영 리스트 작성, 보정 체크리스트 정리', approvals: ['사진 외주 비용 결제'], tier: 2, day: '목', time: '14:00', channel: '카카오톡 단체방', kpi: '신상품 사진 100%', minutes: 40, icon: 'icCamera' }
+    ]
+  },
+  {
+    id: 'creator', name: '프리랜서·컨설팅·콘텐츠', sub: '1인 컨설턴트·콘텐츠 창작자', icon: 'icPen',
+    shop: '우리 작업실', owner: '사장님', leader: '하루',
+    employees: [
+      { name: '올빼미', role: '시장·자료 리서치', duty: '시장·경쟁사·자료 조사와 출처 정리', auto: '자료 검색·요약, 출처 정리', approvals: [], tier: 1, day: '월', time: '09:00', channel: '카카오톡 단체방', kpi: '주 2건 리서치 브리프', minutes: 90, icon: 'icSearch' },
+      { name: '깃펜', role: '칼럼·제안서 글쓰기', duty: '칼럼·뉴스레터·제안서 초안 작성', auto: '원고 초안 작성, 맞춤법·톤 점검', approvals: ['원고 외부 발행·메일 발송'], tier: 3, day: '화', time: '10:00', channel: '카카오톡 단체방', kpi: '주 1편 발행', minutes: 120, icon: 'icPen' },
+      { name: '팔레트', role: '숏츠·썸네일 기획', duty: '숏츠 대본과 썸네일 시안 구성', auto: '대본 작성, 시안 구성안 정리', approvals: ['영상·이미지 최종 게시', '외주 제작 결제'], tier: 3, day: '수', time: '11:00', channel: '카카오톡 단체방', kpi: '영상 조회수', minutes: 90, icon: 'icCamera' },
+      { name: '우산', role: '세일즈·제안 관리', duty: '리드 분류와 제안서·견적 초안 작성', auto: '리드 요약, 견적·계약서 초안 작성', approvals: ['견적 확정·계약 서명', '메일 발송'], tier: 3, day: '목', time: '10:00', channel: '카카오톡 단체방', kpi: '월 제안 4건', minutes: 80, icon: 'icUsers' },
+      { name: '가계부', role: '청구·세금 정리', duty: '프로젝트 정산과 청구서·세금 자료 준비', auto: '청구서 초안, 입금 내역 정리', approvals: ['청구서 발행·메일 발송', '세금 신고'], tier: 3, day: '금', time: '16:00', channel: '카카오톡 단체방', kpi: '미수금 0원', minutes: 50, icon: 'icCoin' },
+      { name: '시계', role: '상담 일정·리마인드', duty: '상담 일정 정리와 리마인드 안내', auto: '일정표 정리, 리마인드 문자 발송', approvals: ['일정 확정'], tier: 2, day: '월', time: '08:30', channel: '카카오톡 단체방', kpi: '노쇼 0건', minutes: 40, icon: 'icCalendar' }
+    ]
+  },
+  {
+    id: 'food', name: '음식점·배달', sub: '동네 식당·배달 전문점', icon: 'icTruck',
+    shop: '우리 식당', owner: '사장님', leader: '하루',
+    employees: [
+      { name: '간장', role: '메뉴·원가 관리', duty: '메뉴 원가표와 가격 인상 검토 자료 작성', auto: '원가표 작성, 메뉴 소개 문구 초안', approvals: ['메뉴 가격 확정'], tier: 3, day: '월', time: '09:00', channel: '카카오톡 단체방', kpi: '원가율 35% 이하', minutes: 60, icon: 'icBread' },
+      { name: '배달이', role: '배달앱·리뷰 응대', duty: '배달앱 공지와 리뷰 답글 작성', auto: '리뷰 답글, 배달앱 공지 게시', approvals: ['배달앱 공지·쿠폰 게시'], tier: 2, day: '화', time: '10:00', channel: '카카오톡 단체방', kpi: '리뷰 답글 100%', minutes: 70, icon: 'icChat' },
+      { name: '냉장고', role: '식재료·발주 관리', duty: '식재료 재고표와 거래처 발주서 초안', auto: '재고표 갱신, 발주서 초안', approvals: ['식자재 발주 결제'], tier: 3, day: '화', time: '11:00', channel: '카카오톡 단체방', kpi: '폐기율 3% 이하', minutes: 60, icon: 'icBox' },
+      { name: '불꽃', role: '지역 마케팅', duty: '인스타·네이버 플레이스 콘텐츠와 이벤트 기획', auto: '콘텐츠 초안, 이벤트 문구 작성', approvals: ['게시·광고 집행'], tier: 3, day: '수', time: '11:00', channel: '카카오톡 단체방', kpi: '저장·공유 수', minutes: 50, icon: 'icMegaphone' },
+      { name: '에코', role: '위생·안전 점검', duty: '위생 점검표와 원산지 표시 점검', auto: '점검표 갱신, 인증서 만료 알림', approvals: [], tier: 1, day: '목', time: '09:00', channel: '카카오톡 단체방', kpi: '점검 누락 0건', minutes: 30, icon: 'icShield' },
+      { name: '영수증', role: '정산·세무 정리', duty: '일매출·배달 정산과 세금 자료 준비', auto: '매출표 정리, 수수료 계산', approvals: ['세금 신고', '정산 이체'], tier: 3, day: '금', time: '16:00', channel: '카카오톡 단체방', kpi: '월 마감 오류 0건', minutes: 50, icon: 'icCoin' }
+    ]
+  }
+];
+
+/* 비교표 (2026-12-21 확인, 공개 자료 기준 · 가격은 변동될 수 있음) */
+var COMPARE = [
+  {
+    name: 'Hyperagent 2.0', country: '미국', self: false,
+    desc: 'Airtable에서 분사한 Hyperagent의 "멀티플레이 AI". AI를 실제 직무에 채용해 사람과 같은 단체 채팅·통화에서 팀처럼 일하고, 직원별 규칙을 평문으로 정합니다.',
+    approval: '판단이 필요한 결정은 사람 승인 큐로 모아 처리. 실행 샌드박스·스케줄·기억·사내 위키 제공.',
+    price: '가격 미공개 (2.0 대기자 명단)', priceNote: '2026-12-15 첫 공개 · 시드 6,000만 달러(보도)',
+    url: 'https://hyperagent.com'
+  },
+  {
+    name: 'Nomadian (노마디안)', country: '한국 · 한컴', self: false,
+    desc: '1인 창업자·소규모 사업자용 AI 워크포스. 팀장 Ara + 직무별 AI 팀원 11명(총 12명)이 채팅 지시를 나눠 맡아 문서·시트·슬라이드로 결과물을 냅니다.',
+    approval: '메일 발송·전자서명 요청·결제 등 되돌리기 어려운 일은 실행 전 승인 요청. 반복 업무는 루틴으로 예약.',
+    price: '베타 무료 (월 약 $30 크레딧) · 정식 Standard 약 $40/월 검토 중', priceNote: '2026-12-15 미국 베타 오픈 · 2027-03 글로벌 출시 예정',
+    url: 'https://nomadian.ai/product/team'
+  },
+  {
+    name: 'CrewAI', country: '미국', self: false,
+    desc: '역할을 나눈 멀티 에이전트 "크루"를 코드 또는 CrewAI Studio 비주얼 에디터로 구성하는 프레임워크·플랫폼.',
+    approval: 'Human-in-the-loop은 개발자가 직접 설계·구현하는 구조. 기본 승인 정책이 자동 적용되지는 않음.',
+    price: '프레임워크 무료 · 클라우드 Basic 무료(월 50회 실행) · Enterprise 별도 문의', priceNote: '2026-11 보도·문서 기준',
+    url: 'https://www.crewai.com'
+  },
+  {
+    name: 'Relevance AI', country: '호주', self: false,
+    desc: '노코드 AI 에이전트·멀티 에이전트 팀 빌더(세일즈·마케팅·지원 중심). 조직·프로젝트·에이전트 역할 권한을 나눕니다.',
+    approval: '도구별 Approval Mode: Autopilot(자유 실행) 또는 Human in the Loop(실행 전 승인). 기본값은 문서에 명시 안 됨.',
+    price: 'Enterprise 별도 문의 (공개 가격표 없음)', priceNote: '문서상 Free·Pro·Team 요금 언급 있음(2026-09 기준)',
+    url: 'https://relevanceai.com'
+  },
+  {
+    name: 'Lindy', country: '미국', self: false,
+    desc: 'Slack·메일·캘린더에서 팀이 함께 쓰는 AI 비서·에이전트 빌더. 받은편지함 정리, 회의, 후속 메일 자동화.',
+    approval: '외부로 나가는 행동(메일·티켓 변경·게시)은 기본 승인 대기. 승인된 출처의 읽기 조회는 자유.',
+    price: '무료 $50 크레딧 · Team $29.99/월(3,000크레딧)부터', priceNote: '2026-11 확인 · 좌석 추가 시 크레딧 합산',
+    url: 'https://www.lindy.ai'
+  },
+  {
+    name: 'Gumloop', country: '미국', self: false,
+    desc: '리서치·데이터·마케팅 자동화 중심의 노코드 에이전트 빌더. 커넥터·스킬·사내 지식을 붙여 채팅·Slack·트리거로 실행.',
+    approval: '커넥터·도구별 승인(항상 허용 / 매번 묻기 / 쓰기·삭제만 묻기 / 금지) + 조건부 App Rules. 기본값은 "항상 허용".',
+    price: 'Pro $37/월(20,000크레딧, 14일 체험) · Enterprise 별도 문의', priceNote: '2026-11 확인 · 크레딧 소진 시 중단',
+    url: 'https://www.gumloop.com'
+  },
+  {
+    name: 'Zapier Agents (AI by Zapier)', country: '미국', self: false,
+    desc: '9,000개 이상 앱을 잇는 Zaps 안에 들어가는 AI 에이전트 스텝. 기존 자동화에 추론·도구 호출을 더합니다.',
+    approval: '도구별 "승인 필요" 스위치(기본 꺼짐). 실행이 기본 75 tasks에 도달하면 사람 검토로 일시정지(조정 가능).',
+    price: '무료 100 tasks/월 · Professional $19.99/월부터 · Team $69/월(25명)', priceNote: '2026-11 확인 · Agents 탭 기준 activities 별도',
+    url: 'https://zapier.com/agents'
+  },
+  {
+    name: 'BeOne Genffice', country: '한국', self: false,
+    desc: 'AI가 대화창 밖으로 나와 조직의 직원으로 일하는 AI 오피스 플랫폼. 팀 작업방·드라이브·메일·업무 APP을 한 화면에 모읍니다.',
+    approval: 'AI 직원 직종 4 · 자율도 3단계(제안만 / 승인 후 실행 / 자율 실행). 외부 도메인 메일 승인, 개인정보 메일 차단 규칙.',
+    price: '공개 가격 미표시 (도입 문의)', priceNote: '사이트 확인 2026-12-21',
+    url: 'https://www.beone.co.kr'
+  },
+  {
+    name: 'HIVIA', country: '한국', self: false,
+    desc: 'AI 직원들이 팀을 이뤄 일하는 온라인 사무실. 프로젝트·직원(카드·조직도)·루틴·운영 대시보드와 승인함 제공.',
+    approval: '사장님은 승인·결정만. 직원끼리 서로 검수하며, 결정이 필요한 일은 승인함으로 올라옵니다.',
+    price: '무료 0원(AI 직원 17명) · 비즈니스 월 49,000원(연 결제 시 월 39,000원) · 운영 플러스 월 99,000원', priceNote: 'AI 사용료는 별도(각 AI사 키) · 출시 예정가',
+    url: 'https://hivia.kr'
+  },
+  {
+    name: 'Superwork (Swit)', country: '한국', self: false,
+    desc: '사람과 AI 직원이 하나의 규칙(World) 안에서 일하는 Work OS. 역할·자격·실행 권한·승인 정책을 명시하고 기록합니다.',
+    approval: '역할·위임·검토자·승인 정책·직무 분리·보류를 시스템이 집행. 모든 결정에 책임자와 근거를 기록.',
+    price: '공개 가격 미확인 (도입 문의)', priceNote: '사이트 확인 2026-12-21',
+    url: 'https://superworkos.ai/ko/technology/governance/'
+  },
+  {
+    name: 'ProtoTycoon (프로토타이쿤)', country: '한국', self: false,
+    desc: '직무별 AI 직원을 채용해 회사처럼 운영하는 플랫폼. 인계·결재함·루틴·인박스·딥 리서치·QA 게이트·예산 가드.',
+    approval: '비용·외부 발송·계정·권한 변경은 근거와 함께 결재를 올리고, 사람이 누른 뒤에만 실행.',
+    price: 'Basic ₩99,000/월(VAT 별도, 통합 토큰 200만) · ₩390,000/월 · ₩1,500,000/월~', priceNote: '사이트 확인 2026-12-21',
+    url: 'https://prototycoon.com'
+  },
+  {
+    name: 'Otar (오터드)', country: '한국', self: false,
+    desc: '조직도 위의 자리·상사·기록을 가진 AI 동료. 팀 채팅·파일·비즈니스 앱(영업·구매·회계·급여)을 한곳에 모읍니다.',
+    approval: '에이전트가 정한 한도에 이르면 결정 권한이 있는 사람에게 승인 카드 전송. 변경 기록·권한 분리.',
+    price: '공개 가격 미확인', priceNote: '사이트 확인 2026-12-21',
+    url: 'https://otterd.com/ko/'
+  },
+  {
+    name: '팀지도 (TeamJido) — 이 앱', country: '한국 · 무료 PWA', self: true,
+    desc: '1인 사업자용 AI 직원 조직도 빌더. 업종 프리셋 6종 → 직원별 4단계 자율 등급·승인 항목 → 체크인 시뮬레이션 → 프롬프트·규정 문서·점검표 생성.',
+    approval: '4단계 게이트(관찰·초안만 / 소액·저위험 자동 / 사람 승인 필수 / 절대 금지)와 민감 단어 자동 위험 경고. 실행은 하지 않고 문서로 내보내 직접 사용.',
+    price: '0원 · 무료 (계정·로그인 없음)', priceNote: '이 브라우저(localStorage)에만 저장 · 외부 연동 0',
+    url: ''
+  }
+];
+
+var SOURCES = [
+  { label: 'Hyperagent 2.0 첫 공개 — Howie Liu (LinkedIn, 2026-12-15)', url: 'https://www.linkedin.com/posts/howieliu_three-months-ago-we-spun-hyperagent-out-activity-7538650550163128320-sPQ-', date: '2026-12-15' },
+  { label: 'Hyperagent 2.0 기능·승인 큐 정리 — Agent Playbox (2026-12-16)', url: 'https://agentplaybox.com/news/hyperagent-2-multiplayer-ai-agents-for-business/', date: '2026-12-16' },
+  { label: 'Nomadian 공식 — AI 팀원 12명 소개', url: 'https://nomadian.ai/product/team', date: '2026-12-21 확인' },
+  { label: 'Nomadian 미국 베타 오픈 보도자료 — PR Newswire (2026-12-15)', url: 'https://www.prnewswire.com/news-releases/nomadian-opens-us-beta-of-its-ai-workforce-platform-with-a-live-launch-show-302967105.html', date: '2026-12-15' },
+  { label: 'Nomadian 베타 안내(크레딧·요금) — 한컴 헬프센터', url: 'https://help.nomadian.ai/41635e42-02fe-8060-991d-e9c5bfc20cda', date: '2026-12 확인' },
+  { label: '한컴 노마디안 제품 소개', url: 'https://ai.hancom.com/ko/nomadian', date: '2026-12-21 확인' },
+  { label: '7 Agent Builders for Marketing Teams: Approvals and Costs — Empact Partners (2026-10-27, 갱신 2026-11-13)', url: 'https://www.empact.partners/empact-zone/best-agent-builders-non-coders-marketing', date: '2026-11-13' },
+  { label: 'Best No-Code AI Agent Builders 2026 — Agentpedia (2026-11-24)', url: 'https://agentpedia.codes/blog/best-no-code-ai-agent-builders-2026', date: '2026-11-24' },
+  { label: 'Best AI Agent Builders Compared by Pricing & Control — aijet.cc (2026-11-29)', url: 'https://aijet.cc/blog/best-ai-agent-builders', date: '2026-11-29' },
+  { label: 'Zapier Agents 공식', url: 'https://zapier.com/agents', date: '2026-12-21 확인' },
+  { label: 'Lindy 공식', url: 'https://www.lindy.ai', date: '2026-12-21 확인' },
+  { label: 'Gumloop 공식', url: 'https://www.gumloop.com', date: '2026-12-21 확인' },
+  { label: 'Relevance AI 공식', url: 'https://relevanceai.com', date: '2026-12-21 확인' },
+  { label: 'CrewAI 공식', url: 'https://www.crewai.com', date: '2026-12-21 확인' },
+  { label: 'BeOne Genffice 공식', url: 'https://www.beone.co.kr', date: '2026-12-21 확인' },
+  { label: 'HIVIA 공식 (요금·AI 직원 17명)', url: 'https://hivia.kr', date: '2026-12-21 확인' },
+  { label: 'Superwork 거버넌스 공식', url: 'https://superworkos.ai/ko/technology/governance/', date: '2026-12-21 확인' },
+  { label: 'ProtoTycoon 공식 (요금·결재함)', url: 'https://prototycoon.com', date: '2026-12-21 확인' },
+  { label: 'Otar 공식', url: 'https://otterd.com/ko/', date: '2026-12-21 확인' },
+  { label: '(참고) AI 직원 권한 설계 사례 — 쓸모연구소 (2026-11-26)', url: 'https://do4money.com/article/2026-11-26-wkzayyhkoy4', date: '2026-11-26' }
+];
+
+</script>
+<script>
+/* ===== 팀지도 (TeamJido) 앱 로직 — 외부 요청 0, localStorage만 사용 ===== */
+(function () {
+  'use strict';
+
+  var LS_KEY = 'teamjido.v1';
+  var GUIDE_KEY = 'teamjido.guide.v1';
+  var FS_KEY = 'teamjido.fs.v1';
+
+  function $(id) { return document.getElementById(id); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function uid() { return 'e' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100).toString(36); }
+  function splitClauses(s) { return String(s || '').split(/[\n,，;；\/]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function cut(s, n) { s = String(s || '').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function josa(w, a, b) {
+    w = String(w || '').trim();
+    if (!w) return b ? '' : w;
+    var c = w.charCodeAt(w.length - 1);
+    var batchim = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 !== 0) : false;
+    return w + (batchim ? a : b);
+  }
+  function splitLines(s) { return String(s || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtTime(iso) { try { var d = new Date(iso); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); } catch (e) { return ''; } }
+  function fmtWon(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function fmtHours(h) { return (Math.round(h * 10) / 10).toFixed(1) + '시간'; }
+
+  /* ---------- 상태 ---------- */
+  function clonePreset(p) {
+    return {
+      org: { shop: p.shop, owner: p.owner, leader: p.leader },
+      preset: p.id,
+      employees: p.employees.map(function (e, i) {
+        return {
+          id: p.id + '-' + (i + 1), name: e.name, role: e.role, duty: e.duty, auto: e.auto,
+          approvals: e.approvals.slice(), tier: e.tier, day: e.day, time: e.time, channel: e.channel,
+          kpi: e.kpi, minutes: e.minutes, icon: e.icon
+        };
+      })
+    };
+  }
+  function freshState() {
+    var base = clonePreset(PRESETS[0]);
+    base.decisions = {};
+    base.checkin = { mode: '', date: '', started: false };
+    base.calc = { rate: 65, review: 15, wage: 12000, tool: 30000 };
+    base.ui = { tab: 'map', pack: 'prompt' };
+    return base;
+  }
+  function migrate(p) {
+    var s = freshState();
+    if (!p || !Array.isArray(p.employees)) return s;
+    s.org = { shop: String((p.org && p.org.shop) || '우리 가게'), owner: String((p.org && p.org.owner) || '사장님'), leader: String((p.org && p.org.leader) || '하루') };
+    s.preset = p.preset || 'cafe';
+    s.employees = p.employees.map(function (e, i) {
+      return {
+        id: e.id || ('e' + i + '-' + uid()), name: String(e.name || 'AI 직원'), role: String(e.role || ''), duty: String(e.duty || ''),
+        auto: String(e.auto || ''), approvals: Array.isArray(e.approvals) ? e.approvals.filter(function (x) { return String(x).trim(); }) : [],
+        tier: clamp(Math.round(num(e.tier)) || 3, 1, 4), day: String(e.day || '월'), time: String(e.time || '09:00'),
+        channel: String(e.channel || '카카오톡 단체방'), kpi: String(e.kpi || '—'), minutes: Math.max(0, Math.round(num(e.minutes))),
+        icon: String(e.icon || 'icSpark')
+      };
+    });
+    s.decisions = (p.decisions && typeof p.decisions === 'object') ? p.decisions : {};
+    s.checkin = (p.checkin && typeof p.checkin === 'object') ? { mode: p.checkin.mode || '', date: p.checkin.date || '', started: !!p.checkin.started } : { mode: '', date: '', started: false };
+    s.calc = {
+      rate: clamp(num(p.calc && p.calc.rate != null ? p.calc.rate : 65), 0, 100),
+      review: clamp(num(p.calc && p.calc.review != null ? p.calc.review : 15), 0, 100),
+      wage: Math.max(0, num(p.calc && p.calc.wage != null ? p.calc.wage : 12000)),
+      tool: Math.max(0, num(p.calc && p.calc.tool != null ? p.calc.tool : 30000))
+    };
+    s.ui = { tab: (p.ui && p.ui.tab) || 'map', pack: (p.ui && p.ui.pack) || 'prompt' };
+    return s;
+  }
+  var state = freshState();
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw) state = migrate(JSON.parse(raw));
+  } catch (e) { state = freshState(); }
+  function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+  function findEmp(id) { for (var i = 0; i < state.employees.length; i++) if (state.employees[i].id === id) return state.employees[i]; return null; }
+
+  /* ---------- 토스트 / 복사 / 다운로드 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function copyText(text, okMsg) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        toast(ok ? (okMsg || '복사되었습니다.') : '복사에 실패했습니다. 내용을 길게 눌러 직접 복사하세요.');
+        return ok;
+      } catch (e) { toast('복사에 실패했습니다. 내용을 길게 눌러 직접 복사하세요.'); return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || '복사되었습니다.'); }, fallback);
+    } else fallback();
+  }
+  function download(filename, text, mime) {
+    try {
+      var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+      toast(filename + ' 다운로드를 시작했습니다.');
+    } catch (e) { toast('다운로드를 만들지 못했습니다.'); }
+  }
+  function todayStamp() {
+    var d = new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
+
+  /* ---------- 위험 점검 로직 ---------- */
+  var RISK_RE = /결제|환불|송금|이체|계약|서명|날인|개인정보|발송|게시(?!물|판)|광고\s*집행|예약\s*확정|가격\s*확정|견적\s*확정|요금\s*확정|할인\s*확정|취소|삭제|권한\s*변경|세금\s*신고|계좌/;
+  var SAFE_HINT = /초안|읽기|조회|요약|분류|정리|작성|계산|알림|목록|리스트|아이디어|기획안|열람/;
+  var BROAD_RE = /모든|전부|전체|무제한|전권|제한\s*없/;
+
+  function riskClauses(emp) {
+    var out = [];
+    if (emp.tier <= 2) {
+      splitClauses(emp.auto).forEach(function (cl) {
+        if (RISK_RE.test(cl) && !SAFE_HINT.test(cl)) out.push(cl);
+      });
+    }
+    return out;
+  }
+  function riskInfo(emp) {
+    var items = [];
+    var rcs = riskClauses(emp);
+    if (rcs.length) {
+      items.push({
+        level: 'danger', fix: 'tier',
+        text: '자동 실행 범위에 민감한 실행("' + rcs.join('", "') + '")이 있어요. ' + emp.tier + '등급(' + TIERS[emp.tier].name + ')으로는 실행하면 안 됩니다.'
+      });
+    }
+    if (emp.tier <= 2 && !rcs.length && BROAD_RE.test(emp.auto || '')) {
+      items.push({ level: 'warn', fix: 'scope', text: '자동 실행 범위가 너무 넓게 표현되어 있어요. "모든·전체" 대신 구체적인 업무로 좁혀 주세요.' });
+    }
+    if (emp.tier === 3 && (!emp.approvals || emp.approvals.filter(function (x) { return String(x).trim(); }).length === 0)) {
+      items.push({ level: 'warn', fix: 'approvals', text: '사람 승인 필수(3등급)인데 "반드시 사람 승인 필요한 항목"이 비어 있어요. 승인 항목을 적어 주세요.' });
+    }
+    if (emp.tier === 4 && emp.auto && !/^(—|-|없음|없어요|금지|해당\s*없음)$/.test(emp.auto.trim()) && !/금지|안\s*함|안\s*해|초안만|준비만/.test(emp.auto)) {
+      items.push({ level: 'warn', fix: 'scope', text: '절대 금지(4등급)인데 자동 실행 범위가 적혀 있어요. 범위를 비우거나 "금지"라고 적어 주세요.' });
+    }
+    var level = null;
+    for (var i = 0; i < items.length; i++) { if (items[i].level === 'danger') { level = 'danger'; break; } }
+    if (!level && items.length) level = 'warn';
+    return { level: level, items: items };
+  }
+  function fixRisk(empId, fix) {
+    var emp = findEmp(empId); if (!emp) return;
+    if (fix === 'tier') {
+      var keep = [], moved = [];
+      splitClauses(emp.auto).forEach(function (cl) {
+        if (RISK_RE.test(cl) && !SAFE_HINT.test(cl)) moved.push(cl); else keep.push(cl);
+      });
+      emp.auto = keep.join(', ');
+      emp.tier = 3;
+      moved.forEach(function (m) { if (emp.approvals.indexOf(m) < 0) emp.approvals.push(m); });
+      if (!emp.approvals.length) emp.approvals.push('외부 발송·결제·계약 등 되돌리기 어려운 실행');
+      save(); renderAll();
+      toast('"' + emp.name + '" 직원을 사람 승인 필수(3등급)로 바꾸고 민감한 실행을 승인 항목으로 옮겼습니다.');
+    } else if (fix === 'approvals') {
+      ['외부로 나가는 발송(문자·메일·SNS)', '결제·환불·계약 서명', '가격·일정 최종 확정'].forEach(function (d) {
+        if (emp.approvals.indexOf(d) < 0) emp.approvals.push(d);
+      });
+      save(); renderAll();
+      toast('"' + emp.name + '"의 승인 항목에 기본 3가지를 채웠습니다. 우리 사업에 맞게 고쳐 주세요.');
+    } else if (fix === 'scope') {
+      emp.auto = splitClauses(emp.auto).filter(function (c) { return !BROAD_RE.test(c); }).join(', ');
+      save(); renderAll();
+      toast('"' + emp.name + '"의 자동 실행 범위에서 넓은 표현을 정리했습니다. 구체적인 업무로 다시 적어 주세요.');
+    }
+  }
+
+  /* ---------- 탭 ---------- */
+  var TABS = ['map', 'gate', 'checkin', 'pack', 'calc', 'compare'];
+  function setTab(name) {
+    if (TABS.indexOf(name) < 0) name = 'map';
+    state.ui.tab = name; save();
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    TABS.forEach(function (t) { var p = $('panel-' + t); if (p) p.classList.toggle('is-active', t === name); });
+  }
+
+  /* ---------- 조직도 렌더 ---------- */
+  function renderPresets() {
+    var html = PRESETS.map(function (p) {
+      var on = state.preset === p.id;
+      return '<button type="button" class="preset-card' + (on ? ' is-on' : '') + '" data-preset="' + p.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<svg class="ic3" aria-hidden="true"><use href="#' + p.icon + '"/></svg>' +
+        '<span class="preset-txt"><b>' + esc(p.name) + '</b><small>' + esc(p.sub) + ' · AI 직원 ' + p.employees.length + '명</small></span>' +
+        '<span class="preset-check" aria-hidden="true">✓</span></button>';
+    }).join('');
+    $('presetGrid').innerHTML = html;
+  }
+
+  function syncOrgInputs() {
+    $('orgShop').value = state.org.shop;
+    $('orgOwner').value = state.org.owner;
+    $('orgLeader').value = state.org.leader;
+  }
+  function renderOrgMeta() {
+    $('orgRootName').textContent = state.org.owner || '사장님';
+    $('orgRootSub').textContent = (state.org.shop || '우리 가게') + ' · 최종 승인권자';
+    $('orgLeadName').textContent = (state.org.leader || '하루') + ' · AI 팀장';
+    $('empCountLabel').textContent = 'AI 직원 ' + state.employees.length + '명';
+    var auto = 0, need = 0, warn = 0;
+    state.employees.forEach(function (e) {
+      if (e.tier <= 2) auto++; if (e.tier === 3) need++;
+      if (riskInfo(e).level === 'danger') warn++;
+    });
+    $('statEmps').textContent = String(state.employees.length);
+    $('statAuto').textContent = String(auto);
+    $('statNeed').textContent = String(need);
+    $('statWarn').textContent = String(warn);
+  }
+
+  function renderChart() {
+    var emps = state.employees;
+    $('orgEmpty').hidden = emps.length > 0;
+    $('orgChart').querySelector('.org-bus').style.display = emps.length ? '' : 'none';
+    var html = emps.map(function (emp, idx) {
+      var ri = riskInfo(emp);
+      var cls = 'emp-card' + (ri.level === 'danger' ? ' risk-danger' : (ri.level === 'warn' ? ' risk-warn' : ''));
+      var badges = '<span class="tier-badge t' + emp.tier + '">' + emp.tier + ' · ' + esc(TIERS[emp.tier].name) + '</span>';
+      if (ri.level === 'danger') badges += '<span class="risk-badge">⚠ 위험</span>';
+      else if (ri.level === 'warn') badges += '<span class="risk-badge warn">⚠ 점검</span>';
+      var apprCount = (emp.approvals || []).filter(Boolean).length;
+      return '<article class="' + cls + '" data-id="' + esc(emp.id) + '" tabindex="0" role="button" aria-label="' + esc(emp.name) + ' 직원 편집">' +
+        '<div class="emp-top"><svg class="ic3" aria-hidden="true"><use href="#' + esc(emp.icon) + '"/></svg>' +
+        '<div class="emp-id"><div class="emp-name">' + esc(emp.name) + '</div><div class="emp-role">' + esc(emp.role) + '</div>' +
+        '<div class="emp-badges">' + badges + '</div></div></div>' +
+        '<p class="emp-duty">' + esc(emp.duty) + '</p>' +
+        '<div class="emp-meta"><span class="chip' + (ri.level === 'danger' ? ' red' : '') + '">승인 ' + apprCount + '개</span><span class="chip">주 ' + num(emp.minutes) + '분</span><span class="chip">' + esc(emp.day) + ' ' + esc(emp.time) + '</span><span class="chip">' + esc(emp.channel) + '</span></div>' +
+        '<div class="emp-actions">' +
+        '<button type="button" class="mini-btn" data-act="up" data-id="' + esc(emp.id) + '" title="위로" aria-label="' + esc(emp.name) + ' 위로"' + (idx === 0 ? ' disabled' : '') + '>▲</button>' +
+        '<button type="button" class="mini-btn" data-act="down" data-id="' + esc(emp.id) + '" title="아래로" aria-label="' + esc(emp.name) + ' 아래로"' + (idx === emps.length - 1 ? ' disabled' : '') + '>▼</button>' +
+        '<button type="button" class="mini-btn" data-act="edit" data-id="' + esc(emp.id) + '" title="편집" aria-label="' + esc(emp.name) + ' 편집">✎</button>' +
+        '<button type="button" class="mini-btn del" data-act="del" data-id="' + esc(emp.id) + '" title="삭제" aria-label="' + esc(emp.name) + ' 삭제">🗑</button>' +
+        '</div></article>';
+    }).join('');
+    $('orgGrid').innerHTML = html;
+  }
+
+  /* ---------- 게이트 렌더 ---------- */
+  function renderGate() {
+    var counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    var warns = [];
+    state.employees.forEach(function (e) {
+      counts[e.tier]++;
+      var ri = riskInfo(e);
+      ri.items.forEach(function (it) { warns.push({ emp: e, item: it }); });
+    });
+    $$('#tierLegend .tier-count').forEach(function (el) {
+      var t = Number(el.getAttribute('data-count')); el.textContent = (counts[t] || 0) + '명';
+    });
+    warns.sort(function (a, b) { return (a.item.level === 'danger' ? 0 : 1) - (b.item.level === 'danger' ? 0 : 1); });
+    var dangerN = warns.filter(function (w) { return w.item.level === 'danger'; }).length;
+    var warnN = warns.length - dangerN;
+    var audit = '';
+    if (!warns.length) {
+      audit = '<div class="risk-item ok"><div class="risk-txt">✅ <b>경고 없음</b> — 모든 AI 직원의 자동 실행 범위가 안전 기준을 통과했습니다. (직원 ' + state.employees.length + '명 점검)</div></div>';
+    } else {
+      audit = '<p class="mini-note" style="margin:0 0 8px">🔴 위험 ' + dangerN + '건 · 🟡 점검 ' + warnN + '건</p>';
+      audit += warns.map(function (w) {
+        var e = w.emp, it = w.item;
+        var btnLabel = it.fix === 'tier' ? '🛡 승인 필수로 바꾸기' : (it.fix === 'approvals' ? '✍ 승인 항목 채우기' : '✂ 범위 좁히기');
+        return '<div class="risk-item ' + it.level + '"><div class="risk-txt"><b>' + esc(e.name) + ' · ' + esc(e.role) + '</b> — ' + esc(it.text) + '</div>' +
+          '<button type="button" class="risk-fix' + (it.fix === 'tier' ? '' : ' amber') + '" data-fix="' + it.fix + '" data-emp="' + esc(e.id) + '">' + btnLabel + '</button></div>';
+      }).join('');
+    }
+    $('riskAudit').innerHTML = audit;
+
+    var rows = state.employees.map(function (e) {
+      var ri = riskInfo(e);
+      var st = ri.level === 'danger' ? '<span class="gate-status danger">⚠ 위험</span>' : (ri.level === 'warn' ? '<span class="gate-status warn">⚠ 점검</span>' : '<span class="gate-status ok">✓ 통과</span>');
+      var opts = [1, 2, 3, 4].map(function (t) {
+        return '<option value="' + t + '"' + (e.tier === t ? ' selected' : '') + '>' + t + ' · ' + TIERS[t].name + '</option>';
+      }).join('');
+      var appr = (e.approvals || []).filter(Boolean);
+      return '<tr data-emp="' + esc(e.id) + '">' +
+        '<td><div class="gate-emp"><svg class="ic3" aria-hidden="true"><use href="#' + esc(e.icon) + '"/></svg><div><b>' + esc(e.name) + '</b><small>' + esc(e.role) + '</small></div></div></td>' +
+        '<td><select class="tier-select" data-emp="' + esc(e.id) + '" aria-label="' + esc(e.name) + ' 자율 등급">' + opts + '</select></td>' +
+        '<td>' + (e.auto ? esc(e.auto) : '—') + '</td>' +
+        '<td>' + (appr.length ? appr.map(esc).join(' / ') : '—') + '</td>' +
+        '<td>' + st + '</td>' +
+        '<td><button type="button" class="gate-edit" data-id="' + esc(e.id) + '">✎ 편집</button></td>' +
+        '</tr>';
+    }).join('');
+    $('gateTbody').innerHTML = rows || '<tr><td colspan="6" style="text-align:center;color:#8888aa;padding:18px">AI 직원이 없습니다. 조직도 탭에서 추가해 주세요.</td></tr>';
+  }
+
+  /* ---------- 체크인 시뮬레이터 ---------- */
+  function firstClause(s) {
+    var p = splitClauses(s);
+    return p.length ? p[0] : (String(s || '').trim() || '기본 업무');
+  }
+  function chatEmptyHtml() {
+    return '<div class="chat-empty" id="chatEmpty">' +
+      '<svg class="ic3 lg" aria-hidden="true"><use href="#icChat"/></svg>' +
+      '<p><b>아직 대화가 없어요.</b><br>위의 <b>☀️ 아침 체크인 시작</b> 또는 <b>📅 주간 체크인 시작</b>을 눌러 AI 직원들의 보고와 승인 요청을 확인해 보세요.</p></div>';
+  }
+  function approvalRequests() {
+    var reqs = [];
+    state.employees.forEach(function (e) {
+      if (e.tier !== 3) return;
+      var items = (e.approvals || []).filter(Boolean);
+      if (!items.length) { reqs.push({ emp: e, item: '이번 주 실행 계획 승인', key: e.id + '::plan' }); return; }
+      items.forEach(function (item, i) { reqs.push({ emp: e, item: item, key: e.id + '::' + i }); });
+    });
+    return reqs;
+  }
+  function buildCheckin(mode) {
+    var d = state.checkin.date ? new Date(state.checkin.date) : new Date();
+    var dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+    var dateLabel = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + dayNames[d.getDay()] + ')';
+    var t = (mode === 'morning' ? 9 : 10) * 60;
+    function ts() { var h = Math.floor(t / 60), m = t % 60; t += 1; return pad2(h) + ':' + pad2(m); }
+    function sys(txt, alert) { return '<div class="msg msg-system' + (alert ? ' alert' : '') + '"><span>' + txt + '</span></div>'; }
+    function bubble(emp, metaTime, bodyHtml, extraCls) {
+      return '<div class="msg' + (extraCls ? ' ' + extraCls : '') + '">' +
+        '<div class="msg-av"><svg class="ic3" aria-hidden="true"><use href="#' + esc(emp.icon) + '"/></svg></div>' +
+        '<div class="msg-body"><div class="msg-meta"><b>' + esc(emp.name) + '</b>' + esc(emp.role) + ' · ' + metaTime + '</div>' +
+        '<div class="bubble">' + bodyHtml + '</div></div></div>';
+    }
+    var out = [];
+    out.push(sys('— ' + esc(dateLabel) + ' ' + (mode === 'morning' ? '아침' : '주간') + ' 체크인 · 시뮬레이션 —', false));
+
+    var dangerNames = [];
+    state.employees.forEach(function (e) { if (riskInfo(e).level === 'danger') dangerNames.push(e.name); });
+    var leadEmp = { name: state.org.leader || '하루', role: 'AI 팀장', icon: 'icLeader' };
+    var leadBody = (mode === 'morning' ? '좋은 아침이에요, ' : '이번 주 체크인 시작할게요, ') + esc(state.org.owner) + '! ' +
+      (mode === 'morning' ? '오늘 아침' : '이번 주') + ' 체크인은 AI 직원 ' + state.employees.length + '명이 참여했어요.\n' +
+      (dangerNames.length
+        ? '🚨 자동 안전 점검에서 ' + esc(dangerNames.join(', ')) + '의 자동 실행 범위에 민감한 실행이 잡혀 자동 실행을 잠시 멈췄어요. 승인 게이트에서 등급을 고쳐 주세요.'
+        : '🛡️ 자동 안전 점검 결과, 위험 경고는 없어요.') +
+      '\n승인 요청은 아래 카드에서 [승인] 또는 [보류]로 답해 주세요.';
+    out.push(bubble(leadEmp, ts(), leadBody, 'msg-leader'));
+
+    var reqs = [];
+    state.employees.forEach(function (e) {
+      var appr = (e.approvals || []).filter(Boolean);
+      if (e.tier === 4) {
+        out.push(bubble(e, ts(), '저는 "' + esc(e.role) + '" 관련 최종 결정·서명(등급 4 · 절대 금지)을 하지 않아요. 자료와 초안만 준비해 두면 ' + esc(state.org.owner) + '께서 처리해 주세요.'));
+        return;
+      }
+      var body;
+      if (mode === 'morning') {
+        body = '안녕하세요 ' + esc(state.org.owner) + ', ' + esc(e.name) + '입니다. (' + esc(e.role) + ')\n' +
+          '• 지난 체크인 이후: ' + esc(cut(e.duty, 46)) + '\n' +
+          '• 오늘 할 일: ' + esc(cut(firstClause(e.auto) || '초안 준비', 44)) + '\n' +
+          '• 보고 지표: ' + esc(e.kpi || '—') + '\n' +
+          '• 다음 체크인: ' + esc(e.day) + '요일 ' + esc(e.time) + ' · ' + esc(e.channel);
+      } else {
+        body = '이번 주 계획 올려요. (' + esc(e.role) + ')\n' +
+          '• 자동 실행 범위: ' + esc(e.auto || '없음') + '\n' +
+          '• ' + esc(state.org.owner) + ' 승인 필요: ' + esc(appr.length ? appr.join(', ') : '없음') + '\n' +
+          '• 보고 지표: ' + esc(e.kpi || '—') + '\n' +
+          '• 체크인: 매주 ' + esc(e.day) + '요일 ' + esc(e.time) + ' · ' + esc(e.channel);
+      }
+      out.push(bubble(e, ts(), body));
+
+      var ri = riskInfo(e);
+      if (ri.level === 'danger') {
+        out.push(sys('🚨 안전 점검 — ' + esc(e.name) + '(' + esc(e.role) + ')의 자동 실행 범위에 민감한 실행 "' + esc(riskClauses(e).join('", "')) + '"이 있어 자동 실행을 멈췄어요. \'승인 게이트\' 탭에서 등급을 바꿔 주세요.', true));
+      }
+      if (e.tier !== 3) return;
+
+      var items = appr.length ? appr : ['이번 주 실행 계획 승인'];
+      items.forEach(function (item, i) {
+        var key = appr.length ? (e.id + '::' + i) : (e.id + '::plan');
+        reqs.push(key);
+        var dec = state.decisions[key];
+        var status = dec ? dec.status : 'pending';
+        var cardCls = status === 'approved' ? ' done-approved' : (status === 'held' ? ' done-held' : '');
+        var stateTxt = status === 'approved' ? ('✅ 승인됨 · ' + fmtTime(dec.at)) : (status === 'held' ? ('⏸ 보류됨 · ' + fmtTime(dec.at)) : '사장님 확인 대기');
+        out.push('<div class="msg req-msg" data-key="' + esc(key) + '">' +
+          '<div class="msg-av"><svg class="ic3" aria-hidden="true"><use href="#' + esc(e.icon) + '"/></svg></div>' +
+          '<div class="msg-body"><div class="msg-meta"><b>' + esc(e.name) + '</b>' + esc(e.role) + ' · ' + ts() + '</div>' +
+          '<div class="req-card' + cardCls + '" data-key="' + esc(key) + '">' +
+          '<div class="req-head">🔔 승인 요청 <span class="req-tier">사람 승인 필수 · 3등급</span></div>' +
+          '<div class="req-item">' + esc(item) + '</div>' +
+          '<div class="req-actions">' +
+          '<button type="button" class="btn-ok" data-approve="' + esc(key) + '">✅ 승인</button>' +
+          '<button type="button" class="btn-hold" data-hold="' + esc(key) + '">⏸ 보류</button>' +
+          '<span class="req-state">' + stateTxt + '</span>' +
+          '</div></div></div></div>');
+      });
+    });
+
+    var approved = 0, held = 0, pending = 0;
+    reqs.forEach(function (key) {
+      var dec = state.decisions[key];
+      if (!dec) pending++; else if (dec.status === 'approved') approved++; else held++;
+    });
+    return { html: out.join(''), stats: { approved: approved, held: held, pending: pending, total: reqs.length } };
+  }
+  function renderCheckin() {
+    $('chatTitle').textContent = '# ' + (state.org.shop || '우리 가게') + ' AI 팀 체크인';
+    $('chatSub').textContent = 'AI 직원 ' + state.employees.length + '명 · 시뮬레이션';
+    var log = $('chatLog');
+    if (!state.checkin.started) {
+      log.innerHTML = chatEmptyHtml();
+      $('chatSummary').textContent = '체크인을 시작해 보세요.';
+      return;
+    }
+    var res = buildCheckin(state.checkin.mode || 'morning');
+    log.innerHTML = res.html;
+    var s = res.stats;
+    $('chatSummary').textContent = '승인 요청 ' + s.total + '건 · ✅ 승인 ' + s.approved + ' · ⏸ 보류 ' + s.held + ' · 대기 ' + s.pending;
+  }
+
+  /* ---------- 규정 팩 ---------- */
+  function packAppr(e) { return (e.approvals || []).filter(function (x) { return String(x).trim(); }); }
+  function buildPromptPack() {
+    var o = state.org, L = [];
+    L.push('당신은 "' + o.shop + '"의 AI 직원 팀입니다. ' + josa(o.owner, '을', '를') + ' 최종 승인권자로 모시고, 아래 역할과 권한 규칙에 따라 일합니다.');
+    L.push('');
+    L.push('【공통 원칙】');
+    L.push('1. 각자는 자기 담당 업무 범위 안에서만 일하고, 범위 밖 일은 "' + o.leader + '" AI 팀장에게 넘깁니다.');
+    L.push('2. 1등급(관찰·초안만)은 조사·읽기·초안 작성까지만 하고 어떤 실행도 하지 않습니다.');
+    L.push('3. 2등급(소액·저위험 자동)은 정해진 자동 실행 범위 안에서만 실행하고, 범위 밖은 승인을 요청합니다.');
+    L.push('4. 3등급(사람 승인 필수)은 준비·초안까지 하고, 승인 항목은 ' + o.owner + '의 승인 전에는 절대 실행하지 않습니다.');
+    L.push('5. 4등급(절대 금지)은 AI가 대신하지 않습니다. 초안만 준비해 ' + o.owner + '께 넘깁니다.');
+    L.push('6. 결제·환불·송금·계약 서명·개인정보 제3자 제공·외부 발송·예약/가격 확정·권한 변경은 승인 항목이라도 승인 전에는 실행하지 않습니다.');
+    L.push('7. 승인이 필요하면 [승인 요청] 형식으로 항목·이유·금액(있다면)·기한을 적어 기다립니다.');
+    L.push('8. 모르는 사실은 추측하지 말고 "확인 필요"라고 표시합니다. 지어낸 가격·재고·일정을 만들지 않습니다.');
+    L.push('');
+    L.push('【조직도】 ' + o.owner + ' (사장님 · 최종 승인권자) → ' + o.leader + ' (AI 팀장) → AI 직원 ' + state.employees.length + '명');
+    state.employees.forEach(function (e, i) {
+      var appr = packAppr(e);
+      var ri = riskInfo(e);
+      L.push('');
+      L.push('■ AI 직원 ' + (i + 1) + ': ' + e.name + ' — ' + e.role);
+      L.push('- 담당 업무: ' + (e.duty || '—'));
+      L.push('- 자율 등급: ' + e.tier + ' · ' + TIERS[e.tier].name + ' — ' + TIERS[e.tier].desc);
+      L.push('- 자동 실행 가능 범위: ' + (e.auto || '없음'));
+      L.push('- 반드시 ' + o.owner + ' 승인이 필요한 항목: ' + (appr.length ? appr.join(', ') : '없음'));
+      if (e.tier === 4) L.push('- 절대 금지: 이 직원의 실행은 AI가 대신하지 않습니다.');
+      L.push('- 주간 체크인: 매주 ' + e.day + '요일 ' + e.time);
+      L.push('- 보고 채널: ' + (e.channel || '—'));
+      L.push('- 성과 지표: ' + (e.kpi || '—'));
+      if (ri.level === 'danger') L.push('- ⚠ 자동 점검 경고: ' + ri.items[0].text);
+    });
+    L.push('');
+    L.push('【체크인 진행 — ' + o.leader + ' AI 팀장】');
+    L.push('- 아침·주간 체크인에서 각 직원은 ① 지난 일 요약 ② 오늘/이번 주 계획 ③ 승인 요청 순서로 보고합니다.');
+    L.push('- 승인 요청은 ' + o.owner + '이(가) [승인] 또는 [보류]로 답하기 전까지 실행하지 않습니다.');
+    L.push('- 체크인에서 나온 지적·수정 사항은 다음 작업의 규칙으로 반영합니다.');
+    return L.join('\n');
+  }
+  function buildRulePack() {
+    var o = state.org, L = [];
+    var d = new Date();
+    L.push('■ ' + o.shop + ' AI 직원 운영 · 승인 규정 문서');
+    L.push('작성 기준일: ' + d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + '  (팀지도 자동 생성)');
+    L.push('조직: ' + o.owner + ' (사장님·최종 승인권자) → ' + o.leader + ' (AI 팀장) → AI 직원 ' + state.employees.length + '명');
+    L.push('');
+    L.push('제1조 (목적) 이 규정은 ' + o.shop + '의 AI 직원이 할 수 있는 일과 ' + o.owner + '의 승인이 필요한 일을 정하여, 되돌리기 어려운 실행을 승인 없이 하지 않도록 합니다.');
+    L.push('');
+    L.push('제2조 (자율 등급) AI 직원은 다음 4개 등급 중 하나를 가집니다.');
+    [1, 2, 3, 4].forEach(function (t) {
+      var names = state.employees.filter(function (e) { return e.tier === t; }).map(function (e) { return e.name; });
+      L.push(' - ' + t + '등급 · ' + TIERS[t].name + ': ' + TIERS[t].desc + ' [' + (names.length ? names.join(', ') : '해당 없음') + ']');
+    });
+    L.push('');
+    L.push('제3조 (직원별 승인 규정)');
+    state.employees.forEach(function (e, i) {
+      var appr = packAppr(e);
+      var ri = riskInfo(e);
+      L.push((i + 1) + '. ' + e.name + ' (' + e.role + ') — ' + e.tier + '등급 · ' + TIERS[e.tier].name);
+      L.push('   · 담당 업무: ' + (e.duty || '—'));
+      L.push('   · 자동 실행 가능 범위: ' + (e.auto || '없음'));
+      L.push('   · 반드시 ' + o.owner + ' 승인 필요: ' + (appr.length ? appr.join(', ') : '없음'));
+      L.push('   · 체크인: 매주 ' + e.day + '요일 ' + e.time + ' · 보고 채널: ' + e.channel);
+      L.push('   · 성과 지표: ' + (e.kpi || '—'));
+      if (ri.level === 'danger') L.push('   · ⚠ 점검 필요: ' + ri.items[0].text);
+      else if (ri.level === 'warn') L.push('   · ⚠ 점검 필요: ' + ri.items[0].text);
+    });
+    L.push('');
+    L.push('제4조 (공통 금지 행위 — 등급과 무관하게 승인 없이 하지 않음)');
+    L.push(' ① 결제·송금·환불·정산 이체  ② 계약 체결·서명·날인  ③ 고객 개인정보의 제3자 제공  ④ 외부로 나가는 메시지 발송(문자·메일·SNS·배달앱 공지)  ⑤ 예약·가격·할인 최종 확정  ⑥ 계정 권한 변경·데이터 삭제  ⑦ 세금·정부 신고 제출');
+    L.push('');
+    L.push('제5조 (승인 요청 양식)');
+    L.push('  [승인 요청]');
+    L.push('  - 요청 직원: (이름 · 직무)');
+    L.push('  - 실행 내용: (무엇을 · 어디에 · 누구에게)');
+    L.push('  - 금액/기한: (있다면)');
+    L.push('  - 이유: (왜 필요한지)');
+    L.push('  - 되돌릴 수 있는지: (가능 / 불가능)');
+    L.push('  → ' + o.owner + '의 [승인] 전에는 실행하지 않고, [보류] 시 사유를 기록해 다음 체크인에 다시 올립니다.');
+    L.push('');
+    L.push('제6조 (주간 점검) ' + o.leader + ' AI 팀장은 매주 체크인에서 등급·승인 항목 변경 여부와 경고 내역을 확인하고, 변경 시 이 문서를 갱신합니다.');
+    L.push('');
+    L.push('※ 이 문서는 팀지도가 설정값으로 만든 운영 템플릿이며 법률·세무·노동 자문이 아닙니다.');
+    return L.join('\n');
+  }
+  function buildChecklistPack() {
+    var o = state.org, L = [];
+    var d = new Date();
+    L.push('✅ ' + o.shop + ' AI 직원 주간 점검 체크리스트 (' + d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' 기준)');
+    L.push('진행자: ' + o.leader + ' AI 팀장 · 확인자: ' + o.owner);
+    L.push('');
+    L.push('[공통]');
+    L.push('☐ 승인 대기·보류된 요청을 모두 [승인] 또는 [보류]로 정리했는지 확인');
+    L.push('☐ 자동 실행 범위·승인 항목이 바뀐 직원이 없는지 확인');
+    L.push('☐ 승인 게이트의 위험 경고가 0건인지 확인');
+    L.push('☐ 새로 생긴 반복 업무가 있으면 담당 AI 직원과 자동 범위를 정했는지 확인');
+    state.employees.forEach(function (e) {
+      var appr = packAppr(e);
+      L.push('');
+      L.push('☐ [' + e.name + ' · ' + e.role + '] (' + e.tier + '등급 · ' + TIERS[e.tier].name + ')');
+      L.push('    · 성과 지표 확인: ' + (e.kpi || '—'));
+      L.push('    · 승인 항목 점검: ' + (appr.length ? appr.join(' / ') : '없음 — 자동 실행 범위만 점검'));
+      L.push('    · 다음 체크인: 매주 ' + e.day + '요일 ' + e.time + ' · ' + e.channel);
+      var ri = riskInfo(e);
+      if (ri.level) L.push('    · ⚠ 조치 필요: ' + ri.items[0].text);
+    });
+    L.push('');
+    L.push('※ 체크 결과는 각 직원의 성과 지표와 다음 주 체크인 계획에 반영합니다.');
+    return L.join('\n');
+  }
+  function currentPack() {
+    var which = state.ui.pack || 'prompt';
+    if (which === 'rule') return { which: 'rule', title: '승인 규정 문서', file: 'teamjido-rules', text: buildRulePack() };
+    if (which === 'checklist') return { which: 'checklist', title: '주간 점검 체크리스트', file: 'teamjido-checklist', text: buildChecklistPack() };
+    return { which: 'prompt', title: '시스템 프롬프트', file: 'teamjido-prompt', text: buildPromptPack() };
+  }
+  function renderPack() {
+    var pk = currentPack();
+    $('packTitle').textContent = pk.title;
+    $('packOut').textContent = pk.text;
+    $('packMeta').textContent = pk.text.length.toLocaleString('ko-KR') + '자 · AI 직원 ' + state.employees.length + '명';
+    $$('.pack-tab').forEach(function (b) {
+      var on = b.getAttribute('data-pack') === pk.which;
+      b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function buildPackHtmlDoc() {
+    var o = state.org;
+    var esc2 = esc;
+    function block(txt) { return '<pre style="white-space:pre-wrap;word-break:break-word;background:#f7f7fb;border:1px solid #ddd;border-radius:10px;padding:14px;font-family:inherit;font-size:11pt;line-height:1.7;margin:0 0 14px">' + esc2(txt) + '</pre>'; }
+    return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<title>' + esc(o.shop) + ' — AI 직원 프롬프트·운영 규정 팩 (팀지도)</title>' +
+      '<style>body{margin:0;padding:28px 16px;background:#f4f4fa;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#222;line-height:1.65}main{max-width:820px;margin:0 auto;background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(40,30,120,.1)}h1{font-size:20pt;margin:0 0 4px}h2{font-size:14pt;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #6d5dff}p.meta{color:#666;font-size:10pt;margin:0 0 16px}table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:10pt}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f3f1ff}footer{margin-top:22px;padding-top:10px;border-top:1px solid #ddd;font-size:9pt;color:#777}@media print{body{background:#fff;padding:0}main{box-shadow:none;border-radius:0;padding:0}h2{page-break-after:avoid}}</style></head><body><main>' +
+      '<h1>' + esc(o.shop) + ' — AI 직원 프롬프트·운영 규정 팩</h1><p class="meta">팀지도 (TeamJido) 자동 생성 · ' + esc(o.owner) + ' → ' + esc(o.leader) + ' (AI 팀장) → AI 직원 ' + state.employees.length + '명 · ' + todayStamp() + '</p>' +
+      '<h2>1. 시스템 프롬프트</h2>' + block(buildPromptPack()) +
+      '<h2>2. 승인 규정 문서</h2>' + block(buildRulePack()) +
+      '<h2>3. 주간 점검 체크리스트</h2>' + block(buildChecklistPack()) +
+      '<footer>이 문서는 팀지도 앱이 입력값으로 만든 운영 템플릿이며, 법률·세무·노동 자문이 아닙니다.</footer></main></body></html>';
+  }
+  function buildPrintSheet() {
+    var o = state.org;
+    var rows = state.employees.map(function (e) {
+      var appr = packAppr(e);
+      return '<tr><td><b>' + esc(e.name) + '</b><br>' + esc(e.role) + '</td><td>' + esc(e.tier) + ' · ' + esc(TIERS[e.tier].name) + '</td><td>' + esc(e.duty) + '</td><td>' + esc(e.auto || '—') + '</td><td>' + esc(appr.length ? appr.join(' / ') : '—') + '</td><td>' + esc(e.day) + ' ' + esc(e.time) + '<br>' + esc(e.channel) + '</td></tr>';
+    }).join('');
+    var checks = state.employees.map(function (e) {
+      var appr = packAppr(e);
+      return '<li>☐ <b>' + esc(e.name) + '</b> (' + esc(e.role) + ') — 지표: ' + esc(e.kpi || '—') + ' / 승인 항목: ' + esc(appr.length ? appr.join(', ') : '없음') + ' / 체크인: ' + esc(e.day) + ' ' + esc(e.time) + '</li>';
+    }).join('');
+    return '<div class="pr-sheet">' +
+      '<h1>' + esc(o.shop) + ' AI 직원 조직도 · 승인 규정</h1>' +
+      '<p class="pr-sub">' + esc(o.owner) + ' → ' + esc(o.leader) + ' (AI 팀장) → AI 직원 ' + state.employees.length + '명 · 생성일 ' + todayStamp() + ' · 팀지도 (TeamJido)</p>' +
+      '<h2>1. AI 직원 조직도</h2>' +
+      '<table><thead><tr><th>직원 · 직무</th><th>자율 등급</th><th>담당 업무</th><th>자동 실행 범위</th><th>사람 승인 항목</th><th>체크인 · 채널</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<h2>2. 승인 규정 요약</h2>' +
+      '<p>모든 AI 직원은 4개 자율 등급(1 관찰·초안만 / 2 소액·저위험 자동 / 3 사람 승인 필수 / 4 절대 금지) 중 하나를 따릅니다. 결제·송금·환불, 계약 서명, 고객 개인정보 제3자 제공, 외부로 나가는 메시지 발송, 예약·가격 최종 확정, 권한 변경·데이터 삭제, 세금·정부 신고는 승인 없이 실행하지 않습니다.</p>' +
+      '<h2>3. 주간 점검 체크리스트</h2>' +
+      '<ul class="pr-check">' +
+      '<li>☐ 승인 대기·보류 요청 정리 완료</li>' +
+      '<li>☐ 자동 실행 범위·승인 항목 변경 여부 확인</li>' +
+      '<li>☐ 승인 게이트 위험 경고 0건 확인</li>' + checks + '</ul>' +
+      '<p class="pr-foot">이 문서는 팀지도 앱이 입력값으로 만든 운영 템플릿이며 법률·세무·노동 자문이 아닙니다.</p></div>';
+  }
+
+  /* ---------- 절감 계산 ---------- */
+  function syncCalcInputs() {
+    $('calcRate').value = state.calc.rate;
+    $('calcReview').value = state.calc.review;
+    $('calcWage').value = state.calc.wage;
+    $('calcTool').value = state.calc.tool;
+  }
+  function renderCalc() {
+    var c = state.calc;
+    var rate = clamp(num(c.rate), 0, 100), review = clamp(num(c.review), 0, 100), wage = Math.max(0, num(c.wage)), tool = Math.max(0, num(c.tool));
+    var weeklyMin = 0;
+    state.employees.forEach(function (e) { weeklyMin += Math.max(0, num(e.minutes)); });
+    var weeklyHours = weeklyMin / 60, monthlyHours = weeklyHours * 4.345;
+    var aiHours = monthlyHours * rate / 100, reviewHours = aiHours * review / 100, netHours = aiHours - reviewHours;
+    var value = netHours * wage, profit = value - tool;
+    $('calcNetHours').textContent = fmtHours(netHours);
+    $('calcNetValue').textContent = fmtWon(value);
+    $('calcNetProfit').textContent = fmtWon(profit);
+    $('calcYearHours').textContent = fmtHours(netHours * 12);
+    var maxH = Math.max(monthlyHours, 0.01);
+    function bar(label, h, cls) {
+      var pct = Math.max(0, Math.min(100, Math.round(h / maxH * 1000) / 10));
+      return '<div class="cbar-row"><span>' + label + '</span><b>' + fmtHours(h) + '</b></div>' +
+        '<div class="cbar-track"><div class="cbar-fill' + (cls ? ' ' + cls : '') + '" style="width:' + pct + '%"></div></div>';
+    }
+    $('calcBreak').innerHTML =
+      bar('월 반복 업무 시간 (입력 기준)', monthlyHours, '') +
+      bar('AI 처리 시간 (' + rate + '%)', aiHours, '') +
+      bar('사장님 검토 시간 (' + review + '%)', reviewHours, 'coral') +
+      bar('월 순 절감 시간', Math.max(0, netHours), '');
+    $('calcTbody').innerHTML = state.employees.map(function (e) {
+      var m = Math.max(0, num(e.minutes));
+      var mh = m / 60 * 4.345;
+      var nh = mh * rate / 100 * (1 - review / 100);
+      return '<tr data-emp="' + esc(e.id) + '"><td><div class="calc-emp"><svg class="ic3" aria-hidden="true"><use href="#' + esc(e.icon) + '"/></svg>' + esc(e.name) + '</div></td>' +
+        '<td>' + esc(e.role) + '</td>' +
+        '<td><input type="number" class="calc-min-input" data-emp="' + esc(e.id) + '" min="0" max="3000" step="5" value="' + m + '" aria-label="' + esc(e.name) + ' 주당 반복 업무 시간(분)"></td>' +
+        '<td>' + mh.toFixed(1) + '시간</td><td>' + nh.toFixed(1) + '시간</td></tr>';
+    }).join('') || '<tr><td colspan="5" style="text-align:center;color:#8888aa;padding:16px">AI 직원이 없습니다.</td></tr>';
+  }
+
+  /* ---------- 비교표 / 출처 ---------- */
+  function renderCompare() {
+    $('cmpTbody').innerHTML = COMPARE.map(function (c) {
+      var link = c.self ? '<span class="tag-self">이 앱</span>' : '<a class="cmp-link" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>';
+      return '<tr class="cmp-row' + (c.self ? ' is-this' : '') + '">' +
+        '<td class="cmp-name"><b>' + esc(c.name) + '</b><small>' + esc(c.country) + '</small>' + (c.self ? '' : '') + '</td>' +
+        '<td>' + esc(c.desc) + '</td><td>' + esc(c.approval) + '</td>' +
+        '<td>' + esc(c.price) + (c.priceNote ? '<span class="price-basis">' + esc(c.priceNote) + '</span>' : '') + '</td>' +
+        '<td>' + link + '</td></tr>';
+    }).join('');
+    $('srcList').innerHTML = SOURCES.map(function (s) {
+      return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a> <span class="src-date">· ' + esc(s.date) + '</span></li>';
+    }).join('');
+  }
+
+  /* ---------- 전체 렌더 ---------- */
+  function renderAll() {
+    renderPresets();
+    renderChart();
+    renderOrgMeta();
+    renderGate();
+    renderCheckin();
+    renderPack();
+    renderCalc();
+  }
+
+  /* ---------- 직원 편집 모달 ---------- */
+  var editingId = null, editIcon = 'icSpark';
+  function renderIconPicker() {
+    $('iconPicker').innerHTML = ICON_LIST.map(function (ic) {
+      return '<button type="button" class="ic-pick' + (ic.id === editIcon ? ' is-on' : '') + '" data-icon="' + ic.id + '" title="' + esc(ic.label) + '" aria-label="' + esc(ic.label) + ' 아이콘" aria-pressed="' + (ic.id === editIcon ? 'true' : 'false') + '">' +
+        '<svg class="ic3" aria-hidden="true"><use href="#' + ic.id + '"/></svg></button>';
+    }).join('');
+    $('modalIco').innerHTML = '<svg class="ic3" aria-hidden="true"><use href="#' + editIcon + '"/></svg>';
+  }
+  function selectedTier() {
+    var r = $$('input[name="fTier"]').filter(function (x) { return x.checked; })[0];
+    return r ? Number(r.value) : 3;
+  }
+  function updateModalRisk() {
+    var box = $('modalRiskPreview');
+    var temp = { name: $('fName').value || '이 직원', role: $('fRole').value || '', tier: selectedTier(), auto: $('fAuto').value, approvals: splitLines($('fApprovals').value) };
+    var ri = riskInfo(temp);
+    if (!ri.level) { box.hidden = true; box.textContent = ''; return; }
+    box.hidden = false;
+    box.className = 'modal-risk' + (ri.level === 'danger' ? '' : ' warn');
+    box.textContent = (ri.level === 'danger' ? '⚠ 위험 경고: ' : '⚠ 점검: ') + ri.items[0].text;
+  }
+  var delArmed = false;
+  function disarmDel() {
+    delArmed = false;
+    var b = $('btnEmpDelete'); if (b) { b.textContent = '🗑 삭제'; b.dataset.armed = '0'; }
+  }
+  function openModal(id) {
+    var emp = id ? findEmp(id) : null;
+    editingId = emp ? emp.id : null;
+    $('modalTitle').textContent = emp ? 'AI 직원 편집 — ' + emp.name : 'AI 직원 추가';
+    $('fName').value = emp ? emp.name : '';
+    $('fRole').value = emp ? emp.role : '';
+    $('fDuty').value = emp ? emp.duty : '';
+    $('fAuto').value = emp ? emp.auto : '';
+    $('fApprovals').value = emp ? (emp.approvals || []).join('\n') : '';
+    $('fDay').value = emp ? emp.day : '월';
+    $('fTime').value = emp ? emp.time : '09:00';
+    $('fChannel').value = emp ? emp.channel : '카카오톡 단체방';
+    $('fKpi').value = emp ? emp.kpi : '';
+    $('fMinutes').value = emp ? emp.minutes : 60;
+    var tier = emp ? emp.tier : 3;
+    $$('input[name="fTier"]').forEach(function (r) { r.checked = (Number(r.value) === tier); });
+    editIcon = emp ? emp.icon : 'icSpark';
+    renderIconPicker();
+    disarmDel();
+    $('btnEmpDelete').hidden = !emp;
+    $('empModal').hidden = false;
+    updateModalRisk();
+    setTimeout(function () { try { $('fName').focus(); } catch (e) {} }, 40);
+  }
+  function closeModal() { $('empModal').hidden = true; editingId = null; }
+  function saveModal() {
+    var name = $('fName').value.trim(), role = $('fRole').value.trim(), duty = $('fDuty').value.trim();
+    if (!name) { toast('이름을 입력해 주세요.'); $('fName').focus(); return; }
+    if (!role) { toast('직무를 입력해 주세요.'); $('fRole').focus(); return; }
+    if (!duty) { toast('담당 업무를 입력해 주세요.'); $('fDuty').focus(); return; }
+    var obj = {
+      name: name, role: role, duty: duty, auto: $('fAuto').value.trim(), approvals: splitLines($('fApprovals').value),
+      tier: selectedTier(), day: $('fDay').value || '월', time: $('fTime').value || '09:00',
+      channel: $('fChannel').value.trim() || '카카오톡 단체방', kpi: $('fKpi').value.trim() || '—',
+      minutes: Math.max(0, Math.round(num($('fMinutes').value))), icon: editIcon
+    };
+    if (editingId) {
+      var emp = findEmp(editingId);
+      if (emp) { for (var k in obj) if (Object.prototype.hasOwnProperty.call(obj, k)) emp[k] = obj[k]; }
+      toast('"' + name + '" 직원 정보를 저장했습니다.');
+    } else {
+      obj.id = uid();
+      state.employees.push(obj);
+      toast('"' + name + '" AI 직원을 채용했습니다. (총 ' + state.employees.length + '명)');
+    }
+    save(); closeModal(); renderAll();
+  }
+  function removeEmp(id) {
+    var emp = findEmp(id); if (!emp) return;
+    state.employees = state.employees.filter(function (e) { return e.id !== id; });
+    Object.keys(state.decisions).forEach(function (k) { if (k.indexOf(id + '::') === 0) delete state.decisions[k]; });
+    save(); renderAll();
+    toast('"' + emp.name + '" AI 직원을 삭제했습니다.');
+  }
+  function moveEmp(id, dir) {
+    var i = -1;
+    for (var k = 0; k < state.employees.length; k++) if (state.employees[k].id === id) { i = k; break; }
+    var j = i + dir;
+    if (i < 0 || j < 0 || j >= state.employees.length) return;
+    var tmp = state.employees[i]; state.employees[i] = state.employees[j]; state.employees[j] = tmp;
+    save(); renderAll();
+    toast('"' + tmp.name + '" 직원의 순서를 옮겼습니다.');
+  }
+
+  /* ---------- 프리셋 적용 ---------- */
+  function applyPreset(id) {
+    var p = PRESETS.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    var c = clonePreset(p);
+    state.org = c.org; state.preset = c.preset; state.employees = c.employees;
+    state.decisions = {};
+    state.checkin = { mode: '', date: '', started: false };
+    save(); syncOrgInputs(); renderAll();
+    toast(p.name + ' 프리셋 적용 — AI 직원 ' + c.employees.length + '명을 배치했습니다.');
+  }
+
+  /* ---------- 체크인 시작/리셋 ---------- */
+  function startCheckin(mode) {
+    if (!state.employees.length) { toast('먼저 AI 직원을 추가해 주세요.'); return; }
+    state.checkin = { mode: mode, date: new Date().toISOString(), started: true };
+    state.decisions = {};
+    save(); renderCheckin();
+    toast(mode === 'morning' ? '☀️ 아침 체크인 시뮬레이션을 시작했습니다.' : '📅 주간 체크인 시뮬레이션을 시작했습니다.');
+  }
+  function resetCheckin() {
+    state.checkin = { mode: '', date: '', started: false };
+    state.decisions = {};
+    save(); renderCheckin();
+    toast('체크인 대화를 초기화했습니다.');
+  }
+
+  /* ---------- 백업 / 불러오기 ---------- */
+  function backupJson() {
+    var payload = {
+      app: 'teamjido', version: 1, exportedAt: new Date().toISOString(),
+      org: state.org, preset: state.preset, employees: state.employees, decisions: state.decisions,
+      checkin: state.checkin, calc: state.calc
+    };
+    download('teamjido-backup-' + todayStamp() + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  }
+  function importJsonFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var p = JSON.parse(String(reader.result || ''));
+        if (!p || !Array.isArray(p.employees) || !p.org) { toast('팀지도 JSON 백업 파일이 아닙니다.'); return; }
+        var imp = migrate(p);
+        imp.ui = state.ui;
+        state = imp;
+        save(); syncOrgInputs(); syncCalcInputs(); setTab(state.ui.tab || 'map'); renderAll();
+        toast('백업을 불러왔습니다. AI 직원 ' + state.employees.length + '명 · ' + (state.org.shop || ''));
+      } catch (e) { toast('JSON을 읽지 못했습니다. 파일 내용을 확인해 주세요.'); }
+    };
+    reader.onerror = function () { toast('파일을 읽지 못했습니다.'); };
+    reader.readAsText(file, 'utf-8');
+  }
+  function resetAll() {
+    state = freshState();
+    save(); syncOrgInputs(); syncCalcInputs(); setTab('map'); renderAll();
+    toast('모든 설정을 처음 상태(카페 프리셋)로 되돌렸습니다.');
+  }
+
+  /* ---------- 큰 글씨 / 가이드 토글 / 설치 ---------- */
+  var bigOn = false;
+  function applyBig() {
+    document.documentElement.setAttribute('data-fs', bigOn ? 'large' : 'normal');
+    var b = $('btnBigText'); if (b) b.setAttribute('aria-pressed', bigOn ? 'true' : 'false');
+  }
+  function initBig() {
+    try { bigOn = localStorage.getItem(FS_KEY) === 'large'; } catch (e) {}
+    applyBig();
+  }
+  function initGuide() {
+    var box = $('pgGuideBox'); if (!box) return;
+    var btn = $('pggToggle'), body = $('pggBody');
+    var open = true;
+    try { open = localStorage.getItem(GUIDE_KEY) !== 'closed'; } catch (e) {}
+    function setOpen(o) {
+      open = o; body.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '접기' : '펼치기';
+      try { localStorage.setItem(GUIDE_KEY, open ? 'open' : 'closed'); } catch (e) {}
+    }
+    setOpen(open);
+    btn.addEventListener('click', function () { setOpen(!open); });
+  }
+  var deferredPrompt = null;
+  function initInstall() {
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; });
+    $('installBtn').addEventListener('click', function () {
+      if (deferredPrompt && deferredPrompt.prompt) {
+        try { deferredPrompt.prompt(); } catch (e) {}
+        deferredPrompt = null;
+      } else {
+        toast('브라우저 메뉴(⋮) → "앱 설치" 또는 "홈 화면에 추가"를 눌러 주세요.');
+      }
+    });
+  }
+
+  /* ---------- 이벤트 바인딩 ---------- */
+  function bind() {
+    // 탭
+    $$('.tab').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-tab');
+        setTab(name);
+        var pn = $('panel-' + name);
+        if (pn && pn.scrollIntoView) pn.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    });
+    $('btnHeroPreset').addEventListener('click', function () {
+      setTab('map');
+      var el = $('presetGrid'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    $('btnHeroCheckin').addEventListener('click', function () {
+      setTab('checkin');
+      var el = $('panel-checkin'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // 프리셋
+    $('presetGrid').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.preset-card'); if (!b) return;
+      applyPreset(b.getAttribute('data-preset'));
+    });
+
+    // 조직 설정 입력
+    [['orgShop', 'shop'], ['orgOwner', 'owner'], ['orgLeader', 'leader']].forEach(function (pair) {
+      $(pair[0]).addEventListener('input', function () {
+        state.org[pair[1]] = $(pair[0]).value.slice(0, 30);
+        save(); renderOrgMeta(); renderCheckin(); renderPack();
+      });
+    });
+
+    // 직원 추가
+    $('btnAddEmp').addEventListener('click', function () { openModal(null); });
+
+    // 조직도 카드 이벤트
+    var armedDelId = '', armedTimer = null;
+    $('orgGrid').addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button.mini-btn');
+      if (btn) {
+        var id = btn.getAttribute('data-id'), act = btn.getAttribute('data-act');
+        if (act === 'edit') openModal(id);
+        else if (act === 'up') moveEmp(id, -1);
+        else if (act === 'down') moveEmp(id, 1);
+        else if (act === 'del') {
+          var emp = findEmp(id); if (!emp) return;
+          if (armedDelId === id) { clearTimeout(armedTimer); armedDelId = ''; removeEmp(id); }
+          else {
+            armedDelId = id; clearTimeout(armedTimer);
+            armedTimer = setTimeout(function () { armedDelId = ''; }, 2800);
+            toast('🗑 한 번 더 누르면 "' + emp.name + '" 직원을 삭제합니다.');
+          }
+        }
+        return;
+      }
+      var card = ev.target.closest('.emp-card');
+      if (card) openModal(card.getAttribute('data-id'));
+    });
+    $('orgGrid').addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var card = ev.target.closest('.emp-card');
+      if (card && ev.target === card) { ev.preventDefault(); openModal(card.getAttribute('data-id')); }
+    });
+
+    // 모달
+    $('modalClose').addEventListener('click', closeModal);
+    $('btnEmpCancel').addEventListener('click', closeModal);
+    $('empModal').addEventListener('click', function (ev) { if (ev.target === $('empModal')) closeModal(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('empModal').hidden) closeModal(); });
+    $('empForm').addEventListener('submit', function (ev) { ev.preventDefault(); saveModal(); });
+    $('btnEmpDelete').addEventListener('click', function () {
+      if (!editingId) return;
+      if (!delArmed) {
+        delArmed = true; var b = $('btnEmpDelete'); b.textContent = '⚠ 정말 삭제할까요? 한 번 더 누르기'; b.dataset.armed = '1';
+      } else { var id = editingId; closeModal(); removeEmp(id); }
+    });
+    $('iconPicker').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.ic-pick'); if (!b) return;
+      editIcon = b.getAttribute('data-icon'); renderIconPicker();
+    });
+    ['fAuto', 'fApprovals', 'fName', 'fRole'].forEach(function (id) { $(id).addEventListener('input', updateModalRisk); });
+    $$('input[name="fTier"]').forEach(function (r) { r.addEventListener('change', updateModalRisk); });
+
+    // 게이트
+    $('riskAudit').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.risk-fix'); if (!b) return;
+      fixRisk(b.getAttribute('data-emp'), b.getAttribute('data-fix'));
+    });
+    $('gateTbody').addEventListener('change', function (ev) {
+      var s = ev.target.closest('.tier-select'); if (!s) return;
+      var emp = findEmp(s.getAttribute('data-emp')); if (!emp) return;
+      emp.tier = clamp(Number(s.value) || 3, 1, 4);
+      save(); renderAll();
+      toast('"' + emp.name + '" 자율 등급을 ' + emp.tier + '등급(' + TIERS[emp.tier].name + ')으로 바꿨습니다.');
+    });
+    $('gateTbody').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.gate-edit'); if (!b) return;
+      openModal(b.getAttribute('data-id'));
+    });
+
+    // 체크인
+    $('btnCheckinMorning').addEventListener('click', function () { startCheckin('morning'); });
+    $('btnCheckinWeekly').addEventListener('click', function () { startCheckin('weekly'); });
+    $('btnCheckinReset').addEventListener('click', resetCheckin);
+    // 상단 버튼: 라벨과 동일한 시작 버튼 (#panel-checkin의 버튼만 사용)
+    $('chatLog').addEventListener('click', function (ev) {
+      var ok = ev.target.closest('[data-approve]'), hold = ev.target.closest('[data-hold]');
+      if (!ok && !hold) return;
+      var key = ok ? ok.getAttribute('data-approve') : hold.getAttribute('data-hold');
+      var status = ok ? 'approved' : 'held';
+      state.decisions[key] = { status: status, at: new Date().toISOString() };
+      save();
+      var sc = $('chatLog').scrollTop; renderCheckin(); $('chatLog').scrollTop = sc;
+      toast(status === 'approved' ? '✅ 승인했습니다. (시뮬레이션 기록에 저장)' : '⏸ 보류했습니다. 다음 체크인에 다시 올라옵니다.');
+    });
+
+    // 규정 팩
+    $('packTabs').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.pack-tab'); if (!b) return;
+      state.ui.pack = b.getAttribute('data-pack'); save(); renderPack();
+    });
+    $('btnPackCopy').addEventListener('click', function () { copyText(currentPack().text, currentPack().title + ' 복사 완료'); });
+    $('btnPackTxt').addEventListener('click', function () {
+      var pk = currentPack(); download(pk.file + '.txt', '\uFEFF' + pk.text, 'text/plain');
+    });
+    $('btnPackHtml').addEventListener('click', function () {
+      download('teamjido-pack.html', '\uFEFF' + buildPackHtmlDoc(), 'text/html');
+    });
+    $('btnPackPrint').addEventListener('click', function () {
+      $('printArea').innerHTML = buildPrintSheet();
+      try { window.print(); } catch (e) {}
+    });
+    $('btnBackupJson').addEventListener('click', backupJson);
+    $('fileImport').addEventListener('change', function () {
+      var f = $('fileImport').files && $('fileImport').files[0];
+      importJsonFile(f); $('fileImport').value = '';
+    });
+    $('btnResetAll').addEventListener('click', resetAll);
+
+    // 절감 계산 입력
+    [['calcRate', 'rate'], ['calcReview', 'review'], ['calcWage', 'wage'], ['calcTool', 'tool']].forEach(function (pair) {
+      $(pair[0]).addEventListener('input', function () {
+        state.calc[pair[1]] = num($(pair[0]).value); save(); renderCalc();
+      });
+    });
+    $('calcTbody').addEventListener('change', function (ev) {
+      var inp = ev.target.closest('.calc-min-input'); if (!inp) return;
+      var emp = findEmp(inp.getAttribute('data-emp')); if (!emp) return;
+      emp.minutes = Math.max(0, Math.round(num(inp.value)));
+      save(); renderChart(); renderOrgMeta(); renderCalc();
+    });
+
+    // 큰 글씨 / 설치
+    $('btnBigText').addEventListener('click', function () {
+      bigOn = !bigOn; try { localStorage.setItem(FS_KEY, bigOn ? 'large' : 'normal'); } catch (e) {}
+      applyBig();
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    initBig();
+    initGuide();
+    initInstall();
+    renderCompare();
+    syncOrgInputs();
+    syncCalcInputs();
+    bind();
+    setTab(state.ui.tab || 'map');
+    renderAll();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
