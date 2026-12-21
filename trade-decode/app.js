@@ -1,4 +1,4 @@
-/* 상권해독 (TradeDecode) v1.0 — 앱 로직 (외부 요청 0건 · localStorage 저장) */
+/* 상권해독 (TradeDecode) v2.0 — 앱 로직 (전국 17개 시·도 전 지역 · 외부 요청 0건 · localStorage 저장) */
 (function () {
   'use strict';
 
@@ -8,7 +8,7 @@
   var BIZ = DATA.BUSINESS_TYPES;
   var CUST = DATA.CUSTOMER_TYPES;
   var CHECKLIST = DATA.CHECKLIST;
-  var STORE_KEY = 'tradedecode-v1.0';
+  var STORE_KEY = 'tradedecode-v2.0';
   var SW_URL = './sw.js';
 
   /* ---------- utils ---------- */
@@ -37,14 +37,6 @@
     if (!isFinite(n)) n = dflt;
     return Math.max(lo, Math.min(hi, n));
   }
-  function getD(id) {
-    for (var i = 0; i < DISTRICTS.length; i++) if (DISTRICTS[i].id === id) return DISTRICTS[i];
-    return DISTRICTS[0];
-  }
-  function getB(id) {
-    for (var i = 0; i < BIZ.length; i++) if (BIZ[i].id === id) return BIZ[i];
-    return BIZ[0];
-  }
   function toast(msg) {
     var t = $('toast');
     if (!t) return;
@@ -53,6 +45,21 @@
     clearTimeout(toast._tm);
     toast._tm = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
+
+  /* ---------- 초성 검색 도우미 ---------- */
+  var CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  var JAMO_ONLY = /^[ㄱ-ㅎ]+$/;
+  function choseong(str) {
+    var s = String(str || ''), out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i), code = c.charCodeAt(0);
+      if (code >= 0xAC00 && code <= 0xD7A3) out += CHO[Math.floor((code - 0xAC00) / 588)];
+      else if (JAMO_ONLY.test(c)) out += c;
+      else if (/[a-zA-Z0-9]/.test(c)) out += c.toLowerCase();
+    }
+    return out;
+  }
+  function normStr(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
 
   /* ---------- state ---------- */
   function defaultWeights() {
@@ -67,7 +74,11 @@
       weights: defaultWeights(),
       sim: null,
       candidates: ['heunghae', 'jangnyang', 'duho'],
-      customCandidates: [],
+      customPlaces: [],
+      overrides: {},
+      rankFilter: { sido: 'all', top: 20 },
+      browseSido: 'gyeongbuk',
+      browseQuery: '',
       schoolMemo: {},
       reportMemo: '',
       reportDate: todayISO(),
@@ -76,10 +87,136 @@
       guideOpen: true
     };
   }
+  var state = null;
+  var lastDataset = null;
+  var lastOverrideResult = null;
+
+  function allDistricts() {
+    return DISTRICTS.concat((state && state.customPlaces) || []);
+  }
+  function baseD(id) {
+    var i;
+    for (i = 0; i < DISTRICTS.length; i++) if (DISTRICTS[i].id === id) return DISTRICTS[i];
+    var cp = (state && state.customPlaces) || [];
+    for (i = 0; i < cp.length; i++) if (cp[i].id === id) return cp[i];
+    return null;
+  }
+  function mergeOverride(base, ov) {
+    if (!ov) return base;
+    var out = Object.assign({}, base);
+    if (ov.pop != null) out.pop = ov.pop;
+    if (ov.ages) out.ages = Object.assign({}, base.ages, ov.ages);
+    if (ov.households) out.households = Object.assign({}, base.households, ov.households);
+    if (ov.axes) out.axes = Object.assign({}, base.axes, ov.axes);
+    if (ov.life) out.life = Object.assign({}, base.life, ov.life);
+    if (ov.schools) out.schools = Object.assign({}, base.schools, ov.schools);
+    if (ov.rent) out.rent = Object.assign({}, base.rent, ov.rent);
+    out.overridden = true;
+    out.ovMeta = ov._meta || null;
+    return out;
+  }
+  function getD(id) {
+    var b = baseD(id);
+    if (!b) return DISTRICTS[0];
+    if (b.kind === 'custom') return b;
+    return mergeOverride(b, state && state.overrides ? state.overrides[b.id] : null);
+  }
+  function getB(id) {
+    for (var i = 0; i < BIZ.length; i++) if (BIZ[i].id === id) return BIZ[i];
+    return BIZ[0];
+  }
+  function getSido(code) {
+    for (var i = 0; i < DATA.SIDO.length; i++) if (DATA.SIDO[i].code === code) return DATA.SIDO[i];
+    return null;
+  }
+
+  /* ---------- 데이터 성격 배지 (정직성 구분) ---------- */
+  function sourceInfo(d) {
+    if (d.kind === 'custom') return { kind: 'custom', short: '사용자 입력 실측치', label: '사용자 입력 실측치(직접 추가)', badge: 'badge-teal', detail: '직접 입력한 수치 — 공식 통계 아님' };
+    if (d.overridden) {
+      var m = d.ovMeta || {};
+      return { kind: 'override', short: '사용자 입력 실측치', label: '사용자 입력 실측치 반영(공공데이터 덮어씀)', badge: 'badge-teal', detail: (m.source ? '출처: ' + m.source : '출처 메모 없음') + (m.updatedAt ? ' · ' + m.updatedAt : '') };
+    }
+    if (d.kind === 'preset') return { kind: 'preset', short: '예시·참고 모델', label: '특화 프리셋 상세(구조화 예시·참고 모델)', badge: 'badge-example', detail: '공식 통계 아님 — 계약 전 실측 필요' };
+    return { kind: 'profile', short: '참고 프로파일(시뮬레이션)', label: '유형별 참고 시뮬레이션 프로파일(' + (d.profileLabel || '') + ')', badge: 'badge-example', detail: '실측 공공데이터 아님 — 계약 전 실측 필요' };
+  }
+  function sourceBadge(d, short) {
+    var si = sourceInfo(d);
+    return '<span class="badge ' + si.badge + '"><svg aria-hidden="true"><use href="#ico-info"/></svg>' + esc(short || si.label) + '</span>';
+  }
+
+  /* ---------- 사용자 직접 추가(커스텀 권역) ---------- */
+  function makeCustomId() {
+    return 'u-' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100).toString(36);
+  }
+  function noteList(text, fallback) {
+    var arr = String(text || '').split(/[\/\n;]+/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3);
+    if (!arr.length) arr = fallback.slice(0, 2);
+    return arr;
+  }
+  function buildCustomPlace(inp) {
+    var pk = inp.profileKey && DATA.PROFILE_DEFS[inp.profileKey] ? inp.profileKey : 'regional-hub';
+    var def = DATA.PROFILE_DEFS[pk];
+    var base = DATA.profileDefaults(pk);
+    var pop = (inp.pop != null && inp.pop !== '' && isFinite(Number(inp.pop))) ? clampNum(inp.pop, 0, 1e8, 50000) : 50000;
+    if (!(pop > 0)) pop = 50000;
+    var life = base.life;
+    if (inp.pref != null && inp.pref !== '' && isFinite(Number(inp.pref))) {
+      var pref = clampNum(inp.pref, 0, 100, 50);
+      var sum = 0; PREFERENCES.forEach(function (p) { sum += life[p.key]; });
+      var delta = pref - sum / PREFERENCES.length;
+      PREFERENCES.forEach(function (p) { life[p.key] = Math.max(15, Math.min(97, Math.round(life[p.key] + delta))); });
+    }
+    var schoolScore = (inp.school != null && inp.school !== '' && isFinite(Number(inp.school))) ? clampNum(inp.school, 0, 100, 50) : base.schools.score;
+    var dep = (inp.deposit != null && inp.deposit !== '' && isFinite(Number(inp.deposit))) ? clampNum(inp.deposit, 0, 1e7, base.rent.deposit) : base.rent.deposit;
+    var mon = (inp.rent != null && inp.rent !== '' && isFinite(Number(inp.rent))) ? clampNum(inp.rent, 0, 1e7, base.rent.monthly) : base.rent.monthly;
+    var mnt = (inp.maint != null && inp.maint !== '' && isFinite(Number(inp.maint))) ? clampNum(inp.maint, 0, 1e7, base.rent.maint) : base.rent.maint;
+    var name = String(inp.name || '').trim().slice(0, 40) || '내 후보지';
+    var region = String(inp.region || '').trim().slice(0, 60) || name;
+    var strengths = noteList(inp.strengths, [def.label + ' 프로파일 시작값', '수치를 직접 수정해 실측값으로 완성']);
+    var cautions = noteList(inp.cautions, ['사용자 입력 후보 — 현장 실측 필요']);
+    return {
+      id: inp.id || makeCustomId(), kind: 'custom', custom: true,
+      short: name, name: name, region: region, sggName: name, sidoCode: 'custom', sidoName: '직접 입력', sidoShort: '내 추가',
+      typeKey: pk, profileKey: pk, profileLabel: '직접 입력 (' + def.label + ' 프로파일 시작)',
+      aliases: name + ' ' + region, tier: 2, createdAt: inp.createdAt || todayISO(),
+      tagline: '직접 입력한 읍·면·동·주소 — 사용자 입력값 기준(' + def.label + ' 프로파일에서 시작)',
+      pop: Math.round(pop),
+      ages: base.ages,
+      households: { total: Math.max(10, Math.round(pop * 0.46 / 10) * 10), single: base.households.single, two: base.households.two, family: base.households.family, large: base.households.large },
+      axes: { demand: base.axes.demand, competition: base.axes.competition, school: schoolScore, stability: base.axes.stability },
+      life: life,
+      schools: Object.assign({}, base.schools, { score: schoolScore, access: '직접 입력 — 현장·학교알리미 실측 필요', assignment: name + ' 일대(사용자 입력)' }),
+      rent: { deposit: dep, monthly: mon, maint: mnt, note: '사용자 입력 임대 조건' },
+      density: base.density,
+      demandParams: base.demandParams,
+      demand: DATA.buildDemand(base.demandParams),
+      strengths: strengths, cautions: cautions
+    };
+  }
+  function rebuildCustomDemand(cp) { if (cp && cp.demandParams) cp.demand = DATA.buildDemand(cp.demandParams); }
+
   function normalizeState(s) {
     var d = defaultState();
     if (!s || typeof s !== 'object') return d;
-    if (typeof s.districtId === 'string' && DISTRICTS.some(function (x) { return x.id === s.districtId; })) d.districtId = s.districtId;
+    // customPlaces 먼저 (candidates 검증에 필요)
+    if (Array.isArray(s.customPlaces)) {
+      s.customPlaces.forEach(function (c, i) {
+        if (!c || typeof c !== 'object' || typeof c.name !== 'string' || !c.name.trim() || d.customPlaces.length >= 30) return;
+        if (!c.life || !c.ages || !c.rent || !c.schools || !c.axes || !c.households) return;
+        var obj = JSON.parse(JSON.stringify(c));
+        obj.id = typeof obj.id === 'string' && obj.id ? obj.id : 'u' + i;
+        obj.kind = 'custom'; obj.custom = true;
+        obj.demandParams = obj.demandParams || { r: 1.1, w: 0.8, f: 0.6 };
+        PREFERENCES.forEach(function (p) { if (typeof obj.life[p.key] !== 'number') obj.life[p.key] = 50; });
+        obj.demand = DATA.buildDemand(obj.demandParams);
+        d.customPlaces.push(obj);
+      });
+    }
+    var validIds = {};
+    DISTRICTS.forEach(function (x) { validIds[x.id] = true; });
+    d.customPlaces.forEach(function (x) { validIds[x.id] = true; });
+    if (typeof s.districtId === 'string' && validIds[s.districtId]) d.districtId = s.districtId;
     if (typeof s.businessId === 'string' && BIZ.some(function (x) { return x.id === s.businessId; })) d.businessId = s.businessId;
     if (s.weights && typeof s.weights === 'object') {
       PREFERENCES.forEach(function (p) {
@@ -103,27 +240,25 @@
     if (Array.isArray(s.candidates)) {
       d.candidates = [];
       s.candidates.forEach(function (id) {
-        if (DISTRICTS.some(function (x) { return x.id === id; }) && d.candidates.indexOf(id) < 0 && d.candidates.length < 3) d.candidates.push(id);
+        if (validIds[id] && d.candidates.indexOf(id) < 0 && d.candidates.length < 3) d.candidates.push(id);
       });
     }
-    if (Array.isArray(s.customCandidates)) {
-      d.customCandidates = [];
-      s.customCandidates.forEach(function (c, i) {
-        if (c && typeof c.name === 'string' && c.name.trim() && d.customCandidates.length < 3) {
-          d.customCandidates.push({
-            id: typeof c.id === 'string' ? c.id : 'c' + i,
-            name: c.name.slice(0, 40),
-            pop: clampNum(c.pop, 0, 1e8, 0),
-            school: clampNum(c.school, 0, 100, 50),
-            pref: clampNum(c.pref, 0, 100, 50),
-            deposit: clampNum(c.deposit, 0, 1e7, 0),
-            rent: clampNum(c.rent, 0, 1e7, 0),
-            strengths: typeof c.strengths === 'string' ? c.strengths.slice(0, 120) : '',
-            cautions: typeof c.cautions === 'string' ? c.cautions.slice(0, 120) : ''
-          });
-        }
+    if (s.overrides && typeof s.overrides === 'object') {
+      Object.keys(s.overrides).forEach(function (id) {
+        if (!validIds[id]) return;
+        var ov = s.overrides[id];
+        if (!ov || typeof ov !== 'object') return;
+        d.overrides[id] = sanitizeOverride(ov);
       });
     }
+    if (s.rankFilter && typeof s.rankFilter === 'object') {
+      var rf = { sido: 'all', top: 20 };
+      if (typeof s.rankFilter.sido === 'string') rf.sido = s.rankFilter.sido;
+      if (s.rankFilter.top === 'all' || (Number(s.rankFilter.top) > 0)) rf.top = s.rankFilter.top === 'all' ? 'all' : Math.min(500, Math.round(Number(s.rankFilter.top)));
+      d.rankFilter = rf;
+    }
+    if (typeof s.browseSido === 'string') d.browseSido = s.browseSido;
+    if (typeof s.browseQuery === 'string') d.browseQuery = s.browseQuery.slice(0, 60);
     if (s.schoolMemo && typeof s.schoolMemo === 'object') {
       Object.keys(s.schoolMemo).forEach(function (k) {
         if (typeof s.schoolMemo[k] === 'string') d.schoolMemo[k] = s.schoolMemo[k].slice(0, 400);
@@ -138,6 +273,24 @@
     if (typeof s.guideOpen === 'boolean') d.guideOpen = s.guideOpen;
     return d;
   }
+  function sanitizeOverride(ov) {
+    var out = {};
+    if (ov.pop != null && isFinite(Number(ov.pop))) out.pop = clampNum(ov.pop, 0, 1e8, 0);
+    ['ages', 'households', 'axes', 'life', 'schools', 'rent'].forEach(function (grp) {
+      if (!ov[grp] || typeof ov[grp] !== 'object') return;
+      var g = {};
+      Object.keys(ov[grp]).forEach(function (k) {
+        var v = Number(ov[grp][k]);
+        if (!isFinite(v)) return;
+        if (grp === 'rent') g[k] = clampNum(v, 0, 1e7, 0);
+        else if (grp === 'schools') g[k] = /^(elem|mid|high|academies|libraries|kids|score)$/.test(k) ? clampNum(v, 0, k === 'score' ? 100 : 2000, 0) : ov[grp][k];
+        else g[k] = clampNum(v, 0, grp === 'households' && k === 'total' ? 1e8 : 100, 0);
+      });
+      if (Object.keys(g).length) out[grp] = g;
+    });
+    if (ov._meta && typeof ov._meta === 'object') out._meta = { source: String(ov._meta.source || '').slice(0, 100), updatedAt: String(ov._meta.updatedAt || '').slice(0, 20) };
+    return out;
+  }
   function loadState() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
@@ -147,8 +300,6 @@
   function saveState() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked */ }
   }
-
-  var state = null;
 
   /* ---------- domain calculations ---------- */
   function getAxes(d) {
@@ -409,7 +560,7 @@
     });
     s += '<circle cx="120" cy="120" r="56" fill="#fff"/>';
     s += '<text x="120" y="114" text-anchor="middle" font-size="24" font-weight="900" fill="#1E3A8A">' + nfmt(h.total) + '</text>';
-    s += '<text x="120" y="134" text-anchor="middle" font-size="11.5" font-weight="800" fill="#647196">총 가구(예시)</text>';
+    s += '<text x="120" y="134" text-anchor="middle" font-size="11.5" font-weight="800" fill="#647196">' + (h.kind === 'custom' ? '총 가구(직접 입력)' : '총 가구(예시)') + '</text>';
     s += '</svg>';
     return s;
   }
@@ -560,24 +711,61 @@
     return s;
   }
 
+  /* ---------- 전국 검색 (초성·키워드) ---------- */
+  function searchDistricts(q, pool) {
+    var raw = String(q || '').trim();
+    if (!raw) return [];
+    var nq = normStr(raw), cq = choseong(raw);
+    var jamOnly = JAMO_ONLY.test(raw.replace(/\s/g, ''));
+    var list = pool || allDistricts();
+    var scored = [];
+    list.forEach(function (d) {
+      var hay = [d.short, d.name, d.region, d.sggName, d.sidoName, (d.profileLabel || ''), (d.aliases || '')].join(' ');
+      var nh = normStr(hay), ch = choseong(hay);
+      var ns = normStr(d.short), nsn = normStr(d.sggName || ''), nid = normStr(d.id);
+      var s = 0;
+      if (nq === nid || nq === ns || nq === nsn) s = 100;
+      else if (ns.indexOf(nq) === 0 || nsn.indexOf(nq) === 0) s = 80;
+      else if (ns.indexOf(nq) >= 0 || nsn.indexOf(nq) >= 0) s = 65;
+      else if (nh.indexOf(nq) >= 0) s = 50;
+      else if (jamOnly && cq.length >= 1) {
+        // 초성(자모)만 입력한 경우: 단어별 초성 토큰에서만 찾기 (단어 경계 오탐 방지)
+        var toks = hay.split(/[\s()·,./\-]+/);
+        for (var ti = 0; ti < toks.length; ti++) {
+          var tc = choseong(toks[ti]);
+          if (tc && tc.indexOf(cq) >= 0) { s = 35; break; }
+        }
+      }
+      if (s > 0) {
+        if (d.kind === 'preset') s += 3;
+        if (d.kind === 'custom') s += 1;
+        scored.push({ d: d, s: s });
+      }
+    });
+    scored.sort(function (a, b) { return (b.s - a.s) || a.d.id.localeCompare(b.d.id); });
+    return scored.map(function (x) { return x.d; });
+  }
+
   /* ---------- rendering: dashboard / hero ---------- */
   function renderDashboard() {
     var d = getD(state.districtId);
     var bd = indexBreakdown(d);
-    var meta = DATA.TYPE_META[d.typeKey];
+    var meta = DATA.TYPE_META[d.typeKey] || DATA.TYPE_META.bowl;
+    var si = sourceInfo(d);
     var inCand = state.candidates.indexOf(d.id) >= 0;
 
     $('dashIndexCard').innerHTML =
-      '<div class="row-between"><div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-gauge"/></svg>종합 입지 지수</div><span class="badge badge-example"><svg aria-hidden="true"><use href="#ico-info"/></svg>예시·참고</span></div>' +
+      '<div class="row-between"><div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-gauge"/></svg>종합 입지 지수</div>' + sourceBadge(d, si.short) + '</div>' +
       '<div class="gauge-wrap">' + gaugeSVG(bd.score) +
         '<div class="gauge-meta">' +
           '<div class="gauge-label">종합 입지 지수 (0~100)</div>' +
           '<span class="sr-only" id="dashScore">' + bd.score + '</span>' +
-          '<div class="type-pill"><svg aria-hidden="true"><use href="#' + meta.icon + '"/></svg>' + esc(meta.label) + '</div>' +
+          '<div class="type-pill"><svg aria-hidden="true"><use href="#' + meta.icon + '"/></svg>' + esc(d.profileLabel || meta.label) + '</div>' +
           '<div class="small muted" style="margin-top:6px">' + esc(d.name) + '<br>' + esc(d.region) + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="small muted" style="margin-top:8px;line-height:1.6"><b>' + esc(d.tagline) + '</b></div>' +
+      '<div class="src-line"><span class="badge ' + si.badge + '" style="font-size:.62rem">' + esc(si.label) + '</span> ' + esc(si.detail) + '</div>' +
       '<div class="axis-list" style="margin-top:12px">' +
         bd.parts.map(function (p, i) {
           return '<div class="axis-row"><span>' + p.label + ' <small class="muted">' + Math.round(p.w * 100) + '%</small></span>' +
@@ -587,6 +775,8 @@
       '</div>' +
       '<div class="row" style="margin-top:12px">' +
         '<button type="button" class="btn btn-xs btn-soft" id="btnFormula2"><svg aria-hidden="true"><use href="#ico-magnify"/></svg>산식·기여도 보기</button>' +
+        '<button type="button" class="btn btn-xs btn-emerald" id="btnEditValues"><svg aria-hidden="true"><use href="#ico-sliders"/></svg>수치 직접 수정·실측치 덮어쓰기</button>' +
+        (d.overridden ? '<button type="button" class="btn btn-xs btn-warm" id="btnResetOverride"><svg aria-hidden="true"><use href="#ico-refresh"/></svg>덮어쓴 값 되돌리기</button>' : '') +
         '<span class="small muted">배후 인구 ' + nfmt(d.pop) + '명 · 총 ' + nfmt(d.households.total) + '가구</span>' +
       '</div>';
 
@@ -611,6 +801,10 @@
 
     var btn = $('btnFormula2');
     if (btn) btn.addEventListener('click', openFormula);
+    var eb = $('btnEditValues');
+    if (eb) eb.addEventListener('click', openEditModal);
+    var rb = $('btnResetOverride');
+    if (rb) rb.addEventListener('click', function () { resetCurrentValues(); });
 
     var t = $('btnToggleCand');
     if (t) {
@@ -623,13 +817,13 @@
   function renderHeroPreview() {
     var d = getD(state.districtId);
     var bd = indexBreakdown(d);
-    var meta = DATA.TYPE_META[d.typeKey];
+    var meta = DATA.TYPE_META[d.typeKey] || DATA.TYPE_META.bowl;
     var el = $('heroPreview');
     if (!el) return;
     el.innerHTML =
       '<div class="hv-body">' + gaugeSVG(bd.score) +
         '<div>' +
-          '<div class="small" style="font-weight:900;font-size:.82rem;letter-spacing:-.02em;margin-bottom:4px">' + esc(d.short) + ' · ' + esc(meta.label.split(' ')[0]) + '</div>' +
+          '<div class="small" style="font-weight:900;font-size:.82rem;letter-spacing:-.02em;margin-bottom:4px">' + esc(d.short) + ' · ' + esc((d.profileLabel || meta.label).split(' ')[0]) + '</div>' +
           bd.parts.slice(0, 4).map(function (p, i) {
             return '<div class="axis-row" style="grid-template-columns:74px 1fr 30px;font-size:.7rem;margin-bottom:5px"><span>' + p.label + '</span><div class="tr" style="height:9px"><div class="fl c' + (i + 1) + '" style="width:' + p.val + '%"></div></div><span class="val">' + p.val + '</span></div>';
           }).join('') +
@@ -641,6 +835,7 @@
     var d = getD(state.districtId);
     var bd = indexBreakdown(d);
     var a = getAxes(d);
+    var si = sourceInfo(d);
     var rows = bd.parts.map(function (p) {
       return '<tr><td>' + p.label + '</td><td>' + p.val + '점</td><td>× ' + Math.round(p.w * 100) + '%</td><td><b>' + f(p.contrib) + '</b></td></tr>';
     }).join('');
@@ -649,8 +844,8 @@
       '각 축은 0~100점이며 가중 합계가 그대로 종합 지수(0~100)가 됩니다. <b>생활선호</b>는 10개 생활 선호 항목 점수의 단순 평균(' + a.pref + '점), <b>경쟁 여유</b>는 수요 대비 경쟁 여유도(높을수록 유리)입니다.</div>' +
       '<div class="tbl-wrap"><table class="tbl" style="min-width:420px"><thead><tr><th>축</th><th>점수</th><th>가중치</th><th>기여도</th></tr></thead><tbody>' + rows +
       '<tr><td>합계</td><td>—</td><td>100%</td><td><b>' + f(bd.raw) + ' → ' + bd.score + '점</b></td></tr></tbody></table></div>' +
-      '<div class="small muted" style="margin-top:10px;line-height:1.65">적용 권역: <b>' + esc(d.name) + '</b> · 상권 유형: ' + esc(DATA.TYPE_META[d.typeKey].label) + '.<br>' +
-      '※ 내장 수치는 구조화 예시·참고 시뮬레이션 모델입니다. 업종 적합도 산식(연령 25%·가구 15%·시간대 수요 25%·생활환경 20%·학군 업종별 2~25%)은 03 섹션에서 설명합니다.</div>';
+      '<div class="small muted" style="margin-top:10px;line-height:1.65">적용 권역: <b>' + esc(d.name) + '</b> · 상권 유형/프로파일: ' + esc(d.profileLabel || DATA.TYPE_META[d.typeKey].label) + ' · 데이터 성격: <b>' + esc(si.label) + '</b>.<br>' +
+      '※ 내장 수치는 구조화 예시·참고 시뮬레이션 모델(프로파일)입니다. 업종 적합도 산식(연령 25%·가구 15%·시간대 수요 25%·생활환경 20%·학군 업종별 2~25%)은 03 섹션에서 설명합니다.</div>';
     $('formulaModal').hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -659,25 +854,78 @@
     document.body.style.overflow = '';
   }
 
-  function renderDistrictGrid() {
-    var html = DISTRICTS.map(function (d) {
-      var meta = DATA.TYPE_META[d.typeKey];
-      var on = d.id === state.districtId;
-      var cand = state.candidates.indexOf(d.id) >= 0;
-      var idx = indexOf(d);
-      return '<button type="button" class="dcard' + (on ? ' on' : '') + (cand ? ' cand' : '') + '" data-id="' + d.id + '" aria-pressed="' + on + '">' +
-        '<div class="dcard-top"><svg aria-hidden="true"><use href="#' + meta.icon + '"/></svg><div><div class="dcard-name">' + esc(d.short) + '</div><div class="dcard-region">' + esc(d.region) + '</div></div></div>' +
-        '<div class="dcard-meta"><span>' + esc(meta.label.split(' ')[0]) + '</span><span>인구 ' + nfmt(d.pop) + '</span><span>월세 ' + nfmt(d.rent.monthly) + '만</span></div>' +
-        '<div class="dcard-idx">종합 지수 <b>' + idx + '</b>점 · ' + esc(d.name.split(' (')[0]) + '</div>' +
-        '</button>';
+  function dcardHTML(d) {
+    var meta = DATA.TYPE_META[d.typeKey] || DATA.TYPE_META.bowl;
+    var on = d.id === state.districtId;
+    var cand = state.candidates.indexOf(d.id) >= 0;
+    var idx = indexOf(d);
+    var si = sourceInfo(d);
+    return '<button type="button" class="dcard' + (on ? ' on' : '') + (cand ? ' cand' : '') + '" data-id="' + d.id + '" aria-pressed="' + on + '">' +
+      '<div class="dcard-top"><svg aria-hidden="true"><use href="#' + meta.icon + '"/></svg><div><div class="dcard-name">' + esc(d.short) + '</div><div class="dcard-region">' + esc(d.region) + '</div></div></div>' +
+      '<div class="dcard-meta"><span>' + esc(d.profileLabel ? (d.kind === 'custom' ? '직접 입력' : d.profileLabel) : meta.label.split(' ')[0]) + '</span><span>인구 ' + nfmt(d.pop) + '</span><span>월세 ' + nfmt(d.rent.monthly) + '만</span></div>' +
+      '<div class="dcard-idx">종합 지수 <b>' + idx + '</b>점 · ' + esc(si.short) + '</div>' +
+      '</button>';
+  }
+
+  function renderPresetGrid() {
+    var el = $('presetGrid');
+    if (!el) return;
+    el.innerHTML = DISTRICTS.filter(function (d) { return d.kind === 'preset'; }).map(function (d) { return dcardHTML(getD(d.id)); }).join('');
+  }
+
+  function renderSidoTabs() {
+    var el = $('sidoTabs');
+    if (!el) return;
+    var cur = state.browseQuery.trim() ? '' : state.browseSido;
+    var html = DATA.SIDO.map(function (s) {
+      return '<button type="button" class="sido-tab' + (cur === s.code ? ' on' : '') + '" data-sido="' + s.code + '">' + esc(s.short) + ' <small>' + s.count + '</small></button>';
     }).join('');
-    $('districtGrid').innerHTML = html;
+    html += '<button type="button" class="sido-tab sido-tab-custom' + (cur === 'custom' ? ' on' : '') + '" data-sido="custom">＋ 내가 추가한 곳 <small>' + (state.customPlaces.length) + '</small></button>';
+    el.innerHTML = html;
+  }
+
+  function renderBrowse() {
+    var grid = $('districtGrid');
+    if (!grid) return;
+    var q = state.browseQuery.trim();
+    var list, title, sid = state.browseSido;
+    if (q) {
+      var all = searchDistricts(q);
+      list = all.slice(0, 60);
+      title = '검색 결과: “' + esc(q) + '” — ' + all.length + '곳' + (all.length > 60 ? ' (상위 60곳 표시)' : '');
+    } else if (sid === 'custom') {
+      list = state.customPlaces;
+      title = '＋ 내가 추가한 읍·면·동·주소 (' + list.length + '곳)';
+    } else {
+      var s = getSido(sid) || getSido('gyeongbuk');
+      list = DISTRICTS.filter(function (d) { return d.kind === 'sgg' && d.sidoCode === s.code; });
+      title = s.name + ' — ' + list.length + '개 시·군·구' + (s.profileNote ? ' · ' + s.profileNote : '');
+    }
+    $('browseTitle').textContent = q ? title.replace(/<[^>]+>/g, '') : title;
+    $('browseCount').textContent = '카드 ' + list.length + '곳 표시 · 전체 ' + allDistricts().length + '곳(특화 프리셋 12 + 시·군·구 256' + (state.customPlaces.length ? ' + 직접 추가 ' + state.customPlaces.length : '') + ')';
+    grid.innerHTML = list.length ? list.map(function (d) { return dcardHTML(getD(d.id)); }).join('')
+      : '<div class="small muted" style="padding:16px">표시할 곳이 없습니다. 검색어를 바꾸거나 [＋ 자유 읍·면·동/주소 직접 추가]로 새 후보를 추가해 보세요.</div>';
+  }
+
+  function renderMyPlaces() {
+    var el = $('myPlaces');
+    if (!el) return;
+    if (!state.customPlaces.length) { el.innerHTML = '<span class="small muted">아직 직접 추가한 곳이 없습니다. 이름·주소만 넣고 [후보로 추가하고 바로 해독하기]를 눌러 보세요.</span>'; return; }
+    el.innerHTML = state.customPlaces.map(function (cp) {
+      var on = cp.id === state.districtId;
+      var cand = state.candidates.indexOf(cp.id) >= 0;
+      return '<span class="cand-chip' + (on ? ' cand-chip-on' : '') + '"><svg aria-hidden="true"><use href="#ico-pin"/></svg>' +
+        '<button type="button" class="chip-link" data-sel-place="' + esc(cp.id) + '">' + esc(cp.short) + (cand ? ' · 후보' : '') + '</button>' +
+        '<button type="button" data-edit-place="' + esc(cp.id) + '" title="수치 수정" style="color:#1D4ED8">✎</button>' +
+        '<button type="button" data-del-place="' + esc(cp.id) + '" aria-label="' + esc(cp.short) + ' 삭제">✕</button></span>';
+    }).join('');
   }
 
   /* ---------- rendering: demographics ---------- */
   function renderDemo() {
     var d = getD(state.districtId);
     var b = getB(state.businessId);
+    var si = sourceInfo(d);
     $('demoTitle').textContent = d.short;
 
     var ageLabels = { teen: '10대 이하', twenties: '20대', thirties: '30대', forties: '40대', fifties: '50대', sixties: '60대 이상' };
@@ -686,14 +934,14 @@
     var young = d.ages.twenties + d.ages.thirties;
 
     $('demoKpis').innerHTML =
-      '<div class="kpi"><div class="kpi-l">배후 인구 (반경 예시)</div><div class="kpi-v">' + nfmt(d.pop) + '<small>명</small></div><div class="kpi-s">' + esc(d.region) + '</div></div>' +
-      '<div class="kpi k2"><div class="kpi-l">총 가구 (예시)</div><div class="kpi-v">' + nfmt(d.households.total) + '<small>가구</small></div><div class="kpi-s">1인 ' + d.households.single + '% · 2인 ' + d.households.two + '%</div></div>' +
+      '<div class="kpi"><div class="kpi-l">배후 인구 (' + esc(si.kind === 'profile' || si.kind === 'preset' ? '예시' : '사용자 입력') + ')</div><div class="kpi-v">' + nfmt(d.pop) + '<small>명</small></div><div class="kpi-s">' + esc(d.region) + '</div></div>' +
+      '<div class="kpi k2"><div class="kpi-l">총 가구 (' + esc(si.kind === 'profile' || si.kind === 'preset' ? '예시' : '사용자 입력') + ')</div><div class="kpi-v">' + nfmt(d.households.total) + '<small>가구</small></div><div class="kpi-s">1인 ' + d.households.single + '% · 2인 ' + d.households.two + '%</div></div>' +
       '<div class="kpi k3"><div class="kpi-l">1인 가구 비율</div><div class="kpi-v">' + d.households.single + '<small>%</small></div><div class="kpi-s">3~4인 ' + d.households.family + '% · 5인+ ' + d.households.large + '%</div></div>' +
       '<div class="kpi k4"><div class="kpi-l">주력 연령대</div><div class="kpi-v">' + ageLabels[mainAge] + '</div><div class="kpi-s">' + mainAgeV + '% · 20~30대 ' + young + '%</div></div>';
 
     $('ageChart').innerHTML = ageBarsSVG(d.ages);
 
-    var h = d.households;
+    var h = Object.assign({}, d.households, { kind: d.kind });
     $('householdChart').innerHTML = donutSVG(h);
     $('householdLegend').innerHTML =
       '<span class="legend-dot"><i style="background:#F43F5E"></i>1인 가구 <b>' + h.single + '%</b></span>' +
@@ -746,13 +994,13 @@
   function renderSchool() {
     var d = getD(state.districtId);
     var s = d.schools;
+    var si = sourceInfo(d);
     var memo = state.schoolMemo[d.id] || '';
     var elemOk = s.elem >= 3;
     var acadOk = s.academies >= 80;
     var careOk = (s.libraries + s.kids) >= 12;
     $('schoolBody').innerHTML =
-      '<div class="row-between" style="margin-bottom:10px"><div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-school"/></svg>' + esc(d.short) + ' 학군·육아 인프라</div>' +
-      '<span class="badge badge-example"><svg aria-hidden="true"><use href="#ico-info"/></svg>예시·참고 모델</span></div>' +
+      '<div class="row-between" style="margin-bottom:10px"><div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-school"/></svg>' + esc(d.short) + ' 학군·육아 인프라</div>' + sourceBadge(d, si.short) + '</div>' +
       '<div class="school-grid">' +
         '<div>' +
           '<div class="kpi-grid">' +
@@ -819,15 +1067,39 @@
     var wv = PREFERENCES.map(function (p) { return maxW > 0 ? (state.weights[p.key] / maxW) * 100 : 0; });
     $('prefRadar').innerHTML = radarSVG(PREFERENCES.map(function (p) { return p.short; }), vals, { second: wv, showValues: true });
 
-    var ranked = DISTRICTS.map(function (dd) {
-      return { d: dd, score: prefScore(dd, state.weights) };
-    }).sort(function (a, b) { return b.score - a.score; });
-    $('rankList').innerHTML = ranked.map(function (r, i) {
-      return '<div class="rank-row' + (r.d.id === state.districtId ? ' on' : '') + '" data-id="' + r.d.id + '" role="button" tabindex="0">' +
-        '<span class="rank-num">' + (i + 1) + '</span><span class="rank-name">' + esc(r.d.short) + '</span>' +
+    var rf = state.rankFilter || { sido: 'all', top: 20 };
+    var all = allDistricts().map(function (dd) { var m = getD(dd.id); return { d: m, score: prefScore(m, state.weights) }; });
+    var pool = all;
+    if (rf.sido === 'preset') pool = all.filter(function (x) { return x.d.kind === 'preset'; });
+    else if (rf.sido === 'custom') pool = all.filter(function (x) { return x.d.kind === 'custom'; });
+    else if (rf.sido !== 'all') pool = all.filter(function (x) { return x.d.sidoCode === rf.sido; });
+    pool.sort(function (a, b) { return b.score - a.score; });
+    var topN = rf.top === 'all' ? pool.length : Math.min(pool.length, Math.max(1, Number(rf.top) || 20));
+    var shown = pool.slice(0, topN);
+    var scopeName = rf.sido === 'all' ? '전국 전체' : (rf.sido === 'preset' ? '특화 프리셋 12곳' : (rf.sido === 'custom' ? '직접 추가한 곳' : ((getSido(rf.sido) || {}).name || rf.sido)));
+    var meta = $('rankMeta');
+    if (meta) meta.textContent = scopeName + ' · 대상 ' + pool.length + '곳 중 상위 ' + shown.length + '곳 (전체 ' + all.length + '곳 기준)';
+    $('rankList').innerHTML = shown.length ? shown.map(function (r, i) {
+      var si = sourceInfo(r.d);
+      return '<div class="rank-row' + (r.d.id === state.districtId ? ' on' : '') + '" data-id="' + r.d.id + '" role="button" tabindex="0" title="' + esc(si.label) + '">' +
+        '<span class="rank-num">' + (i + 1) + '</span><span class="rank-name">' + esc(r.d.short) + (si.kind === 'profile' ? '' : ' <b class="rank-tag">' + (si.kind === 'override' || si.kind === 'custom' ? '실측' : '프리셋') + '</b>') + '</span>' +
         '<div class="rank-bar"><i style="width:' + Math.max(2, r.score) + '%"></i></div>' +
         '<span style="text-align:right;font-weight:900;color:#1D4ED8">' + r.score.toFixed(1) + '</span></div>';
-    }).join('');
+    }).join('') : '<div class="small muted" style="padding:10px">조건에 맞는 권역이 없습니다. 시·도를 바꾸거나 가중치를 조정해 보세요.</div>';
+    var foot = $('rankFoot');
+    if (foot) {
+      foot.innerHTML = pool.length > 20
+        ? '<button type="button" class="btn btn-xs btn-soft" id="btnRankMore"><svg aria-hidden="true"><use href="#ico-arrow"/></svg>' + (rf.top === 'all' ? '상위 20곳만 보기' : '전체 ' + pool.length + '곳 보기') + '</button>'
+        : '';
+      var bm = $('btnRankMore');
+      if (bm) bm.addEventListener('click', function () {
+        state.rankFilter.top = state.rankFilter.top === 'all' ? 20 : 'all';
+        saveState();
+        renderPrefOutputs();
+      });
+    }
+    var rs = $('rankSido');
+    if (rs) rs.value = rf.sido;
   }
 
   /* ---------- rendering: simulator ---------- */
@@ -892,21 +1164,15 @@
       var bd = indexBreakdown(d);
       var sim = Object.assign({}, state.sim, { deposit: d.rent.deposit, monthly: d.rent.monthly, maint: d.rent.maint });
       var c = calcSim(d, b, sim);
+      var si = sourceInfo(d);
       entries.push({
-        kind: 'district', id: d.id, name: d.name, short: d.short, typeLabel: DATA.TYPE_META[d.typeKey].label,
+        kind: d.kind === 'custom' ? 'custom' : 'district', id: d.id, name: d.name, short: d.short,
+        typeLabel: (d.kind === 'custom' ? '직접 입력' : (d.profileLabel || DATA.TYPE_META[d.typeKey].label)),
+        sourceLabel: si.kind === 'override' ? '사용자 입력 실측치(덮어씀)' : (si.kind === 'custom' ? '사용자 입력 실측치(직접 추가)' : (si.kind === 'preset' ? '특화 프리셋(예시·참고)' : '참고 프로파일(' + (d.profileLabel || '') + ')')),
+        sourceKind: si.kind,
         pop: d.pop, index: bd.score, school: d.schools.score, pref: Math.round(prefScore(d, state.weights)),
         deposit: d.rent.deposit, monthly: d.rent.monthly, dailyBep: c.dailyBep, net: c.monthlyNet, payback: c.payback,
         strengths: d.strengths.slice(0, 2).join(' · '), cautions: d.cautions.slice(0, 2).join(' · ')
-      });
-    });
-    state.customCandidates.forEach(function (cc) {
-      var sim = Object.assign({}, state.sim, { deposit: cc.deposit, monthly: cc.rent, maint: state.sim.maint });
-      var c = calcSim({ id: cc.id, ages: { teen: 0, twenties: 0, thirties: 0, forties: 0, fifties: 0, sixties: 0 }, households: { total: 0, single: 0, two: 0, family: 0, large: 0 }, demand: { shares: { resident: 1, worker: 0, floating: 0 } }, life: { transit: 50, parking: 50, medical: 50, mart: 50, park: 50, culture: 50, safety: 50, edu: 50, work: 50, view: 50 }, schools: { score: cc.school } }, b, sim);
-      entries.push({
-        kind: 'custom', id: cc.id, name: cc.name, short: cc.name, typeLabel: '직접 입력 후보',
-        pop: cc.pop, index: Math.round(cc.pref * 0.6 + cc.school * 0.4), school: cc.school, pref: cc.pref,
-        deposit: cc.deposit, monthly: cc.rent, dailyBep: c.dailyBep, net: c.monthlyNet, payback: c.payback,
-        strengths: cc.strengths || '직접 입력', cautions: cc.cautions || '직접 입력'
       });
     });
     return entries;
@@ -914,16 +1180,21 @@
 
   function renderCompare() {
     var entries = buildEntries();
-    var total = state.candidates.length + state.customCandidates.length;
+    var total = state.candidates.length;
     $('candCount').textContent = total;
 
     $('candChips').innerHTML = state.candidates.length ? state.candidates.map(function (id) {
       var d = getD(id);
-      return '<span class="cand-chip"><svg aria-hidden="true"><use href="#ico-pin"/></svg>' + esc(d.short) + '<button type="button" data-remove="' + id + '" aria-label="' + esc(d.short) + ' 후보에서 빼기">✕</button></span>';
-    }).join('') : '<span class="small muted">후보가 없습니다. 01에서 [후보지에 추가]를 누르거나 커스텀 후보를 추가하세요.</span>';
+      var isCustom = d.kind === 'custom';
+      return '<span class="cand-chip"><svg aria-hidden="true"><use href="#' + (isCustom ? 'ico-memo' : 'ico-pin') + '"/></svg>' + esc(d.short) +
+        (isCustom ? ' <b style="color:#7C3AED;font-size:.66rem">직접 입력</b>' : '') +
+        '<button type="button" data-remove="' + esc(id) + '" aria-label="' + esc(d.short) + ' 후보에서 빼기">✕</button></span>';
+    }).join('') : '<span class="small muted">후보가 없습니다. 01에서 [후보지에 추가]를 누르거나 직접 입력 후보를 추가하세요.</span>';
 
-    $('customChips').innerHTML = state.customCandidates.map(function (cc) {
-      return '<span class="cand-chip" style="border-color:#DCCEFF"><svg aria-hidden="true"><use href="#ico-memo"/></svg>' + esc(cc.name) + ' <b style="color:#7C3AED;font-size:.66rem">직접 입력</b><button type="button" data-remove-custom="' + esc(cc.id) + '" aria-label="' + esc(cc.name) + ' 삭제">✕</button></span>';
+    var customCands = state.candidates.filter(function (id) { var d = getD(id); return d.kind === 'custom'; });
+    $('customChips').innerHTML = customCands.map(function (id) {
+      var cc = getD(id);
+      return '<span class="cand-chip" style="border-color:#DCCEFF"><svg aria-hidden="true"><use href="#ico-memo"/></svg>' + esc(cc.short) + ' <b style="color:#7C3AED;font-size:.66rem">직접 입력</b><button type="button" data-remove-custom="' + esc(cc.id) + '" aria-label="' + esc(cc.short) + ' 후보에서 빼기">✕</button></span>';
     }).join('');
 
     $('compareChart').innerHTML = compareBarsSVG(entries);
@@ -933,9 +1204,10 @@
     } else {
       var rows = [
         { label: '후보', get: function (e) { return esc(e.name) + (e.kind === 'custom' ? ' <span class="badge badge-violet" style="font-size:.6rem">직접 입력</span>' : ''); }, noBest: true },
-        { label: '상권 유형', get: function (e) { return esc(e.typeLabel); }, noBest: true },
+        { label: '데이터 성격', get: function (e) { return '<span class="badge ' + (e.sourceKind === 'override' || e.sourceKind === 'custom' ? 'badge-teal' : 'badge-example') + '" style="font-size:.62rem;white-space:normal">' + esc(e.sourceLabel) + '</span>'; }, noBest: true },
+        { label: '상권 유형 / 프로파일', get: function (e) { return esc(e.typeLabel); }, noBest: true },
         { label: '배후 인구 (명)', get: function (e) { return nfmt(e.pop); }, num: true, dir: 'high', raw: function (e) { return e.pop; } },
-        { label: '종합 입지 지수', get: function (e) { return e.index + '점' + (e.kind === 'custom' ? ' (추정)' : ''); }, num: true, dir: 'high', raw: function (e) { return e.index; } },
+        { label: '종합 입지 지수', get: function (e) { return e.index + '점'; }, num: true, dir: 'high', raw: function (e) { return e.index; } },
         { label: '학군 점수', get: function (e) { return e.school + '점'; }, num: true, dir: 'high', raw: function (e) { return e.school; } },
         { label: '가중 생활 선호도', get: function (e) { return e.pref + '점'; }, num: true, dir: 'high', raw: function (e) { return e.pref; } },
         { label: '보증금 (만원)', get: function (e) { return nfmt(e.deposit); }, num: true, dir: 'low', raw: function (e) { return e.deposit; } },
@@ -986,6 +1258,19 @@
       ct.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       ct.rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
       '</tbody></table>';
+    var srcEl = $('dataSourceCard');
+    if (srcEl) {
+      srcEl.innerHTML =
+        '<div class="card-title"><svg aria-hidden="true"><use href="#ico-shield"/></svg>데이터 출처·성격 구분 (v2.0)</div>' +
+        '<div class="tbl-wrap"><table class="tbl" style="min-width:680px"><thead><tr><th>구분</th><th>범위</th><th>성격</th><th>화면 표시</th></tr></thead><tbody>' +
+        '<tr><td>특화 읍·면·동/권역 프리셋</td><td>12곳 (포항 흥해읍·장량동·두호동, 경주 보문·황남 등)</td><td>구조화 예시·참고 시뮬레이션 모델</td><td><span class="badge badge-example">예시·참고 모델</span></td></tr>' +
+        '<tr><td>전국 시·군·구 프로파일</td><td>2026-07-01 기준 16개 시·도 · 256개 시·군·구(일반구 39개 포함)</td><td>유형별(수도권 핵심·광역시 도심·신도시·지방 거점·관광·산업·농어촌·군) 구조화 참고 시뮬레이션 프로파일 — 실측 공공데이터 아님</td><td><span class="badge badge-example">참고 프로파일(시뮬레이션)</span></td></tr>' +
+        '<tr><td>사용자 직접 수정·덮어쓰기</td><td>어느 권역이든 [수치 직접 수정] 또는 CSV/JSON 업로드로 반영한 값</td><td>사용자 입력 실측치(출처 메모·수정일 저장)</td><td><span class="badge badge-teal">사용자 입력 실측치</span></td></tr>' +
+        '<tr><td>자유 읍·면·동·주소 직접 추가</td><td>무제한(최대 30곳 저장) — 07 비교·10 리포트에 반영</td><td>사용자 입력값 (프로파일 시작값 + 직접 조정)</td><td><span class="badge badge-teal">사용자 입력 실측치</span></td></tr>' +
+        '<tr><td>공공 CSV/JSON 로컬 분석(08)</td><td>소상공인365·KOSIS·SGIS·공공데이터포털 내려받기 파일</td><td>원본 데이터 — 브라우저 안에서만 처리(외부 전송 0건)</td><td><span class="badge badge-honest">외부 전송 0건</span></td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="card-sub" style="margin:10px 0 0">행정구역 기준(2026-07-01 시행): ' + DATA.ADMIN_NOTES.map(function (n) { return esc(n); }).join(' · ') + '.</div>';
+    }
   }
 
   /* ---------- checklist ---------- */
@@ -1007,32 +1292,34 @@
     var d = getD(state.districtId);
     var b = getB(state.businessId);
     var bd = indexBreakdown(d);
-    var meta = DATA.TYPE_META[d.typeKey];
+    var meta = DATA.TYPE_META[d.typeKey] || DATA.TYPE_META.bowl;
     var c = calcSim(d, b);
     var fit = fitOf(d, b);
     var ws = prefScore(d, state.weights);
     var tp = topPrefOf(d, state.weights);
     var done = CHECKLIST.filter(function (x) { return !!state.checklist[x.id]; }).length;
-    return { d: d, b: b, bd: bd, meta: meta, c: c, fit: fit, ws: ws, tp: tp, done: done };
+    return { d: d, b: b, bd: bd, meta: meta, c: c, fit: fit, ws: ws, tp: tp, done: done, si: sourceInfo(d) };
   }
   function renderReport() {
     var m = reportModel();
-    var d = m.d, b = m.b, c = m.c, bd = m.bd;
+    var d = m.d, b = m.b, c = m.c, bd = m.bd, si = m.si;
     var dateStr = state.reportDate || todayISO();
     var memo = state.reportMemo || '';
     var paybackTxt = c.payback === null ? '회수 불가(월 적자)' : (c.payback === 0 ? '보증금 없음' : nfmt(c.payback) + '개월');
     var bepTxt = isFinite(c.dailyBep) ? nfmt(c.dailyBep) + '명' : '—';
+    var srcBadgeClass = (si.kind === 'override' || si.kind === 'custom') ? 'badge-teal' : 'badge-example';
     var html =
       '<div class="rp-head">' +
-        '<div class="rp-brand"><svg aria-hidden="true"><use href="#ico-logo"/></svg><div><b>상권해독 리포트</b><small>상권해독 (TradeDecode) v1.0 · 입지·손익분기 해독 요약</small></div></div>' +
+        '<div class="rp-brand"><svg aria-hidden="true"><use href="#ico-logo"/></svg><div><b>상권해독 리포트</b><small>상권해독 (TradeDecode) v2.0 · 전국 17개 시·도 전 지역 · 입지·손익분기 해독 요약</small></div></div>' +
         '<div class="rp-date">확인일 ' + esc(dateStr) + ' · 출력 ' + esc(todayISO()) + '</div>' +
       '</div>' +
       '<div class="rp-title">' + esc(d.name) + ' — ' + esc(b.name) + ' 입지 해독 요약</div>' +
-      '<p class="rp-sub">' + esc(d.region) + ' · ' + esc(m.meta.label) + ' · 고객 응대용 요약 <span class="badge badge-example">예시·참고 모델 기반</span></p>' +
+      '<p class="rp-sub">' + esc(d.region) + ' · ' + esc(d.profileLabel || m.meta.label) + ' · 고객 응대용 요약 <span class="badge ' + srcBadgeClass + '">' + esc(si.label) + '</span></p>' +
+      '<div class="rp-src">데이터 성격: ' + esc(si.label) + ' — ' + esc(si.detail) + (d.ovMeta && d.ovMeta.updatedAt ? ' (수정일 ' + esc(d.ovMeta.updatedAt) + ')' : '') + '</div>' +
       '<div class="rp-meta">' +
         '<div><span>종합 입지 지수</span>' + bd.score + ' / 100점</div>' +
-        '<div><span>상권 유형</span>' + esc(m.meta.label) + '</div>' +
-        '<div><span>배후 인구(예시)</span>' + nfmt(d.pop) + '명 · ' + nfmt(d.households.total) + '가구</div>' +
+        '<div><span>상권 유형 / 프로파일</span>' + esc(d.profileLabel || m.meta.label) + '</div>' +
+        '<div><span>배후 인구(' + (si.kind === 'profile' || si.kind === 'preset' ? '예시' : '사용자 입력') + ')</span>' + nfmt(d.pop) + '명 · ' + nfmt(d.households.total) + '가구</div>' +
       '</div>' +
       '<div class="rp-two">' +
         '<div class="rp-sec"><h4>5축 입지 점수 (가중치 공개)</h4><div class="rp-kv">' +
@@ -1046,7 +1333,7 @@
       '</div>' +
       '<div class="rp-two">' +
         '<div class="rp-sec"><h4>학군·교육·육아</h4><p>초 ' + d.schools.elem + '개교 · 중 ' + d.schools.mid + ' · 고 ' + d.schools.high + ' · 학원 ' + nfmt(d.schools.academies) + '곳 · 도서관 ' + d.schools.libraries + '관 · 키즈/돌봄 ' + d.schools.kids + '곳</p><p>학령인구 선호도 <b>' + d.schools.score + '점</b> · ' + esc(d.schools.assignment) + '</p></div>' +
-        '<div class="rp-sec"><h4>임대 조건(예시) · 가중 선호도</h4><p>보증금 <b>' + nfmt(d.rent.deposit) + '만원</b> · 월세 <b>' + nfmt(d.rent.monthly) + '만원</b> · 관리비 <b>' + nfmt(d.rent.maint) + '만원</b></p><p>가중 생활 선호도 <b>' + m.ws.toFixed(1) + '점</b> · 선호 1순위 <b>' + esc(m.tp.label) + '</b> · 1인 가구 ' + d.households.single + '%</p></div>' +
+        '<div class="rp-sec"><h4>임대 조건 · 가중 선호도</h4><p>보증금 <b>' + nfmt(d.rent.deposit) + '만원</b> · 월세 <b>' + nfmt(d.rent.monthly) + '만원</b> · 관리비 <b>' + nfmt(d.rent.maint) + '만원</b></p><p>가중 생활 선호도 <b>' + m.ws.toFixed(1) + '점</b> · 선호 1순위 <b>' + esc(m.tp.label) + '</b> · 1인 가구 ' + d.households.single + '%</p></div>' +
       '</div>' +
       '<div class="rp-sec"><h4>강점 신호</h4><ul>' + d.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="rp-sec"><h4>주의 신호</h4><ul>' + d.cautions.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' +
@@ -1054,13 +1341,11 @@
         CHECKLIST.map(function (x) { var ok = !!state.checklist[x.id]; return '<span class="' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓' : '○') + ' ' + esc(x.label) + '</span>'; }).join('') +
       '</div></div>' +
       '<div class="rp-sec"><h4>중개인 메모' + (state.schoolMemo[d.id] ? ' · 학군 메모' : '') + '</h4><div class="rp-memo">' + (memo ? esc(memo) : '메모 없음') + (state.schoolMemo[d.id] ? '\n[학군 메모] ' + esc(state.schoolMemo[d.id]) : '') + '</div></div>' +
-      '<div class="rp-note"><b>데이터 출처·한계 고지.</b> 이 리포트의 내장 수치는 공개 통계의 구조를 참고해 자체 구성한 "구조화 예시·참고 시뮬레이션 모델"이며 실제 공식 통계가 아닙니다. GitHub Pages 정적 웹앱이라 공공 API를 실시간 호출하지 않습니다. 계약·출점 전 소상공인365(bigdata.sbiz.or.kr), 서울시 우리마을가게 상권분석(golmok.seoul.go.kr), KOSIS(kosis.kr), 통계지리정보서비스 SGIS(sgis.kostat.go.kr), 학교알리미(schoolinfo.go.kr), 공공데이터포털(data.go.kr)에서 최종 실측하세요. 손익 계산은 단순 시뮬레이션이며 세금·시설투자·권리금은 제외됩니다.</div>';
+      '<div class="rp-note"><b>데이터 출처·한계 고지.</b> 이 리포트의 내장 수치는 특화 프리셋 12곳의 "구조화 예시·참고 시뮬레이션 모델"과 전국 256개 시·군·구의 "유형별 참고 시뮬레이션 프로파일"이며 실제 공식 통계가 아닙니다. [수치 직접 수정] 또는 CSV/JSON 덮어쓰기로 입력한 값만 사용자 입력 실측치로 표시됩니다. GitHub Pages 정적 웹앱이라 공공 API를 실시간 호출하지 않습니다. 행정구역은 2026-07-01 기준(16개 시·도·256개 시·군·구, 전남광주통합특별시·인천 2군 9구·화성시 4개 일반구 반영)입니다. 계약·출점 전 소상공인365(bigdata.sbiz.or.kr), 서울시 우리마을가게 상권분석(golmok.seoul.go.kr), KOSIS(kosis.kr), 통계지리정보서비스 SGIS(sgis.kostat.go.kr), 학교알리미(schoolinfo.go.kr), 공공데이터포털(data.go.kr)에서 최종 실측하세요. 손익 계산은 단순 시뮬레이션이며 세금·시설투자·권리금은 제외됩니다.</div>';
     $('reportSheet').innerHTML = html;
   }
 
   /* ---------- CSV / JSON analyzer ---------- */
-  var lastDataset = null;
-
   function parseCSVText(text) {
     text = String(text || '').replace(/^\uFEFF/, '');
     var rows = [], row = [], cur = '', inQ = false;
@@ -1155,12 +1440,16 @@
     var el = $('csvResult');
     var numCol = D.numericCols.indexOf(pickNum) >= 0 ? pickNum : D.numericCols[0];
     var catCol = D.catCols.indexOf(pickCat) >= 0 ? pickCat : D.catCols[0];
+    var canOverride = overridePlanForHeaders(D.headers).fields.length > 0;
     var html = '<div class="row" style="margin-bottom:8px">' +
       '<span class="badge badge-teal"><svg aria-hidden="true"><use href="#ico-csv"/></svg>' + esc(D.name) + ' · ' + nfmt(D.ds.rows.length) + '행 × ' + D.headers.length + '열</span>' +
       '<span class="badge badge-blue">숫자 컬럼 ' + D.numericCols.length + '개</span>' +
       '<span class="badge badge-violet">범주 컬럼 ' + D.catCols.length + '개</span>' +
       '<span class="badge badge-honest"><svg aria-hidden="true"><use href="#ico-shield"/></svg>외부 전송 0건 · 브라우저 내 처리</span>' +
       '</div>';
+    if (canOverride) {
+      html += '<div class="notice info" style="margin-bottom:8px"><svg aria-hidden="true"><use href="#ico-upload"/></svg><div><b>실측치 덮어쓰기 가능:</b> 이 파일에서 권역 연결 열과 실측 항목 ' + overridePlanForHeaders(D.headers).fields.length + '개를 인식했습니다. <button type="button" class="btn btn-xs btn-primary" id="btnApplyCsvOverride" style="margin-left:6px"><svg aria-hidden="true"><use href="#ico-check"/></svg>이 파일을 실측치로 덮어쓰기</button></div></div>';
+    }
     if (D.numericCols.length) {
       html += '<div class="row" style="margin-bottom:8px"><label for="csvNumSel" class="small" style="font-weight:800">분포 차트 숫자 컬럼</label>' +
         '<select class="sel" id="csvNumSel" style="width:auto;min-width:180px">' + D.numericCols.map(function (c) { return '<option value="' + esc(c) + '"' + (c === numCol ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div>';
@@ -1210,6 +1499,17 @@
 
     var selN = $('csvNumSel'); if (selN) selN.addEventListener('change', function () { renderCsvResult(selN.value, catCol); });
     var selC = $('csvCatSel'); if (selC) selC.addEventListener('change', function () { renderCsvResult(numCol, selC.value); });
+    var ap = $('btnApplyCsvOverride');
+    if (ap) ap.addEventListener('click', function () {
+      if (!lastDataset) return;
+      var res = applyOverrideDataset(lastDataset.ds, lastDataset.name);
+      lastOverrideResult = res;
+      renderOverrideResult(res);
+      renderAll();
+      saveState();
+      toast(res.applied + '개 권역 실측치를 덮어썼습니다.');
+      var card = $('overrideCard'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
   function handleCsvText(name, size, text) {
     try {
@@ -1234,6 +1534,206 @@
     reader.readAsText(file, 'utf-8');
   }
 
+  /* ---------- 실측치 덮어쓰기 (CSV/JSON 매핑) ---------- */
+  function cleanHeader(h) { return String(h || '').replace(/\(.*?\)/g, '').replace(/\s+/g, '').toLowerCase(); }
+  var OVERRIDE_RULES = [
+    { kind: 'id', re: /^(권역id|id|코드|권역코드)$/ },
+    { kind: 'name', re: /^(권역명|권역|지역|지역명|시군구|시·군·구|행정구역|행정구역명|이름|name)$/ },
+    { kind: 'source', re: /^(출처|source|비고|메모)$/ },
+    { path: 'pop', re: /^(배후인구|총인구|인구수|인구|pop)$/ },
+    { path: 'households.total', re: /^(총가구|가구수|가구|households)$/ },
+    { path: 'households.single', re: /^(1인가구.*)$/ },
+    { path: 'households.two', re: /^(2인가구.*)$/ },
+    { path: 'households.family', re: /^(3[~\-]4인가구.*)$/ },
+    { path: 'households.large', re: /^(5인이상.*)$/ },
+    { path: 'ages.teen', re: /^(10대.*)$/ },
+    { path: 'ages.twenties', re: /^(20대.*)$/ },
+    { path: 'ages.thirties', re: /^(30대.*)$/ },
+    { path: 'ages.forties', re: /^(40대.*)$/ },
+    { path: 'ages.fifties', re: /^(50대.*)$/ },
+    { path: 'ages.sixties', re: /^(60대.*)$/ },
+    { path: 'axes.demand', re: /^배후수요.*$/ },
+    { path: 'axes.competition', re: /^경쟁여유.*$/ },
+    { path: 'axes.stability', re: /^안정성.*$/ },
+    { path: 'schools.score', re: /^(학군점수|학군|학령인구.*)$/ },
+    { path: 'schools.elem', re: /^(초등학교수|초등학교|초등수)$/ },
+    { path: 'schools.mid', re: /^(중학교수|중학교|중등수)$/ },
+    { path: 'schools.high', re: /^(고등학교수|고등학교|고등수)$/ },
+    { path: 'life.edu', re: /^(학원점수|학원가중)$/ },
+    { path: 'schools.academies', re: /^(학원수|학원)$/ },
+    { path: 'schools.libraries', re: /^(도서관수|도서관)$/ },
+    { path: 'schools.kids', re: /^(키즈돌봄수|키즈돌봄|돌봄수)$/ },
+    { path: 'life.transit', re: /^(교통점수|교통)$/ },
+    { path: 'life.parking', re: /^(주차점수|주차)$/ },
+    { path: 'life.medical', re: /^(의료점수|의료)$/ },
+    { path: 'life.mart', re: /^(마트점수|마트)$/ },
+    { path: 'life.park', re: /^(공원점수|공원)$/ },
+    { path: 'life.culture', re: /^(문화점수|문화)$/ },
+    { path: 'life.safety', re: /^(치안점수|치안)$/ },
+    { path: 'life.work', re: /^(직장점수|직장)$/ },
+    { path: 'life.view', re: /^(경관점수|경관)$/ },
+    { path: 'rent.deposit', re: /^보증금.*$/ },
+    { path: 'rent.monthly', re: /^월세.*$/ },
+    { path: 'rent.maint', re: /^관리비.*$/ }
+  ];
+  var OVERRIDE_LIMITS = {
+    pop: [0, 1e8], 'households.total': [0, 1e8], 'schools.elem': [0, 2000], 'schools.mid': [0, 2000], 'schools.high': [0, 2000],
+    'schools.academies': [0, 5000], 'schools.libraries': [0, 5000], 'schools.kids': [0, 5000], 'schools.score': [0, 100],
+    'rent.deposit': [0, 1e7], 'rent.monthly': [0, 1e7], 'rent.maint': [0, 1e7]
+  };
+  function overridePlanForHeaders(headers) {
+    var plan = { idCol: null, nameCol: null, sourceCol: null, fields: [], byHeader: {} };
+    (headers || []).forEach(function (h) {
+      var c = cleanHeader(h);
+      for (var i = 0; i < OVERRIDE_RULES.length; i++) {
+        var r = OVERRIDE_RULES[i];
+        if (r.re.test(c)) {
+          if (r.kind === 'id') { if (!plan.idCol) plan.idCol = h; }
+          else if (r.kind === 'name') { if (!plan.nameCol) plan.nameCol = h; }
+          else if (r.kind === 'source') { if (!plan.sourceCol) plan.sourceCol = h; }
+          else { plan.fields.push({ header: h, path: r.path }); plan.byHeader[h] = r.path; }
+          break;
+        }
+      }
+    });
+    return plan;
+  }
+  function districtKeyList(d) {
+    var nm = String(d.name || '').replace(/\s*\(.*?\)\s*$/, '');
+    return [d.id, d.short, d.name, nm, d.region, d.sggName, (d.sidoName || '') + ' ' + (d.sggName || ''), (d.sidoShort || '') + ' ' + (d.sggName || '')]
+      .filter(Boolean).map(normStr);
+  }
+  function findDistrictByLabel(label) {
+    var l = normStr(label);
+    if (!l) return null;
+    var list = allDistricts();
+    var i, j, keys;
+    for (i = 0; i < list.length; i++) {
+      keys = districtKeyList(list[i]);
+      for (j = 0; j < keys.length; j++) if (keys[j] === l) return list[i];
+    }
+    var cands = [];
+    for (i = 0; i < list.length; i++) {
+      keys = districtKeyList(list[i]);
+      for (j = 0; j < keys.length; j++) {
+        if (keys[j] && (keys[j].indexOf(l) >= 0 || l.indexOf(keys[j]) >= 0) && Math.min(keys[j].length, l.length) >= 2) { cands.push(list[i]); break; }
+      }
+    }
+    if (cands.length === 1) return cands[0];
+    if (cands.length > 1) {
+      var exactSgg = cands.filter(function (d) { return normStr(d.sggName || '') === l; });
+      if (exactSgg.length === 1) return exactSgg[0];
+    }
+    return null;
+  }
+  function readPathFromMap(map, path) { return map[path]; }
+  function applyOverrideDataset(ds, sourceName) {
+    var plan = overridePlanForHeaders(ds.headers);
+    var rows = ds.rows || [];
+    var res = { applied: 0, updated: 0, fields: plan.fields.length, fieldCount: 0, matchedNames: [], unmatched: [], noValue: [], source: sourceName || '' };
+    if (!plan.fields.length) { res.error = '실측치로 인식할 열이 없습니다. [실측치 템플릿]의 열 이름(배후인구·학군점수·보증금만원 등)을 확인하세요.'; return res; }
+    if (!plan.idCol && !plan.nameCol) {
+      var first = ds.headers[0];
+      if (first) plan.nameCol = first;
+    }
+    rows.forEach(function (row) {
+      var label = '';
+      if (plan.idCol && row[plan.idCol]) label = String(row[plan.idCol]).trim();
+      if (!label && plan.nameCol && row[plan.nameCol]) label = String(row[plan.nameCol]).trim();
+      if (!label) { res.unmatched.push('(이름 없음)'); return; }
+      var d = findDistrictByLabel(label);
+      if (!d) { res.unmatched.push(label); return; }
+      var src = (plan.sourceCol && row[plan.sourceCol]) ? String(row[plan.sourceCol]).trim() : (sourceName || '');
+      var partial = {};
+      var count = 0;
+      plan.fields.forEach(function (fl) {
+        var raw = row[fl.header];
+        var n = toNumber(raw);
+        if (!isFinite(n)) return;
+        var lim = OVERRIDE_LIMITS[fl.path] || [0, 100];
+        n = Math.max(lim[0], Math.min(lim[1], n));
+        var seg = fl.path.split('.');
+        if (seg.length === 1) partial[seg[0]] = n;
+        else { partial[seg[0]] = partial[seg[0]] || {}; partial[seg[0]][seg[1]] = n; }
+        count++;
+      });
+      if (!count) { res.noValue.push(d.short); return; }
+      res.fieldCount += count;
+      res.matchedNames.push(d.short);
+      if (d.kind === 'custom') {
+        // 직접 추가 권역은 객체 자체를 수정
+        var cp = null, i;
+        for (i = 0; i < state.customPlaces.length; i++) if (state.customPlaces[i].id === d.id) cp = state.customPlaces[i];
+        if (cp) {
+          applyPartialToObject(cp, partial, { source: src, updatedAt: todayISO() });
+          res.applied++;
+        }
+      } else {
+        var prev = state.overrides[d.id] || {};
+        var merged = mergePartial(prev, partial);
+        merged._meta = { source: src.slice(0, 100), updatedAt: todayISO() };
+        state.overrides[d.id] = sanitizeOverride(merged);
+        res.applied++;
+      }
+      res.updated++;
+    });
+    res.unmatched = res.unmatched.slice(0, 12);
+    res.noValue = res.noValue.slice(0, 12);
+    return res;
+  }
+  function mergePartial(prev, partial) {
+    var out = JSON.parse(JSON.stringify(prev || {}));
+    Object.keys(partial).forEach(function (k) {
+      if (partial[k] && typeof partial[k] === 'object') out[k] = Object.assign({}, out[k] || {}, partial[k]);
+      else out[k] = partial[k];
+    });
+    return out;
+  }
+  function applyPartialToObject(obj, partial, meta) {
+    Object.keys(partial).forEach(function (k) {
+      if (partial[k] && typeof partial[k] === 'object') obj[k] = Object.assign({}, obj[k] || {}, partial[k]);
+      else obj[k] = partial[k];
+    });
+    if (!obj.ovMeta) obj.ovMeta = {};
+    obj.ovMeta.source = meta.source || obj.ovMeta.source || '';
+    obj.ovMeta.updatedAt = meta.updatedAt || todayISO();
+    obj.sourceNote = obj.ovMeta.source;
+  }
+  function handleOverrideText(name, text) {
+    try {
+      var trimmed = String(text || '').trim();
+      var ds;
+      if (/\.json$/i.test(name) || /^[\{\[]/.test(trimmed)) ds = parseJSONText(trimmed);
+      else ds = parseCSVText(text);
+      var res = applyOverrideDataset(ds, name);
+      lastOverrideResult = res;
+      renderOverrideResult(res);
+      renderAll();
+      saveState();
+      if (res.error) toast(res.error.slice(0, 60));
+      else toast(res.applied + '개 권역 실측치를 덮어썼습니다. (브라우저 내 처리)');
+    } catch (err) {
+      lastOverrideResult = { applied: 0, updated: 0, fields: 0, fieldCount: 0, matchedNames: [], unmatched: [], noValue: [], error: (err.message || String(err)), source: name };
+      renderOverrideResult(lastOverrideResult);
+      toast('실측치 파일을 읽지 못했습니다 — 형식을 확인해 주세요.');
+    }
+  }
+  function renderOverrideResult(res) {
+    var el = $('overrideResult');
+    if (!el) return;
+    if (!res) { el.innerHTML = ''; return; }
+    if (res.error) {
+      el.innerHTML = '<div class="notice"><svg aria-hidden="true"><use href="#ico-warn"/></svg><div><b>덮어쓰지 못했습니다.</b> ' + esc(res.error) + '</div></div>';
+      return;
+    }
+    var html = '<div class="notice ' + (res.applied ? 'info' : '') + '"><svg aria-hidden="true"><use href="#ico-' + (res.applied ? 'check' : 'warn') + '"/></svg><div><b>덮어쓰기 결과:</b> ' + res.applied + '개 권역에 ' + res.fieldCount + '개 항목을 반영했습니다. (파일 ' + esc(res.source || '') + ')' +
+      (res.matchedNames.length ? ' <span class="small">— ' + esc(res.matchedNames.slice(0, 8).join(', ')) + (res.matchedNames.length > 8 ? ' 외 ' + (res.matchedNames.length - 8) + '곳' : '') + '</span>' : '') +
+      (res.unmatched.length ? '<br><b>연결하지 못한 이름:</b> ' + esc(res.unmatched.join(', ')) + ' — 권역ID(예: gyeongbuk-pohang-buk) 또는 시·군·구 이름을 확인하세요.' : '') +
+      (res.noValue.length ? '<br><b>값이 비어 건너뛴 권역:</b> ' + esc(res.noValue.join(', ')) : '') +
+      '</div></div>';
+    el.innerHTML = html;
+  }
+
   /* ---------- backup / download ---------- */
   function download(filename, content, mime) {
     var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
@@ -1254,15 +1754,16 @@
   }
   function buildTXT() {
     var m = reportModel();
-    var d = m.d, b = m.b, c = m.c, bd = m.bd;
+    var d = m.d, b = m.b, c = m.c, bd = m.bd, si = m.si;
     var lines = [];
-    lines.push('상권해독 (TradeDecode) v1.0 — 입지 해독 리포트');
+    lines.push('상권해독 (TradeDecode) v2.0 — 입지 해독 리포트 (전국 17개 시·도 전 지역)');
     lines.push('확인일: ' + (state.reportDate || todayISO()) + ' / 출력: ' + todayISO());
     lines.push('대상 권역: ' + d.name + ' (' + d.region + ')');
-    lines.push('상권 유형: ' + m.meta.label);
+    lines.push('행정구역: ' + (d.sidoName || '') + ' / ' + (d.sggName || d.short));
+    lines.push('상권 유형/프로파일: ' + (d.profileLabel || m.meta.label) + ' / 데이터 성격: ' + si.label + ' — ' + si.detail);
     lines.push('종합 입지 지수: ' + bd.score + ' / 100');
     bd.parts.forEach(function (p) { lines.push('  - ' + p.label + ': ' + p.val + ' × ' + Math.round(p.w * 100) + '% = ' + f(p.contrib)); });
-    lines.push('배후 인구(예시): ' + nfmt(d.pop) + '명 / 총 가구: ' + nfmt(d.households.total) + '가구 (1인 ' + d.households.single + '%)');
+    lines.push('배후 인구(' + (si.kind === 'profile' || si.kind === 'preset' ? '예시' : '사용자 입력') + '): ' + nfmt(d.pop) + '명 / 총 가구: ' + nfmt(d.households.total) + '가구 (1인 ' + d.households.single + '%)');
     lines.push('강점: ' + d.strengths.join(' / '));
     lines.push('주의: ' + d.cautions.join(' / '));
     lines.push('');
@@ -1288,17 +1789,22 @@
   function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
   function buildCSVOut() {
     var m = reportModel();
-    var d = m.d, b = m.b, c = m.c, bd = m.bd;
+    var d = m.d, b = m.b, c = m.c, bd = m.bd, si = m.si;
     var rows = [['구분', '항목', '값']];
-    rows.push(['기본', '브랜드', '상권해독 (TradeDecode) v1.0']);
+    rows.push(['기본', '브랜드', '상권해독 (TradeDecode) v2.0']);
     rows.push(['기본', '확인일', state.reportDate || todayISO()]);
+    rows.push(['기본', '권역ID', d.id]);
     rows.push(['기본', '권역', d.name]);
     rows.push(['기본', '지역', d.region]);
-    rows.push(['기본', '상권유형', m.meta.label]);
+    rows.push(['기본', '시도', d.sidoName || '']);
+    rows.push(['기본', '시군구', d.sggName || d.short]);
+    rows.push(['기본', '상권유형·프로파일', d.profileLabel || m.meta.label]);
+    rows.push(['데이터출처', '데이터성격', si.label]);
+    rows.push(['데이터출처', '상세', si.detail]);
     rows.push(['지수', '종합입지지수', bd.score]);
     bd.parts.forEach(function (p) { rows.push(['지수', p.label + '(' + Math.round(p.w * 100) + '%)', p.val]); });
-    rows.push(['인구', '배후인구(예시)', d.pop]);
-    rows.push(['인구', '총가구(예시)', d.households.total]);
+    rows.push(['인구', '배후인구(' + (si.kind === 'profile' || si.kind === 'preset' ? '예시' : '사용자입력') + ')', d.pop]);
+    rows.push(['인구', '총가구', d.households.total]);
     rows.push(['인구', '1인가구비율(%)', d.households.single]);
     rows.push(['학군', '초등학교', d.schools.elem]);
     rows.push(['학군', '중학교', d.schools.mid]);
@@ -1333,7 +1839,8 @@
       '.sheet{max-width:820px;margin:24px auto;background:#fff;padding:28px;border-radius:18px;border:1px solid #DCE7F8}' +
       '.rp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:2.5px solid #2563EB;flex-wrap:wrap}' +
       '.rp-brand{display:flex;align-items:center;gap:9px}.rp-brand b{font-size:1.15rem;font-weight:900;display:block}.rp-brand small{font-size:.68rem;color:#647196;font-weight:800}' +
-      '.rp-date{font-size:.74rem;font-weight:800;color:#334066}.rp-title{font-size:1.18rem;font-weight:900;margin:14px 0 4px}.rp-sub{font-size:.74rem;color:#647196;font-weight:700;margin:0 0 12px}' +
+      '.rp-date{font-size:.74rem;font-weight:800;color:#334066}.rp-title{font-size:1.18rem;font-weight:900;margin:14px 0 4px}.rp-sub{font-size:.74rem;color:#647196;font-weight:700;margin:0 0 8px}' +
+      '.rp-src{font-size:.7rem;font-weight:800;color:#0B5E55;background:#E0FAF3;border:1px solid #B6E9DD;border-radius:9px;padding:6px 10px;margin-bottom:10px}' +
       '.rp-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.rp-meta div{background:#F6FAFF;border:1px solid #EAF1FC;border-radius:11px;padding:7px 10px;font-size:.72rem;font-weight:800}.rp-meta span{display:block;font-size:.64rem;color:#647196;font-weight:700}' +
       '.rp-two{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.rp-sec{margin-top:12px}.rp-sec h4{font-size:.84rem;font-weight:900;margin:0 0 6px;padding-bottom:4px;border-bottom:1px dashed #CFDDF5}' +
       '.rp-sec p,.rp-sec li{font-size:.76rem;line-height:1.62;color:#334066;margin:0 0 3px}.rp-kv{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:.74rem}' +
@@ -1341,6 +1848,7 @@
       '.rp-note{margin-top:12px;padding:9px 11px;border-radius:10px;background:#FFF7E4;border:1px solid #FBD9B5;font-size:.68rem;color:#7A4A10;line-height:1.6}' +
       '.rp-memo{margin-top:6px;padding:9px 11px;border-radius:10px;background:#F6FAFF;border:1px solid #EAF1FC;font-size:.75rem;white-space:pre-wrap;min-height:38px;line-height:1.6}' +
       '.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.62rem;font-weight:900;background:#FFF3D6;color:#B45309;border:1px solid #F9D98E}' +
+      '.badge-teal{background:#DDF7F1;color:#0D9488;border-color:#B6E9DD}' +
       '@media print{body{background:#fff}.sheet{border:0;margin:0;padding:0;max-width:none}}';
     var html = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(title) + '</title><style>' + css + '</style></head><body><div class="sheet">' +
       $('reportSheet').innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, '') + '</div></body></html>';
@@ -1394,8 +1902,8 @@
   function shareApp() {
     var url = location.href.split('#')[0];
     var data = {
-      title: '상권해독 (TradeDecode)',
-      text: '상권 입지·손익분기·학군·생활선호도 해독 무료 도우미 — 상권해독 (TradeDecode)',
+      title: '상권해독 (TradeDecode) v2.0',
+      text: '전국 17개 시·도 전 지역 시·군·구 256곳 상권 입지·손익분기·학군·생활선호도 해독 무료 도우미 — 상권해독 (TradeDecode)',
       url: url
     };
     if (navigator.share) {
@@ -1406,12 +1914,12 @@
   }
   function shareReport() {
     var m = reportModel();
-    var d = m.d, b = m.b, c = m.c, bd = m.bd;
+    var d = m.d, b = m.b, c = m.c, bd = m.bd, si = m.si;
     var url = location.href.split('#')[0];
-    var text = '[상권해독 리포트] ' + d.name + ' — 종합 입지 지수 ' + bd.score + '점 (' + m.meta.label + '), ' +
+    var text = '[상권해독 리포트] ' + d.name + ' (' + d.region + ') — 종합 입지 지수 ' + bd.score + '점 (' + (d.profileLabel || m.meta.label) + ', ' + si.short + '), ' +
       b.name + ' 일 최소 필요 손님 ' + (isFinite(c.dailyBep) ? nfmt(c.dailyBep) + '명' : '—') +
       ' · 월 예상 순수익 ' + signed(c.monthlyNet) + '만원 · 보증금 회수 ' + (c.payback === null ? '회수 불가' : (c.payback === 0 ? '보증금 없음' : nfmt(c.payback) + '개월')) +
-      ' · 임장 체크 ' + m.done + '/' + CHECKLIST.length + ' (예시·참고 모델, 계약 전 공공 포털 실측 필요)';
+      ' · 임장 체크 ' + m.done + '/' + CHECKLIST.length + ' (내장 수치는 참고 프로파일, 계약 전 공공 포털 실측 필요)';
     var data = { title: '상권해독 리포트 — ' + d.short, text: text, url: url };
     if (navigator.share) {
       navigator.share(data).then(function () { toast('리포트 공유 창을 열었습니다.'); }, function () {
@@ -1421,15 +1929,42 @@
   }
 
   /* ---------- state mutations ---------- */
+  function populateSggSelect(sidoCode, selectedId) {
+    var g = $('sggSelect');
+    if (!g) return;
+    var list;
+    if (sidoCode === 'preset') list = DISTRICTS.filter(function (d) { return d.kind === 'preset'; });
+    else if (sidoCode === 'custom') list = state.customPlaces;
+    else list = DISTRICTS.filter(function (d) { return d.kind === 'sgg' && d.sidoCode === sidoCode; });
+    g.innerHTML = list.length ? list.map(function (d) {
+      return '<option value="' + esc(d.id) + '">' + esc(d.short) + (d.kind === 'sgg' ? ' · ' + esc(d.profileLabel || '') : '') + '</option>';
+    }).join('') : '<option value="">(없음)</option>';
+    if (selectedId && list.some(function (d) { return d.id === selectedId; })) g.value = selectedId;
+    else if (list.length) g.value = list[0].id;
+  }
+  function syncPicker() {
+    var d = getD(state.districtId);
+    var s = $('sidoSelect');
+    if (s) {
+      var code = d.kind === 'preset' ? 'preset' : (d.kind === 'custom' ? 'custom' : d.sidoCode);
+      s.value = code;
+      populateSggSelect(code, d.id);
+    }
+    var f = $('districtSelect');
+    if (f) f.value = d.id;
+    var info = $('selectedMeta');
+    if (info) info.textContent = '현재 선택: ' + d.short + ' (' + d.region + ') · ' + (d.profileLabel || '특화 프리셋') + ' · ' + sourceInfo(d).short;
+  }
   function setDistrict(id) {
-    if (!DISTRICTS.some(function (d) { return d.id === id; })) return;
-    state.districtId = id;
-    var d = getD(id), b = getB(state.businessId);
+    var bd0 = baseD(id);
+    if (!bd0) return;
+    state.districtId = bd0.id;
+    var d = getD(bd0.id), b = getB(state.businessId);
     state.sim.deposit = d.rent.deposit;
     state.sim.monthly = d.rent.monthly;
     state.sim.maint = d.rent.maint;
     state.sim.dailyCustomers = Math.max(1, Math.round(b.baseCustomers * fitOf(d, b) / 100));
-    $('districtSelect').value = id;
+    syncPicker();
     syncSimInputs();
     renderAll();
     saveState();
@@ -1462,25 +1997,219 @@
     toast('가중치 프리셋: ' + c.name);
   }
   function toggleCandidate(id) {
-    if (!DISTRICTS.some(function (d) { return d.id === id; })) return;
+    if (!baseD(id)) return;
     var idx = state.candidates.indexOf(id);
     if (idx >= 0) {
       state.candidates.splice(idx, 1);
       toast('후보지에서 뺐습니다.');
     } else {
-      if (state.candidates.length + state.customCandidates.length >= 3) { toast('후보지는 최대 3곳까지 비교할 수 있습니다.'); return; }
+      if (state.candidates.length >= 3) { toast('후보지는 최대 3곳까지 비교할 수 있습니다.'); return; }
       state.candidates.push(id);
-      toast('후보지에 추가했습니다. (' + (state.candidates.length + state.customCandidates.length) + '/3)');
+      toast('후보지에 추가했습니다. (' + state.candidates.length + '/3)');
     }
-    renderDistrictGrid();
+    renderDistrictGridLegacy();
+    renderMyPlaces();
     renderDashboard();
     renderCompare();
     saveState();
   }
+  function renderDistrictGridLegacy() {
+    // grid cards' '후보' 표시 갱신 (프리셋 + 탐색 목록)
+    renderPresetGrid();
+    renderBrowse();
+  }
+
+  function addCustomPlace(inp, opts) {
+    opts = opts || {};
+    var cp = buildCustomPlace(inp);
+    var evicted = null;
+    if (state.candidates.length >= 3) evicted = state.candidates.shift();
+    state.customPlaces.push(cp);
+    state.candidates.push(cp.id);
+    state.districtId = cp.id;
+    var d = cp, b = getB(state.businessId);
+    state.sim.deposit = d.rent.deposit;
+    state.sim.monthly = d.rent.monthly;
+    state.sim.maint = d.rent.maint;
+    state.sim.dailyCustomers = Math.max(1, Math.round(b.baseCustomers * fitOf(d, b) / 100));
+    cp._evicted = evicted;
+    syncPicker(); syncSimInputs(); renderAll(); saveState();
+    return cp;
+  }
+  function removeCustomPlace(id) {
+    state.customPlaces = state.customPlaces.filter(function (c) { return c.id !== id; });
+    state.candidates = state.candidates.filter(function (c) { return c !== id; });
+    delete state.overrides[id];
+    if (state.districtId === id) state.districtId = 'heunghae';
+    syncPicker(); syncSimInputs(); renderAll(); saveState();
+  }
+
+  /* ---------- 수치 직접 수정(실측치 덮어쓰기) 모달 ---------- */
+  var EDIT_GROUPS = [
+    { title: '기본', items: [{ path: 'pop', label: '배후 인구(명)', step: 100, lim: [0, 1e8] }, { path: 'households.total', label: '총 가구(가구)', step: 10, lim: [0, 1e8] }] },
+    { title: '연령 비율(%) — 합계 100', items: [
+      { path: 'ages.teen', label: '10대 이하' }, { path: 'ages.twenties', label: '20대' }, { path: 'ages.thirties', label: '30대' },
+      { path: 'ages.forties', label: '40대' }, { path: 'ages.fifties', label: '50대' }, { path: 'ages.sixties', label: '60대 이상' }] },
+    { title: '가구 유형 비율(%) — 합계 100', items: [
+      { path: 'households.single', label: '1인 가구' }, { path: 'households.two', label: '2인 가구' }, { path: 'households.family', label: '3~4인 가구' }, { path: 'households.large', label: '5인 이상' }] },
+    { title: '5축 점수(0~100)', items: [
+      { path: 'axes.demand', label: '배후수요' }, { path: 'axes.competition', label: '경쟁 여유' }, { path: 'axes.school', label: '학군' }, { path: 'schools.score', label: '학령인구 선호도(학군 점수)' }, { path: 'axes.stability', label: '안정성' }] },
+    { title: '생활 선호도 10항목(0~100)', items: PREFERENCES.map(function (p) { return { path: 'life.' + p.key, label: p.label }; }) },
+    { title: '학군·교육·육아', items: [
+      { path: 'schools.elem', label: '초등학교(개교)', step: 1, lim: [0, 2000] }, { path: 'schools.mid', label: '중학교(개교)', step: 1, lim: [0, 2000] }, { path: 'schools.high', label: '고등학교(개교)', step: 1, lim: [0, 2000] },
+      { path: 'schools.academies', label: '학원 수(곳)', step: 1, lim: [0, 5000] }, { path: 'schools.libraries', label: '도서관(관)', step: 1, lim: [0, 5000] }, { path: 'schools.kids', label: '키즈/돌봄(곳)', step: 1, lim: [0, 5000] }] },
+    { title: '임대 조건(만원)', items: [
+      { path: 'rent.deposit', label: '보증금(만원)', step: 100, lim: [0, 1e7] }, { path: 'rent.monthly', label: '월세(만원)', step: 10, lim: [0, 1e7] }, { path: 'rent.maint', label: '관리비(만원)', step: 5, lim: [0, 1e7] }] }
+  ];
+  function getPath(obj, path) {
+    var seg = path.split('.');
+    return seg.length === 1 ? obj[seg[0]] : (obj[seg[0]] || {})[seg[1]];
+  }
+  function setPath(obj, path, val) {
+    var seg = path.split('.');
+    if (seg.length === 1) obj[seg[0]] = val;
+    else { obj[seg[0]] = obj[seg[0]] || {}; obj[seg[0]][seg[1]] = val; }
+  }
+  function openEditModal() {
+    var d = getD(state.districtId);
+    var si = sourceInfo(d);
+    $('editTitle').innerHTML = '<svg aria-hidden="true"><use href="#ico-sliders"/></svg>수치 직접 수정 · 실측치 덮어쓰기 — ' + esc(d.short);
+    $('editIntro').innerHTML = '대상: <b>' + esc(d.name) + '</b> (' + esc(d.region) + ') · 현재 데이터 성격: <span class="badge ' + si.badge + '">' + esc(si.short) + '</span><br>' +
+      '여기서 저장한 값은 이 브라우저에 <b>사용자 입력 실측치</b>로 저장되어 화면·비교표·리포트·A4 인쇄에 반영됩니다. 빈 칸은 저장하지 않습니다.';
+    var html = '';
+    EDIT_GROUPS.forEach(function (g) {
+      html += '<div class="edit-group"><div class="edit-grp-title">' + esc(g.title) + '</div><div class="form-grid cols4">';
+      g.items.forEach(function (it) {
+        var v = getPath(d, it.path);
+        html += '<div class="field"><label for="ed-' + it.path.replace('.', '-') + '">' + esc(it.label) + '</label>' +
+          '<input class="inp" id="ed-' + it.path.replace('.', '-') + '" data-path="' + it.path + '" type="number" inputmode="decimal" step="' + (it.step || 1) + '" min="0" value="' + (v == null ? '' : v) + '"></div>';
+      });
+      html += '</div></div>';
+    });
+    $('editBody').innerHTML = html;
+    var meta = d.kind === 'custom' ? (d.ovMeta || {}) : (d.ovMeta || {});
+    $('editSource').value = meta.source || '';
+    $('editModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeEditModal() {
+    $('editModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function readEditInputs() {
+    var partial = {};
+    var inputs = $('editBody').querySelectorAll('input[data-path]');
+    for (var i = 0; i < inputs.length; i++) {
+      var inp = inputs[i];
+      var raw = String(inp.value).trim();
+      if (raw === '') continue;
+      var n = Number(raw);
+      if (!isFinite(n)) continue;
+      var path = inp.getAttribute('data-path');
+      var lim = OVERRIDE_LIMITS[path] || [0, 100];
+      n = Math.max(lim[0], Math.min(lim[1], n));
+      setPath(partial, path, n);
+    }
+    return partial;
+  }
+  function saveEdit() {
+    var d = getD(state.districtId);
+    var partial = readEditInputs();
+    var src = String($('editSource').value || '').trim().slice(0, 80);
+    if (!Object.keys(partial).length) { toast('저장할 수치가 없습니다.'); return; }
+    if (d.kind === 'custom') {
+      var cp = null, i;
+      for (i = 0; i < state.customPlaces.length; i++) if (state.customPlaces[i].id === d.id) cp = state.customPlaces[i];
+      if (cp) { applyPartialToObject(cp, partial, { source: src || '직접 입력', updatedAt: todayISO() }); rebuildCustomDemand(cp); }
+    } else {
+      var prev = state.overrides[d.id] || {};
+      var merged = mergePartial(prev, partial);
+      merged._meta = { source: src || '사용자 직접 입력', updatedAt: todayISO() };
+      state.overrides[d.id] = sanitizeOverride(merged);
+    }
+    closeEditModal();
+    renderAll();
+    saveState();
+    toast('수치를 저장했습니다 — 사용자 입력 실측치로 반영·표시됩니다.');
+  }
+  function resetCurrentValues() {
+    var d = getD(state.districtId);
+    if (d.kind === 'custom') {
+      var idx = -1, i;
+      for (i = 0; i < state.customPlaces.length; i++) if (state.customPlaces[i].id === d.id) idx = i;
+      if (idx >= 0) {
+        var old = state.customPlaces[idx];
+        var fresh = buildCustomPlace({ id: old.id, name: old.short, region: old.region, profileKey: old.profileKey, createdAt: old.createdAt });
+        state.customPlaces[idx] = fresh;
+      }
+      renderAll(); saveState();
+      toast('직접 추가한 곳의 수치를 프로파일 시작값으로 되돌렸습니다.');
+      return;
+    }
+    if (!state.overrides[d.id]) { toast('되돌릴 덮어쓴 값이 없습니다.'); return; }
+    delete state.overrides[d.id];
+    var dd = getD(d.id), b = getB(state.businessId);
+    state.sim.deposit = dd.rent.deposit; state.sim.monthly = dd.rent.monthly; state.sim.maint = dd.rent.maint;
+    state.sim.dailyCustomers = Math.max(1, Math.round(b.baseCustomers * fitOf(dd, b) / 100));
+    syncSimInputs(); renderAll(); saveState();
+    toast('덮어쓴 값을 되돌려 참고 프로파일/예시 값으로 복원했습니다.');
+  }
+
+  /* ---------- search suggest ---------- */
+  var suggestItems = [];
+  var suggestIdx = -1;
+  function suggestLabel(d) {
+    var si = sourceInfo(d);
+    return '<span class="sg-badge ' + (si.kind === 'preset' ? 'sg-preset' : (si.kind === 'profile' ? 'sg-sgg' : 'sg-custom')) + '">' +
+      (si.kind === 'preset' ? '특화 프리셋' : (si.kind === 'custom' ? '직접 추가' : (d.sidoShort || '시·군·구'))) + '</span>';
+  }
+  function renderSuggest(q) {
+    var box = $('regionSuggest');
+    if (!box) return;
+    var raw = String(q || '').trim();
+    suggestItems = raw ? searchDistricts(raw).slice(0, 12) : [];
+    suggestIdx = suggestItems.length ? 0 : -1;
+    if (!raw) { box.hidden = true; box.innerHTML = ''; return; }
+    if (!suggestItems.length) {
+      box.hidden = false;
+      box.innerHTML = '<div class="sg-empty">“' + esc(raw) + '”와 일치하는 전국 시·군·구·특화 프리셋이 없습니다. 이름을 바꾸거나 02의 <b>[＋ 자유 읍·면·동/주소 직접 추가]</b>로 원하는 동·리를 후보로 추가해 보세요.</div>';
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = suggestItems.map(function (d, i) {
+      var si = sourceInfo(d);
+      return '<button type="button" class="sg-item' + (i === suggestIdx ? ' on' : '') + '" role="option" data-id="' + esc(d.id) + '" id="sg-' + i + '">' +
+        suggestLabel(d) + '<span class="sg-name">' + esc(d.short) + '</span>' +
+        '<span class="sg-region">' + esc(d.region) + ' · ' + esc(si.short) + ' · 지수 ' + indexOf(getD(d.id)) + '</span></button>';
+    }).join('') + '<div class="sg-foot">총 ' + searchDistricts(raw).length + '곳 일치 · 클릭하거나 Enter로 이동 · 초성(예: ㅎㅎ→흥해, ㅍㅎ→포항) 검색 지원</div>';
+  }
+  function closeSuggest() {
+    var box = $('regionSuggest');
+    if (box) box.hidden = true;
+  }
+  function moveSuggest(delta) {
+    if (!suggestItems.length) return;
+    suggestIdx = (suggestIdx + delta + suggestItems.length) % suggestItems.length;
+    var box = $('regionSuggest');
+    var items = box.querySelectorAll('.sg-item');
+    for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', i === suggestIdx);
+  }
+  function chooseSuggest(id) {
+    closeSuggest();
+    var inp = $('regionSearch'); if (inp) inp.value = '';
+    setDistrict(id);
+    toast(getD(id).short + '로 이동했습니다.');
+  }
+
+  /* ---------- rendering all ---------- */
   function renderAll() {
+    syncPicker();
+    renderSidoTabs();
     renderDashboard();
     renderHeroPreview();
-    renderDistrictGrid();
+    renderPresetGrid();
+    renderBrowse();
+    renderMyPlaces();
     renderDemo();
     renderSchool();
     renderPrefOutputs();
@@ -1508,15 +2237,48 @@
 
   /* ---------- init & events ---------- */
   function buildSelects() {
-    $('districtSelect').innerHTML = DISTRICTS.map(function (d) {
-      return '<option value="' + d.id + '">' + esc(d.short) + ' — ' + esc(d.name) + '</option>';
-    }).join('');
-    $('districtSelect').value = state.districtId;
+    var s = $('sidoSelect');
+    if (s) {
+      s.innerHTML = DATA.SIDO.map(function (x) {
+        return '<option value="' + x.code + '">' + esc(x.name) + ' (' + x.count + '곳)</option>';
+      }).join('') + '<option value="preset">★ 특화 프리셋 12곳 — 읍·면·동·권역 상세</option><option value="custom">＋ 내가 추가한 곳</option>';
+    }
+    var f = $('districtSelect');
+    if (f) {
+      var opt = '<optgroup label="★ 특화 읍·면·동·권역 프리셋 (12곳)">' + DISTRICTS.filter(function (d) { return d.kind === 'preset'; }).map(function (d) {
+        return '<option value="' + d.id + '">' + esc(d.short) + '</option>';
+      }).join('') + '</optgroup>';
+      DATA.SIDO.forEach(function (x) {
+        opt += '<optgroup label="' + esc(x.name) + ' (' + x.count + '곳)">' + DISTRICTS.filter(function (d) { return d.kind === 'sgg' && d.sidoCode === x.code; }).map(function (d) {
+          return '<option value="' + d.id + '">' + esc(d.short) + '</option>';
+        }).join('') + '</optgroup>';
+      });
+      opt += '<optgroup label="＋ 내가 추가한 곳" id="customOptGroup"></optgroup>';
+      f.innerHTML = opt;
+    }
+    var team = '';
+    var profOpts = DATA.PROFILE_KEYS.map(function (k) { return '<option value="' + k + '">' + esc(DATA.PROFILE_DEFS[k].label) + ' 프로파일</option>'; }).join('');
+    ['placeProfile', 'custProfile'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.innerHTML = profOpts;
+    });
+    var rs = $('rankSido');
+    if (rs) {
+      rs.innerHTML = '<option value="all">전국 전체 (17개 시·도 전 지역 · 256 시·군·구 + 프리셋 12)</option>' +
+        '<option value="preset">특화 프리셋 12곳</option><option value="custom">＋ 직접 추가한 곳</option>' +
+        DATA.SIDO.map(function (x) { return '<option value="' + x.code + '">' + esc(x.name) + ' (' + x.count + ')</option>'; }).join('');
+    }
     var bizOpts = BIZ.map(function (b) { return '<option value="' + b.id + '">' + esc(b.name) + '</option>'; }).join('');
     $('bizSelectSim').innerHTML = bizOpts;
     $('bizSelectDemo').innerHTML = bizOpts;
     $('bizSelectSim').value = state.businessId;
     $('bizSelectDemo').value = state.businessId;
+  }
+  function refreshCustomOptGroup() {
+    var f = $('districtSelect');
+    if (!f) return;
+    var grp = f.querySelector('#customOptGroup') || f.querySelector('optgroup:last-of-type');
+    if (grp) grp.innerHTML = state.customPlaces.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.short) + ' (직접 입력)</option>'; }).join('');
   }
 
   function bindAll() {
@@ -1536,25 +2298,140 @@
       applyGuide(); saveState();
     });
 
+    // ----- 전국 선택기 (시·도 → 시·군·구 2단 + 전체 목록) -----
+    $('sidoSelect').addEventListener('change', function () {
+      var code = this.value;
+      if (code === 'custom' && !state.customPlaces.length) { toast('아직 직접 추가한 곳이 없습니다. 02의 [＋ 자유 읍·면·동/주소 직접 추가]를 이용해 보세요.'); syncPicker(); return; }
+      populateSggSelect(code);
+      var g = $('sggSelect');
+      if (g && g.value) setDistrict(g.value);
+    });
+    $('sggSelect').addEventListener('change', function () { if (this.value) setDistrict(this.value); });
     $('districtSelect').addEventListener('change', function () { setDistrict(this.value); });
-    $('bizSelectSim').addEventListener('change', function () { setBusiness(this.value); });
-    $('bizSelectDemo').addEventListener('change', function () { setBusiness(this.value); });
 
+    // 실시간 검색 자동완성
+    var searchInp = $('regionSearch');
+    searchInp.addEventListener('input', function () { renderSuggest(this.value); });
+    searchInp.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveSuggest(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveSuggest(-1); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (suggestItems.length) chooseSuggest(suggestItems[Math.max(0, suggestIdx)].id); }
+      else if (e.key === 'Escape') closeSuggest();
+    });
+    searchInp.addEventListener('focus', function () { if (this.value.trim()) renderSuggest(this.value); });
+    $('regionSuggest').addEventListener('mousedown', function (e) {
+      var it = e.target.closest ? e.target.closest('.sg-item') : null;
+      if (it) { e.preventDefault(); chooseSuggest(it.getAttribute('data-id')); }
+    });
+    document.addEventListener('click', function (e) {
+      var box = $('regionSuggest');
+      if (!box || box.hidden) return;
+      if (e.target !== searchInp && !box.contains(e.target)) closeSuggest();
+    });
+
+    // 탐색 목록 (시·도 탭 · 검색 · 카드 클릭)
+    $('sidoTabs').addEventListener('click', function (e) {
+      var tb = e.target.closest ? e.target.closest('.sido-tab') : null;
+      if (!tb) return;
+      state.browseSido = tb.getAttribute('data-sido');
+      state.browseQuery = '';
+      $('browseSearch').value = '';
+      saveState();
+      renderSidoTabs(); renderBrowse();
+    });
+    $('browseSearch').addEventListener('input', function () {
+      state.browseQuery = this.value.slice(0, 60);
+      renderSidoTabs(); renderBrowse();
+    });
     $('districtGrid').addEventListener('click', function (e) {
       var card = e.target.closest ? e.target.closest('.dcard') : null;
       if (card) setDistrict(card.getAttribute('data-id'));
     });
+    $('presetGrid').addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('.dcard') : null;
+      if (card) setDistrict(card.getAttribute('data-id'));
+    });
+
+    // 자유 읍·면·동/주소 직접 추가
+    $('btnAddPlace').addEventListener('click', function () {
+      var name = ($('placeName').value || '').trim();
+      if (!name) { toast('동·리·주소 이름을 입력해 주세요.'); $('placeName').focus(); return; }
+      var cp = addCustomPlace({
+        name: name, region: ($('placeRegion').value || '').trim(), profileKey: $('placeProfile').value,
+        pop: $('placePop').value, school: $('placeSchool').value, pref: $('placePref').value,
+        deposit: $('placeDeposit').value, rent: $('placeRent').value, maint: $('placeMaint').value,
+        strengths: $('placeStrengths').value, cautions: $('placeCautions').value
+      });
+      if (!cp) return;
+      ['placeName', 'placeRegion', 'placePop', 'placeSchool', 'placePref', 'placeDeposit', 'placeRent', 'placeMaint', 'placeStrengths', 'placeCautions'].forEach(function (id) { $(id).value = ''; });
+      refreshCustomOptGroup();
+      openEditModal();
+      toast(cp.short + '을(를) 후보로 추가했습니다.' + (cp._evicted ? ' (후보가 가득 차 가장 오래된 후보를 빼고 넣었습니다)' : '') + ' 아래에서 세부 수치를 조정하세요.');
+    });
+    $('myPlaces').addEventListener('click', function (e) {
+      var sel = e.target.closest ? e.target.closest('[data-sel-place]') : null;
+      if (sel) { setDistrict(sel.getAttribute('data-sel-place')); return; }
+      var ed = e.target.closest ? e.target.closest('[data-edit-place]') : null;
+      if (ed) { setDistrict(ed.getAttribute('data-edit-place')); openEditModal(); return; }
+      var del = e.target.closest ? e.target.closest('[data-del-place]') : null;
+      if (del) {
+        var id = del.getAttribute('data-del-place');
+        if (window.confirm(getD(id).short + '을(를) 내 목록에서 삭제할까요?')) {
+          removeCustomPlace(id); refreshCustomOptGroup();
+          toast('삭제했습니다.');
+        }
+      }
+    });
+
+    // 실측치 템플릿·업로드·전체 되돌리기
+    $('btnOverrideTemplateCsv').addEventListener('click', function () {
+      download('상권해독-실측치-템플릿.csv', '\uFEFF' + DATA.OVERRIDE_TEMPLATE_CSV, 'text/csv;charset=utf-8');
+      toast('실측치 덮어쓰기 템플릿 CSV를 내려받았습니다.');
+    });
+    $('btnOverrideTemplateJson').addEventListener('click', function () {
+      download('상권해독-실측치-템플릿.json', DATA.OVERRIDE_TEMPLATE_JSON, 'application/json;charset=utf-8');
+      toast('실측치 덮어쓰기 템플릿 JSON을 내려받았습니다.');
+    });
+    $('overrideFile').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      if (f.size > 5 * 1024 * 1024) { toast('5MB 이하 파일을 권장합니다.'); return; }
+      var reader = new FileReader();
+      var self = this;
+      reader.onload = function () { handleOverrideText(f.name || 'override', String(reader.result)); self.value = ''; };
+      reader.onerror = function () { toast('파일을 읽지 못했습니다.'); };
+      reader.readAsText(f, 'utf-8');
+    });
+    $('btnClearOverrides').addEventListener('click', function () {
+      var keys = Object.keys(state.overrides || {});
+      if (!keys.length) { toast('덮어쓴 값이 없습니다.'); return; }
+      state.overrides = {};
+      lastOverrideResult = { applied: 0, updated: 0, fields: 0, fieldCount: 0, matchedNames: [], unmatched: [], noValue: [], source: '전체 되돌리기', error: null };
+      $('overrideResult').innerHTML = '<div class="notice info"><svg aria-hidden="true"><use href="#ico-refresh"/></svg><div>덮어쓴 값을 모두 되돌려 내장 참고 프로파일/예시 값으로 복원했습니다. (직접 추가한 곳의 수치는 유지)</div></div>';
+      syncSimInputs(); renderAll(); saveState();
+      toast('덮어쓴 값을 모두 되돌렸습니다.');
+    });
+
+    // 수치 편집 모달
+    $('btnCloseEdit').addEventListener('click', closeEditModal);
+    $('btnSaveEdit').addEventListener('click', saveEdit);
+    $('btnResetEdit').addEventListener('click', function () { resetCurrentValues(); closeEditModal(); });
+    $('editModal').addEventListener('click', function (e) { if (e.target === $('editModal')) closeEditModal(); });
 
     $('btnFormula').addEventListener('click', openFormula);
     $('btnCloseFormula').addEventListener('click', closeFormula);
     $('formulaModal').addEventListener('click', function (e) { if (e.target === $('formulaModal')) closeFormula(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('formulaModal').hidden) closeFormula(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('formulaModal').hidden) closeFormula();
+      if (!$('editModal').hidden) closeEditModal();
+    });
 
     $('btnToggleCand').addEventListener('click', function () { toggleCandidate(state.districtId); });
     $('btnAddCand2').addEventListener('click', function () { toggleCandidate(state.districtId); });
     $('btnClearCands').addEventListener('click', function () {
-      state.candidates = []; state.customCandidates = [];
-      renderDistrictGrid(); renderDashboard(); renderCompare(); saveState();
+      state.candidates = [];
+      renderDistrictGridLegacy(); renderMyPlaces(); renderDashboard(); renderCompare(); saveState();
       toast('비교 후보를 모두 비웠습니다.');
     });
     $('candChips').addEventListener('click', function (e) {
@@ -1565,27 +2442,23 @@
       var b = e.target.closest ? e.target.closest('button[data-remove-custom]') : null;
       if (!b) return;
       var cid = b.getAttribute('data-remove-custom');
-      state.customCandidates = state.customCandidates.filter(function (c) { return c.id !== cid; });
-      renderCompare(); saveState();
+      state.candidates = state.candidates.filter(function (c) { return c !== cid; });
+      renderCompare(); renderMyPlaces(); saveState();
     });
     $('btnAddCustom').addEventListener('click', function () {
       var name = ($('custName').value || '').trim();
       if (!name) { toast('후보 이름을 입력해 주세요.'); $('custName').focus(); return; }
-      if (state.candidates.length + state.customCandidates.length >= 3) { toast('후보지는 최대 3곳까지 비교할 수 있습니다.'); return; }
-      state.customCandidates.push({
-        id: 'c' + Date.now(),
-        name: name.slice(0, 40),
-        pop: clampNum($('custPop').value, 0, 1e8, 0),
-        school: clampNum($('custSchool').value, 0, 100, 50),
-        pref: clampNum($('custPref').value, 0, 100, 50),
-        deposit: clampNum($('custDeposit').value, 0, 1e7, 0),
-        rent: clampNum($('custRent').value, 0, 1e7, 0),
-        strengths: ($('custStrengths').value || '').trim().slice(0, 120),
-        cautions: ($('custCautions').value || '').trim().slice(0, 120)
+      var cp = addCustomPlace({
+        name: name, region: name, profileKey: $('custProfile').value,
+        pop: $('custPop').value, school: $('custSchool').value, pref: $('custPref').value,
+        deposit: $('custDeposit').value, rent: $('custRent').value, maint: $('custMaint').value,
+        strengths: $('custStrengths').value, cautions: $('custCautions').value
       });
-      ['custName', 'custPop', 'custSchool', 'custPref', 'custDeposit', 'custRent', 'custStrengths', 'custCautions'].forEach(function (id) { $(id).value = ''; });
-      renderCompare(); saveState();
-      toast('직접 입력 후보를 추가했습니다.');
+      if (!cp) return;
+      ['custName', 'custPop', 'custSchool', 'custPref', 'custDeposit', 'custRent', 'custMaint', 'custStrengths', 'custCautions'].forEach(function (id) { $(id).value = ''; });
+      refreshCustomOptGroup();
+      renderCompare(); renderMyPlaces(); renderDashboard();
+      toast('직접 입력 후보를 추가했습니다.' + (cp._evicted ? ' (가장 오래된 후보를 빼고 넣었습니다)' : '') + ' 01 대시보드에서도 바로 해독할 수 있습니다.');
     });
 
     // fit list & business select (demo)
@@ -1633,6 +2506,16 @@
     $('rankList').addEventListener('click', function (e) {
       var row = e.target.closest ? e.target.closest('.rank-row') : null;
       if (row) setDistrict(row.getAttribute('data-id'));
+    });
+    $('rankList').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var row = e.target.closest ? e.target.closest('.rank-row') : null;
+      if (row) { e.preventDefault(); setDistrict(row.getAttribute('data-id')); }
+    });
+    $('rankSido').addEventListener('change', function () {
+      state.rankFilter.sido = this.value;
+      saveState();
+      renderPrefOutputs();
     });
 
     // simulator inputs
@@ -1708,13 +2591,13 @@
       var f = this.files && this.files[0];
       if (!f) return;
       var reader = new FileReader();
-      reader.onload = function () { restoreBackup(String(reader.result)); };
+      reader.onload = function () { restoreBackup(String(reader.result)); refreshCustomOptGroup(); };
       reader.onerror = function () { toast('백업 파일을 읽지 못했습니다.'); };
       reader.readAsText(f, 'utf-8');
       this.value = '';
     });
     $('btnResetAll').addEventListener('click', function () {
-      if (!window.confirm('저장된 입력·후보·체크리스트·메모를 모두 지우고 처음 상태로 되돌릴까요?')) return;
+      if (!window.confirm('저장된 입력·후보·체크리스트·메모·직접 추가한 곳·덮어쓴 값을 모두 지우고 처음 상태로 되돌릴까요?')) return;
       try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
       location.reload();
     });
@@ -1734,6 +2617,7 @@
     $('reportMemo').value = state.reportMemo;
     $('reportDate').value = state.reportDate;
     buildSelects();
+    refreshCustomOptGroup();
     buildSliders();
     renderPresets();
     buildChecklist();
@@ -1757,6 +2641,15 @@
     calcSim: function () { return calcSim(getD(state.districtId), getB(state.businessId)); },
     indexOf: indexOf,
     fitOf: fitOf,
-    prefScore: prefScore
+    prefScore: prefScore,
+    allDistricts: allDistricts,
+    getD: getD,
+    searchDistricts: searchDistricts,
+    choseong: choseong,
+    findDistrictByLabel: findDistrictByLabel,
+    overridePlanForHeaders: overridePlanForHeaders,
+    applyOverrideDataset: applyOverrideDataset,
+    handleOverrideText: handleOverrideText,
+    buildCustomPlace: buildCustomPlace
   };
 })();
