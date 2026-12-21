@@ -1,6 +1,6 @@
-/* 임장데스크 (ImjangDesk) v1.0 — 오프라인 셸 서비스워커 */
+/* 실무중개일번지 (Silmu Broker 1) v2.0 — 오프라인 셸 서비스워커 (network-first · 구 캐시 전부 삭제) */
 'use strict';
-var CACHE_NAME = 'imjangdesk-shell-v1.0.0';
+var CACHE_NAME = 'silmubroker1-shell-v2.0.0';
 var SHELL_FILES = [
   './',
   './index.html',
@@ -13,7 +13,13 @@ var SHELL_FILES = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(function (cache) { return cache.addAll(SHELL_FILES); })
+      .then(function (cache) {
+        return Promise.all(SHELL_FILES.map(function (u) {
+          return fetch(new Request(u, { cache: 'reload' })).then(function (res) {
+            if (res && res.ok) return cache.put(u, res);
+          }).catch(function () { return cache.add(u).catch(function () {}); });
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -33,7 +39,7 @@ self.addEventListener('fetch', function (event) {
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-store' })
       .then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
