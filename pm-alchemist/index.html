@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="ko" data-fs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PM 연금술사 (PM Alchemist) v1.0 — 부동산 개발 PM·PF 타당성 워크벤치</title>
+<meta name="description" content="PM 연금술사 v1.0 — 토지 확보(일반 매매·경매 낙찰)부터 인허가·브릿지론→본PF 전환·시공·준공·분양·임대·매각까지. 2026 PF 자기자본 규제 판정, 월별 현금흐름 S-커브, 연간 수익 30% 역산기, 스트레스 히트맵, PM 워터폴, 대주 심사 IM 요약서를 무료 오프라인 PWA로. 모든 데이터는 브라우저 localStorage에만 저장됩니다.">
+<meta name="theme-color" content="#3a2ee0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PM 연금술사">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="⚗️ PM 연금술사 — 부동산 개발 PM·PF 타당성 워크벤치">
+<meta property="og:description" content="토지→인허가→브릿지→본PF→시공→분양·임대·매각. 2026 PF 자기자본 규제 판정과 연 30% 수익 역산기까지, 무료 오프라인 PWA.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 자체 제작 3D 입체 인라인 SVG 아이콘 그라데이션 (외부 자산 0건) -->
+<svg id="paDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="pg-royal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f8cff"/><stop offset=".5" stop-color="#3a2ee0"/><stop offset="1" stop-color="#1a138a"/></linearGradient>
+    <linearGradient id="pg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f7b32b"/><stop offset="1" stop-color="#b86b00"/></linearGradient>
+    <linearGradient id="pg-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8df5d4"/><stop offset=".5" stop-color="#12b886"/><stop offset="1" stop-color="#06724f"/></linearGradient>
+    <linearGradient id="pg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0c4ff"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+    <linearGradient id="pg-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2c2"/><stop offset=".5" stop-color="#ff5d7a"/><stop offset="1" stop-color="#b3123f"/></linearGradient>
+    <linearGradient id="pg-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4ecff"/><stop offset=".5" stop-color="#2ea8ff"/><stop offset="1" stop-color="#0a5bb8"/></linearGradient>
+    <linearGradient id="pg-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0b3"/><stop offset=".5" stop-color="#ff8a1f"/><stop offset="1" stop-color="#b84a00"/></linearGradient>
+    <linearGradient id="pg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8f5f0"/><stop offset=".5" stop-color="#0ea5a5"/><stop offset="1" stop-color="#065e63"/></linearGradient>
+    <linearGradient id="pg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1ec"/><stop offset=".5" stop-color="#f03e9a"/><stop offset="1" stop-color="#96105a"/></linearGradient>
+    <linearGradient id="pg-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe7f5"/><stop offset=".5" stop-color="#7b8db3"/><stop offset="1" stop-color="#3b4a6b"/></linearGradient>
+    <linearGradient id="pg-lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ffb0"/><stop offset=".5" stop-color="#8bc926"/><stop offset="1" stop-color="#3f7000"/></linearGradient>
+    <radialGradient id="pg-gloss" cx=".32" cy=".22" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".8"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <filter id="pg-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#0a0b3a" flood-opacity=".38"/></filter>
+    <linearGradient id="pg-hero-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a3df0"/><stop offset=".5" stop-color="#7a3bf0"/><stop offset="1" stop-color="#f7a325"/></linearGradient>
+    <linearGradient id="pg-flask" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4ff"/><stop offset=".45" stop-color="#3a2ee0"/><stop offset="1" stop-color="#170f6b"/></linearGradient>
+    <linearGradient id="pg-liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#f7a325"/><stop offset="1" stop-color="#e0521d"/></linearGradient>
+    <linearGradient id="pg-coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6bf"/><stop offset=".45" stop-color="#f8bd32"/><stop offset="1" stop-color="#a85f00"/></linearGradient>
+    <radialGradient id="pg-bubble" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#f7a325" stop-opacity=".15"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="PM 연금술사 홈">
+      <span class="brand-logo" id="brandLogo"></span>
+      <span class="brand-text">
+        <strong>PM 연금술사</strong>
+        <small>PM Alchemist · v1.0</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="fs-group" role="group" aria-label="글자 크기 설정">
+        <button type="button" class="fs-btn" data-size="0" aria-label="기본 글자 크기">기본</button>
+        <button type="button" class="fs-btn" data-size="1" aria-label="크게">크게</button>
+        <button type="button" class="fs-btn" data-size="2" aria-label="아주 크게">아주 크게</button>
+      </div>
+      <button type="button" id="btnShare" class="btn share-pill" aria-label="공유하기">
+        <span class="btn-ic" id="shareIcon"></span><span class="share-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span id="heroEyebrowIc"></span> 부동산 개발 PM · PF 타당성 워크벤치 · 무료 오프라인 PWA</span>
+      <h1>토지에서 Exit까지,<br><em>수익의 판</em>을 설계하는 <span class="hero-title-gold">PM 연금술사</span></h1>
+      <p>일반 매매·경매 낙찰 <b>토지 확보</b>부터 <b>인허가·설계</b>, <b>브릿지론 → 본PF 전환</b>, <b>시공·책임준공</b>,
+        <b>준공·사용승인</b>, <b>분양·임대·매각(Exit)</b>까지 — 부동산 개발 PM의 전 과정을 한 화면에서 계산하고,
+        <b>연간 수익 30% 이상</b>을 정직하게 역산·검증합니다.</p>
+      <div class="hero-chips">
+        <span class="chip">가입·로그인 없음</span>
+        <span class="chip">외부 전송 0건</span>
+        <span class="chip">오프라인 PWA</span>
+        <span class="chip">2026 PF 규제 판정</span>
+        <span class="chip">연 30% 역산기</span>
+        <span class="chip">4×5 스트레스 히트맵</span>
+        <span class="chip">참고 예시 시뮬레이션</span>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual" aria-hidden="true"></div>
+  </section>
+
+  <section class="honest-banner" role="note" aria-label="정직한 한계 안내">
+    <span class="honest-ic" id="honestIc"></span>
+    <div>
+      <strong>정직한 한계 안내 — 먼저 읽어 주세요</strong>
+      <p>이 앱은 <b>정적 GitHub Pages 웹앱(PWA)</b>입니다. 실시간 등기부등본·건축HUB·토지이음·금리·분양시장 API에 연결되지 않으며,
+        모든 수치는 <b>사용자 입력 가정치 + 참고 예시 프리셋</b>으로 계산합니다. 2026 PF 자기자본 규제 판정은 2026-10-13 발표 실행방안 보도자료 기반의
+        <b>단순화 참고 모델</b>이고, 세무·회계·법률 자문이 아닙니다. 프리셋 5종은 모두 <b>「참고 예시 시뮬레이션」</b>이며,
+        대출·투자·분양의 최종 판단은 대주·세무사·법무사·건축사 등 전문가와 공식 기관 자료로 확인하세요.
+        입력하신 데이터는 이 브라우저의 <b>localStorage에만</b> 저장됩니다.</p>
+    </div>
+  </section>
+
+  <section id="pgGuideBox" class="guide-box" aria-label="온보딩 안내">
+    <div class="guide-head">
+      <span class="guide-ic" id="guideIc"></span>
+      <h2>처음 오셨나요? <small>이 플랫폼은? · 사용 방법 · 추천 대상</small></h2>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-col">
+        <h3><span class="guide-num">1</span> 이 플랫폼은?</h3>
+        <p>공인중개사·시행사·PM이 <b>토지 확보(일반 매매·경매 낙찰) → 인허가·설계 → 브릿지론 → 본PF 전환 → 시공·공정·책임준공 →
+          준공·사용승인 → 분양·임대·운영·매각(Exit)</b>까지를 한 곳에서 검토하도록 만든 <b>부동산 개발 PM·PF 타당성 워크벤치</b>입니다.
+          대시보드에서 <b>총사업비·자기자본비율·자기자본 IRR(연환산)·연 30% 목표 달성 여부</b>가 바로 보이고,
+          [30% 역산기]는 미달일 때 <b>어떤 레버를 얼마나 움직여야 하는지</b>를 숫자로 역산해 줍니다.
+          외부 전송·계정 없이 이 브라우저 <b>localStorage</b>에만 저장됩니다.</p>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">2</span> 사용 방법 (3단계)</h3>
+        <ol>
+          <li><b>프리셋 선택 또는 [토지·규모·일정] 입력</b> — 5종 프리셋(포항 근생 5층, LH 신축매입약정형 다세대, 경매 나대지 꼬마빌딩, 준주거 상가주택, 무인창고·도심물류)을 고르거나 내 사업장 수치를 넣습니다.</li>
+          <li><b>[2026 PF 규제 판정]·[현금흐름]·[분양 vs 임대·매각]</b>에서 자기자본비율 규제 충족·월별 브릿지→본PF 이자·피크 자금을 확인하고, [30% 역산기]와 [스트레스 테스트]로 30% 달성 레버와 downside 한계를 점검합니다.</li>
+          <li><b>[PM 수수료·워터폴]·[대주 심사·IM 요약서]</b>로 이해관계자 배분과 1장 요약서(A4 인쇄·복사)를 만들고, [비교·한계·저장소]에서 최대 20개 시나리오를 저장·JSON/CSV로 백업합니다.</li>
+        </ol>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">3</span> 추천 대상</h3>
+        <ul>
+          <li>경매 낙찰·매입 토지의 <b>개발 타당성(수지·수익률)</b>을 빠르게 검토하는 공인중개사·컨설턴트</li>
+          <li>브릿지론 만기·본PF 전환·<b>연 30% 자기자본 수익</b>을 목표로 사업을 조율하는 소형 시행사·PM</li>
+          <li>대주(은행·저축은행) 심사 제출용 <b>1장 IM 요약서</b>와 체크리스트가 필요한 사업 담당자</li>
+          <li>지주공동개발·공동투자자와 <b>배분(워터폴)</b>을 투명하게 정리하려는 50~60대 대표님</li>
+        </ul>
+      </article>
+    </div>
+    <p class="guide-foot">※ 위 안내는 <b>PM 연금술사 v1.0</b>의 사용 안내이며 법률·세무·투자 자문이 아닙니다. 모든 프리셋 수치는 참고 예시 시뮬레이션입니다.</p>
+  </section>
+
+  <nav id="tabbar" class="tabs" role="tablist" aria-label="주요 기능 탭"></nav>
+
+  <!-- ============ TAB 1: 종합 대시보드 ============ -->
+  <section class="tab-panel active" data-panel="dashboard" role="tabpanel" aria-label="종합 대시보드">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="flask"></span> PM 연금술 한눈에 — 종합 대시보드</h2>
+      <span class="section-sub" id="dashStrategy"></span>
+    </div>
+    <div class="kpi-grid" id="dashKpis"></div>
+
+    <div class="grid-2">
+      <div class="card" id="goalCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="target"></span> 연간 수익 30% 목표 게이지</h3>
+          <span class="card-sub">자기자본 IRR 연환산 기준 · 미달 시 정직하게 「미달」</span>
+        </div>
+        <div id="goalGauge"></div>
+      </div>
+      <div class="card" id="fundingCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="building"></span> 자금조달 구조 &amp; 피크 자금</h3>
+          <span class="card-sub">자기자본 · 브릿지론 · 본PF</span>
+        </div>
+        <div id="fundingBars"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="scale"></span> 2026 PF 자기자본 규제 충족</h3>
+          <span class="card-sub" id="dashRegSub"></span>
+        </div>
+        <div id="dashReg"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="stress"></span> 스트레스 한눈에</h3>
+          <span class="card-sub">최악 시나리오 · 손익분기 한계</span>
+        </div>
+        <div id="dashStressMini"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="sparkle"></span> 지금 할 일 (PM 연금술 체크)</h3>
+        <span class="card-sub">수치에 따라 자동으로 바뀌는 우선 점검 사항</span>
+      </div>
+      <div id="dashActions" class="quick-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: 토지 · 규모 · 일정 스튜디오 ============ -->
+  <section class="tab-panel" data-panel="studio" role="tabpanel" aria-label="토지와 규모와 일정">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="pin"></span> 토지 · 규모 · 일정 스튜디오</h2>
+      <span class="section-sub">5종 실전 프리셋 (참고 예시 시뮬레이션)</span>
+    </div>
+
+    <div class="preset-row" id="presetRow" role="group" aria-label="실전 프리셋 선택"></div>
+    <p class="hint" id="presetDesc"></p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="pin"></span> 토지 취득 (매매 vs 경매 낙찰)</h3>
+        </div>
+        <div class="form-row">
+          <label class="field grow"><span>사업명</span><input type="text" data-bind="name" placeholder="예: 포항 근생 신축 5층"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>취득 방식</span>
+            <select data-bind="land.mode"><option value="sale">일반 매매</option><option value="auction">경매 낙찰</option></select>
+          </label>
+          <label class="field"><span>대지면적 (㎡)</span><input type="number" data-bind="land.area" min="0" step="1"></label>
+          <div class="field-note" id="areaPyeong"></div>
+        </div>
+        <div id="saleFields">
+          <div class="form-row">
+            <label class="field grow"><span>토지 매입가 (만원)</span><input type="number" data-bind="land.price" min="0" step="1000"></label>
+            <label class="field"><span>중개보수 (%)</span><input type="number" data-bind="land.brokerFeePct" min="0" step="0.1"></label>
+            <label class="field"><span>취득세 등 (%)</span><input type="number" data-bind="land.taxPct" min="0" step="0.1"></label>
+          </div>
+        </div>
+        <div id="auctionFields">
+          <div class="form-row">
+            <label class="field"><span>감정가 (만원)</span><input type="number" data-bind="land.appraisal" min="0" step="1000"></label>
+            <label class="field"><span>낙찰률 (%)</span><input type="number" data-bind="land.bidRate" min="0" max="120" step="1"></label>
+            <label class="field grow"><span>낙찰가 (만원)</span><input type="number" data-bind="land.bidPrice" min="0" step="1000"></label>
+          </div>
+          <div class="form-row">
+            <label class="field"><span>명도·인도비 (만원)</span><input type="number" data-bind="land.eviction" min="0" step="100"></label>
+            <label class="field"><span>체납 승계 (만원)</span><input type="number" data-bind="land.arrears" min="0" step="100"></label>
+            <label class="field"><span>취득세 등 (%)</span><input type="number" data-bind="land.taxPct" min="0" step="0.1"></label>
+          </div>
+          <p class="hint">경매는 낙찰대금 일시납·명도비·체납 승계를 반영합니다. 낙찰가를 바꾸면 매입가·취득세에 자동 반영됩니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="ruler"></span> 용도지역 · 규모</h3>
+          <span class="card-sub">건폐율·용적률은 지자체 조례·토지이음에서 확인</span>
+        </div>
+        <div class="form-row">
+          <label class="field grow"><span>용도지역</span><select data-bind="zone" id="zoneSelect"></select></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>건폐율 (%)</span><input type="number" data-bind="bcr" min="0" max="100" step="1"></label>
+          <label class="field"><span>용적률 (%)</span><input type="number" data-bind="far" min="0" max="1500" step="10"></label>
+          <label class="field"><span>계획 연면적 (㎡, 0=자동)</span><input type="number" data-bind="gfaOverride" min="0" step="10"></label>
+        </div>
+        <div class="form-row">
+          <label class="field grow"><span>PF 규제 용도 구분</span>
+            <select data-bind="useType">
+              <option value="nonres">비주거 (상가·근생·업무·물류 등)</option>
+              <option value="res">주거 (주택+노인복지주택+오피스텔 연면적 70%↑)</option>
+              <option value="lh">LH 시행·매입약정형 (공적 예외 검토)</option>
+            </select>
+          </label>
+          <label class="field"><span>지역 (분양률 기준)</span>
+            <select data-bind="region"><option value="capital">서울·수도권 (80%)</option><option value="noncap">비수도권 (70%)</option></select>
+          </label>
+        </div>
+        <div class="calc-box" id="studioCalc"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="calendar"></span> 사업 일정 타임라인 (개월)</h3>
+        <span class="card-sub">준비 → 인허가 → 공사(착공·본PF 전환) → 분양·준공 → 정리</span>
+      </div>
+      <div class="form-row">
+        <label class="field"><span>준비기간 (계약·명도·설계)</span><input type="number" data-bind="schedule.prep" min="0" max="24" step="1"></label>
+        <label class="field"><span>인허가 기간</span><input type="number" data-bind="schedule.permit" min="0" max="36" step="1"></label>
+        <label class="field"><span>공사 기간</span><input type="number" data-bind="schedule.build" min="1" max="72" step="1"></label>
+        <label class="field"><span>분양·수납 기간</span><input type="number" data-bind="schedule.saleMonths" min="0" max="36" step="1"></label>
+        <label class="field"><span>준공 후 정리</span><input type="number" data-bind="schedule.post" min="0" max="24" step="1"></label>
+      </div>
+      <div id="timelineViz"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3: 2026 PF 자기자본 규제 판정기 ============ -->
+  <section class="tab-panel" data-panel="reg" role="tabpanel" aria-label="2026 PF 자기자본 규제 판정기">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="scale"></span> 2026 PF 자기자본 규제 판정기</h2>
+      <span class="section-sub">2026-10-13 금융위·국토부 실행방안 기반</span>
+    </div>
+    <div class="card">
+      <div class="form-row">
+        <label class="field"><span>취급 연도</span><select id="regYear"></select></label>
+        <label class="field"><span>대주 업권</span><select id="regLender"></select></label>
+        <label class="field grow"><span>공적보증·LH 예외</span>
+          <select id="regException">
+            <option value="none">해당 없음</option>
+            <option value="public">HUG·HF 공적보증</option>
+            <option value="lh">LH 시행·매입약정</option>
+          </select>
+        </label>
+        <label class="field"><span>예상/계약 분양률 (%)</span><input type="number" id="regSaleRate" min="0" max="100" step="1"></label>
+      </div>
+      <div class="calc-box" id="regScenario"></div>
+    </div>
+    <div id="regOut"></div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="calendar"></span> 연도별 적용 일정표 (법정 최소 자기자본비율 · 위험가중치 기준)</h3>
+        <span class="card-sub">굵은 열 = 현재 선택 연도</span>
+      </div>
+      <div id="regTables"></div>
+    </div>
+    <div class="card facts-card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="info"></span> 근거 Facts — 2026-10-13 실행방안</h3>
+      </div>
+      <ul id="regFacts" class="fact-list"></ul>
+      <p class="hint" id="regDisclaimer"></p>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4: 브릿지론 → 본PF 월별 현금흐름 ============ -->
+  <section class="tab-panel" data-panel="cashflow" role="tabpanel" aria-label="브릿지론에서 본PF 월별 현금흐름">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="waves"></span> 브릿지론 → 본PF 월별 현금흐름 &amp; S-커브 엔진</h2>
+      <span class="card-sub">단위: 만원</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ic-wrap" data-ic="building"></span> 사업비 입력</h3></div>
+        <div class="form-row">
+          <label class="field"><span>평당 공사비 (만원/평)</span><input type="number" data-bind="cost.constrPerPyeong" min="0" step="10"></label>
+          <label class="field"><span>설계·감리·인허가 (%)</span><input type="number" data-bind="cost.designPct" min="0" step="0.5"></label>
+          <label class="field"><span>예비비 (%)</span><input type="number" data-bind="cost.contingencyPct" min="0" step="0.5"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>분양·판관비 (%)</span><input type="number" data-bind="cost.sellingPct" min="0" step="0.5"></label>
+          <label class="field"><span>기타비용 (만원)</span><input type="number" data-bind="cost.other" min="0" step="100"></label>
+          <label class="field"><span>공사비 집행 곡선</span>
+            <select data-bind="cost.curve"><option value="scurve">S-커브 (20/60/20)</option><option value="even">균등 지출</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ic-wrap" data-ic="bank"></span> 자금조달 입력 (만원 · %)</h3></div>
+        <div class="form-row">
+          <label class="field"><span>자기자본 (만원)</span><input type="number" data-bind="finance.equity" min="0" step="1000"></label>
+          <label class="field"><span>브릿지론 금리 (연 %)</span><input type="number" data-bind="finance.bridgeRate" min="0" step="0.1"></label>
+          <label class="field"><span>브릿지 약정수수료 (%)</span><input type="number" data-bind="finance.bridgeFeePct" min="0" step="0.1"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>브릿지 연장 (개월)</span><input type="number" data-bind="finance.bridgeExtMonths" min="0" max="24" step="1"></label>
+          <label class="field"><span>연장 수수료 (연 %)</span><input type="number" data-bind="finance.bridgeExtRate" min="0" step="0.1"></label>
+          <label class="field"><span>브릿지 한도 (토지비 대비 %)</span><input type="number" data-bind="finance.bridgeLtv" min="0" max="120" step="5"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>본PF 금리 (연 %)</span><input type="number" data-bind="finance.pfRate" min="0" step="0.1"></label>
+          <label class="field"><span>본PF 수수료 (%)</span><input type="number" data-bind="finance.pfFeePct" min="0" step="0.1"></label>
+          <label class="field"><span>본PF LTC 한도 (%)</span><input type="number" data-bind="finance.pfLtc" min="0" max="100" step="1"></label>
+        </div>
+        <p class="hint">착공 시점(준비+인허가 후)에 브릿지 잔액을 본PF로 대환합니다. 부족자금은 자기자본에서 충당하고, 부족분은 「추가 자기자본 필요」로 표시합니다.</p>
+      </div>
+    </div>
+    <div class="kpi-grid small" id="cfKpis"></div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="chart"></span> 월별 자금 흐름 차트</h3>
+        <div class="head-actions">
+          <span class="legend"><i class="lg lg-land"></i>토지비 <i class="lg lg-con"></i>공사비 <i class="lg lg-fin"></i>이자·수수료 <i class="lg lg-bri"></i>브릿지 잔액 <i class="lg lg-pf"></i>본PF 잔액 <i class="lg lg-cum"></i>누적 순현금</span>
+          <button type="button" class="btn ghost" id="btnCfCsv"><span class="btn-ic" data-ic="download"></span> 월별 현금흐름 CSV</button>
+        </div>
+      </div>
+      <div id="cfChart" class="chart-wrap"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="list"></span> 월별 현금흐름 상세표</h3>
+        <span class="card-sub">이자 · 수수료 · 잔액 · 자기자본 누계</span>
+      </div>
+      <div class="table-wrap" id="cfTable"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 5: 연간 수익 30%+ 역산기 ============ -->
+  <section class="tab-panel" data-panel="reverse" role="tabpanel" aria-label="연간 수익 30% 역산기">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="target"></span> 연간 수익 30%+ 역산기 — 핵심 킬러 기능</h2>
+      <span class="section-sub">현재 시나리오가 연 30% 미달일 때 정확한 갭과 5가지 레버를 역산</span>
+    </div>
+    <div class="card" id="revHeadCard">
+      <div id="revHead"></div>
+    </div>
+    <div class="rev-grid" id="revLevers"></div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ic-wrap" data-ic="info"></span> 역산 기준과 정직한 주의사항</h3></div>
+      <ul class="fact-list">
+        <li>목표: <b>자기자본 IRR 연환산 30% 이상</b> (월별 자기자본 투입·회수 현금흐름 기준, 세전).</li>
+        <li>각 레버는 <b>다른 조건을 고정한 채</b> 하나만 조정했을 때 30%에 도달하는 최소 조정폭을 이분법으로 역산한 값입니다.</li>
+        <li>⑤ 자기자본 레버는 <b>2026 PF 자기자본비율 규제 최소치와 본PF LTC 한도</b>를 넘지 않는 범위에서만 계산합니다(규제 최소치 준수).</li>
+        <li>토지 할인·공사비 절감·분양가 상향은 현실 협상력에 따라 가능 여부가 달라지며, 무리한 가정은 스트레스 테스트로 다시 검증하세요. 각 카드의 <b>[이 조정 반영]</b> 버튼으로 시나리오에 바로 적용해 볼 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TAB 6: 분양 vs 장기임대 · 매각(Exit) 비교기 ============ -->
+  <section class="tab-panel" data-panel="compare" role="tabpanel" aria-label="분양과 장기임대와 매각 비교">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="contrast"></span> 분양 vs 장기임대(월세) · 매각(Exit) 비교기</h2>
+      <span class="section-sub">같은 사업비·자기자본으로 세 가지 출구 전략을 나란히</span>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ic-wrap" data-ic="coin"></span> 수입(출구) 입력</h3></div>
+      <div class="form-row">
+        <label class="field"><span>현재 적용 출구 전략 (대시보드·역산기 기준)</span>
+          <select data-bind="revenue.strategy" id="revStrategy">
+            <option value="sale">① 즉시 분양형</option>
+            <option value="rent_sell">② 5년 보유 임대 + 매각형</option>
+            <option value="refi">③ 임대 안정화 후 리파이낸싱형</option>
+          </select>
+        </label>
+        <label class="field"><span>분양대금 수납 방식</span>
+          <select data-bind="revenue.collection"><option value="standard">계약금 10% · 중도금 60% · 잔금 30%</option><option value="completion">준공 시 일괄 (LH 매입약정형)</option></select>
+        </label>
+      </div>
+      <div class="form-row" id="saleRevFields">
+        <label class="field"><span>분양가 (만원/평)</span><input type="number" data-bind="revenue.salePerPyeong" min="0" step="10"></label>
+        <label class="field"><span>분양률 (%)</span><input type="number" data-bind="revenue.saleRate" min="0" max="100" step="1"></label>
+      </div>
+      <div class="form-row" id="rentRevFields">
+        <label class="field"><span>월 임대료 (만원/월, 전체)</span><input type="number" data-bind="revenue.rentMonthly" min="0" step="10"></label>
+        <label class="field"><span>공실률 (%)</span><input type="number" data-bind="revenue.vacancyPct" min="0" max="80" step="1"></label>
+        <label class="field"><span>운영비율 (임대수입 대비 %)</span><input type="number" data-bind="revenue.opexPct" min="0" max="80" step="1"></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span>매각 Cap Rate (%)</span><input type="number" data-bind="revenue.capRate" min="1" max="20" step="0.1"></label>
+        <label class="field"><span>매각가 직접입력 (만원, 0=Cap 자동)</span><input type="number" data-bind="revenue.exitValue" min="0" step="1000"></label>
+        <label class="field"><span>보유 기간 (개월)</span><input type="number" data-bind="revenue.holdMonths" min="0" max="180" step="1"></label>
+        <label class="field"><span>매각 수수료 (%)</span><input type="number" data-bind="revenue.exitFeePct" min="0" step="0.5"></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span>리파이낸싱 시점 (준공 후 개월)</span><input type="number" data-bind="revenue.refiMonth" min="0" max="60" step="1"></label>
+        <label class="field"><span>리파이낸싱 LTV (%)</span><input type="number" data-bind="revenue.refiLtv" min="0" max="90" step="1"></label>
+        <label class="field"><span>리파이낸싱 금리 (연 %)</span><input type="number" data-bind="revenue.refiRate" min="0" step="0.1"></label>
+        <label class="field"><span>리파이낸싱 수수료 (%)</span><input type="number" data-bind="revenue.refiFeePct" min="0" step="0.1"></label>
+        <label class="field"><span>연 가치상승률 (%)</span><input type="number" data-bind="revenue.valueGrowthPct" min="0" max="15" step="0.5"></label>
+      </div>
+    </div>
+    <div class="cmp-grid" id="cmpCards"></div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="contrast"></span> 수익률 비교 &amp; 손익분기</h3>
+        <span class="card-sub">세전 · 자기자본 IRR 연환산</span>
+      </div>
+      <div id="cmpBars"></div>
+      <div class="table-wrap" id="cmpTable"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 7: 스트레스 테스트 ============ -->
+  <section class="tab-panel" data-panel="stress" role="tabpanel" aria-label="스트레스 테스트">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="stress"></span> 스트레스 테스트 — 민감도 4×5 매트릭스</h2>
+      <span class="section-sub">공사비 · PF 금리 · 지연 · 공실/미분양 — 자기자본 IRR 연환산(%)</span>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="chart"></span> 컬러 히트맵</h3>
+        <span class="legend"><i class="lg heat-1"></i>30%↑ <i class="lg heat-2"></i>15~30% <i class="lg heat-3"></i>5~15% <i class="lg heat-4"></i>0~5% <i class="lg heat-5"></i>적자·잠식</span>
+      </div>
+      <div class="table-wrap" id="stressMatrix"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="gauge"></span> 손익분기 · 자기자본 잠식 한계</h3>
+        <span class="card-sub">기준 시나리오에서 하나씩 악화시켜 도출</span>
+      </div>
+      <div id="stressSummary"></div>
+    </div>
+    <div class="card">
+      <ul class="fact-list">
+        <li><b>공사비 상승</b>: 평당 공사비를 +5/10/15/20% 상승시킨 경우입니다. 예비비·설계비·분양비 연동은 자동 반영됩니다.</li>
+        <li><b>PF 금리 상승</b>: 브릿지·본PF 금리를 +1/+1.5/+2/+3%p 올린 경우입니다.</li>
+        <li><b>분양/공기 지연</b>: 공사기간을 +3/+6/+9/+12개월 늘린 경우 — 금융비용이 추가로 누적됩니다.</li>
+        <li><b>공실률·미분양</b>: 임대형은 공실률 +5~20%p, 분양형은 분양률 −5~20%p(미분양)로 반영합니다.</li>
+        <li>색 기준은 <b>자기자본 IRR 연환산</b>이며, 0% 미만은 개발이익이 자기자본을 잠식하는 구간입니다. 셀에 마우스를 올리면 상세 수치가 보입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TAB 8: PM 수수료 · 이해관계자 워터폴 ============ -->
+  <section class="tab-panel" data-panel="waterfall" role="tabpanel" aria-label="PM 수수료와 이해관계자 워터폴">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="layers"></span> PM 수수료 · 이해관계자 워터폴</h2>
+      <span class="section-sub">시행사 · PM사 · 지주 · 투자자 배분 시뮬레이션</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ic-wrap" data-ic="file"></span> PM 총괄 수수료 (단계별)</h3></div>
+        <div class="form-row">
+          <label class="field"><span>기획·타당성 (정액, 만원)</span><input type="number" data-bind="pm.planning" min="0" step="100"></label>
+          <label class="field"><span>인허가 (정액, 만원)</span><input type="number" data-bind="pm.permit" min="0" step="100"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>시공·공정관리 (공사비 %)</span><input type="number" data-bind="pm.constrMgmtPct" min="0" step="0.1"></label>
+          <label class="field"><span>마케팅·분양 (총수입 %)</span><input type="number" data-bind="pm.marketingPct" min="0" step="0.1"></label>
+          <label class="field"><span>성과보수 (개발이익 %)</span><input type="number" data-bind="pm.successPct" min="0" step="1"></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ic-wrap" data-ic="users"></span> 지주공동개발 · 공동투자자</h3></div>
+        <div class="form-row">
+          <label class="field"><span>지주공동개발(토지 현물출자)</span>
+            <select data-bind="pm.landlordOn"><option value="false">아니오 (일반 매매)</option><option value="true">예 (토지 현물출자)</option></select>
+          </label>
+          <label class="field"><span>지주 토지 평가액 (만원)</span><input type="number" data-bind="pm.landlordLandValue" min="0" step="1000"></label>
+          <label class="field"><span>지주 우선수익률 (연 %)</span><input type="number" data-bind="pm.landlordPrefRate" min="0" step="0.5"></label>
+          <label class="field"><span>지주 잔여이익 지분 (%)</span><input type="number" data-bind="pm.landlordSharePct" min="0" max="100" step="1"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>공동투자자 출자금 (만원)</span><input type="number" data-bind="pm.investorAmount" min="0" step="1000"></label>
+          <label class="field"><span>투자자 우선수익률 (연 %)</span><input type="number" data-bind="pm.investorPrefRate" min="0" step="0.5"></label>
+          <label class="field"><span>투자자 잔여이익 지분 (%)</span><input type="number" data-bind="pm.investorSharePct" min="0" max="100" step="1"></label>
+        </div>
+      </div>
+    </div>
+    <div id="wfOut"></div>
+    <div class="warning-box" role="note">
+      <strong>⚠️ 준법 경고 — 유사수신·원금보장 금지</strong>
+      <p>이 워터폴은 <b>내부 검토용 시뮬레이션</b>입니다. 투자자 모집 시 <b>원금 보장·확정 수익률(예: 연 8% 보장)·손실 보전</b>을 약속하거나,
+        금융회사 인허가 없이 <b>지분형·성과배분형으로 자금을 모으면 「유사수신행위의 규제에 관한 법률」·「자본시장법」 위반</b>이 될 수 있습니다.
+        우선수익률·성과보수는 <b>약정서·투자설명서·법률·세무 검토</b>를 거친 조건이어야 하며, 본 화면의 숫자는 청약 권유·광고 자료로 사용할 수 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ TAB 9: 대주(은행) 심사 & PM 전 과정 IM 요약서 ============ -->
+  <section class="tab-panel" data-panel="im" role="tabpanel" aria-label="대주 심사와 IM 요약서">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="doc"></span> 대주(은행) 심사 &amp; PM 전 과정 IM 요약서</h2>
+      <div class="head-actions">
+        <button type="button" class="btn primary" id="btnImPrint"><span class="btn-ic" data-ic="print"></span> A4 인쇄</button>
+        <button type="button" class="btn ghost" id="btnImCopy"><span class="btn-ic" data-ic="copy"></span> 요약 텍스트 복사</button>
+      </div>
+    </div>
+    <div class="card no-print">
+      <div class="form-row">
+        <label class="field grow"><span>사업 위치 (참고 기재 — 실제 상세주소·개인정보는 쓰지 마세요)</span><input type="text" data-bind="im.location" placeholder="예: 포항시 북구 흥해읍 일원"></label>
+        <label class="field grow"><span>대주(금융기관) 표기</span><input type="text" data-bind="im.lenderName" placeholder="예: 대주 금융기관"></label>
+      </div>
+    </div>
+    <div class="card no-print">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="check"></span> 인허가·책임준공·신탁 10대 체크리스트</h3>
+        <span class="card-sub">상태를 바꾸면 IM 요약서에 자동 반영됩니다</span>
+      </div>
+      <div id="imChecklist"></div>
+    </div>
+    <div id="imDoc" class="im-sheet"></div>
+  </section>
+
+  <!-- ============ TAB 10: 비교표 · 데이터 한계 · 프로젝트 저장소 ============ -->
+  <section class="tab-panel" data-panel="about" role="tabpanel" aria-label="일반 카테고리 비교와 한계와 저장소">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="contrast"></span> 일반 카테고리 비교표 · 데이터 한계 · 프로젝트 저장소</h2>
+      <span class="section-sub">경쟁사 실명 0건 · 일반 카테고리 기준</span>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ic-wrap" data-ic="contrast"></span> 일반 카테고리 비교 (실명 0건)</h3></div>
+      <div class="table-wrap" id="compareTable"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ic-wrap" data-ic="info"></span> 데이터 한계 고지 — 가정치와 사용자 입력의 구분</h3></div>
+      <ul id="limitList" class="fact-list"></ul>
+    </div>
+    <div class="card" id="storageCard">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="save"></span> 프로젝트 저장소 (최대 20개 · 이 브라우저에만)</h3>
+        <div class="head-actions">
+          <button type="button" class="btn ghost" id="btnExportJson"><span class="btn-ic" data-ic="download"></span> JSON 백업</button>
+          <label class="btn ghost file-btn"><span class="btn-ic" data-ic="upload"></span> JSON 불러오기<input type="file" id="importFile" accept="application/json,.json"></label>
+          <button type="button" class="btn ghost" id="btnReset"><span class="btn-ic" data-ic="refresh"></span> 기본값(프리셋 1)으로</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="field grow"><span>저장 이름</span><input type="text" id="saveName" placeholder="예: 흥해읍 근생 5층 — 30% 역산 후"></label>
+        <button type="button" class="btn primary" id="btnSaveProj"><span class="btn-ic" data-ic="save"></span> 현재 시나리오 저장</button>
+      </div>
+      <div id="savedList" class="saved-list"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <strong>⚗️ PM 연금술사 1.0</strong>
+      <span>토지→인허가→브릿지→본PF→시공→준공→분양·임대·매각 · 무료 오프라인 PWA · 외부 자산 0건 · 입력 데이터는 이 브라우저 localStorage에만 저장</span>
+      <span class="foot-note">참고용 시뮬레이션 · 세무·법률·투자 자문 아님 · 2026 PF 규제는 2026-10-13 발표 실행방안 기반 단순화 모델</span>
+    </div>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
