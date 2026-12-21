@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ko" data-fs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소기업총무실 (SMB Office Hub) — 인사·급여·세무·경비업 행정 올인원</title>
+<meta name="description" content="소기업총무실 (SMB Office Hub) v1.0 — 직원 명부·4대보험·급여대장·원천세·연차·퇴직금·경비업 경찰서 배치신고·범죄경력조회·법인카드 분류·세무 캘린더·문서 양식을 한 화면에서 관리하는 무료 오프라인 PWA. 모든 데이터는 브라우저 localStorage에만 저장되며 외부 전송 0건. 공식 포털 자동 신고는 지원하지 않으며 직링크로 직접 제출합니다.">
+<meta name="theme-color" content="#2456e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="소기업총무실">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 자체 제작 3D 입체 인라인 SVG 아이콘 그라데이션 정의 (외부 자산 0건) -->
+<svg id="smbDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="sg-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa8ff"/><stop offset=".5" stop-color="#2f63f0"/><stop offset="1" stop-color="#173a9e"/></linearGradient>
+    <linearGradient id="sg-navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5ca8"/><stop offset=".55" stop-color="#13265c"/><stop offset="1" stop-color="#081330"/></linearGradient>
+    <linearGradient id="sg-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7c8"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="sg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f5a623"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="sg-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".5" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+    <linearGradient id="sg-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb4b4"/><stop offset=".5" stop-color="#ff6b6b"/><stop offset="1" stop-color="#c81e4e"/></linearGradient>
+    <linearGradient id="sg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="sg-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="sg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#9d174d"/></linearGradient>
+    <linearGradient id="sg-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".5" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <linearGradient id="sg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99f6e4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="sg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fca5a5"/><stop offset=".5" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></linearGradient>
+    <linearGradient id="sg-lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f99d"/><stop offset=".5" stop-color="#84cc16"/><stop offset="1" stop-color="#3f6212"/></linearGradient>
+    <filter id="sg-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#0b1b3f" flood-opacity=".35"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="소기업총무실 홈">
+      <span class="brand-logo" id="brandLogo"></span>
+      <span class="brand-text">
+        <strong>소기업총무실</strong>
+        <small>SMB Office Hub · v1.0</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="fs-group" role="group" aria-label="글자 크기 설정">
+        <button type="button" class="fs-btn" data-size="0">기본</button>
+        <button type="button" class="fs-btn" data-size="1">크게</button>
+        <button type="button" class="fs-btn" data-size="2">아주 크게</button>
+      </div>
+      <button type="button" id="btnShare" class="btn share-pill" aria-label="공유하기">
+        <span class="btn-ic" id="shareIcon"></span><span class="share-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><span id="heroEyebrowIc"></span> 소기업 올인원 총무 데스크 · 무료 오프라인 PWA</span>
+      <h1>총무·인사·급여·세무·경비업 행정까지,<br><em>한 화면</em>에서 끝내는 소기업 사무실</h1>
+      <p>직원 명부부터 <b>4대보험</b>, <b>급여대장·급여명세서</b>, <b>원천세</b>, <b>연차·퇴직금</b>,
+        <b>경비원 배치신고(D-7)</b>·<b>범죄경력 조회 동의</b>, <b>법인카드 자동 분류</b>, <b>세무 캘린더</b>,
+        <b>회사 만료일 대장</b>, <b>A4 문서 양식 10종</b>까지 — 사무 전담 직원 없이 혼자서도 놓치지 않게 정리해 드립니다.</p>
+      <div class="hero-chips">
+        <span class="chip">가입·로그인 없음</span>
+        <span class="chip">외부 전송 0건</span>
+        <span class="chip">오프라인 PWA</span>
+        <span class="chip">큰 글씨 모드</span>
+        <span class="chip">자체 3D 아이콘 60종</span>
+        <span class="chip">참고용 계산 · 정직 고지</span>
+        <span class="chip">가상 샘플 데이터</span>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual" aria-hidden="true"></div>
+  </section>
+
+  <section class="honest-banner" id="honestBanner" role="note" aria-label="정직한 한계 안내">
+    <span class="honest-ic" id="honestIc"></span>
+    <div>
+      <strong>정직한 한계 안내 — 먼저 읽어 주세요</strong>
+      <p>이 앱은 <b>정적 GitHub Pages 웹앱(PWA)</b>입니다. <b>홈택스·4대보험·경찰민원24·범죄경력회보서 시스템에 자동 신고·자동 조회하거나, 법인 통장·카드를 자동 연동하지 못합니다.</b>
+        모든 계산(4대보험 요율·근로소득세·연차·퇴직금·수당)은 <b>신고·기안 준비용 참고 계산</b>이며, 요율·법령이 바뀌면 [설정]에서 직접 고칠 수 있습니다.
+        최종 신고·납부·조회는 각 모듈의 <b>공식 포털 직링크</b>에서 본인 인증 후 직접 제출하시고, 중요한 판단은 세무사·노무사에게 확인하세요.
+        <b>AI 총무 체크 비서</b>는 외부 AI(LLM)에 연결되지 않은 <b>규칙 기반 오프라인 도우미</b>입니다. 입력하신 데이터는 이 브라우저의 <b>localStorage에만</b> 저장됩니다.</p>
+    </div>
+  </section>
+
+  <section id="pgGuideBox" class="guide-box" aria-label="온보딩 안내">
+    <div class="guide-head">
+      <span class="guide-ic" id="guideIc"></span>
+      <h2>처음 오셨나요? <small>이 플랫폼은? · 사용 방법 · 추천 대상</small></h2>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-col">
+        <h3><span class="guide-num">1</span> 이 플랫폼은?</h3>
+        <p>34년 된 소기업을 사무 직원 없이 혼자 운영하는 대표님이 <b>인사·급여·4대보험·원천세·경비업(경찰서) 행정·법인카드 분류·세무 일정·회사 양식</b>을
+          한 곳에서 준비·관리하도록 만든 <b>무료 올인원 총무 데스크</b>입니다. 기본 값은 <b>가상의 회사·가상 직원</b>으로 채워져 있고,
+          [설정 · 우리 회사 프로필]에 우리 회사 정보를 넣으면 모든 A4 양식·급여명세서·배치신고 준비표에 자동으로 반영됩니다.
+          데이터는 <b>브라우저 localStorage에만</b> 저장되고 외부로 전송되지 않습니다.</p>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">2</span> 사용 방법 (3단계)</h3>
+        <ol>
+          <li><b>회사 프로필·직원 등록</b> — [설정]에서 상호·대표자·관할 세무서/경찰서를 입력하고, [직원·4대보험]에서 직원과 <b>보수월액</b>을 등록합니다.</li>
+          <li><b>매달 흐름 따라가기</b> — [급여·원천세]에서 급여대장·명세서를 만들고, [오늘의 총무]의 <b>D-Day 레이더</b>와 [세무 캘린더]·[만료일 대장]으로 마감을 놓치지 않습니다.</li>
+          <li><b>신고·제출은 공식 포털에서</b> — [경비업·경찰서]의 배치신고 준비표·동의 안내문과 [문서 양식]의 A4 양식을 인쇄해 공식 포털(홈택스·4대보험·경찰민원24)에 직접 제출합니다.</li>
+        </ol>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">3</span> 추천 대상</h3>
+        <ul>
+          <li>사무 전담 직원 없이 <b>인사·급여·세무를 혼자</b> 챙기는 소기업·법인 대표님</li>
+          <li><b>경비업(경비원 배치·경력조회·교육)</b> 행정을 매번 검색해 가며 처리하는 1인 총무</li>
+          <li>구식 양식과 엑셀 대신 <b>최신 A4 양식과 자동 계산</b>으로 정리하고 싶은 50~60대 대표님</li>
+          <li>세무사·노무사에게 <b>월말 자료를 깔끔하게 전달</b>하고 싶은 사업장</li>
+        </ul>
+      </article>
+    </div>
+    <p class="guide-foot">※ 위 안내는 <b>소기업총무실 v1.0</b>의 사용 안내이며, 법률·세무 자문이 아닙니다. 최종 제출·신고는 공식 기관의 최신 안내를 확인하세요.</p>
+  </section>
+
+  <nav id="tabbar" class="tabs" role="tablist" aria-label="주요 기능 탭"></nav>
+
+  <!-- ============ TAB 1: 오늘의 총무 데스크 ============ -->
+  <section class="tab-panel active" data-panel="dashboard" role="tabpanel" aria-label="오늘의 총무 데스크">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="dashboard"></span> 오늘의 총무 데스크</h2>
+      <span class="section-sub" id="dashToday"></span>
+    </div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="grid-2">
+      <div class="card" id="radarCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="target"></span> D-Day 마감 레이더</h3>
+          <span class="card-sub">세금·4대보험·급여·경비업·만료일을 날짜순으로</span>
+        </div>
+        <div id="radarList"></div>
+      </div>
+      <div class="card" id="quickCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="sparkle"></span> 원클릭 빠른 작업</h3>
+        </div>
+        <div class="quick-grid" id="quickActions"></div>
+      </div>
+    </div>
+
+    <div class="card" id="expiryCard">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="hourglass"></span> 회사 계약·인허가·보험·차량 만료일 D-Day 대장</h3>
+        <span class="card-sub">D-30 주의 · D-7 긴급 경보 · 이 기기에만 저장</span>
+      </div>
+      <div class="expiry-summary" id="expirySummary"></div>
+      <div id="expiryList"></div>
+      <details class="add-box" id="expiryAddBox">
+        <summary><span class="plus-dot">+</span> 만료일 항목 추가</summary>
+        <div class="form-row">
+          <label class="field grow"><span>항목명</span><input type="text" id="exTitle" placeholder="예: 경비업 배상책임보험 갱신"></label>
+          <label class="field"><span>구분</span><select id="exCategory"></select></label>
+          <label class="field"><span>만료일</span><input type="date" id="exDue"></label>
+          <label class="field"><span>담당</span><input type="text" id="exOwner" placeholder="총무"></label>
+        </div>
+        <div class="form-row">
+          <label class="field grow"><span>메모 (선택)</span><input type="text" id="exMemo" placeholder="갱신 조건·담당 연락처 등"></label>
+          <button type="button" class="btn primary" id="btnAddExpiry"><span class="btn-ic" data-ic="plus"></span> 추가</button>
+        </div>
+        <p class="hint">가상 샘플 4건이 기본으로 들어 있습니다. 추가·수정·삭제한 내용은 이 브라우저에만 저장됩니다.</p>
+      </details>
+    </div>
+
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="list"></span> 전체 모듈 한눈에 보기</h2>
+    </div>
+    <div class="module-grid" id="moduleGrid"></div>
+  </section>
+
+  <!-- ============ TAB 2: 직원 명부 · 4대보험 ============ -->
+  <section class="tab-panel" data-panel="staff" role="tabpanel" aria-label="직원 명부와 4대보험">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="users"></span> 직원 명부 · 입사/퇴사 · 4대보험</h2>
+      <div class="head-actions">
+        <button type="button" class="btn primary" id="btnAddEmployee"><span class="btn-ic" data-ic="userPlus"></span> 직원 추가</button>
+        <button type="button" class="btn ghost" id="btnStaffCsv"><span class="btn-ic" data-ic="download"></span> 명부·부담금 CSV</button>
+        <button type="button" class="btn ghost" id="btnInsReport"><span class="btn-ic" data-ic="print"></span> 취득·상실 사전표 A4</button>
+      </div>
+    </div>
+    <div class="kpi-grid small" id="staffKpi"></div>
+    <div class="toolbar">
+      <div class="chip-tabs" id="staffFilter" role="group" aria-label="직원 필터"></div>
+      <span class="toolbar-note">샘플 직원 5명은 가상 인물입니다. 수정·삭제·추가 모두 이 브라우저에만 저장됩니다.</span>
+    </div>
+    <div id="staffList" class="emp-list"></div>
+
+    <div class="grid-2">
+      <div class="card" id="insCalcCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="shieldCheck"></span> 4대보험 부담금 간편 계산기</h3>
+          <span class="card-sub">보수월액 기준 · 참고 요율</span>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>직원 선택 (자동 입력)</span><select id="insEmpSelect"></select></label>
+          <label class="field grow"><span>보수월액 (원)</span><input type="number" id="insBaseInput" min="0" step="10000" value="3200000"></label>
+        </div>
+        <div id="insResult"></div>
+        <p class="hint">요율은 [설정]에서 고칠 수 있습니다. 실제 고지서 금액과 다를 수 있으므로 납부 전 공단 고지액을 확인하세요. 국민연금·건강보험 상·하한액, 감면·경감은 반영하지 않은 단순 참고 계산입니다.</p>
+      </div>
+
+      <div class="card" id="annualLeaveCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="calendar"></span> 연차 발생·잔여·연차수당 참고 계산기</h3>
+          <span class="card-sub">입사일 기준 · 근로기준법 참고</span>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>직원 선택 (자동 입력)</span><select id="alEmpSelect"></select></label>
+          <label class="field"><span>입사일</span><input type="date" id="alHire"></label>
+          <label class="field"><span>기준일</span><input type="date" id="alRef"></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>올해 사용일수</span><input type="number" id="alUsed" min="0" step="0.5" value="0"></label>
+          <label class="field"><span>월 통상임금 (원)</span><input type="number" id="alWage" min="0" step="10000" value="3200000"></label>
+          <label class="field"><span>1일 소정근로시간</span><input type="number" id="alDayHours" min="1" max="12" step="1" value="8"></label>
+        </div>
+        <div id="alResult"></div>
+        <p class="hint">발생 일수는 근로기준법 제60조를 참고한 <b>단순 계산</b>입니다(1년 미만: 매월 개근 시 1일, 1년 이상: 15일 + 최초 1년 초과 근속 2년마다 1일 가산, 최대 25일). 회계연도 기준·출산·육아휴직·촉진제 등 특례와 소정근로시간 8시간 미만 비례는 반영하지 않았으니 노무사 확인 후 사용하세요.</p>
+      </div>
+    </div>
+
+    <div class="card" id="hireChecklistCard">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="clipboard"></span> 입사·퇴사 체크리스트</h3>
+        <span class="card-sub">4대보험 기한 · 경비원 추가 절차</span>
+      </div>
+      <div class="grid-2 checklist-cols">
+        <div>
+          <h4 class="mini-head"><span class="ic-wrap" data-ic="userPlus"></span> 입사 시</h4>
+          <ul class="check-list" id="hireList"></ul>
+        </div>
+        <div>
+          <h4 class="mini-head"><span class="ic-wrap" data-ic="userMinus"></span> 퇴사 시</h4>
+          <ul class="check-list" id="retireList"></ul>
+        </div>
+      </div>
+      <div class="link-row" id="staffLinks"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3: 급여대장 · 원천세 ============ -->
+  <section class="tab-panel" data-panel="payroll" role="tabpanel" aria-label="급여대장과 원천세">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="wallet"></span> 급여대장 · 급여명세서 · 원천세 연동</h2>
+      <div class="head-actions">
+        <button type="button" class="btn ghost" id="btnPayrollSync"><span class="btn-ic" data-ic="refresh"></span> 명부 보수월액과 동기화</button>
+        <button type="button" class="btn ghost" id="btnPayCsv"><span class="btn-ic" data-ic="download"></span> 급여대장 CSV</button>
+        <button type="button" class="btn primary" id="btnWithholding"><span class="btn-ic" data-ic="receipt"></span> 원천세 요약표</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="field inline"><span>귀속 연월</span><input type="month" id="payMonth"></label>
+      <label class="field inline"><span>신고 방식</span>
+        <select id="payFiling">
+          <option value="monthly">매월납 (매월 10일)</option>
+          <option value="semi">반기납 (1·7월 10일, 20인 이하)</option>
+        </select>
+      </label>
+      <span class="toolbar-note">기본급은 직원 명부의 <b>4대보험 보수월액</b>과 자동 연동되며, 직접 수정하면 그 달의 값이 저장됩니다.</span>
+    </div>
+    <div class="kpi-grid" id="paySummary"></div>
+    <div id="payList" class="pay-list"></div>
+
+    <div class="card" id="withholdingBox">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="receipt"></span> 원천징수 이행상황신고 사전 요약표</h3>
+        <button type="button" class="btn ghost small" id="btnWithholdingPrint"><span class="btn-ic" data-ic="print"></span> A4 인쇄</button>
+      </div>
+      <div id="withholdingBody"></div>
+    </div>
+
+    <div class="card" id="severanceCard">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="coins"></span> 퇴직금 참고 계산기</h3>
+        <span class="card-sub">근속 1년 이상 · 평균임금 기준 참고</span>
+      </div>
+      <div class="form-row">
+        <label class="field"><span>직원 선택 (자동 입력)</span><select id="svEmpSelect"></select></label>
+        <label class="field"><span>입사일</span><input type="date" id="svHire"></label>
+        <label class="field"><span>퇴사일</span><input type="date" id="svRetire"></label>
+        <label class="field grow"><span>직전 3개월 평균 월급 (원)</span><input type="number" id="svWage" min="0" step="10000"></label>
+      </div>
+      <div class="form-row">
+        <label class="field grow"><span>참고: 비교할 통상임금 월액 (원, 선택)</span><input type="number" id="svOrdinary" min="0" step="10000" placeholder="비우면 미비교"></label>
+        <label class="field"><span>3개월 총 일수</span><input type="number" id="svDays" min="89" max="92" step="1" value="92"></label>
+      </div>
+      <div id="svResult"></div>
+      <p class="hint">퇴직금 = 1일 평균임금 × 30일 × (총 근속일수 ÷ 365), 1일 평균임금 = 최근 3개월 임금총액 ÷ 그 기간의 역일수(참고값 92일, 직접 수정 가능). <b>실제로는 평균임금과 통상임금 중 큰 금액을 기준으로 하며</b>, 상여금·연차수당·수당 포함 여부에 따라 달라집니다. 지급 의무·기한·퇴직연금은 노무사에게 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4: 경비업 · 경찰서 ============ -->
+  <section class="tab-panel" data-panel="security" role="tabpanel" aria-label="경비업 경찰서 행정">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="shield"></span> 경비업 특화 · 경찰서 행정 센터</h2>
+      <div class="head-actions">
+        <button type="button" class="btn primary" id="btnPlacementReport"><span class="btn-ic" data-ic="print"></span> 배치신고 사전 준비표 A4</button>
+      </div>
+    </div>
+    <div class="kpi-grid small" id="secKpi"></div>
+
+    <div class="card" id="secLawBox">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="law"></span> 경비원 배치(배치폐지) 신고 · 공식 근거</h3>
+        <span class="card-sub">경비업법 제18조 제2항 · 시행규칙 제24조 · 별지 제15호</span>
+      </div>
+      <div class="law-grid">
+        <div class="law-item"><b>배치·연장</b><span>20일 이상 경비원을 배치하거나 기간을 연장할 때 → <b>배치한 후 7일 이내</b> 관할 경찰서장에게 별지 제15호 배치신고서 제출</span></div>
+        <div class="law-item"><b>배치 전 제출</b><span>집단민원 우려(제2호)·<b>특수경비원(제3호)</b>은 기간과 관계없이 <b>배치하기 전까지</b> 제출. 특수경비원은 <b>별지 제15호의2 병력신고 및 개인정보 이용 동의서</b> 첨부</span></div>
+        <div class="law-item"><b>배치폐지</b><span>폐지한 날부터 <b>7일 이내</b> 배치폐지신고서 제출(신고서에 적은 폐지 예정일에 폐지한 경우 제외)</span></div>
+        <div class="law-item"><b>수수료·처리</b><span>수수료 <b>없음</b> · 경찰민원24 안내 처리기간 즉시(근무시간 내 3시간) · 신청서·구비서류 없음(특수 제외)</span></div>
+      </div>
+      <p class="hint">신고기한 자동 계산: 일반경비는 배치일 + 7일, 특수경비·집단민원 우려는 배치일 당일(배치 전), 배치폐지는 폐지일 + 7일. 실제 기한·서식은 경찰민원24와 관할 경찰서 안내를 최종 확인하세요.</p>
+    </div>
+
+    <div class="card" id="placementCard">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="shieldCheck"></span> 경비원 배치·배치폐지 신고 대장</h3>
+      </div>
+      <details class="add-box" id="placementAddBox" open>
+        <summary><span class="plus-dot">+</span> 배치(배치폐지) 신고 항목 추가</summary>
+        <div class="form-row">
+          <label class="field"><span>경비원</span><select id="plEmp"></select></label>
+          <label class="field grow"><span>배치장소</span><input type="text" id="plSite" placeholder="예: 가상타워 지하주차장"></label>
+          <label class="field"><span>구분</span><select id="plKind"><option value="일반경비">일반경비</option><option value="특수경비">특수경비</option><option value="집단민원 우려">집단민원 우려</option></select></label>
+          <label class="field"><span>신고 유형</span><select id="plType"><option value="배치">배치 (신규·연장)</option><option value="배치폐지">배치폐지</option></select></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>배치(개시)일</span><input type="date" id="plStart"></label>
+          <label class="field"><span>폐지(예정)일</span><input type="date" id="plEnd"></label>
+          <label class="field grow"><span>메모</span><input type="text" id="plMemo" placeholder="경비 목적·교대조·특이사항"></label>
+          <button type="button" class="btn primary" id="btnAddPlacement"><span class="btn-ic" data-ic="plus"></span> 추가</button>
+        </div>
+      </details>
+      <div id="placementList"></div>
+    </div>
+
+    <div class="card" id="bgCard">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="police"></span> 범죄·성범죄 경력 조회 관리</h3>
+        <span class="card-sub">경비업법 제17조 · 시행규칙 제22조 · 별지 제13호의5 신청서 + 별지 제13호의6 동의서</span>
+      </div>
+      <p class="hint">조회는 <b>경찰민원24</b> 또는 <b>범죄경력회보서 발급시스템(crims.police.go.kr)</b>에서 직접 신청합니다. 이 앱은 동의서 수령·요청·결과 상태만 기록합니다.
+        경찰민원24 안내 처리기간은 <b>총 14일 이내(근무일 기준)</b>이며, 별지 제13호의5 서식에는 처리기간 1일로 표기되어 있습니다 — 접수 시 관할 경찰서에 확인하세요.</p>
+      <div id="bgList"></div>
+    </div>
+
+    <div class="card" id="eduCard">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="book"></span> 신임교육 · 직무교육 이수 관리</h3>
+        <span class="card-sub">교육기관·이수증 번호·차기 직무교육 예정일</span>
+      </div>
+      <div id="eduList"></div>
+      <p class="hint">경비원 신임교육·직무교육의 주기와 시간은 경비업법령·교육기관 안내에 따라 다릅니다. 차기 교육 예정일을 직접 입력하면 D-90 이내·기한 지남을 자동으로 표시합니다.</p>
+    </div>
+
+    <div class="link-row" id="secLinks"></div>
+  </section>
+
+  <!-- ============ TAB 5: 법인카드 · 통장 분류 ============ -->
+  <section class="tab-panel" data-panel="expenses" role="tabpanel" aria-label="법인카드와 통장 내역 분류">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="card"></span> 법인 통장 · 법인카드 내역 CSV 자동 분류기</h2>
+      <div class="head-actions">
+        <button type="button" class="btn ghost" id="btnExpSample"><span class="btn-ic" data-ic="refresh"></span> 가상 샘플 복원</button>
+        <button type="button" class="btn primary" id="btnExpCsv"><span class="btn-ic" data-ic="download"></span> 세무사 전달용 분류 CSV</button>
+      </div>
+    </div>
+    <p class="honest-note"><span class="ic-wrap" data-ic="info"></span> <b>자동 연동 불가 안내:</b> 법인 통장·법인카드사와 자동으로 연동하지 않습니다. 은행·카드사에서 내려받은 CSV를 올리거나 거래내역을 붙여넣어 이 브라우저 안에서만 분류합니다. (파일은 서버로 전송되지 않습니다.)</p>
+
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="upload"></span> CSV 파일 올리거나 붙여넣기</h3>
+        <span class="card-sub">한글 헤더 자동 인식: 일자 · 적요/가맹점 · 출금/금액 · 입금 · 구분</span>
+      </div>
+      <div class="form-row">
+        <label class="field grow"><span>CSV 파일 선택 (UTF-8 / EUC-KR 자동 시도)</span><input type="file" id="cardCsvFile" accept=".csv,text/csv,.txt"></label>
+      </div>
+      <div class="form-row align-top">
+        <label class="field grow"><span>또는 거래내역 직접 붙여넣기 (탭·쉼표 구분)</span>
+          <textarea id="cardPaste" rows="4" placeholder="예)&#10;일자,적요,출금,입금,구분&#10;2026-12-22,가상주유소,55000,,카드&#10;2026-12-23,가상문구,12000,,카드"></textarea>
+        </label>
+      </div>
+      <div class="form-row">
+        <button type="button" class="btn primary" id="btnParsePaste"><span class="btn-ic" data-ic="upload"></span> 붙여넣은 내역 분류하기</button>
+        <span class="hint" id="parseStatus"></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid small" id="expSummary"></div>
+
+    <div class="grid-2">
+      <div class="card" id="expDonutCard">
+        <div class="card-head"><h3><span class="ic-wrap" data-ic="donut"></span> 카테고리별 지출 비중</h3></div>
+        <div id="expDonut"></div>
+      </div>
+      <div class="card" id="expBarCard">
+        <div class="card-head"><h3><span class="ic-wrap" data-ic="chart"></span> 월별 지출 합계</h3></div>
+        <div id="expBars"></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="field inline"><span>귀속 월</span><select id="expMonthFilter"></select></label>
+      <label class="check inline"><input type="checkbox" id="expUncatOnly"> <span>미분류만 보기</span></label>
+      <span class="toolbar-note" id="expCountNote"></span>
+    </div>
+    <div class="tbl-wrap"><table class="tbl" id="expTable">
+      <thead><tr><th>일자</th><th>가맹점·적요</th><th class="num">금액</th><th>구분</th><th>계정과목(수정 가능)</th><th>적격증빙 점검</th><th></th></tr></thead>
+      <tbody id="expList"></tbody>
+    </table></div>
+    <p class="hint">적격증빙 점검 배지: <b>3만 원 초과</b>는 증빙 확인, <b>주말·심야(22시~06시)</b> 또는 <b>미분류</b>는 주의로 표시합니다. 접대비·차량유지비 등은 세법상 적격증빙 요건이 다를 수 있으니 세무사에게 확인하세요.</p>
+  </section>
+
+  <!-- ============ TAB 6: 세무 캘린더 ============ -->
+  <section class="tab-panel" data-panel="taxcal" role="tabpanel" aria-label="세무 캘린더">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="calendar"></span> 세무 캘린더 · 부가세 · 법인세 · 원천세 준비함</h2>
+      <div class="head-actions">
+        <button type="button" class="btn primary" id="btnIcs"><span class="btn-ic" data-ic="download"></span> 캘린더(.ics) 내려받기</button>
+      </div>
+    </div>
+    <p class="honest-note"><span class="ic-wrap" data-ic="info"></span> <b>순연 안내:</b> 법정기한이 주말·공휴일이면 다음 영업일로 순연됩니다(국세기본법 제5조). 아래 일정은 12월 결산 법인·일반 사업장 기준 <b>참고 일정표</b>이며, 토·일요일은 자동으로 순연 표시하지만 <b>공휴일은 반영하지 않습니다</b> — 실제 기한은 홈택스·공단 안내를 확인하세요.</p>
+    <div class="toolbar">
+      <label class="field inline"><span>연도</span><select id="taxYear"></select></label>
+      <label class="field inline"><span>월 필터</span><select id="taxMonth"></select></label>
+      <span class="toolbar-note" id="taxProgress"></span>
+    </div>
+    <div id="taxList" class="tax-list"></div>
+
+    <div class="card" id="taxChecklistCard">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="folder"></span> 세무사 월말 전달 자료 12항목 체크리스트</h3>
+        <button type="button" class="btn ghost small" id="btnTaxcover"><span class="btn-ic" data-ic="doc"></span> 커버시트 만들기</button>
+      </div>
+      <div id="taxChecklist"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 7: 문서 양식 ============ -->
+  <section class="tab-panel" data-panel="docs" role="tabpanel" aria-label="문서 양식 라이브러리">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="docs"></span> 최신 표준 문서 · 양식 라이브러리 (10종)</h2>
+      <span class="section-sub">[우리 회사 프로필] + [직원 선택]만으로 자동 채워지는 A4 양식</span>
+    </div>
+    <div class="doc-grid" id="docGrid"></div>
+    <div class="card" id="docCard">
+      <div class="card-head">
+        <h3 id="docTitle"><span class="ic-wrap" data-ic="doc"></span> 문서를 선택하세요</h3>
+        <div class="head-actions">
+          <button type="button" class="btn primary" id="btnDocPrint"><span class="btn-ic" data-ic="print"></span> A4 인쇄</button>
+          <button type="button" class="btn ghost" id="btnDocHtml"><span class="btn-ic" data-ic="download"></span> HTML 저장</button>
+          <button type="button" class="btn ghost" id="btnDocCopy"><span class="btn-ic" data-ic="copy"></span> 텍스트 복사</button>
+        </div>
+      </div>
+      <div id="docControls" class="doc-controls"></div>
+      <div class="a4-stage"><div id="docPreview" class="a4"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 8: AI 총무 비서 ============ -->
+  <section class="tab-panel" data-panel="assistant" role="tabpanel" aria-label="AI 총무 체크 비서">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="robot"></span> AI 총무 체크 비서</h2>
+      <span class="section-sub">규칙 기반 오프라인 도우미</span>
+    </div>
+    <div class="ai-notice" id="aiNotice"></div>
+    <div class="quick-grid" id="aiChips"></div>
+    <div class="card ai-card">
+      <div id="aiLog" class="ai-log" aria-live="polite"></div>
+      <div class="ai-input-row">
+        <input type="text" id="aiInput" placeholder="예: 경비원 새로 뽑았어 / 급여날 뭐 챙겨? / 부가세 신고 준비 / 법인카드 미분류">
+        <button type="button" class="btn primary" id="aiSend"><span class="btn-ic" data-ic="send"></span> 물어보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 9: 비교 · 공식 포털 ============ -->
+  <section class="tab-panel" data-panel="compare" role="tabpanel" aria-label="카테고리 비교와 공식 포털">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="scales"></span> 카테고리 비교표 · 공식 포털 모음</h2>
+      <span class="section-sub">민간 서비스 실명 0건 — 일반 카테고리 비교</span>
+    </div>
+    <div class="tbl-wrap"><table class="tbl compare-tbl" id="compareTable"></table></div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ic-wrap" data-ic="link"></span> 공식 기관 포털 직링크</h3>
+        <span class="card-sub">모든 신고·조회·납부는 공식 포털에서 본인 인증 후 직접 진행합니다</span>
+      </div>
+      <div class="portal-grid" id="portalGrid"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ic-wrap" data-ic="flag"></span> 추천 사용 순서 (한 달 흐름)</h3></div>
+      <ol class="flow-steps" id="flowSteps"></ol>
+    </div>
+  </section>
+
+  <!-- ============ TAB 10: 설정 · 백업 ============ -->
+  <section class="tab-panel" data-panel="settings" role="tabpanel" aria-label="설정과 백업">
+    <div class="section-head">
+      <h2><span class="ic-wrap" data-ic="gear"></span> 설정 · 우리 회사 프로필 · 요율 · 백업</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card" id="profileCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="office"></span> 우리 회사 프로필</h3>
+          <span class="card-sub">모든 양식에 자동 반영 · 로컬 저장 전용</span>
+        </div>
+        <div class="form-grid">
+          <label class="field"><span>상호</span><input type="text" id="pfCompany"></label>
+          <label class="field"><span>대표자</span><input type="text" id="pfOwner"></label>
+          <label class="field"><span>사업자등록번호 (선택)</span><input type="text" id="pfBizNo" placeholder="000-00-00000"></label>
+          <label class="field"><span>관할 세무서</span><input type="text" id="pfTaxOffice"></label>
+          <label class="field"><span>관할 경찰서</span><input type="text" id="pfPoliceStation"></label>
+          <label class="field"><span>급여 지급일 (매월)</span><input type="number" id="pfPayrollDay" min="1" max="31"></label>
+          <label class="field full"><span>주소</span><input type="text" id="pfAddress"></label>
+          <label class="field"><span>대표 전화</span><input type="text" id="pfPhone"></label>
+        </div>
+        <div class="form-row">
+          <button type="button" class="btn primary" id="btnSaveProfile"><span class="btn-ic" data-ic="save"></span> 프로필 저장</button>
+          <span class="hint" id="profileStatus"></span>
+        </div>
+        <p class="hint"><span class="ic-wrap" data-ic="lock"></span> 입력한 회사 정보는 공개 코드에 저장되지 않으며, <b>이 브라우저의 localStorage에만</b> 저장됩니다. 백업 JSON을 내려받아 두면 다른 기기에서 복원할 수 있습니다.</p>
+      </div>
+
+      <div class="card" id="ratesCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="calculator"></span> 4대보험 참고 요율 설정</h3>
+          <button type="button" class="btn ghost small" id="btnResetRates"><span class="btn-ic" data-ic="refresh"></span> 기본값 복원</button>
+        </div>
+        <div class="form-grid rates-grid">
+          <label class="field"><span>국민연금 (근로자, %)</span><input type="number" id="rtPension" step="0.001" min="0"></label>
+          <label class="field"><span>건강보험 (근로자, %)</span><input type="number" id="rtHealth" step="0.001" min="0"></label>
+          <label class="field"><span>장기요양 (건강보험료 대비, %)</span><input type="number" id="rtLtc" step="0.001" min="0"></label>
+          <label class="field"><span>고용보험 근로자 (%)</span><input type="number" id="rtEmpWorker" step="0.001" min="0"></label>
+          <label class="field"><span>고용보험 사업주 (%)</span><input type="number" id="rtEmpEmployer" step="0.001" min="0"></label>
+          <label class="field"><span>고용안정·직능 사업주 (%)</span><input type="number" id="rtEmpStab" step="0.001" min="0"></label>
+          <label class="field"><span>산재보험 사업주 (%)</span><input type="number" id="rtIndustrial" step="0.001" min="0"></label>
+        </div>
+        <div class="form-row">
+          <button type="button" class="btn primary" id="btnSaveRates"><span class="btn-ic" data-ic="save"></span> 요율 저장</button>
+          <span class="hint" id="ratesStatus"></span>
+        </div>
+        <p class="hint">기본값은 참고 요율입니다(국민연금 근로자 4.5%, 건강보험 근로자 3.545%, 장기요양 = 건강보험료 × 12.95%, 고용보험 근로자 0.9%·사업주 0.9%+고용안정 0.25%, 산재 사업주 0.85% 예시). 요율은 매년·사업장마다 달라질 수 있으니 최신 고지서·공단 안내에 맞춰 직접 수정하세요.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="backupCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="folder"></span> 백업 · 복원 · 초기화</h3>
+        </div>
+        <div class="form-row">
+          <button type="button" class="btn primary" id="btnBackup"><span class="btn-ic" data-ic="download"></span> 전체 JSON 백업 내려받기</button>
+          <label class="btn ghost file-btn"><span class="btn-ic" data-ic="upload"></span> 백업 JSON 불러오기<input type="file" id="backupFile" accept="application/json,.json"></label>
+        </div>
+        <div class="form-row align-top">
+          <label class="field grow"><span>또는 백업 JSON 붙여넣기</span><textarea id="backupPaste" rows="3" placeholder='{"profile":{...},"employees":[...]}'></textarea></label>
+        </div>
+        <div class="form-row">
+          <button type="button" class="btn ghost" id="btnRestorePaste"><span class="btn-ic" data-ic="upload"></span> 붙여넣은 JSON 복원</button>
+          <button type="button" class="btn ghost" id="btnRestoreSample"><span class="btn-ic" data-ic="refresh"></span> 가상 샘플 복구</button>
+          <button type="button" class="btn danger" id="btnResetAll"><span class="btn-ic" data-ic="trash"></span> 전체 초기화</button>
+        </div>
+        <p class="hint" id="dataStats"></p>
+      </div>
+
+      <div class="card" id="appInfoCard">
+        <div class="card-head">
+          <h3><span class="ic-wrap" data-ic="mobile"></span> 앱 정보 · 설치 안내</h3>
+        </div>
+        <ul class="info-list">
+          <li><span>앱 이름</span><b>소기업총무실 (SMB Office Hub) v1.0.0</b></li>
+          <li><span>서비스 워커 캐시</span><b>smbofficehub-shell-v1.0.0</b></li>
+          <li><span>공개 주소</span><b class="mono">a01047442488-oss.github.io/korea-free-hub/smb-office-hub/</b></li>
+          <li><span>데이터 저장</span><b>브라우저 localStorage · 외부 전송 0건</b></li>
+          <li><span>글자 크기</span><b id="fsStatus">기본</b></li>
+        </ul>
+        <p class="hint"><b>PWA 설치:</b> Android Chrome은 주소창 메뉴 ⋮ → <b>앱 설치</b>(또는 홈 화면에 추가), iPhone Safari는 공유 → <b>홈 화면에 추가</b>. 한 번 온라인으로 연 뒤에는 비행기 모드에서도 열립니다.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo" id="footerLogo"></span>
+    <div>
+      <b>소기업총무실 (SMB Office Hub) v1.0.0</b>
+      <p>인사·급여·세무·경비업 행정 올인원 · 무료 오프라인 PWA · 외부 자산 0건 · 자체 3D 아이콘 60종 · SW 캐시 smbofficehub-shell-v1.0.0</p>
+      <p class="footer-note">모든 계산과 양식은 참고용이며 법률·세무 자문이 아닙니다. 공식 신고·납부·조회는 홈택스·4대보험·경찰민원24 등 공식 포털에서 직접 진행하세요. 데이터는 이 브라우저에만 저장됩니다.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 인쇄 전용 A4 영역 (화면에서는 숨김, @media print 에서만 표시) -->
+<div id="printArea" aria-hidden="true"></div>
+
+<!-- 직원 추가·수정 모달 -->
+<div class="modal-backdrop" id="empModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="empModalTitle">
+    <div class="modal-head">
+      <h3 id="empModalTitle">직원 추가</h3>
+      <button type="button" class="icon-btn" id="btnCloseEmpModal" aria-label="닫기"><span data-ic="trash"></span></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="emId">
+      <div class="form-grid">
+        <label class="field"><span>성명 (가명 사용 가능)</span><input type="text" id="emName" placeholder="예: 김민수"></label>
+        <label class="field"><span>직무 구분</span><select id="emRole"></select></label>
+        <label class="field"><span>담당 업무·직책</span><input type="text" id="emDuty" placeholder="예: 총무·회계 담당"></label>
+        <label class="field"><span>재직 상태</span><select id="emStatus"><option value="재직">재직</option><option value="휴직">휴직</option><option value="퇴사">퇴사</option></select></label>
+        <label class="field"><span>입사일</span><input type="date" id="emHireDate"></label>
+        <label class="field"><span>퇴사일 (퇴사 시)</span><input type="date" id="emRetireDate"></label>
+        <label class="field"><span>4대보험 보수월액 (원)</span><input type="number" id="emInsBase" min="0" step="10000" placeholder="3200000"></label>
+        <label class="field"><span>시급 (단시간, 선택)</span><input type="number" id="emHourlyWage" min="0" step="100"></label>
+        <label class="field"><span>근무조·근무시간</span><input type="text" id="emShift" placeholder="예: 주간조(06~18)"></label>
+        <label class="field"><span>주 근무지</span><input type="text" id="emSite" placeholder="예: 가상타워 지하주차장"></label>
+        <label class="field"><span>생년월일 (선택)</span><input type="date" id="emBirthDate"></label>
+        <label class="field"><span>연락처 (가상 가능)</span><input type="text" id="emPhone" placeholder="000-0000-0000"></label>
+        <label class="field full"><span>주소 (선택)</span><input type="text" id="emAddress"></label>
+        <label class="field full"><span>메모</span><input type="text" id="emMemo"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="emWatchman"> <span>감시·단속적 근로자 승인 대상 (경비원 — 승인 시 연장·야간·휴일 가산수당 계산방식 확인)</span></label>
+      <p class="hint">※ 보수월액은 급여대장 기본급·4대보험 부담금 계산에 자동 연동됩니다. 입력 내용은 이 브라우저에만 저장됩니다.</p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn ghost" id="btnCancelEmp">취소</button>
+      <button type="button" class="btn primary" id="btnSaveEmp"><span class="btn-ic" data-ic="save"></span> 저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
