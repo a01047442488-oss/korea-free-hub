@@ -681,6 +681,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   body{background:#fff}
 }
 </style>
+
+<script src="../shared/pwa-install.js" defer data-app="필지가설계3D" data-no-fab="1"></script>
 </head>
 <body>
 <header class="topbar">
@@ -4849,7 +4851,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   }
 
   /* ---------- 모달·토스트·탭 ---------- */
-  function openInstall() { $('installModal').classList.add('on'); }
+  function openInstall() {
+    if (window.PWAInstall && typeof window.PWAInstall.open === 'function') { window.PWAInstall.open(); return; }
+    $('installModal').classList.add('on');
+  }
   function closeInstall() { $('installModal').classList.remove('on'); }
 
   function setTab(name) {
