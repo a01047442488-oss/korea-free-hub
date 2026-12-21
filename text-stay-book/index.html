@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>숙소톡방 (Sookso Talkbang) — 문자 대화 숙소 예약 준비·무료취소 골든타임·가격 하락 추적 (무료)</title>
+<meta name="description" content="문자/대화로 적은 숙소 조건을 정리해 직거래 문의 초안을 만들고, 예약 후 가격 하락과 무료취소 골든타임을 직접 기록해 재예약 순절감액·SVG 가격 차트·.ics 달력 알림으로 관리하는 무료 오프라인 PWA. 연착·얼리체크인·특별요청 한/영 메시지, 수수료 0% 직거래 총비용 계산기, 호스트 빠른 응대 모드, 글로벌·국내 서비스 비교표. 실제 결제·자동 예약·실시간 가격 조회는 하지 않습니다.">
+<meta name="theme-color" content="#6C5CE7">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="숙소톡방">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="숙소톡방">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   숙소톡방 (Sookso Talkbang) v1.0
+   Bright Boutique Travel Theme — violet · pink · gold on light aurora
+   100% self-contained: no external fonts, images, CDN, or scripts.
+   ========================================================= */
+:root{
+  --ink:#171C36; --ink2:#2B3358; --muted:#586289; --line:#E4E8F8; --line2:#EEF1FB;
+  --bg:#F6F7FF; --card:#FFFFFF;
+  --violet:#6C5CE7; --violet-d:#4A39C8; --violet-soft:#EFEBFF; --violet-line:#D9D1FF;
+  --pink:#F0508B; --pink-d:#B92561; --pink-soft:#FFE9F1; --pink-line:#FFC9DC;
+  --cyan:#1FA6E0; --cyan-d:#0B6E9C; --cyan-soft:#E4F6FE; --cyan-line:#BDE8FA;
+  --gold:#E8941A; --gold-d:#8E5200; --gold-soft:#FFF4DC; --gold-line:#F6DDA6;
+  --green:#0E9B6C; --green-d:#056B4A; --green-soft:#E2F7EF; --green-line:#B6E8D6;
+  --orange:#F26B2E; --orange-d:#A63C0B;
+  --rose:#C53030; --rose-soft:#FDECEC; --rose-line:#F4C6C6;
+  --radius:22px; --radius-sm:14px;
+  --shadow:0 14px 36px rgba(58,56,140,.11), 0 2px 6px rgba(58,56,140,.06);
+  --shadow-sm:0 4px 14px rgba(58,56,140,.08);
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --hdr:68px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+html[data-fs="large"]{font-size:18.5px;}
+body{
+  margin:0;color:var(--ink);font-family:var(--font);line-height:1.6;letter-spacing:-.01em;
+  background:
+    radial-gradient(900px 520px at 6% -6%, rgba(214,205,255,.95) 0%, rgba(214,205,255,0) 62%),
+    radial-gradient(820px 480px at 96% -2%, rgba(255,214,232,.95) 0%, rgba(255,214,232,0) 60%),
+    radial-gradient(760px 520px at 52% 104%, rgba(206,242,255,.95) 0%, rgba(206,242,255,0) 62%),
+    var(--bg);
+  min-height:100vh;overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:var(--violet-d);}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:8px;}
+[hidden]{display:none !important;}
+
+/* ---------- 3D icon helper ---------- */
+.sprite{position:absolute;width:0;height:0;overflow:hidden;}
+.ic3{width:1.5em;height:1.5em;flex:none;display:inline-block;vertical-align:middle;}
+.ic3.xl{width:2.3em;height:2.3em;}
+.ic3.sm{width:1.15em;height:1.15em;}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(214,220,246,.8);}
+.hdr-in{max-width:1140px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--hdr);}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;}
+.logo3d{width:44px;height:44px;flex:none;display:grid;place-items:center;filter:drop-shadow(0 6px 10px rgba(108,92,231,.28));}
+.logo3d .ic3{width:44px;height:44px;}
+.brand-txt{min-width:0;}
+.brand-txt h1{margin:0;font-size:1.22rem;font-weight:900;letter-spacing:-.03em;line-height:1.15;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.brand-txt h1 .ver{font-size:.62rem;font-weight:800;color:var(--violet-d);background:var(--violet-soft);border:1px solid var(--violet-line);padding:1px 7px;border-radius:999px;letter-spacing:0;}
+.brand-txt p{margin:2px 0 0;font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:560px;}
+.hdr-tools{display:flex;align-items:center;gap:8px;flex:none;}
+.mode-switch{display:flex;background:#F1F2FC;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;}
+.mode-btn{border:0;background:transparent;border-radius:999px;padding:5px 11px 5px 7px;display:flex;align-items:center;gap:5px;font-size:.8rem;font-weight:800;color:var(--muted);white-space:nowrap;line-height:1;}
+.mode-btn .ic3{width:22px;height:22px;}
+.mode-btn.is-on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(58,56,140,.16);}
+.fs-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.78rem;font-weight:800;color:var(--ink2);white-space:nowrap;line-height:1;box-shadow:var(--shadow-sm);}
+.fs-btn[aria-pressed="true"]{background:var(--violet-soft);border-color:var(--violet-line);color:var(--violet-d);}
+.fs-btn small{font-size:.9em;}
+@media (max-width:640px){
+  .brand-txt p{display:none;}
+  .brand-txt h1{font-size:1.08rem;}
+  .logo3d,.logo3d .ic3{width:36px;height:36px;}
+  .hdr-in{padding:8px 12px;gap:6px;}
+  .mode-btn{padding:4px 8px 4px 5px;font-size:.74rem;}
+  .mode-btn .ic3{width:19px;height:19px;}
+  .fs-btn{padding:7px 9px;font-size:0;width:38px;height:38px;display:grid;place-items:center;}
+  .fs-btn::before{content:"가";font-size:.95rem;font-weight:900;}
+  .fs-btn small{display:none;}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1140px;margin:0 auto;padding:20px 18px 60px;}
+@media (max-width:640px){.wrap{padding:14px 12px 48px;}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;}
+@media (max-width:640px){.card{padding:16px;border-radius:18px;}}
+.sec-title{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:1.28rem;font-weight:900;letter-spacing:-.03em;line-height:1.3;}
+.sec-title .ic3{width:34px;height:34px;}
+.sec-sub{margin:0 0 16px;color:var(--muted);font-size:.9rem;}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:900;letter-spacing:.02em;color:var(--violet-d);background:var(--violet-soft);border:1px solid var(--violet-line);border-radius:999px;padding:3px 10px;margin-bottom:8px;}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 30px 26px;margin-bottom:16px;color:#fff;
+  background:linear-gradient(120deg,#5B4BE0 0%,#8A5CF0 34%,#E8558F 72%,#FFA25C 100%);
+  box-shadow:0 24px 60px rgba(108,92,231,.34);}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.55), rgba(255,255,255,0) 65%);pointer-events:none;}
+.hero::after{content:"";position:absolute;left:-80px;bottom:-160px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 40% 40%, rgba(130,235,255,.5), rgba(130,235,255,0) 68%);pointer-events:none;}
+.hero-in{position:relative;z-index:1;max-width:820px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.36);border-radius:999px;padding:4px 13px 4px 6px;font-size:.76rem;font-weight:800;backdrop-filter:blur(6px);}
+.hero-badge .ic3{width:24px;height:24px;filter:drop-shadow(0 3px 5px rgba(40,20,90,.3));}
+.hero h2{margin:12px 0 8px;font-size:1.9rem;line-height:1.25;font-weight:900;letter-spacing:-.035em;text-shadow:0 2px 12px rgba(40,20,90,.16);}
+.hero h2 span{background:linear-gradient(180deg,rgba(255,255,255,0) 62%,rgba(255,236,150,.62) 62%);border-radius:4px;padding:0 2px;}
+.hero p{margin:0 0 14px;font-size:.94rem;color:rgba(255,255,255,.94);max-width:700px;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.hero-pills span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.78rem;font-weight:800;border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(40,20,90,.18);}
+.hero-pills .ic3{width:20px;height:20px;}
+@media (max-width:640px){
+  .hero{padding:22px 18px 20px;border-radius:22px;}
+  .hero h2{font-size:1.4rem;}
+  .hero p{font-size:.86rem;}
+}
+
+/* ---------- guide box ---------- */
+#pgGuideBox{width:100%;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:14px;color:var(--ink);}
+#pgGuideBox .pgg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;background:linear-gradient(180deg,#FFFFFF 0%,#F7F6FF 100%);border-bottom:1px solid var(--line2);}
+#pgGuideBox.pgg-collapsed .pgg-top{border-bottom-color:transparent;}
+#pgGuideBox .pgg-top-l{display:flex;align-items:center;gap:9px;min-width:0;font-size:.95rem;font-weight:900;}
+#pgGuideBox .pgg-body{padding:16px 18px 18px;}
+.pgg-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;}
+.pgg-col h3{margin:0 0 6px;font-size:.86rem;font-weight:900;color:var(--violet-d);letter-spacing:-.01em;}
+.pgg-col h3:not(:first-child){margin-top:14px;}
+.pgg-col p{margin:0 0 4px;font-size:.84rem;color:var(--ink2);}
+.pgg-steps{margin:0;padding-left:20px;font-size:.84rem;color:var(--ink2);}
+.pgg-steps li{margin-bottom:7px;}
+.pgg-steps b{color:var(--ink);}
+.pgg-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.pgg-tags span{font-size:.76rem;font-weight:800;background:var(--violet-soft);color:var(--violet-d);border:1px solid var(--violet-line);border-radius:999px;padding:4px 10px;}
+@media (max-width:820px){.pgg-grid{grid-template-columns:1fr;gap:6px;}}
+
+/* ---------- honesty ---------- */
+.honesty{display:flex;align-items:flex-start;gap:10px;background:linear-gradient(120deg,#FFF9EC,#FFF3F8);border:1px solid var(--gold-line);border-radius:16px;padding:11px 14px;margin-bottom:16px;box-shadow:var(--shadow-sm);}
+.honesty .ic3{width:30px;height:30px;}
+.honesty p{margin:0;font-size:.82rem;color:var(--ink2);}
+.honesty b{color:var(--gold-d);}
+
+/* ---------- tabbar ---------- */
+#tabbar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 16px;position:sticky;top:calc(var(--hdr) + 6px);z-index:30;padding:6px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);}
+.tabbtn{border:0;background:transparent;border-radius:15px;padding:8px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.8rem;font-weight:800;color:var(--muted);line-height:1.15;min-width:0;transition:background .15s,color .15s,transform .15s;}
+.tabbtn .ic3{width:28px;height:28px;}
+.tabbtn.is-on{background:linear-gradient(135deg,#EFEBFF,#FFE9F1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--violet-line),0 4px 12px rgba(108,92,231,.14);}
+.tabbtn:hover{color:var(--ink);}
+@media (max-width:520px){
+  #tabbar{gap:4px;padding:5px;border-radius:16px;}
+  .tabbtn{font-size:.68rem;padding:6px 2px;border-radius:12px;}
+  .tabbtn .ic3{width:24px;height:24px;}
+}
+.tabsec{display:none;}
+.tabsec.is-active{display:block;animation:fadeIn .22s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+/* ---------- forms & buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:13px;padding:11px 16px;font-size:.87rem;font-weight:800;line-height:1.2;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;box-shadow:0 8px 18px rgba(108,92,231,.28);transition:transform .12s,box-shadow .12s;white-space:nowrap;}
+.btn:hover{transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn .ic3{width:20px;height:20px;}
+.btn.ghost{background:#fff;color:var(--violet-d);border:1px solid var(--violet-line);box-shadow:none;}
+.btn.gold{background:linear-gradient(135deg,#F7B733,#F26B2E);box-shadow:0 8px 18px rgba(242,107,46,.28);}
+.btn.mint{background:linear-gradient(135deg,#2BC48A,#0E9B6C);box-shadow:0 8px 18px rgba(14,155,108,.26);}
+.btn.sm{padding:7px 11px;font-size:.78rem;border-radius:10px;}
+.btn.sm .ic3{width:17px;height:17px;}
+.btn.ghost-rose{background:#fff;color:var(--rose);border:1px solid var(--rose-line);box-shadow:none;}
+label.fl{display:block;font-size:.76rem;font-weight:800;color:var(--ink2);margin:0 0 4px;}
+.inp, select.inp, textarea.inp{width:100%;border:1px solid var(--line);background:#FBFBFF;border-radius:12px;padding:10px 12px;font-size:.9rem;color:var(--ink);min-height:42px;}
+.inp:focus{border-color:var(--violet);background:#fff;}
+textarea.inp{resize:vertical;line-height:1.6;}
+.field{margin-bottom:11px;min-width:0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media (max-width:720px){.grid2,.grid3{grid-template-columns:1fr;}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.note{font-size:.76rem;color:var(--muted);}
+.note b{color:var(--ink2);}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:900;border-radius:999px;padding:3px 9px;line-height:1.2;white-space:nowrap;border:1px solid transparent;}
+.badge-demo{background:#EEF1FB;color:var(--muted);border-color:var(--line);}
+.badge-mine{background:var(--cyan-soft);color:var(--cyan-d);border-color:var(--cyan-line);}
+.badge-dday{background:var(--green-soft);color:var(--green-d);border-color:var(--green-line);}
+.badge-urgent{background:var(--rose-soft);color:var(--rose);border-color:var(--rose-line);}
+.badge-off{background:#F1F2F7;color:var(--muted);border-color:var(--line);}
+.badge-gold{background:var(--gold-soft);color:var(--gold-d);border-color:var(--gold-line);}
+
+/* ---------- concierge ---------- */
+.concierge-box{background:linear-gradient(135deg,#F7F4FF,#FFF5FA 55%,#F1FCFF);border:1px solid var(--violet-line);border-radius:18px;padding:16px;}
+#conciergeInput{min-height:86px;font-size:1rem;background:#fff;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px;}
+.chip{border:1px solid var(--violet-line);background:#fff;color:var(--violet-d);border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:800;text-align:left;line-height:1.35;box-shadow:0 3px 8px rgba(108,92,231,.08);}
+.chip:hover{background:var(--violet-soft);}
+.result-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;margin-top:14px;}
+@media (max-width:860px){.result-grid{grid-template-columns:1fr;}}
+.res-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-sm);min-width:0;}
+.res-card h3{margin:0 0 10px;font-size:.95rem;font-weight:900;display:flex;align-items:center;gap:7px;}
+.fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.fact{background:#F8F9FF;border:1px solid var(--line2);border-radius:12px;padding:8px 10px;min-width:0;}
+.fact span{display:block;font-size:.68rem;font-weight:800;color:var(--muted);letter-spacing:.02em;}
+.fact b{display:block;font-size:.92rem;font-weight:900;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.fact.is-missing b{color:var(--rose);}
+.amenity-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.amenity{display:inline-flex;align-items:center;gap:5px;background:var(--violet-soft);border:1px solid var(--violet-line);color:var(--ink);border-radius:999px;padding:4px 10px 4px 5px;font-size:.78rem;font-weight:800;}
+.amenity .ic3{width:22px;height:22px;}
+.missing-note{margin-top:10px;font-size:.78rem;color:var(--rose);background:var(--rose-soft);border:1px solid var(--rose-line);border-radius:10px;padding:7px 10px;}
+.ok-note{margin-top:10px;font-size:.78rem;color:var(--green-d);background:var(--green-soft);border:1px solid var(--green-line);border-radius:10px;padding:7px 10px;}
+.draft-area{width:100%;min-height:170px;border:1px solid var(--line);background:#FBFBFF;border-radius:12px;padding:11px 12px;font-size:.88rem;line-height:1.65;resize:vertical;color:var(--ink);}
+@media (max-width:420px){.fact-grid{grid-template-columns:1fr;}}
+
+/* ---------- tracker ---------- */
+.tk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.stat{background:linear-gradient(135deg,#FFF,#F8F7FF);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);min-width:0;}
+.stat span{display:block;font-size:.72rem;font-weight:800;color:var(--muted);}
+.stat b{display:block;font-size:1.28rem;font-weight:900;letter-spacing:-.03em;color:var(--ink);word-break:keep-all;}
+.stat.stat-save b{color:var(--green-d);}
+.stat.stat-urgent b{color:var(--pink-d);}
+@media (max-width:520px){.tk-stats{grid-template-columns:1fr;gap:7px;}.stat{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;}.stat b{font-size:1.05rem;}}
+.tk-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start;}
+@media (max-width:900px){.tk-layout{grid-template-columns:1fr;}}
+.stay-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 13px;margin-bottom:10px;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s;min-width:0;}
+.stay-card.is-sel{border-color:var(--violet);box-shadow:0 0 0 3px rgba(108,92,231,.14),var(--shadow-sm);}
+.stay-card.is-urgent{border-color:var(--pink-line);background:linear-gradient(135deg,#FFF9FB,#fff 60%);}
+.stay-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;}
+.stay-pick{border:0;background:transparent;padding:0;text-align:left;min-width:0;flex:1;}
+.stay-name{display:block;font-size:.98rem;font-weight:900;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;}
+.stay-meta{display:block;font-size:.75rem;color:var(--muted);margin-top:2px;}
+.stay-badges{display:flex;gap:5px;flex-wrap:wrap;}
+.stay-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 8px;}
+.stay-nums div{background:#F8F9FF;border:1px solid var(--line2);border-radius:10px;padding:6px 8px;min-width:0;}
+.stay-nums span{display:block;font-size:.66rem;font-weight:800;color:var(--muted);}
+.stay-nums b{display:block;font-size:.86rem;font-weight:900;word-break:keep-all;overflow-wrap:anywhere;}
+.stay-nums b.save{color:var(--green-d);}
+.stay-nums b.zero{color:var(--muted);}
+.stay-nums b.exp{color:var(--rose);}
+@media (max-width:420px){.stay-nums{grid-template-columns:1fr;}.stay-nums div{display:flex;justify-content:space-between;gap:8px;align-items:center;}.stay-nums span{font-size:.72rem;}}
+.stay-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.upd-price{width:112px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:.82rem;background:#FBFBFF;min-width:0;}
+.stay-note{margin:8px 0 0;font-size:.77rem;color:var(--ink2);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:9px;padding:5px 9px;}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow-sm);margin-bottom:14px;min-width:0;}
+.chart-card h3{margin:0 0 2px;font-size:.9rem;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+#trackerChart{width:100%;min-width:0;}
+#trackerChart svg{display:block;width:100%;height:auto;max-width:100%;}
+.chart-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.72rem;color:var(--muted);margin-top:4px;}
+.chart-legend i{display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--violet);vertical-align:middle;margin-right:4px;}
+.chart-legend i.dash{background:repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 7px);}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow-sm);min-width:0;}
+.form-card h3{margin:0 0 10px;font-size:.92rem;font-weight:900;display:flex;align-items:center;gap:6px;}
+.tk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+
+/* ---------- messages ---------- */
+.msg-types{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;}
+@media (max-width:820px){.msg-types{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:420px){.msg-types{grid-template-columns:repeat(2,1fr);}}
+.msg-type{border:1px solid var(--line);background:#fff;border-radius:15px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem;font-weight:800;color:var(--ink2);text-align:center;line-height:1.25;box-shadow:var(--shadow-sm);min-width:0;}
+.msg-type .ic3{width:30px;height:30px;}
+.msg-type.is-on{border-color:var(--violet);background:linear-gradient(135deg,#F3F0FF,#FFF1F7);color:var(--ink);box-shadow:0 0 0 3px rgba(108,92,231,.14);}
+.msg-out-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+@media (max-width:760px){.msg-out-grid{grid-template-columns:1fr;}}
+.msg-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow-sm);min-width:0;display:flex;flex-direction:column;}
+.msg-card h3{margin:0 0 8px;font-size:.88rem;font-weight:900;display:flex;align-items:center;gap:6px;justify-content:space-between;flex-wrap:wrap;}
+.msg-card h3 .flag{font-size:.68rem;font-weight:900;color:var(--violet-d);background:var(--violet-soft);border:1px solid var(--violet-line);border-radius:999px;padding:2px 8px;}
+.msg-card .draft-area{flex:1;min-height:230px;}
+.msg-card .row{margin-top:8px;}
+
+/* ---------- deal calculator ---------- */
+.deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+@media (max-width:760px){.deal-grid{grid-template-columns:1fr;}}
+.deal-col{border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0;background:#fff;box-shadow:var(--shadow-sm);}
+.deal-col.ota{background:linear-gradient(160deg,#FFF9FB,#fff 60%);border-color:var(--pink-line);}
+.deal-col.direct{background:linear-gradient(160deg,#F2FDF8,#fff 60%);border-color:var(--green-line);}
+.deal-col h3{margin:0 0 8px;font-size:.9rem;font-weight:900;display:flex;align-items:center;gap:6px;}
+.deal-break{list-style:none;margin:0 0 8px;padding:0;font-size:.82rem;}
+.deal-break li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);}
+.deal-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:6px;font-weight:900;}
+.deal-total b{font-size:1.25rem;letter-spacing:-.03em;}
+.deal-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0;}
+@media (max-width:620px){.deal-summary{grid-template-columns:1fr;}}
+.deal-verdict{border-radius:14px;padding:12px 14px;font-size:.86rem;font-weight:800;line-height:1.55;background:var(--violet-soft);border:1px solid var(--violet-line);color:var(--ink);}
+.deal-verdict.win{background:var(--green-soft);border-color:var(--green-line);color:var(--green-d);}
+.deal-verdict.warn{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-d);}
+.deal-verdict.bad{background:var(--rose-soft);border-color:var(--rose-line);color:var(--rose);}
+.checklist{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+@media (max-width:760px){.checklist{grid-template-columns:1fr;}}
+.checklist li{min-width:0;}
+.checklist label{display:flex;align-items:flex-start;gap:8px;font-size:.82rem;background:#F8F9FF;border:1px solid var(--line2);border-radius:11px;padding:8px 10px;cursor:pointer;line-height:1.45;}
+.checklist input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--violet);flex:none;}
+.checklist input:checked + span{color:var(--muted);text-decoration:line-through;}
+.chk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.chk-head h3{margin:0;font-size:.95rem;font-weight:900;display:flex;align-items:center;gap:6px;}
+
+/* ---------- compare table ---------- */
+.table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:#fff;}
+table.cmp{width:100%;min-width:860px;border-collapse:collapse;font-size:.8rem;line-height:1.5;}
+table.cmp th,table.cmp td{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top;}
+table.cmp th{background:#F5F4FF;color:var(--ink);font-size:.74rem;font-weight:900;white-space:nowrap;position:sticky;top:0;}
+table.cmp tr.self td{background:linear-gradient(90deg,#F4F0FF,#FFF3F8);font-weight:700;border-top:2px solid var(--violet);border-bottom:2px solid var(--violet);}
+table.cmp tr.self td:first-child{font-weight:900;color:var(--violet-d);}
+table.cmp td:first-child{font-weight:800;color:var(--ink);white-space:nowrap;}
+table.cmp .y{color:var(--green-d);font-weight:800;}
+table.cmp .n{color:var(--muted);}
+.src-list{margin:10px 0 0;padding-left:18px;font-size:.76rem;color:var(--muted);line-height:1.7;}
+.src-list li{overflow-wrap:anywhere;}
+
+/* ---------- host ---------- */
+.host-hero{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#FFF1E6,#FFE9F3 55%,#EEF0FF);border:1px solid var(--pink-line);border-radius:20px;padding:16px 18px;margin-bottom:14px;}
+.host-hero .ic3{width:52px;height:52px;}
+.host-hero h2{margin:0 0 2px;font-size:1.2rem;font-weight:900;letter-spacing:-.03em;}
+.host-hero p{margin:0;font-size:.82rem;color:var(--ink2);}
+.host-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;}
+@media (max-width:860px){.host-grid{grid-template-columns:1fr;}}
+.host-out{width:100%;min-height:250px;border:1px solid var(--line);background:#FBFBFF;border-radius:14px;padding:13px;font-size:.9rem;line-height:1.7;resize:vertical;color:var(--ink);}
+
+/* ---------- footer & toast ---------- */
+.foot{margin-top:28px;padding:18px 6px 8px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);line-height:1.75;}
+.foot b{color:var(--ink2);}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1D2142;color:#fff;font-size:.84rem;font-weight:800;padding:11px 18px;border-radius:999px;box-shadow:0 14px 34px rgba(20,20,60,.34);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:calc(100vw - 32px);text-align:center;}
+.toast.is-on{opacity:1;transform:translate(-50%,0);}
+@media print{.hdr,#tabbar,.hero{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- ================= 3D glossy / clay-style inline SVG icon sprite (self-made) ================= -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A99BFF"/><stop offset=".55" stop-color="#7462F0"/><stop offset="1" stop-color="#4937C4"/></linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA7C4"/><stop offset=".55" stop-color="#F25C97"/><stop offset="1" stop-color="#C32A68"/></linearGradient>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CE9F7"/><stop offset=".55" stop-color="#2FB5E8"/><stop offset="1" stop-color="#0D7BB0"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE794"/><stop offset=".55" stop-color="#F5AA2C"/><stop offset="1" stop-color="#D47A08"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96F0C9"/><stop offset=".55" stop-color="#28BC8A"/><stop offset="1" stop-color="#0A8360"/></linearGradient>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD09A"/><stop offset=".55" stop-color="#FA8A45"/><stop offset="1" stop-color="#D0541A"/></linearGradient>
+    <linearGradient id="gCoral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB6A6"/><stop offset=".55" stop-color="#F46A5A"/><stop offset="1" stop-color="#C23A2E"/></linearGradient>
+    <linearGradient id="gIndigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CA8FF"/><stop offset=".55" stop-color="#5562EA"/><stop offset="1" stop-color="#2E39B4"/></linearGradient>
+    <radialGradient id="gGloss" cx=".3" cy=".22" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".6" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.5" flood-color="#1B2456" flood-opacity=".30"/></filter>
+  </defs>
+
+  <!-- logo: glossy chat bubble + gold price-drop coin -->
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gViolet)" filter="url(#ds)"/>
+    <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#gGloss)"/>
+    <path d="M14 11h20a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H24l-6 6v-6h-4a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5z" fill="#fff"/>
+    <circle cx="17" cy="20" r="2.1" fill="#6C5CE7"/><circle cx="24" cy="20" r="2.1" fill="#F0508B"/><circle cx="31" cy="20" r="2.1" fill="#F29A1F"/>
+    <circle cx="35.5" cy="34.5" r="9.5" fill="url(#gGold)" filter="url(#ds)"/>
+    <circle cx="33" cy="31" r="5" fill="url(#gGloss)"/>
+    <path d="M35.5 28.5v9.5M31.4 34.4l4.1 4.2 4.1-4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-chat" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gViolet)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <path d="M24 12c-7.4 0-13 4.7-13 10.4 0 3.2 1.7 6 4.5 7.9-.3 1.7-1.2 3.1-2.6 4.1 2.4-.3 4.5-1.2 6.2-2.4 1.6.5 3.3.8 4.9.8 7.4 0 13-4.7 13-10.4S31.4 12 24 12z" fill="#fff"/>
+    <circle cx="18" cy="22.4" r="1.9" fill="#6C5CE7"/><circle cx="24" cy="22.4" r="1.9" fill="#F0508B"/><circle cx="30" cy="22.4" r="1.9" fill="#F29A1F"/>
+  </symbol>
+
+  <symbol id="i-bell" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGold)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <path d="M24 11a9.5 9.5 0 0 0-9.5 9.5v6.2l-2.4 3.5c-.5.8 0 1.8.9 1.8h22c.9 0 1.4-1 .9-1.8l-2.4-3.5v-6.2A9.5 9.5 0 0 0 24 11z" fill="#fff"/>
+    <circle cx="24" cy="36.2" r="3" fill="#fff"/>
+    <path d="M24 7.5v3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 18v7.5M20.6 22.6L24 26l3.4-3.4" fill="none" stroke="#D47A08" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-envelope" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gPink)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <rect x="11" y="15" width="26" height="18" rx="4" fill="#fff"/>
+    <path d="M12.5 18l11.5 8 11.5-8" fill="none" stroke="#E04883" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="35" cy="35" r="6.5" fill="url(#gGold)"/>
+    <path d="M35 31.5v6M32.6 35l2.4 2.5 2.4-2.5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-calc" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGreen)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <rect x="12" y="10" width="24" height="28" rx="5" fill="#fff"/>
+    <rect x="15.5" y="13.5" width="17" height="6" rx="2" fill="#0E9B6C"/>
+    <circle cx="18" cy="25" r="2" fill="#0E9B6C"/><circle cx="24" cy="25" r="2" fill="#0E9B6C"/><circle cx="30" cy="25" r="2" fill="#0E9B6C"/>
+    <circle cx="18" cy="31.5" r="2" fill="#0E9B6C"/><circle cx="24" cy="31.5" r="2" fill="#0E9B6C"/><circle cx="30" cy="31.5" r="2" fill="#F29A1F"/>
+  </symbol>
+
+  <symbol id="i-compare" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gIndigo)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <rect x="11" y="26" width="6" height="10" rx="2" fill="#fff"/>
+    <rect x="21" y="19" width="6" height="17" rx="2" fill="#fff"/>
+    <rect x="31" y="13" width="6" height="23" rx="2" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-guest" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gOrange)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <path d="M19 14h10a3 3 0 0 1 3 3v2h2.5a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-18a3 3 0 0 1-3-3V22a3 3 0 0 1 3-3H19v-2a3 3 0 0 1 3-3z" fill="#fff"/>
+    <rect x="13" y="22" width="22" height="3.4" fill="#F26B2E" opacity=".75"/>
+    <rect x="21.5" y="20" width="5" height="7" rx="1.6" fill="#D0541A"/>
+    <circle cx="17.5" cy="34" r="2" fill="#D0541A"/><circle cx="30.5" cy="34" r="2" fill="#D0541A"/>
+  </symbol>
+
+  <symbol id="i-host" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gCoral)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <path d="M24 11l13 11h-3.5v12a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V22H11z" fill="#fff"/>
+    <path d="M24 30.5c-3.6-2.4-5.6-4.2-5.6-6.6 0-1.8 1.4-3.1 3.1-3.1 1 0 1.9.5 2.5 1.3.6-.8 1.5-1.3 2.5-1.3 1.7 0 3.1 1.3 3.1 3.1 0 2.4-2 4.2-5.6 6.6z" fill="#E8554A"/>
+  </symbol>
+
+  <symbol id="i-guide" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gCyan)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <path d="M24 12l3.2 6.9 7.5.9-5.5 5.1 1.5 7.4L24 28.7l-6.7 3.6 1.5-7.4-5.5-5.1 7.5-.9z" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-honest" viewBox="0 0 48 48">
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGold)" filter="url(#ds)"/>
+    <rect x="3" y="3" width="42" height="42" rx="14" fill="url(#gGloss)"/>
+    <path d="M24 10l12 4.2v9.6c0 6.9-4.7 11.6-12 14-7.3-2.4-12-7.1-12-14v-9.6z" fill="#fff"/>
+    <path d="M18 23.5l4.4 4.4 8-8.6" fill="none" stroke="#D47A08" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-check" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="url(#gGreen)" filter="url(#ds)"/>
+    <circle cx="24" cy="24" r="20" fill="url(#gGloss)"/>
+    <path d="M15 24.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- amenity 3D icons (32) -->
+  <symbol id="a-parking" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gCyan)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M12.5 9h5.2c2.7 0 4.6 1.7 4.6 4.2s-1.9 4.3-4.6 4.3h-2.2V23h-3zm3 3v2.7h1.9c1 0 1.7-.5 1.7-1.35s-.7-1.35-1.7-1.35z" fill="#fff"/>
+  </symbol>
+  <symbol id="a-bbq" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gCoral)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M16 7c2.5 2.8 4.4 4.7 4.4 7.6a4.4 4.4 0 0 1-8.8 0c0-1.4.6-2.6 1.4-3.6.2 1.2.9 1.9 1.5 1.9 0-2.3.5-3.9 1.5-5.9z" fill="#FFE38A"/>
+    <rect x="8" y="19" width="16" height="3" rx="1.5" fill="#fff"/><rect x="11" y="24" width="2.4" height="3" rx="1" fill="#fff"/><rect x="18.6" y="24" width="2.4" height="3" rx="1" fill="#fff"/>
+  </symbol>
+  <symbol id="a-breakfast" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGold)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M8 13h13v6.5a4.5 4.5 0 0 1-4.5 4.5h-4A4.5 4.5 0 0 1 8 19.5z" fill="#fff"/><path d="M21 14h1.5a2.5 2.5 0 0 1 0 5H21v-2h1.3a.6.6 0 0 0 0-1.2H21z" fill="#fff"/>
+    <path d="M12 11c0-1.5 1.2-1.8 1.2-3M16 11c0-1.5 1.2-1.8 1.2-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-pool" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gCyan)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M7 14c2.2 0 2.2 1.8 4.4 1.8s2.2-1.8 4.4-1.8 2.2 1.8 4.4 1.8S22.4 14 24.6 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M7 19c2.2 0 2.2 1.8 4.4 1.8s2.2-1.8 4.4-1.8 2.2 1.8 4.4 1.8S22.4 19 24.6 19" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M11 9v4.5M19 8.5v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-paw" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gOrange)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <ellipse cx="10.5" cy="13" rx="2.3" ry="3" fill="#fff" transform="rotate(-18 10.5 13)"/><ellipse cx="16" cy="10.6" rx="2.3" ry="3.1" fill="#fff"/><ellipse cx="21.5" cy="13" rx="2.3" ry="3" fill="#fff" transform="rotate(18 21.5 13)"/>
+    <path d="M16 15.5c3.4 0 5.8 2.5 5.8 5 0 1.9-1.5 2.9-3.1 2.9-1 0-1.8-.4-2.7-.4s-1.7.4-2.7.4c-1.6 0-3.1-1-3.1-2.9 0-2.5 2.4-5 5.8-5z" fill="#fff"/>
+  </symbol>
+  <symbol id="a-cancel" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGreen)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M16 7l8 2.8v5.6c0 4.5-3.1 7.5-8 9-4.9-1.5-8-4.5-8-9v-5.6z" fill="#fff"/><path d="M12 16l2.9 2.9 5.2-5.6" fill="none" stroke="#0A8360" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="a-key" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGold)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <circle cx="12" cy="17" r="4.2" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M15.5 14.5l7-6.5M19 11.5l2.4 2.3M21 9.5l2.2 2.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="a-moon" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gIndigo)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M20.5 8.5a8.5 8.5 0 1 0 4 11.5 7 7 0 0 1-4-11.5z" fill="#fff"/><circle cx="22.5" cy="11" r="1.3" fill="#fff"/><circle cx="25.5" cy="15" r="1" fill="#fff"/>
+  </symbol>
+  <symbol id="a-ocean" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gCyan)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <circle cx="21" cy="11" r="3.4" fill="#FFE38A"/>
+    <path d="M6 19c2.4 0 2.4 2 4.8 2s2.4-2 4.8-2 2.4 2 4.8 2 2.4-2 4.8-2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M6 24c2.4 0 2.4 2 4.8 2s2.4-2 4.8-2 2.4 2 4.8 2 2.4-2 4.8-2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <symbol id="a-spa" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gViolet)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M8 19h16v2.2a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#fff"/>
+    <path d="M12 16c0-2 2-2.4 2-4.4s-1.4-2-2-3M16 15.5c0-2.2 2-2.6 2-4.8M20 16c0-2 2-2.4 2-4.4s-1.4-2-2-3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-house" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gOrange)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M16 7.5l10 8.5h-2.6v8a1.3 1.3 0 0 1-1.3 1.3H9.9A1.3 1.3 0 0 1 8.6 24v-8H6z" fill="#fff"/><rect x="13.8" y="18.2" width="4.4" height="7.1" rx="1" fill="#D0541A"/>
+  </symbol>
+  <symbol id="a-nosmoke" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gIndigo)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <rect x="8" y="17" width="16" height="3.6" rx="1.6" fill="#fff"/><path d="M21 17c1.8 0 2.8-1 4-1.6v3.8h-4z" fill="#fff"/>
+    <path d="M8 8l16 16" stroke="#FF8FA8" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-wifi" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gCyan)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M8 13.5a12 12 0 0 1 16 0M10.8 17.3a8 8 0 0 1 10.4 0M13.6 21a4 4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="16" cy="24.3" r="1.7" fill="#fff"/>
+  </symbol>
+  <symbol id="a-clock" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gPink)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 10.5V16l3.8 2.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="a-pillow" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gViolet)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M8 12.5c0-1.8 1.3-3 3-3h10c1.7 0 3 1.2 3 3v7c0 1.8-1.3 3-3 3H11c-1.7 0-3-1.2-3-3z" fill="#fff"/>
+    <path d="M10.5 13.5c2.5-1.4 8.5-1.4 11 0" fill="none" stroke="#B9AEFF" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-car" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gIndigo)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M7 19l2-5.2A2.4 2.4 0 0 1 11.3 12h9.4a2.4 2.4 0 0 1 2.3 1.8L25 19v4a1 1 0 0 1-1 1h-1.4a1 1 0 0 1-1-1v-1h-11.2v1a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z" fill="#fff"/>
+    <path d="M10 17h12" stroke="#5562EA" stroke-width="1.8"/><circle cx="10.5" cy="21" r="1.5" fill="#fff"/><circle cx="21.5" cy="21" r="1.5" fill="#fff"/>
+  </symbol>
+  <symbol id="a-refund" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGreen)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M11 10a7.5 7.5 0 1 0 7.5 7.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M12 6.5l5 3.5-5 3.5z" fill="#fff"/>
+  </symbol>
+  <symbol id="a-calendar" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gViolet)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <rect x="7.5" y="10" width="17" height="14.5" rx="3" fill="#fff"/><rect x="7.5" y="10" width="17" height="4.6" rx="2.3" fill="#4A39C8"/>
+    <rect x="11.5" y="7" width="2.4" height="5" rx="1.2" fill="#fff"/><rect x="18.1" y="7" width="2.4" height="5" rx="1.2" fill="#fff"/>
+    <rect x="11" y="17" width="3" height="2.4" rx=".7" fill="#6C5CE7"/><rect x="15.5" y="17" width="3" height="2.4" rx=".7" fill="#F0508B"/><rect x="20" y="17" width="2" height="2.4" rx=".7" fill="#F29A1F"/>
+  </symbol>
+  <symbol id="a-won" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGold)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M8 11l3 10 5-8 5 8 3-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.5 17.5h13" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="a-pin" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gPink)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M16 6.5a7.6 7.6 0 0 0-7.6 7.6c0 5.4 7.6 11.4 7.6 11.4s7.6-6 7.6-11.4A7.6 7.6 0 0 0 16 6.5z" fill="#fff"/><circle cx="16" cy="14" r="2.9" fill="#F0508B"/>
+  </symbol>
+  <symbol id="a-users" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gCyan)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <circle cx="12.5" cy="12.5" r="3.4" fill="#fff"/><path d="M6.5 24c0-3.4 2.7-5.6 6-5.6s6 2.2 6 5.6z" fill="#fff"/>
+    <circle cx="21.5" cy="13.5" r="2.7" fill="#fff" opacity=".85"/><path d="M18.5 24c0-2.6 1.6-4.5 3.8-5.2 2.7.4 4.4 2.4 4.4 5.2z" fill="#fff" opacity=".85"/>
+  </symbol>
+  <symbol id="a-bed" viewBox="0 0 32 32">
+    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gViolet)" filter="url(#ds)"/><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#gGloss)"/>
+    <path d="M6 22V11h3v5h14a3 3 0 0 1 3 3v3h-2.5v-2H8.5v2z" fill="#fff"/><circle cx="11.5" cy="13.2" r="2.2" fill="#fff"/><rect x="14" y="13.5" width="5" height="2.5" rx="1.2" fill="#E6E0FF"/>
+  </symbol>
+</svg>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <span class="logo3d" aria-hidden="true"><svg class="ic3"><use href="#i-logo"/></svg></span>
+      <div class="brand-txt">
+        <h1>숙소톡방 <span class="ver">v1.0</span></h1>
+        <p>문자 대화 숙소 예약 준비 · 무료취소 골든타임 · 가격 하락 추적</p>
+      </div>
+    </div>
+    <div class="hdr-tools">
+      <div class="mode-switch" id="modeSwitch" role="group" aria-label="모드 전환">
+        <button type="button" class="mode-btn is-on" id="modeGuest" data-mode="guest" aria-pressed="true"><svg class="ic3" aria-hidden="true"><use href="#i-guest"/></svg><span>게스트</span></button>
+        <button type="button" class="mode-btn" id="modeHost" data-mode="host" aria-pressed="false"><svg class="ic3" aria-hidden="true"><use href="#i-host"/></svg><span>호스트</span></button>
+      </div>
+      <button type="button" class="fs-btn" id="btnBigText" aria-pressed="false" aria-label="글자 크게 보기"><small>A</small> 글자 크게</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero" id="hero">
+    <div class="hero-in">
+      <div class="hero-badge"><svg class="ic3" aria-hidden="true"><use href="#i-logo"/></svg> 문자 대화 예약 준비 · 사후 가격 추적 · 호스트 응대</div>
+      <h2>문자로 묻고, <span>가격이 떨어지면</span> 알려주는 숙소 수첩</h2>
+      <p>Booking.com × Instinct(2026-12-14)가 보여준 “문자로 숙소를 찾고, 예약 뒤 가격이 내리면 무료취소 기간 안에 알려주는” 흐름을 국내 직거래·펜션 환경에 맞춰 다시 짰습니다. 로그인 없이, 이 브라우저에서만.</p>
+      <div class="hero-pills">
+        <span><svg class="ic3" aria-hidden="true"><use href="#i-check"/></svg> 실제 결제·자동 예약 없음</span>
+        <span><svg class="ic3" aria-hidden="true"><use href="#a-won"/></svg> 수수료 0% 직거래 계산</span>
+        <span><svg class="ic3" aria-hidden="true"><use href="#a-calendar"/></svg> .ics 캘린더 알림</span>
+        <span><svg class="ic3" aria-hidden="true"><use href="#a-wifi"/></svg> 오프라인 PWA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ONBOARDING GUIDE (#pgGuideBox) ============ -->
+  <section id="pgGuideBox" aria-label="숙소톡방 사용 안내">
+    <div class="pgg-top">
+      <div class="pgg-top-l"><svg class="ic3" aria-hidden="true"><use href="#i-guide"/></svg><span>처음 오셨나요? 숙소톡방 사용 안내</span></div>
+      <button type="button" id="pgGuideToggle" class="btn ghost sm" aria-expanded="true" aria-controls="pgGuideBody">접기</button>
+    </div>
+    <div id="pgGuideBody" class="pgg-body">
+      <div class="pgg-grid">
+        <div class="pgg-col">
+          <h3>이 플랫폼은?</h3>
+          <p>문자 대화로 적은 숙소 조건을 정리해 <b>직거래·호스트 문의 문자 초안</b>을 만들고, 예약 후에는 <b>가격 하락과 무료취소 골든타임</b>을 직접 기록·추적하는 무료 도구입니다. 재예약 순절감액, SVG 가격 추이 차트, 캘린더(.ics) 알림, 연착·얼리체크인·특별요청 한/영 메시지, 수수료 0% 직거래 총비용 계산기, 호스트 빠른 응대 모드까지 한 화면에 담았습니다.</p>
+          <h3>정직 안내</h3>
+          <p>실제 결제·자동 예약·실시간 OTA 스크래핑 없이, 대화형 예약 준비·직거래 문의·가격/취소일 관리 도구로 동작합니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+        </div>
+        <div class="pgg-col">
+          <h3>사용 방법</h3>
+          <ol class="pgg-steps">
+            <li><b>숙소 대화</b> — “이번 주 금~토 경주 보문 2명, 조용하고 주차 무료, 15만 원 이하, 애견 동반”처럼 문장을 넣으면 지역·날짜·인원·예산·조건을 정리해 문의 초안을 만들어 줍니다.</li>
+            <li><b>요청 문자</b> — 연착 도착·얼리체크인·추가 침구·주차·환불/날짜변경 메시지를 한국어와 영어로 동시에 만듭니다.</li>
+            <li><b>가격 추적</b> — 예약(또는 예시 데이터)을 기록하고 직접 확인한 현재 가격을 반영해 재예약 순절감액과 가격 차트를 봅니다. 무료취소 D-3·D-1·가격 하락 확인 일정을 .ics로 내보냅니다.</li>
+            <li><b>직거래 계산</b> — OTA 예약가와 직거래 제안가를 넣어 손님 절약액·호스트 수령액·윈윈 구간을 확인하고, 8항목 체크리스트로 안전하게 진행합니다.</li>
+            <li><b>호스트 모드</b> — 오른쪽 위 ‘호스트’로 전환하면 환영·체크인·Wi-Fi/주차·퇴실 안내 문자를 바로 만들 수 있습니다.</li>
+          </ol>
+          <h3>추천 대상</h3>
+          <div class="pgg-tags"><span>무료취소로 미리 잡아두는 여행자</span><span>OTA 수수료 없이 직거래를 문의하는 게스트</span><span>해외 게스트에게 영문 안내를 보내는 호스트</span><span>펜션·게스트하우스·소규모 숙소 운영자</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HONESTY GUARD ============ -->
+  <div class="honesty" id="honestyBox" role="note">
+    <svg class="ic3" aria-hidden="true"><use href="#i-honest"/></svg>
+    <p><b>정직 안내</b> · 실제 결제·자동 예약·실시간 OTA 스크래핑 없이, 대화형 예약 준비·직거래 문의·가격/취소일 관리 도구로 동작합니다. 가격·무료취소 마감일은 직접 확인한 값을 입력해 주세요. 예시 데이터는 화면에 ‘예시 데이터’로 표시됩니다.</p>
+  </div>
+
+  <!-- ================= GUEST MODE ================= -->
+  <div id="guestMain">
+
+    <nav id="tabbar" role="tablist" aria-label="숙소톡방 기능 탭">
+      <button type="button" class="tabbtn is-on" role="tab" aria-selected="true" data-tab="concierge" data-target="secConcierge"><svg class="ic3" aria-hidden="true"><use href="#i-chat"/></svg><span>숙소 대화</span></button>
+      <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="tracker" data-target="secTracker"><svg class="ic3" aria-hidden="true"><use href="#i-bell"/></svg><span>가격 추적</span></button>
+      <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="message" data-target="secMessage"><svg class="ic3" aria-hidden="true"><use href="#i-envelope"/></svg><span>요청 문자</span></button>
+      <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="deal" data-target="secDeal"><svg class="ic3" aria-hidden="true"><use href="#i-calc"/></svg><span>직거래 계산</span></button>
+      <button type="button" class="tabbtn" role="tab" aria-selected="false" data-tab="compare" data-target="secCompare"><svg class="ic3" aria-hidden="true"><use href="#i-compare"/></svg><span>비교표</span></button>
+    </nav>
+
+    <!-- ================= 1. CONCIERGE ================= -->
+    <section id="secConcierge" class="tabsec is-active card" role="tabpanel" aria-label="대화형 숙소 조건 빌더">
+      <span class="eyebrow"><svg class="ic3 sm" aria-hidden="true"><use href="#i-chat"/></svg> 01 · Conversational Stay Concierge</span>
+      <h2 class="sec-title"><svg class="ic3" aria-hidden="true"><use href="#i-chat"/></svg> 대화형 숙소 조건 빌더</h2>
+      <p class="sec-sub">하고 싶은 말을 그대로 적거나 아래 예시를 눌러 보세요. 지역·날짜·숙박·인원·예산·꼭 필요한 조건을 뽑아 <b>요약 카드</b>와 <b>직거래·호스트 문의 문자 초안</b>을 만들어 드립니다. (실제 검색·예약은 하지 않습니다)</p>
+
+      <div class="concierge-box">
+        <label class="fl" for="conciergeInput">숙소 조건을 문장으로 적어 주세요</label>
+        <textarea id="conciergeInput" class="inp" placeholder="예: 이번 주 금~토 경주 보문 2명, 조용하고 주차 무료, 15만 원 이하, 애견 동반"></textarea>
+        <div class="chips" id="conciergeChips" aria-label="예시 문장">
+          <button type="button" class="chip" data-text="이번 주 금~토 경주 보문 2명, 조용하고 주차 무료, 15만 원 이하, 애견 동반">이번 주 금~토 경주 보문 2명 · 주차·애견 · 15만 원 이하</button>
+          <button type="button" class="chip" data-text="다음 주 토~일 강릉 4명, 오션뷰에 바비큐·수영장, 1박 25만 원 이하, 무료취소">다음 주 토~일 강릉 4명 · 오션뷰·바비큐·수영장</button>
+          <button type="button" class="chip" data-text="12월 30일~1월 2일 제주 서귀포 2명, 2박, 조식 포함·셀프체크인, 총 40만 원 이하">12월 30일~1월 2일 제주 2명 · 조식·셀프체크인</button>
+          <button type="button" class="chip" data-text="이번 주말 가평 6명 독채, 바비큐·자쿠지·주차, 30만원대">이번 주말 가평 6명 · 독채·바비큐·자쿠지</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="btnParse"><svg class="ic3" aria-hidden="true"><use href="#i-guide"/></svg> 조건 정리하기</button>
+          <button type="button" class="btn ghost" id="btnClearQuery">지우기</button>
+          <span class="note">입력한 문장은 저장·전송되지 않습니다.</span>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="res-card" id="conciergeCard" aria-live="polite">
+          <h3><svg class="ic3" aria-hidden="true"><use href="#a-calendar"/></svg> 숙소 요청 요약 카드</h3>
+          <div id="conciergeSummary" class="fact-grid">
+            <div class="fact"><span>지역</span><b>아직 정리 전</b></div>
+            <div class="fact"><span>날짜</span><b>문장을 입력해 주세요</b></div>
+          </div>
+          <p class="note" style="margin-top:10px">예시 문장을 누르거나 직접 입력한 뒤 <b>조건 정리하기</b>를 눌러 주세요.</p>
+        </div>
+        <div class="res-card">
+          <h3><svg class="ic3" aria-hidden="true"><use href="#i-envelope"/></svg> 직거래·호스트 문의 문자 초안</h3>
+          <textarea id="conciergeDraft" class="draft-area" readonly aria-label="숙소 문의 문자 초안"></textarea>
+          <div class="row" style="margin-top:8px">
+            <button type="button" class="btn sm" id="btnCopyDraft"><svg class="ic3" aria-hidden="true"><use href="#i-envelope"/></svg> 초안 복사</button>
+            <button type="button" class="btn ghost sm" id="btnSendTracker"><svg class="ic3" aria-hidden="true"><use href="#i-bell"/></svg> 추적기로 예약 메모 옮기기</button>
+          </div>
+          <p class="note" style="margin-top:6px">문자 앱에 붙여 넣어 호스트에게 보내 보세요. ‘추적기로 옮기기’는 이름과 메모를 채워 예약 추가 폼에 넣어 줍니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. PRICE / CANCEL TRACKER ================= -->
+    <section id="secTracker" class="tabsec card" role="tabpanel" aria-label="가격 하락·무료취소 골든타임 추적기">
+      <span class="eyebrow"><svg class="ic3 sm" aria-hidden="true"><use href="#i-bell"/></svg> 02 · Price-Drop &amp; Cancel-Window Tracker</span>
+      <h2 class="sec-title"><svg class="ic3" aria-hidden="true"><use href="#i-bell"/></svg> 예약 후 가격 하락 · 무료취소 골든타임 추적기</h2>
+      <p class="sec-sub">예약한 숙소의 <b>원래 예약가</b>와 <b>지금 직접 확인한 가격</b>을 기록하세요. 무료취소 마감 D-Day, 수수료·차액을 반영한 <b>재예약 순절감액</b>, SVG 가격 추이 차트, <b>D-3·D-1·가격 하락 확인 .ics 일정</b>을 만들어 드립니다. (예시 데이터는 가상이며, 실시간 가격을 자동으로 가져오지 않습니다)</p>
+
+      <div class="tk-stats" aria-live="polite">
+        <div class="stat"><span>추적 중인 예약</span><b id="statCount">0건</b></div>
+        <div class="stat stat-save"><span>지금 재예약하면 아낄 수 있는 금액 합계</span><b id="statSaving">0원</b></div>
+        <div class="stat stat-urgent"><span>무료취소 마감 임박 (D-3 이내)</span><b id="statUrgent">0건</b></div>
+      </div>
+
+      <div class="tk-actions">
+        <button type="button" class="btn mint" id="btnExportIcs"><svg class="ic3" aria-hidden="true"><use href="#a-calendar"/></svg> 무료취소 D-3·D-1·가격 하락 .ics 내보내기</button>
+        <button type="button" class="btn ghost sm" id="btnResetDemo">예시 데이터로 되돌리기</button>
+      </div>
+
+      <div class="tk-layout">
+        <div>
+          <div id="trackerList" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="chart-card">
+            <h3><svg class="ic3" aria-hidden="true"><use href="#a-won"/></svg> <span id="chartTitle">가격 추이 비교 차트</span></h3>
+            <div id="trackerChart" role="img" aria-label="선택한 예약의 가격 추이 SVG 차트"></div>
+            <div class="chart-legend"><span><i></i> 확인한 가격</span><span><i class="dash"></i> 원래 예약가</span><span>※ 직접 입력한 기록만 그립니다</span></div>
+          </div>
+
+          <div class="form-card">
+            <h3><svg class="ic3" aria-hidden="true"><use href="#a-bed"/></svg> <span id="stayFormTitle">예약 추가</span></h3>
+            <form id="stayForm" autocomplete="off" novalidate>
+              <div class="field"><label class="fl" for="fName">숙소 이름 *</label><input id="fName" class="inp" type="text" maxlength="60" placeholder="예: 경주 보문 호수뷰 펜션"></div>
+              <div class="grid2">
+                <div class="field"><label class="fl" for="fRegion">지역</label><input id="fRegion" class="inp" type="text" maxlength="30" placeholder="예: 경주 보문"></div>
+                <div class="field"><label class="fl" for="fPlatform">예약 채널</label><input id="fPlatform" class="inp" type="text" maxlength="30" placeholder="예: 직거래 문의 / OTA"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label class="fl" for="fCheckin">체크인</label><input id="fCheckin" class="inp" type="date"></div>
+                <div class="field"><label class="fl" for="fCheckout">체크아웃</label><input id="fCheckout" class="inp" type="date"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label class="fl" for="fOrig">원래 예약가 (총액, 원) *</label><input id="fOrig" class="inp" type="number" min="0" step="1000" inputmode="numeric" placeholder="480000"></div>
+                <div class="field"><label class="fl" for="fCur">지금 확인한 가격 (총액, 원)</label><input id="fCur" class="inp" type="number" min="0" step="1000" inputmode="numeric" placeholder="비우면 예약가와 같음"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label class="fl" for="fDeadline">무료취소 마감 일시</label><input id="fDeadline" class="inp" type="datetime-local"></div>
+                <div class="field"><label class="fl" for="fFee">재예약 시 예상 수수료·위약금 (원)</label><input id="fFee" class="inp" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></div>
+              </div>
+              <div class="field"><label class="fl" for="fNote">메모</label><input id="fNote" class="inp" type="text" maxlength="120" placeholder="예: 금~토 1박 · 2명 · 주차·바비큐"></div>
+              <div class="row">
+                <button type="submit" class="btn" id="btnStaySubmit">예약 추가</button>
+                <button type="button" class="btn ghost sm" id="btnStayCancel" hidden>수정 취소</button>
+                <span class="note">저장 위치: 이 브라우저(localStorage)</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. MESSAGE GENERATOR ================= -->
+    <section id="secMessage" class="tabsec card" role="tabpanel" aria-label="연착·얼리체크인·특별요청 메시지 생성기">
+      <span class="eyebrow"><svg class="ic3 sm" aria-hidden="true"><use href="#i-envelope"/></svg> 03 · One-tap Guest &amp; Host Messages</span>
+      <h2 class="sec-title"><svg class="ic3" aria-hidden="true"><use href="#i-envelope"/></svg> 연착 · 얼리체크인 · 특별요청 문자 생성기</h2>
+      <p class="sec-sub">도착이 늦어질 때, 이른 체크인을 부탁할 때, 추가 침구·주차·환불/날짜변경을 문의할 때 — <b>한국어와 영어 메시지</b>를 동시에 만들어 줍니다. 해외 호텔·외국인 호스트에게는 영문을 그대로 보내세요.</p>
+
+      <div class="msg-types" id="msgTypes" role="tablist" aria-label="요청 유형">
+        <button type="button" class="msg-type is-on" data-mtype="late" aria-pressed="true"><svg class="ic3" aria-hidden="true"><use href="#a-clock"/></svg><span>연착 도착 안내</span></button>
+        <button type="button" class="msg-type" data-mtype="early" aria-pressed="false"><svg class="ic3" aria-hidden="true"><use href="#a-key"/></svg><span>얼리 체크인 요청</span></button>
+        <button type="button" class="msg-type" data-mtype="bedding" aria-pressed="false"><svg class="ic3" aria-hidden="true"><use href="#a-pillow"/></svg><span>추가 침구·어메니티</span></button>
+        <button type="button" class="msg-type" data-mtype="parking" aria-pressed="false"><svg class="ic3" aria-hidden="true"><use href="#a-car"/></svg><span>주차 문의</span></button>
+        <button type="button" class="msg-type" data-mtype="refund" aria-pressed="false"><svg class="ic3" aria-hidden="true"><use href="#a-refund"/></svg><span>환불·날짜변경</span></button>
+      </div>
+      <p class="note" id="msgHint" style="margin:-6px 0 12px"></p>
+
+      <div class="grid3">
+        <div class="field"><label class="fl" for="msgStay">숙소명</label><input id="msgStay" class="inp" type="text" value="보문호수 펜션" maxlength="50"></div>
+        <div class="field"><label class="fl" for="msgGuest">예약자명</label><input id="msgGuest" class="inp" type="text" value="김여행" maxlength="30"></div>
+        <div class="field"><label class="fl" for="msgRoom">객실명 (선택)</label><input id="msgRoom" class="inp" type="text" value="" placeholder="예: 201호 오션뷰" maxlength="40"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="fl" for="msgDate">체크인 날짜</label><input id="msgDate" class="inp" type="date" value="2026-12-25"></div>
+        <div class="field"><label class="fl" for="msgEta">도착 예정 시각 (연착·얼리체크인용)</label><input id="msgEta" class="inp" type="time" value="22:30"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="fl" for="msgTransport">교통편·도착 정보 (선택)</label><input id="msgTransport" class="inp" type="text" value="KTX 신경주역 21:40 도착" maxlength="80"></div>
+        <div class="field"><label class="fl" for="msgExtra">추가 요청 메모 (선택)</label><input id="msgExtra" class="inp" type="text" value="" placeholder="예: 아기 침대 1개, 룸은 조용한 쪽으로" maxlength="120"></div>
+      </div>
+
+      <div class="msg-out-grid">
+        <div class="msg-card">
+          <h3><span>한국어 메시지</span><span class="flag">KO</span></h3>
+          <textarea id="msgOutKo" class="draft-area" readonly aria-label="한국어 메시지"></textarea>
+          <div class="row"><button type="button" class="btn sm" id="btnCopyKo">한국어 복사</button></div>
+        </div>
+        <div class="msg-card">
+          <h3><span>English message</span><span class="flag">EN</span></h3>
+          <textarea id="msgOutEn" class="draft-area" readonly aria-label="English message"></textarea>
+          <div class="row"><button type="button" class="btn sm gold" id="btnCopyEn">English 복사</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. DIRECT DEAL CALCULATOR ================= -->
+    <section id="secDeal" class="tabsec card" role="tabpanel" aria-label="수수료 0% 직거래 체크리스트와 총비용 계산기">
+      <span class="eyebrow"><svg class="ic3 sm" aria-hidden="true"><use href="#i-calc"/></svg> 04 · 0% Commission Direct Deal Kit</span>
+      <h2 class="sec-title"><svg class="ic3" aria-hidden="true"><use href="#i-calc"/></svg> 수수료 0% 직거래 체크리스트 &amp; 총비용 계산기</h2>
+      <p class="sec-sub">OTA 예약가와 호스트의 직거래 제안가를 나란히 놓고 <b>손님 절약액</b>, <b>호스트 수령액</b>, 서로 이득인 <b>윈윈 구간</b>을 확인하세요. 조식·바비큐·추가 인원 같은 옵션을 넣으면 두 열의 총비용이 함께 계산됩니다.</p>
+
+      <div class="grid3">
+        <div class="field"><label class="fl" for="calcOta">OTA 예약가 (숙박 총액, 원)</label><input id="calcOta" class="inp" type="number" min="0" step="1000" inputmode="numeric" value="480000"></div>
+        <div class="field"><label class="fl" for="calcDirect">직거래 제안가 (숙박 총액, 원)</label><input id="calcDirect" class="inp" type="number" min="0" step="1000" inputmode="numeric" value="400000"></div>
+        <div class="field"><label class="fl" for="calcFee">OTA 이용료율 추정 (%)</label><input id="calcFee" class="inp" type="number" min="0" max="50" step="0.5" inputmode="decimal" value="10"></div>
+      </div>
+      <div class="grid3">
+        <div class="field"><label class="fl" for="calcBreakfast">조식 (총액, 원)</label><input id="calcBreakfast" class="inp" type="number" min="0" step="1000" inputmode="numeric" value="0"></div>
+        <div class="field"><label class="fl" for="calcBbq">바비큐 (총액, 원)</label><input id="calcBbq" class="inp" type="number" min="0" step="1000" inputmode="numeric" value="0"></div>
+        <div class="field"><label class="fl" for="calcExtra">추가 인원·침구 (총액, 원)</label><input id="calcExtra" class="inp" type="number" min="0" step="1000" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="fl" for="calcLate">레이트 체크아웃 (총액, 원)</label><input id="calcLate" class="inp" type="number" min="0" step="1000" inputmode="numeric" value="0"></div>
+        <div class="field"><label class="fl" for="calcEtc">기타 (청소·세금 등, 원)</label><input id="calcEtc" class="inp" type="number" min="0" step="1000" inputmode="numeric" value="0"></div>
+      </div>
+
+      <div class="deal-grid">
+        <div class="deal-col ota">
+          <h3><svg class="ic3" aria-hidden="true"><use href="#a-won"/></svg> OTA 예약 (수수료 포함)</h3>
+          <ul class="deal-break" id="dealOtaBreak"></ul>
+          <div class="deal-total"><span>손님 결제 총액</span><b id="dealOtaTotal">0원</b></div>
+        </div>
+        <div class="deal-col direct">
+          <h3><svg class="ic3" aria-hidden="true"><use href="#a-won"/></svg> 직거래 제안 (수수료 0%)</h3>
+          <ul class="deal-break" id="dealDirectBreak"></ul>
+          <div class="deal-total"><span>손님 결제 총액</span><b id="dealDirectTotal">0원</b></div>
+        </div>
+      </div>
+
+      <div class="deal-summary">
+        <div class="stat stat-save"><span>손님 절약액 (OTA 총액 − 직거래 총액)</span><b id="dealSaving">0원</b></div>
+        <div class="stat"><span>OTA 수수료 차감 후 호스트 수령액</span><b id="dealHostNet">0원</b></div>
+        <div class="stat"><span>윈윈 구간 (호스트 OTA 수령액 ~ OTA 예약가)</span><b id="dealWinRange">0원 ~ 0원</b></div>
+      </div>
+      <div class="deal-verdict" id="dealVerdict"></div>
+      <p class="note" id="dealHostDiff" style="margin-top:8px"></p>
+
+      <div class="chk-head">
+        <h3><svg class="ic3" aria-hidden="true"><use href="#a-cancel"/></svg> 수수료 0% 직거래 안전 체크리스트</h3>
+        <span class="badge badge-gold" id="dealCheckProgress">0/8 확인</span>
+      </div>
+      <ul class="checklist" id="dealChecklist">
+        <li><label><input type="checkbox" data-chk="c1"><span>무료취소 마감 날짜와 <b>시간</b>을 문자로 확인했다</span></label></li>
+        <li><label><input type="checkbox" data-chk="c2"><span>입금 계좌의 명의가 숙소 상호·대표자와 일치하는지 확인했다</span></label></li>
+        <li><label><input type="checkbox" data-chk="c3"><span>계좌이체 전에 예약 확정 문자(날짜·객실·금액)를 받았다</span></label></li>
+        <li><label><input type="checkbox" data-chk="c4"><span>기준 인원·최대 인원·애견 동반 등 조건을 문자로 못 박았다</span></label></li>
+        <li><label><input type="checkbox" data-chk="c5"><span>바비큐·조식·추가 인원 등 추가 요금을 미리 문자로 확인했다</span></label></li>
+        <li><label><input type="checkbox" data-chk="c6"><span>환불 규정과 취소 시점별 환불액을 문자로 확인했다</span></label></li>
+        <li><label><input type="checkbox" data-chk="c7"><span>현금영수증·세금계산서 발급 가능 여부를 확인했다</span></label></li>
+        <li><label><input type="checkbox" data-chk="c8"><span>숙소 주소·입실 방법·주차 안내를 예약 확정 후 받기로 했다</span></label></li>
+      </ul>
+    </section>
+
+    <!-- ================= 5. COMPARISON TABLE ================= -->
+    <section id="secCompare" class="tabsec card" role="tabpanel" aria-label="글로벌·국내 경쟁 서비스 비교표">
+      <span class="eyebrow"><svg class="ic3 sm" aria-hidden="true"><use href="#i-compare"/></svg> 05 · Global &amp; Korean Benchmark</span>
+      <h2 class="sec-title"><svg class="ic3" aria-hidden="true"><use href="#i-compare"/></svg> 글로벌·국내 경쟁 서비스 비교표</h2>
+      <p class="sec-sub">2026-12-21 공개 보도·공식 안내 기준으로 정리했습니다. ‘—’는 공개 자료에서 확인하지 못한 항목(기능이 없다는 뜻은 아님)입니다. 서비스 사양은 바뀔 수 있으니 도입 전 공식 안내를 다시 확인하세요.</p>
+
+      <div class="table-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>서비스 (국가·시점)</th>
+              <th>문자·대화로 예약·검색</th>
+              <th>예약 후 가격 하락 추적</th>
+              <th>무료취소 마감 관리</th>
+              <th>호텔에 연착·얼리체크인 연락</th>
+              <th>오프라인·.ics 내보내기</th>
+              <th>요금·수수료 구조</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Booking.com × Instinct<br><span class="n">글로벌 · 2026-12-14 (미국 초대제)</span></td>
+              <td class="y">✓ 문자 대화로 검색·결제(Pay Now는 Stripe 링크→Booking.com 처리, Pay Later는 Booking.com으로 이동)</td>
+              <td class="y">✓ 예약 후 가격 추적, 무료취소 가능할 때 하락 알림</td>
+              <td class="y">✓ 무료취소 가능한 동안 알림</td>
+              <td class="y">✓ 지연·얼리체크인 시 호텔에 연락</td>
+              <td class="n">—</td>
+              <td class="n">거래 수수료(보도 기준 Instinct 창업자 “파트너 수수료 20~30%” 발언)</td>
+            </tr>
+            <tr>
+              <td>Expedia Romie<br><span class="n">미국 중심 · 2024~</span></td>
+              <td class="y">✓ 그룹 문자 채팅 여행 계획·Smart Search·일정 정리</td>
+              <td class="n">— (공개 자료 확인 제한)</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">예약 시 Expedia 결제</td>
+            </tr>
+            <tr>
+              <td>Trip.com TripGenie<br><span class="n">글로벌 · 2023~</span></td>
+              <td class="y">✓ 텍스트·음성 대화로 항공·호텔·일정 검색·예약</td>
+              <td class="n">— (별도 가격 알림은 공개 자료 확인 제한)</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">예약 시 Trip.com 결제</td>
+            </tr>
+            <tr>
+              <td>Hopper<br><span class="n">글로벌</span></td>
+              <td class="n">— (앱 검색)</td>
+              <td class="n">예약 <b>전</b> 가격 예측·알림·Price Freeze (예약 후 재예약 추적은 —)</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">앱 수수료·프리즈 수수료</td>
+            </tr>
+            <tr>
+              <td>Google Hotels<br><span class="n">글로벌 · 개별 호텔 추적 2026-04-17</span></td>
+              <td class="n">—</td>
+              <td class="n">예약 <b>전</b> 개별 호텔·도시 평균 가격 이메일 알림</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">— (내보내기 없음)</td>
+              <td class="n">무료(메타검색)</td>
+            </tr>
+            <tr>
+              <td>Pruvo<br><span class="n">이스라엘 · 2018~</span></td>
+              <td class="n">— (예약 확인 메일 전달)</td>
+              <td class="y">✓ 예약 후 같은 방 가격 24시간 감시·재예약 안내</td>
+              <td class="y">✓ 무료취소 예약만 추적</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">사용자 무료·예약사이트 제휴 커미션</td>
+            </tr>
+            <tr>
+              <td>드랍캐치<br><span class="n">한국 · 2026-08</span></td>
+              <td class="n">—</td>
+              <td class="y">✓ 예약한 호텔 같은 조건 가격 감시·문자 알림</td>
+              <td class="y">✓ 무료취소 마감 지나면 알림 중단</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">무료</td>
+            </tr>
+            <tr>
+              <td>NOL AI 노리<br><span class="n">한국 · 2025년 말~</span></td>
+              <td class="y">✓ 대화로 국내 숙소·레저 추천</td>
+              <td class="n">— (공개 자료 확인 제한)</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">NOL 플랫폼 결제</td>
+            </tr>
+            <tr>
+              <td>마이리얼트립 AICX<br><span class="n">한국 · 2025~</span></td>
+              <td class="n">— (예약 전 상담 챗봇 중심)</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">마이리얼트립 결제</td>
+            </tr>
+            <tr>
+              <td>호텔핑<br><span class="n">한국 · 2026-12</span></td>
+              <td class="n">—</td>
+              <td class="n">예약 <b>전</b> 찜한 숙소 가격 알림(앱)</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">—</td>
+              <td class="n">무료·예약사이트 제휴 수수료</td>
+            </tr>
+            <tr class="self">
+              <td>숙소톡방 (이 앱)<br><span class="n">한국 · 2026-12-21</span></td>
+              <td class="y">✓ 문장 → 조건 정리 + 직거래·호스트 문의 초안 (자동 예약 아님)</td>
+              <td class="y">✓ 직접 확인한 가격을 기록·추적 + SVG 차트 (수동, 실시간 조회 아님)</td>
+              <td class="y">✓ D-3·D-1·가격 하락 확인 .ics 내보내기</td>
+              <td class="y">✓ 연착·얼리체크인·특별요청 한/영 메시지 생성</td>
+              <td class="y">✓ 오프라인 PWA·.ics·로컬 저장(로그인 없음)</td>
+              <td class="y">수수료 0원 무료 도구</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="src-list">
+        <li>Booking.com Media Relations, “Booking.com and Instinct partner to offer bookings by text” (2026-12-14) — <a href="https://news.booking.com/bookingcom-and-instinct-partner-to-offer-bookings-by-text/" target="_blank" rel="noopener">news.booking.com</a></li>
+        <li>PhocusWire, “Instinct launches text-to-book hotel integration with Booking.com, Expedia” (2026-12-14) — <a href="https://www.phocuswire.com/news/technology/instinct-launches-text-to-book-hotel-integration-booking-expedia" target="_blank" rel="noopener">phocuswire.com</a></li>
+        <li>Skift, “Instinct Adds Booking.com and Expedia So Users Can Book Hotels by Text” (2026-12-14) — <a href="https://skift.com/2026/12/14/instinct-adds-booking-com-and-expedia-so-users-can-book-hotels-by-text/" target="_blank" rel="noopener">skift.com</a></li>
+        <li>The Next Web, “Instinct’s AI agent can now book Booking.com and Expedia hotels by text” (2026-12-14) — <a href="https://thenextweb.com/news/instinct-ai-agent-booking-expedia-hotel-bookings" target="_blank" rel="noopener">thenextweb.com</a></li>
+        <li>Expedia Group, “Put Your Trip on Autopilot… Romie” (2024-05-14) — <a href="https://ir.expediagroup.com/news-and-events/news/news-details/2024/Put-Your-Trip-on-Autopilot-Expedia-Group-Introduces-New-Innovations-at-EXPLORE-to-Take-the-Stress-out-of-Travel-and-Enhance-Partner-Experience/default.aspx" target="_blank" rel="noopener">ir.expediagroup.com</a></li>
+        <li>Trip.com Newsroom, “Introducing TripGenie” (2023-07-25) — <a href="https://www.trip.com/newsroom/introducing-tripgenie-groundbreaking-ai-travel-assistant/" target="_blank" rel="noopener">trip.com</a></li>
+        <li>9to5Google, “Google brings individual hotel price tracking to Search” (2026-04-17) — <a href="https://9to5google.com/2026/04/17/google-individual-hotel-price-tracking/" target="_blank" rel="noopener">9to5google.com</a></li>
+        <li>Pruvo 소개 및 Silicon Republic 인터뷰(2018-02-12) — <a href="https://www.siliconrepublic.com/start-ups/pruvo-travel-hotels-ecommerce-algorithm" target="_blank" rel="noopener">siliconrepublic.com</a></li>
+        <li>놀유니버스 블로그, “AI 노리” 소개 (2026-02-10) — <a href="https://www.yanoljagroup.com/ko/blog/view?id=105" target="_blank" rel="noopener">yanoljagroup.com</a></li>
+        <li>AICX, 마이리얼트립 AI Agent 사례 — <a href="https://www.aicx.kr/customer-story/myrealtrip" target="_blank" rel="noopener">aicx.kr</a></li>
+        <li>드랍캐치 서비스 소개 (모두의홍보, 2026-08-28) — <a href="https://modu.ideastorming.kr/promotions/service-2" target="_blank" rel="noopener">modu.ideastorming.kr</a></li>
+        <li>호텔핑 서비스 소개 (검은망고, 2026-12-13) — <a href="https://www.mangomarket.ai.kr/service/hotelping" target="_blank" rel="noopener">mangomarket.ai.kr</a></li>
+        <li>Hotel Price Watch, “Hotel Price Tracker 2026: Before and After Booking” (2026-10-20) — <a href="https://hotelpricewatch.com/guides/hotel-price-tracking-guide/" target="_blank" rel="noopener">hotelpricewatch.com</a></li>
+      </ul>
+      <p class="note" style="margin-top:10px"><b>이름 확인</b> · ‘숙소톡방’은 2026-12-21 검색 기준으로 기존 숙박 서비스(스테이톡·스테이픽·스테이레터·스테이드롭·드랍캐치·호텔핑·TalkStay·StayPing 등)와 겹치지 않는 새 이름입니다. 비슷한 이름의 개별 펜션 상호와는 무관합니다.</p>
+    </section>
+  </div>
+
+  <!-- ================= HOST MODE ================= -->
+  <section id="hostPanel" hidden aria-label="호스트 빠른 응대 모드">
+    <div class="host-hero">
+      <svg class="ic3" aria-hidden="true"><use href="#i-host"/></svg>
+      <div>
+        <h2>호스트 빠른 응대 모드</h2>
+        <p>펜션·게스트하우스·소규모 숙소 운영자가 손님에게 보낼 <b>환영·체크인·Wi-Fi/주차·퇴실 안내 문자</b>를 몇 초 만에 만듭니다. 오른쪽 위 ‘게스트’를 누르면 여행자 화면으로 돌아갑니다.</p>
+      </div>
+    </div>
+
+    <div class="host-grid">
+      <div class="form-card">
+        <h3><svg class="ic3" aria-hidden="true"><use href="#i-host"/></svg> 우리 숙소 정보</h3>
+        <div class="grid2">
+          <div class="field"><label class="fl" for="hostStay">숙소명</label><input id="hostStay" class="inp" type="text" value="보문호수 펜션" maxlength="50"></div>
+          <div class="field"><label class="fl" for="hostGuest">손님 성함</label><input id="hostGuest" class="inp" type="text" value="김여행" maxlength="30"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label class="fl" for="hostDate">체크인 날짜</label><input id="hostDate" class="inp" type="date" value="2026-12-25"></div>
+          <div class="field"><label class="fl" for="hostRoom">객실</label><input id="hostRoom" class="inp" type="text" value="201호" maxlength="20"></div>
+          <div class="field"><label class="fl" for="hostPhone">문의 번호</label><input id="hostPhone" class="inp" type="text" value="010-0000-0000" maxlength="20"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label class="fl" for="hostCheckin">입실 시간</label><input id="hostCheckin" class="inp" type="text" value="15:00" maxlength="10"></div>
+          <div class="field"><label class="fl" for="hostCheckout">퇴실 시간</label><input id="hostCheckout" class="inp" type="text" value="11:00" maxlength="10"></div>
+        </div>
+        <div class="field"><label class="fl" for="hostAddr">주소</label><input id="hostAddr" class="inp" type="text" value="경북 경주시 보문로 000" maxlength="80"></div>
+        <div class="field"><label class="fl" for="hostParking">주차 안내</label><input id="hostParking" class="inp" type="text" value="건물 앞 지정 주차 2칸 (무료)" maxlength="80"></div>
+        <div class="grid2">
+          <div class="field"><label class="fl" for="hostWifi">Wi-Fi (이름 / 비밀번호)</label><input id="hostWifi" class="inp" type="text" value="BOMUN_201 / pine2024!" maxlength="60"></div>
+          <div class="field"><label class="fl" for="hostDoor">출입 비밀번호</label><input id="hostDoor" class="inp" type="text" value="4827#" maxlength="20"></div>
+        </div>
+        <div class="field"><label class="fl" for="hostExtra">추가 안내 (선택)</label><input id="hostExtra" class="inp" type="text" value="" placeholder="예: 바비큐 이용은 21시까지, 퇴실 시 분리수거 부탁" maxlength="120"></div>
+        <p class="note">입력값은 이 브라우저에만 저장됩니다. 실제 문자 발송은 하지 않으니 완성된 문구를 복사해 보내세요.</p>
+      </div>
+
+      <div class="form-card">
+        <h3><svg class="ic3" aria-hidden="true"><use href="#i-envelope"/></svg> 어떤 안내를 만들까요?</h3>
+        <div class="row" id="hostTypes" role="group" aria-label="호스트 안내 유형">
+          <button type="button" class="btn ghost sm is-on" data-htype="welcome" aria-pressed="true">예약 확정·환영</button>
+          <button type="button" class="btn ghost sm" data-htype="checkin" aria-pressed="false">체크인·입실 안내</button>
+          <button type="button" class="btn ghost sm" data-htype="guide" aria-pressed="false">Wi-Fi·주차 안내</button>
+          <button type="button" class="btn ghost sm" data-htype="checkout" aria-pressed="false">퇴실 안내</button>
+        </div>
+        <p class="note" id="hostHint" style="margin:8px 0"></p>
+        <textarea id="hostOut" class="host-out" readonly aria-label="호스트 응대 문자"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button type="button" class="btn sm" id="btnHostCopy">문자 복사</button>
+          <button type="button" class="btn ghost sm" id="btnHostReset">기본 예시 값</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>숙소톡방 (Sookso Talkbang) v1.0</b> · 2026-12-21 · 문자 대화 숙소 예약 준비·무료취소 골든타임·가격 하락 추적 웹앱 (무료, 로그인 없음)
+    <br>모든 입력은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 실제 결제·자동 예약·실시간 OTA 가격 조회가 아닙니다. 가격·무료취소 마감일은 예약처에서 직접 확인해 주세요.
+    <br>이름·문구·아이콘·코드 전체 자체 제작(외부 자산·CDN·외부 폰트 0건). 비교표의 타사 브랜드는 사실 언급만 담았습니다.
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function ymd(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseYmd(s){ var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+function diffDays(a, b){ return Math.round((b - a) / 86400000); }
+var TODAY = (function(){ var d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
+function mdLabel(s){ if(!s){ return ''; } var p = String(s).split('-'); if(p.length < 3){ return ''; } var d = parseYmd(s); return (+p[1]) + '/' + (+p[2]) + '(' + WEEK_KO[d.getDay()] + ')'; }
+function koDate(s){ if(!s){ return ''; } var d = parseYmd(s); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WEEK_KO[d.getDay()] + ')'; }
+function won(n){ n = Number(n || 0); return n.toLocaleString('ko-KR'); }
+function fmtMan(n){ n = Number(n || 0); if(n % 10000 === 0){ return (n / 10000) + '만 원'; } return won(n) + '원'; }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function numVal(el){ var v = Number(String(el && el.value != null ? el.value : '').replace(/[^\d.-]/g, '')); return isFinite(v) ? v : 0; }
+function trimVal(sel){ var el = $(sel); return el ? String(el.value || '').trim() : ''; }
+function dget(key, fallback){ try{ var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }catch(e){ return fallback; } }
+function dset(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch(e){ return false; } }
+
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast'); if(!t){ return; }
+  t.textContent = msg; t.classList.add('is-on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('is-on'); }, 2400);
+}
+function copyFrom(el){
+  if(!el){ return; }
+  try{
+    el.focus(); el.select(); el.setSelectionRange(0, String(el.value || '').length);
+    var ok = document.execCommand('copy');
+    toast(ok ? '복사했습니다. 문자 앱에 붙여 넣어 보내세요.' : '내용이 선택되었습니다. Ctrl+C(또는 길게 눌러 복사)해 주세요.');
+  }catch(e){ toast('내용이 선택되었습니다. 직접 복사해 주세요.'); }
+}
+function downloadFile(name, text, mime){
+  var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); a.remove(); }catch(e){} }, 1500);
+}
+
+/* =========================================================
+   Header: big text toggle, mode switch
+   ========================================================= */
+var btnBig = $('#btnBigText');
+if(btnBig){
+  btnBig.addEventListener('click', function(){
+    var on = document.documentElement.getAttribute('data-fs') === 'large';
+    document.documentElement.setAttribute('data-fs', on ? 'normal' : 'large');
+    btnBig.setAttribute('aria-pressed', String(!on));
+    toast(on ? '기본 글자 크기로 돌아왔습니다.' : '글자를 크게 보여 드립니다.');
+  });
+}
+
+function setMode(mode){
+  var host = mode === 'host';
+  var guestMain = $('#guestMain'), hostPanel = $('#hostPanel');
+  if(guestMain){ guestMain.hidden = host; }
+  if(hostPanel){ hostPanel.hidden = !host; }
+  var mg = $('#modeGuest'), mh = $('#modeHost');
+  if(mg){ mg.classList.toggle('is-on', !host); mg.setAttribute('aria-pressed', String(!host)); }
+  if(mh){ mh.classList.toggle('is-on', host); mh.setAttribute('aria-pressed', String(host)); }
+  document.body.classList.toggle('host-mode', host);
+  var hero = $('#hero'), guide = $('#pgGuideBox');
+  if(hero){ hero.hidden = host; }
+  if(guide){ guide.hidden = host; }
+  if(host){ renderHost(); }
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+$('#modeGuest').addEventListener('click', function(){ setMode('guest'); });
+$('#modeHost').addEventListener('click', function(){ setMode('host'); });
+
+/* =========================================================
+   Guide box toggle
+   ========================================================= */
+$('#pgGuideToggle').addEventListener('click', function(){
+  var box = $('#pgGuideBox'), body = $('#pgGuideBody');
+  var collapsed = box.classList.toggle('pgg-collapsed');
+  body.hidden = collapsed;
+  this.textContent = collapsed ? '사용법 보기' : '접기';
+  this.setAttribute('aria-expanded', String(!collapsed));
+});
+
+/* =========================================================
+   Tabs
+   ========================================================= */
+$$('#tabbar [data-tab]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var target = btn.getAttribute('data-target');
+    $$('#tabbar [data-tab]').forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    $$('.tabsec').forEach(function(sec){
+      sec.classList.toggle('is-active', sec.id === target);
+    });
+  });
+});
+
+/* =========================================================
+   01 · Conversational Stay Concierge (parser)
+   ========================================================= */
+var AMENITIES = [
+  { key: '주차', icon: 'a-parking', re: /주차/ },
+  { key: '바비큐', icon: 'a-bbq', re: /바비큐|바베큐|bbq|그릴/i },
+  { key: '조식', icon: 'a-breakfast', re: /조식|아침\s*식사/ },
+  { key: '수영장', icon: 'a-pool', re: /수영장|온수\s*풀|인피니티\s*풀|실내\s*풀/ },
+  { key: '애견 동반', icon: 'a-paw', re: /애견|반려견|애완견|강아지|반려동물|펫\s*동반|펫프렌들리/ },
+  { key: '무료취소', icon: 'a-cancel', re: /무료\s*취소|취소\s*가능|환불\s*가능/ },
+  { key: '셀프 체크인', icon: 'a-key', re: /셀프\s*체크인|비대면\s*체크인|키박스|도어락/ },
+  { key: '조용한 숙소', icon: 'a-moon', re: /조용|한적|정적/ },
+  { key: '오션뷰', icon: 'a-ocean', re: /오션\s*뷰|오션뷰|바다\s*뷰|바다뷰|해변|바다\s*앞/ },
+  { key: '자쿠지·스파', icon: 'a-spa', re: /자쿠지|스파|온천|노천탕/ },
+  { key: '독채', icon: 'a-house', re: /독채|단독\s*사용|프라이빗/ },
+  { key: '금연', icon: 'a-nosmoke', re: /금연/ },
+  { key: '와이파이', icon: 'a-wifi', re: /와이파이|wifi|인터넷/i }
+];
+var REGIONS = ['경주 보문', '경주', '보문', '제주', '서귀포', '서울', '부산', '해운대', '강릉', '속초', '양양', '여수', '통영', '거제', '가평', '청평', '포항', '울산', '대구', '전주', '군산', '담양', '순천', '목포', '인천', '송도', '춘천', '평창', '정선', '태백', '동해', '삼척', '원주', '충주', '제천', '단양', '보령', '태안', '안면도', '서산', '당진', '천안', '수원', '용인', '파주', '포천', '남해', '하동', '창원', '진주', '김해', '거창', '영덕', '영월', '고성', '오산', '의정부', '양평', '을왕리', '영종도'].sort(function(a, b){ return b.length - a.length; });
+var WD_IDX = { '월': 0, '화': 1, '수': 2, '목': 3, '금': 4, '토': 5, '일': 6 };
+
+function mondayOf(d){ var x = new Date(d.getTime()); var w = (x.getDay() + 6) % 7; x.setDate(x.getDate() - w); return x; }
+function mkDate(y, m, d){ return new Date(y, m - 1, d); }
+
+function parseDateInfo(text){
+  var today = TODAY, base = mondayOf(today);
+  var out = { checkIn: null, checkOut: null, nights: null, assumed: false };
+  var m, d1 = null, d2 = null, explicitOut = false;
+
+  // A) weekday range: "이번 주 금~토", "다음 주 토~일", "금요일~토요일"
+  m = text.match(/(?:(이번\s*주|다음\s*주|이번주|다음주)\s*)?(월|화|수|목|금|토|일)(?:요일)?\s*(?:~|∼|-|–|부터)\s*(?:(이번\s*주|다음\s*주|이번주|다음주)\s*)?(월|화|수|목|금|토|일)(?:요일)?/);
+  if(m){
+    var next1 = /다음/.test(m[1] || '');
+    d1 = addDays(base, (next1 ? 7 : 0) + WD_IDX[m[2]]);
+    if(!next1 && d1 < today){ d1 = addDays(d1, 7); }
+    var next2 = /다음/.test(m[3] || '');
+    d2 = addDays(base, (next2 ? 7 : 0) + WD_IDX[m[4]]);
+    while(d2 <= d1){ d2 = addDays(d2, 7); }
+    out.checkIn = d1; out.checkOut = d2; explicitOut = true;
+    return finishDateInfo(out, text, today, explicitOut);
+  }
+  // B) month-day range: "12월 26~28일", "12월 30일~1월 2일"
+  m = text.match(/(\d{1,2})월\s*(\d{1,2})일?\s*(?:~|∼|-|–|부터)\s*(?:(\d{1,2})월\s*)?(\d{1,2})일/);
+  if(m){
+    var mo1 = +m[1], da1 = +m[2], mo2 = m[3] ? +m[3] : mo1, da2 = +m[4];
+    var y0 = today.getFullYear();
+    d1 = mkDate(y0, mo1, da1);
+    if(d1 < today){ d1 = mkDate(y0 + 1, mo1, da1); }
+    d2 = mkDate(d1.getFullYear(), mo2, da2);
+    if(d2 <= d1){ d2 = mkDate(d1.getFullYear() + (mo2 < mo1 ? 1 : 0), mo2, da2); }
+    if(d2 <= d1){ d2 = mkDate(d1.getFullYear() + 1, mo2, da2); }
+    out.checkIn = d1; out.checkOut = d2; explicitOut = true;
+    return finishDateInfo(out, text, today, explicitOut);
+  }
+  // C) single month-day
+  m = text.match(/(\d{1,2})월\s*(\d{1,2})일/);
+  if(m){
+    d1 = mkDate(today.getFullYear(), +m[1], +m[2]);
+    if(d1 < today){ d1 = mkDate(today.getFullYear() + 1, +m[1], +m[2]); }
+    out.checkIn = d1;
+    return finishDateInfo(out, text, today, false);
+  }
+  // C2) ISO / slash date
+  m = text.match(/(20\d{2})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
+  if(m){
+    out.checkIn = mkDate(+m[1], +m[2], +m[3]);
+    return finishDateInfo(out, text, today, false);
+  }
+  m = text.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})(?:[^\d]|$)/);
+  if(m){
+    d1 = mkDate(today.getFullYear(), +m[1], +m[2]);
+    if(d1 < today){ d1 = mkDate(today.getFullYear() + 1, +m[1], +m[2]); }
+    out.checkIn = d1;
+    return finishDateInfo(out, text, today, false);
+  }
+  // D) relative words
+  if(/모레/.test(text)){ out.checkIn = addDays(today, 2); return finishDateInfo(out, text, today, false); }
+  if(/내일/.test(text)){ out.checkIn = addDays(today, 1); return finishDateInfo(out, text, today, false); }
+  if(/오늘/.test(text)){ out.checkIn = today; return finishDateInfo(out, text, today, false); }
+  // weekend
+  m = text.match(/(이번\s*주|다음\s*주|이번주|다음주)?\s*주말/);
+  if(m){
+    var nxtW = /다음/.test(m[1] || '');
+    d1 = addDays(base, (nxtW ? 7 : 0) + 5);
+    if(d1 < today){ d1 = addDays(d1, 7); }
+    out.checkIn = d1; out.checkOut = addDays(d1, 1); explicitOut = true;
+    return finishDateInfo(out, text, today, explicitOut);
+  }
+  // E) single weekday
+  m = text.match(/(?:(이번\s*주|다음\s*주|이번주|다음주)\s*)?(월|화|수|목|금|토|일)요일/);
+  if(m){
+    var n2 = /다음/.test(m[1] || '');
+    d1 = addDays(base, (n2 ? 7 : 0) + WD_IDX[m[2]]);
+    if(!n2 && d1 < today){ d1 = addDays(d1, 7); }
+    out.checkIn = d1;
+    return finishDateInfo(out, text, today, false);
+  }
+  return finishDateInfo(out, text, today, false);
+}
+function finishDateInfo(out, text, today, explicitOut){
+  var nm = text.match(/(\d+)\s*박/);
+  var nightsGiven = nm ? Math.max(1, Math.min(60, +nm[1])) : null;
+  if(out.checkIn && out.checkOut){
+    out.nights = Math.max(1, diffDays(out.checkIn, out.checkOut));
+  } else if(out.checkIn && nightsGiven){
+    out.nights = nightsGiven; out.checkOut = addDays(out.checkIn, nightsGiven); out.assumed = false;
+  } else if(out.checkIn){
+    out.nights = 1; out.checkOut = addDays(out.checkIn, 1); out.assumed = true;
+  } else {
+    out.nights = nightsGiven;
+    out.assumed = !!nightsGiven;
+  }
+  void today; void explicitOut;
+  return out;
+}
+
+function parseBudget(text){
+  var m = text.match(/(\d+(?:\.\d+)?)\s*만\s*원?/);
+  var val = 0;
+  if(m){ val = Math.round(parseFloat(m[1]) * 10000); }
+  else {
+    m = text.match(/(\d{1,3}(?:,\d{3})+|\d{4,})\s*원/);
+    if(m){ val = Number(m[1].replace(/,/g, '')); }
+  }
+  if(!val || val < 10000){ return null; }
+  var qual = /이하|미만|안쪽|까지/.test(text) ? '이하' : (/대/.test(text) ? '대' : (/이상/.test(text) ? '이상' : ''));
+  var per = /총\s*|전체\s*|합계/.test(text) ? '총' : '1박';
+  return { amount: val, qual: qual, per: per };
+}
+function parseGuests(text){
+  var m = text.match(/(\d{1,2})\s*(?:명|인(?!치)|분(?!\s*스테이))/);
+  if(m){ var n = +m[1]; if(n >= 1 && n <= 20){ return { count: n }; } }
+  if(/혼자|1인/.test(text)){ return { count: 1 }; }
+  if(/둘이|둘\s*이|커플|신혼/.test(text)){ return { count: 2 }; }
+  return null;
+}
+function parseRegion(text){
+  for(var i = 0; i < REGIONS.length; i++){ if(text.indexOf(REGIONS[i]) > -1){ return REGIONS[i]; } }
+  return null;
+}
+function parseStayQuery(text){
+  var raw = String(text == null ? '' : text).trim();
+  var res = { raw: raw, region: null, stayName: null, checkIn: null, checkOut: null, nights: null, guests: null, budget: null, amenities: [], freeParking: false, dateAssumed: false, missing: [] };
+  if(!raw){ res.missing = ['지역', '날짜', '인원', '예산']; return res; }
+  res.region = parseRegion(raw);
+  var sn = raw.match(/([가-힣A-Za-z0-9]{2,12})\s*(펜션|호텔|리조트|풀빌라|글램핑|민박|게스트하우스|호스텔)/);
+  if(sn){ res.stayName = sn[0].replace(/\s+/g, ' '); }
+  var di = parseDateInfo(raw);
+  res.checkIn = di.checkIn ? ymd(di.checkIn) : null;
+  res.checkOut = di.checkOut ? ymd(di.checkOut) : null;
+  res.nights = di.nights || null;
+  res.dateAssumed = !!di.assumed;
+  var g = parseGuests(raw); res.guests = g ? g.count : null;
+  res.budget = parseBudget(raw);
+  res.freeParking = /무료\s*주차|주차\s*무료|주차[^,.]{0,6}무료/.test(raw);
+  AMENITIES.forEach(function(a){ if(a.re.test(raw)){ res.amenities.push(a.key); } });
+  if(!res.region){ res.missing.push('지역'); }
+  if(!res.checkIn){ res.missing.push('날짜'); }
+  if(!res.guests){ res.missing.push('인원'); }
+  if(!res.budget){ res.missing.push('예산'); }
+  return res;
+}
+
+var lastParsed = null;
+function budgetLabel(b){
+  if(!b){ return ''; }
+  return (b.per === '총' ? '총 ' : '1박 ') + fmtMan(b.amount) + (b.qual ? ' ' + b.qual : '');
+}
+function amenityIcon(key){
+  for(var i = 0; i < AMENITIES.length; i++){ if(AMENITIES[i].key === key){ return AMENITIES[i].icon; } }
+  return 'a-check';
+}
+function buildInquiryDraft(res){
+  var target = res.stayName ? res.stayName : (res.region ? res.region + ' 숙소' : '[숙소명]');
+  var lines = ['안녕하세요, ' + target + '에 문의드립니다.'];
+  var when = [];
+  if(res.checkIn){ when.push(koDate(res.checkIn) + (res.checkOut ? ' ~ ' + koDate(res.checkOut) : '')); }
+  if(res.nights){ when.push(res.nights + '박'); }
+  if(res.guests){ when.push(res.guests + '명'); }
+  if(when.length){ lines.push(when.join(' · ') + (res.checkIn ? ' 기준으로 가능한 객실이 있을까요?' : ' 기준으로 문의드립니다.')); }
+  else { lines.push('숙박 날짜와 인원을 알려드리면 가능한 객실과 요금을 안내 부탁드립니다.'); }
+  if(res.amenities.length){ lines.push('꼭 필요한 조건: ' + res.amenities.map(function(a){ return res.freeParking && a === '주차' ? '무료 주차' : a; }).join(', ') + '.'); }
+  if(res.budget){
+    var b = res.budget;
+    lines.push(budgetLabel(b) + ' 예산으로 가능한 객실이 있는지 알려주세요.');
+  }
+  lines.push('무료취소 마감일과, 직거래(수수료 0원) 입금 기준 요금도 함께 안내 부탁드립니다.');
+  lines.push('회신 기다리겠습니다. 감사합니다.');
+  return lines.join('\n');
+}
+function renderConcierge(res){
+  lastParsed = res;
+  var box = $('#conciergeSummary');
+  var draft = $('#conciergeDraft');
+  if(!box || !draft){ return; }
+  if(!res.raw){
+    box.innerHTML = '<div class="fact"><span>지역</span><b>아직 정리 전</b></div><div class="fact"><span>날짜</span><b>문장을 입력해 주세요</b></div>';
+    draft.value = '';
+    return;
+  }
+  function fact(label, val, missing){
+    return '<div class="fact' + (missing ? ' is-missing' : '') + '"><span>' + label + '</span><b>' + esc(val) + '</b></div>';
+  }
+  var html = '';
+  html += fact('지역', res.region || '미입력 — 확인 필요', !res.region);
+  if(res.stayName){ html += fact('숙소명', res.stayName, false); }
+  html += fact('체크인', res.checkIn ? koDate(res.checkIn) : '미입력 — 확인 필요', !res.checkIn);
+  html += fact('체크아웃', res.checkOut ? koDate(res.checkOut) + (res.dateAssumed ? ' (1박 가정)' : '') : '미입력 — 확인 필요', !res.checkOut);
+  html += fact('숙박', res.nights ? res.nights + '박' : '미입력 — 확인 필요', !res.nights);
+  html += fact('인원', res.guests ? res.guests + '명' : '미입력 — 확인 필요', !res.guests);
+  html += fact('예산', res.budget ? budgetLabel(res.budget) : '미입력 — 확인 필요', !res.budget);
+  html += fact('필수 조건 수', res.amenities.length + '개', false);
+  box.innerHTML = html;
+
+  var am = '';
+  if(res.amenities.length){
+    am = '<div class="amenity-list">' + res.amenities.map(function(a){
+      var label = (res.freeParking && a === '주차') ? '무료 주차' : a;
+      return '<span class="amenity"><svg class="ic3" aria-hidden="true"><use href="#' + amenityIcon(a) + '"/></svg>' + esc(label) + '</span>';
+    }).join('') + '</div>';
+  } else {
+    am = '<p class="note" style="margin-top:10px">꼭 필요한 조건(주차·바비큐·조식·수영장·애견·무료취소·셀프체크인 등)을 함께 적어 주세요.</p>';
+  }
+  var note = '';
+  if(res.missing.length){
+    note = '<div class="missing-note">확인 필요: ' + esc(res.missing.join(' · ')) + ' — 문장에 빠진 조건은 직접 초안에 채워 넣으세요.</div>';
+  } else {
+    note = '<div class="ok-note">모든 핵심 조건이 정리됐습니다. 아래 초안을 복사해 호스트에게 문의해 보세요.</div>';
+  }
+  var extra = document.getElementById('conciergeAmenities');
+  if(extra){ extra.remove(); }
+  var wrap = document.createElement('div');
+  wrap.id = 'conciergeAmenities';
+  wrap.innerHTML = am + note;
+  box.parentNode.insertBefore(wrap, box.nextSibling);
+  draft.value = buildInquiryDraft(res);
+}
+function doParse(){
+  var text = $('#conciergeInput').value;
+  var res = parseStayQuery(text);
+  renderConcierge(res);
+}
+$('#btnParse').addEventListener('click', doParse);
+$('#btnClearQuery').addEventListener('click', function(){ $('#conciergeInput').value = ''; renderConcierge(parseStayQuery('')); var old = $('#conciergeAmenities'); if(old){ old.remove(); } $('#conciergeInput').focus(); });
+$('#conciergeChips').addEventListener('click', function(ev){
+  var btn = ev.target.closest('.chip'); if(!btn){ return; }
+  $('#conciergeInput').value = btn.getAttribute('data-text');
+  doParse();
+});
+$('#conciergeInput').addEventListener('keydown', function(ev){
+  if(ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)){ ev.preventDefault(); doParse(); }
+});
+$('#btnCopyDraft').addEventListener('click', function(){ copyFrom($('#conciergeDraft')); });
+$('#btnSendTracker').addEventListener('click', function(){
+  var res = lastParsed || parseStayQuery($('#conciergeInput').value);
+  if(!res.raw){ toast('먼저 조건을 정리해 주세요.'); return; }
+  // jump to tracker tab and prefill the add form
+  var tab = document.querySelector('#tabbar [data-tab="tracker"]');
+  if(tab){ tab.click(); }
+  $('#fName').value = res.stayName || (res.region ? res.region + ' 숙소' : '문의 중인 숙소');
+  $('#fRegion').value = res.region || '';
+  $('#fPlatform').value = '직거래 문의';
+  $('#fCheckin').value = res.checkIn || '';
+  $('#fCheckout').value = res.checkOut || '';
+  var bits = [];
+  if(res.nights){ bits.push(res.nights + '박'); }
+  if(res.guests){ bits.push(res.guests + '명'); }
+  if(res.amenities.length){ bits.push(res.amenities.join('·')); }
+  if(res.budget){ bits.push(budgetLabel(res.budget)); }
+  $('#fNote').value = bits.join(' · ').slice(0, 120);
+  if(res.budget && res.budget.per === '1박'){
+    $('#fOrig').value = res.budget.amount * (res.nights || 1);
+  }
+  toast('예약 추가 폼에 이름·날짜·메모를 채웠습니다. 가격과 무료취소 마감일을 입력하세요.');
+  try{ $('#fOrig').focus(); }catch(e){}
+});
+
+/* =========================================================
+   02 · Price-drop & cancel-window tracker
+   ========================================================= */
+var TK_KEY = 'sookso-talkbang.tracker.v1';
+var tracker = { items: [], selected: null };
+
+function seedTracker(){
+  var t = TODAY;
+  var d1 = addDays(t, 5), d2 = addDays(t, 3), d3 = addDays(t, 12);
+  return [
+    { id: 'demo-1', demo: true, name: '경주 보문 호수뷰 펜션', region: '경주 보문', platform: '직거래 문의', checkIn: ymd(d1), checkOut: ymd(addDays(d1, 1)), originalTotal: 480000, currentTotal: 420000, rebookFee: 0, cancelDeadline: ymd(addDays(t, 2)) + 'T18:00', note: '금~토 1박 · 2명 · 주차·바비큐', history: [{ l: '예약가', p: 480000 }, { l: '3일 전', p: 460000 }, { l: '어제', p: 435000 }, { l: '오늘', p: 420000 }] },
+    { id: 'demo-2', demo: true, name: '강릉 오션뷰 스테이', region: '강릉', platform: 'OTA', checkIn: ymd(d2), checkOut: ymd(addDays(d2, 2)), originalTotal: 620000, currentTotal: 660000, rebookFee: 0, cancelDeadline: ymd(addDays(t, 1)) + 'T18:00', note: '2박 · 4명 · 오션뷰', history: [{ l: '예약가', p: 620000 }, { l: '어제', p: 640000 }, { l: '오늘', p: 660000 }] },
+    { id: 'demo-3', demo: true, name: '제주 서귀포 독채 (문의 중)', region: '제주 서귀포', platform: '직거래', checkIn: ymd(d3), checkOut: ymd(addDays(d3, 2)), originalTotal: 540000, currentTotal: 500000, rebookFee: 20000, cancelDeadline: ymd(addDays(t, 6)) + 'T18:00', note: '2박 · 2명 · 무료취소 · 위약금 2만 원 예상', history: [{ l: '예약가', p: 540000 }, { l: '오늘', p: 500000 }] }
+  ];
+}
+function loadTracker(){
+  var saved = dget(TK_KEY, null);
+  if(saved && Array.isArray(saved.items) && saved.items.length >= 0 && saved.v === 1){
+    tracker.items = saved.items.map(normalizeStay);
+    tracker.selected = saved.selected || (tracker.items[0] ? tracker.items[0].id : null);
+    if(tracker.selected && !tracker.items.some(function(x){ return x.id === tracker.selected; })){ tracker.selected = tracker.items[0] ? tracker.items[0].id : null; }
+  } else {
+    tracker.items = seedTracker();
+    tracker.selected = tracker.items[0].id;
+    saveTracker();
+  }
+}
+function saveTracker(){ dset(TK_KEY, { v: 1, items: tracker.items, selected: tracker.selected }); }
+function normalizeStay(it){
+  var o = {
+    id: it.id || ('st-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
+    demo: !!it.demo,
+    name: String(it.name || '이름 없는 예약'),
+    region: String(it.region || ''),
+    platform: String(it.platform || ''),
+    checkIn: it.checkIn || '',
+    checkOut: it.checkOut || '',
+    originalTotal: Math.max(0, Number(it.originalTotal) || 0),
+    currentTotal: Math.max(0, Number(it.currentTotal == null ? it.originalTotal : it.currentTotal) || 0),
+    rebookFee: Math.max(0, Number(it.rebookFee) || 0),
+    cancelDeadline: String(it.cancelDeadline || ''),
+    note: String(it.note || ''),
+    history: []
+  };
+  if(Array.isArray(it.history) && it.history.length){
+    o.history = it.history.map(function(h){ return { l: String(h.l || ''), p: Math.max(0, Number(h.p) || 0) }; });
+  } else {
+    o.history = [{ l: '예약가', p: o.originalTotal }];
+    if(o.currentTotal !== o.originalTotal){ o.history.push({ l: '현재', p: o.currentTotal }); }
+  }
+  return o;
+}
+function parseLocalDT(s){
+  if(!s){ return null; }
+  var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  if(!m){ return null; }
+  return new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 23, m[5] ? +m[5] : 59, 0);
+}
+function ddayOf(s){
+  var dt = parseLocalDT(s); if(!dt){ return null; }
+  var dd = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+  return Math.round((dd - TODAY) / 86400000);
+}
+function deadlinePassed(s){ var dt = parseLocalDT(s); return dt ? dt.getTime() < Date.now() : false; }
+function nightsOf(it){ if(it.checkIn && it.checkOut){ var n = diffDays(parseYmd(it.checkIn), parseYmd(it.checkOut)); return n > 0 ? n : 1; } return 1; }
+function calcStay(it){
+  var gross = (Number(it.originalTotal) || 0) - (Number(it.currentTotal) || 0);
+  var fee = Number(it.rebookFee) || 0;
+  var net = gross - fee;
+  var passed = deadlinePassed(it.cancelDeadline);
+  var dday = ddayOf(it.cancelDeadline);
+  var state = (net > 0 && !passed) ? 'save' : (passed ? 'expired' : 'none');
+  return { gross: gross, fee: fee, net: net, passed: passed, dday: dday, state: state };
+}
+
+var editingId = null;
+function renderTrackerStats(){
+  var count = tracker.items.length;
+  var saving = 0, urgent = 0;
+  tracker.items.forEach(function(it){
+    var c = calcStay(it);
+    if(c.state === 'save'){ saving += c.net; }
+    if(!c.passed && c.dday !== null && c.dday >= 0 && c.dday <= 3){ urgent += 1; }
+  });
+  $('#statCount').textContent = count + '건';
+  $('#statSaving').textContent = won(saving) + '원';
+  $('#statUrgent').textContent = urgent + '건';
+}
+function renderTrackerList(){
+  var wrap = $('#trackerList');
+  if(!tracker.items.length){
+    wrap.innerHTML = '<div class="res-card"><h3><svg class="ic3" aria-hidden="true"><use href="#i-bell"/></svg> 아직 기록한 예약이 없어요</h3><p class="note">오른쪽 ‘예약 추가’ 폼에서 숙소 이름·가격·무료취소 마감일을 넣거나, 위 ‘예시 데이터로 되돌리기’를 눌러 예시로 먼저 써 보세요.</p></div>';
+    return;
+  }
+  var html = '';
+  tracker.items.forEach(function(it){
+    var c = calcStay(it);
+    var sel = it.id === tracker.selected;
+    var urgent = !c.passed && c.dday !== null && c.dday >= 0 && c.dday <= 3;
+    var dlabel = c.dday === null ? '마감일 미입력' : (c.passed ? '무료취소 마감' : (c.dday === 0 ? 'D-DAY' : 'D-' + c.dday));
+    var dcls = (c.passed || c.dday === null) ? 'badge-off' : (urgent ? 'badge-urgent' : 'badge-dday');
+    var saveTxt, saveCls;
+    if(c.state === 'save'){ saveTxt = won(c.net) + '원 절약 가능'; saveCls = 'save'; }
+    else if(c.passed){ saveTxt = '무료취소 마감됨'; saveCls = 'exp'; }
+    else if(c.net > 0){ saveTxt = '수수료 차감 후 이득 없음'; saveCls = 'zero'; }
+    else { saveTxt = '차액 없음'; saveCls = 'zero'; }
+    html += '<article class="stay-card' + (sel ? ' is-sel' : '') + (urgent ? ' is-urgent' : '') + '" data-id="' + esc(it.id) + '">' +
+      '<div class="stay-top">' +
+        '<button type="button" class="stay-pick" data-act="select" data-id="' + esc(it.id) + '" aria-pressed="' + sel + '">' +
+          '<span class="stay-name">' + esc(it.name) + '</span>' +
+          '<span class="stay-meta">' + (it.region ? esc(it.region) + ' · ' : '') + (it.checkIn ? mdLabel(it.checkIn) + '~' + mdLabel(it.checkOut) + ' · ' + nightsOf(it) + '박' : '날짜 미입력') + (it.platform ? ' · ' + esc(it.platform) : '') + '</span>' +
+        '</button>' +
+        '<div class="stay-badges">' +
+          (it.demo ? '<span class="badge badge-demo">예시 데이터</span>' : '<span class="badge badge-mine">내 예약</span>') +
+          '<span class="badge ' + dcls + '">' + dlabel + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="stay-nums">' +
+        '<div><span>원래 예약가</span><b>' + won(it.originalTotal) + '원</b></div>' +
+        '<div><span>현재 확인가</span><b>' + won(it.currentTotal) + '원</b></div>' +
+        '<div><span>재예약 순절감액</span><b class="' + saveCls + '">' + saveTxt + '</b></div>' +
+      '</div>' +
+      '<div class="stay-bar">' +
+        '<input type="number" class="upd-price" data-upd="' + esc(it.id) + '" min="0" step="1000" inputmode="numeric" value="' + it.currentTotal + '" aria-label="' + esc(it.name) + ' 지금 확인한 가격">' +
+        '<button type="button" class="btn sm mint" data-act="update" data-id="' + esc(it.id) + '">지금 가격 반영</button>' +
+        '<button type="button" class="btn ghost sm" data-act="edit" data-id="' + esc(it.id) + '">수정</button>' +
+        '<button type="button" class="btn ghost-rose sm" data-act="delete" data-id="' + esc(it.id) + '">삭제</button>' +
+      '</div>' +
+      (it.note ? '<p class="stay-note">' + esc(it.note) + '</p>' : '') +
+      (c.state === 'save' && c.fee > 0 ? '<p class="note" style="margin-top:6px">차액 ' + won(c.gross) + '원 − 재예약 수수료·위약금 ' + won(c.fee) + '원 = <b>' + won(c.net) + '원</b></p>' : '') +
+      '</article>';
+  });
+  wrap.innerHTML = html;
+}
+function chartSVG(it){
+  if(!it){ return '<p class="note" style="padding:18px 4px">예약을 추가하면 가격 추이 차트가 그려집니다.</p>'; }
+  var hist = it.history && it.history.length ? it.history.slice() : [{ l: '예약가', p: it.originalTotal }];
+  if(hist.length === 1){ hist.push({ l: '현재', p: it.currentTotal }); }
+  var W = 640, H = 250, padL = 62, padR = 26, padT = 26, padB = 40;
+  var prices = hist.map(function(h){ return h.p; });
+  var orig = it.originalTotal;
+  var minP = Math.min.apply(null, prices.concat([orig]));
+  var maxP = Math.max.apply(null, prices.concat([orig]));
+  var span = Math.max(1000, maxP - minP);
+  minP = Math.max(0, minP - span * 0.12);
+  maxP = maxP + span * 0.12;
+  function x(i){ return padL + (hist.length === 1 ? (W - padL - padR) / 2 : i * (W - padL - padR) / (hist.length - 1)); }
+  function y(p){ return padT + (1 - (p - minP) / (maxP - minP)) * (H - padT - padB); }
+  var pts = hist.map(function(h, i){ return x(i).toFixed(1) + ',' + y(h.p).toFixed(1); });
+  var line = pts.join(' ');
+  var area = 'M' + x(0).toFixed(1) + ',' + y(minP).toFixed(1) + ' L' + pts.join(' L') + ' L' + x(hist.length - 1).toFixed(1) + ',' + y(minP).toFixed(1) + ' Z';
+  var grid = '';
+  for(var g = 0; g < 3; g++){
+    var gp = minP + (maxP - minP) * (0.15 + g * 0.34);
+    grid += '<line x1="' + padL + '" y1="' + y(gp).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y(gp).toFixed(1) + '" stroke="#E3E7FA" stroke-width="1"/>' +
+            '<text x="' + (padL - 7) + '" y="' + (y(gp) + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#6A7398">' + Math.round(gp / 10000) + '만</text>';
+  }
+  var dots = '', labels = '';
+  hist.forEach(function(h, i){
+    var isLast = i === hist.length - 1;
+    dots += '<circle class="pt" cx="' + x(i).toFixed(1) + '" cy="' + y(h.p).toFixed(1) + '" r="' + (isLast ? 6.2 : 4.4) + '" fill="' + (isLast ? '#F0508B' : '#6C5CE7') + '" stroke="#fff" stroke-width="2.2"/>';
+    labels += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" font-size="10.5" fill="#586289">' + esc(String(h.l || (i + 1)).slice(0, 8)) + '</text>';
+  });
+  var origY = y(orig).toFixed(1);
+  var last = hist[hist.length - 1];
+  var diff = last.p - orig;
+  var badgeCol = diff < 0 ? '#056B4A' : (diff > 0 ? '#B92561' : '#586289');
+  var badgeTxt = diff < 0 ? ('예약가 대비 ' + won(-diff) + '원 ↓') : (diff > 0 ? ('예약가 대비 ' + won(diff) + '원 ↑') : '예약가와 같음');
+  var lastX = x(hist.length - 1), lastY = y(last.p);
+  var bubX = Math.min(Math.max(lastX - 70, padL), W - padR - 132);
+  var bubY = Math.max(4, lastY - 34);
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(it.name) + ' 가격 추이 차트">' +
+    '<title>' + esc(it.name) + ' 가격 추이</title>' +
+    '<defs>' +
+      '<linearGradient id="chArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C5CE7" stop-opacity=".26"/><stop offset="1" stop-color="#6C5CE7" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="chLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6C5CE7"/><stop offset="1" stop-color="#F0508B"/></linearGradient>' +
+    '</defs>' +
+    grid +
+    '<line x1="' + padL + '" y1="' + origY + '" x2="' + (W - padR) + '" y2="' + origY + '" stroke="#E8941A" stroke-width="1.8" stroke-dasharray="5 5"/>' +
+    '<text x="' + (W - padR) + '" y="' + (parseFloat(origY) - 6) + '" text-anchor="end" font-size="10.5" fill="#8E5200">원래 예약가 ' + won(orig) + '원</text>' +
+    '<path d="' + area + '" fill="url(#chArea)"/>' +
+    '<polyline points="' + line + '" fill="none" stroke="url(#chLine)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    dots + labels +
+    '<rect x="' + bubX.toFixed(1) + '" y="' + bubY.toFixed(1) + '" width="132" height="24" rx="12" fill="#fff" stroke="#E4E8F8"/>' +
+    '<text x="' + (bubX + 66).toFixed(1) + '" y="' + (bubY + 16).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + badgeCol + '">' + esc(badgeTxt) + '</text>' +
+  '</svg>';
+}
+function renderChart(){
+  var it = tracker.items.filter(function(x){ return x.id === tracker.selected; })[0] || tracker.items[0] || null;
+  $('#trackerChart').innerHTML = chartSVG(it);
+  $('#chartTitle').textContent = it ? ('가격 추이 비교 차트 · ' + it.name) : '가격 추이 비교 차트';
+}
+function renderTracker(){
+  renderTrackerStats();
+  renderTrackerList();
+  renderChart();
+}
+
+function findStay(id){ return tracker.items.filter(function(x){ return x.id === id; })[0] || null; }
+function resetStayForm(){
+  editingId = null;
+  $('#stayForm').reset();
+  $('#stayFormTitle').textContent = '예약 추가';
+  $('#btnStaySubmit').textContent = '예약 추가';
+  $('#btnStayCancel').hidden = true;
+}
+function fillStayForm(it){
+  editingId = it.id;
+  $('#fName').value = it.name;
+  $('#fRegion').value = it.region || '';
+  $('#fPlatform').value = it.platform || '';
+  $('#fCheckin').value = it.checkIn || '';
+  $('#fCheckout').value = it.checkOut || '';
+  $('#fOrig').value = it.originalTotal;
+  $('#fCur').value = it.currentTotal;
+  $('#fDeadline').value = it.cancelDeadline || '';
+  $('#fFee').value = it.rebookFee || 0;
+  $('#fNote').value = it.note || '';
+  $('#stayFormTitle').textContent = '예약 수정 · ' + it.name;
+  $('#btnStaySubmit').textContent = '수정 저장';
+  $('#btnStayCancel').hidden = false;
+  try{ $('#stayForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){}
+}
+$('#stayForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var name = trimVal('#fName');
+  if(!name){ toast('숙소 이름을 입력해 주세요.'); $('#fName').focus(); return; }
+  var orig = Math.round(numVal($('#fOrig')));
+  if(orig <= 0){ toast('원래 예약가(총액)를 입력해 주세요.'); $('#fOrig').focus(); return; }
+  var curRaw = $('#fCur').value;
+  var cur = curRaw === '' ? orig : Math.round(numVal($('#fCur')));
+  if(cur < 0){ cur = 0; }
+  var ci = $('#fCheckin').value || '';
+  var co = $('#fCheckout').value || '';
+  if(ci && co && parseYmd(co) <= parseYmd(ci)){ toast('체크아웃 날짜가 체크인과 같거나 빠릅니다. 다시 확인해 주세요.'); return; }
+  var fields = {
+    name: name, region: trimVal('#fRegion'), platform: trimVal('#fPlatform'),
+    checkIn: ci, checkOut: co, originalTotal: orig, currentTotal: cur,
+    cancelDeadline: $('#fDeadline').value || '', rebookFee: Math.max(0, Math.round(numVal($('#fFee')))),
+    note: trimVal('#fNote')
+  };
+  if(editingId){
+    var it = findStay(editingId);
+    if(it){
+      var prevCur = it.currentTotal;
+      Object.keys(fields).forEach(function(k){ it[k] = fields[k]; });
+      if(cur !== prevCur){ it.history.push({ l: '수정', p: cur }); }
+      tracker.selected = it.id;
+      saveTracker(); renderTracker(); resetStayForm();
+      toast('예약을 수정했습니다.');
+    }
+    return;
+  }
+  var item = normalizeStay({
+    id: 'st-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    demo: false,
+    name: fields.name, region: fields.region, platform: fields.platform,
+    checkIn: fields.checkIn, checkOut: fields.checkOut,
+    originalTotal: orig, currentTotal: cur, cancelDeadline: fields.cancelDeadline,
+    rebookFee: fields.rebookFee, note: fields.note,
+    history: [{ l: '예약가', p: orig }].concat(cur !== orig ? [{ l: '현재', p: cur }] : [])
+  });
+  tracker.items.unshift(item);
+  tracker.selected = item.id;
+  saveTracker(); renderTracker(); resetStayForm();
+  toast('예약을 추가했습니다. 이 브라우저에만 저장됩니다.');
+});
+$('#btnStayCancel').addEventListener('click', function(){ resetStayForm(); });
+$('#btnResetDemo').addEventListener('click', function(){
+  tracker.items = seedTracker();
+  tracker.selected = tracker.items[0].id;
+  saveTracker(); renderTracker(); resetStayForm();
+  toast('예시 데이터로 되돌렸습니다.');
+});
+$('#trackerList').addEventListener('click', function(ev){
+  var btn = ev.target.closest('[data-act]');
+  if(!btn){ return; }
+  var act = btn.getAttribute('data-act');
+  var id = btn.getAttribute('data-id');
+  var it = findStay(id);
+  if(!it){ return; }
+  if(act === 'select'){
+    tracker.selected = id; saveTracker(); renderTracker(); return;
+  }
+  if(act === 'edit'){ fillStayForm(it); return; }
+  if(act === 'delete'){
+    tracker.items = tracker.items.filter(function(x){ return x.id !== id; });
+    if(tracker.selected === id){ tracker.selected = tracker.items[0] ? tracker.items[0].id : null; }
+    saveTracker(); renderTracker(); resetStayForm();
+    toast('삭제했습니다.');
+    return;
+  }
+  if(act === 'update'){
+    var card = btn.closest('.stay-card');
+    var input = card ? card.querySelector('.upd-price') : null;
+    var val = input ? Math.round(numVal(input)) : 0;
+    if(val <= 0){ toast('지금 확인한 가격을 입력해 주세요.'); if(input){ input.focus(); } return; }
+    it.currentTotal = val;
+    var last = it.history[it.history.length - 1];
+    if(!last || last.p !== val){
+      var d = new Date();
+      it.history.push({ l: (d.getMonth() + 1) + '/' + d.getDate(), p: val });
+    }
+    tracker.selected = id;
+    saveTracker(); renderTracker();
+    var c = calcStay(it);
+    toast(c.state === 'save' ? ('가격을 반영했습니다. 재예약 순절감액 ' + won(c.net) + '원') : '가격을 반영했습니다.');
+  }
+});
+$('#trackerList').addEventListener('keydown', function(ev){
+  if(ev.key === 'Enter' && ev.target && ev.target.classList && ev.target.classList.contains('upd-price')){
+    ev.preventDefault();
+    var card = ev.target.closest('.stay-card');
+    var b = card ? card.querySelector('[data-act="update"]') : null;
+    if(b){ b.click(); }
+  }
+});
+
+function icsEsc(s){ return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsUTC(date){ return date.getUTCFullYear() + pad2(date.getUTCMonth() + 1) + pad2(date.getUTCDate()) + 'T' + pad2(date.getUTCHours()) + pad2(date.getUTCMinutes()) + pad2(date.getUTCSeconds()) + 'Z'; }
+function kstAt(dateStr, h, m){ var p = String(dateStr).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], h || 0, m || 0, 0); }
+function buildIcs(){
+  var lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sookso Talkbang//Stay Price Tracker//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-CALNAME:' + icsEsc('숙소톡방 무료취소·가격 하락 알림'),
+    'X-WR-TIMEZONE:Asia/Seoul'
+  ];
+  var now = icsUTC(new Date());
+  tracker.items.forEach(function(it){
+    var dl = parseLocalDT(it.cancelDeadline);
+    if(!dl){ return; }
+    var c = calcStay(it);
+    var dlDate = new Date(dl.getFullYear(), dl.getMonth(), dl.getDate());
+    var dlTxt = ymd(dl) + ' ' + pad2(dl.getHours()) + ':' + pad2(dl.getMinutes());
+    var evs = [
+      { k: 'd3', day: addDays(dlDate, -3), h: 9, m: 0, sum: '[숙소톡방] 무료취소 마감 D-3 · ' + it.name, rrule: false },
+      { k: 'd1', day: addDays(dlDate, -1), h: 9, m: 0, sum: '[숙소톡방] 무료취소 마감 D-1 · ' + it.name, rrule: false },
+      { k: 'drop', day: TODAY, h: 9, m: 0, sum: '[숙소톡방] 가격 하락 확인 · ' + it.name, rrule: true }
+    ];
+    evs.forEach(function(ev){
+      var start = kstAt(ymd(ev.day), ev.h, ev.m);
+      var end = new Date(start.getTime() + 30 * 60000);
+      var desc = '무료취소 마감: ' + dlTxt + ' (Asia/Seoul) / 원래 예약가 ' + it.originalTotal + '원 / 현재 확인가 ' + it.currentTotal + '원 / 재예약 순절감액 ' + Math.max(0, c.net) + '원 (재예약 수수료·위약금 ' + c.fee + '원 반영). 무료취소 마감 전에 새 요금으로 먼저 예약한 뒤 기존 예약을 취소하세요.';
+      if(ev.rrule){ desc += ' 가격이 내렸는지 직접 확인해 추적기에 반영하세요. (수동 확인 알림 · 실시간 조회 아님)'; }
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:sookso-talkbang-' + it.id + '-' + ev.k + '@local');
+      lines.push('DTSTAMP:' + now);
+      lines.push('DTSTART:' + icsUTC(start));
+      lines.push('DTEND:' + icsUTC(end));
+      lines.push('SUMMARY:' + icsEsc(ev.sum));
+      lines.push('DESCRIPTION:' + icsEsc(desc));
+      if(ev.rrule){
+        var until = new Date(dl.getFullYear(), dl.getMonth(), dl.getDate() + 1, 0, 0, 0);
+        lines.push('RRULE:FREQ=DAILY;UNTIL=' + icsUTC(until));
+      }
+      lines.push('BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(ev.sum), 'END:VALARM');
+      lines.push('END:VEVENT');
+    });
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n') + '\r\n';
+}
+$('#btnExportIcs').addEventListener('click', function(){
+  if(!tracker.items.some(function(it){ return !!parseLocalDT(it.cancelDeadline); })){
+    toast('먼저 무료취소 마감 일시가 있는 예약을 추가해 주세요.');
+    return;
+  }
+  downloadFile('sookso-talkbang-reminders.ics', buildIcs(), 'text/calendar;charset=utf-8');
+  toast('캘린더 파일(.ics)을 내보냈습니다. 메일·캘린더 앱에서 열어 보세요.');
+});
+
+/* =========================================================
+   03 · Message generator (KO + EN)
+   ========================================================= */
+var MSG_TYPES = {
+  late: { label: '연착 도착 안내', hint: '도착이 늦어질 때 체크인 마감·셀프 체크인 가능 여부를 미리 확인합니다.' },
+  early: { label: '얼리 체크인 요청', hint: '이른 도착 시 얼리 체크인과 짐 보관이 가능한지 문의합니다.' },
+  bedding: { label: '추가 침구·어메니티', hint: '베개·이불·수건·아기 침대 등 추가 요청을 정리합니다.' },
+  parking: { label: '주차 문의', hint: '무료 주차·차량 높이·전기차 충전·주차 대수 제한을 확인합니다.' },
+  refund: { label: '환불·날짜변경 요청', hint: '무료취소 마감과 변경 가능 날짜·차액을 문의합니다.' }
+};
+var msgType = 'late';
+function fmtTimeKo(t){
+  if(!t){ return ''; }
+  var p = String(t).split(':'); var h = +p[0], mi = +p[1] || 0;
+  var ap = h < 12 ? '오전' : '오후'; var h12 = h % 12; if(h12 === 0){ h12 = 12; }
+  return ap + ' ' + h12 + '시' + (mi ? ' ' + mi + '분' : '');
+}
+function fmtTimeEn(t){
+  if(!t){ return ''; }
+  var p = String(t).split(':'); var h = +p[0], mi = +p[1] || 0;
+  var ap = h < 12 ? 'AM' : 'PM'; var h12 = h % 12; if(h12 === 0){ h12 = 12; }
+  return h12 + ':' + pad2(mi) + ' ' + ap;
+}
+function fmtDateEn(s){
+  if(!s){ return ''; }
+  try{ return new Intl.DateTimeFormat('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(parseYmd(s)); }
+  catch(e){ return s; }
+}
+function buildMessages(type){
+  var stay = trimVal('#msgStay') || '[숙소명]';
+  var guest = trimVal('#msgGuest') || '[예약자명]';
+  var room = trimVal('#msgRoom');
+  var date = trimVal('#msgDate');
+  var dateKo = date ? koDate(date) : '[체크인 날짜]';
+  var dateEn = date ? fmtDateEn(date) : '[check-in date]';
+  var eta = trimVal('#msgEta');
+  var etaKo = eta ? fmtTimeKo(eta) : '[도착 예정 시각]';
+  var etaEn = eta ? fmtTimeEn(eta) : '[ETA]';
+  var tr = trimVal('#msgTransport');
+  var extra = trimVal('#msgExtra');
+  var roomKo = room ? ' (' + room + ')' : '';
+  var roomEn = room ? ' (' + room + ')' : '';
+  var ko = '', en = '';
+
+  if(type === 'late'){
+    ko = [
+      '안녕하세요, ' + stay + ' 담당자님. 예약자 ' + guest + '입니다.',
+      dateKo + ' 체크인' + roomKo + ' 예약 건으로 연착 안내드립니다.',
+      (tr ? tr + ' 후 ' : '') + '약 ' + etaKo + '경 도착 예정이라 표준 체크인 시간을 넘길 수 있습니다.',
+      '늦은 도착 시 셀프 체크인(키박스·도어락 비밀번호) 이용이 가능한지, 체크인 마감 시간이 있는지 확인 부탁드립니다.',
+      (extra ? '요청사항: ' + extra : ''),
+      '도착 전 다시 연락드리겠습니다. 감사합니다.'
+    ].filter(Boolean).join('\n');
+    en = [
+      'Hello, this is ' + guest + ' regarding my reservation at ' + stay + roomEn + ' for ' + dateEn + '.',
+      'I am writing to let you know that my arrival will be delayed. ' + (tr ? 'Travel details: ' + tr + '. ' : '') + 'I expect to arrive around ' + etaEn + ', which may be after the standard check-in time.',
+      'Could you please confirm whether late check-in (self check-in or key box/door code) is available and whether there is a check-in cutoff time?',
+      (extra ? 'Note: ' + extra : ''),
+      'I will contact you again shortly before arrival. Thank you.'
+    ].filter(Boolean).join('\n');
+  } else if(type === 'early'){
+    ko = [
+      '안녕하세요, ' + stay + ' 담당자님. 예약자 ' + guest + '입니다.',
+      dateKo + ' 체크인' + roomKo + ' 예약 건으로 얼리 체크인(이른 입실)이 가능한지 문의드립니다.',
+      (eta ? etaKo + '경 도착 예정인데, ' : '') + '객실 준비가 되어 있으면 표준 체크인보다 일찍 입실할 수 있을까요? 어렵더라도 짐 보관이 가능한지 알려주세요.',
+      (extra ? '요청사항: ' + extra : ''),
+      '가능 여부와 추가 요금이 있으면 함께 안내 부탁드립니다. 감사합니다.'
+    ].filter(Boolean).join('\n');
+    en = [
+      'Hello, this is ' + guest + ' regarding my reservation at ' + stay + roomEn + ' for ' + dateEn + '.',
+      'I would like to ask whether an early check-in is possible. ' + (eta ? 'I expect to arrive around ' + etaEn + '. ' : '') + 'If the room is ready, could I check in earlier than the standard check-in time? If that is not possible, could you please store my luggage?',
+      (extra ? 'Note: ' + extra : ''),
+      'Please let me know if this is available and whether there is any extra charge. Thank you.'
+    ].filter(Boolean).join('\n');
+  } else if(type === 'bedding'){
+    ko = [
+      '안녕하세요, ' + stay + ' 담당자님. 예약자 ' + guest + '입니다.',
+      dateKo + ' 체크인' + roomKo + ' 예약 건으로 추가 침구·어메니티를 요청드립니다.',
+      '필요한 것: 베개·여분 이불·수건 추가' + (extra ? ', ' + extra : '') + '.',
+      '입실 전에 준비해 둘 수 있는지, 추가 요금이 있는지 확인 부탁드립니다.',
+      '감사합니다.'
+    ].join('\n');
+    en = [
+      'Hello, this is ' + guest + ' regarding my reservation at ' + stay + roomEn + ' for ' + dateEn + '.',
+      'I would like to request some extra bedding and amenities: extra pillows, blankets and towels' + (extra ? ', ' + extra : '') + '.',
+      'Could you please let me know if these can be prepared before check-in and whether there is any extra charge?',
+      'Thank you.'
+    ].join('\n');
+  } else if(type === 'parking'){
+    ko = [
+      '안녕하세요, ' + stay + ' 담당자님. 예약자 ' + guest + '입니다.',
+      dateKo + ' 체크인' + roomKo + ' 예약 건으로 주차 문의드립니다.',
+      '무료 주차가 가능한지, 주차 가능 대수·차량 높이 제한·전기차 충전기 이용 가능 여부를 확인 부탁드립니다.',
+      (extra ? '요청사항: ' + extra : ''),
+      '도착 예정 시각은 ' + etaKo + '경입니다. 감사합니다.'
+    ].filter(Boolean).join('\n');
+    en = [
+      'Hello, this is ' + guest + ' regarding my reservation at ' + stay + roomEn + ' for ' + dateEn + '.',
+      'I am writing to ask about parking: is parking available (and is it free)? Could you also let me know about the number of spaces, any height limit for vehicles, and EV charging availability?',
+      'I expect to arrive around ' + etaEn + '.',
+      (extra ? 'Note: ' + extra : ''),
+      'Thank you.'
+    ].filter(Boolean).join('\n');
+  } else {
+    ko = [
+      '안녕하세요, ' + stay + ' 담당자님. 예약자 ' + guest + '입니다.',
+      dateKo + ' 체크인' + roomKo + ' 예약 건에 대해 날짜 변경(또는 환불) 가능 여부를 문의드립니다.',
+      '무료취소 마감일과 그 이후 환불 규정을 알려주세요. 변경 가능한 날짜와 추가·차액 요금도 함께 안내 부탁드립니다.',
+      (extra ? '요청사항: ' + extra : ''),
+      '회신 기다리겠습니다. 감사합니다.'
+    ].filter(Boolean).join('\n');
+    en = [
+      'Hello, this is ' + guest + ' regarding my reservation at ' + stay + roomEn + ' for ' + dateEn + '.',
+      'I would like to ask about changing my dates or cancelling for a refund. Could you please confirm the free cancellation deadline and the refund policy after that date, and let me know which dates are available and any rate difference?',
+      (extra ? 'Note: ' + extra : ''),
+      'I look forward to your reply. Thank you.'
+    ].filter(Boolean).join('\n');
+  }
+  return { ko: ko, en: en };
+}
+function renderMessages(){
+  var out = buildMessages(msgType);
+  $('#msgOutKo').value = out.ko;
+  $('#msgOutEn').value = out.en;
+  $('#msgHint').textContent = MSG_TYPES[msgType].label + ' · ' + MSG_TYPES[msgType].hint;
+}
+$('#msgTypes').addEventListener('click', function(ev){
+  var btn = ev.target.closest('[data-mtype]'); if(!btn){ return; }
+  msgType = btn.getAttribute('data-mtype');
+  $$('#msgTypes [data-mtype]').forEach(function(b){
+    var on = b === btn;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  renderMessages();
+});
+['msgStay', 'msgGuest', 'msgRoom', 'msgDate', 'msgEta', 'msgTransport', 'msgExtra'].forEach(function(id){
+  var el = document.getElementById(id);
+  if(el){ el.addEventListener('input', renderMessages); el.addEventListener('change', renderMessages); }
+});
+$('#btnCopyKo').addEventListener('click', function(){ copyFrom($('#msgOutKo')); });
+$('#btnCopyEn').addEventListener('click', function(){ copyFrom($('#msgOutEn')); });
+
+/* =========================================================
+   04 · Direct-deal calculator + checklist
+   ========================================================= */
+var CHK_KEY = 'sookso-talkbang.checklist.v1';
+function renderDeal(){
+  var ota = Math.max(0, Math.round(numVal($('#calcOta'))));
+  var direct = Math.max(0, Math.round(numVal($('#calcDirect'))));
+  var feeRate = parseFloat($('#calcFee').value); if(!isFinite(feeRate)){ feeRate = 0; }
+  feeRate = Math.max(0, Math.min(50, feeRate));
+  var addons = [
+    { k: '조식', v: Math.max(0, Math.round(numVal($('#calcBreakfast')))) },
+    { k: '바비큐', v: Math.max(0, Math.round(numVal($('#calcBbq')))) },
+    { k: '추가 인원·침구', v: Math.max(0, Math.round(numVal($('#calcExtra')))) },
+    { k: '레이트 체크아웃', v: Math.max(0, Math.round(numVal($('#calcLate')))) },
+    { k: '기타(청소·세금 등)', v: Math.max(0, Math.round(numVal($('#calcEtc')))) }
+  ].filter(function(a){ return a.v > 0; });
+  var addonSum = addons.reduce(function(s, a){ return s + a.v; }, 0);
+  var otaTotal = ota + addonSum;
+  var directTotal = direct + addonSum;
+  var feeAmt = Math.round(ota * feeRate / 100);
+  var hostNet = ota - feeAmt;
+  var guestSave = otaTotal - directTotal;
+  var hostDiff = direct - hostNet;
+
+  function breakHtml(kind){
+    var rows = '<li><span>숙박료</span><b>' + won(kind === 'ota' ? ota : direct) + '원</b></li>';
+    addons.forEach(function(a){ rows += '<li><span>' + esc(a.k) + '</span><b>' + won(a.v) + '원</b></li>'; });
+    if(kind === 'ota'){ rows += '<li><span>OTA 이용료 추정 (' + feeRate + '%, 호스트 부담)</span><b>−' + won(feeAmt) + '원</b></li>'; }
+    return rows;
+  }
+  $('#dealOtaBreak').innerHTML = breakHtml('ota');
+  $('#dealDirectBreak').innerHTML = breakHtml('direct');
+  $('#dealOtaTotal').textContent = won(otaTotal) + '원';
+  $('#dealDirectTotal').textContent = won(directTotal) + '원';
+  $('#dealSaving').textContent = (guestSave > 0 ? '−' : '') + won(Math.abs(guestSave)) + '원' + (guestSave < 0 ? ' (더 비쌈)' : '');
+  $('#dealHostNet').textContent = won(hostNet) + '원';
+  $('#dealWinRange').textContent = won(hostNet) + '원 ~ ' + won(ota) + '원';
+
+  var v = $('#dealVerdict'); var hd = $('#dealHostDiff');
+  v.classList.remove('win', 'warn', 'bad');
+  if(direct <= 0){
+    v.textContent = '직거래 제안가를 입력하면 손님 절약액·호스트 수령액·윈윈 구간을 계산합니다.';
+    hd.textContent = '';
+    return;
+  }
+  if(guestSave > 0 && hostDiff >= 0){
+    v.classList.add('win');
+    v.textContent = '윈윈 구간입니다 — 손님은 OTA 대비 ' + won(guestSave) + '원 절약하고, 호스트는 OTA 수수료 차감 후(' + won(hostNet) + '원)보다 ' + won(hostDiff) + '원 더 받습니다.';
+    hd.innerHTML = '<b>호스트 수령액 비교</b> · OTA: ' + won(hostNet) + '원(수수료 ' + won(feeAmt) + '원 차감) → 직거래: ' + won(direct) + '원 (' + (hostDiff >= 0 ? '+' : '−') + won(Math.abs(hostDiff)) + '원)';
+  } else if(guestSave > 0 && hostDiff < 0){
+    v.classList.add('warn');
+    v.textContent = '손님은 ' + won(guestSave) + '원 절약되지만, 호스트 수령액은 OTA(' + won(hostNet) + '원)보다 ' + won(-hostDiff) + '원 적습니다. 윈윈 구간(' + won(hostNet) + '원 ~ ' + won(ota) + '원) 안의 직거래가를 제안해 보세요.';
+    hd.innerHTML = '<b>호스트 수령액 비교</b> · OTA: ' + won(hostNet) + '원(수수료 ' + won(feeAmt) + '원 차감) → 직거래: ' + won(direct) + '원 (' + won(hostDiff) + '원)';
+  } else if(guestSave === 0){
+    v.classList.add('warn');
+    v.textContent = 'OTA 총액과 직거래 총액이 같습니다. 직거래가 ' + won(ota) + '원 이하라면 손님이 절약하고 호스트도 더 받을 수 있습니다.';
+    hd.innerHTML = '<b>호스트 수령액 비교</b> · OTA: ' + won(hostNet) + '원 → 직거래: ' + won(direct) + '원 (' + (hostDiff >= 0 ? '+' : '−') + won(Math.abs(hostDiff)) + '원)';
+  } else {
+    v.classList.add('bad');
+    v.textContent = '직거래 총액이 OTA 총액보다 ' + won(-guestSave) + '원 비쌉니다. 같은 조건이라면 OTA 예약이 더 유리합니다.';
+    hd.innerHTML = '<b>호스트 수령액 비교</b> · OTA: ' + won(hostNet) + '원 → 직거래: ' + won(direct) + '원 (' + (hostDiff >= 0 ? '+' : '−') + won(Math.abs(hostDiff)) + '원)';
+  }
+}
+['calcOta', 'calcDirect', 'calcFee', 'calcBreakfast', 'calcBbq', 'calcExtra', 'calcLate', 'calcEtc'].forEach(function(id){
+  var el = document.getElementById(id);
+  if(el){ el.addEventListener('input', renderDeal); el.addEventListener('change', renderDeal); }
+});
+function updateChecklistProgress(){
+  var boxes = $$('#dealChecklist input[type="checkbox"]');
+  var n = boxes.filter(function(b){ return b.checked; }).length;
+  $('#dealCheckProgress').textContent = n + '/' + boxes.length + ' 확인';
+}
+function loadChecklist(){
+  var saved = dget(CHK_KEY, []);
+  var arr = Array.isArray(saved) ? saved : [];
+  $$('#dealChecklist input[type="checkbox"]').forEach(function(b){
+    b.checked = arr.indexOf(b.getAttribute('data-chk')) > -1;
+    b.addEventListener('change', function(){
+      var keys = $$('#dealChecklist input[type="checkbox"]').filter(function(x){ return x.checked; }).map(function(x){ return x.getAttribute('data-chk'); });
+      dset(CHK_KEY, keys);
+      updateChecklistProgress();
+    });
+  });
+  updateChecklistProgress();
+}
+
+/* =========================================================
+   05 · Host quick reply mode
+   ========================================================= */
+var HOST_KEY = 'sookso-talkbang.host.v1';
+var HOST_FIELDS = ['hostStay', 'hostGuest', 'hostDate', 'hostRoom', 'hostPhone', 'hostCheckin', 'hostCheckout', 'hostAddr', 'hostParking', 'hostWifi', 'hostDoor', 'hostExtra'];
+var HOST_DEFAULTS = { hostStay: '보문호수 펜션', hostGuest: '김여행', hostDate: '2026-12-25', hostRoom: '201호', hostPhone: '010-0000-0000', hostCheckin: '15:00', hostCheckout: '11:00', hostAddr: '경북 경주시 보문로 000', hostParking: '건물 앞 지정 주차 2칸 (무료)', hostWifi: 'BOMUN_201 / pine2024!', hostDoor: '4827#', hostExtra: '' };
+var HOST_TYPES = {
+  welcome: { label: '예약 확정·환영', hint: '예약을 확정해 주셔서 감사하다는 환영 안내를 만듭니다.' },
+  checkin: { label: '체크인·입실 안내', hint: '입실 시간·출입 비밀번호·Wi-Fi·주차를 한 번에 안내합니다.' },
+  guide: { label: 'Wi-Fi·주차 안내', hint: '머무는 동안 필요한 Wi-Fi·주차·주소 정보를 정리합니다.' },
+  checkout: { label: '퇴실 안내', hint: '퇴실 시간·정리·후기 요청을 담은 마무리 안내를 만듭니다.' }
+};
+var hostType = 'welcome';
+function hostVal(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+function buildHostMessage(type){
+  var stay = hostVal('hostStay') || '[숙소명]';
+  var guest = hostVal('hostGuest') || '손님';
+  var room = hostVal('hostRoom') || '객실';
+  var phone = hostVal('hostPhone') || '[문의 번호]';
+  var ci = hostVal('hostCheckin') || '15:00';
+  var co = hostVal('hostCheckout') || '11:00';
+  var addr = hostVal('hostAddr') || '[주소]';
+  var park = hostVal('hostParking') || '[주차 안내]';
+  var wifi = hostVal('hostWifi') || '[Wi-Fi 이름 / 비밀번호]';
+  var door = hostVal('hostDoor') || '[출입 비밀번호]';
+  var extra = hostVal('hostExtra');
+  var date = hostVal('hostDate');
+  var dateKo = date ? koDate(date) : '[체크인 날짜]';
+  if(type === 'welcome'){
+    return [
+      '안녕하세요, ' + guest + '님! ' + stay + '입니다.',
+      dateKo + ' ' + room + ' 예약을 확정해 주셔서 감사합니다. 정성껏 준비해 두겠습니다.',
+      '· 입실: ' + ci + '부터 / 퇴실: ' + co + '까지',
+      '· 주소: ' + addr,
+      '· 주차: ' + park,
+      (extra ? '· 안내: ' + extra : ''),
+      '궁금하신 점은 이 번호(' + phone + ')로 편하게 문자 주세요. 편안한 시간 보내실 수 있게 준비하겠습니다. 감사합니다.'
+    ].filter(Boolean).join('\n');
+  }
+  if(type === 'checkin'){
+    return [
+      guest + '님, 오늘 ' + stay + ' 체크인 안내드립니다.',
+      '· 객실: ' + room,
+      '· 입실: ' + ci + '부터 (퇴실 ' + co + '까지)',
+      '· 출입 비밀번호: ' + door + ' (입실 시간 이후 사용 가능)',
+      '· Wi-Fi: ' + wifi,
+      '· 주차: ' + park,
+      '· 주소: ' + addr,
+      (extra ? '· 추가 안내: ' + extra : ''),
+      '이용 중 문의는 ' + phone + '로 문자 주세요. 편안한 시간 보내세요!'
+    ].filter(Boolean).join('\n');
+  }
+  if(type === 'guide'){
+    return [
+      guest + '님, ' + stay + ' 이용 안내드립니다.',
+      '· Wi-Fi: ' + wifi,
+      '· 주차: ' + park,
+      '· 주소: ' + addr,
+      '· 입실 ' + ci + ' / 퇴실 ' + co,
+      (extra ? '· 추가 안내: ' + extra : ''),
+      '필요한 것이 있으면 ' + phone + '로 편하게 문자 주세요.'
+    ].filter(Boolean).join('\n');
+  }
+  return [
+    guest + '님, ' + stay + ' 퇴실 안내드립니다.',
+    '· 퇴실 시간: ' + co + '까지',
+    '· 나가실 때 사용하신 식기와 쓰레기를 정리해 주시고, 문과 창문을 꼭 잠가 주세요.',
+    '· ' + room + ' 출입 비밀번호는 퇴실 후 자동으로 변경되니 따로 반납하지 않으셔도 됩니다.',
+    (extra ? '· 추가 안내: ' + extra : ''),
+    '편안하게 쉬셨다면 짧은 후기 한 줄 남겨 주시면 큰 힘이 됩니다. 다음에 또 뵙겠습니다. 감사합니다!'
+  ].filter(Boolean).join('\n');
+}
+function renderHost(){
+  var out = buildHostMessage(hostType);
+  var el = $('#hostOut'); if(el){ el.value = out; }
+  var hint = $('#hostHint'); if(hint){ hint.textContent = HOST_TYPES[hostType].label + ' · ' + HOST_TYPES[hostType].hint; }
+}
+function saveHost(){
+  var obj = {};
+  HOST_FIELDS.forEach(function(id){ obj[id] = hostVal(id); });
+  dset(HOST_KEY, obj);
+}
+function loadHost(){
+  var saved = dget(HOST_KEY, null);
+  HOST_FIELDS.forEach(function(id){
+    var el = document.getElementById(id); if(!el){ return; }
+    if(saved && typeof saved[id] === 'string'){ el.value = saved[id]; }
+    else if(HOST_DEFAULTS[id] != null){ el.value = HOST_DEFAULTS[id]; }
+    el.addEventListener('input', function(){ saveHost(); if(!$('#hostPanel').hidden){ renderHost(); } });
+    el.addEventListener('change', function(){ saveHost(); if(!$('#hostPanel').hidden){ renderHost(); } });
+  });
+}
+$('#hostTypes').addEventListener('click', function(ev){
+  var btn = ev.target.closest('[data-htype]'); if(!btn){ return; }
+  hostType = btn.getAttribute('data-htype');
+  $$('#hostTypes [data-htype]').forEach(function(b){
+    var on = b === btn;
+    b.classList.toggle('is-on', on);
+    b.classList.toggle('gold', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  renderHost();
+});
+$('#btnHostCopy').addEventListener('click', function(){ copyFrom($('#hostOut')); });
+$('#btnHostReset').addEventListener('click', function(){
+  HOST_FIELDS.forEach(function(id){ var el = document.getElementById(id); if(el){ el.value = HOST_DEFAULTS[id] || ''; } });
+  saveHost(); renderHost(); toast('기본 예시 값으로 되돌렸습니다.');
+});
+
+/* =========================================================
+   Init + debug API
+   ========================================================= */
+loadTracker();
+renderTracker();
+renderMessages();
+renderDeal();
+loadChecklist();
+loadHost();
+renderHost();
+doParse();
+
+/* PWA: register offline shell service worker (silently ignored on file://) */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    try{ navigator.serviceWorker.register('./sw.js').catch(function(){}); }catch(e){}
+  });
+}
+
+window.__sookso = {
+  parse: parseStayQuery,
+  buildDraft: buildInquiryDraft,
+  buildIcs: buildIcs,
+  tracker: function(){ return tracker; },
+  state: function(){
+    return {
+      selected: tracker.selected,
+      items: tracker.items.length,
+      msgType: msgType,
+      hostType: hostType,
+      mode: document.body.classList.contains('host-mode') ? 'host' : 'guest',
+      bigText: document.documentElement.getAttribute('data-fs') === 'large',
+      activeTab: (document.querySelector('.tabsec.is-active') || {}).id || ''
+    };
+  }
+};
+})();
+</script>
+</body>
+</html>
