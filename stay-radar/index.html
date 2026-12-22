@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스테이레이더 (StayRadar) — 여행 의도 포착 · 최고 수익 숙박 매칭 엔진</title>
+<meta name="description" content="스테이레이더 (StayRadar) v1.0 — 여행 고민 문장을 붙여넣으면 규칙 기반 분석기가 지역·동행·숙소 유형·예산·핵심 태그·예약 전환 의도를 추출하고, 2026년 12월 공식 확인 수수료율(여기어때 6%·마이리얼트립 최대 7%·트립닷컴 최대 7%·세시간전 60~100% 배분·로컬 직거래 0%) 기준으로 최고 수익 경로를 랭킹으로 안내하는 무료 오프라인 PWA. 모텔 제외 자동 경보, 공정위 문구 내장 원클릭 콘텐츠 빌더, 월 수익·인센티브 시뮬레이터, 지역 직거래 입점 보드·A4 입점 제안서·30일 실행 로드맵.">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="스테이레이더">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="../shared/pwa-install.js" defer data-app="스테이레이더"></script>
+</head>
+<body>
+
+<!-- 자체 제작 3D 글로시 아이콘 그라데이션 정의 (외부 자산 0건, 전부 인라인 SVG) -->
+<svg id="srDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="srg-ind" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#3730a3"/></linearGradient>
+    <linearGradient id="srg-vio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="srg-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="srg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="srg-em" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="srg-amb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="srg-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <linearGradient id="srg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#9d174d"/></linearGradient>
+    <linearGradient id="srg-lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bef264"/><stop offset=".5" stop-color="#84cc16"/><stop offset="1" stop-color="#3f6212"/></linearGradient>
+    <linearGradient id="srg-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".5" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <filter id="srg-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.1" stdDeviation=".9" flood-color="#0f172a" flood-opacity=".32"/></filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="스테이레이더 홈">
+      <span class="brand-logo" id="brandLogo"></span>
+      <span class="brand-text">
+        <strong>스테이레이더</strong>
+        <small>StayRadar · v1.0</small>
+      </span>
+    </a>
+    <div class="top-badges">
+      <span class="top-badge"><span class="ci" data-ic="spark"></span> 한국형 Stay22 + 로컬 직거래</span>
+      <span class="top-badge soft"><span class="ci" data-ic="shield"></span> 무료 · 외부 전송 0건</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== 히어로 ===== -->
+  <section class="hero" aria-label="스테이레이더 소개">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="ci" data-ic="radar"></span> 여행 의도 포착 · 최고 수익 숙박 매칭 엔진</span>
+      <h1>여행 고민 한 줄로,<br><em>최고 수익 숙박 경로</em>를 찾는다</h1>
+      <p>블로그·카페·SNS에 남긴 여행 질문을 붙여넣으면 규칙 기반 분석기가 <b>지역 · 동행 · 숙소 유형 · 예산 · 핵심 태그 · 예약 전환 의도</b>를 추출하고, 2026년 12월 공식 확인 수수료율 기준으로 <b>여기어때 · 마이리얼트립 · 트립닷컴 · 세시간전 · 로컬 직거래(수수료 0%)</b> 중 가장 유리한 경로를 자동 랭킹합니다.</p>
+      <div class="hero-chips">
+        <span class="chip"><span class="ci" data-ic="spark"></span>한국형 Stay22</span>
+        <span class="chip"><span class="ci" data-ic="target"></span>의도 분석 6요소</span>
+        <span class="chip"><span class="ci" data-ic="route"></span>플랫폼 5곳 자동 랭킹</span>
+        <span class="chip"><span class="ci" data-ic="alert"></span>모텔 제외 자동 경보</span>
+        <span class="chip"><span class="ci" data-ic="doc"></span>공정위 문구 내장</span>
+        <span class="chip"><span class="ci" data-ic="chart"></span>수익 시뮬레이터</span>
+        <span class="chip"><span class="ci" data-ic="printer"></span>A4 입점 제안서</span>
+        <span class="chip"><span class="ci" data-ic="lock"></span>오프라인 PWA</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>5</b><span>수익 경로 비교</span></div>
+        <div class="hstat"><b>6~7%</b><span>공식 확인 수수료</span></div>
+        <div class="hstat"><b>0%</b><span>로컬 직거래 수수료</span></div>
+        <div class="hstat"><b>30일</b><span>실행 로드맵</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="radar-stage">
+        <svg class="radar-art" viewBox="0 0 420 420" role="img" aria-label="스테이레이더 레이더 일러스트">
+          <defs>
+            <radialGradient id="hr-bg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f5f3ff"/><stop offset=".7" stop-color="#e0e7ff"/><stop offset="1" stop-color="#cffafe"/></radialGradient>
+            <linearGradient id="hr-sweep" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed" stop-opacity=".62"/><stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/></linearGradient>
+          </defs>
+          <circle cx="210" cy="210" r="198" fill="url(#hr-bg)"/>
+          <circle cx="210" cy="210" r="172" fill="none" stroke="#c7d2fe" stroke-width="2"/>
+          <circle cx="210" cy="210" r="130" fill="none" stroke="#a5b4fc" stroke-width="2.5" stroke-dasharray="6 9"/>
+          <circle cx="210" cy="210" r="88" fill="none" stroke="#818cf8" stroke-width="3"/>
+          <circle cx="210" cy="210" r="46" fill="none" stroke="#6366f1" stroke-width="3.5"/>
+          <line x1="38" y1="210" x2="382" y2="210" stroke="#c7d2fe" stroke-width="2"/>
+          <line x1="210" y1="38" x2="210" y2="382" stroke="#c7d2fe" stroke-width="2"/>
+          <g class="radar-sweep"><path d="M210 210 L372 128 A182 182 0 0 0 332 66 Z" fill="url(#hr-sweep)"/></g>
+          <circle cx="210" cy="210" r="13" fill="#4f46e5"/>
+          <circle cx="210" cy="210" r="5.5" fill="#fff"/>
+          <g class="radar-blip"><circle cx="298" cy="138" r="22" fill="none" stroke="#f59e0b" stroke-opacity=".45" stroke-width="2.5"/><circle cx="298" cy="138" r="11" fill="#fde047" stroke="#f59e0b" stroke-width="3"/></g>
+          <circle cx="132" cy="270" r="6.5" fill="#22d3ee"/>
+          <circle cx="264" cy="304" r="5" fill="#fb7185"/>
+        </svg>
+        <div class="float-card fc1"><span class="fc-ic" data-ic="bed"></span><div><b>여기어때</b><small>국내 숙소 6% · 모텔 제외</small></div></div>
+        <div class="float-card fc2"><span class="fc-ic" data-ic="layers"></span><div><b>세시간전</b><small>36개 여행사 · 60~100%</small></div></div>
+        <div class="float-card fc3"><span class="fc-ic" data-ic="house"></span><div><b>로컬 직거래</b><small>수수료 0% 파트너</small></div></div>
+        <div class="float-card fc4 warn"><span class="fc-ic" data-ic="alert"></span><div><b>모텔 제외 경보</b><small>여기어때 커미션 대상 아님</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 온보딩 가이드 (이 플랫폼은? · 사용 방법 · 추천 대상) ===== -->
+  <section id="pgGuideBox" class="guide-box" aria-label="온보딩 안내">
+    <div class="guide-head">
+      <span class="guide-eyebrow">GUIDE · 처음 오셨나요?</span>
+      <h2>이 플랫폼은? · 사용 방법 · 추천 대상</h2>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-card">
+        <span class="guide-num">1</span>
+        <h3>이 플랫폼은?</h3>
+        <p>여행 고민 문장을 붙여넣으면 규칙 기반 분석기가 <b>지역·동행·숙소 유형·예산·핵심 태그·예약 전환 의도</b>를 추출하고, 2026년 12월 공식 확인 수수료율 기준으로 <b>여기어때 · 마이리얼트립 · 트립닷컴 · 세시간전 · 로컬 직거래</b> 중 가장 유리한 수익 경로를 랭킹으로 보여 주는 <b>여행 의도 포착 · 최고 수익 숙박 매칭 엔진</b>입니다. 해외 Stay22(Nova·Spark·Roam)의 한국형 업그레이드에 수수료 0% 지역 직거래를 결합했습니다.</p>
+      </article>
+      <article class="guide-card">
+        <span class="guide-num">2</span>
+        <h3>사용 방법</h3>
+        <p>① <b>의도 포착</b> 탭에서 문장을 붙여넣거나 예시 5종 중 선택 → ② <b>수익 라우터</b>에서 추천 경로와 모텔 제외 경보 확인 → ③ <b>콘텐츠 빌더</b>에서 공정위 문구가 상단에 들어간 글을 복사 → ④ <b>수익 시뮬레이터</b>로 월 수익·인센티브 가늠 → ⑤ <b>직거래·로드맵</b> 탭에서 지역 파트너와 30일 실행 계획 관리.</p>
+      </article>
+      <article class="guide-card">
+        <span class="guide-num">3</span>
+        <h3>추천 대상</h3>
+        <p>지역 여행 블로그·쇼츠·인스타를 운영하며 숙박 제휴 수수료로 수익화하려는 <b>크리에이터</b>, 포항·경주 등 지역 펜션·감성숙소와 직거래 제휴를 준비하는 <b>공인중개사·로컬 사업자</b>, 여행 콘텐츠를 기획하는 <b>여행 기획자</b>에게 맞습니다. 회원가입 없이 무료로 쓰고, 입력한 내용은 브라우저 밖으로 나가지 않습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 탭 메뉴 ===== -->
+  <nav id="tabbar" class="tabbar" role="tablist" aria-label="스테이레이더 메뉴">
+    <button type="button" class="tab-btn active" data-tab="intent" role="tab" aria-selected="true"><span class="tab-ic" data-ic="radar"></span><span>의도 포착</span></button>
+    <button type="button" class="tab-btn" data-tab="router" role="tab" aria-selected="false"><span class="tab-ic" data-ic="route"></span><span>수익 라우터</span></button>
+    <button type="button" class="tab-btn" data-tab="builder" role="tab" aria-selected="false"><span class="tab-ic" data-ic="doc"></span><span>콘텐츠 빌더</span></button>
+    <button type="button" class="tab-btn" data-tab="sim" role="tab" aria-selected="false"><span class="tab-ic" data-ic="chart"></span><span>수익 시뮬레이터</span></button>
+    <button type="button" class="tab-btn" data-tab="local" role="tab" aria-selected="false"><span class="tab-ic" data-ic="house"></span><span>직거래·로드맵</span></button>
+    <button type="button" class="tab-btn" data-tab="about" role="tab" aria-selected="false"><span class="tab-ic" data-ic="globe"></span><span>비교·근거</span></button>
+  </nav>
+
+  <!-- ===== 1. 의도 포착 ===== -->
+  <section class="tab-panel active" data-panel="intent" role="tabpanel" aria-label="여행 의도 포착 분석기">
+    <div class="panel-head">
+      <span class="panel-ic" data-ic="radar"></span>
+      <div>
+        <h2>여행 의도 포착 분석기 <small>Stay22 Nova 한국형</small></h2>
+        <p>블로그·카페·SNS·검색 질문 문장을 붙여넣거나 예시 5종을 눌러 보세요. 규칙 기반 분석기가 <b>지역 · 동행 · 숙소 유형 · 예산 · 핵심 태그(오션뷰·바비큐·반려견·조식·주차 등)</b>와 <b>예약 전환 의도 점수(0~100)</b>를 근거와 함께 자동 추출합니다.</p>
+      </div>
+    </div>
+
+    <div class="intent-grid">
+      <div class="card input-card">
+        <label class="field-label" for="srInput"><span class="ci" data-ic="bubble"></span> 여행 고민 문장</label>
+        <textarea id="srInput" rows="7" placeholder="예) 다음 주 주말에 가족이랑 경주 가는데 조용한 펜션 추천해 주세요. 바비큐 되고 주차 되고, 1박에 15만 원 정도면 좋겠어요." spellcheck="false"></textarea>
+        <div class="preset-row">
+          <span class="preset-label"><span class="ci" data-ic="spark"></span> 예시 프리셋 5종</span>
+          <div id="presetChips" class="preset-chips"></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btnAnalyze" class="btn btn-grad"><span class="ci" data-ic="spark"></span> 의도 분석하기</button>
+          <button type="button" id="btnClearInput" class="btn btn-ghost">지우기</button>
+          <button type="button" id="btnGoRouter" class="btn btn-teal"><span class="ci" data-ic="route"></span> 최고 수익 경로 보기 →</button>
+        </div>
+        <p class="mini-note">※ 붙여넣은 문장은 브라우저 안에서만 분석되며 외부로 전송되지 않습니다. 규칙 기반(키워드·패턴) 분석기로, 문맥을 100% 이해하는 생성형 AI는 아닙니다.</p>
+      </div>
+
+      <div class="card result-card">
+        <div id="scoreCard" class="score-card">
+          <div class="score-ring-wrap">
+            <svg viewBox="0 0 140 140" class="score-ring" role="img" aria-label="예약 전환 의도 점수">
+              <circle cx="70" cy="70" r="56" class="ring-bg"/>
+              <circle cx="70" cy="70" r="56" class="ring-fg" id="scoreArc"/>
+            </svg>
+            <div class="score-center"><b id="scoreVal">0</b><span>/ 100</span><small>예약 전환 의도</small></div>
+          </div>
+          <div class="score-side">
+            <span class="score-level" id="scoreLevel">대기 중</span>
+            <p id="scoreDesc">문장을 입력하고 [의도 분석하기]를 눌러 주세요.</p>
+            <div class="ana-summary" id="anaSummary">—</div>
+          </div>
+        </div>
+        <div id="anaGrid" class="ana-grid"></div>
+        <div id="motelWarnAna" class="warn-box strong" hidden></div>
+        <h3 class="sub-h"><span class="ci" data-ic="chart"></span> 의도 점수 산출 근거</h3>
+        <div id="anaParts" class="parts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 수익 라우터 ===== -->
+  <section class="tab-panel" data-panel="router" role="tabpanel" aria-label="플랫폼별 최고 수익 라우터">
+    <div class="panel-head">
+      <span class="panel-ic" data-ic="route"></span>
+      <div>
+        <h2>플랫폼별 최고 수익 라우터 <small>Stay22 Roam 한국형</small></h2>
+        <p>추출된 조건과 2026년 12월 공식 확인 수수료율 기준으로 최적 경로를 자동 랭킹합니다. 각 카드에 실효 수수료·1건당 예상 수수료·추천 점수·이유를, 아래 표에는 제외 상품·트래킹 기간·최소 정산액을 정직하게 표시합니다.</p>
+      </div>
+    </div>
+
+    <div class="cond-bar">
+      <span class="cond-label"><span class="ci" data-ic="target"></span> 현재 분석 조건</span>
+      <div id="routerCond" class="cond-chips"></div>
+      <button type="button" id="btnToIntent" class="btn small btn-ghost">조건 다시 분석</button>
+    </div>
+
+    <div id="routerWarn" class="warn-box strong" hidden></div>
+    <div id="routerList" class="plat-list"></div>
+
+    <div class="card table-card">
+      <h3 class="sub-h"><span class="ci" data-ic="doc"></span> 플랫폼별 정직 비교표 — 제외 상품 · 트래킹 기간 · 최소 정산액</h3>
+      <div class="table-wrap">
+        <table class="cmp-table" id="routerTable">
+          <thead>
+            <tr><th>플랫폼</th><th>대표 수수료</th><th>트래킹·인정 기간</th><th>최소 정산</th><th>제외 상품 · 유의사항</th><th>공식 확인처</th></tr>
+          </thead>
+          <tbody id="routerTableBody"></tbody>
+        </table>
+      </div>
+      <p class="mini-note" id="routerNote">※ 수수료율·정산 조건은 2026년 12월 공식 안내 확인값이며 운영사 정책에 따라 변경될 수 있습니다. 가입 전 공식 약관을 다시 확인하세요. 세시간전 실효 수수료는 '제휴사 평균 6% × 등급 배분율(프로 80%)' 가정으로 계산했습니다. 실제 제휴 링크는 각 플랫폼 파트너센터에서 직접 발급받아야 합니다(자동 발급 미연동).</p>
+    </div>
+  </section>
+
+  <!-- ===== 3. 콘텐츠 빌더 ===== -->
+  <section class="tab-panel" data-panel="builder" role="tabpanel" aria-label="원클릭 콘텐츠 · 제휴 링크 빌더">
+    <div class="panel-head">
+      <span class="panel-ic" data-ic="doc"></span>
+      <div>
+        <h2>원클릭 콘텐츠 &amp; 제휴 링크 빌더 <small>Stay22 Spark 한국형</small></h2>
+        <p>네이버 블로그 / 티스토리 / 인스타·릴스 캡션 / 유튜브 쇼츠 대본 4가지 포맷으로 <b>추천 글 + 비교표 + CTA 링크 슬롯 + 공정위 경제적 이해관계 문구(상단 배치)</b>를 한 번에 생성·복사합니다. 금지·과장 표현은 자동으로 경고합니다.</p>
+      </div>
+    </div>
+
+    <div class="builder-grid">
+      <div class="card builder-controls">
+        <label class="field-label"><span class="ci" data-ic="doc"></span> 1. 포맷 선택</label>
+        <div id="fmtBtns" class="fmt-btns" role="group" aria-label="콘텐츠 포맷">
+          <button type="button" class="fmt-btn active" data-fmt="blog"><span class="ci" data-ic="doc"></span><span>네이버 블로그</span></button>
+          <button type="button" class="fmt-btn" data-fmt="tistory"><span class="ci" data-ic="doc"></span><span>티스토리</span></button>
+          <button type="button" class="fmt-btn" data-fmt="insta"><span class="ci" data-ic="heart"></span><span>인스타·릴스 캡션</span></button>
+          <button type="button" class="fmt-btn" data-fmt="shorts"><span class="ci" data-ic="megaphone"></span><span>유튜브 쇼츠 대본</span></button>
+        </div>
+        <label class="field-label" for="bPlatform"><span class="ci" data-ic="route"></span> 2. 연결할 수익 경로</label>
+        <select id="bPlatform"></select>
+        <label class="field-label" for="ctaLink"><span class="ci" data-ic="link"></span> 3. 내 제휴 링크 (선택 — 비우면 CTA 슬롯으로 표시)</label>
+        <input type="url" id="ctaLink" placeholder="파트너센터에서 발급받은 제휴 링크 주소를 붙여넣으세요">
+        <div class="btn-row">
+          <button type="button" id="btnGen" class="btn btn-grad"><span class="ci" data-ic="spark"></span> 콘텐츠 생성</button>
+          <button type="button" id="btnCopy" class="btn btn-teal"><span class="ci" data-ic="copy"></span> 전체 복사</button>
+        </div>
+        <div class="guard-box">
+          <label class="field-label" for="guardInput"><span class="ci" data-ic="shield"></span> 금지·과장 표현 검사기</label>
+          <textarea id="guardInput" rows="2" placeholder="검사할 문구를 입력하세요. 예) 무조건 최저가 보장!"></textarea>
+          <div id="guardResult" class="guard-result">금지 표현이 없습니다.</div>
+          <p class="mini-note">공정위 추천·보증 심사지침상 '최저가·최고·1위·유일·무조건·100%·완벽·보장' 같은 단정·과장 표현은 피하고, 경제적 이해관계를 콘텐츠 상단에 표시하세요.</p>
+        </div>
+      </div>
+
+      <div class="card builder-output">
+        <div class="out-head">
+          <h3 class="sub-h"><span class="ci" data-ic="doc"></span> 생성 결과 <small id="bContentMeta"></small></h3>
+          <span class="badge badge-em"><span class="ci" data-ic="shield"></span> 공정위 문구 상단 자동 배치</span>
+        </div>
+        <div id="bannedWarn" class="warn-box" hidden></div>
+        <textarea id="contentOut" class="content-out" rows="21" readonly spellcheck="false" aria-label="생성된 콘텐츠"></textarea>
+        <p class="mini-note">※ 생성된 글은 템플릿입니다. 실제 숙소명·요금·사진·제휴 링크는 각 플랫폼 파트너센터에서 확인해 채워 넣으세요. 가격·예약 가능 여부는 시점에 따라 달라집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. 수익 시뮬레이터 ===== -->
+  <section class="tab-panel" data-panel="sim" role="tabpanel" aria-label="월 수익 · 인센티브 시뮬레이터">
+    <div class="panel-head">
+      <span class="panel-ic" data-ic="chart"></span>
+      <div>
+        <h2>월 수익 · 인센티브 시뮬레이터 <small>실시간 계산 · 세전 추정</small></h2>
+        <p>월 방문자 × 클릭률 × 예약 전환율 × 평균 객단가 × 숙소 유형 + <b>세시간전 등급 배분</b> + <b>여기어때 월 정산 인센티브(5~15%, 월 최대 300만 원)</b>를 실시간 계산해 <b>보수·기본·성장 3단계 월 수익표와 손익 그래프</b>로 보여 줍니다. 유심·렌터카·레저/티켓 교차 판매 업셀 토글도 포함했습니다.</p>
+      </div>
+    </div>
+
+    <div class="sim-grid">
+      <div class="card sim-controls">
+        <div class="sim-field">
+          <label for="simVisitors">월 방문자 <output id="vVisitors">10,000명</output></label>
+          <input type="range" id="simVisitors" min="500" max="200000" step="500" value="10000">
+        </div>
+        <div class="sim-field">
+          <label for="simCtr">클릭률 (CTR) <output id="vCtr">4.0%</output></label>
+          <input type="range" id="simCtr" min="0.1" max="15" step="0.1" value="4">
+        </div>
+        <div class="sim-field">
+          <label for="simConv">예약 전환율 <output id="vConv">3.5%</output></label>
+          <input type="range" id="simConv" min="0.1" max="15" step="0.1" value="3.5">
+        </div>
+        <div class="sim-field">
+          <label for="simPrice">평균 객단가 <output id="vPrice">200,000원</output></label>
+          <input type="range" id="simPrice" min="30000" max="1000000" step="10000" value="200000">
+        </div>
+        <div class="sim-row2">
+          <div>
+            <label for="simType">숙소 유형</label>
+            <select id="simType">
+              <option value="domestic">국내 숙소 (호텔·펜션·리조트·캠핑·게하)</option>
+              <option value="overseas">해외 숙소</option>
+              <option value="leisure">레저·티켓·패키지</option>
+              <option value="tour">해외투어 (7% 특전 ~2027-02-28)</option>
+              <option value="motel">모텔</option>
+            </select>
+          </div>
+          <div>
+            <label for="simPlatform">주력 플랫폼</label>
+            <select id="simPlatform">
+              <option value="yeogi">여기어때 마케팅 파트너</option>
+              <option value="threehours">세시간전 (36개 여행사 통합)</option>
+              <option value="myrealtrip">마이리얼트립 (최대 7%)</option>
+              <option value="trip">트립닷컴 (호텔 6% 예시)</option>
+              <option value="local">로컬 직거래 (수수료 0%)</option>
+            </select>
+          </div>
+          <div>
+            <label for="simGrade">세시간전 등급 배분</label>
+            <select id="simGrade">
+              <option value="60">스타터 60%</option>
+              <option value="70">루키 70%</option>
+              <option value="80" selected>프로 80%</option>
+              <option value="90">스타 90%</option>
+              <option value="100">엘리트 100%</option>
+            </select>
+          </div>
+          <div>
+            <label for="simCost">월 운영비(가정) <output id="vCost">100,000원</output></label>
+            <input type="range" id="simCost" min="0" max="2000000" step="50000" value="100000">
+          </div>
+        </div>
+        <div class="upsell-row">
+          <span class="field-label"><span class="ci" data-ic="gift"></span> 교차 판매 업셀 토글</span>
+          <label class="toggle"><input type="checkbox" id="upSim"><span>유심·eSIM <b>최대 10%</b></span></label>
+          <label class="toggle"><input type="checkbox" id="upCar"><span>렌터카 <b>최대 6%</b></span></label>
+          <label class="toggle"><input type="checkbox" id="upLeisure"><span>레저·티켓 <b>4%</b></span></label>
+        </div>
+        <div id="simWarn" class="warn-box strong" hidden></div>
+        <div class="sim-notes">
+          <span id="simIncentiveBadge" class="badge badge-amb"></span>
+          <span id="simRateNote" class="mini-note"></span>
+        </div>
+        <p class="mini-note">업셀 가정 — 유심: 예약 건당 25% 구매 × 3만 원 × 10% · 렌터카: 15% × 15만 원 × 6% · 레저·티켓: 20% × 5만 원 × 4%. 모든 수치는 세전 추정치이며 제세공과금(개인 3.3% 등) 차감 전입니다.</p>
+      </div>
+
+      <div class="sim-results">
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-ic" data-ic="calendar"></span><small>월 예약 건수</small><b id="kpiBookings">0건</b></div>
+          <div class="kpi"><span class="kpi-ic" data-ic="coins"></span><small>월 커미션</small><b id="kpiCommission">0원</b></div>
+          <div class="kpi"><span class="kpi-ic" data-ic="gift"></span><small>여기어때 인센티브</small><b id="kpiIncentive">0원</b></div>
+          <div class="kpi"><span class="kpi-ic" data-ic="star"></span><small>업셀 수익</small><b id="kpiUpsell">0원</b></div>
+          <div class="kpi kpi-main"><span class="kpi-ic" data-ic="wallet"></span><small>월 순수익 (운영비 차감 · 세전)</small><b id="kpiNet">0원</b></div>
+        </div>
+        <div class="card chart-card">
+          <h3 class="sub-h"><span class="ci" data-ic="chart"></span> 보수 · 기본 · 성장 3단계 월 수익 &amp; 손익 그래프</h3>
+          <div id="simChart" class="sim-chart"></div>
+          <p class="mini-note" id="simBreakNote"></p>
+          <p class="mini-note" id="simBreakEven"></p>
+        </div>
+        <div class="card table-card">
+          <div class="table-wrap">
+            <table class="sim-table" id="simTable">
+              <thead><tr><th>단계 (가정)</th><th>예약 건수</th><th>커미션</th><th>인센티브</th><th>업셀</th><th>월 합계</th><th>순수익</th></tr></thead>
+              <tbody id="simTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. 직거래 보드 & 30일 로드맵 ===== -->
+  <section class="tab-panel" data-panel="local" role="tabpanel" aria-label="로컬 직거래 입점 보드 · 30일 실행 로드맵">
+    <div class="panel-head">
+      <span class="panel-ic" data-ic="house"></span>
+      <div>
+        <h2>로컬 직거래 입점 보드 &amp; 30일 실행 로드맵 <small>수수료 0% 파트너 · localStorage 저장</small></h2>
+        <p>지역 펜션 · 감성숙소 · 체험 카페 파트너를 파이프라인으로 관리하고, <b>A4 1페이지 입점 제안서</b>를 미리보기·인쇄할 수 있습니다. 4주 실행 로드맵은 체크리스트로 진행률을 기록합니다.</p>
+      </div>
+    </div>
+
+    <div class="local-grid">
+      <div class="card board-card">
+        <h3 class="sub-h"><span class="ci" data-ic="house"></span> 직거래 파트너 파이프라인 <small>추가 · 상태 변경 · 삭제 · 자동 저장</small></h3>
+        <div class="partner-form">
+          <div class="pf-row">
+            <input id="pName" type="text" placeholder="업체명 (예: 보문호 인근 가족펜션)" aria-label="업체명">
+            <input id="pRegion" type="text" list="regionList" placeholder="지역 (예: 경주)" aria-label="지역">
+            <datalist id="regionList"></datalist>
+            <select id="pType" aria-label="유형">
+              <option>펜션</option><option>감성숙소</option><option>체험카페</option><option>호텔·리조트</option><option>기타</option>
+            </select>
+            <select id="pStatus" aria-label="상태">
+              <option>발굴</option><option>연락중</option><option>제안완료</option><option>계약완료</option><option>보류</option>
+            </select>
+          </div>
+          <div class="pf-row">
+            <input id="pMemo" type="text" placeholder="메모 (객실 수 · 특징 · 제안 조건 등)" aria-label="메모">
+            <button type="button" id="btnAddPartner" class="btn btn-grad"><span class="ci" data-ic="plus"></span> 파트너 추가</button>
+          </div>
+        </div>
+        <div id="partnerStats" class="partner-stats"></div>
+        <div id="partnerList" class="partner-list"></div>
+      </div>
+
+      <div class="card roadmap-card">
+        <h3 class="sub-h"><span class="ci" data-ic="flag"></span> 30일 실행 로드맵 <small>1주차 가입 → 2주차 글 10편 → 3주차 제안 → 4주차 분석</small></h3>
+        <div class="ro-progress">
+          <div class="ro-bar"><span id="roadmapProgressBar"></span></div>
+          <b id="roadmapProgressText">0 / 16 완료</b>
+        </div>
+        <div id="roadmapList" class="roadmap-list"></div>
+        <button type="button" id="btnRoadmapReset" class="btn small btn-ghost">체크 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. 비교·근거 ===== -->
+  <section class="tab-panel" data-panel="about" role="tabpanel" aria-label="국내외 비교 근거 · 정직한 한계">
+    <div class="panel-head">
+      <span class="panel-ic" data-ic="globe"></span>
+      <div>
+        <h2>국내외 비교 근거 &amp; 정직한 한계 <small>2026년 12월 기준 조사</small></h2>
+        <p>해외 Stay22·Mindtrip·Layla·Lola·Kayak Ask AI·Booking AI와 국내 NOL AI 노리·여기어때 AI 검색·마이리얼트립×메타 Muse·하나투어 H-AI·카나나 인 카카오맵·여다를 비교하고, 수수료·정산 조건의 공식 출처와 <b>정직한 한계·준법 안내</b>를 함께 적었습니다.</p>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <h3 class="sub-h"><span class="ci" data-ic="globe"></span> 해외 비교 — 글로벌 AI 여행 · 제휴 엔진 6종</h3>
+      <div class="table-wrap">
+        <table class="cmp-table" id="compareOverseas">
+          <thead><tr><th>서비스</th><th>기반</th><th>핵심 방식</th><th>스테이레이더와의 관계</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <h3 class="sub-h"><span class="ci" data-ic="pin"></span> 국내 비교 — 국내 여행 AI · OTA 6종</h3>
+      <div class="table-wrap">
+        <table class="cmp-table" id="compareDomestic">
+          <thead><tr><th>서비스</th><th>기반</th><th>핵심 방식</th><th>스테이레이더와의 관계</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card insight-card" id="aboutInsight">
+      <span class="insight-ic" data-ic="bulb"></span>
+      <div>
+        <h3>한국형 빈틈 — 왜 스테이레이더인가</h3>
+        <p>해외엔 <b>Stay22</b> 같은 “블로그·콘텐츠 의도 포착 → 다중 숙박 제휴 자동 연결” 엔진이 크게 자리 잡았지만, 한국은 <b>여기어때 · NOL · 마이리얼트립 · 트립닷컴 · 아고다</b>를 한곳에서 비교·자동 랭킹하고 수수료·인센티브까지 계산해 주는 한국어 특화 도구가 아직 약합니다. 여기에 <b>지역 펜션·감성숙소 직거래(수수료 0%)</b>를 결합한 것이 스테이레이더의 자리입니다.</p>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <h3 class="sub-h"><span class="ci" data-ic="coins"></span> 2026년 12월 공식 확인 수수료 · 조건 원천</h3>
+      <div class="table-wrap">
+        <table class="cmp-table" id="sourceTable">
+          <thead><tr><th>플랫폼</th><th>공식 확인 핵심 조건</th><th>확인 시점</th><th>공식 페이지</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card honesty-card">
+      <h3 class="sub-h"><span class="ci" data-ic="shield"></span> 정직한 한계 · 준법 안내</h3>
+      <ul id="honestyList" class="honesty-list">
+        <li><b>실시간 네이버·구글 검색어 탈취 불가.</b> 이 앱은 검색·콘텐츠 유입으로 들어온 여행 질문 문장을 붙여넣어 분석하는 도구입니다. 검색엔진·플랫폼 약관을 위반하는 검색어 스크래핑이나 타사 검색창 가로채기 기능은 없습니다. 유입은 검색(SEO)·블로그·쇼츠·AI 추천(GEO) 콘텐츠로 만드는 것이 정석입니다.</li>
+        <li><b>실시간 OTA API · 자동 링크 발급 미연동.</b> 이 앱은 가이드 · 시뮬레이션 · 템플릿 전용입니다. 요금 조회·예약·제휴 링크 자동 발급은 하지 않으며, 실제 제휴 링크는 각 플랫폼 파트너센터에서 직접 발급받아 붙여넣어야 합니다.</li>
+        <li><b>수수료율·인센티브·정산 조건은 변동될 수 있습니다.</b> 2026년 12월 공식 안내 확인값이며 운영사 정책에 따라 바뀔 수 있으니 가입 전 공식 약관·파트너센터를 다시 확인하세요.</li>
+        <li><b>시뮬레이터 수치는 가정 기반 세전 추정치입니다.</b> 실제 수익을 보장하지 않으며, 개인은 제세공과금(3.3% 등) 차감·사업자는 세금계산서 처리 등 정산 방식이 다릅니다.</li>
+        <li><b>공정위 표시·광고 의무.</b> 추천·보증 등에 관한 표시·광고 심사지침에 따라 제휴 링크로 수수료를 받는다는 사실을 콘텐츠 상단에 명확히 표시해야 합니다. '최저가·최고·1위·유일·무조건·100%·완벽·보장' 같은 과장·단정 표현과 각 플랫폼의 포스팅 제목 금지 키워드를 피하세요. 여기어때는 공정위 배너 이미지도 제공합니다.</li>
+        <li><b>개인정보 · 외부 전송 0건.</b> 입력한 문장·분석 결과·직거래 보드·로드맵 체크는 브라우저 localStorage에만 저장되며 서버로 전송하지 않습니다. 외부 CDN·웹폰트·외부 이미지 요청도 0건입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-brand"><span class="brand-logo small" data-logo="1"></span> 스테이레이더 (StayRadar) v1.0</span>
+      <span>무료 · 회원가입 없음 · 외부 전송 0건 · 오프라인 PWA · 서비스워커 <code>stayradar-shell-v1.0.0</code></span>
+      <span class="footer-note">수수료율·조건은 2026년 12월 공식 안내 확인값이며 변경될 수 있습니다. 자체 제작 3D 인라인 SVG 아이콘 · 자체 생성 앱 아이콘.</span>
+    </div>
+  </footer>
+</main>
+
+<!-- ===== A4 입점 제안서 미리보기 / 인쇄 ===== -->
+<div id="proposalOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="proposalTitle">
+  <div class="overlay-bar">
+    <span class="overlay-tip"><span class="ci" data-ic="printer"></span> A4 1페이지 입점 제안서 미리보기</span>
+    <div class="overlay-actions">
+      <button type="button" id="btnDoPrint" class="btn btn-grad"><span class="ci" data-ic="printer"></span> 인쇄하기</button>
+      <button type="button" id="btnCloseProposal" class="btn btn-ghost">닫기</button>
+    </div>
+  </div>
+  <div class="a4-sheet" id="proposalSheet">
+    <div id="proposalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
