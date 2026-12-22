@@ -1161,7 +1161,7 @@
     var place = (PROMO_STATE.place || '').trim() || '우리 동네';
     var tone = PROMO_STATE.tone, channel = PROMO_STATE.channel;
     var tags = ['#' + name.replace(/\s+/g, ''), '#' + place.replace(/\s+/g, ''), '#동네가게', '#오늘의추천'];
-    if (channel === 'daangn') tags = ['#' + place.replace(/\s+/g, ''), '#당근', '#이웃가게', '#동네소식'];
+    if (channel === 'daangn') tags = ['#' + place.replace(/\s+/g, ''), '#우리동네', '#이웃가게', '#동네소식'];
     var head = tone === 'premium' ? '✦ ' : tone === 'urgent' ? '⏰ ' : tone === 'story' ? '🌿 ' : '☀️ ';
 
     var items = [];
@@ -1174,13 +1174,13 @@
       items.push({ title: 'SNS · 짧은 한 줄', text: name + ' | ' + news + ' — ' + place + '에서 만나요!' + (tone === 'urgent' ? ' (오늘 한정)' : ''), tags: tags.slice(0, 3).join(' ') });
       items.push({ title: 'SNS · 해시태그 묶음', text: tags.join(' ') + ' #' + biz.replace(/[\s·,]+/g, '').slice(0, 10) + ' #소상공인 #가게홍보', tags: '' });
     } else if (channel === 'place') {
-      items.push({ title: '네이버 플레이스 · 공지', text: '[가게 소식] ' + name + '\n\n' + news + '\n\n· 업종: ' + biz + '\n· 위치: ' + place + '\n· 문의: 매장으로 편하게 연락 주세요.\n\n늘 찾아 주셔서 감사합니다.', tags: '' });
-      items.push({ title: '플레이스 · 한 줄 소식', text: name + ' — ' + news + ' (' + place + ')', tags: '' });
-      items.push({ title: '플레이스 · 방문 유도', text: place + '에 오시면 ' + name + '의 ' + biz + '를 만나 보세요. ' + news + '. 주차·예약 문의는 매장으로 연락 주세요.', tags: '' });
+      items.push({ title: '포털 지도·플레이스 공지', text: '[가게 소식] ' + name + '\n\n' + news + '\n\n· 업종: ' + biz + '\n· 위치: ' + place + '\n· 문의: 매장으로 편하게 연락 주세요.\n\n늘 찾아 주셔서 감사합니다.', tags: '' });
+      items.push({ title: '지도·플레이스 · 한 줄 소식', text: name + ' — ' + news + ' (' + place + ')', tags: '' });
+      items.push({ title: '지도·플레이스 · 방문 유도', text: place + '에 오시면 ' + name + '의 ' + biz + '를 만나 보세요. ' + news + '. 주차·예약 문의는 매장으로 연락 주세요.', tags: '' });
     } else {
-      items.push({ title: '당근마켓 · 이웃 소식', text: place + ' 이웃님들 안녕하세요! ' + name + '입니다 😊\n' + biz + ' · ' + news + '\n이웃님들께 정성껏 준비할게요. 편하게 들러 주세요!', tags: tags.join(' ') });
-      items.push({ title: '당근마켓 · 짧은 글', text: '[' + place + '] ' + name + ' · ' + news, tags: tags.slice(0, 2).join(' ') });
-      items.push({ title: '당근마켓 · 이웃 혜택', text: place + ' 이웃님께 ' + name + ' 방문 시 말씀해 주시면 정성껏 대접해 드려요. (' + biz + ')', tags: tags.join(' ') });
+      items.push({ title: '지역 커뮤니티 · 이웃 소식', text: place + ' 이웃님들 안녕하세요! ' + name + '입니다 😊\n' + biz + ' · ' + news + '\n이웃님들께 정성껏 준비할게요. 편하게 들러 주세요!', tags: tags.join(' ') });
+      items.push({ title: '지역 커뮤니티 · 짧은 글', text: '[' + place + '] ' + name + ' · ' + news, tags: tags.slice(0, 2).join(' ') });
+      items.push({ title: '지역 커뮤니티 · 이웃 혜택', text: place + ' 이웃님께 ' + name + ' 방문 시 말씀해 주시면 정성껏 대접해 드려요. (' + biz + ')', tags: tags.join(' ') });
     }
     promoCache = items;
     $('#promoOut').innerHTML = items.map(function (it, i) {

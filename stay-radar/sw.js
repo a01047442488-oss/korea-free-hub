@@ -1,7 +1,7 @@
 /* 스테이레이더 (StayRadar) v1.0 — 오프라인 셸 캐시 서비스워커 (자체 제작 · 외부 의존 0) */
 'use strict';
 
-var CACHE_NAME = 'stayradar-shell-v1.0.0';
+var CACHE_NAME = 'stayradar-shell-v1.0.1';
 var SHELL_FILES = [
   './',
   './index.html',

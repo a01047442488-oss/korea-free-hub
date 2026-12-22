@@ -1,7 +1,7 @@
 /* 사업자 지원 1번지 (Biz Support 1st) v1.0 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'bizsupport1st-shell-v1.0.0';
+var CACHE_NAME = 'bizsupport1st-shell-v1.0.1';
 var SHELL_FILES = [
   './',
   './index.html',

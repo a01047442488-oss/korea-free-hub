@@ -31,7 +31,7 @@
   }
   var ICONS = {
     radar: wrap('<circle cx="24" cy="26" r="17" fill="url(#srg-ind)" opacity=".16"/><circle cx="24" cy="26" r="17" fill="none" stroke="url(#srg-ind)" stroke-width="3"/><circle cx="24" cy="26" r="11" fill="none" stroke="url(#srg-sky)" stroke-width="3"/><path d="M24 26 L39 12 A19 19 0 0 0 24 7 Z" fill="url(#srg-vio)" opacity=".55"/><circle cx="24" cy="26" r="4.5" fill="url(#srg-sky)"/><circle cx="33.5" cy="15.5" r="3.4" fill="url(#srg-amb)"/><circle cx="32.6" cy="14.5" r="1.2" fill="#fff" opacity=".8"/>'),
-    spark: wrap('<path d="M24 5 L28.2 17.8 L41 22 L28.2 26.2 L24 39 L19.8 26.2 L7 22 L19.8 17.8 Z" fill="url(#srg-vio)"/><path d="M24 9 L26.6 18.4 L36 22 L26.6 25.6 L24 35 L21.4 25.6 L12 22 L21.4 18.4 Z" fill="url(#srg-sky)" opacity=".55"/><path d="M24 5 L28.2 17.8 L41 22 L24 22 Z" fill="#fff" opacity=".28"/><circle cx="39" cy="9" r="3" fill="url(#srg-amb)"/><circle cx="9" cy="37" r="2.4" fill="url(#srg-pink)"/>'),
+    twinkle: wrap('<path d="M24 5 L28.2 17.8 L41 22 L28.2 26.2 L24 39 L19.8 26.2 L7 22 L19.8 17.8 Z" fill="url(#srg-vio)"/><path d="M24 9 L26.6 18.4 L36 22 L26.6 25.6 L24 35 L21.4 25.6 L12 22 L21.4 18.4 Z" fill="url(#srg-sky)" opacity=".55"/><path d="M24 5 L28.2 17.8 L41 22 L24 22 Z" fill="#fff" opacity=".28"/><circle cx="39" cy="9" r="3" fill="url(#srg-amb)"/><circle cx="9" cy="37" r="2.4" fill="url(#srg-pink)"/>'),
     route: wrap('<path d="M10 38 C16 28 20 34 24 26 C28 18 32 22 38 10" fill="none" stroke="url(#srg-ind)" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="38" r="5.5" fill="url(#srg-sky)"/><circle cx="38" cy="10" r="6" fill="url(#srg-coral)"/><circle cx="38" cy="10" r="2.4" fill="#fff"/><circle cx="24" cy="26" r="3" fill="url(#srg-amb)"/>'),
     doc: wrap('<rect x="10" y="6" width="28" height="36" rx="5" fill="url(#srg-sky)"/><rect x="10" y="6" width="28" height="36" rx="5" fill="url(#srg-ind)" opacity=".18"/><rect x="15" y="13" width="18" height="3" rx="1.5" fill="#fff" opacity=".9"/><rect x="15" y="20" width="18" height="3" rx="1.5" fill="#fff" opacity=".65"/><rect x="15" y="27" width="12" height="3" rx="1.5" fill="#fff" opacity=".65"/><circle cx="34" cy="34" r="5" fill="url(#srg-amb)"/><path d="M31.8 34 l1.6 1.6 3-3.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>'),
     chart: wrap('<rect x="8" y="26" width="8" height="14" rx="2.5" fill="url(#srg-sky)"/><rect x="20" y="18" width="8" height="22" rx="2.5" fill="url(#srg-ind)"/><rect x="32" y="10" width="8" height="30" rx="2.5" fill="url(#srg-em)"/><path d="M8 17 L19 10 L28 13 L40 5" stroke="url(#srg-amb)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 5 L40 5 L40 10" stroke="url(#srg-amb)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
@@ -69,7 +69,7 @@
     trend: wrap('<path d="M6 34 L18 22 L26 28 L42 10" stroke="url(#srg-em)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 10 H42 V19" stroke="url(#srg-em)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="22" r="4" fill="url(#srg-amb)"/><circle cx="42" cy="10" r="4" fill="url(#srg-coral)"/>'),
     bubble: wrap('<path d="M8 8 H40 A4 4 0 0 1 44 12 V30 A4 4 0 0 1 40 34 H25 L15 42 V34 H8 A4 4 0 0 1 4 30 V12 A4 4 0 0 1 8 8 Z" fill="url(#srg-sky)"/><circle cx="16" cy="21" r="3" fill="#fff" opacity=".9"/><circle cx="24" cy="21" r="3" fill="#fff" opacity=".9"/><circle cx="32" cy="21" r="3" fill="#fff" opacity=".9"/>')
   };
-  function icon(name) { return ICONS[name] || ICONS.spark; }
+  function icon(name) { return ICONS[name] || ICONS.twinkle; }
   function hydrateIcons(root) {
     $$('[data-ic]', root || document).forEach(function (el) {
       if (el.getAttribute('data-hydrated') === '1') return;
@@ -90,12 +90,12 @@
     analysis: null,
     routerRows: [],
     builderFormat: 'blog',
-    builderPlatform: 'yeogi',
+    builderPlatform: 'otaA',
     ctaLink: '',
     partners: [],
     roadmap: {}
   };
-  var FORMAT_LABELS = { blog: '네이버 블로그', tistory: '티스토리', insta: '인스타·릴스 캡션', shorts: '유튜브 쇼츠 대본' };
+  var FORMAT_LABELS = { blog: '포털 블로그', openblog: '오픈형 블로그', insta: '숏폼 캡션', shorts: '숏폼 영상 대본' };
 
   function platById(id) {
     for (var i = 0; i < D.PLATFORMS.length; i++) if (D.PLATFORMS[i].id === id) return D.PLATFORMS[i];
@@ -103,7 +103,7 @@
   }
 
   /* ============================================================
-     3. 규칙 기반 의도 분석기 (Stay22 Nova 한국형)
+     3. 규칙 기반 의도 분석기 (의도 감지 모듈 한국형)
      ============================================================ */
   function detectRegion(text) {
     var best = null, bestLen = 0;
@@ -206,7 +206,7 @@
       var hits = 0;
       patterns.forEach(function (re) { var m = text.match(re); if (m) hits += m.length; });
       var c3 = Math.min(25, hits * 5);
-      parts.push({ key: 'booking', label: '가격·예약·비교 질의', pts: c3, max: 25, detail: '전환 질의 표현 ' + hits + '개 감지 (' + (c3 === 0 ? '없음' : c3 === 25 ? '충분' : '보통') + ')' });
+      parts.push({ key: 'reserve', label: '가격·예약·비교 질의', pts: c3, max: 25, detail: '전환 질의 표현 ' + hits + '개 감지 (' + (c3 === 0 ? '없음' : c3 === 25 ? '충분' : '보통') + ')' });
 
       /* 4) 정보 요청·질문 신호 (20) */
       var c4 = 0;
@@ -277,7 +277,7 @@
     var warn = $('#motelWarnAna');
     if (a.isMotel) {
       warn.hidden = false;
-      warn.innerHTML = '<b>⚠️ 모텔 조건 감지 — 모텔 제외 자동 경보</b><span>모텔 · 항공 · 항공+숙소 · 공간대여 · 렌터카는 여기어때 마케팅 파트너 커미션 대상에서 제외됩니다. [최고 수익 경로 보기]에서 대체 경로(세시간전 NOL 경유 등)를 확인하세요.</span>';
+      warn.innerHTML = '<b>⚠️ 모텔 조건 감지 — 모텔 제외 자동 경보</b><span>모텔 · 항공 · 항공+숙소 · 공간대여 · 렌터카는 국내 주요 OTA A 마케팅 파트너 커미션 대상에서 제외됩니다. [최고 수익 경로 보기]에서 대체 경로(통합 제휴 중개 플랫폼 경유 등)를 확인하세요.</span>';
     } else { warn.hidden = true; }
 
     var partsHost = $('#anaParts');
@@ -305,7 +305,7 @@
   }
 
   /* ============================================================
-     5. 수익 라우터 (Stay22 Roam 한국형)
+     5. 수익 라우터 (최적 라우팅 엔진 한국형)
      ============================================================ */
   function rankPlatforms(a, partners) {
     var isMotel = a.stayType === '모텔';
@@ -319,7 +319,7 @@
     var price = (a.budget && a.budget.value) ? a.budget.value * 10000 : 200000;
     var rows = [];
 
-    /* --- 여기어때 --- */
+    /* --- 국내 주요 OTA A --- */
     (function () {
       var excluded = isMotel;
       var rate = excluded ? 0 : 6;
@@ -327,18 +327,18 @@
       var score = excluded ? 0 : Math.min(100, round1((rate / 7) * 55 + fit));
       var reasons = [];
       if (excluded) {
-        reasons.push('⛔ 모텔은 여기어때 커미션 제외 상품 — 이 조건에서는 수익 0원');
-        reasons.push('대신 세시간전(NOL 경유) 또는 로컬 직거래 경로를 확인하세요');
+        reasons.push('⛔ 모텔은 국내 주요 OTA A 커미션 제외 상품 — 이 조건에서는 수익 0원');
+        reasons.push('대신 통합 제휴 중개 플랫폼(국내 OTA 경유) 또는 로컬 직거래 경로를 확인하세요');
       } else {
         reasons.push('국내 숙소 6% — 추출된 숙소 유형(' + (a.stayType || '국내 숙소') + ')과 일치');
         reasons.push('월 정산 50만 원 이상 시 5~15% 인센티브(월 최대 300만 원)');
         if (has('조식') || has('주차') || has('오션뷰')) reasons.push('호텔·펜션 재고와 추출 태그(조식·주차·오션뷰)가 잘 맞음');
         if (isHotel) reasons.push('호텔·리조트 재고가 풍부한 국내 대표 숙박 플랫폼');
       }
-      rows.push({ id: 'yeogi', rate: rate, fit: fit, score: score, excluded: excluded, eligible: !excluded, perBooking: Math.round(price * rate / 100), price: price, reasons: reasons, caveat: excluded ? '모텔·항공·항공+숙소·공간대여·렌터카 제외' : null });
+      rows.push({ id: 'otaA', rate: rate, fit: fit, score: score, excluded: excluded, eligible: !excluded, perBooking: Math.round(price * rate / 100), price: price, reasons: reasons, caveat: excluded ? '모텔·항공·항공+숙소·공간대여·렌터카 제외' : null });
     })();
 
-    /* --- 마이리얼트립 --- */
+    /* --- 국내 주요 OTA B --- */
     (function () {
       var rate = 7;
       var fit = isMotel ? 4 : (isHotel ? 12 : 8) + ((has('오션뷰') || has('감성')) ? 2 : 0);
@@ -348,29 +348,29 @@
       else reasons.push('펜션·체험 등 투어·티켓을 함께 묶는 콘텐츠에 유리');
       if (isMotel) reasons.push('모텔 재고는 드물어 보조 경로로만 권장');
       reasons.push('최소 지급 10만 원 초과 · 사업자는 일반과세자만 가입');
-      rows.push({ id: 'myrealtrip', rate: rate, fit: fit, score: score, excluded: false, eligible: true, perBooking: Math.round(price * rate / 100), price: price, reasons: reasons, caveat: isMotel ? '모텔 재고 드묾 (투어·티켓·호텔 중심)' : '최대 7% 기준 · 상품별 차등' });
+      rows.push({ id: 'otaB', rate: rate, fit: fit, score: score, excluded: false, eligible: true, perBooking: Math.round(price * rate / 100), price: price, reasons: reasons, caveat: isMotel ? '모텔 재고 드묾 (투어·티켓·호텔 중심)' : '최대 7% 기준 · 상품별 차등' });
     })();
 
-    /* --- 트립닷컴 --- */
+    /* --- 해외·글로벌 예약 플랫폼 --- */
     (function () {
       var rate = 6;
       var fit = isHotel ? 18 : (isMotel ? 6 : 8);
       var score = Math.min(100, round1((rate / 7) * 55 + fit));
       var reasons = ['공식 FAQ 예시 호텔 6% — 기본 최대 7%(상품·월 실적별 차등)', '웹 쿠키 30일·앱 쿠키 7일로 추적 기간이 길어 비교 후 예약에 유리', '최소 지급 US$200 · 입금까지 보통 영업일 40~60일'];
       if (isHotel) reasons.push('호텔 비중이 높은 조건과 잘 맞음');
-      rows.push({ id: 'trip', rate: rate, fit: fit, score: score, excluded: false, eligible: true, perBooking: Math.round(price * rate / 100), price: price, reasons: reasons, caveat: isMotel ? '모텔 재고는 계정별 확인 필요' : null });
+      rows.push({ id: 'globalbook', rate: rate, fit: fit, score: score, excluded: false, eligible: true, perBooking: Math.round(price * rate / 100), price: price, reasons: reasons, caveat: isMotel ? '모텔 재고는 계정별 확인 필요' : null });
     })();
 
-    /* --- 세시간전 --- */
+    /* --- 통합 제휴 중개 플랫폼 --- */
     (function () {
       var grade = 80;
       var rate = round1(6 * grade / 100);
       var fit = isMotel ? 28 : 16 + (has('가성비') ? 2 : 0);
       var score = Math.min(100, round1((rate / 7) * 55 + fit));
-      var reasons = ['36개 여행사 통합 — NOL(야놀자)·여기어때·아고다·부킹닷컴·클룩 한 계정 발급', '등급 배분 스타터 60% → 루키 70% → 프로 80% → 스타 90% → 엘리트 100% · 최소 출금 5만 원'];
-      if (isMotel) reasons.push('모텔 재고가 있는 NOL(야놀자) 경유 — 여기어때 제외 시 유효한 경로');
+      var reasons = ['36개 여행사 통합 — 국내외 주요 OTA·예약 플랫폼 한 계정 발급', '등급 배분 스타터 60% → 루키 70% → 프로 80% → 스타 90% → 엘리트 100% · 최소 출금 5만 원'];
+      if (isMotel) reasons.push('모텔 재고가 있는 국내 OTA 경유 — 국내 주요 OTA A 제외 시 유효한 경로');
       else reasons.push('실효 4.8% 가정(제휴사 평균 6% × 프로 80%) — 등급이 오르면 최대 6%까지');
-      rows.push({ id: 'threehours', rate: rate, fit: fit, score: score, excluded: false, eligible: true, perBooking: Math.round(price * rate / 100), price: price, reasons: reasons, caveat: '실효 수수료는 가정값 · 제휴사별 상세정보 확인' });
+      rows.push({ id: 'affiliatehub', rate: rate, fit: fit, score: score, excluded: false, eligible: true, perBooking: Math.round(price * rate / 100), price: price, reasons: reasons, caveat: '실효 수수료는 가정값 · 제휴사별 상세정보 확인' });
     })();
 
     /* --- 로컬 직거래 --- */
@@ -415,14 +415,14 @@
     var warn = $('#routerWarn');
     if (a.isMotel) {
       warn.hidden = false;
-      warn.innerHTML = '<b>⚠️ 모텔 제외 자동 경보</b><span>모텔 · 항공 · 항공+숙소 · 공간대여 · 렌터카는 <b>여기어때 마케팅 파트너 커미션 대상에서 제외</b>됩니다. 이 조건에서는 <b>세시간전(NOL·야놀자 경유)</b> 또는 로컬 직거래 경로를 안내합니다.</span>';
+      warn.innerHTML = '<b>⚠️ 모텔 제외 자동 경보</b><span>모텔 · 항공 · 항공+숙소 · 공간대여 · 렌터카는 <b>국내 주요 OTA A 마케팅 파트너 커미션 대상에서 제외</b>됩니다. 이 조건에서는 <b>통합 제휴 중개 플랫폼(국내 OTA 경유)</b> 또는 로컬 직거래 경로를 안내합니다.</span>';
     } else { warn.hidden = true; }
 
     /* 랭킹 카드 */
     var html = rows.map(function (row) {
       var p = platById(row.id);
       var top = row.rank === 1 && !row.excluded;
-      var rateLabel = row.id === 'threehours' ? row.rate + '% (가정)' : row.rate + '%';
+      var rateLabel = row.id === 'affiliatehub' ? row.rate + '% (가정)' : row.rate + '%';
       var perTxt = row.id === 'local' ? '0원 (수수료 없음 · 협의)' : fmtWon(row.perBooking);
       return '<article class="plat-card' + (top ? ' is-top' : '') + (row.excluded ? ' is-excluded' : '') + '" data-plat="' + p.id + '" style="--pa:' + p.accent + '">' +
         '<div class="plat-rank">' + (row.excluded ? '제외' : '#' + row.rank) + '</div>' +
@@ -431,7 +431,7 @@
           '<div class="plat-head"><h3>' + esc(p.name) + '</h3>' +
             (top ? '<span class="badge badge-top">🏆 이 조건 최고 수익 경로</span>' : '') +
             (row.excluded ? '<span class="badge badge-excl">⛔ 커미션 제외</span>' : '') +
-            (p.id === 'threehours' ? '<span class="badge badge-soft">등급 프로 80% 가정</span>' : '') +
+            (p.id === 'affiliatehub' ? '<span class="badge badge-soft">등급 프로 80% 가정</span>' : '') +
             (p.id === 'local' ? '<span class="badge badge-em">수수료 0% 파트너</span>' : '') +
           '</div>' +
           '<div class="plat-metrics">' +
@@ -451,9 +451,11 @@
           '</div>' +
           '<div class="plat-actions">' +
             '<button type="button" class="btn small btn-grad" data-make-content="' + p.id + '">이 경로로 콘텐츠 만들기</button>' +
-            (p.url
-              ? '<a class="btn small btn-ghost" href="' + p.url + '" target="_blank" rel="noopener noreferrer">공식 파트너 페이지 ↗</a>'
-              : '<button type="button" class="btn small btn-ghost" data-goto-local="1">직거래 보드에서 파트너 관리 →</button>') +
+            (p.id === 'local'
+              ? '<button type="button" class="btn small btn-ghost" data-goto-local="1">직거래 보드에서 파트너 관리 →</button>'
+              : (p.url
+                  ? '<a class="btn small btn-ghost" href="' + p.url + '" target="_blank" rel="noopener noreferrer">공식 파트너 페이지 ↗</a>'
+                  : '<span class="btn small btn-ghost is-note">파트너센터에서 직접 확인</span>')) +
           '</div>' +
         '</div>' +
       '</article>';
@@ -468,13 +470,13 @@
         '<td>' + esc(p.cookie) + '</td>' +
         '<td>' + esc(p.minPayout) + '</td>' +
         '<td>' + esc(p.exclusions.join(' · ')) + '<br><small>' + esc(p.incentive) + '<br>' + p.notes.map(esc).join('<br>') + '</small></td>' +
-        '<td>' + (p.url ? '<a class="ext-link" href="' + p.url + '" target="_blank" rel="noopener noreferrer">' + esc(p.urlLabel) + ' ↗</a>' : '—') + '</td>' +
+        '<td>' + (p.url ? '<a class="ext-link" href="' + p.url + '" target="_blank" rel="noopener noreferrer">' + esc(p.urlLabel) + ' ↗</a>' : '<small>' + esc(p.urlLabel) + '</small>') + '</td>' +
       '</tr>';
     }).join('');
   }
 
   /* ============================================================
-     6. 원클릭 콘텐츠 & 제휴 링크 빌더 (Stay22 Spark 한국형)
+     6. 원클릭 콘텐츠 & 제휴 링크 빌더 (자동 링크 삽입 모듈 한국형)
      ============================================================ */
   function scanBanned(text) {
     var hits = [];
@@ -495,7 +497,7 @@
     var tagLine = tags.join(' · ');
     var tag1 = tags[0], tag2 = tags[1] || tags[0];
     var period = (a.period && a.period.label && a.period.label !== '미추출') ? a.period.label : '원하는 날짜';
-    var rateTxt = p.id === 'yeogi' ? '국내 숙소 6%' : p.id === 'myrealtrip' ? '최대 7%' : p.id === 'trip' ? '호텔 6% 예시' : p.id === 'threehours' ? '등급별 60~100% 배분' : '수수료 0% (직접 계약)';
+    var rateTxt = p.id === 'otaA' ? '국내 숙소 6%' : p.id === 'otaB' ? '최대 7%' : p.id === 'globalbook' ? '호텔 6% 예시' : p.id === 'affiliatehub' ? '등급별 60~100% 배분' : '수수료 0% (직접 계약)';
     var cta = ctaRaw && ctaRaw.trim() ? ctaRaw.trim() : '[여기에 내 제휴 링크를 붙여넣으세요]';
     var DISC = D.DISCLOSURE;
     function hashy(s) { return '#' + String(s).replace(/[^\w가-힣]/g, ''); }
@@ -530,7 +532,7 @@
         hashes + '\n\n' +
         shortDisc;
     }
-    if (fmt === 'tistory') {
+    if (fmt === 'openblog') {
       return DISC + '\n\n' +
         '## ' + region + ' ' + type + ' 추천 | ' + comp + ' 여행 ' + tag1 + '·' + tag2 + ' 조건별 정리\n\n' +
         '**핵심 요약** — ' + region + ' · ' + comp + ' · ' + type + ' · ' + budget + ' · ' + tagLine + '\n\n' +
@@ -565,7 +567,7 @@
     }
     /* shorts */
     return DISC + '\n\n' +
-      '🎬 유튜브 쇼츠 30~40초 대본 — ' + region + ' ' + type + ' (' + comp + ')\n\n' +
+      '🎬 숏폼 영상 30~40초 대본 — ' + region + ' ' + type + ' (' + comp + ')\n\n' +
       '[0~3초 후킹] "' + region + ' ' + type + ', 이 조건만 보면 실패 안 해요."\n' +
       '[3~10초 문제] "' + comp + ' 여행인데 ' + tagLine + ' 다 되는 곳, 어디 있어요?"\n' +
       '[10~22초 해결] "지역은 ' + region + ', 예산은 ' + budget + ', 일정은 ' + period + '. 비교표로 정리했어요."\n' +
@@ -638,29 +640,29 @@
   function effectiveRate(platform, type, grade) {
     var baseMap = { domestic: 6, overseas: 5, leisure: 4, tour: 7, motel: 6 };
     var base = baseMap[type] || 6;
-    if (platform === 'yeogi') {
-      if (type === 'motel') return { rate: 0, note: '모텔은 여기어때 커미션 제외 → 0%', warn: '⚠️ 모텔은 여기어때 마케팅 파트너 커미션 대상에서 제외됩니다(모텔·항공·항공+숙소·공간대여·렌터카). 주력 플랫폼을 세시간전(NOL 경유) 또는 로컬 직거래로 바꿔 보세요.' };
-      if (type === 'tour') return { rate: 7, note: '여기어때 해외투어 7% — 오픈 특전(~2027-02-28, 2026-09-08 08:00 이후 결제분)', warn: '' };
-      if (type === 'overseas') return { rate: 5, note: '여기어때 해외 숙소 5% 기준', warn: '' };
-      if (type === 'leisure') return { rate: 4, note: '여기어때 레저·티켓·패키지 4% 기준', warn: '' };
-      return { rate: 6, note: '여기어때 국내 숙소 6% 기준 · 월 정산 50만 원 이상 시 5~15% 인센티브 자동 적용', warn: '' };
+    if (platform === 'otaA') {
+      if (type === 'motel') return { rate: 0, note: '모텔은 국내 주요 OTA A 커미션 제외 → 0%', warn: '⚠️ 모텔은 국내 주요 OTA A 마케팅 파트너 커미션 대상에서 제외됩니다(모텔·항공·항공+숙소·공간대여·렌터카). 주력 플랫폼을 통합 제휴 중개 플랫폼(국내 OTA 경유) 또는 로컬 직거래로 바꿔 보세요.' };
+      if (type === 'tour') return { rate: 7, note: '국내 주요 OTA A 해외투어 7% — 오픈 특전(~2027-02-28, 2026-09-08 08:00 이후 결제분)', warn: '' };
+      if (type === 'overseas') return { rate: 5, note: '국내 주요 OTA A 해외 숙소 5% 기준', warn: '' };
+      if (type === 'leisure') return { rate: 4, note: '국내 주요 OTA A 레저·티켓·패키지 4% 기준', warn: '' };
+      return { rate: 6, note: '국내 주요 OTA A 국내 숙소 6% 기준 · 월 정산 50만 원 이상 시 5~15% 인센티브 자동 적용', warn: '' };
     }
-    if (platform === 'threehours') {
+    if (platform === 'affiliatehub') {
       var r = round1(base * grade / 100);
-      return { rate: r, note: '세시간전 등급 ' + grade + '% 배분 × 제휴사 평균 ' + base + '% 가정 = ' + r + '%', warn: '' };
+      return { rate: r, note: '통합 제휴 중개 플랫폼 등급 ' + grade + '% 배분 × 제휴사 평균 ' + base + '% 가정 = ' + r + '%', warn: '' };
     }
-    if (platform === 'myrealtrip') {
-      if (type === 'motel') return { rate: 5, note: '마이리얼트립 최대 7% 가정(모텔은 5% 보수 가정 · 재고 드묾)', warn: '' };
-      return { rate: 7, note: '마이리얼트립 최대 7% 가정(상품별 차등 · 클릭 후 7일 · 여행 완료 기준)', warn: '' };
+    if (platform === 'otaB') {
+      if (type === 'motel') return { rate: 5, note: '국내 주요 OTA B 최대 7% 가정(모텔은 5% 보수 가정 · 재고 드묾)', warn: '' };
+      return { rate: 7, note: '국내 주요 OTA B 최대 7% 가정(상품별 차등 · 클릭 후 7일 · 여행 완료 기준)', warn: '' };
     }
-    if (platform === 'trip') {
+    if (platform === 'globalbook') {
       var r2 = (type === 'leisure' || type === 'tour') ? 4 : 6;
-      return { rate: r2, note: '트립닷컴 공식 FAQ 예시 호텔 6% 기준(최대 7% · 상품별 차등)', warn: '' };
+      return { rate: r2, note: '해외·글로벌 예약 플랫폼 공식 FAQ 예시 호텔 6% 기준(최대 7% · 상품별 차등)', warn: '' };
     }
     return { rate: 0, note: '로컬 직거래 — 플랫폼 수수료 0% · 입점비/소개료 별도 협의', warn: '' };
   }
 
-  function yeogiIncentiveRate(c) {
+  function otaAIncentiveRate(c) {
     if (c >= 5000000) return 15;
     if (c >= 3000000) return 10;
     if (c >= 1000000) return 7;
@@ -675,7 +677,7 @@
     var bookings = visitors * (ctr / 100) * (conv / 100);
     var gross = bookings * sim.price;
     var commission = gross * effRate / 100;
-    var incRate = (sim.platform === 'yeogi' && sim.type !== 'motel') ? yeogiIncentiveRate(commission) : 0;
+    var incRate = (sim.platform === 'otaA' && sim.type !== 'motel') ? otaAIncentiveRate(commission) : 0;
     var incentive = Math.min(commission * incRate / 100, 3000000);
     var upsell = 0;
     D.UPSELLS.forEach(function (u) {
@@ -707,13 +709,13 @@
 
     /* 인센티브 배지 */
     var incBadge = $('#simIncentiveBadge');
-    if (sim.platform === 'yeogi' && sim.type !== 'motel') {
-      if (base.incRate > 0) incBadge.textContent = '여기어때 인센티브 ' + base.incRate + '% 적용 — ' + fmtWon(Math.round(base.incentive)) + ' (월 최대 300만 원)';
-      else incBadge.textContent = '여기어때 인센티브 0% — 월 커미션 50만 원 미만';
-    } else if (sim.platform === 'yeogi' && sim.type === 'motel') {
-      incBadge.textContent = '여기어때 모텔 제외 — 인센티브 없음';
+    if (sim.platform === 'otaA' && sim.type !== 'motel') {
+      if (base.incRate > 0) incBadge.textContent = '국내 주요 OTA A 인센티브 ' + base.incRate + '% 적용 — ' + fmtWon(Math.round(base.incentive)) + ' (월 최대 300만 원)';
+      else incBadge.textContent = '국내 주요 OTA A 인센티브 0% — 월 커미션 50만 원 미만';
+    } else if (sim.platform === 'otaA' && sim.type === 'motel') {
+      incBadge.textContent = '국내 주요 OTA A 모텔 제외 — 인센티브 없음';
     } else {
-      incBadge.textContent = '여기어때 인센티브는 여기어때 선택 시 자동 계산';
+      incBadge.textContent = '국내 주요 OTA A 인센티브는 국내 주요 OTA A 선택 시 자동 계산';
     }
 
     /* KPI */
@@ -775,7 +777,7 @@
     svg += '</svg>';
     $('#simChart').innerHTML = '<div class="chart-legend">' +
       '<span><i style="background:#6366f1"></i>커미션</span>' +
-      '<span><i style="background:#f59e0b"></i>여기어때 인센티브</span>' +
+      '<span><i style="background:#f59e0b"></i>국내 주요 OTA A 인센티브</span>' +
       '<span><i style="background:#14b8a6"></i>업셀</span>' +
       '<span><i class="dash"></i>운영비 기준선</span>' +
       '</div>' + svg;
@@ -908,8 +910,8 @@
       '<tr><th>메모</th><td colspan="3">' + esc(p.memo || '협의 시 기재') + '</td></tr></table>' +
       '<h2>1. 제안 요약</h2>' +
       '<ul class="prop-list">' +
-        '<li><b>수수료 0%</b> — 여기어때·마이리얼트립 등 제휴 플랫폼의 예약 수수료(6~7%) 대신, 입점비·월 정액·건당 소개료 모델을 직접 협의합니다.</li>' +
-        '<li><b>지역 여행 콘텐츠 노출</b> — 블로그·쇼츠·인스타 콘텐츠와 「스테이레이더」 직거래 보드에 소개하고, 예약 문의를 숙소로 직접 연결합니다.</li>' +
+        '<li><b>수수료 0%</b> — 국내 주요 OTA·글로벌 예약 플랫폼 등 제휴 플랫폼의 예약 수수료(6~7%) 대신, 입점비·월 정액·건당 소개료 모델을 직접 협의합니다.</li>' +
+        '<li><b>지역 여행 콘텐츠 노출</b> — 블로그·쇼츠·숏폼 콘텐츠와 「스테이레이더」 직거래 보드에 소개하고, 예약 문의를 숙소로 직접 연결합니다.</li>' +
         '<li><b>공정위 문구 준수</b> — 제휴·소개 사실을 콘텐츠 상단에 표시하고, 과장 표현 없이 사실만 안내합니다.</li>' +
       '</ul>' +
       '<h2>2. 수익 모델 비교</h2>' +
@@ -987,7 +989,7 @@
     $('#compareOverseas tbody').innerHTML = rows(D.COMPARE_OVERSEAS);
     $('#compareDomestic tbody').innerHTML = rows(D.COMPARE_DOMESTIC);
     $('#sourceTable tbody').innerHTML = D.SOURCES.map(function (s) {
-      return '<tr><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.key) + '</td><td>' + esc(s.when) + '</td><td>' + (s.url ? '<a class="ext-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer">공식 페이지 ↗</a>' : '—') + '</td></tr>';
+      return '<tr><td><b>' + esc(s.name) + '</b></td><td>' + esc(s.key) + '</td><td>' + esc(s.when) + '</td><td>' + (s.url ? '<a class="ext-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer">공식 페이지 ↗</a>' : '<small>파트너센터에서 직접 확인</small>') + '</td></tr>';
     }).join('');
   }
 
