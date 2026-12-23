@@ -33,7 +33,7 @@ body{
   letter-spacing:-.01em;
   word-break:keep-all;
   overflow-wrap:break-word;
-  padding-bottom:104px;
+  padding-bottom:calc(120px + env(safe-area-inset-bottom,0px));
   -webkit-font-smoothing:antialiased;
 }
 button,input,select,textarea{font:inherit;color:inherit}
@@ -197,7 +197,20 @@ img{max-width:100%;height:auto}
 .stat-card{
   background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 14px 12px;
   box-shadow:var(--shadow);position:relative;overflow:hidden;
+  cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
 }
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#9fe9d3}
+.stat-card:active{transform:translateY(-1px) scale(.985);box-shadow:var(--shadow)}
+.stat-card .s-go{
+  position:absolute;top:11px;right:11px;width:26px;height:26px;border-radius:50%;z-index:2;
+  display:grid;place-items:center;background:rgba(255,255,255,.82);border:1px solid var(--line);
+  color:#0b8a6a;box-shadow:0 2px 6px rgba(15,102,86,.10);
+  transition:transform .16s ease,background .16s ease,color .16s ease,border-color .16s ease;
+}
+.stat-card .s-go svg{width:14px;height:14px}
+.stat-card:hover .s-go,.stat-card:focus-visible .s-go{background:var(--em);border-color:transparent;color:#fff;transform:translateX(2px)}
+.stat-card:active .s-go{transform:translateX(1px) scale(.96)}
 .stat-card::after{content:"";position:absolute;right:-24px;top:-24px;width:84px;height:84px;border-radius:50%;background:var(--tint,#dcfce7);opacity:.6}
 .stat-card .s-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--tint,#dcfce7);position:relative;z-index:1}
 .stat-card .s-ico svg{width:30px;height:30px}
@@ -631,6 +644,8 @@ img{max-width:100%;height:auto}
   .home-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .stat-card{padding:11px}
   .stat-card strong{font-size:1.28rem}
+  .stat-card .s-go{top:8px;right:8px;width:22px;height:22px}
+  .stat-card .s-go svg{width:12px;height:12px}
   .cat-grid{grid-template-columns:1fr 1fr;gap:9px}
   .cat-card{padding:11px}
   .cat-card .c-ico{width:40px;height:40px}

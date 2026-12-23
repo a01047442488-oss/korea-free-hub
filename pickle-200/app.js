@@ -125,7 +125,10 @@
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     if (!opts || !opts.noHash) { try { history.replaceState(null, '', '#' + name); } catch (e) { } }
-    if (!opts || !opts.noScroll) window.scrollTo(0, 0);
+    if (!opts || !opts.noScroll) {
+      /* 탭 이동 시 항상 맨 위로 — 부드러운 스크롤 애니메이션에 막히지 않게 즉시 이동 */
+      try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+    }
   }
 
   /* ---------- 공통 카드 ---------- */
@@ -174,17 +177,20 @@
     if (sc) sc.textContent = cases.length;
     if (si) si.textContent = IDEAS.length;
 
+    var roadmapSteps = ROADMAP.reduce(function (a, r) { return a + r.items.length; }, 0);
     var statData = [
-      { icon: 'ic-cat-work', tint: '#d1fae5', num: cases.length, unit: '건', label: '실제 공개 사례', sub: '국내 ' + kr.length + ' · 해외 ' + gl.length },
-      { icon: 'ic-cat-create', tint: '#fef9c3', num: IDEAS.length, unit: '건', label: '응용 아이디어', sub: '검증 전 시나리오' },
-      { icon: 'ic-tab-money', tint: '#fce7f3', num: MONEY.models.length, unit: '가지', label: '수익 모델', sub: '실제 사례 ' + MONEY.cases.length + '건' },
-      { icon: 'ic-tab-prompts', tint: '#e0e7ff', num: PROMPTS.length, unit: '개', label: '복사용 요청 문장', sub: '원클릭 복사' },
-      { icon: 'ic-tab-roadmap', tint: '#e0f2fe', num: ROADMAP.reduce(function (a, r) { return a + r.items.length; }, 0), unit: '단계', label: '로드맵 체크', sub: '입문 → 마스터 200%' }
+      { icon: 'ic-cat-work', tint: '#d1fae5', num: cases.length, unit: '건', label: '실제 공개 사례', sub: '국내 ' + kr.length + ' · 해외 ' + gl.length, kpi: 'case', aria: '실제 공개 사례 ' + cases.length + '건 보기 — 활용법 탭에서 실제 공개 사례만 보기' },
+      { icon: 'ic-cat-create', tint: '#fef9c3', num: IDEAS.length, unit: '건', label: '응용 아이디어', sub: '검증 전 시나리오', kpi: 'idea', aria: '응용 아이디어 ' + IDEAS.length + '건 보기 — 활용법 탭에서 응용 아이디어만 보기' },
+      { icon: 'ic-tab-money', tint: '#fce7f3', num: MONEY.models.length, unit: '가지', label: '수익 모델', sub: '실제 사례 ' + MONEY.cases.length + '건', kpi: 'money', aria: '수익 모델 ' + MONEY.models.length + '가지 비교 — 수익화 탭 보기' },
+      { icon: 'ic-tab-prompts', tint: '#e0e7ff', num: PROMPTS.length, unit: '개', label: '복사용 요청 문장', sub: '원클릭 복사', kpi: 'prompts', aria: '복사용 요청 문장 ' + PROMPTS.length + '개 — 프롬프트 탭 보기' },
+      { icon: 'ic-tab-roadmap', tint: '#e0f2fe', num: roadmapSteps, unit: '단계', label: '로드맵 체크', sub: '입문 → 마스터 200%', kpi: 'roadmap', aria: '로드맵 체크 ' + roadmapSteps + '단계 — 로드맵 탭 보기' }
     ];
     var hs = $('#homeStats');
     if (hs) {
       hs.innerHTML = statData.map(function (s) {
-        return '<div class="stat-card" style="--tint:' + s.tint + '"><span class="s-ico">' + ico(s.icon) + '</span><strong>' + s.num + '<small>' + s.unit + '</small></strong><span class="s-label">' + s.label + '</span><span class="s-label" style="font-size:.68rem;opacity:.85">' + s.sub + '</span></div>';
+        return '<div class="stat-card" role="button" tabindex="0" data-kpi-go="' + s.kpi + '" aria-label="' + esc(s.aria) + '" style="--tint:' + s.tint + '">' +
+          '<span class="s-go" aria-hidden="true">' + ico('ic-arrow') + '</span>' +
+          '<span class="s-ico">' + ico(s.icon) + '</span><strong>' + s.num + '<small>' + s.unit + '</small></strong><span class="s-label">' + s.label + '</span><span class="s-label" style="font-size:.68rem;opacity:.85">' + s.sub + '</span></div>';
       }).join('');
       /* stat icons: tab icons are 48-viewBox — wrap fixed */
       $$('#homeStats .stat-card .s-ico svg').forEach(function (svg) { svg.setAttribute('viewBox', '0 0 48 48'); });
@@ -311,35 +317,39 @@
     var lv = $('#levelSel'); if (lv) lv.addEventListener('change', function () { fstate.level = lv.value; fstate.page = 1; renderCases(); });
     var so = $('#sortSel'); if (so) so.addEventListener('change', function () { fstate.sort = so.value; fstate.page = 1; renderCases(); });
     var sc = $('#caseSearch'); if (sc) sc.addEventListener('input', debounce(function () { fstate.q = sc.value; fstate.page = 1; renderCases(); }, 180));
-    var clr = $('#clearFilters'); if (clr) clr.addEventListener('click', function () {
-      fstate = { type: 'all', region: 'all', cat: 'all', level: 'all', sort: 'cat', q: '', page: 1 };
-      if (sc) sc.value = ''; if (lv) lv.value = 'all'; if (so) so.value = 'cat';
-      if (segT) $$('.seg-btn', segT).forEach(function (x) { var on = x.getAttribute('data-type') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      if (segR) $$('.seg-btn', segR).forEach(function (x) { var on = x.getAttribute('data-region') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      if (chips) $$('.chip', chips).forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-cat') === 'all'); });
-      renderCases();
-    });
+    var clr = $('#clearFilters'); if (clr) clr.addEventListener('click', function () { resetCaseFilters(); renderCases(); });
     var lm = $('#loadMore'); if (lm) lm.addEventListener('click', function () { fstate.page += 1; renderCases(); });
   }
+  /* 검색어·지역·분야·난이도·정렬을 모두 기본값으로 되돌림 (홈 KPI 카드에서 진입할 때 이전 필터 잔상 제거) */
+  function resetCaseFilters() {
+    fstate = { type: 'all', region: 'all', cat: 'all', level: 'all', sort: 'cat', q: '', page: 1 };
+    var sc = $('#caseSearch'); if (sc) sc.value = '';
+    var lv = $('#levelSel'); if (lv) lv.value = 'all';
+    var so = $('#sortSel'); if (so) so.value = 'cat';
+    var segT = $('#typeSeg'); if (segT) $$('.seg-btn', segT).forEach(function (x) { var on = x.getAttribute('data-type') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    var segR = $('#regionSeg'); if (segR) $$('.seg-btn', segR).forEach(function (x) { var on = x.getAttribute('data-region') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    var chips = $('#caseCatChips'); if (chips) $$('.chip', chips).forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-cat') === 'all'); });
+  }
   function goCasesWith(opts) {
+    resetCaseFilters();
     if (opts && opts.cat) {
-      fstate.cat = opts.cat; fstate.page = 1;
+      fstate.cat = opts.cat;
       var chips = $('#caseCatChips');
       if (chips) $$('.chip', chips).forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-cat') === opts.cat); });
-    } else if (opts && opts.cat === 'all') {
-      fstate.cat = 'all';
-      var chips2 = $('#caseCatChips');
-      if (chips2) $$('.chip', chips2).forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-cat') === 'all'); });
     }
     if (opts && opts.type) {
-      fstate.type = opts.type; fstate.region = 'all'; fstate.page = 1;
+      fstate.type = opts.type;
       var segT = $('#typeSeg');
       if (segT) $$('.seg-btn', segT).forEach(function (x) { var on = x.getAttribute('data-type') === opts.type; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      var segR = $('#regionSeg');
-      if (segR) $$('.seg-btn', segR).forEach(function (x) { var on = x.getAttribute('data-region') === 'all'; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
     }
     renderCases();
     showTab('cases');
+  }
+  /* 홈 KPI 카드 → 해당 탭·필터로 이동 */
+  function goFromKpi(kind) {
+    if (kind === 'case' || kind === 'idea') { goCasesWith({ type: kind }); return; }
+    if (kind === 'prompts') { resetPromptFilters(); renderPrompts(); showTab('prompts'); return; }
+    if (kind === 'money' || kind === 'roadmap') { showTab(kind); return; }
   }
 
   /* ---------- 상세 모달 ---------- */
@@ -433,6 +443,11 @@
 
   /* ---------- 프롬프트 ---------- */
   var pstate = { cat: 'all', q: '' };
+  function resetPromptFilters() {
+    pstate = { cat: 'all', q: '' };
+    var ps = $('#promptSearch'); if (ps) ps.value = '';
+    var box = $('#promptCatChips'); if (box) $$('.chip', box).forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-pcat') === 'all'); });
+  }
   function renderPromptChips() {
     var box = $('#promptCatChips'); if (!box) return;
     var html = '';
@@ -610,7 +625,7 @@
     }
     var ln = $('#legalNotice');
     if (ln) {
-      ln.innerHTML = '<b>법적·사실 고지</b><br>· 이 가이드는 2026년 11~12월에 공개된 기사·블로그·유튜브·SNS·앱스토어 후기를 정리한 <b>비공식 사용자 가이드</b>이며 Pickle Inc.와 관계가 없습니다.<br>· 모든 사례는 공개 출처를 표시했지만, 결과·숫자·금액은 작성자의 경험이므로 누구에게나 같게 나오지 않습니다.<br>· 「응용 아이디어」 배지가 붙은 항목은 공개 사례에서 재구성한 검증 전 시나리오입니다.<br>· 수익을 보장하지 않으며, 플랫폼 약관·규정은 시점에 따라 달라집니다. 결제·예약·신청 등 최종 결정은 본인이 확인하세요.<br>· 피클의 기능·요금·사용량 한도·연동 서비스는 앱 업데이트와 지역에 따라 달라질 수 있으므로 앱 안의 최신 안내를 확인하세요.<br>· 이 페이지는 외부로 개인정보를 전송하지 않으며, 저장한 메모·체크리스트는 이 브라우저에만 저장됩니다.<br>· 자료 수집 기준일: 2026-12-23 / 버전 v1.0';
+      ln.innerHTML = '<b>법적·사실 고지</b><br>· 이 가이드는 2026년 11~12월에 공개된 기사·블로그·유튜브·SNS·앱스토어 후기를 정리한 <b>비공식 사용자 가이드</b>이며 Pickle Inc.와 관계가 없습니다.<br>· 모든 사례는 공개 출처를 표시했지만, 결과·숫자·금액은 작성자의 경험이므로 누구에게나 같게 나오지 않습니다.<br>· 「응용 아이디어」 배지가 붙은 항목은 공개 사례에서 재구성한 검증 전 시나리오입니다.<br>· 수익을 보장하지 않으며, 플랫폼 약관·규정은 시점에 따라 달라집니다. 결제·예약·신청 등 최종 결정은 본인이 확인하세요.<br>· 피클의 기능·요금·사용량 한도·연동 서비스는 앱 업데이트와 지역에 따라 달라질 수 있으므로 앱 안의 최신 안내를 확인하세요.<br>· 이 페이지는 외부로 개인정보를 전송하지 않으며, 저장한 메모·체크리스트는 이 브라우저에만 저장됩니다.<br>· 자료 수집 기준일: 2026-12-23 / 버전 v1.0.1';
     }
     var ts = $('#toggleSources');
     if (ts) ts.addEventListener('click', function () {
@@ -755,11 +770,14 @@
       var brand = t.closest('#brandHome');
       if (brand) { showTab('home'); return; }
 
+      var kpi = t.closest('[data-kpi-go]');
+      if (kpi) { goFromKpi(kpi.getAttribute('data-kpi-go')); return; }
+
       var goto = t.closest('[data-goto]');
       if (goto) {
         var dest = goto.getAttribute('data-goto');
         if (dest === 'cases' && goto.getAttribute('data-filter-case') === '1') { goCasesWith({ type: 'case' }); }
-        else if (dest === 'cases') { showTab('cases'); }
+        else if (dest === 'cases') { goCasesWith({}); }
         else showTab(dest);
         return;
       }
@@ -821,6 +839,14 @@
         if ($('#detailModal') && !$('#detailModal').hidden) closeModal('#detailModal');
         if ($('#installModal') && !$('#installModal').hidden) closeModal('#installModal');
         return;
+      }
+      if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') && e.target && e.target.closest) {
+        var kpiKey = e.target.closest('[data-kpi-go]');
+        if (kpiKey) {
+          e.preventDefault();
+          goFromKpi(kpiKey.getAttribute('data-kpi-go'));
+          return;
+        }
       }
       if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && (e.target.classList.contains('case-card') || e.target.classList.contains('quick-card'))) {
         e.preventDefault();

@@ -1,7 +1,7 @@
-/* 피클 활용 200% 가이드 v1.0 — 오프라인 셸 서비스워커
+/* 피클 활용 200% 가이드 v1.0.1 — 오프라인 셸 서비스워커
  * network-first · skipWaiting + clients.claim · 이전 캐시 전부 삭제 · offline.html 폴백 */
 'use strict';
-var CACHE_NAME = 'pickle-200-shell-v1.0.0';
+var CACHE_NAME = 'pickle-200-shell-v1.0.1';
 var SHELL_FILES = [
   './',
   './index.html',
