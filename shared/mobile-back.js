@@ -15,7 +15,7 @@
   if (window.__MarkriMobileBackInit) return;
   window.__MarkriMobileBackInit = true;
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.0-kfh.1'; /* korea-free-hub local compat patch: bottom-bar detection margin (see bottomBarTop) */
   var BTN_ID = 'mb-back';
 
   /* 선택 옵션: <script src="/shared/mobile-back.js" defer data-home="/">
@@ -331,7 +331,10 @@
         if (r.height <= 0 || r.height > vh * 0.35) continue;
         if (r.width < vw * 0.5) continue;
         if (r.left >= vw - 1 || r.right <= 1) continue;
-        if (r.bottom >= vh - 4 && r.top < vh) { if (bestTop === null || r.top < bestTop) bestTop = r.top; }
+        /* [korea-free-hub local patch] 원본 1.0.0은 r.bottom >= vh - 4(화면 맨 아래에 붙은 바만 인식).
+           이 저장소 앱들은 하단 탭바를 bottom: calc(10px + safe-area)처럼 살짝 띄워 두는 경우가 있어
+           (예: pickle-200 .tabbar) 버튼이 탭바 위로 올라가지 못하고 첫 탭을 가렸습니다. 여유를 40px로 넓힙니다. */
+        if (r.bottom >= vh - 40 && r.top < vh) { if (bestTop === null || r.top < bestTop) bestTop = r.top; }
       }
       if (bestTop !== null) return Math.round(vh - bestTop + 10);
     } catch (e) {}
