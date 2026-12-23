@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경주 보문채펜션 · 3D 디지털 명함 (BOMUNCHAE PENSION)</title>
+<meta name="description" content="사계절이 머무는 경주 가족·단체 힐링 펜션, 경주 보문채펜션의 3D 디지털 명함입니다. 앞·뒷면 3D 플립 명함, 전화·문자·실시간 예약·공식 홈페이지, 연락처(.vcf) 저장, 주소 복사, 명함 공유, QR 코드, 여름 대형 수영장 8m×30m·사계절 실내 숯불 바베큐·무료 불멍·객실 11실·단체 최대 30명, 포항 마초마린 카페 5만 원 이상 현금 영수증 제시 시 보문채펜션 현금 결제 30% 할인권(~2027.06.30)까지 한 화면에 담았습니다.">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="보문채펜션">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="../shared/pwa-install.js" defer data-app="경주 보문채펜션 3D 디지털 명함" data-sw="sw.js"></script>
+<style>
+/* ============================================================
+   경주 보문채펜션 · 3D 디지털 명함 v3 (Bright Resort)
+   아이보리 × 샴페인 골드 × 에메랄드 × 스카이블루
+   자체 제작 · 외부 요청 0건
+   ============================================================ */
+:root{
+  --bg:#FAF8F3; --bg2:#F4EFE6; --white:#FFFFFF;
+  --panel:#FFFFFF; --panel2:#FBF8F2;
+  --ink:#1E293B; --ink2:#334155; --muted:#64748B;
+  --gold:#B88A44; --gold2:#C89D5C; --gold3:#8E6A2F; --gold-soft:#F3E7D2;
+  --sky:#0EA5E9; --sky2:#0284C7; --teal:#14B8A6; --teal2:#0F766E;
+  --amber:#F59E0B; --amber2:#B45309;
+  --line:rgba(184,138,68,.34); --line2:rgba(30,41,59,.10);
+  --shadow:0 20px 48px rgba(30,41,59,.10); --shadow-sm:0 8px 22px rgba(30,41,59,.07);
+  --radius:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);line-height:1.6;letter-spacing:-.01em;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  overflow-x:hidden;word-break:keep-all;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 86% -6%, rgba(14,165,233,.14), transparent 70%),
+    radial-gradient(820px 520px at 0% 34%, rgba(20,184,166,.10), transparent 70%),
+    radial-gradient(760px 620px at 100% 92%, rgba(184,138,68,.14), transparent 70%),
+    linear-gradient(180deg,#FAF8F3 0%,#F6F1E8 46%,#FAF8F3 100%);
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+ul,ol{margin:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(250,248,243,.9);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(184,138,68,.22)}
+.topbar-inner{max-width:1180px;margin:0 auto;height:66px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-mark{width:40px;height:40px;border-radius:12px;flex:none;overflow:hidden;border:1px solid rgba(184,138,68,.55);box-shadow:0 6px 16px rgba(184,138,68,.22)}
+.brand-mark img{width:100%;height:100%;object-fit:cover}
+.brand-text{display:flex;flex-direction:column;line-height:1.16;min-width:0}
+.brand-text strong{font-size:16px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.brand-text small{font-size:9.5px;letter-spacing:.18em;color:var(--gold3);font-weight:800;white-space:nowrap}
+.nav{display:flex;gap:2px}
+.nav a{text-decoration:none;color:#475569;font-size:14px;font-weight:700;padding:8px 12px;border-radius:999px;transition:background .15s,color .15s;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:rgba(30,41,59,.06)}
+.top-actions{display:flex;gap:8px;align-items:center;flex:none}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border:1px solid rgba(184,138,68,.55);border-radius:999px;background:linear-gradient(135deg,#F5E4BF 0%,#DDB978 46%,#C89D5C 100%);color:#3B2A10;font-weight:900;font-size:14.5px;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(184,138,68,.28),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .15s,box-shadow .15s}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(184,138,68,.36),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn-gold:active{transform:translateY(0)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:999px;border:1px solid rgba(30,41,59,.14);background:#FFFFFF;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(30,41,59,.05);transition:background .15s,border-color .15s,transform .15s}
+.btn-ghost:hover{background:#FFFDF8;border-color:var(--gold2);transform:translateY(-1px)}
+.btn-ghost svg,.btn-gold svg{width:17px;height:17px}
+.btn-sm{padding:8px 13px;font-size:13px}
+.top-install{padding:9px 15px;font-size:13.5px}
+@media (max-width:980px){.nav{display:none}}
+@media (max-width:560px){
+  .brand-text small{display:none}
+  .top-share{display:none}
+  .topbar-inner{height:60px;padding:0 14px}
+  .brand-text strong{font-size:15px}
+  .top-install{padding:8px 12px;font-size:13px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 28px;position:relative}
+.hero-copy{text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:11.5px;font-weight:900;letter-spacing:.2em;color:var(--gold3);text-transform:uppercase;line-height:1.4}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(184,138,68,.18);flex:none}
+.hero h1{margin:14px 0 0;font-size:clamp(30px,4.4vw,52px);font-weight:900;line-height:1.17;letter-spacing:-.035em;color:var(--ink)}
+.hero h1 .accent{background:linear-gradient(135deg,#C89D5C 0%,#B88A44 45%,#8E6A2F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{margin:14px auto 0;max-width:660px;color:#475569;font-size:clamp(14.5px,1.5vw,17.5px);line-height:1.65}
+.hero-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 0;padding:0}
+.hero-chips li{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:#FFFFFF;border:1px solid rgba(184,138,68,.32);font-size:13px;font-weight:700;color:#334155;box-shadow:0 4px 12px rgba(30,41,59,.06)}
+.hero-chips svg{width:16px;height:16px;color:var(--gold);flex:none}
+.hero-chips li:nth-child(1) svg{color:var(--sky2)}
+.hero-chips li:nth-child(2) svg{color:#C2410C}
+.hero-chips li:nth-child(3) svg{color:var(--teal2)}
+
+/* ---------- hero partner benefit banner ---------- */
+.hero-benefit{
+  display:flex;align-items:center;gap:14px;max-width:880px;margin:22px auto 0;padding:14px 18px;
+  border-radius:20px;text-decoration:none;text-align:left;
+  background:linear-gradient(100deg,#FFF2CF 0%,#FCE0A2 34%,#FAD98C 52%,#B9F1E4 100%);
+  border:1.5px solid #C89D5C;
+  box-shadow:0 14px 32px rgba(184,138,68,.24),inset 0 1px 0 rgba(255,255,255,.75);
+  transition:transform .16s,box-shadow .16s;
+}
+.hero-benefit:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(184,138,68,.3),inset 0 1px 0 rgba(255,255,255,.75)}
+.hb-ic{width:48px;height:48px;border-radius:15px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#2DD4BF 0%,#14B8A6 45%,#0EA5E9 100%);color:#fff;box-shadow:0 8px 18px rgba(20,184,166,.35)}
+.hb-ic svg{width:25px;height:25px}
+.hb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hb-k{font-size:10.5px;font-weight:900;letter-spacing:.16em;color:var(--teal2);text-transform:uppercase}
+.hb-t{font-size:15.5px;font-weight:900;line-height:1.45;letter-spacing:-.02em;color:#3F2E12}
+.hb-t .n{color:#8E5A12}
+.hb-t .pct{color:var(--teal2);font-weight:900;font-size:1.12em}
+.hb-t .nb{white-space:nowrap}
+.hb-sub{font-size:12px;font-weight:700;color:#6B5A3A}
+.hb-go{flex:none;display:inline-flex;align-items:center;gap:4px;padding:9px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.hb-go svg{width:14px;height:14px}
+@media (max-width:760px){
+  .hero-benefit{margin-top:16px;padding:13px 14px;gap:11px;border-radius:18px}
+  .hb-ic{width:40px;height:40px;border-radius:12px}
+  .hb-ic svg{width:21px;height:21px}
+  .hb-t{font-size:13.5px}
+  .hb-sub{font-size:11.5px}
+  .hb-go{display:none}
+}
+@media (max-width:560px){
+  .hero{padding:30px 0 18px}
+  .hero .eyebrow{font-size:10px;letter-spacing:.14em}
+  .hero .eyebrow-x{display:none}
+  .hero-chips li{font-size:12px;padding:6px 11px}
+}
+
+/* ---------- card toolbar ---------- */
+.card-area{margin-top:22px}
+.card-toolbar{width:100%;max-width:880px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid rgba(30,41,59,.1);box-shadow:0 4px 12px rgba(30,41,59,.05)}
+.seg-btn{padding:7px 18px;border-radius:999px;border:none;background:transparent;color:#64748B;font-weight:800;font-size:13.5px;cursor:pointer;transition:.18s}
+.seg-btn.on{background:linear-gradient(135deg,#F2E0B8,#DDB978 46%,#C89D5C);color:#3B2A10;box-shadow:0 4px 12px rgba(184,138,68,.25)}
+.card-hint{display:flex;align-items:center;gap:6px;margin:0;color:var(--muted);font-size:12.5px;font-weight:700}
+.card-hint svg{width:15px;height:15px;color:var(--gold)}
+@media (max-width:760px){.card-hint{order:3;width:100%;justify-content:center}.desk-only{display:none}}
+
+/* ---------- 3D flip card ---------- */
+.card-box{width:100%;max-width:880px;margin:0 auto;container-type:inline-size;container-name:bcard}
+.card-scene{perspective:1600px;width:100%;aspect-ratio:9/5;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.card-3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.72,.2,1);transform:rotateX(var(--tx,0deg)) rotateY(calc(var(--flip,0deg) + var(--ty,0deg)))}
+.card-scene.flipped .card-3d{--flip:180deg}
+.card-scene.tilting .card-3d{transition:transform .12s ease-out}
+.face{position:absolute;inset:0;border-radius:2.6cqw;overflow:hidden;background:#FFFFFF;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 28px 56px rgba(30,41,59,.18),0 0 0 1px rgba(184,138,68,.4)}
+.face-back{transform:rotateY(180deg)}
+.gold-frame{position:absolute;inset:1.7cqw;border:1px solid rgba(184,138,68,.55);border-radius:1.2cqw;pointer-events:none;z-index:2}
+
+/* ---- front face (bright) ---- */
+.f-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;transform:scale(1.03)}
+.f-vig{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(252,250,245,.97) 0%,rgba(252,250,245,.9) 26%,rgba(252,250,245,.44) 47%,rgba(252,250,245,0) 66%),
+  linear-gradient(180deg,rgba(252,250,245,.62) 0%,rgba(252,250,245,0) 22%,rgba(252,250,245,0) 58%,rgba(252,250,245,.86) 100%)}
+.f-content{position:relative;z-index:3;width:100%;height:100%;padding:4.2cqw 5cqw;display:flex;flex-direction:column;justify-content:space-between}
+.f-top{display:flex;justify-content:space-between;align-items:center;gap:1.5cqw}
+.f-eyebrow{display:inline-flex;align-items:center;gap:.8cqw;font-size:1.22cqw;font-weight:900;letter-spacing:.28em;color:var(--gold3);text-transform:uppercase;white-space:nowrap}
+.f-eyebrow::before{content:"";width:.55cqw;height:.55cqw;border-radius:50%;background:var(--gold);box-shadow:0 0 0 .25cqw rgba(184,138,68,.2);flex:none}
+.f-pills{display:flex;gap:.8cqw}
+.f-pill{padding:.55cqw 1.2cqw;border-radius:999px;font-size:1.18cqw;font-weight:800;letter-spacing:.01em;white-space:nowrap;color:#fff;text-shadow:0 1px 2px rgba(15,23,42,.28)}
+.f-pill.s{background:linear-gradient(135deg,#38BDF8,#0EA5E9);border:1px solid rgba(255,255,255,.65);box-shadow:0 3px 10px rgba(14,165,233,.3)}
+.f-pill.w{background:linear-gradient(135deg,#FBBF24,#F59E0B);border:1px solid rgba(255,255,255,.65);box-shadow:0 3px 10px rgba(245,158,11,.3)}
+.f-title{max-width:64%}
+.f-sub{margin:0 0 1cqw;font-size:1.76cqw;font-weight:700;color:#6B5327;letter-spacing:.01em}
+.f-brand{margin:0;font-size:6.1cqw;font-weight:900;line-height:1.05;letter-spacing:-.045em;color:var(--ink);white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.f-brand .accent{background:linear-gradient(135deg,#C89D5C 0%,#B88A44 48%,#8E6A2F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-en{margin:.8cqw 0 0;font-size:1.5cqw;font-weight:800;letter-spacing:.55cqw;color:#64748B;white-space:nowrap}
+.f-benefit{display:flex;align-items:center;gap:.85cqw;padding:.78cqw 1.3cqw;border-radius:1cqw;background:linear-gradient(90deg,#FFF1CE 0%,#FCE0A2 42%,#B9F1E4 100%);border:1px solid #C89D5C;color:#4A3410;font-size:1.4cqw;font-weight:800;line-height:1.32;box-shadow:0 4px 12px rgba(184,138,68,.22);align-self:flex-start;max-width:100%}
+.f-benefit svg{width:1.9cqw;height:1.9cqw;color:var(--teal2);flex:none}
+.f-benefit .pct{color:var(--teal2);font-weight:900;font-size:1.14em}
+.f-benefit .n{color:#8E5A12;font-weight:900}
+.f-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}
+.f-tag{margin:0;font-size:2.05cqw;font-weight:700;line-height:1.45;color:#334155;max-width:64%}
+.f-tag b{color:#8E5A12;font-weight:900}
+.f-tel{text-align:right;flex:none}
+.f-tel span{display:block;font-size:1.06cqw;letter-spacing:.22em;color:var(--gold3);font-weight:900}
+.f-tel strong{display:block;font-size:2.95cqw;font-weight:900;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+
+/* ---- back face (bright) ---- */
+.face-back{background:linear-gradient(135deg,#FFFFFF 0%,#FDFBF7 55%,#F4EDE1 100%)}
+.b-hero{position:absolute;right:0;top:0;width:48%;height:100%;object-fit:cover;object-position:60% center;opacity:.2}
+.b-fade{position:absolute;inset:0;background:linear-gradient(90deg,#FFFFFF 0%,#FDFBF7 46%,rgba(253,251,247,.72) 72%,rgba(253,251,247,.46) 100%)}
+.b-content{position:relative;z-index:3;width:100%;height:100%;padding:4.1cqw 4.8cqw;display:flex;justify-content:space-between;gap:2.8cqw}
+.b-left{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.b-head{border-bottom:1px solid rgba(184,138,68,.42);padding-bottom:1.4cqw}
+.b-eyebrow{margin:0 0 .5cqw;font-size:1.05cqw;font-weight:900;letter-spacing:.25em;color:#9A7034}
+.b-name{margin:0;font-size:3.35cqw;font-weight:900;letter-spacing:-.025em;color:var(--ink);line-height:1.15}
+.b-sub{margin:.4cqw 0 0;font-size:1.4cqw;color:#64748B;font-weight:600;line-height:1.35}
+.b-info{list-style:none;margin:1.7cqw 0 1.4cqw;padding:0;display:flex;flex-direction:column;gap:1.15cqw}
+.b-info li{display:flex;align-items:center;gap:1.05cqw;font-size:1.64cqw;font-weight:600;color:var(--ink);line-height:1.32}
+.b-ico{width:3.15cqw;height:3.15cqw;border-radius:.85cqw;background:rgba(184,138,68,.14);border:1px solid rgba(184,138,68,.42);display:grid;place-items:center;flex:none}
+.b-ico svg{width:1.9cqw;height:1.9cqw;color:#9A7034}
+.b-info strong{font-size:2.08cqw;font-weight:900;color:var(--ink);letter-spacing:.01em}
+.b-info em{font-style:normal;font-size:1.22cqw;color:var(--amber2);font-weight:800;margin-left:.55cqw}
+.b-info small{font-size:1.24cqw;color:#64748B}
+.b-feats{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw}
+.b-feat{display:flex;align-items:center;gap:.7cqw;background:#FFFFFF;border:1px solid rgba(184,138,68,.3);border-radius:.85cqw;padding:.9cqw 1.05cqw;min-width:0;box-shadow:0 2px 8px rgba(30,41,59,.05)}
+.b-feat svg{width:1.6cqw;height:1.6cqw;color:#9A7034;flex:none}
+.b-feat b{display:block;font-size:1.3cqw;font-weight:800;color:var(--ink);line-height:1.25}
+.b-feat small{display:block;font-size:1.1cqw;font-weight:600;color:#64748B;margin-top:.15cqw;line-height:1.25}
+.b-right{width:25.6cqw;flex:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+.b-qr-card{width:100%;background:#FFFFFF;color:var(--ink);border-radius:1.5cqw;padding:1.45cqw 1.45cqw 1.1cqw;box-shadow:0 10px 26px rgba(30,41,59,.14);border:2px solid #D9B676;display:flex;justify-content:center;gap:1.15cqw}
+.b-qr{flex:1;min-width:0}
+.b-qr canvas{width:100%;height:auto;aspect-ratio:1/1;display:block;border-radius:.4cqw;background:#fff}
+.b-qr span{display:block;font-size:1.12cqw;font-weight:800;color:var(--ink);margin-top:.4cqw;line-height:1.2}
+.b-qr small{display:block;font-size:.95cqw;color:#64748B;font-weight:700;line-height:1.2}
+.b-benefit{width:100%;background:linear-gradient(135deg,#FFF4D9 0%,#FDE4A6 45%,#BFF2E4 100%);border:1.5px solid #C89D5C;border-radius:1cqw;padding:1.1cqw 1.2cqw;font-size:1.2cqw;line-height:1.42;color:#4A3410;font-weight:800;box-shadow:0 6px 16px rgba(184,138,68,.22)}
+.b-benefit strong{display:block;font-size:1.28cqw;color:#7C4A0C;margin-bottom:.2cqw}
+.b-benefit .pct{color:var(--teal2);font-weight:900;font-size:1.2em}
+.b-benefit small{display:block;font-size:1.04cqw;color:#7A5A24;font-weight:700;margin-top:.25cqw}
+.b-url{font-size:1.24cqw;font-weight:800;letter-spacing:.05em;color:#9A7034}
+
+/* ---- narrow card adjustments (small phones) ---- */
+@container bcard (max-width: 560px){
+  .f-eyebrow{display:none}
+  .f-pill{font-size:1.7cqw;padding:.7cqw 1.4cqw}
+  .f-sub{font-size:2.3cqw;margin-bottom:1.1cqw}
+  .f-brand{font-size:6.5cqw}
+  .f-en{font-size:1.75cqw;letter-spacing:.45cqw}
+  .f-benefit{font-size:2.1cqw;padding:1cqw 1.5cqw;border-radius:1.3cqw;gap:1.1cqw;margin-bottom:1.5cqw}
+  .f-benefit svg{width:2.6cqw;height:2.6cqw}
+  .f-tag{font-size:2.5cqw;max-width:64%}
+  .f-tag .f-br{display:none}
+  .f-tel span{font-size:1.35cqw}
+  .f-tel strong{font-size:3.45cqw}
+  .b-eyebrow,.b-sub,.b-feat small{display:none}
+  .b-content{padding:3.4cqw 3.8cqw;gap:2.4cqw}
+  .b-head{padding-bottom:1.3cqw}
+  .b-name{font-size:4.2cqw}
+  .b-info{margin:1.5cqw 0 1.3cqw;gap:1.1cqw}
+  .b-info li{font-size:2.55cqw;gap:1.2cqw}
+  .b-ico{width:4.2cqw;height:4.2cqw;border-radius:1.05cqw}
+  .b-ico svg{width:2.5cqw;height:2.5cqw}
+  .b-info strong{font-size:2.9cqw}
+  .b-info em{font-size:1.6cqw;margin-left:.6cqw}
+  .b-info small{display:none}
+  .b-feats{gap:.9cqw}
+  .b-feat{padding:.9cqw 1cqw;gap:.8cqw;border-radius:1cqw}
+  .b-feat svg{width:2cqw;height:2cqw}
+  .b-feat b{font-size:2.05cqw}
+  .b-right{width:29.5cqw}
+  .b-qr-card{padding:1.3cqw;border-radius:1.7cqw;gap:1.1cqw}
+  .b-qr span{font-size:1.75cqw}
+  .b-qr small{display:none}
+  .b-benefit{font-size:1.85cqw;padding:1.1cqw 1.2cqw;border-radius:1.2cqw}
+  .b-benefit strong{font-size:1.95cqw}
+  .b-benefit small{font-size:1.55cqw}
+  .b-url{display:none}
+}
+
+.card-credit{max-width:880px;margin:12px auto 0;text-align:center;color:#7C8BA1;font-size:11.5px;letter-spacing:.01em}
+
+/* ---------- quick actions ---------- */
+.quick-actions{width:100%;max-width:880px;margin:20px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.act{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;padding:12px 13px;border-radius:16px;border:1px solid rgba(30,41,59,.1);background:#FFFFFF;color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 16px rgba(30,41,59,.06)}
+.act:hover{transform:translateY(-2px);border-color:var(--gold2);box-shadow:0 10px 22px rgba(30,41,59,.1)}
+.act:active{transform:translateY(0)}
+.act .ic{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--gold-soft);border:1px solid rgba(184,138,68,.4);color:#9A7034}
+.act .ic svg{width:20px;height:20px}
+.act .tx{min-width:0}
+.act strong{display:block;font-size:14px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-primary{border-color:rgba(184,138,68,.55);background:linear-gradient(135deg,#F5E4BF 0%,#DDB978 46%,#C89D5C 100%);color:#3B2A10;box-shadow:0 10px 24px rgba(184,138,68,.28)}
+.act-primary .ic{background:rgba(255,255,255,.5);border-color:rgba(59,42,16,.18);color:#3B2A10}
+.act-primary small{color:#5A4420}
+.act-primary:hover{background:linear-gradient(135deg,#F8EAC8 0%,#E4C286 46%,#CFA566 100%);border-color:rgba(184,138,68,.55)}
+@media (max-width:760px){.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:400px){.act{padding:11px 11px;gap:8px}.act .ic{width:34px;height:34px}.act strong{font-size:13px}}
+
+/* ---------- sections ---------- */
+.section{padding:70px 0 8px}
+.sec-head{max-width:760px}
+.sec-head h2{margin:12px 0 0;font-size:clamp(24px,3.2vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.22;color:var(--ink)}
+.sec-head h2 .accent{background:linear-gradient(135deg,#C89D5C,#B88A44 52%,#8E6A2F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head .lead{margin:12px 0 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.sec-head.center{text-align:center;margin:0 auto}
+@media (max-width:560px){.section{padding:52px 0 4px}}
+
+/* ---------- 3D viewer ---------- */
+.viewer{margin-top:26px;display:grid;grid-template-columns:1.25fr .75fr;gap:0;border-radius:26px;overflow:hidden;border:1px solid rgba(184,138,68,.32);background:#FFFFFF;box-shadow:var(--shadow)}
+.viewer-stage{position:relative;padding:26px 26px 22px;perspective:1200px;overflow:hidden;background:
+  radial-gradient(600px 300px at 15% 8%,rgba(14,165,233,.14),transparent 70%),
+  radial-gradient(500px 300px at 92% 92%,rgba(20,184,166,.12),transparent 70%),
+  linear-gradient(160deg,#F4EFE6 0%,#FBF9F4 55%,#EAF4FB 100%)}
+.viewer-plane{transform:rotateX(var(--vx,-5deg)) rotateY(var(--vy,7deg));transform-style:preserve-3d;transition:transform .18s ease-out;border-radius:16px;overflow:hidden;box-shadow:0 24px 46px rgba(30,41,59,.2),0 0 0 1px rgba(184,138,68,.35);cursor:grab;touch-action:pan-y}
+.viewer-plane.dragging{cursor:grabbing;transition:none}
+.viewer-plane img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
+.viewer-badge{position:absolute;left:38px;top:38px;z-index:2;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid rgba(184,138,68,.45);font-size:11px;font-weight:800;color:var(--gold3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.viewer-hint{position:absolute;right:14px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid rgba(30,41,59,.1);font-size:11.5px;color:#475569;font-weight:700;box-shadow:0 4px 12px rgba(30,41,59,.08)}
+.viewer-hint svg{width:13px;height:13px;color:var(--gold)}
+.viewer-side{padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid rgba(184,138,68,.18);background:#FFFFFF}
+.vtabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--bg2);border:1px solid rgba(30,41,59,.08);align-self:flex-start}
+.vtab{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:none;border-radius:999px;background:transparent;color:#64748B;font-weight:800;font-size:12.5px;cursor:pointer;transition:.18s;white-space:nowrap}
+.vtab svg{width:14px;height:14px}
+.vtab.on{background:linear-gradient(135deg,#F2E0B8,#DDB978 46%,#C89D5C);color:#3B2A10}
+.viewer-side h3{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.viewer-side p{margin:0;color:#475569;font-size:14px;line-height:1.72}
+.viewer-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.viewer-tags li{padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid rgba(30,41,59,.12);background:var(--bg2);color:#475569}
+.viewer-tags li.tq{color:#075985;border-color:#7DD3FC;background:#E0F2FE}
+.viewer-tags li.am{color:#92400E;border-color:#FCD34D;background:#FEF3C7}
+.viewer-note{margin-top:auto;padding-top:12px;border-top:1px solid rgba(30,41,59,.08);color:#7C8BA1;font-size:11.5px;line-height:1.6}
+@media (max-width:860px){
+  .viewer{grid-template-columns:1fr}
+  .viewer-stage{padding:16px 14px 34px}
+  .viewer-badge{left:24px;top:24px}
+  .viewer-side{border-left:none;border-top:1px solid rgba(184,138,68,.18);padding:20px 18px 22px}
+}
+
+/* ---------- facility cards ---------- */
+.feats{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fcard{position:relative;padding:22px 22px 20px;border-radius:22px;border:1px solid rgba(30,41,59,.08);background:#FFFFFF;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;box-shadow:var(--shadow-sm)}
+.fcard:hover{transform:translateY(-2px);border-color:var(--gold2);box-shadow:0 14px 30px rgba(30,41,59,.1)}
+.fcard::after{content:"";position:absolute;right:-60px;top:-60px;width:190px;height:190px;border-radius:50%;filter:blur(46px);opacity:.4;pointer-events:none}
+.fcard.summer::after{background:#7DD3FC}
+.fcard.winter::after{background:#FCD34D}
+.fcard.ember::after{background:#FDBA74}
+.fcard.room::after{background:#E3C88F}
+.fcard-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.fcard-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid rgba(184,138,68,.4);color:#9A7034}
+.fcard-ic svg{width:22px;height:22px}
+.fcard.summer .fcard-ic{background:#E0F2FE;border-color:#7DD3FC;color:var(--sky2)}
+.fcard.winter .fcard-ic{background:#FEF3C7;border-color:#FCD34D;color:var(--amber2)}
+.fcard.ember .fcard-ic{background:#FFEDD5;border-color:#FDBA74;color:#C2410C}
+.tag{padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+.tag-tq{background:#E0F2FE;border:1px solid #7DD3FC;color:#075985}
+.tag-am{background:#FEF3C7;border:1px solid #FCD34D;color:#92400E}
+.tag-gold{background:var(--gold-soft);border:1px solid #D9B676;color:#8E6A2F}
+.fcard h3{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.fcard-big{margin:6px 0 0;font-size:15px;font-weight:800;color:#8E6A2F}
+.fcard.summer .fcard-big{color:#0369A1}
+.fcard.winter .fcard-big{color:#B45309}
+.fcard-facts{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fcard-facts li{position:relative;padding-left:14px;color:#475569;font-size:13.5px;line-height:1.55}
+.fcard-facts li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.fcard.summer .fcard-facts li::before{background:var(--sky)}
+.fcard.winter .fcard-facts li::before{background:var(--amber)}
+@media (max-width:760px){.feats{grid-template-columns:1fr;gap:12px}.fcard{padding:18px}}
+.info-strip{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;padding:14px 18px;border-radius:18px;border:1px solid rgba(30,41,59,.08);background:#FFFFFF;box-shadow:var(--shadow-sm)}
+.info-strip span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#334155;font-weight:700}
+.info-strip svg{width:16px;height:16px;color:var(--gold);flex:none}
+
+/* ---------- benefit ---------- */
+.benefit-panel{position:relative;margin-top:26px;display:grid;grid-template-columns:1.35fr .65fr;gap:20px;padding:34px 34px 32px;border-radius:28px;overflow:hidden;border:1.5px solid #D9B676;background:
+  radial-gradient(520px 260px at 88% 12%,rgba(20,184,166,.2),transparent 70%),
+  radial-gradient(420px 260px at 0% 100%,rgba(14,165,233,.14),transparent 70%),
+  linear-gradient(140deg,#FFFDF8 0%,#FDF5E3 48%,#F3F9F7 100%);box-shadow:0 20px 44px rgba(184,138,68,.18)}
+.benefit-panel::before{content:"";position:absolute;inset:10px;border-radius:20px;border:1px solid rgba(184,138,68,.3);pointer-events:none}
+.benefit-copy{position:relative;z-index:2}
+.benefit-copy h2{margin:12px 0 0;font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.24;color:var(--ink)}
+.benefit-lead{margin:14px 0 0;font-size:16px;line-height:1.75;color:#334155}
+.benefit-lead strong{color:#8E5A12;font-weight:900}
+.benefit-lead .pct{color:var(--teal2);font-weight:900;font-size:1.12em}
+.benefit-notes{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.benefit-notes li{padding:6px 12px;border-radius:999px;background:#FBF0D8;border:1px solid #D9B676;font-size:12.5px;font-weight:800;color:#7A5316}
+.benefit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.benefit-visual{position:relative;z-index:2;display:grid;place-items:center}
+.benefit-badge{width:min(100%,200px);aspect-ratio:1/1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 32% 26%,#99F6E4 0%,#2DD4BF 34%,#14B8A6 58%,#0EA5E9 100%);color:#fff;box-shadow:0 24px 46px rgba(14,165,233,.34),inset 0 2px 0 rgba(255,255,255,.55);border:5px solid #F5E4BF;transform:rotate(-4deg)}
+.benefit-badge span{font-size:clamp(48px,6vw,70px);font-weight:900;letter-spacing:-.04em;line-height:1;text-shadow:0 2px 6px rgba(15,23,42,.22)}
+.benefit-badge small{font-size:13px;font-weight:900;margin-top:4px;letter-spacing:.02em;text-shadow:0 1px 4px rgba(15,23,42,.22)}
+@media (max-width:820px){
+  .benefit-panel{grid-template-columns:1fr;padding:24px 20px 22px;border-radius:24px}
+  .benefit-visual{order:-1}
+  .benefit-badge{width:136px;transform:rotate(-3deg)}
+  .benefit-lead{font-size:15px}
+}
+@media (max-width:560px){.benefit-actions .btn-gold,.benefit-actions .btn-ghost{flex:1 1 100%}}
+
+/* ---------- location ---------- */
+.loc-grid{margin-top:24px;display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.loc-card{padding:24px 24px 22px;border-radius:22px;border:1px solid rgba(30,41,59,.08);background:#FFFFFF;box-shadow:var(--shadow-sm)}
+.loc-label{margin:0;font-size:11.5px;font-weight:900;letter-spacing:.18em;color:#A67C3D;text-transform:uppercase}
+.loc-addr{margin:8px 0 0;font-size:clamp(19px,2.2vw,24px);font-weight:900;letter-spacing:-.02em;line-height:1.4;color:var(--ink)}
+.loc-sub{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.loc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.loc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.loc-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#334155;line-height:1.55}
+.loc-list svg{width:18px;height:18px;color:var(--gold);flex:none;margin-top:2px}
+.loc-list b{color:var(--ink);font-weight:800}
+.loc-note{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(30,41,59,.08);font-size:12px;color:#7C8BA1;line-height:1.6}
+@media (max-width:820px){.loc-grid{grid-template-columns:1fr}.loc-card{padding:20px}}
+@media (max-width:480px){.loc-actions .btn-gold,.loc-actions .btn-ghost{flex:1 1 100%}}
+
+/* ---------- guide ---------- */
+.guide-grid{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.guide-card{padding:24px 22px 22px;border-radius:22px;border:1px solid rgba(30,41,59,.08);background:#FFFFFF;box-shadow:var(--shadow-sm)}
+.guide-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid #D9B676;color:#9A7034;margin-bottom:14px}
+.guide-ic svg{width:22px;height:22px}
+.guide-card h3{margin:0 0 10px;font-size:18.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.guide-card p{margin:0;color:#475569;font-size:14px;line-height:1.75}
+.guide-card p + p{margin-top:8px}
+.guide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:gs}
+.guide-steps li{position:relative;padding-left:32px;color:#475569;font-size:14px;line-height:1.65;counter-increment:gs}
+.guide-steps li::before{content:counter(gs);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#F2E0B8,#C89D5C);color:#3B2A10;font-weight:900;font-size:12px}
+.guide-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.guide-list li{position:relative;padding-left:16px;color:#475569;font-size:14px;line-height:1.65}
+.guide-list li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.guide-card .tip{margin-top:14px;padding:11px 13px;border-radius:12px;background:#E6F7F4;border:1px solid #99F6E4;color:#0F5F58;font-size:12.5px;line-height:1.6;font-weight:600}
+@media (max-width:860px){.guide-grid{grid-template-columns:1fr;gap:12px}.guide-card{padding:20px}}
+
+/* ---------- footer ---------- */
+.foot{margin-top:76px;padding:36px 0 34px;border-top:1px solid rgba(184,138,68,.25);background:linear-gradient(180deg,#F7F2E9 0%,#EFE8DA 100%)}
+.foot-in{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.foot-brand{margin:0;font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.foot-brand span{display:block;font-size:10px;letter-spacing:.24em;color:var(--gold3);font-weight:800;margin-top:4px}
+.foot-desc{margin:10px 0 0;color:var(--muted);font-size:13.5px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px}
+.foot-links a{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;border:1px solid rgba(30,41,59,.12);background:#FFFFFF;text-decoration:none;font-size:13px;font-weight:700;color:#334155;transition:.15s}
+.foot-links a:hover{border-color:var(--gold2);color:var(--ink)}
+.foot-note{margin-top:22px;padding-top:16px;border-top:1px solid rgba(30,41,59,.08);color:#7C8BA1;font-size:11.5px;line-height:1.7}
+.foot-note p{margin:0}
+.foot-note p + p{margin-top:4px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:84px;z-index:2147482600;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:min(88vw,420px);padding:12px 18px;border-radius:14px;background:rgba(30,41,59,.95);border:1px solid rgba(200,157,92,.7);color:#FFF8EA;font-size:13.5px;font-weight:700;line-height:1.5;text-align:center;box-shadow:0 18px 40px rgba(30,41,59,.35);transition:opacity .22s,transform .22s;word-break:keep-all}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- QR modal ---------- */
+.modal{position:fixed;inset:0;z-index:2147482500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(30,41,59,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto}
+.modal.open{display:flex}
+.modal-card{position:relative;width:100%;max-width:420px;margin:auto;padding:26px 22px 22px;border-radius:26px;border:1.5px solid #D9B676;background:linear-gradient(165deg,#FFFFFF 0%,#FDFBF6 55%,#F8F2E7 100%);box-shadow:0 34px 80px rgba(30,41,59,.3);text-align:center}
+.modal-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(30,41,59,.14);background:#F4EFE6;color:var(--ink);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.modal-x:hover{background:#EDE4D3}
+.modal-card h3{margin:10px 0 0;font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.modal-card .eyebrow{color:var(--gold3)}
+.qr-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px;padding:4px;border-radius:14px;background:var(--bg2);border:1px solid rgba(30,41,59,.08)}
+.qr-tab{padding:9px 4px;border:none;border-radius:10px;background:transparent;color:#64748B;font-weight:800;font-size:12.5px;cursor:pointer;transition:.16s;white-space:nowrap}
+.qr-tab.on{background:linear-gradient(135deg,#F2E0B8,#DDB978 46%,#C89D5C);color:#3B2A10}
+.qr-stage{margin-top:16px;display:flex;justify-content:center}
+.qr-box{width:min(100%,270px);padding:12px;border-radius:20px;background:#FFFFFF;border:2px solid #D9B676;box-shadow:0 14px 34px rgba(30,41,59,.14)}
+.qr-box canvas{width:100%;height:auto;display:block;aspect-ratio:1/1;background:#FFFFFF;border-radius:8px}
+.qr-url{margin:14px 0 0;font-size:12.5px;font-weight:800;color:#8E6A2F;word-break:break-all;line-height:1.5}
+.qr-desc{margin:6px 0 0;font-size:13px;color:#475569;line-height:1.55}
+.qr-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.qr-actions .btn-gold,.qr-actions .btn-ghost{padding:10px 16px;font-size:13.5px}
+@media (max-width:420px){.qr-actions .btn-gold,.qr-actions .btn-ghost{flex:1 1 100%}}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card-3d,.viewer-plane,.act,.fcard,.toast,.hero-benefit{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 자체 제작 인라인 SVG 아이콘 (외부 자산 0건) ===== -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-pool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0M2 21c2-1.7 4-1.7 6 0s4 1.7 6 0 4-1.7 6 0M7.5 17V5.5M11.5 17V5.5M7.5 9.5h4M7.5 13.5h4"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7.1 0-3.1-1.9-5.3-3.5-7.2-.5 1.3-1.4 2.2-2.4 2.8C13 8.2 12 5.1 9 2c0 3-1.6 4.9-2.8 6.8C4.9 10.5 5 12.7 5 14.9 5 19.2 8 22 12 22z"/><path d="M12 22c-2 0-3.5-1.6-3.5-3.6 0-1.9 1.5-3.3 3.5-5.3 2 2 3.5 3.4 3.5 5.3 0 2-1.5 3.6-3.5 3.6z"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M6 9V7.5A1.5 1.5 0 0 1 7.5 6H10a1.5 1.5 0 0 1 1.5 1.5V9M11.5 9V7.5A1.5 1.5 0 0 1 13 6h3.5A1.5 1.5 0 0 1 18 7.5V9M4 18v2M20 18v2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v-3.2c0-.3.1-.6.2-.9l1.7-3.4A2 2 0 0 1 7.7 8.4h8.6a2 2 0 0 1 1.8 1.1l1.7 3.4c.1.3.2.6.2.9V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 13h16M8 15.5h.01M16 15.5h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h3l1.6 4.2-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2L20 13.4v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V5zM8 8h8M8 11.5h5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6zM4 9.5h16M8 3v4M16 3v4M9 14l2 2 4-4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.5 2.4 3.8 5.5 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3z"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-1.5a4 4 0 0 0-4-4H6.5a4 4 0 0 0-4 4V20M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18 7.5v6M15 10.5h6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 6.5L12 3l4 3.5M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 14h2.5M14 18.5h2.5M18 18.5h2.5v2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a8 8 0 0 1 13.5-3.5L20 7M20 3v4h-4M20 16a8 8 0 0 1-13.5 3.5L4 17M4 21v-4h4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5a14 14 0 0 1 19 0M5.5 12a9.5 9.5 0 0 1 13 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 4.9L17.5 9.6l-4.8 1.7L11 16.2l-1.7-4.9L4.5 9.6l4.8-1.7L11 3zM19 15l.9 2.4 2.4.9-2.4.9L19 21.6l-.9-2.4-2.4-.9 2.4-.9L19 15z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9zM3 7.5h18V11H3zM12 7.5V21M12 7.5S10.5 3 8 3a2.25 2.25 0 0 0 0 4.5M12 7.5S13.5 3 16 3a2.25 2.25 0 0 1 0 4.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-steps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5c0 5.1-7 9.5-7 9.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 9.5l4 4 4-4M6 17v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10.5V4.5a1.5 1.5 0 0 1 3 0V11M15 11V6a1.5 1.5 0 0 1 3 0v7.5c0 4.4-2.6 7.5-6.5 7.5-3 0-4.6-1.5-6-4l-2-4a1.5 1.5 0 0 1 2.6-1.4L9 14"/></symbol>
+</svg>
+
+<!-- ===== 상단 바 ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="경주 보문채펜션 디지털 명함 홈으로">
+      <span class="brand-mark"><img src="icons/icon-192.png" alt="" width="40" height="40"></span>
+      <span class="brand-text"><strong>경주 보문채펜션</strong><small>BOMUNCHAE PENSION · DIGITAL CARD</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#card">디지털 명함</a>
+      <a href="#seasons">사계절·시설</a>
+      <a href="#benefit">제휴 혜택</a>
+      <a href="#location">오시는 길</a>
+      <a href="#guide">이용 안내</a>
+    </nav>
+    <div class="top-actions">
+      <button class="btn-ghost btn-sm top-share" type="button" id="topShare"><svg aria-hidden="true"><use href="#i-share"/></svg>공유</button>
+      <button class="btn-gold top-install" type="button" id="topInstall"><svg aria-hidden="true"><use href="#i-install"/></svg>앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO + 3D 명함 ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-copy">
+      <p class="eyebrow"><span class="dot"></span>GYEONGJU BOMUNCHAE PENSION<span class="eyebrow-x"> · DIGITAL BUSINESS CARD</span></p>
+      <h1 id="heroTitle">사계절이 머무는<br><span class="accent">경주 보문채펜션</span></h1>
+      <p class="hero-sub">여름엔 탁 트인 초대형 수영장, 겨울엔 따뜻한 불멍과 숯불.<br>카드를 눌러 앞·뒷면을 뒤집고, 전화·예약·길찾기를 바로 열어 보세요.</p>
+      <ul class="hero-chips">
+        <li><svg aria-hidden="true"><use href="#i-pool"/></svg>여름 수영장 8×30m</li>
+        <li><svg aria-hidden="true"><use href="#i-fire"/></svg>무료 불멍 · 사계절 숯불 바베큐</li>
+        <li><svg aria-hidden="true"><use href="#i-bed"/></svg>객실 11실 · 단체 최대 30명</li>
+      </ul>
+    </div>
+
+    <div class="wrap">
+      <a class="hero-benefit" href="#benefit" aria-label="포항 마초마린 카페 제휴 혜택 자세히 보기">
+        <span class="hb-ic"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
+        <span class="hb-tx">
+          <span class="hb-k">PARTNER BENEFIT · 포항 마초마린 카페 제휴</span>
+          <span class="hb-t">포항 마초마린 카페 <span class="n">5만 원 이상 현금 영수증</span> <span class="nb">제시 시</span> · 보문채펜션 <span class="n">현금 결제</span> <span class="pct">30% 할인권</span></span>
+          <span class="hb-sub">(~2027.06.30 · 세부 조건 전화 문의 010-3203-1347)</span>
+        </span>
+        <span class="hb-go">혜택 보기<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+
+    <div class="wrap card-area" id="card">
+      <div class="card-toolbar">
+        <div class="seg" role="tablist" aria-label="명함 앞뒷면 선택">
+          <button type="button" class="seg-btn on" id="btnFront" role="tab" aria-selected="true">앞면</button>
+          <button type="button" class="seg-btn" id="btnBack" role="tab" aria-selected="false">뒷면</button>
+        </div>
+        <p class="card-hint"><svg aria-hidden="true"><use href="#i-flip"/></svg>카드를 눌러 뒤집기<span class="desk-only"> · 마우스를 올리면 기울어져요</span></p>
+        <button type="button" class="btn-ghost btn-sm" id="btnFlip"><svg aria-hidden="true"><use href="#i-flip"/></svg>뒤집기</button>
+      </div>
+
+      <div class="card-box">
+        <div class="card-scene" id="cardScene" role="button" tabindex="0" aria-pressed="false" aria-label="명함 앞면입니다. 누르거나 Enter를 누르면 뒷면으로 뒤집힙니다.">
+          <div class="card-3d" id="card3d">
+
+            <!-- 앞면 -->
+            <article class="face face-front" aria-label="명함 앞면">
+              <img class="f-bg" src="assets/diorama.webp" alt="아이보리 배경 위 여름 대형 수영장과 겨울 실내 난로 바베큐·불멍을 한눈에 담은 경주 보문채펜션 사계절 3D 디오라마 콘셉트" width="1344" height="756" fetchpriority="high">
+              <div class="f-vig"></div>
+              <div class="gold-frame"></div>
+              <div class="f-content">
+                <div class="f-top">
+                  <span class="f-eyebrow">GYEONGJU GYEONGBUK · BOMUN LAKE</span>
+                  <span class="f-pills">
+                    <span class="f-pill s">여름 수영장 8×30m</span>
+                    <span class="f-pill w">겨울 무료 불멍 · 실내 바베큐</span>
+                  </span>
+                </div>
+                <div class="f-mid">
+                  <div class="f-title">
+                    <p class="f-sub">사계절이 머무는 경주 가족·단체 힐링 펜션</p>
+                    <p class="f-brand">경주 <span class="accent">보문채</span>펜션</p>
+                    <p class="f-en">BOMUNCHAE PENSION</p>
+                  </div>
+                  <div class="f-benefit">
+                    <svg aria-hidden="true"><use href="#i-gift"/></svg>
+                    <span>포항 마초마린 카페 <span class="n">5만 원 이상 현금 영수증</span> 제시 시 · 보문채펜션 <span class="n">현금 결제</span> <span class="pct">30% 할인권</span></span>
+                  </div>
+                </div>
+                <div class="f-bottom">
+                  <p class="f-tag">여름엔 <b>탁 트인 초대형 수영장</b>, 겨울엔 <b>따뜻한 불멍과 숯불</b>.<br class="f-br"> 보문관광단지 10분 · 11실 규모 · 최대 30명 단체 환영</p>
+                  <p class="f-tel"><span>RESERVATION</span><strong>010-3203-1347</strong></p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 뒷면 -->
+            <article class="face face-back" aria-label="명함 뒷면">
+              <img class="b-hero" src="assets/hero.webp" alt="" aria-hidden="true" width="1344" height="756" loading="lazy">
+              <div class="b-fade"></div>
+              <div class="gold-frame"></div>
+              <div class="b-content">
+                <div class="b-left">
+                  <div class="b-head">
+                    <p class="b-eyebrow">GYEONGJU HEALING PENSION · BOMUNCHAE</p>
+                    <p class="b-name">경주 보문채펜션</p>
+                    <p class="b-sub">원룸형 24평 ~ 복층 35평 · 11실 · 사계절 실내 숯불 바베큐장</p>
+                  </div>
+                  <ul class="b-info">
+                    <li>
+                      <span class="b-ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+                      <span><strong>010-3203-1347</strong><em>전화 예약 할인</em></span>
+                    </li>
+                    <li>
+                      <span class="b-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+                      <span>경북 경주시 천북면 천북남로 516-595 <small>(보문단지 차 10분)</small></span>
+                    </li>
+                    <li>
+                      <span class="b-ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+                      <span>입실 15:00 · 퇴실 11:00 <small>· 불멍 18:00~22:00</small></span>
+                    </li>
+                  </ul>
+                  <div class="b-feats">
+                    <div class="b-feat"><svg aria-hidden="true"><use href="#i-pool"/></svg><div><b>대형 야외 수영장</b><small>8m×30m (5/30~10/31)</small></div></div>
+                    <div class="b-feat"><svg aria-hidden="true"><use href="#i-fire"/></svg><div><b>무료 불멍 · 숯불장</b><small>사계절 실내 · 난로 완비</small></div></div>
+                    <div class="b-feat"><svg aria-hidden="true"><use href="#i-bed"/></svg><div><b>객실 11실 · 원룸/복층</b><small>24~35평 가족·단체 최적화</small></div></div>
+                    <div class="b-feat"><svg aria-hidden="true"><use href="#i-car"/></svg><div><b>넉넉한 주차 · 단체</b><small>최대 30명 상담 가능</small></div></div>
+                  </div>
+                </div>
+                <div class="b-right">
+                  <div class="b-qr-card">
+                    <div class="b-qr">
+                      <canvas class="qr-mini" data-qr-url="https://storyingps.kr/" width="256" height="256" role="img" aria-label="공식 홈페이지 storyingps.kr QR 코드"></canvas>
+                      <span>공식 홈페이지</span>
+                      <small>storyingps.kr</small>
+                    </div>
+                    <div class="b-qr">
+                      <canvas class="qr-mini" data-qr-url="https://www.bookingplay.co.kr/booking/1/1911" width="256" height="256" role="img" aria-label="실시간 예약 bookingplay QR 코드"></canvas>
+                      <span>실시간 예약</span>
+                      <small>bookingplay</small>
+                    </div>
+                  </div>
+                  <div class="b-benefit">
+                    <strong>포항 마초마린 카페 제휴 혜택</strong>
+                    5만 원 이상 현금 영수증 제시 시<br>보문채펜션 현금 결제 <span class="pct">30%</span> 할인권
+                    <small>(~2027.06.30 · 세부 조건 전화 문의)</small>
+                  </div>
+                  <div class="b-url">storyingps.kr</div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+      <p class="card-credit">명함의 3D 이미지는 AI 콘셉트 3D 일러스트이며 실제 시설과 다를 수 있습니다.</p>
+
+      <!-- 빠른 실행 -->
+      <div class="quick-actions" role="group" aria-label="빠른 실행">
+        <a class="act act-primary" href="tel:010-3203-1347" id="actTel">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <span class="tx"><strong>전화 걸기</strong><small>010-3203-1347</small></span>
+        </a>
+        <a class="act" href="sms:010-3203-1347?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B2%BD%EC%A3%BC%20%EB%B3%B4%EB%AC%B8%EC%B1%84%ED%8E%9C%EC%85%98%20%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." id="actSms">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-sms"/></svg></span>
+          <span class="tx"><strong>문자 문의</strong><small>010-3203-1347</small></span>
+        </a>
+        <a class="act" href="https://www.bookingplay.co.kr/booking/1/1911" target="_blank" rel="noopener" id="actBooking">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <span class="tx"><strong>실시간 예약</strong><small>bookingplay</small></span>
+        </a>
+        <a class="act" href="https://storyingps.kr/" target="_blank" rel="noopener" id="actHome">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+          <span class="tx"><strong>공식 홈페이지</strong><small>storyingps.kr</small></span>
+        </a>
+        <button class="act" type="button" id="btnVcf">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-userplus"/></svg></span>
+          <span class="tx"><strong>연락처 저장</strong><small>.vcf 파일 내려받기</small></span>
+        </button>
+        <button class="act" type="button" id="btnCopyAddr">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-copy"/></svg></span>
+          <span class="tx"><strong>주소 복사</strong><small>천북남로 516-595</small></span>
+        </button>
+        <button class="act" type="button" id="btnShare">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-share"/></svg></span>
+          <span class="tx"><strong>명함 공유</strong><small>링크·문구 보내기</small></span>
+        </button>
+        <button class="act" type="button" id="btnQR">
+          <span class="ic"><svg aria-hidden="true"><use href="#i-qr"/></svg></span>
+          <span class="tx"><strong>QR 코드</strong><small>스캔·저장·공유</small></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 사계절 & 시설 안내 + 3D 뷰어 ===== -->
+  <section class="section" id="seasons">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span class="dot"></span>FOUR SEASONS &amp; FACILITIES</p>
+        <h2>사계절 내내 즐기는 <span class="accent">보문채</span></h2>
+        <p class="lead">여름엔 8m × 30m 대형 수영장, 겨울엔 난로가 있는 실내 숯불 바베큐장과 무료 불멍. 계절이 바뀌어도 즐길 거리가 그대로입니다.</p>
+      </header>
+
+      <!-- 3D 뷰어 -->
+      <div class="viewer" id="viewer" aria-label="보문채펜션 3D 콘셉트 뷰어">
+        <div class="viewer-stage">
+          <span class="viewer-badge">AI 콘셉트 3D 일러스트</span>
+          <div class="viewer-plane" id="viewerPlane">
+            <img src="assets/diorama.webp" id="viewerImg" alt="여름 수영장과 겨울 실내 숯불 바베큐·불멍을 함께 담은 사계절 3D 디오라마" width="1344" height="756">
+          </div>
+          <span class="viewer-hint"><svg aria-hidden="true"><use href="#i-hand"/></svg>이미지를 드래그해 3D로 기울여 보세요</span>
+        </div>
+        <div class="viewer-side">
+          <div class="vtabs" role="tablist" aria-label="3D 이미지 선택">
+            <button type="button" class="vtab on" role="tab" aria-selected="true" data-view="diorama"><svg aria-hidden="true"><use href="#i-sun"/></svg>사계절 디오라마</button>
+            <button type="button" class="vtab" role="tab" aria-selected="false" data-view="hero"><svg aria-hidden="true"><use href="#i-moon"/></svg>햇살 렌더링</button>
+          </div>
+          <h3 id="viewerTitle">사계절 3D 디오라마</h3>
+          <p id="viewerDesc">왼쪽은 여름의 대형 수영장과 초록 정원, 오른쪽은 눈 덮인 겨울의 2층 우드 펜션과 실내 난로 숯불 바베큐장·불멍을 한 장에 담은 사계절 콘셉트입니다.</p>
+          <ul class="viewer-tags" id="viewerTags">
+            <li class="tq">여름 수영장 8m×30m</li>
+            <li class="am">겨울 무료 불멍</li>
+            <li class="am">실내 숯불 바베큐</li>
+          </ul>
+          <p class="viewer-note">위 이미지는 AI 콘셉트 3D 일러스트로 실제 시설·외관과 다를 수 있습니다.</p>
+        </div>
+      </div>
+
+      <!-- 시설 카드 -->
+      <div class="feats">
+        <article class="fcard summer">
+          <div class="fcard-top"><span class="fcard-ic"><svg aria-hidden="true"><use href="#i-pool"/></svg></span><span class="tag tag-tq">여름</span></div>
+          <h3>대형 야외 공용 수영장</h3>
+          <p class="fcard-big">8m × 30m</p>
+          <ul class="fcard-facts">
+            <li>하절기 5/30 ~ 10/31 운영</li>
+            <li>10:00 ~ 20:00 · 냉수</li>
+            <li>무료 이용 · 아쿠아슈즈 필수</li>
+          </ul>
+        </article>
+        <article class="fcard winter">
+          <div class="fcard-top"><span class="fcard-ic"><svg aria-hidden="true"><use href="#i-fire"/></svg></span><span class="tag tag-am">겨울 · 사계절</span></div>
+          <h3>사계절 실내 숯불 바베큐장</h3>
+          <p class="fcard-big">대형 난로 완비</p>
+          <ul class="fcard-facts">
+            <li>17:00 ~ 23:00 · 신청은 20:00까지</li>
+            <li>4인 30,000원 · 1인 추가 5,000원</li>
+            <li>현장 결제</li>
+          </ul>
+        </article>
+        <article class="fcard ember">
+          <div class="fcard-top"><span class="fcard-ic"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></span><span class="tag tag-gold">투숙객 무료</span></div>
+          <h3>무료 불멍</h3>
+          <p class="fcard-big">18:00 ~ 22:00</p>
+          <ul class="fcard-facts">
+            <li>투숙객 누구나 무료</li>
+            <li>날씨에 따라 운영이 조정될 수 있어요</li>
+          </ul>
+        </article>
+        <article class="fcard room">
+          <div class="fcard-top"><span class="fcard-ic"><svg aria-hidden="true"><use href="#i-bed"/></svg></span><span class="tag tag-gold">객실 · 단체</span></div>
+          <h3>객실 11실 · 단체 최대 30명</h3>
+          <p class="fcard-big">원룸형 24평 ~ 복층 24~35평</p>
+          <ul class="fcard-facts">
+            <li>원룸형 24평 기준 2인 · 최대 6인</li>
+            <li>복층 24~35평 기준 4인 · 최대 8~10인 (거실·침대룸 분리)</li>
+            <li>단체 최대 30명 상담 · 반려동물 동반 불가</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="info-strip">
+        <span><svg aria-hidden="true"><use href="#i-clock"/></svg>입실 15:00 · 퇴실 11:00 · 입실 마감 18:00</span>
+        <span><svg aria-hidden="true"><use href="#i-car"/></svg>넉넉한 무료 주차장</span>
+        <span><svg aria-hidden="true"><use href="#i-wifi"/></svg>무료 Wi-Fi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 제휴 혜택 ===== -->
+  <section class="section" id="benefit">
+    <div class="wrap">
+      <div class="benefit-panel">
+        <div class="benefit-copy">
+          <p class="eyebrow"><span class="dot"></span>PARTNER BENEFIT · MACHO MARINE CAFE</p>
+          <h2>포항 마초마린 카페 제휴 혜택</h2>
+          <p class="benefit-lead">포항 <strong>마초마린 카페</strong> <strong>5만 원 이상 현금 영수증</strong> 제시 시 보문채펜션 <strong>현금 결제</strong> <span class="pct">30% 할인권</span> (~2027.06.30 · 세부 조건 전화 문의)</p>
+          <ul class="benefit-notes">
+            <li>사용 기한 ~ 2027.06.30</li>
+            <li>세부 조건 전화 문의</li>
+            <li>예약 문의 010-3203-1347</li>
+          </ul>
+          <div class="benefit-actions">
+            <a class="btn-gold" href="tel:010-3203-1347"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화로 문의하기</a>
+            <button class="btn-ghost" type="button" id="btnCopyBenefit"><svg aria-hidden="true"><use href="#i-copy"/></svg>혜택 문구 복사</button>
+          </div>
+        </div>
+        <div class="benefit-visual" aria-hidden="true">
+          <div class="benefit-badge"><span>30%</span><small>현금 결제 할인권</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 오시는 길 ===== -->
+  <section class="section" id="location">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span class="dot"></span>LOCATION</p>
+        <h2>오시는 길</h2>
+        <p class="lead">보문관광단지에서 차로 약 10분. 넉넉한 무료 주차장과 무료 Wi-Fi를 편하게 이용하세요.</p>
+      </header>
+      <div class="loc-grid">
+        <div class="loc-card">
+          <p class="loc-label">도로명 주소</p>
+          <p class="loc-addr">경북 경주시 천북면 천북남로 516-595</p>
+          <p class="loc-sub">지번 천북면 물천리 748-7 · 보문관광단지 차로 약 10분</p>
+          <div class="loc-actions">
+            <a class="btn-gold" href="https://map.kakao.com/link/search/%EA%B2%BD%EB%B6%81%20%EA%B2%BD%EC%A3%BC%EC%8B%9C%20%EC%B2%9C%EB%B6%81%EB%A9%B4%20%EC%B2%9C%EB%B6%81%EB%82%A8%EB%A1%9C%20516-595" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>카카오맵 길찾기</a>
+            <a class="btn-ghost" href="https://map.naver.com/p/search/%EA%B2%BD%EB%B6%81%20%EA%B2%BD%EC%A3%BC%EC%8B%9C%20%EC%B2%9C%EB%B6%81%EB%A9%B4%20%EC%B2%9C%EB%B6%81%EB%82%A8%EB%A1%9C%20516-595" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>네이버 지도 길찾기</a>
+            <button class="btn-ghost" type="button" id="btnCopyAddr2"><svg aria-hidden="true"><use href="#i-copy"/></svg>주소 복사</button>
+          </div>
+        </div>
+        <div class="loc-card">
+          <ul class="loc-list">
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span><b>입실 15:00 · 퇴실 11:00</b> · 입실 마감 18:00</span></li>
+            <li><svg aria-hidden="true"><use href="#i-car"/></svg><span><b>넉넉한 무료 주차장</b> · 무료 Wi-Fi</span></li>
+            <li><svg aria-hidden="true"><use href="#i-globe"/></svg><span>공식 홈페이지 <b>storyingps.kr</b> · 실시간 예약 <b>bookingplay</b></span></li>
+          </ul>
+          <p class="loc-note">요금·운영 시간은 현장 사정에 따라 달라질 수 있으니 예약 전 전화(010-3203-1347)로 확인해 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 이 플랫폼은? / 사용 방법 / 추천 대상 ===== -->
+  <section class="section" id="guide">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><span class="dot"></span>HOW TO USE</p>
+        <h2>이용 안내</h2>
+        <p class="lead">경주 보문채펜션의 정보를 담은 인터랙티브 디지털 명함입니다. 링크 하나로 예약 문의부터 길찾기까지 이어집니다.</p>
+      </header>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="guide-ic"><svg aria-hidden="true"><use href="#i-info"/></svg></span>
+          <h3>이 플랫폼은?</h3>
+          <p>경주 보문채펜션의 공식 정보를 담은 <b>인터랙티브 디지털 명함 웹앱(PWA)</b>입니다. 종이 명함 없이 링크·QR 하나로 예약 문의, 실시간 예약, 시설 안내, 길찾기까지 바로 연결됩니다.</p>
+          <p>모든 기능은 외부 전송 없이 이 브라우저에서 동작하며, 홈 화면에 설치하면 오프라인에서도 열립니다.</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-ic"><svg aria-hidden="true"><use href="#i-steps"/></svg></span>
+          <h3>사용 방법</h3>
+          <ol class="guide-steps">
+            <li>카드를 누르거나 <b>앞면·뒷면</b> 버튼으로 명함을 뒤집어 확인하세요.</li>
+            <li>빠른 실행 버튼으로 <b>전화·문자·실시간 예약·공식 홈페이지</b>를 바로 여세요.</li>
+            <li><b>연락처 저장(.vcf)</b>으로 휴대폰 주소록에 보문채펜션을 저장하세요.</li>
+            <li><b>QR 코드</b>로 상대방에게 명함을 바로 전달하고, <b>앱 설치</b>로 홈 화면에 추가하세요.</li>
+          </ol>
+        </article>
+        <article class="guide-card">
+          <span class="guide-ic"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+          <h3>추천 대상</h3>
+          <ul class="guide-list">
+            <li>보문관광단지·경주 여행을 계획하는 분</li>
+            <li>가족·단체 여행(최대 30명)을 준비하는 총무</li>
+            <li>여름 수영장과 겨울 불멍·숯불 바베큐를 함께 찾는 분</li>
+            <li>보문채펜션을 지인에게 소개하려는 분</li>
+          </ul>
+          <p class="tip">TIP · 전화 예약 할인과 포항 마초마린 카페 5만 원 이상 현금 영수증 제시 시 보문채펜션 현금 결제 30% 할인권(~2027.06.30)은 전화(010-3203-1347)로 확인해 보세요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-brand">경주 보문채펜션<span>BOMUNCHAE PENSION · GYEONGJU</span></p>
+      <p class="foot-desc">사계절이 머무는 경주 가족·단체 힐링 펜션 · 예약 문의 010-3203-1347</p>
+    </div>
+    <nav class="foot-links" aria-label="바로가기">
+      <a href="https://storyingps.kr/" target="_blank" rel="noopener">공식 홈페이지<svg aria-hidden="true" style="width:13px;height:13px"><use href="#i-arrow"/></svg></a>
+      <a href="https://www.bookingplay.co.kr/booking/1/1911" target="_blank" rel="noopener">실시간 예약<svg aria-hidden="true" style="width:13px;height:13px"><use href="#i-arrow"/></svg></a>
+      <a href="../app-boutique/">앱부티크에서 보기</a>
+    </nav>
+  </div>
+  <div class="wrap foot-note">
+    <p>명함의 3D 이미지는 AI 콘셉트 3D 일러스트로 실제 시설과 다를 수 있습니다. 운영 시간·요금은 현장 사정에 따라 달라질 수 있으니 예약 전 전화로 확인해 주세요.</p>
+    <p>© 2026 경주 보문채펜션 · 3D 디지털 명함 v3 · 무료 오프라인 PWA (외부 요청 0건)</p>
+  </div>
+</footer>
+
+<!-- ===== 토스트 ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== QR 모달 ===== -->
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="닫기">✕</button>
+    <p class="eyebrow"><span class="dot"></span>SCAN · SHARE · SAVE</p>
+    <h3 id="qrTitle">QR 코드로 바로 전달</h3>
+    <div class="qr-tabs" role="tablist" aria-label="QR 종류 선택">
+      <button type="button" class="qr-tab on" role="tab" aria-selected="true" data-qr="share">이 디지털 명함</button>
+      <button type="button" class="qr-tab" role="tab" aria-selected="false" data-qr="home">공식 홈페이지</button>
+      <button type="button" class="qr-tab" role="tab" aria-selected="false" data-qr="booking">실시간 예약</button>
+    </div>
+    <div class="qr-stage">
+      <div class="qr-box"><canvas id="qrCanvas" width="640" height="640" role="img" aria-label="QR 코드"></canvas></div>
+    </div>
+    <p class="qr-url" id="qrUrl"></p>
+    <p class="qr-desc" id="qrDesc"></p>
+    <div class="qr-actions">
+      <button type="button" class="btn-gold" id="qrSave">이미지 저장 (PNG)</button>
+      <button type="button" class="btn-ghost" id="qrCopy">링크 복사</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   보문채 디지털 명함 앱 스크립트 (자체 제작 · 외부 요청 0건)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- 기준 정보 (확정 사실만) ---------- */
+  var PHONE = '010-3203-1347';
+  var ADDRESS = '경북 경주시 천북면 천북남로 516-595';
+  var HOME_URL = 'https://storyingps.kr/';
+  var BOOKING_URL = 'https://www.bookingplay.co.kr/booking/1/1911';
+  var CARD_URL = 'https://a01047442488-oss.github.io/korea-free-hub/bomunchae-card/';
+  var BENEFIT = '포항 마초마린 카페 5만 원 이상 현금 영수증 제시 시 보문채펜션 현금 결제 30% 할인권(~2027.06.30 · 세부 조건 전화 문의)';
+  var SHARE_TITLE = '경주 보문채펜션 · 3D 디지털 명함';
+  var SHARE_TEXT = '사계절이 머무는 경주 가족·단체 힐링 펜션, 경주 보문채펜션입니다. 여름 대형 수영장 8m×30m · 사계절 실내 숯불 바베큐 · 무료 불멍 · 객실 11실 · 단체 최대 30명. 예약 문의 010-3203-1347';
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- 토스트 ---------- */
+  var toastEl = $('toast'), toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- 클립보드 (폴백 포함) ---------- */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(okMsg || '복사했습니다.');
+      }).catch(function () {
+        if (legacyCopy(text)) toast(okMsg || '복사했습니다.');
+        else toast('복사가 막혀 있어요. 길게 눌러 직접 복사해 주세요.');
+      });
+    } else if (legacyCopy(text)) {
+      toast(okMsg || '복사했습니다.');
+    } else {
+      toast('복사가 막혀 있어요. 길게 눌러 직접 복사해 주세요.');
+    }
+  }
+
+  /* ---------- 연락처(.vcf) 저장 ---------- */
+  function buildVcf() {
+    var lines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:보문채펜션;경주;;;',
+      'FN:경주 보문채펜션',
+      'ORG:경주 보문채펜션',
+      'TITLE:사계절이 머무는 경주 가족·단체 힐링 펜션',
+      'TEL;TYPE=WORK,VOICE:' + PHONE,
+      'ADR;TYPE=WORK:;;' + ADDRESS + ';경주;경북;대한민국',
+      'URL:' + HOME_URL,
+      'NOTE:입실 15:00 · 퇴실 11:00 · 입실 마감 18:00 / 실시간 예약 ' + BOOKING_URL + ' / ' + BENEFIT,
+      'END:VCARD'
+    ];
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  $('btnVcf').addEventListener('click', function () {
+    var blob = new Blob([buildVcf()], { type: 'text/vcard;charset=utf-8' });
+    downloadBlob(blob, 'bomunchae-pension.vcf');
+    toast('연락처 파일(.vcf)을 내려받았어요. 열어서 주소록에 저장하세요.');
+  });
+
+  /* ---------- 주소 복사 ---------- */
+  function copyAddr() { copyText(ADDRESS, '주소가 복사되었습니다. ' + ADDRESS); }
+  $('btnCopyAddr').addEventListener('click', copyAddr);
+  $('btnCopyAddr2').addEventListener('click', copyAddr);
+
+  /* ---------- 제휴 혜택 문구 복사 ---------- */
+  $('btnCopyBenefit').addEventListener('click', function () {
+    copyText(BENEFIT + ' 전화 문의 ' + PHONE + '.', '제휴 혜택 문구를 복사했습니다.');
+  });
+
+  /* ---------- 명함 공유 (Web Share API + 링크 복사 폴백) ---------- */
+  function shareCard() {
+    var url = (location.protocol === 'http:' || location.protocol === 'https:') ? location.href.split('#')[0] : CARD_URL;
+    if (navigator.share) {
+      navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: url }).then(function () {
+        toast('명함을 공유했습니다.');
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyText(SHARE_TEXT + '\n' + url, '공유 링크와 문구를 복사했습니다.');
+      });
+      return;
+    }
+    copyText(SHARE_TEXT + '\n' + url, '공유 링크와 문구를 복사했습니다.');
+  }
+  $('btnShare').addEventListener('click', shareCard);
+  $('topShare').addEventListener('click', shareCard);
+
+  /* ---------- 앱 설치 버튼 (공용 PWA 설치 모듈 연동) ---------- */
+  $('topInstall').addEventListener('click', function () {
+    if (window.PWAInstall && typeof window.PWAInstall.open === 'function') {
+      window.PWAInstall.open();
+    } else {
+      toast('브라우저 메뉴의 [홈 화면에 추가] 또는 [앱 설치]를 이용해 주세요.');
+    }
+  });
+
+  /* ============================================================
+     QR 코드 인라인 생성기 (자체 구현 · 외부 CDN 0건)
+     QR Model 2 · 바이트 모드 · 오류정정 레벨 M · 버전 1~5
+     ============================================================ */
+  var BoQR = (function () {
+    var EXP = new Array(256), LOG = new Array(256);
+    (function () {
+      var i;
+      for (i = 0; i < 8; i++) EXP[i] = 1 << i;
+      for (i = 8; i < 256; i++) EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
+      for (i = 0; i < 255; i++) LOG[EXP[i]] = i;
+    })();
+    function gmul(a, b) { if (a === 0 || b === 0) return 0; return EXP[(LOG[a] + LOG[b]) % 255]; }
+    function polyMul(a, b) {
+      var r = new Array(a.length + b.length - 1), i, j;
+      for (i = 0; i < r.length; i++) r[i] = 0;
+      for (i = 0; i < a.length; i++) for (j = 0; j < b.length; j++) r[i + j] ^= gmul(a[i], b[j]);
+      return r;
+    }
+    function genPoly(n) {
+      var p = [1], i;
+      for (i = 0; i < n; i++) p = polyMul(p, [1, EXP[i]]);
+      return p;
+    }
+    function rsRemainder(data, ecLen) {
+      var gen = genPoly(ecLen), res = data.slice(), i, j, coef;
+      for (i = 0; i < data.length; i++) {
+        coef = res[i];
+        if (coef !== 0) for (j = 1; j < gen.length; j++) res[i + j] ^= gmul(gen[j], coef);
+      }
+      return res.slice(data.length);
+    }
+    var RS_M = { 1: [1, 26, 16], 2: [1, 44, 28], 3: [1, 70, 44], 4: [2, 50, 32], 5: [2, 67, 43] };
+    var CAP_M = { 1: 14, 2: 26, 3: 42, 4: 62, 5: 84 };
+
+    function utf8Bytes(str) {
+      var out = [], i, c;
+      for (i = 0; i < str.length; i++) {
+        c = str.charCodeAt(i);
+        if (c < 0x80) out.push(c);
+        else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+        else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+      }
+      return out;
+    }
+    function bchDigit(data) { var d = 0; while (data !== 0) { d++; data >>>= 1; } return d; }
+    function typeInfoBits(mask) {
+      var data = (0 << 3) | mask, d = data << 10, g = 0x537;
+      while (bchDigit(d) - bchDigit(g) >= 0) d ^= (g << (bchDigit(d) - bchDigit(g)));
+      return ((data << 10) | d) ^ 0x5412;
+    }
+    function maskFn(p, i, j) {
+      switch (p) {
+        case 0: return (i + j) % 2 === 0;
+        case 1: return i % 2 === 0;
+        case 2: return j % 3 === 0;
+        case 3: return (i + j) % 3 === 0;
+        case 4: return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;
+        case 5: return ((i * j) % 2) + ((i * j) % 3) === 0;
+        case 6: return (((i * j) % 2) + ((i * j) % 3)) % 2 === 0;
+        case 7: return (((i + j) % 2) + ((i * j) % 3)) % 2 === 0;
+      }
+      return false;
+    }
+
+    function encode(text) {
+      var bytes = utf8Bytes(text), version = 0, v, i, j;
+      for (v = 1; v <= 5; v++) { if (bytes.length <= CAP_M[v]) { version = v; break; } }
+      if (!version) throw new Error('QR data too long');
+      var info = RS_M[version], blocks = info[0], totalPer = info[1], dataPer = info[2];
+      var totalData = blocks * dataPer, ecLen = totalPer - dataPer;
+      var bits = [];
+      function put(val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >> k) & 1); }
+      put(4, 4); put(bytes.length, 8);
+      for (i = 0; i < bytes.length; i++) put(bytes[i], 8);
+      var cap = totalData * 8;
+      for (i = 0; i < 4 && bits.length < cap; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      var dataBytes = [];
+      for (i = 0; i < bits.length; i += 8) {
+        var b = 0;
+        for (j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        dataBytes.push(b);
+      }
+      var pad = 0xEC;
+      while (dataBytes.length < totalData) { dataBytes.push(pad); pad = pad === 0xEC ? 0x11 : 0xEC; }
+      var dBlocks = [], eBlocks = [];
+      for (var bl = 0; bl < blocks; bl++) {
+        var d = dataBytes.slice(bl * dataPer, (bl + 1) * dataPer);
+        dBlocks.push(d); eBlocks.push(rsRemainder(d, ecLen));
+      }
+      var codewords = [];
+      for (i = 0; i < dataPer; i++) for (bl = 0; bl < blocks; bl++) codewords.push(dBlocks[bl][i]);
+      for (i = 0; i < ecLen; i++) for (bl = 0; bl < blocks; bl++) codewords.push(eBlocks[bl][i]);
+
+      var size = 17 + 4 * version, r, c;
+      var base = [];
+      for (r = 0; r < size; r++) { base.push([]); for (c = 0; c < size; c++) base[r].push(null); }
+      function finder(row, col) {
+        for (var rr = -1; rr <= 7; rr++) {
+          if (row + rr < 0 || row + rr >= size) continue;
+          for (var cc = -1; cc <= 7; cc++) {
+            if (col + cc < 0 || col + cc >= size) continue;
+            var dark = (rr >= 0 && rr <= 6 && (cc === 0 || cc === 6)) ||
+                       (cc >= 0 && cc <= 6 && (rr === 0 || rr === 6)) ||
+                       (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4);
+            base[row + rr][col + cc] = dark;
+          }
+        }
+      }
+      finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+      if (version > 1) {
+        var ac = size - 7;
+        for (r = -2; r <= 2; r++) for (c = -2; c <= 2; c++) {
+          base[ac + r][ac + c] = (r === -2 || r === 2 || c === -2 || c === 2 || (r === 0 && c === 0));
+        }
+      }
+      for (r = 8; r < size - 8; r++) if (base[r][6] === null) base[r][6] = (r % 2 === 0);
+      for (c = 8; c < size - 8; c++) if (base[6][c] === null) base[6][c] = (c % 2 === 0);
+
+      function clone(m) { var o = [], x; for (x = 0; x < m.length; x++) o.push(m[x].slice()); return o; }
+      function placeFormat(m, mask) {
+        var bits2 = typeInfoBits(mask), k, mod;
+        for (k = 0; k < 15; k++) {
+          mod = ((bits2 >> k) & 1) === 1;
+          if (k < 6) m[k][8] = mod;
+          else if (k < 8) m[k + 1][8] = mod;
+          else m[size - 15 + k][8] = mod;
+        }
+        for (k = 0; k < 15; k++) {
+          mod = ((bits2 >> k) & 1) === 1;
+          if (k < 8) m[8][size - k - 1] = mod;
+          else if (k < 9) m[8][15 - k - 1 + 1] = mod;
+          else m[8][15 - k - 1] = mod;
+        }
+        m[size - 8][8] = true;
+      }
+      function map(m, mask) {
+        var row = size - 1, inc = -1, bitIndex = 7, byteIndex = 0, col, k;
+        for (col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (;;) {
+            for (k = 0; k < 2; k++) {
+              if (m[row][col - k] === null) {
+                var dark = false;
+                if (byteIndex < codewords.length) dark = (((codewords[byteIndex] >>> bitIndex) & 1) === 1);
+                if (maskFn(mask, row, col - k)) dark = !dark;
+                m[row][col - k] = dark;
+                bitIndex--;
+                if (bitIndex === -1) { byteIndex++; bitIndex = 7; }
+              }
+            }
+            row += inc;
+            if (row < 0 || row >= size) { row -= inc; inc = -inc; break; }
+          }
+        }
+      }
+      function lostPoint(m) {
+        var n = size, lost = 0, row, col, rr, cc;
+        for (row = 0; row < n; row++) for (col = 0; col < n; col++) {
+          var sameCount = 0, dark = m[row][col];
+          for (rr = -1; rr <= 1; rr++) {
+            if (row + rr < 0 || row + rr >= n) continue;
+            for (cc = -1; cc <= 1; cc++) {
+              if (col + cc < 0 || col + cc >= n) continue;
+              if (rr === 0 && cc === 0) continue;
+              if (dark === m[row + rr][col + cc]) sameCount++;
+            }
+          }
+          if (sameCount > 5) lost += (3 + sameCount - 5);
+        }
+        for (row = 0; row < n - 1; row++) for (col = 0; col < n - 1; col++) {
+          var cnt = 0;
+          if (m[row][col]) cnt++; if (m[row + 1][col]) cnt++; if (m[row][col + 1]) cnt++; if (m[row + 1][col + 1]) cnt++;
+          if (cnt === 0 || cnt === 4) lost += 3;
+        }
+        for (row = 0; row < n; row++) for (col = 0; col < n - 6; col++) {
+          if (m[row][col] && !m[row][col + 1] && m[row][col + 2] && m[row][col + 3] && m[row][col + 4] && !m[row][col + 5] && m[row][col + 6]) lost += 40;
+        }
+        for (col = 0; col < n; col++) for (row = 0; row < n - 6; row++) {
+          if (m[row][col] && !m[row + 1][col] && m[row + 2][col] && m[row + 3][col] && m[row + 4][col] && !m[row + 5][col] && m[row + 6][col]) lost += 40;
+        }
+        var darkCount = 0;
+        for (row = 0; row < n; row++) for (col = 0; col < n; col++) if (m[row][col]) darkCount++;
+        lost += Math.abs(100 * darkCount / n / n - 50) / 5 * 10;
+        return lost;
+      }
+
+      var best = null, bestScore = Infinity;
+      for (var mask = 0; mask < 8; mask++) {
+        var m = clone(base);
+        placeFormat(m, mask);
+        map(m, mask);
+        var s = lostPoint(m);
+        if (s < bestScore) { bestScore = s; best = m; }
+      }
+      return best;
+    }
+
+    function draw(canvas, text, opts) {
+      opts = opts || {};
+      var mod = encode(text), n = mod.length, quiet = opts.quiet === undefined ? 4 : opts.quiet;
+      var ctx = canvas.getContext('2d'), total = n + quiet * 2;
+      var scale = Math.floor(canvas.width / total);
+      var off = Math.floor((canvas.width - scale * total) / 2);
+      ctx.fillStyle = opts.light || '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = opts.dark || '#1E293B';
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+        if (mod[r][c]) ctx.fillRect(off + (c + quiet) * scale, off + (r + quiet) * scale, scale, scale);
+      }
+    }
+    return { encode: encode, draw: draw };
+  })();
+
+  /* 카드 뒷면 미니 QR 2종 */
+  var miniQrs = document.querySelectorAll('canvas.qr-mini');
+  for (var qi = 0; qi < miniQrs.length; qi++) {
+    try { BoQR.draw(miniQrs[qi], miniQrs[qi].getAttribute('data-qr-url')); } catch (e) {}
+  }
+
+  /* ---------- QR 모달 ---------- */
+  var QR_DATA = {
+    share: { url: CARD_URL, label: '이 디지털 명함', desc: '이 디지털 명함 주소입니다. 상대방 카메라로 비추면 명함이 바로 열립니다.' },
+    home: { url: HOME_URL, label: '공식 홈페이지', desc: '경주 보문채펜션 공식 홈페이지로 연결됩니다.' },
+    booking: { url: BOOKING_URL, label: '실시간 예약', desc: '보문채펜션 실시간 예약 페이지로 바로 연결됩니다.' }
+  };
+  var qrModal = $('qrModal'), qrCanvas = $('qrCanvas'), qrUrlEl = $('qrUrl'), qrDescEl = $('qrDesc');
+  var qrCurrent = 'share';
+  var lastFocus = null;
+
+  function renderQr(key) {
+    var d = QR_DATA[key] || QR_DATA.share;
+    qrCurrent = key;
+    try {
+      BoQR.draw(qrCanvas, d.url);
+      qrCanvas.setAttribute('aria-label', d.label + ' QR 코드: ' + d.url);
+    } catch (e) {}
+    qrUrlEl.textContent = d.url;
+    qrDescEl.textContent = d.desc;
+    var tabs = qrModal.querySelectorAll('.qr-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-qr') === key;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+  function openQr(key) {
+    lastFocus = document.activeElement;
+    qrModal.hidden = false;
+    qrModal.removeAttribute('aria-hidden');
+    qrModal.removeAttribute('data-mb-forced');
+    qrModal.style.display = '';
+    qrModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderQr(key || 'share');
+    var x = qrModal.querySelector('.modal-x');
+    if (x) { try { x.focus(); } catch (e) {} }
+  }
+  function closeQr() {
+    qrModal.classList.remove('open');
+    qrModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+  $('btnQR').addEventListener('click', function () { openQr('share'); });
+  qrModal.addEventListener('click', function (e) {
+    if (e.target === qrModal) closeQr();
+    var t = e.target.closest ? e.target.closest('[data-close],.qr-tab') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-close')) { closeQr(); return; }
+    if (t.classList.contains('qr-tab')) renderQr(t.getAttribute('data-qr'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && qrModal.classList.contains('open')) closeQr();
+  });
+  $('qrSave').addEventListener('click', function () {
+    var name = 'bomunchae-card-qr-' + qrCurrent + '.png';
+    if (qrCanvas.toBlob) {
+      qrCanvas.toBlob(function (blob) {
+        if (blob) { downloadBlob(blob, name); toast('QR 코드 이미지를 저장했습니다.'); }
+        else toast('이미지 저장에 실패했습니다.');
+      }, 'image/png');
+    } else {
+      try {
+        var a = document.createElement('a');
+        a.href = qrCanvas.toDataURL('image/png');
+        a.download = name;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        toast('QR 코드 이미지를 저장했습니다.');
+      } catch (e) { toast('이미지 저장에 실패했습니다.'); }
+    }
+  });
+  $('qrCopy').addEventListener('click', function () {
+    var d = QR_DATA[qrCurrent] || QR_DATA.share;
+    copyText(d.url, d.label + ' 링크를 복사했습니다.');
+  });
+
+  /* ---------- 3D 명함 플립 + 틸트 ---------- */
+  var scene = $('cardScene'), btnFront = $('btnFront'), btnBack = $('btnBack');
+  var isFlipped = false;
+
+  function setFlipped(v) {
+    isFlipped = !!v;
+    scene.classList.toggle('flipped', isFlipped);
+    scene.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+    scene.setAttribute('aria-label', isFlipped ? '명함 뒷면입니다. 누르거나 Enter를 누르면 앞면으로 뒤집힙니다.' : '명함 앞면입니다. 누르거나 Enter를 누르면 뒷면으로 뒤집힙니다.');
+    btnFront.classList.toggle('on', !isFlipped);
+    btnBack.classList.toggle('on', isFlipped);
+    btnFront.setAttribute('aria-selected', !isFlipped ? 'true' : 'false');
+    btnBack.setAttribute('aria-selected', isFlipped ? 'true' : 'false');
+  }
+  function toggleFlip() { setFlipped(!isFlipped); }
+
+  scene.addEventListener('click', toggleFlip);
+  scene.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+  });
+  btnFront.addEventListener('click', function () { setFlipped(false); });
+  btnBack.addEventListener('click', function () { setFlipped(true); });
+  $('btnFlip').addEventListener('click', toggleFlip);
+
+  function resetTilt() {
+    scene.classList.remove('tilting');
+    scene.style.setProperty('--tx', '0deg');
+    scene.style.setProperty('--ty', '0deg');
+  }
+  scene.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    var r = scene.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width - 0.5;
+    var py = (e.clientY - r.top) / r.height - 0.5;
+    scene.classList.add('tilting');
+    scene.style.setProperty('--ty', (px * 12).toFixed(2) + 'deg');
+    scene.style.setProperty('--tx', (-py * 8).toFixed(2) + 'deg');
+  });
+  scene.addEventListener('pointerleave', resetTilt);
+  window.addEventListener('blur', resetTilt);
+
+  /* ---------- 3D 뷰어 (탭 전환 + 드래그 틸트) ---------- */
+  var VIEW_DATA = {
+    diorama: {
+      src: 'assets/diorama.webp',
+      alt: '여름 수영장과 겨울 실내 숯불 바베큐·불멍을 함께 담은 사계절 3D 디오라마',
+      title: '사계절 3D 디오라마',
+      desc: '왼쪽은 여름의 대형 수영장과 초록 정원, 오른쪽은 눈 덮인 겨울의 2층 우드 펜션과 실내 난로 숯불 바베큐장·불멍을 한 장에 담은 사계절 콘셉트입니다.',
+      tags: [['tq', '여름 수영장 8m×30m'], ['am', '겨울 무료 불멍'], ['am', '실내 숯불 바베큐']]
+    },
+    hero: {
+      src: 'assets/hero.webp',
+      alt: '밝은 낮 햇살 아래 2층 우드 목조 펜션과 대형 수영장, 불멍 공간을 담은 경주 보문채펜션 3D 콘셉트',
+      title: '햇살 아래 3D 렌더링',
+      desc: '밝은 낮 햇살 아래 2층 우드 목조 펜션과 대형 수영장, 불멍 공간을 담은 3D 콘셉트입니다. 여름 낮의 보문채 분위기를 미리 만나 보세요.',
+      tags: [['tq', '대형 수영장'], ['am', '불멍 공간'], ['tq', '2층 우드 목조 펜션']]
+    }
+  };
+  var viewerPlane = $('viewerPlane'), viewerImg = $('viewerImg');
+  var viewerTitle = $('viewerTitle'), viewerDesc = $('viewerDesc'), viewerTags = $('viewerTags');
+  var vTabs = document.querySelectorAll('.vtab');
+  function setView(key) {
+    var d = VIEW_DATA[key] || VIEW_DATA.diorama;
+    viewerImg.src = d.src;
+    viewerImg.alt = d.alt;
+    viewerTitle.textContent = d.title;
+    viewerDesc.textContent = d.desc;
+    viewerTags.innerHTML = '';
+    for (var i = 0; i < d.tags.length; i++) {
+      var li = document.createElement('li');
+      li.className = d.tags[i][0];
+      li.textContent = d.tags[i][1];
+      viewerTags.appendChild(li);
+    }
+    for (var j = 0; j < vTabs.length; j++) {
+      var on = vTabs[j].getAttribute('data-view') === key;
+      vTabs[j].classList.toggle('on', on);
+      vTabs[j].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+  for (var vi = 0; vi < vTabs.length; vi++) {
+    vTabs[vi].addEventListener('click', function () { setView(this.getAttribute('data-view')); });
+  }
+  (function initViewerDrag() {
+    var dragging = false, sx = 0, sy = 0, baseX = 7, baseY = -5;
+    function apply(nx, ny) {
+      viewerPlane.style.setProperty('--vy', nx.toFixed(2) + 'deg');
+      viewerPlane.style.setProperty('--vx', ny.toFixed(2) + 'deg');
+    }
+    viewerPlane.addEventListener('pointerdown', function (e) {
+      dragging = true; sx = e.clientX; sy = e.clientY;
+      baseX = parseFloat(viewerPlane.style.getPropertyValue('--vy')) || 7;
+      baseY = parseFloat(viewerPlane.style.getPropertyValue('--vx')) || -5;
+      viewerPlane.classList.add('dragging');
+      try { viewerPlane.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    viewerPlane.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      var nx = Math.max(-24, Math.min(24, baseX + dx * 0.12));
+      var ny = Math.max(-18, Math.min(18, baseY - dy * 0.1));
+      apply(nx, ny);
+    });
+    function end() { dragging = false; viewerPlane.classList.remove('dragging'); }
+    viewerPlane.addEventListener('pointerup', end);
+    viewerPlane.addEventListener('pointercancel', end);
+    viewerPlane.addEventListener('pointerleave', function () { if (dragging) end(); });
+    viewerPlane.addEventListener('dblclick', function () { apply(7, -5); });
+  })();
+
+  /* ---------- 초기 상태 ---------- */
+  setFlipped(false);
+})();
+</script>
+
+<script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
+</body>
+</html>
