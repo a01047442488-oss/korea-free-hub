@@ -1,7 +1,7 @@
-/* 공공수요 1번지 (Public Demand 1st) v1.0 — 오프라인 셸 캐시 서비스워커 */
+/* 공공수요 1번지 (Public Demand 1st) v1.1 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'public-demand-1st-v1.0.0';
+var CACHE_NAME = 'public-demand-1st-v1.1.0';
 var SHELL_FILES = [
   './',
   './index.html',
@@ -27,7 +27,8 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+        /* 자기 prefix(public-demand-1st-*) 캐시만 삭제 — 같은 오리진의 다른 앱 캐시는 건드리지 않는다 */
+        return Promise.all(keys.filter(function (k) { return k.indexOf('public-demand-1st-') === 0 && k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
       })
       .then(function () { return self.clients.claim(); })
   );

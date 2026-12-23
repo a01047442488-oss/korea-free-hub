@@ -1,5 +1,5 @@
 /*!
- * 공공수요 1번지 (Public Demand 1st) v1.0 — 자체 제작 데이터 모듈
+ * 공공수요 1번지 (Public Demand 1st) v1.1 — 자체 제작 데이터 모듈
  * · 모든 예시 공고는 '예시 데이터'이며 실제 공고가 아닙니다.
  * · 외부 CDN·외부 API 호출 0건. 공식 공공기관 명칭·공식 사이트 주소만 안내 링크로 표기합니다.
  */
@@ -9,7 +9,7 @@
   var PD1_DATA = {
     appName: '공공수요 1번지',
     appNameEn: 'Public Demand 1st',
-    version: '1.0',
+    version: '1.1',
     slogan: '전국의 공공수요, 한 번에 읽고 바로 연결!',
 
     /* ── 7대 수요 카테고리 ── */
@@ -268,7 +268,7 @@
       { group: 'os', label: '글로벌 RFP 분석·제안 자동화형', direction: '단방향 — 제안서 자동 작성', strength: '제안서 생성 자동화', weakness: '수요 발굴·공급처 중개 없음', diff: '매칭 → 문서 → 수익 시뮬레이션 일체형' },
       { group: 'os', label: '글로벌 조달 시장 인텔리전스형', direction: '단방향 — 시장·경쟁 분석', strength: '시장 인사이트', weakness: '실행 도구 부족', diff: '실행 중심 CRM·파이프라인·법적 안전선 내장' },
       { group: 'os', label: '글로벌 무료 공고 알림형', direction: '단방향 — 공고 알림', strength: '무료 알림', weakness: '분석·중개·수익화 없음', diff: '수요 의도 분석 + 4대 수익 트랙 시뮬레이터' },
-      { group: 'self', label: '공공수요 1번지 (Public Demand 1st)', direction: '양방향 B2G 수요·중개 허브 — 발주 수요와 공급·중개를 동시에 연결', strength: '7대 수요 의도 분류, 4경로 추천, 공급처 매칭 CRM, 4수익 트랙, 문서함, 법적 안전선, 오프라인 PWA', weakness: 'v1.0은 브라우저 로컬 시뮬레이션·워크벤치(OpenAPI 연동 전)', diff: '—' }
+      { group: 'self', label: '공공수요 1번지 (Public Demand 1st)', direction: '양방향 B2G 수요·중개 허브 — 발주 수요와 공급·중개를 동시에 연결', strength: '7대 수요 의도 분류, 4경로 추천, 공급처 매칭 CRM, 4수익 트랙, 문서함, 법적 안전선, 오프라인 PWA', weakness: 'v1.1은 브라우저 로컬 워크벤치 + LH 매입약정·농지은행 공개 확인 스냅샷(OpenAPI 연동 전)', diff: '—' }
     ],
 
     /* ── 불법 vs 합법 10대 체크리스트 ── */
@@ -291,12 +291,14 @@
       { id: 'a2', title: '「나라장터 입찰공고정보서비스」 검색 후 활용신청', desc: '입찰공고정보서비스는 무료로 활용신청할 수 있으며, 승인되면 실시간 조회가 가능합니다.' },
       { id: 'a3', title: '인증키(Encoding/Decoding) 발급 확인', desc: '발급된 서비스 키는 앱이 아니라 안전한 서버 환경변수에 보관하세요.' },
       { id: 'a4', title: '7일 조회 제한·일일 트래픽 확인', desc: '나라장터 입찰공고정보서비스는 조회 기간이 7일로 제한되며, 일일 트래픽 한도가 있습니다.' },
-      { id: 'a5', title: 'v1.1 서버 연동 준비 — 엔드포인트 메모', desc: '안내용 엔드포인트: https://apis.data.go.kr/1230000/ad/BidPublicInfoService — v1.0 앱은 외부 호출 없이 로컬에서만 동작합니다.' }
+      { id: 'a5', title: '차기 서버 연동 준비 — 엔드포인트 메모', desc: '안내용 엔드포인트: https://apis.data.go.kr/1230000/ad/BidPublicInfoService — v1.1 앱은 외부 호출 없이 로컬에서만 동작합니다.' }
     ],
 
-    /* ── 정직한 한계 6항목 ── */
+    /* ── 정직한 한계 8항목 ── */
     limits: [
-      '실시간 나라장터 API 미연동 — v1.0은 브라우저 로컬 기반 실전형 시뮬레이션·워크벤치이며, 공공데이터포털 OpenAPI 서버 연동은 v1.1 예정입니다.',
+      '실시간 나라장터 API 미연동 — v1.1은 브라우저 로컬 기반 실전형 워크벤치이며, 공공데이터포털 OpenAPI 서버 연동은 아직 예정 단계입니다.',
+      'v1.1의 LH 매입약정·농지은행 추천 보드는 2026-12-23 공개 확인 스냅샷 — 실시간 API 자동 연동이 아니며, 마감·자격·서류는 공식 공고 원문에서 최종 확인해야 합니다.',
+      'LH 매입약정·농지은행 항목의 D-Day는 접수 마감일 기준으로 자동 계산됩니다. 접수 시간·방문 예약·우편 도착 기준은 공고문을 따로 확인해야 합니다.',
       '예시 공고 21건은 모두 예시 데이터 — 실제 공고가 아니며, 실제 입찰 여부·마감·예산은 발주기관 공식 공고문에서 확인해야 합니다.',
       '가짜 실시간 건수·가짜 낙찰률·가짜 경쟁률을 표시하지 않습니다. 모든 수치는 사용자가 입력한 값과 공개된 공식 요율표에 근거합니다.',
       '공인중개사 중개보수 요율표는 참고용입니다. 주택 요율은 공인중개사법 시행규칙, 비주택은 지자체 조례에 따르므로 최신 요율을 공인중개사협회·지자체에서 확인하세요.',
@@ -315,8 +317,194 @@
       { name: '한국전력공사', url: 'https://www.kepco.co.kr' },
       { name: '한국수력원자력', url: 'https://www.khnp.co.kr' },
       { name: '국방전자조달(D2B)', url: 'https://www.d2b.go.kr' },
-      { name: '온비드', url: 'https://www.onbid.co.kr' }
-    ]
+      { name: '온비드', url: 'https://www.onbid.co.kr' },
+      { name: 'LH청약플러스 (주택매입공고)', url: 'https://apply.lh.or.kr' },
+      { name: '농지은행 통합포털', url: 'https://www.fbo.or.kr/' },
+      { name: '대한민국 정책브리핑', url: 'https://www.korea.kr' }
+    ],
+
+    /* ── LH 매입약정 · 농지은행 추천 보드 (v1.1 신규 · 2026-12-23 공개 확인 스냅샷) ──
+       · 실시간 API 자동 연동이 아니라 2026-12-23 공개 확인 내용을 정리한 정적 스냅샷입니다.
+       · 실제 공고·공식 정책·공식 안내를 배지로 구분하고, 예시 데이터(분석기 예시 공고 21건)와 엄격히 나눕니다. */
+    lhBoard: {
+      asOf: '2026-12-23',
+      asOfLabel: '2026-12-23 확인',
+      snapshotTitle: '정적 스냅샷 — 실시간 API 자동 연동이 아닙니다',
+      snapshotNote: '2026-12-23 공개 검색과 공식 페이지에서 확인한 내용을 정리한 스냅샷입니다. 마감·접수 방법·제출 서류는 반드시 공식 공고 원문에서 최종 확인하세요.',
+      badges: [
+        { key: 'notice', text: '실제 공고 · 12/23 확인', desc: 'LH청약플러스 주택매입공고·공지사항 페이지에서 2026-12-23 직접 확인' },
+        { key: 'policy', text: '공식 정책 · 12/23 확인', desc: '정부·공공기관 공식 보도자료·정책브리핑에서 확인' },
+        { key: 'guide', text: '공식 안내 · 12/23 확인', desc: 'LH·농지은행 공식 안내·QnA·포털에서 확인' },
+        { key: 'example', text: '예시 데이터', desc: '공고 의도 분석기의 예시 공고 21건 — 실제 공고 아님' }
+      ],
+      filters: [
+        { id: 'all', name: '전체', icon: 'pdi-hub' },
+        { id: 'new', name: '신축 매입약정', icon: 'pdi-building' },
+        { id: 'existing', name: '구축·기존주택', icon: 'pdi-key' },
+        { id: 'farmland', name: '농지은행', icon: 'pdi-land' }
+      ],
+      items: [
+        {
+          id: 'lh-ggbuk-5', types: ['new'], badge: 'notice', status: '접수중', short: '경기북부 5차',
+          title: "(경기북부) '26-5차 민간 신축 매입약정 방식 매입 공고",
+          org: 'LH 한국토지주택공사 · 경기북부지역본부', region: '경기',
+          posted: '2026-11-25', deadline: '2026-12-24', deadlineTime: '17:00',
+          period: '2026.11.25.(수) ~ 2026.12.24.(목) 17:00',
+          method: '방문 및 우편접수 — 방문 시 사전예약 필수 (월~금 09:30~11:00 / 13:30~17:00)',
+          phone: '02-6390-5974, 02-6363-0444',
+          highlight: '지목이 임야인 필지도 신청 가능',
+          bullets: [
+            '이번 공고는 지목이 임야인 필지도 신청 가능 — 임야 소유 토지주에게 기회',
+            '접수시간: 월~금 09:30~11:00 / 13:30~17:00 (공휴일·주말 제외)',
+            '방문접수는 사전예약 필수, 우편접수 가능(상세 내용은 공고문 참고)',
+            '마감 2026.12.24 17:00 — 12/23 기준 사실상 마지막 접수일'
+          ],
+          matchPoints: ['토지주 — 신축 매입약정으로 부지 매도 검토', '공인중개사 — 부지 발굴·권리관계 확인·정식 중개', '시행사·건축사 — 기획·설계·시공 참여'],
+          links: [
+            { label: 'LH청약플러스 공고 원문', url: 'https://apply.lh.or.kr/lhapply/apply/pch/view.do?mi=1076&pchPanSn=1767' },
+            { label: 'LH청약플러스 주택매입공고', url: 'https://apply.lh.or.kr' }
+          ],
+          related: ['pilji']
+        },
+        {
+          id: 'lh-incheon-4', types: ['new'], badge: 'notice', status: '접수중', short: '인천 4차',
+          title: '인천지역본부 2026년 민간 신축 매입약정 방식 4차 매입공고',
+          org: 'LH 한국토지주택공사 · 인천지역본부', region: '인천',
+          posted: '2026-12-07', deadline: '2026-12-29', deadlineTime: '15:00',
+          period: '2026.12.14.(월) ~ 2026.12.29.(화) 15:00 (토·일·공휴일 제외)',
+          method: '방문접수만 인정 (이메일·우편 접수 효력 없음)',
+          phone: '032-890-5433 (LH 인천지역본부 주택매입상담실)',
+          highlight: '사전검토 메일(12/22 23:59)은 종료 — 방문 일정 예약은 문의처로',
+          bullets: [
+            '접수처: LH 인천지역본부 주택매입상담실 — 인천 남동구 논현로46번길 23, 4층',
+            '사전검토 서비스는 접수 마감 1주일 전(2026.12.22 23:59) 종료 — 지금은 문의처로 방문접수 일정 예약',
+            '필수 제출 도면은 건축사 CAD→PDF만 인정 — 「필지가설계3D」는 사업 기획·가설계 참고용',
+            '토지주·시행사·건축사·공인중개사 모두 알선·참여 검토 가능'
+          ],
+          matchPoints: ['토지주 — 신축 매입약정으로 부지 매도 검토', '공인중개사 — 부지 발굴·권리관계 확인·정식 중개', '시행사·건축사 — 기획·설계·시공 참여'],
+          links: [
+            { label: 'LH청약플러스 공고 원문', url: 'https://apply.lh.or.kr/lhapply/apply/pch/view.do?mi=1076&pchPanSn=1777' },
+            { label: 'LH청약플러스 주택매입공고', url: 'https://apply.lh.or.kr' }
+          ],
+          related: ['pilji']
+        },
+        {
+          id: 'lh-policy-1222', types: ['new', 'existing'], badge: 'policy', status: '2026-12-22 발표',
+          title: '국무회의 확정 — LH 매입임대·신축매입임대 확대 (3대 민생 프로젝트 주거 분야)',
+          org: '국토교통부 · 대한민국 정책브리핑', region: '전국',
+          posted: '2026-12-22', deadline: null, deadlineTime: '',
+          period: '2026.12.22 제54회 국무회의 확정·발표',
+          method: '세부 시행·공고는 LH청약플러스·지역본부 공고에서 확인',
+          phone: 'LH청약플러스 공고·지역본부 문의처 확인',
+          highlight: '신축매입약정 가격산정 개선 — 수도권 전역 확대',
+          bullets: [
+            '3개월 이상 공실 LH 임대주택 — 입주자 모집 시 소득·자산 기준 한시 폐지',
+            '신축매입임대 매입가격 산정 개선(공사비 상승분 반영) — 수도권 전역 확대, 내년 착공분까지',
+            'LH 미분양 매입확약 — 2028년 착공분까지 수도권 규제지역 내 민간택지 아파트·연립주택으로 확대',
+            '빈 지식산업센터 등 비주거→주거 전환 LH 시범사업 — 연간 2,000호',
+            '신축매입임대 입주자 모집 시기를 골조공사 착수 직후(입주 약 1년 6개월 전)부터 조기 모집'
+          ],
+          matchPoints: ['토지주·시행사 — 신축매입임대·미분양 매입확약 검토', '공인중개사 — 매입 대상 부지·건물 발굴·정식 중개', '임대주택 예비 입주자 — 공실 입주 기준 완화 확인'],
+          links: [
+            { label: '대한민국 정책브리핑 원문', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148978501' },
+            { label: '보도 확인 (2026-12-22)', url: 'https://www.fnnews.com/news/202612221036408191' }
+          ],
+          related: []
+        },
+        {
+          id: 'lh-seoul-existing-qna', types: ['existing'], badge: 'guide', status: '게시 2026-12-09',
+          title: "[서울본부 기존주택] 2026년 기존주택 매입 QnA ('26.12.09. 기준)",
+          org: 'LH 한국토지주택공사 · 서울지역본부 주택매입팀', region: '서울',
+          posted: '2026-12-09', deadline: null, deadlineTime: '',
+          period: '게시일 2026-12-09 (2026년 서울지역 기존주택 4차 매입 공고 관련)',
+          method: 'LH청약플러스 → 주택매도 → 주택매입공고',
+          phone: '지역본부 공고문·문의처 확인',
+          highlight: '지역별 기존주택 매입 신청 전 공식 QnA 확인 필수',
+          bullets: [
+            '2026.12.09 기준 「2026년 서울지역 기존주택 4차 매입 공고」 관련 QnA',
+            '서울 외 매도신청은 신청하고자 하는 소재지 담당 지역본부 공고문 확인',
+            '신청 전 반드시 공고문 원문 확인 — QnA는 이해를 돕기 위한 참고자료',
+            '공고문 확인 경로: LH청약플러스 → 주택매도 → 주택매입공고'
+          ],
+          matchPoints: ['기존주택(구축) 소유자 — 매도 신청 전 QnA·공고문 확인', '공인중개사 — 기존주택 매입 대상 발굴·정식 중개'],
+          links: [
+            { label: 'LH청약플러스 공지 원문', url: 'https://apply.lh.or.kr/lhapply/apply/noti/an/view.do?bbsSn=9102432661&ccrCnntSysDsCd=02&mi=1079' },
+            { label: 'LH청약플러스 주택매입공고', url: 'https://apply.lh.or.kr' }
+          ],
+          related: []
+        },
+        {
+          id: 'farmland-budget-2027', types: ['farmland'], badge: 'policy', status: '2026-12-09 발표',
+          title: '2027년 공공임대용 농지매입 예산 역대 최대 2조 3,947억 원 확보',
+          org: '농림축산식품부 · 한국농어촌공사', region: '전국',
+          posted: '2026-12-09', deadline: null, deadlineTime: '',
+          period: '2026.12.09 농림축산식품부 보도자료',
+          method: '농지은행 통합포털 또는 농지 소재지 한국농어촌공사 지사',
+          phone: '1577-7770 (농지은행 고객상담)',
+          highlight: '대기물량 3,220ha 전량 해소',
+          bullets: [
+            '공공임대용 농지 6,220ha 매입 — 정부안 3,000ha에서 확대, 대기물량 3,220ha 전량 해소',
+            '청년·후계농 등 약 7,500명에게 공급',
+            '농지연금 예산 3,809억 원 — 기존 가입 대기수요 해소, 신규 약 6,160명 지원',
+            '2025년 예산 9,625억·물량 2,500ha 대비 예산·물량 모두 2.5배 수준',
+            '임대차 특별정비기간 농지은행 임대수탁 신규 계약 4만 건 돌파(1만 3,529ha)'
+          ],
+          matchPoints: ['농지 소유자(고령 농업인) — 매도·농지연금 상담', '공인중개사 — 농지 매매·임대 중개, 농지거래e음 매물 등록', '청년·후계농 — 공공임대 농지 신청'],
+          links: [
+            { label: '대한민국 정책브리핑 보도자료', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148977583' },
+            { label: '농지은행 통합포털', url: 'https://www.fbo.or.kr/' }
+          ],
+          related: ['nodaji']
+        },
+        {
+          id: 'farmland-eum', types: ['farmland'], badge: 'guide', status: '2026-07 개통 · 12월 홍보 중',
+          title: '농지거래e음(농지 직거래 플랫폼) · 농지은행 통합포털',
+          org: '농림축산식품부 · 한국농어촌공사', region: '전국',
+          posted: '2026-07-07', deadline: null, deadlineTime: '',
+          period: '2026.07.07 개통 — 2026.12 지자체 집중 홍보 중',
+          method: '농지은행 통합포털(fbo.or.kr) 접속 → 회원가입 → 매물등록',
+          phone: '1577-7770 (평일 09:00~18:00, 점심 12:00~13:00 제외)',
+          highlight: '안심번호로 매수자·임차인과 직접 거래',
+          bullets: [
+            '농지 소유자와 공인중개사가 매매·임대 매물을 등록하면 안심번호로 직접 거래',
+            '농지은행에 임대 위탁된 농지 정보도 지도로 확인',
+            '2026년 7월부터 농업인이 매도 희망 농지 정보를 직접 등록 가능',
+            '주요 기능: 농지 사진, GIS 지도검색, 경작정보·안심번호 제공'
+          ],
+          matchPoints: ['공인중개사 — 농지 매매·임대 매물 등록·중개', '농지 소유자 — 직거래·임대 위탁 검토', '청년·귀농인 — 매물 검색'],
+          links: [
+            { label: '농지은행 통합포털 (농지거래e음)', url: 'https://www.fbo.or.kr/' },
+            { label: '대한민국 정책브리핑 보도자료 (2026-07-07)', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156769884' }
+          ],
+          related: ['nodaji']
+        }
+      ],
+
+      checklist: [
+        { id: 'lhc1', text: '내 필지(건물)의 지목·용도지역·권리관계 확인 — 임야 가능 여부는 공고문별로 다름' },
+        { id: 'lhc2', text: 'LH청약플러스 공고문 원문·매입신청서식·설계시공가이드라인 다운로드 확인' },
+        { id: 'lhc3', text: '접수 방법(방문/우편)·접수 시간·사전예약 여부 확인 — 이메일 접수 인정 여부도 확인' },
+        { id: 'lhc4', text: '「필지가설계3D」로 배치·매스 사전 기획(참고용) — 필수 제출 도면은 건축사 CAD→PDF' },
+        { id: 'lhc5', text: '건축·인허가 사전검토 (건폐율·용적률·높이·주차·도로 접면)' },
+        { id: 'lhc6', text: '매입가격 산정 방식·공사비·일정 사업성 검토 (신축매입임대 가격산정 개선 확인)' },
+        { id: 'lhc7', text: '공인중개사 중개 시 중개보수·권리관계 확인, 이해상충 방지' },
+        { id: 'lhc8', text: '농지는 농지은행 통합포털·농지거래e음에서 상담(1577-7770)·매물 등록 확인' },
+        { id: 'lhc9', text: '제출 전 공식 공고문에서 자격·서류·마감 최종 확인' }
+      ],
+
+      portals: [
+        { id: 'lh', name: 'LH청약플러스 — 주택매입공고', desc: '신축 매입약정·기존주택 매입 공고와 신청서식 원문', url: 'https://apply.lh.or.kr', icon: 'pdi-building' },
+        { id: 'fbo', name: '농지은행 통합포털', desc: '농지 매입·임대·연금, 농지거래e음 · 상담 1577-7770', url: 'https://www.fbo.or.kr/', icon: 'pdi-land' },
+        { id: 'g2b', name: '조달청 나라장터', desc: '물품·용역·공사 입찰공고·사전규격', url: 'https://www.g2b.go.kr', icon: 'pdi-gov' },
+        { id: 'onbid', name: '온비드', desc: '국·공유지·공유재산 매각·임대 입찰', url: 'https://www.onbid.co.kr', icon: 'pdi-key' },
+        { id: 'korea', name: '대한민국 정책브리핑', desc: '정부 정책 보도자료·브리핑 원문', url: 'https://www.korea.kr', icon: 'pdi-book' }
+      ],
+
+      related: [
+        { id: 'nodaji', name: '경매노다지 (Auction Nodaji)', tag: '농지연금·산지연금·주택연금 판별', desc: '연금 3종 판별과 경매·개발·3D 매스 종합 레이더', url: 'https://sangjun-park-psj.github.io/auction-nodaji/', icon: 'pdi-medal' },
+        { id: 'pilji', name: '필지가설계3D', tag: '신축 매입약정 사전 가설계', desc: '사업 기획·가설계 참고용 3D — 제출 도면은 건축사 CAD→PDF', url: 'https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/', icon: 'pdi-crane' }
+      ]
+    }
   };
 
   window.PD1_DATA = PD1_DATA;
