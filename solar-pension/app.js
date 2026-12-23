@@ -957,7 +957,10 @@
         '<div class="chip">1년차 순현금<b>' + fmtEok(a.firstYearNet) + '</b></div>' +
         '<div class="chip">연 자기자본 수익률<b>' + (a.roe === null ? '—' : pct(a.roe)) + '</b></div>' +
         '<div class="chip">20년 대출 이자 합계<b>' + fmtEok(a.totalInterest) + '</b></div>' +
-        '<div class="chip">연 감가(비현금)<b>' + fmtEok(a.depAnnual) + '</b></div>';
+        '<div class="chip">연 감가(비현금)<b>' + fmtEok(a.depAnnual) + '</b></div>' +
+        '<div class="chip">연 운영비 구성 (유지관리+보험+안전관리자)<b>' + fmtEok(m.kw * m.om) + ' + ' + fmtEok(m.kw * m.ins) + ' + ' + fmtEok(m.safety) + '</b></div>' +
+        '<div class="chip">1년차 이자 구성 (부동산+정책)<b>' + fmtEok(model.f.reLoan * m.reLoanRate / 100) + ' + ' + fmtEok(model.f.loan * m.policyRate / 100) + '</b></div>' +
+        '<div class="chip">패널 효율저하<b>연 ' + m.degrade + '%</b></div>';
     }
     if (!tbody) return;
     var bepYear = (a.bep !== null && a.bep > 0) ? Math.ceil(a.bep) : -1;

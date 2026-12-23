@@ -1,7 +1,7 @@
 /* 태양광 노후든든 (v1.0) — network-first 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'solar-pension-v1.0.0';
+var CACHE_NAME = 'solar-pension-v1.0.1';
 var SHELL_FILES = [
   './',
   './index.html',
