@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>태양광 노후든든 — 태양광 수익으로 노후가 든든하다</title>
+<meta name="description" content="태양광 노후든든 v1.0 — 태양광 수익으로 노후가 든든하다. 공장·창고 지붕형, 영농형, 노지형 태양광의 경·공매 물건 발굴부터 3대 수익 대안(직접 설치·지붕 임대·복합 이중 수익) 비교, 정부 지원금·정책금융 차감 후 실제 자부담, 20년 대출 상환·현금흐름·손익분기(BEP), 보수/기준/낙관 시나리오, 구조안전·지상권 리스크 12항목, 7단계 로드맵까지 한 곳에서. 100% 무료 오프라인 PWA.">
+<meta name="theme-color" content="#0b6bcb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="태양광 노후든든">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script src="../shared/pwa-install.js" defer data-app="태양광 노후든든" data-sw="sw.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     자체 제작 3D 글로시 인라인 SVG 아이콘 (외부 자산 0건)
+     ============================================================ -->
+<svg id="spDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="spg-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="spg-deepsky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#1d4ed8"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+    <linearGradient id="spg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="spg-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="spg-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <linearGradient id="spg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="spg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="spg-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".5" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+    <linearGradient id="spg-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".5" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <linearGradient id="spg-lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bef264"/><stop offset=".5" stop-color="#84cc16"/><stop offset="1" stop-color="#3f6212"/></linearGradient>
+    <linearGradient id="spg-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".42" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    <radialGradient id="spg-gloss" cx=".28" cy="16%" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="sps-shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#0b1030" flood-opacity=".35"/></filter>
+  </defs>
+
+  <!-- 태양 (로고) -->
+  <symbol id="spi-sun" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-sun)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><g filter="url(#sps-shadow)"><circle cx="32" cy="32" r="11" fill="#fff"/><circle cx="32" cy="32" r="7.4" fill="#fbbf24"/><path d="M32 13v6M32 45v6M13 32h6M45 32h6M18.6 18.6l4.2 4.2M41.2 41.2l4.2 4.2M45.4 18.6l-4.2 4.2M22.8 41.2l-4.2 4.2" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g></symbol>
+  <!-- 레이더 -->
+  <symbol id="spi-radar" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-deepsky)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)" fill="none" stroke="#fff" stroke-width="3"><circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="9" opacity=".8"/><path d="M32 32L44 20" stroke="#fde68a" stroke-width="3.6" stroke-linecap="round"/></g><circle cx="41" cy="25" r="3.4" fill="#fde68a" filter="url(#sps-shadow)"/></symbol>
+  <!-- 계산기 -->
+  <symbol id="spi-calc" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-emerald)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><rect x="17" y="13" width="30" height="38" rx="6" fill="#fff"/><rect x="22" y="18" width="20" height="8" rx="2.4" fill="#a7f3d0"/><rect x="22" y="30" width="5.4" height="5.4" rx="1.4" fill="#10b981"/><rect x="29.4" y="30" width="5.4" height="5.4" rx="1.4" fill="#10b981"/><rect x="36.8" y="30" width="5.4" height="5.4" rx="1.4" fill="#10b981"/><rect x="22" y="38" width="5.4" height="5.4" rx="1.4" fill="#6ee7b7"/><rect x="29.4" y="38" width="5.4" height="5.4" rx="1.4" fill="#6ee7b7"/><rect x="36.8" y="38" width="5.4" height="5.4" rx="1.4" fill="#fbbf24"/></g></symbol>
+  <!-- 은행/지원금 -->
+  <symbol id="spi-bank" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gold)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)" fill="#fff"><path d="M32 13l18 10H14z"/><rect x="17" y="26" width="5" height="16" rx="1.5"/><rect x="25" y="26" width="5" height="16" rx="1.5"/><rect x="34" y="26" width="5" height="16" rx="1.5"/><rect x="42" y="26" width="5" height="16" rx="1.5"/><rect x="13" y="44" width="38" height="5" rx="2"/></g></symbol>
+  <!-- 방패/리스크 -->
+  <symbol id="spi-shield" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-violet)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M32 12l17 6v13c0 11-7 18-17 21-10-3-17-10-17-21V18z" fill="#fff"/><path d="M24 32l6 6 11-12" fill="none" stroke="#6d28d9" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+  <!-- 로드맵 (계단깃발) -->
+  <symbol id="spi-route" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-teal)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M14 50h12V39h11V28h13V15" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 15h14l-4 5 4 5H39z" fill="#fde68a"/><circle cx="20" cy="50" r="3.4" fill="#fde68a"/></g></symbol>
+  <!-- 책/안내 -->
+  <symbol id="spi-book" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-sky)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M13 18c6-3 13-3 19 0 6-3 13-3 19 0v27c-6-3-13-3-19 0-6-3-13-3-19 0z" fill="#fff"/><path d="M32 18v27" stroke="#0284c7" stroke-width="2.6"/><path d="M19 27h8M19 33h8M37 27h8M37 33h8" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/></g></symbol>
+  <!-- 번개 -->
+  <symbol id="spi-bolt" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gold)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M36 11L19 36h11l-3 17 19-27H34z" fill="#fff"/></g></symbol>
+  <!-- 지붕 태양광 -->
+  <symbol id="spi-roof" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-deepsky)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M12 34l20-16 20 16v15H12z" fill="#fff"/><path d="M20 30h24v12H20z" fill="#1d4ed8"/><path d="M20 36h24M26.6 30v12M33.3 30v12M40 30v12" stroke="#93c5fd" stroke-width="1.8"/><rect x="27" y="46" width="10" height="9" fill="#bfdbfe"/><circle cx="46" cy="17" r="5" fill="#fde68a"/></g></symbol>
+  <!-- 잎/영농형 -->
+  <symbol id="spi-leaf" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-emerald)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M17 45c2-17 13-27 30-28 1 17-8 29-25 30-2 0-4 0-5-2z" fill="#fff"/><path d="M19 45c8-10 15-16 24-21" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/><path d="M27 38l1 8M33 33l1 6" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/></g></symbol>
+  <!-- 동전 -->
+  <symbol id="spi-coin" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gold)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><circle cx="32" cy="32" r="17" fill="#fff"/><circle cx="32" cy="32" r="13" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="32" y="39" text-anchor="middle" font-size="18" font-weight="900" fill="#b45309" font-family="Arial, sans-serif">₩</text></g></symbol>
+  <!-- 차트 -->
+  <symbol id="spi-chart" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-teal)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><rect x="16" y="34" width="7" height="14" rx="2.5" fill="#fff"/><rect x="28" y="26" width="7" height="22" rx="2.5" fill="#fff"/><rect x="40" y="18" width="7" height="30" rx="2.5" fill="#fde68a"/><path d="M16 44h32" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g></symbol>
+  <!-- 핀 -->
+  <symbol id="spi-pin" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-coral)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M32 12a13 13 0 0 1 13 13c0 10-13 25-13 25S19 35 19 25a13 13 0 0 1 13-13z" fill="#fff"/><circle cx="32" cy="25" r="5" fill="#fb7185"/></g></symbol>
+  <!-- 인쇄 -->
+  <symbol id="spi-print" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-slate)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><rect x="18" y="14" width="28" height="14" rx="2.5" fill="#fff"/><rect x="14" y="25" width="36" height="18" rx="5" fill="#e2e8f0"/><rect x="18" y="35" width="28" height="15" rx="2.5" fill="#fff"/><circle cx="43" cy="31" r="2.4" fill="#10b981"/><path d="M23 41h18M23 45h12" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/></g></symbol>
+  <!-- 공유 -->
+  <symbol id="spi-share" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-sky)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="32" r="5.4" fill="#fff"/><circle cx="45" cy="18" r="5.4" fill="#fff"/><circle cx="45" cy="46" r="5.4" fill="#fff"/><path d="M24 29l16-8M24 35l16 8"/></g></symbol>
+  <!-- 로켓 -->
+  <symbol id="spi-rocket" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-violet)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M32 12c8 5 12 13 12 23l-6 8H26l-6-8c0-10 4-18 12-23z" fill="#fff"/><circle cx="32" cy="28" r="4.4" fill="#8b5cf6"/><path d="M22 37l-6 8 8-2M42 37l6 8-8-2M27 46l5 8 5-8" fill="#fde68a" stroke="#fde68a" stroke-width="2" stroke-linejoin="round"/></g></symbol>
+  <!-- 체크 -->
+  <symbol id="spi-check" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-lime)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M18 33l9 9 19-21" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+  <!-- 건물 -->
+  <symbol id="spi-building" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-orange)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><rect x="18" y="15" width="21" height="34" rx="3.5" fill="#fff"/><rect x="37" y="26" width="11" height="23" rx="3" fill="#ffedd5"/><rect x="23" y="21" width="4.6" height="4.6" rx="1" fill="#f97316"/><rect x="30" y="21" width="4.6" height="4.6" rx="1" fill="#f97316"/><rect x="23" y="29" width="4.6" height="4.6" rx="1" fill="#f97316"/><rect x="30" y="29" width="4.6" height="4.6" rx="1" fill="#f97316"/><rect x="25" y="39" width="7" height="10" rx="1.5" fill="#c2410c"/><rect x="41" y="32" width="4" height="4" rx="1" fill="#fb923c"/><rect x="41" y="39" width="4" height="4" rx="1" fill="#fb923c"/></g></symbol>
+  <!-- 기어 -->
+  <symbol id="spi-gear" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-slate)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><circle cx="32" cy="32" r="11" fill="#fff"/><circle cx="32" cy="32" r="5" fill="#475569"/><path d="M32 13v6M32 45v6M13 32h6M45 32h6M18.5 18.5l4.2 4.2M41.3 41.3l4.2 4.2M45.5 18.5l-4.2 4.2M22.7 41.3l-4.2 4.2" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></symbol>
+  <!-- 문서 -->
+  <symbol id="spi-doc" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-sky)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M20 14h17l9 9v26a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" fill="#fff"/><path d="M37 14v9h9" fill="#bae6fd"/><path d="M24 31h15M24 37h15M24 43h10" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/></g></symbol>
+  <!-- 저울 -->
+  <symbol id="spi-scale" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-violet)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M32 14v34M20 50h24" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M16 20h32" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M16 20l-6 12h12zM48 20l-6 12h12z" fill="#fde68a"/><circle cx="32" cy="14" r="3.4" fill="#fde68a"/></g></symbol>
+  <!-- 별 -->
+  <symbol id="spi-star" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gold)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M32 12l6 13 14 2-10 10 2.4 14L32 44l-12.4 7L22 37 12 27l14-2z" fill="#fff"/></g></symbol>
+  <!-- REC/전력 -->
+  <symbol id="spi-rec" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-coral)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><rect x="14" y="18" width="36" height="13" rx="3.5" fill="#fff"/><rect x="14" y="34" width="36" height="13" rx="3.5" fill="#fff"/><path d="M20 24.5h9M20 40.5h9" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="24.5" r="2.6" fill="#fb7185"/><circle cx="42" cy="40.5" r="2.6" fill="#fb7185"/></g></symbol>
+  <!-- 원화/동전 더 -->
+  <symbol id="spi-wallet" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-emerald)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><rect x="13" y="20" width="38" height="26" rx="6" fill="#fff"/><rect x="33" y="28" width="18" height="10" rx="4" fill="#fde68a"/><circle cx="39" cy="33" r="2.6" fill="#047857"/><path d="M18 20l20-6 3 6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></g></symbol>
+  <!-- 경고 -->
+  <symbol id="spi-warn" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-coral)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M32 14l18 32H14z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M32 26v10" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="41" r="2.4" fill="#e11d48"/></g></symbol>
+  <!-- 하트/관심 -->
+  <symbol id="spi-heart" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-coral)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="url(#spg-gloss)"/><rect x="4" y="4" width="56" height="56" rx="17" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><g filter="url(#sps-shadow)"><path d="M32 48S14 37 14 25a9.5 9.5 0 0 1 18-4.8A9.5 9.5 0 0 1 50 25c0 12-18 23-18 23z" fill="#fff"/></g></symbol>
+</svg>
+
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="태양광 노후든든 홈">
+      <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 64 64" width="42" height="42"><use href="#spi-sun"/></svg></span>
+      <span class="brand-text">
+        <strong>태양광 노후든든</strong>
+        <small>Solar Pension · v1.0</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <button type="button" id="btnShare" class="top-pill" aria-label="공유하기">
+        <svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#spi-share"/></svg><span>공유</span>
+      </button>
+      <button type="button" id="btnInstall" class="top-pill top-pill-main" aria-label="앱 설치">
+        <svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#spi-rocket"/></svg><span>앱 설치</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ── 히어로 ── -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">☀️ 태양광 수익으로 노후가 든든하다 · 2026-12-23 기준</span>
+      <h1>태양광 노후든든</h1>
+      <p class="hero-lead">공장·창고 지붕형, 영농형, 노지형 태양광의 <b>실제 경·공매 물건</b>을 발굴하고, <b>① 직접 설치 ② 지붕·부지 임대 ③ 복합 이중 수익</b>을 정부 지원금·정책금융·대출 상환·20년 현금흐름까지 따져 비교합니다.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary btn-lg" data-go="radar"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><use href="#spi-radar"/></svg> 추천 물건 레이더 보기</button>
+        <button type="button" class="btn btn-ghost btn-lg" data-go="sim"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><use href="#spi-calc"/></svg> 3대 수익 비교 시뮬레이터</button>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div><strong id="statCount">25</strong><span>실제 경매 물건</span></div>
+        <div><strong id="statKw">3,000+</strong><span>예상 설치용량 합(kW)</span></div>
+        <div><strong id="statDisc">34%</strong><span>최대 감정가 할인</span></div>
+        <div><strong id="statDays">5</strong><span>최근 입찰까지(일)</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-sun"><svg viewBox="0 0 64 64" width="96" height="96"><use href="#spi-sun"/></svg></div>
+      <div class="hero-panel hero-panel-a"><svg viewBox="0 0 64 64" width="56" height="56"><use href="#spi-roof"/></svg></div>
+      <div class="hero-panel hero-panel-b"><svg viewBox="0 0 64 64" width="56" height="56"><use href="#spi-leaf"/></svg></div>
+      <div class="hero-panel hero-panel-c"><svg viewBox="0 0 64 64" width="56" height="56"><use href="#spi-coin"/></svg></div>
+      <svg class="hero-art" viewBox="0 0 420 280" role="presentation">
+        <defs>
+          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+          <linearGradient id="hpanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+          <linearGradient id="hgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="420" height="280" rx="28" fill="url(#hsky)"/>
+        <circle cx="330" cy="62" r="46" fill="#fff7cc" opacity=".9"/>
+        <circle cx="330" cy="62" r="30" fill="url(#hgold)"/>
+        <path d="M60 190l120-74 120 74z" fill="#ffffff"/>
+        <path d="M86 186l94-58 94 58z" fill="url(#hpanel)"/>
+        <path d="M120 186l60-37 60 37z" fill="#60a5fa" opacity=".55"/>
+        <path d="M112 150l28 0M140 150l28 0M168 150l28 0M196 150l28 0" stroke="#bfdbfe" stroke-width="2" opacity=".8"/>
+        <rect x="150" y="200" width="60" height="44" rx="4" fill="#dbeafe"/>
+        <rect x="164" y="214" width="14" height="18" rx="2" fill="#93c5fd"/>
+        <rect x="184" y="214" width="14" height="18" rx="2" fill="#93c5fd"/>
+        <path d="M40 252h340" stroke="#bbf7d0" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+        <path d="M46 252c10-22 22-22 32 0M84 252c10-28 24-28 34 0M130 252c10-20 22-20 32 0M300 252c10-24 22-24 32 0M344 252c10-26 24-26 34 0" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── 탭 내비 ── -->
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="태양광 노후든든 메뉴">
+    <button type="button" class="tabbtn is-active" role="tab" aria-selected="true" aria-controls="tab-radar" data-tab="radar"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><use href="#spi-radar"/></svg><span>추천 물건 레이더</span></button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" aria-controls="tab-sim" data-tab="sim"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><use href="#spi-calc"/></svg><span>수익 비교 시뮬레이터</span></button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" aria-controls="tab-guide" data-tab="guide"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><use href="#spi-bank"/></svg><span>2026 지원금 가이드</span></button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" aria-controls="tab-risk" data-tab="risk"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><use href="#spi-shield"/></svg><span>리스크 12항목</span></button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" aria-controls="tab-roadmap" data-tab="roadmap"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><use href="#spi-route"/></svg><span>7단계 로드맵</span></button>
+    <button type="button" class="tabbtn" role="tab" aria-selected="false" aria-controls="tab-about" data-tab="about"><svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><use href="#spi-book"/></svg><span>이 플랫폼은?</span></button>
+  </nav>
+
+  <!-- ════════════════ TAB 1 : 추천 물건 레이더 ════════════════ -->
+  <section id="tab-radar" class="tabpanel" role="tabpanel">
+    <div class="section-head">
+      <div class="section-ic"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><use href="#spi-radar"/></svg></div>
+      <div>
+        <h2>추천 물건 레이더</h2>
+        <p>2026-12-23 기준 진행 중인 실제 경매 물건 25건(신건·유찰) — 유형·지역·할인율·수익방식으로 걸러 보세요.</p>
+      </div>
+      <span class="pill-count" id="radarTotalPill">25건</span>
+    </div>
+
+    <div class="card filter-card">
+      <div class="filter-row">
+        <label class="fld"><span>유형</span>
+          <select id="fType">
+            <option value="all">전체 유형</option>
+            <option value="factory">🏭 공장</option>
+            <option value="warehouse">🏗️ 창고</option>
+            <option value="farmland">🌾 영농형 토지(전·답)</option>
+            <option value="land">🗺️ 노지형 토지(잡종지)</option>
+          </select>
+        </label>
+        <label class="fld"><span>지역</span>
+          <select id="fRegion">
+            <option value="all">전국 (우선순위 지역)</option>
+            <option value="포항">포항</option>
+            <option value="경주">경주</option>
+            <option value="경북 내륙">경북 내륙</option>
+            <option value="대구">대구</option>
+            <option value="울산">울산</option>
+            <option value="경남">경남</option>
+          </select>
+        </label>
+        <label class="fld"><span>수익방식</span>
+          <select id="fMode">
+            <option value="all">전체</option>
+            <option value="roof">지붕 직접 설치</option>
+            <option value="lease">지붕·부지 임대</option>
+            <option value="dual">복합 이중 수익</option>
+            <option value="farm">영농형</option>
+            <option value="ground">노지형</option>
+          </select>
+        </label>
+        <label class="fld"><span>감정가 대비 할인율</span>
+          <select id="fDisc">
+            <option value="0">전체</option>
+            <option value="20">20% 이상</option>
+            <option value="30">30% 이상</option>
+            <option value="50">50% 이상</option>
+            <option value="60">60% 이상</option>
+          </select>
+        </label>
+        <label class="fld"><span>정렬</span>
+          <select id="fSort">
+            <option value="score">추천순</option>
+            <option value="date">입찰 임박순</option>
+            <option value="disc">할인율순</option>
+            <option value="kw">예상 kW순</option>
+            <option value="min">최저가 낮은순</option>
+          </select>
+        </label>
+        <label class="fld fld-wide"><span>검색어</span>
+          <input type="search" id="fQuery" placeholder="지역·지번·사건번호 (예: 흥해, 2025타경4185)" autocomplete="off">
+        </label>
+        <button type="button" id="fReset" class="btn btn-ghost btn-sm">필터 초기화</button>
+      </div>
+      <div class="filter-meta"><strong id="radarCount">25건</strong> <span id="radarModeNote">· 3가지 수익 대안을 모두 계산할 수 있는 물건입니다.</span></div>
+    </div>
+
+    <div id="radarGrid" class="card-grid"></div>
+
+    <div class="card saved-card" id="savedSection">
+      <div class="card-head">
+        <span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-heart"/></svg></span>
+        <div><h3>관심 물건 저장함</h3><p>별표를 누르면 이 브라우저(localStorage)에만 저장됩니다.</p></div>
+        <span class="pill-count" id="savedCount">0건</span>
+      </div>
+      <div id="savedGrid" class="card-grid card-grid-mini"></div>
+      <p class="hint" id="savedEmpty">아직 저장한 물건이 없습니다. 물건 카드의 「☆ 관심 저장」을 눌러 보세요.</p>
+    </div>
+  </section>
+
+  <!-- ════════════════ TAB 2 : 3대 수익 비교 시뮬레이터 ════════════════ -->
+  <section id="tab-sim" class="tabpanel" role="tabpanel" hidden>
+    <div class="section-head">
+      <div class="section-ic"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><use href="#spi-calc"/></svg></div>
+      <div>
+        <h2>3대 수익 대안 비교 시뮬레이터</h2>
+        <p>부동산 낙찰 + 태양광 사업비·지원금·대출 상환·20년 현금흐름을 한 번에 계산합니다.</p>
+      </div>
+      <span class="pill-count" id="simModePill">업데이트 즉시</span>
+    </div>
+
+    <!-- 물건 선택 + 시나리오 -->
+    <div class="card sim-top">
+      <div class="sim-top-row">
+        <label class="fld fld-wide"><span>① 물건 선택 (경매 물건 불러오기)</span>
+          <select id="simListing"></select>
+        </label>
+        <div class="fld"><span>시나리오</span>
+          <div class="seggroup" id="scenarioSeg" role="group" aria-label="시나리오 선택">
+            <button type="button" class="segbtn" data-scenario="conservative">보수</button>
+            <button type="button" class="segbtn is-active" data-scenario="base">기준</button>
+            <button type="button" class="segbtn" data-scenario="optimistic">낙관</button>
+          </div>
+        </div>
+        <div class="fld"><span>&nbsp;</span>
+          <div class="btn-row" style="margin-top:0">
+            <button type="button" id="btnApplyListing" class="btn btn-primary btn-sm">물건 반영</button>
+            <button type="button" id="btnResetSim" class="btn btn-ghost btn-sm">기본값</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="simListingHint">물건을 고르면 낙찰가·면적·예상 kW·임대 가정이 자동 입력됩니다. 자유롭게 고쳐서 시뮬레이션해도 됩니다.</p>
+    </div>
+
+    <!-- 입력 카드들 -->
+    <div class="sim-inputs">
+      <div class="card sim-card">
+        <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-building"/></svg></span><div><h3>A. 부동산 낙찰·취득</h3><p>① 부동산 낙찰 순실투자금의 입력</p></div></div>
+        <div class="form-grid">
+          <label class="fld"><span>낙찰가 (원)</span><input type="number" id="simBid" min="0" step="1000000" inputmode="numeric"></label>
+          <label class="fld"><span>취득세율 (%)</span><input type="number" id="simDeedRate" min="0" max="10" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>법무·명도 등 부대비용 (원)</span><input type="number" id="simLegalFee" min="0" step="100000" inputmode="numeric"></label>
+          <label class="fld"><span>보증금 회수·승계 (원)</span><input type="number" id="simDeposit" min="0" step="1000000" inputmode="numeric"></label>
+          <label class="fld"><span>부동산 대출 비율 (%)</span><input type="number" id="simReLoanRatio" min="0" max="100" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>부동산 대출 금리 (연 %)</span><input type="number" id="simReLoanRate" min="0" max="30" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>부동산 대출 거치 (년)</span><input type="number" id="simReGrace" min="0" max="10" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>부동산 대출 분할상환 (년)</span><input type="number" id="simReTerm" min="1" max="30" step="1" inputmode="numeric"></label>
+        </div>
+      </div>
+
+      <div class="card sim-card">
+        <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-roof"/></svg></span><div><h3>B. 태양광 사업비·지원금</h3><p>총 사업비 분리 → 보조금 → 정책융자 → 자부담</p></div></div>
+        <div class="form-grid">
+          <label class="fld"><span>지붕/부지 면적 (㎡)</span><input type="number" id="simArea" min="0" step="10" inputmode="numeric"></label>
+          <label class="fld"><span>예상 설치용량 (kW)</span><input type="number" id="simKw" min="0" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>설치 단가 (원/kW)</span><input type="number" id="simUnitCost" min="0" step="50000" inputmode="numeric"></label>
+          <label class="fld"><span>한전 계통연계비 (원)</span><input type="number" id="simGridCost" min="0" step="1000000" inputmode="numeric"></label>
+          <label class="fld"><span>구조보강·인허가 예비비 (원)</span><input type="number" id="simReserveCost" min="0" step="1000000" inputmode="numeric"></label>
+          <label class="fld"><span>국비 보조금 (총사업비 %)</span><input type="number" id="simNatSubsidy" min="0" max="100" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>지방비 보조 (국비 차감 후 %)</span><input type="number" id="simLocalSubsidy" min="0" max="100" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>정책금융 한도 프리셋</span>
+            <select id="simPolicyPreset">
+              <option value="80">중소기업 80% 이내</option>
+              <option value="75">중견기업 75% 이내</option>
+              <option value="45">대기업 45% 이내</option>
+              <option value="85">산단·공장 우선지원 +5%p (중소 85%)</option>
+              <option value="85">햇빛소득마을 최대 85%</option>
+              <option value="0">정책융자 미이용</option>
+            </select>
+          </label>
+          <label class="fld fld-check"><input type="checkbox" id="simRecRestricted"><span>보조금 수령 설비로 가정 → <b>REC 발급 제한 경고</b> 적용</span></label>
+        </div>
+        <div class="callout callout-warn" id="recWarning" hidden>
+          <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><use href="#spi-warn"/></svg>
+          <p><b>보조금 수령 설비는 원칙적으로 REC 발급이 제한될 수 있습니다.</b> (국회예산정책처 분석 등) — 이 시뮬레이터는 이 가정에서 <b>REC 수익을 0원</b>으로 계산합니다. 보조금과 REC 중 어느 쪽이 유리한지 반드시 비교해 보세요.</p>
+        </div>
+      </div>
+
+      <div class="card sim-card">
+        <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-bank"/></svg></span><div><h3>C. 정책금융 상환 조건</h3><p>재생에너지 금융지원사업 · 햇빛소득마을</p></div></div>
+        <div class="form-grid">
+          <label class="fld"><span>정책융자 한도 (%)</span><input type="number" id="simPolicyLimit" min="0" max="100" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>정책금융 금리 (연 %)</span><input type="number" id="simPolicyRate" min="0" max="20" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>정책금융 거치 (년)</span><input type="number" id="simPolicyGrace" min="0" max="10" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>정책금융 분할상환 (년)</span><input type="number" id="simPolicyTerm" min="1" max="25" step="1" inputmode="numeric"></label>
+        </div>
+        <p class="hint">프리셋: 5년 거치 10년 분할 또는 1년 거치 19년 분할 · 2026년 2분기 기준 연 2.0% 변동금리.</p>
+      </div>
+
+      <div class="card sim-card">
+        <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-bolt"/></svg></span><div><h3>D. 가동·수익 가정</h3><p>SMP · REC · 발전시간 · 운영비</p></div></div>
+        <div class="form-grid">
+          <label class="fld"><span>SMP 단가 (원/kWh)</span><input type="number" id="simSmp" min="0" step="1" inputmode="decimal"></label>
+          <label class="fld"><span>REC 단가 (원/REC)</span><input type="number" id="simRec" min="0" step="1000" inputmode="numeric"></label>
+          <label class="fld"><span>REC 가중치</span><input type="number" id="simWeight" min="0" max="3" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>일일 발전시간 (h)</span><input type="number" id="simHours" min="0" max="24" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>패널 효율저하 (연 %)</span><input type="number" id="simDegrade" min="0" max="5" step="0.1" inputmode="decimal"></label>
+          <label class="fld"><span>유지관리비 (원/kW·년)</span><input type="number" id="simOm" min="0" step="1000" inputmode="numeric"></label>
+          <label class="fld"><span>보험료 (원/kW·년)</span><input type="number" id="simIns" min="0" step="1000" inputmode="numeric"></label>
+          <label class="fld"><span>안전관리자 선임비 (원/년)</span><input type="number" id="simSafety" min="0" step="100000" inputmode="numeric"></label>
+        </div>
+      </div>
+
+      <div class="card sim-card">
+        <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-wallet"/></svg></span><div><h3>E. 본업 임대·지붕 임대</h3><p>복합 이중 수익형 · 지붕·부지 임대형</p></div></div>
+        <div class="form-grid">
+          <label class="fld"><span>본업 임대료 (원/㎡·월)</span><input type="number" id="simRentPerSqm" min="0" step="500" inputmode="numeric"></label>
+          <label class="fld"><span>공실률 (%)</span><input type="number" id="simVacancy" min="0" max="100" step="1" inputmode="numeric"></label>
+          <label class="fld"><span>지붕임대 단가 (원/kW·년)</span><input type="number" id="simRoofRent" min="0" step="1000" inputmode="numeric"></label>
+          <label class="fld"><span>선지급 모델</span>
+            <select id="simPrepaid">
+              <option value="0">선지급 없음 (매년)</option>
+              <option value="5">5년 선지급</option>
+              <option value="10">10년 선지급</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint">지붕임대 시장 참고: kW당 연 3~5만 원(대표 사례 4만 원). 선지급 시 해당 기간 임대료는 선지급으로 대체됩니다.</p>
+      </div>
+    </div>
+
+    <!-- 결과 -->
+    <div class="card result-card">
+      <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-wallet"/></svg></span><div><h3>총 순투자 금액 — ① 부동산 + ② 태양광</h3><p>지원금 차감 후 실제로 내 주머니에서 나가는 돈</p></div></div>
+      <div class="invest-grid" id="investSummary"></div>
+      <div class="funding-flow" id="fundingFlow"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-doc"/></svg></span><div><h3>정부 지원금·보조금 차감 후 실제 자부담 &amp; 산출 근거 표</h3><p>각 지원 항목의 근거 · 중복 가능 여부 · REC 발급 제한 여부를 나란히 표시</p></div></div>
+      <div class="table-scroll">
+        <table class="data-table" id="fundingTable">
+          <thead><tr><th>단계</th><th>항목</th><th class="num">금액(원)</th><th>산정 근거·출처</th><th>중복 가능 여부</th><th>REC 발급 제한 여부</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">보조금·융자 한도·금리는 연도·지자체 공고에 따라 달라집니다. 실제 신청 전 해당 연도 공고문을 확인하세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-scale"/></svg></span><div><h3>3대 수익 대안 비교</h3><p>① 직접 설치형 · ② 지붕/부지 임대형 · ③ 복합 이중 수익형 (+③-B 임대 변형)</p></div><span class="pill-count" id="altScenarioPill">기준 시나리오</span></div>
+      <div class="alt-grid" id="altCards"></div>
+      <div class="callout callout-info" id="simAdvice" hidden></div>
+      <div class="table-scroll">
+        <table class="data-table scenario-table" id="scenarioTable">
+          <thead><tr><th>수익 대안</th><th class="num">보수 · 20년 누적 순수익</th><th class="num">보수 BEP</th><th class="num">기준 · 20년 누적 순수익</th><th class="num">기준 BEP</th><th class="num">낙관 · 20년 누적 순수익</th><th class="num">낙관 BEP</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">보수: SMP×0.85 · REC×0.75 · 발전시간×0.94 / 기준: 입력값 그대로 / 낙관: SMP×1.10 · REC×1.20 · 발전시간×1.05. BEP = 초기 순투자 회수 연차.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-chart"/></svg></span><div><h3>20년 현금흐름표 — ① 직접 설치형 기준</h3><p>거치(이자만) · 상환(원리금) 구분 · 감가(비현금) · 효율저하 반영</p></div></div>
+      <div class="cf-summary" id="cashflowSummary"></div>
+      <div class="table-scroll">
+        <table class="data-table cf-table" id="cashflowTable">
+          <thead><tr>
+            <th>연차</th><th>구분</th><th class="num">발전량(kWh)</th><th class="num">SMP 수익</th><th class="num">REC 수익</th><th class="num">기타 수익</th><th class="num">운영비</th><th class="num">대출 이자</th><th class="num">대출 원금</th><th class="num">순현금흐름</th><th class="num">누적 손익</th><th class="num">감가(비현금)</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">음(-)의 누적 손익 구간이 초기 순투자 회수 전 구간입니다. 감가상각은 세금 계산용 비현금 비용으로 순현금흐름에 반영하지 않았습니다. 운영비 = 유지관리비(원/kW·년 × kW) + 보험료(원/kW·년 × kW) + 안전관리자 선임비(원/년). 패널 효율저하 연 0.5%가 발전량에 매년 반영됩니다.</p>
+    </div>
+
+    <div class="card disclaimer">
+      <p><b>법적 고지</b> · 수익·보조금·세금 계산은 공개 법령과 참고 단가에 기반한 시뮬레이션이며 법적·세무·구조기술 검토를 대체하지 않습니다. 실제 입찰·설치 전 한전 계통연계, 구조안전확인서, 지자체 개발행위허가·조례를 반드시 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ════════════════ TAB 3 : 2026 지원금 가이드 ════════════════ -->
+  <section id="tab-guide" class="tabpanel" role="tabpanel" hidden>
+    <div class="section-head">
+      <div class="section-ic"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><use href="#spi-bank"/></svg></div>
+      <div>
+        <h2>2026 정부 지원금·정책금융 가이드</h2>
+        <p>재생에너지 금융지원사업·햇빛소득마을·융복합·영농형 태양광법·REC 가중치·지자체 지원.</p>
+      </div>
+    </div>
+    <div id="guideList" class="guide-grid"></div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-check"/></svg></span><div><h3>지원금 자격 체크리스트</h3><p>8개 항목 — 진행률이 localStorage에 저장됩니다.</p></div><span class="pill-count" id="guideProgressPill">0 / 8</span></div>
+      <div class="progress"><span id="guideProgressBar" style="width:0%"></span></div>
+      <div id="guideChecklist" class="check-list"></div>
+      <div class="btn-row"><button type="button" id="btnResetGuide" class="btn btn-ghost btn-sm">체크 초기화</button></div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TAB 4 : 리스크 12항목 판독기 ════════════════ -->
+  <section id="tab-risk" class="tabpanel" role="tabpanel" hidden>
+    <div class="section-head">
+      <div class="section-ic"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><use href="#spi-shield"/></svg></div>
+      <div>
+        <h2>구조안전·지상권·리스크 12항목 판독기</h2>
+        <p>지붕 골조·중도리·부식·누수·적설 + 법정지상권·장기임대 승계·원상복구·계통 포화.</p>
+      </div>
+      <span class="pill-count" id="riskProgressPill">0 / 12</span>
+    </div>
+
+    <div class="card">
+      <div class="sim-top-row">
+        <label class="fld fld-wide"><span>검토 중인 물건 (선택 — 태그 경고 자동 표시)</span>
+          <select id="riskListing"></select>
+        </label>
+        <div class="fld"><span>&nbsp;</span><button type="button" id="btnResetRisk" class="btn btn-ghost btn-sm">체크 초기화</button></div>
+      </div>
+      <div class="progress"><span id="riskProgressBar" style="width:0%"></span></div>
+      <p class="hint" id="riskNote">각 항목을 확인한 뒤 체크하세요. 체크 상태는 이 브라우저(localStorage)에 저장됩니다. "확인됨"은 문서·실사로 확인한 항목, "해당 없음"은 물건 특성상 점검 불필요한 항목입니다.</p>
+      <div id="riskList" class="risk-list"></div>
+      <div class="callout callout-warn" id="riskTagWarn" hidden>
+        <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><use href="#spi-warn"/></svg>
+        <p id="riskTagWarnText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TAB 5 : 7단계 로드맵 ════════════════ -->
+  <section id="tab-roadmap" class="tabpanel" role="tabpanel" hidden>
+    <div class="section-head">
+      <div class="section-ic"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><use href="#spi-route"/></svg></div>
+      <div>
+        <h2>태양광 투자 7단계 실행 로드맵</h2>
+        <p>물건 발굴 → 사전확인 → 입찰 → 인허가·금융 → 시공·계약 → 상업운전 → 노후 현금흐름.</p>
+      </div>
+    </div>
+    <div id="roadmapList" class="roadmap-list"></div>
+  </section>
+
+  <!-- ════════════════ TAB 6 : 이 플랫폼은? ════════════════ -->
+  <section id="tab-about" class="tabpanel" role="tabpanel" hidden>
+    <div class="section-head">
+      <div class="section-ic"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><use href="#spi-book"/></svg></div>
+      <div>
+        <h2>이 플랫폼은? · 사용 방법 · 추천 대상</h2>
+        <p>태양광 노후든든(태양광 수익으로 노후가 든든하다) v1.0 안내</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="card about-card">
+        <span class="about-ic"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#spi-sun"/></svg></span>
+        <h3>이 플랫폼은?</h3>
+        <p>정부 지원금·정책금융을 최대한 활용해 <b>공장 지붕형·대형 건물 지붕형·영농형(농지)·노지형(일반 토지)</b> 태양광의 실제 수익을 내는 경·공매 물건을 발굴·비교·추천하는 올인원 웹앱입니다.</p>
+        <ul>
+          <li>실제 진행 중인 경매 물건 25건(2026-12-23 기준) — 공장·창고·전·잡종지</li>
+          <li>① 직접 설치 ② 지붕·부지 임대 ③ 복합 이중 수익 3대 대안 비교</li>
+          <li>총 사업비 분리 → 국비·지방비 보조 → 정책융자 → 실제 자부담</li>
+          <li>20년 현금흐름·손익분기(BEP)·보수/기준/낙관 시나리오</li>
+          <li>구조안전·지상권·리스크 12항목 + 7단계 실행 로드맵</li>
+        </ul>
+      </div>
+      <div class="card about-card">
+        <span class="about-ic"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#spi-calc"/></svg></span>
+        <h3>사용 방법</h3>
+        <ol class="how-list">
+          <li><b>추천 물건 레이더</b>에서 유형·지역·할인율로 후보를 고르고 상세를 엽니다.</li>
+          <li>상세의 <b>「이 물건으로 시뮬레이터 열기」</b>를 누르면 낙찰가·면적·kW가 자동 입력됩니다.</li>
+          <li>보조금·대출 조건·지붕임대 단가를 조정하고 <b>3대 수익 대안</b>을 비교합니다.</li>
+          <li>시나리오를 <b>보수</b>로 바꿔 최악의 경우도 회수 가능한지 확인합니다.</li>
+          <li>리스크 12항목을 체크하고, 상세·리포트를 인쇄·JSON으로 저장해 입찰 전 점검표로 씁니다.</li>
+        </ol>
+      </div>
+      <div class="card about-card">
+        <span class="about-ic"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#spi-star"/></svg></span>
+        <h3>추천 대상</h3>
+        <ul>
+          <li>공장·창고·건물을 낙찰받아 <b>본업 임대 + 지붕 태양광</b> 이중 수익을 원하는 공인중개사·소상공인</li>
+          <li>노후 준비를 위해 <b>정부 지원금·정책금융</b>으로 태양광 수익형 자산을 만들려는 분</li>
+          <li>농지(전·답)로 <b>영농형 태양광</b>(2026-12-17 시행법)을 검토하는 농업인·청년농업인</li>
+          <li>지붕·부지 <b>장기 임대</b>로 초기 투자 없이 현금흐름을 만들려는 건물주</li>
+        </ul>
+      </div>
+      <div class="card about-card">
+        <span class="about-ic"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#spi-doc"/></svg></span>
+        <h3>데이터 출처와 한계</h3>
+        <ul id="sourceList"></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-gear"/></svg></span><div><h3>리포트 출력 · JSON 백업</h3><p>관심 물건·시뮬레이터 입력·체크리스트를 저장합니다.</p></div></div>
+      <div class="btn-row">
+        <button type="button" id="btnPrintReport" class="btn btn-primary"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#spi-print"/></svg> HTML 리포트 인쇄 / PDF 저장</button>
+        <button type="button" id="btnExportJson" class="btn btn-soft"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#spi-doc"/></svg> JSON 전체 백업 내보내기</button>
+        <label class="btn btn-soft file-btn" for="fileImport"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#spi-doc"/></svg> 백업 파일 가져오기<input type="file" id="fileImport" accept=".json,application/json" hidden></label>
+        <button type="button" id="btnResetAll" class="btn btn-ghost"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#spi-gear"/></svg> 전체 초기화</button>
+      </div>
+      <p class="hint">JSON 백업 파일은 <b>solar-pension-backup-날짜.json</b> 이름으로 저장됩니다. 외부로 전송되지 않습니다.</p>
+    </div>
+
+    <div class="card disclaimer">
+      <div class="card-head"><span class="card-ic"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><use href="#spi-warn"/></svg></span><div><h3>법적 고지</h3><p>꼭 읽어 주세요.</p></div></div>
+      <p><b>수익·보조금·세요 계산은 공개 법령·참고 단가 기반 시뮬레이션이며 법적·세무·구조기술 검토를 대체하지 않습니다.</b> 실제 입찰·설치 전 한전 계통연계, 구조안전확인서, 지자체 개발행위허가·조례를 반드시 확인하세요. 경매 물건 정보는 2026-12-23 조회 기준이며 이후 기일 변경·취하·유찰로 변동될 수 있습니다. 보조금·융자 한도·금리·REC 가중치·SMP 단가는 연도·월별로 변동되므로 신청 전 반드시 해당 연도 공고문과 공식 자료를 확인하세요. 투자 판단과 책임은 이용자에게 있습니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-logo" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><use href="#spi-sun"/></svg></span>
+    <div>
+      <strong>태양광 노후든든 — 태양광 수익으로 노후가 든든하다 v1.0</strong>
+      <p>100% 무료 · 계정 없음 · 오프라인 PWA · 외부 자산 0건 · 2026-12-23 기준 실제 경매 물건 25건 수록</p>
+      <p class="footer-note">수익·보조금·세금 계산은 공개 법령·참고 단가 기반 시뮬레이션이며 법적·세무·구조기술 검토를 대체하지 않습니다. 투자 판단과 책임은 이용자에게 있습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 물건 상세 모달 -->
+<div id="detailModal" class="modal-overlay" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-head">
+      <h3 id="detailTitle">물건 상세</h3>
+      <button type="button" id="detailClose" class="modal-x" aria-label="닫기">✕</button>
+    </div>
+    <div id="detailContent" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- 인쇄 미리보기 -->
+<div id="printOverlay" class="print-overlay" hidden>
+  <div class="print-modal" role="dialog" aria-modal="true" aria-label="인쇄 미리보기">
+    <div class="print-head">
+      <strong><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true" style="vertical-align:-4px"><use href="#spi-print"/></svg> 인쇄 · PDF 저장 미리보기 (A4)</strong>
+      <div class="print-head-btns">
+        <button type="button" id="btnDoPrint" class="btn btn-primary btn-sm">인쇄 / PDF 저장</button>
+        <button type="button" id="btnClosePrint" class="btn btn-ghost btn-sm">닫기</button>
+      </div>
+    </div>
+    <div id="printSheet" class="print-sheet"></div>
+  </div>
+</div>
+<div id="printArea"></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
