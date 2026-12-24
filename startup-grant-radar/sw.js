@@ -1,7 +1,7 @@
 /* 창업자금 나침반 2027 (Startup Grant Compass) v1.0 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'startupgrant2027-v1.0.0';
+var CACHE_NAME = 'startupgrant2027-v1.0.1';
 var CACHE_PREFIX = 'startupgrant2027-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

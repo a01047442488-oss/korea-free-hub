@@ -1,7 +1,7 @@
 /* 마이크로아카데미 365 (MicroAcademy 365) v1.0 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'microacademy365-v1.0.0';
+var CACHE_NAME = 'microacademy365-v1.0.1';
 var CACHE_PREFIX = 'microacademy365-'; /* 자기 prefix 캐시만 삭제 — 같은 오리진의 형제 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -13,7 +13,9 @@ var SHELL_FILES = [
   './llms.txt',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon-512-maskable.png'
+  './icons/icon-512-maskable.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon-32.png'
 ];
 
 self.addEventListener('install', function (event) {
