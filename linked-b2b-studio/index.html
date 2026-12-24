@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ko" data-fs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연계고용 B2B 매칭허브 (LinkedB2B Hub) — 부담금 감면 계산기 · B2B 정기구독 마진 설계 · 제안서</title>
+<meta name="description" content="연계고용 B2B 매칭허브 (LinkedB2B Hub) v1.0 — 2026년 장애인 의무고용률(민간 3.1%·공공 3.8%)과 부담기초액(1,295,000원) 기준 의무고용 부담금·연계고용 감면 계산기, 5대 B2B 정기구독 품목 마진·손익분기 거래처 수·ARR 설계기, 무인매장·셀프사진관 고정비 리스크 비교기, 기업 담당자용 이메일·방문 제안서 생성기, 신청 절차 체크리스트, 국내외 시장 조사와 출처를 제공하는 무료 오프라인 PWA.">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="연계고용 B2B">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+
+<script src="../shared/pwa-install.js" defer data-app="연계고용 B2B 매칭허브" data-sw="sw.js"></script>
+</head>
+<body>
+
+<!-- ================= 자체 제작 3D SVG 아이콘 정의 (외부 자산 0건) ================= -->
+<svg id="lbDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="lg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="lg-em" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="lg-royal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+    <linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf0c2"/><stop offset=".5" stop-color="#e6c86e"/><stop offset="1" stop-color="#b08a1e"/></linearGradient>
+    <linearGradient id="lg-gold2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e2"/><stop offset=".55" stop-color="#f6e7b8"/><stop offset="1" stop-color="#d4af37"/></linearGradient>
+    <linearGradient id="lg-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <linearGradient id="lg-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>
+    <linearGradient id="lg-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".5" stop-color="#818cf8"/><stop offset="1" stop-color="#4338ca"/></linearGradient>
+    <linearGradient id="lg-white" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+    <filter id="lb-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation=".9" flood-color="#08282f" flood-opacity=".3"/></filter>
+  </defs>
+
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="M3 11.1 12 3.1l9 8v9.2a1.5 1.5 0 0 1-1.5 1.5H15v-6.4H9v6.4H4.5A1.5 1.5 0 0 1 3 20.3z" fill="url(#lg-teal)"/>
+    <path d="M3 11.1 12 3.1l9 8-1.8 2-7.2-6.5-7.2 6.5z" fill="url(#lg-gold2)"/>
+    <rect x="10.7" y="15.2" width="2.6" height="3.8" rx="1.1" fill="#fff" opacity=".55"/>
+  </symbol>
+
+  <symbol id="i-calc" viewBox="0 0 24 24">
+    <rect x="4" y="2.4" width="16" height="19.2" rx="3.2" fill="url(#lg-teal)"/>
+    <rect x="6.6" y="4.9" width="10.8" height="4.3" rx="1.4" fill="#eafffb"/>
+    <rect x="7.6" y="6.1" width="6.2" height="1.5" rx=".75" fill="#0f766e" opacity=".75"/>
+    <circle cx="8.4" cy="12.3" r="1.35" fill="url(#lg-gold2)"/><circle cx="12" cy="12.3" r="1.35" fill="url(#lg-gold2)"/>
+    <circle cx="8.4" cy="15.7" r="1.35" fill="#fff" opacity=".8"/><circle cx="12" cy="15.7" r="1.35" fill="#fff" opacity=".8"/>
+    <circle cx="15.6" cy="12.3" r="1.35" fill="url(#lg-gold2)"/>
+    <rect x="14.2" y="14.4" width="2.9" height="5.3" rx="1.2" fill="url(#lg-gold)"/>
+  </symbol>
+
+  <symbol id="i-box" viewBox="0 0 24 24">
+    <path d="M12 2.5 21 6.9v10.2L12 21.5 3 17.1V6.9z" fill="url(#lg-royal)"/>
+    <path d="M12 2.5 21 6.9l-9 4.4L3 6.9z" fill="url(#lg-gold2)"/>
+    <path d="M12 11.3v10.2" stroke="#fff" stroke-width="1" opacity=".3"/>
+    <path d="M7.4 4.7 16.4 9.1" stroke="#8a6c16" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>
+    <path d="M15.2 13.2v4.2l2.6-1.2v-4.2z" fill="#fff" opacity=".6"/>
+  </symbol>
+
+  <symbol id="i-scale" viewBox="0 0 24 24">
+    <rect x="11.1" y="3.8" width="1.8" height="16.2" rx=".9" fill="url(#lg-teal)"/>
+    <rect x="4" y="3.3" width="16" height="1.9" rx=".95" fill="url(#lg-gold)"/>
+    <path d="M4 5.4 1.5 3m2.5 2.4L6.5 3" stroke="url(#lg-slate)" stroke-width="0"/>
+    <path d="M1.5 11.6h5.2a2.6 2.6 0 0 1-5.2 0z" fill="url(#lg-royal)"/>
+    <path d="M4.1 5.2v2.2M2.8 7.4h2.6" stroke="#64748b" stroke-width="1" opacity=".7"/>
+    <path d="M17.3 11.6h5.2a2.6 2.6 0 0 1-5.2 0z" fill="url(#lg-gold)"/>
+    <path d="M19.9 5.2v2.2M18.6 7.4h2.6" stroke="#64748b" stroke-width="1" opacity=".7"/>
+    <path d="M2.6 11.2h3.2M18.2 11.2h3.2" stroke="#64748b" stroke-width="1" opacity=".55"/>
+    <rect x="7.2" y="19.3" width="9.6" height="2.3" rx="1.15" fill="url(#lg-slate)"/>
+  </symbol>
+
+  <symbol id="i-doc" viewBox="0 0 24 24">
+    <path d="M6 2.5h8l4.6 4.6V20a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5z" fill="url(#lg-royal)"/>
+    <path d="M14 2.5v4.6h4.6z" fill="url(#lg-gold2)"/>
+    <rect x="7" y="10" width="9.6" height="1.5" rx=".75" fill="#fff" opacity=".88"/>
+    <rect x="7" y="13.1" width="10" height="1.5" rx=".75" fill="#fff" opacity=".7"/>
+    <rect x="7" y="16.2" width="6.2" height="1.5" rx=".75" fill="url(#lg-gold2)"/>
+  </symbol>
+
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="16" height="17.5" rx="2.8" fill="url(#lg-teal)"/>
+    <rect x="8" y="2.2" width="8" height="3.6" rx="1.5" fill="url(#lg-gold2)"/>
+    <path d="M7.8 12.2l2.9 2.9 5.4-5.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="7.8" y="17.4" width="8.4" height="1.4" rx=".7" fill="#fff" opacity=".5"/>
+  </symbol>
+
+  <symbol id="i-chart" viewBox="0 0 24 24">
+    <rect x="3.4" y="12.6" width="4.4" height="8" rx="1.2" fill="url(#lg-teal)"/>
+    <rect x="9.8" y="8.8" width="4.4" height="11.8" rx="1.2" fill="url(#lg-gold)"/>
+    <rect x="16.2" y="4.2" width="4.4" height="16.4" rx="1.2" fill="url(#lg-royal)"/>
+    <path d="M3.4 8.4 8.6 6l4.4 1.4 6.4-4" fill="none" stroke="#10b981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  </symbol>
+
+  <symbol id="i-flower" viewBox="0 0 24 24">
+    <circle cx="12" cy="6.3" r="3.5" fill="url(#lg-gold2)" stroke="#c9a227" stroke-width=".5"/>
+    <circle cx="16.8" cy="9.8" r="3.5" fill="url(#lg-gold2)" stroke="#c9a227" stroke-width=".5"/>
+    <circle cx="14.9" cy="15.3" r="3.5" fill="url(#lg-gold2)" stroke="#c9a227" stroke-width=".5"/>
+    <circle cx="9.1" cy="15.3" r="3.5" fill="url(#lg-gold2)" stroke="#c9a227" stroke-width=".5"/>
+    <circle cx="7.2" cy="9.8" r="3.5" fill="url(#lg-gold2)" stroke="#c9a227" stroke-width=".5"/>
+    <circle cx="12" cy="11.4" r="2.6" fill="url(#lg-em)" stroke="#fff" stroke-width=".7"/>
+  </symbol>
+
+  <symbol id="i-coffee" viewBox="0 0 24 24">
+    <path d="M4 8.6h12v5.9a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="url(#lg-teal)"/>
+    <path d="M16 10h2.1a2.9 2.9 0 0 1 0 5.8H16" fill="none" stroke="url(#lg-gold)" stroke-width="2"/>
+    <path d="M7.4 3.4c-.8 1 .8 1.6 0 2.8M10.4 2.7c-.8 1 .8 1.6 0 2.8M13.4 3.4c-.8 1 .8 1.6 0 2.8" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="10" cy="20.9" rx="7.4" ry="1.5" fill="url(#lg-slate)" opacity=".55"/>
+    <rect x="6" y="11" width="1.4" height="4.6" rx=".7" fill="#fff" opacity=".4"/>
+  </symbol>
+
+  <symbol id="i-spray" viewBox="0 0 24 24">
+    <rect x="7.6" y="9.2" width="8.6" height="12.4" rx="2.4" fill="url(#lg-royal)"/>
+    <rect x="9.8" y="4.2" width="4.2" height="5.2" rx="1.1" fill="url(#lg-gold)"/>
+    <path d="M14 4.8h4.4l2.2 1.7-2.2 1.7H14z" fill="url(#lg-gold)"/>
+    <circle cx="20.2" cy="2.6" r=".8" fill="#60a5fa"/><circle cx="21.6" cy="3.9" r=".7" fill="#93c5fd"/><circle cx="21.2" cy="5.4" r=".6" fill="#60a5fa"/>
+    <rect x="9.8" y="12.2" width="4.2" height="3.2" rx=".9" fill="#fff" opacity=".78"/>
+    <rect x="10.9" y="13.3" width="2" height="1" rx=".5" fill="url(#lg-royal)"/>
+  </symbol>
+
+  <symbol id="i-printer" viewBox="0 0 24 24">
+    <rect x="6.2" y="2.8" width="11.6" height="6.2" rx="1.3" fill="url(#lg-slate)"/>
+    <rect x="2.8" y="8" width="18.4" height="9.6" rx="2.4" fill="url(#lg-royal)"/>
+    <rect x="6.6" y="13.4" width="10.8" height="7.8" rx="1.3" fill="#fff"/>
+    <rect x="8.2" y="15.3" width="7.6" height="1.3" rx=".65" fill="url(#lg-teal)"/>
+    <rect x="8.2" y="17.9" width="5.2" height="1.3" rx=".65" fill="url(#lg-gold)"/>
+    <circle cx="17.4" cy="10.8" r="1.05" fill="#6ee7b7"/>
+  </symbol>
+
+  <symbol id="i-leaf" viewBox="0 0 24 24">
+    <path d="M20.2 3.4C11 3.4 4.4 7.6 4.4 15.1c0 2 .6 3.7 1.6 5C8.5 13.4 12 10.4 17.1 8.5c-4.2 2.7-7.3 5.9-9.3 11.9 1.5.7 3.1 1.1 4.9 1.1 8.1 0 7.5-11.7 7.5-18.1z" fill="url(#lg-em)"/>
+    <path d="M6 20.1C8.5 13.4 12 10.4 17.1 8.5" fill="none" stroke="#d6f7e8" stroke-width="1.2" stroke-linecap="round" opacity=".85"/>
+  </symbol>
+
+  <symbol id="i-warn" viewBox="0 0 24 24">
+    <path d="M12 2.6 22.2 20a1.2 1.2 0 0 1-1 1.8H2.8a1.2 1.2 0 0 1-1-1.8z" fill="url(#lg-gold)"/>
+    <rect x="10.9" y="8" width="2.2" height="7" rx="1.1" fill="#fff"/>
+    <circle cx="12" cy="17.5" r="1.3" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-spark" viewBox="0 0 24 24">
+    <path d="M11 2.2c.9 5.3 2.9 7.3 8.2 8.2-5.3.9-7.3 2.9-8.2 8.2-.9-5.3-2.9-7.3-8.2-8.2 5.3-.9 7.3-2.9 8.2-8.2z" fill="url(#lg-gold2)"/>
+    <path d="M19.2 14.4c.4 2.2 1.2 3 3.4 3.4-2.2.4-3 1.2-3.4 3.4-.4-2.2-1.2-3-3.4-3.4 2.2-.4 3-1.2 3.4-3.4z" fill="url(#lg-em)"/>
+  </symbol>
+
+  <symbol id="i-tick" viewBox="0 0 24 24">
+    <path d="M5 12.6l4.6 4.6L19 7.2" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <rect x="3.4" y="3" width="12.2" height="13.4" rx="2.4" fill="url(#lg-gold2)"/>
+    <rect x="5.6" y="5.4" width="7.8" height="1.4" rx=".7" fill="#8a6c16" opacity=".55"/>
+    <rect x="8.4" y="8.4" width="12.2" height="13.2" rx="2.4" fill="url(#lg-teal)"/>
+    <rect x="10.6" y="11.4" width="7.8" height="1.4" rx=".7" fill="#fff" opacity=".8"/>
+    <rect x="10.6" y="14.4" width="5.4" height="1.4" rx=".7" fill="#fff" opacity=".6"/>
+  </symbol>
+
+  <symbol id="i-reset" viewBox="0 0 24 24">
+    <path d="M20 12a8 8 0 1 1-2.5-5.8" fill="none" stroke="url(#lg-teal)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M21 3.2v5.4h-5.4z" fill="url(#lg-gold)"/>
+  </symbol>
+
+  <symbol id="i-share" viewBox="0 0 24 24">
+    <circle cx="18" cy="5.4" r="3" fill="url(#lg-gold)"/>
+    <circle cx="6" cy="12" r="3" fill="url(#lg-teal)"/>
+    <circle cx="18" cy="18.6" r="3" fill="url(#lg-royal)"/>
+    <path d="M8.6 10.5 15.4 7M8.6 13.5l6.8 3.6" stroke="#55707f" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-link" viewBox="0 0 24 24">
+    <rect x="2.2" y="8.6" width="10.4" height="6.8" rx="3.4" fill="none" stroke="url(#lg-teal)" stroke-width="2.4"/>
+    <rect x="11.4" y="8.6" width="10.4" height="6.8" rx="3.4" fill="none" stroke="url(#lg-gold)" stroke-width="2.4"/>
+  </symbol>
+
+  <symbol id="i-building" viewBox="0 0 24 24">
+    <rect x="4.6" y="2.8" width="14.8" height="18.6" rx="2.2" fill="url(#lg-royal)"/>
+    <rect x="7.6" y="5.8" width="3.2" height="2.6" rx=".6" fill="#fff" opacity=".85"/><rect x="13.2" y="5.8" width="3.2" height="2.6" rx=".6" fill="#fff" opacity=".85"/>
+    <rect x="7.6" y="10" width="3.2" height="2.6" rx=".6" fill="#fff" opacity=".7"/><rect x="13.2" y="10" width="3.2" height="2.6" rx=".6" fill="#fff" opacity=".7"/>
+    <rect x="7.6" y="14.2" width="3.2" height="2.6" rx=".6" fill="#fff" opacity=".55"/><rect x="13.2" y="14.2" width="3.2" height="2.6" rx=".6" fill="#fff" opacity=".55"/>
+    <rect x="10.2" y="17.4" width="3.6" height="4" rx=".8" fill="url(#lg-gold2)"/>
+  </symbol>
+
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 2.4 20 5.4v6.2c0 4.8-3.2 8.3-8 10-4.8-1.7-8-5.2-8-10V5.4z" fill="url(#lg-em)"/>
+    <path d="M8.3 11.9l2.6 2.6 4.8-5.2" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-coin" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.4" fill="url(#lg-gold)"/>
+    <circle cx="12" cy="12" r="6.9" fill="url(#lg-gold2)"/>
+    <path d="M9 8.5h6M9 12h6M12 8.5v7.2" stroke="#8a6c16" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+  </symbol>
+
+  <symbol id="i-trend" viewBox="0 0 24 24">
+    <path d="M3 17.4 9 11.4l3.8 3.6L20 7.6" fill="none" stroke="url(#lg-em)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14.4 7.3H20v5.6z" fill="url(#lg-gold)"/>
+  </symbol>
+
+  <symbol id="i-bulb" viewBox="0 0 24 24">
+    <path d="M12 2.4a6.7 6.7 0 0 0-4.1 12c.8.6 1.2 1.5 1.2 2.4v.8h5.8v-.8c0-.9.4-1.8 1.2-2.4a6.7 6.7 0 0 0-4.1-12z" fill="url(#lg-gold2)"/>
+    <rect x="9" y="18.3" width="6" height="1.8" rx=".9" fill="url(#lg-slate)"/>
+    <rect x="10.1" y="20.6" width="3.8" height="1.2" rx=".6" fill="url(#lg-slate)"/>
+    <path d="M9.9 10.6c0-1.2.9-2.1 2.1-2.1" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.4" fill="url(#lg-royal)"/>
+    <rect x="10.9" y="10.5" width="2.2" height="6.6" rx="1.1" fill="#fff"/>
+    <circle cx="12" cy="7.7" r="1.3" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-users" viewBox="0 0 24 24">
+    <circle cx="8.5" cy="8.4" r="3.2" fill="url(#lg-teal)"/>
+    <path d="M2.5 19.6c0-3.3 2.6-5.6 6-5.6s6 2.3 6 5.6z" fill="url(#lg-teal)"/>
+    <circle cx="16.8" cy="9.4" r="2.6" fill="url(#lg-gold2)"/>
+    <path d="M14.8 14.3c3.1.2 6.5 1.8 6.7 5.3h-3.7" fill="url(#lg-gold2)"/>
+  </symbol>
+
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.4" fill="url(#lg-teal)"/>
+    <circle cx="12" cy="12" r="7" fill="#fff" opacity=".92"/>
+    <path d="M12 7.4V12l3.3 2.1" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="4.4" y="10" width="15.2" height="11.2" rx="2.7" fill="url(#lg-royal)"/>
+    <path d="M7.8 10V7.7a4.2 4.2 0 0 1 8.4 0V10" fill="none" stroke="url(#lg-slate)" stroke-width="2.4"/>
+    <circle cx="12" cy="15" r="1.8" fill="url(#lg-gold2)"/>
+  </symbol>
+
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M4 12h14.5M13 6l6 6-6 6" fill="none" stroke="url(#lg-teal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- ================= 상단바 ================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="연계고용 B2B 매칭허브 홈">
+      <span class="brand-logo"><svg class="ic" aria-hidden="true"><use href="#i-flower"/></svg></span>
+      <span class="brand-text">
+        <strong>연계고용 B2B 매칭허브</strong>
+        <small>LinkedB2B Hub · v1.0</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="fs-group" role="group" aria-label="글씨 크기 설정">
+        <button type="button" class="fs-btn active" data-size="0" aria-pressed="true" title="기본 글씨">가</button>
+        <button type="button" class="fs-btn" data-size="1" aria-pressed="false" title="글씨 크게 1단계">가+</button>
+        <button type="button" class="fs-btn" data-size="2" aria-pressed="false" title="글씨 크게 2단계">가++</button>
+      </div>
+      <button type="button" id="btnShare" class="share-pill" aria-label="공유하기">
+        <span class="share-ic" id="shareIcon"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span class="share-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero">
+    <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> 연계고용 B2B 정기구독 · ESG 조달 · 부담금 감면 설계</span>
+      <h1>의무고용 부담금, <span class="grad-text">연계고용</span>으로<br><span class="grad-text2">최대 90%</span> 줄이고<br><span class="grad-text3">정기구독 매출</span>로 바꿉니다</h1>
+      <p class="lead">연계고용 B2B 매칭허브는 <b>장애인 직업재활시설·장애인 표준사업장의 생산품</b>을 기업 <b>정기구독</b>으로 연결하는 실무 계산기입니다.
+        2026년 고시 기준 <b>의무고용률·부담기초액·감면 한도</b>를 계산하고, 5대 정기구독 품목의 마진과 무인매장 리스크까지 나란히 비교합니다.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn primary big" data-go="calc"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span> 부담금·감면 계산하기</button>
+        <button type="button" class="btn ghost big" data-go="proposal"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span> 제안서 10초 생성</button>
+      </div>
+      <div class="hero-chips">
+        <span class="chip chip-new">NEW · v1.0 · 2026-12-24</span>
+        <span class="chip">민간 3.1% → 2027년 3.3%</span>
+        <span class="chip">감면 90% · 도급액 50%</span>
+        <span class="chip">5대 정기구독 품목</span>
+        <span class="chip">손익분기 거래처 수</span>
+        <span class="chip">무인매장 리스크 비교</span>
+        <span class="chip">무료 · 회원가입 없음</span>
+        <span class="chip">외부 요청 0건</span>
+        <span class="chip">오프라인 PWA</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="hero-svg" viewBox="0 0 440 330" role="img" aria-label="연계고용 감면과 정기구독 매출이 함께 오르는 개념 그래픽">
+        <defs>
+          <linearGradient id="hv-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".55" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+          <linearGradient id="hv-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#e6c86e"/><stop offset="1" stop-color="#b08a1e"/></linearGradient>
+          <linearGradient id="hv-royal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+          <linearGradient id="hv-arrow" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#e6c86e"/></linearGradient>
+          <filter id="hv-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#08282f" flood-opacity=".22"/></filter>
+        </defs>
+        <ellipse cx="220" cy="302" rx="196" ry="18" fill="#0c2230" opacity=".10"/>
+        <g filter="url(#hv-sh)">
+          <rect x="26" y="44" width="388" height="250" rx="32" fill="#ffffff" opacity=".86"/>
+          <rect x="26" y="44" width="388" height="250" rx="32" fill="none" stroke="#fff" stroke-width="3"/>
+        </g>
+        <g stroke="#0f766e" stroke-opacity=".10" stroke-width="2">
+          <line x1="62" y1="250" x2="378" y2="250"/><line x1="62" y1="210" x2="378" y2="210"/><line x1="62" y1="170" x2="378" y2="170"/><line x1="62" y1="130" x2="378" y2="130"/>
+        </g>
+        <!-- 계약서 · 꽃 -->
+        <g transform="translate(72 108)">
+          <rect x="0" y="18" width="86" height="112" rx="14" fill="url(#hv-royal)"/>
+          <rect x="12" y="40" width="52" height="7" rx="3.5" fill="#fff" opacity=".85"/>
+          <rect x="12" y="56" width="60" height="7" rx="3.5" fill="#fff" opacity=".62"/>
+          <rect x="12" y="72" width="40" height="7" rx="3.5" fill="#fff" opacity=".5"/>
+          <rect x="12" y="96" width="46" height="9" rx="4.5" fill="url(#hv-gold)"/>
+          <rect x="56" y="4" width="42" height="30" rx="8" fill="#fbf1d2" stroke="#c9a227" stroke-width="2"/>
+          <text x="77" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#8a6c16">도급</text>
+          <g transform="translate(42 178)">
+            <circle cx="0" cy="-15" r="11" fill="url(#hv-gold)"/><circle cx="14" cy="-4" r="11" fill="url(#hv-gold)"/><circle cx="9" cy="12" r="11" fill="url(#hv-gold)"/><circle cx="-9" cy="12" r="11" fill="url(#hv-gold)"/><circle cx="-14" cy="-4" r="11" fill="url(#hv-gold)"/>
+            <circle cx="0" cy="0" r="8" fill="url(#hv-teal)" stroke="#fff" stroke-width="2"/>
+          </g>
+        </g>
+        <!-- 성장 바 -->
+        <g>
+          <rect x="196" y="204" width="34" height="58" rx="9" fill="url(#hv-teal)"/>
+          <rect x="200" y="208" width="8" height="44" rx="4" fill="#fff" opacity=".32"/>
+          <rect x="240" y="168" width="34" height="94" rx="9" fill="url(#hv-gold)"/>
+          <rect x="244" y="172" width="8" height="76" rx="4" fill="#fff" opacity=".4"/>
+          <rect x="284" y="120" width="34" height="142" rx="9" fill="url(#hv-royal)"/>
+          <rect x="288" y="124" width="8" height="120" rx="4" fill="#fff" opacity=".35"/>
+          <text x="213" y="280" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">1개월</text>
+          <text x="257" y="280" text-anchor="middle" font-size="11" font-weight="800" fill="#8a6c16">6개월</text>
+          <text x="301" y="280" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">12개월</text>
+        </g>
+        <path d="M190 236 C 236 214, 260 170, 312 112" fill="none" stroke="url(#hv-arrow)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M292 100 L 332 96 L 322 136 Z" fill="#e6c86e"/>
+        <!-- 감면 배지 -->
+        <g transform="translate(326 200)">
+          <rect x="-6" y="-30" width="96" height="86" rx="18" fill="#ffffff" stroke="#dbe9ec"/>
+          <circle cx="42" cy="2" r="24" fill="url(#hv-teal)"/>
+          <path d="M31 2l8 8 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="42" y="40" text-anchor="middle" font-size="13" font-weight="900" fill="#0b4f4a">감면 90%</text>
+          <text x="42" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#55707f">도급액 50%</text>
+        </g>
+        <path d="M64 74 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4z" fill="#fff" opacity=".95"/>
+        <path d="M396 66 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#f6e7b8"/>
+        <text x="48" y="318" font-size="12" font-weight="700" fill="#55707f">제도 기준 2026 고시 · 가상 예시</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= 3단 안내 ================= -->
+  <section id="pgGuideBox" class="guide-box" aria-label="온보딩 안내">
+    <div class="guide-head">
+      <span class="guide-ic"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+      <h2>처음 오셨나요? <small>이 플랫폼은? · 사용 방법 · 추천 대상</small></h2>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-col">
+        <h3><span class="guide-num">1</span> 이 플랫폼은?</h3>
+        <p><b>연계고용 B2B 매칭허브 (LinkedB2B Hub)</b>는 「장애인고용촉진 및 직업재활법」 제33조의
+          <b>연계고용 부담금 감면 제도</b>와 사회적기업 <b>B2B 정기구독 사례(플립플라워형)</b>를 결합한 실무 도구입니다.
+          기업은 부담금을 줄이고, 연계고용 대상 사업장은 <b>반복 매출(ARR)</b>을 얻는 구조를 숫자로 확인합니다.</p>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">2</span> 사용 방법 (3단계)</h3>
+        <ol>
+          <li><b>계산기</b> — 상시근로자 수·고용 인원·도급 금액을 넣어 예상 부담금과 감면액을 확인합니다.</li>
+          <li><b>마진 설계 · 리스크 비교</b> — 품목별 손익분기 거래처 수·ARR을 구하고 무인매장과 나란히 비교합니다.</li>
+          <li><b>제안서 · 체크리스트</b> — 기업 담당자용 이메일·A4 제안서를 만들어 복사·인쇄하고, 신청 절차를 점검합니다.</li>
+        </ol>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">3</span> 추천 대상</h3>
+        <ul>
+          <li>상시 100명 이상으로 <b>장애인 고용부담금</b>을 내는 기업의 총무·인사·구매 담당자</li>
+          <li>장애인 직업재활시설·표준사업장에서 <b>판로</b>를 넓히려는 운영자</li>
+          <li>꽃·커피·방역·인쇄·조경 <b>정기구독 창업</b>을 검토하는 예비 창업자</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="honestBanner" class="honest-banner" aria-label="정직한 한계 안내">
+    <svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg>
+    <div><b>정직한 한계 안내</b> — 모든 계산은 입력값으로 구한 <b>참고용 추정</b>이며, 최종 감면액은 <b>한국장애인고용공단 심사 기준</b>이 적용됩니다.
+      부담기초액·의무고용률은 연도별 고시에 따라 바뀌며 이 앱은 <b>2026년 고시</b> 기준입니다. 투자·법률·세무 자문이 아닙니다.</div>
+  </section>
+
+  <!-- ================= 탭 ================= -->
+  <nav id="tabbar" class="tabs" role="tablist" aria-label="주요 기능 탭">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="dashboard"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span class="tb-num">01</span> 대시보드</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="calc"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span><span class="tb-num">02</span> 부담금·감면 계산기</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="margin"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span><span class="tb-num">03</span> 마진 설계기</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="risk"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="tb-num">04</span> 리스크 비교기</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="proposal"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="tb-num">05</span> 제안서 생성기</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="checklist"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="tb-num">06</span> 신청 체크리스트</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="research"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="tb-num">07</span> 시장 조사·출처</button>
+  </nav>
+
+  <!-- ============ TAB 1: 대시보드 ============ -->
+  <section class="tab-panel active" data-panel="dashboard" role="tabpanel" aria-label="B2B 구독·연계고용 대시보드">
+    <div class="panel-head">
+      <h2><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span> B2B 구독 · 연계고용 대시보드<small>2026년 법정 기준 · 5대 정기구독 품목 · 초기 투자·회전·감가 비교</small></h2>
+    </div>
+    <div id="dashKpis" class="kpi-grid"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span> 5대 유망 정기구독 품목 <small>카드의 「계산기에 적용」을 누르면 기본값이 채워집니다</small></h3>
+        <span class="badge gold">2026-12-24 조사</span>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+      <p class="hint">「연계고용 적합도」와 등록 사업장 수는 공단 등록 연계고용 사업장 184개소의 업종 분포(세탁 60 · 인쇄 27 · 식품·음료 24 · 청소·위생 17, 2024년 국회 제출 자료)를 참고한 자체 평가입니다. 적합도가 높다고 감면이 보장되지는 않으며, 실제 도급 품목은 대상 사업장의 인증 생산품과 계약으로 정해집니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg></span> 초기 투자 비교 <small>품목별 범위 중간값 · 만원</small></h3></div>
+        <div id="cmpInit"></div>
+        <p class="hint">무점포 정기구독은 냉장·작업대·머신·인쇄기 등 소규모 설비와 초도 재고가 핵심입니다. 같은 돈으로 무인매장(10평 약 1억 원)을 열면 키오스크·인테리어에 대부분이 묶입니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span> 재고 회전 · 감가 위험 <small>낮을수록 유리</small></h3></div>
+        <div id="cmpRisk"></div>
+        <p class="hint">재고 회전은 “며칟날 안에 현금으로 돌아오는가”, 감가 위험은 “폐업 시 설비가 얼마나 남는가”를 뜻합니다. 신선 식품·용역은 회전이 짧고, 인쇄·머신은 감가 위험이 상대적으로 큽니다.</p>
+      </div>
+    </div>
+
+    <div class="card tint-gold">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span> 왜 지금 연계고용 B2B인가 <small>제도 변화 3가지</small></h3></div>
+      <div class="grid-3">
+        <div class="flag-card">
+          <div class="f-top"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><h4>감면 한도 60% → 90%</h4></div>
+          <p class="hint" style="margin:0">2024년 4월 고시 개정으로 연계고용 감면 총액 한도가 부담금의 90%로 올랐습니다(도급액의 50% 이내는 유지). 2024년 감면액은 254.99억 원, 그중 민간기업이 237.03억 원입니다.</p>
+        </div>
+        <div class="flag-card">
+          <div class="f-top"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><h4>공급 사업장 873개소</h4></div>
+          <p class="hint" style="margin:0">장애인 표준사업장은 2021년 566 → 2025년 873개소(2026년 9월 921개소), 장애인 근로자는 34,887명(2025). 도급 품목이 세탁·인쇄·식품·청소·꽃·사무용품으로 넓어지고 있습니다.</p>
+        </div>
+        <div class="flag-card">
+          <div class="f-top"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><h4>감면 승인 1,213 → 1,525건</h4></div>
+          <p class="hint" style="margin:0">공단 자료를 인용한 보도에 따르면 연계고용 감면 승인은 2024년 1,213건에서 2025년 1,525건으로 늘었습니다. 반면 표준사업장 인증 반납도 24건 → 50건으로 늘어 <b>안정적 판로(반복매출)</b>가 관건입니다.</p>
+        </div>
+      </div>
+      <div class="hero-actions" style="margin:14px 0 0">
+        <button type="button" class="btn primary" data-go="calc"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span> 내 기업 부담금 계산</button>
+        <button type="button" class="btn ghost" data-go="margin"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span> 품목 마진 설계</button>
+        <button type="button" class="btn ghost" data-go="research"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span> 시장 조사·출처 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: 계산기 ============ -->
+  <section class="tab-panel" data-panel="calc" role="tabpanel" aria-label="의무고용 부담금 및 감면 절감 계산기">
+    <div class="panel-head">
+      <h2><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span> 의무고용 부담금 &amp; 감면 절감 계산기<small>2026년 부담기초액(고시 제2025-133호) · 감면 한도 자동 적용</small></h2>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span> 우리 기업 조건</h3>
+        <div class="seg" role="group" aria-label="빠른 예시">
+          <button type="button" class="btn soft sm" data-calc-preset="150">150명 중소기업</button>
+          <button type="button" class="btn soft sm" data-calc-preset="300">300명 제조업</button>
+          <button type="button" class="btn soft sm" data-calc-preset="1000">1,000명 대기업</button>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:12px">
+        <span>기업 유형 <small>의무고용률: 민간 3.1% · 공공기관 3.8%</small></span>
+        <div class="seg" role="radiogroup" aria-label="기업 유형">
+          <label><input type="radio" name="calcType" value="private" checked><span>민간기업 (3.1%)</span></label>
+          <label><input type="radio" name="calcType" value="public"><span>공공기관 · 지방공기업 (3.8%)</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label class="field"><span>월 평균 상시근로자 수</span><input type="number" id="calcWorkers" min="1" max="200000" step="1" value="300" inputmode="numeric"><span class="unit">명 · 50명 미만은 의무 없음, 100명 미만은 부담금 0</span></label>
+        <label class="field"><span>현재 장애인 고용 인원</span><input type="number" id="calcDisabled" min="0" max="20000" step="1" value="3" inputmode="numeric"><span class="unit">명 · 장애인 근로자 전원</span></label>
+        <label class="field"><span>그중 중증 장애인</span><input type="number" id="calcSevere" min="0" max="20000" step="1" value="0" inputmode="numeric"><span class="unit">명 · 1명을 2명으로 인정</span></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>연계고용 연간 도급 계약 금액</span><input type="number" id="calcContract" min="0" max="100000000000" step="1000000" value="20000000" inputmode="numeric"><span class="unit">원 · 1년간 납품(용역) 대금</span></label>
+        <label class="field"><span>연계고용 사업장 장애인 근로자 수</span><input type="number" id="calcPartnerDisabled" min="0" max="5000" step="1" value="10" inputmode="numeric"><span class="unit">명 · 상시근로 · 최저임금 이상</span></label>
+        <label class="field"><span>그중 중증 장애인</span><input type="number" id="calcPartnerSevere" min="0" max="5000" step="1" value="5" inputmode="numeric"><span class="unit">명 · 1명을 2명으로 인정</span></label>
+        <label class="field"><span>연계고용 사업장 연 매출액</span><input type="number" id="calcPartnerRevenue" min="1000000" max="1000000000000" step="10000000" value="120000000" inputmode="numeric"><span class="unit">원 · 수급액 비율의 분모</span></label>
+      </div>
+      <p class="hint">예시 기본값: 상시 300명 민간기업 · 장애인 3명 고용 · 연 2,000만 원 도급 · 대상 사업장 매출 1.2억 원(장애인 10명, 중증 5명). 모든 숫자는 직접 바꿀 수 있습니다.</p>
+    </div>
+
+    <div id="calcWarnings"></div>
+
+    <div class="card tint-teal">
+      <div class="card-head">
+        <h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg></span> 계산 결과 <small>실시간 자동 계산</small></h3>
+        <span class="badge teal" id="calcYearBadge">2026년 고시 기준</span>
+      </div>
+      <div id="calcOut"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span> 계산 근거 한눈에</h3></div>
+        <div class="formula" id="calcFormulaLevy"></div>
+        <div class="formula" id="calcFormulaExempt" style="margin-top:8px"></div>
+        <div class="formula" id="calcFormulaCap" style="margin-top:8px"></div>
+        <div class="note-box warn" style="margin-top:12px">
+          <svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg>
+          <div><b>최종 감면액은 한국장애인고용공단 심사 기준이 적용됩니다.</b> 이 계산기는 입력값이 12개월 동일하다고 가정한 연간 환산치이며, 실제 부담금은 월별 상시근로자·장애인 근로자 수 변동을 합산해 산정됩니다. 2027년 고용 실적의 부담기초액은 별도 고시를 확인하세요.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span> 이 조건으로 제안서 만들기</h3></div>
+        <p class="hint" style="margin-top:0">계산한 의무고용인원·예상 부담금·감면액을 기업 담당자용 제안서에 그대로 반영합니다.</p>
+        <div class="hero-actions" style="margin-bottom:0">
+          <button type="button" class="btn gold" id="btnCalcToProposal"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span> 계산 결과를 제안서에 반영</button>
+          <button type="button" class="btn ghost" id="btnCalcReset"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg></span> 기본값으로</button>
+        </div>
+        <div class="kv" id="calcQuick"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3: 마진 설계기 ============ -->
+  <section class="tab-panel" data-panel="margin" role="tabpanel" aria-label="정기구독 상품·마진 설계기">
+    <div class="panel-head">
+      <h2><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span> 정기구독 상품 · 마진 설계기<small>월 매출 · 영업이익 · 손익분기 거래처 수 · 연간 반복매출(ARR)</small></h2>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span> 품목 프리셋</h3>
+        <span class="badge soft">누르면 기본값이 채워집니다</span>
+      </div>
+      <div class="seg" id="marginPresets" role="group" aria-label="품목 프리셋"></div>
+
+      <div class="field-row" style="margin-top:14px">
+        <label class="field"><span>객단가 (1회 납품 단가)</span><input type="number" id="mTicket" min="0" max="100000000" step="1000" value="150000" inputmode="numeric"><span class="unit">원</span></label>
+        <label class="field"><span>월 납품 횟수</span><input type="number" id="mFreq" min="1" max="60" step="1" value="2" inputmode="numeric"><span class="unit">회 / 월</span></label>
+        <label class="field"><span>거래처 수</span><input type="number" id="mClients" min="1" max="5000" step="1" value="15" inputmode="numeric"><span class="unit">곳</span></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>원가 (1회 납품당)</span><input type="number" id="mCost" min="0" max="100000000" step="1000" value="72000" inputmode="numeric"><span class="unit">원</span></label>
+        <label class="field"><span>배송비 (1회당)</span><input type="number" id="mShip" min="0" max="10000000" step="500" value="6000" inputmode="numeric"><span class="unit">원</span></label>
+        <label class="field"><span>월 인건비 (고정)</span><input type="number" id="mLabor" min="0" max="100000000" step="100000" value="1200000" inputmode="numeric"><span class="unit">원 · 대표 인건비 포함 가능</span></label>
+        <label class="field"><span>재고 손실률</span><input type="number" id="mLoss" min="0" max="80" step="0.5" value="5" inputmode="decimal"><span class="unit">% · 신선·파손·폐기</span></label>
+      </div>
+      <p class="hint">예시 기본값은 「꽃 구독」 프리셋입니다. 원가는 포장·소모품을 포함한 변동비로 넣으세요.</p>
+    </div>
+
+    <div class="card tint-royal">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span> 수익 구조</h3><span class="badge royal" id="marginBadge">흑자</span></div>
+      <div id="marginOut"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span> 월 매출 구성</h3></div>
+        <div id="marginBars"></div>
+        <p class="hint">막대 길이는 월 매출 대비 비중입니다. 원가+손실·배송비·인건비를 빼고 남은 것이 영업이익입니다.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span> 거래처 수별 시뮬레이션</h3></div>
+        <div class="table-wrap"><table class="compare-table" id="marginTable"></table></div>
+        <p class="hint">손익분기 거래처 수를 넘기면 그때부터 거래처 1곳이 곧 이익입니다. B2B 구독은 재계약률이 높아(원두데일리 99%) 거래처 수가 곧 자산이 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4: 리스크 비교기 ============ -->
+  <section class="tab-panel" data-panel="risk" role="tabpanel" aria-label="무인매장·셀프사진관 고정비 리스크 비교기">
+    <div class="panel-head">
+      <h2><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span> 무인매장 · 셀프사진관 고정비 리스크 비교기<small>B2B 무점포 정기구독 vs 무인매장 — 반면교사로 보는 초기 투자·감가·폐업 위험</small></h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card tint-teal">
+        <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></span> B2B 무점포 정기구독</h3><span class="badge teal">내 사업</span></div>
+        <div class="field-row">
+          <label class="field"><span>초기 투자</span><input type="number" id="rB2bInit" min="0" max="1000000" step="10" value="500" inputmode="numeric"><span class="unit">만원</span></label>
+          <label class="field"><span>월 매출</span><input type="number" id="rB2bRev" min="0" max="1000000" step="10" value="150" inputmode="numeric"><span class="unit">만원</span></label>
+          <label class="field"><span>변동비율(원가·배송)</span><input type="number" id="rB2bCost" min="0" max="100" step="1" value="60" inputmode="numeric"><span class="unit">%</span></label>
+          <label class="field"><span>월 고정비(인건비 등)</span><input type="number" id="rB2bFix" min="0" max="1000000" step="10" value="35" inputmode="numeric"><span class="unit">만원 · 임대료 0</span></label>
+          <label class="field"><span>폐업 시 회수율</span><input type="number" id="rB2bResale" min="0" max="100" step="1" value="75" inputmode="numeric"><span class="unit">% · 재고·설비·거래처</span></label>
+        </div>
+      </div>
+      <div class="card tint-gold">
+        <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span> 무인매장 · 셀프사진관</h3><span class="badge gold">반면교사</span></div>
+        <div class="field-row">
+          <label class="field"><span>초기 투자</span><input type="number" id="rUnInit" min="0" max="1000000" step="100" value="10000" inputmode="numeric"><span class="unit">만원 · 10평 약 1억</span></label>
+          <label class="field"><span>월 매출</span><input type="number" id="rUnRev" min="0" max="1000000" step="10" value="400" inputmode="numeric"><span class="unit">만원</span></label>
+          <label class="field"><span>변동비율(소모품·수수료)</span><input type="number" id="rUnCost" min="0" max="100" step="1" value="15" inputmode="numeric"><span class="unit">%</span></label>
+          <label class="field"><span>월 고정비(임대료·관리비)</span><input type="number" id="rUnFix" min="0" max="1000000" step="10" value="250" inputmode="numeric"><span class="unit">만원</span></label>
+          <label class="field"><span>초기 투자 중 기계 비중</span><input type="number" id="rUnMachShare" min="0" max="100" step="1" value="45" inputmode="numeric"><span class="unit">% · 키오스크 3대 등</span></label>
+          <label class="field"><span>기계 잔존가치율</span><input type="number" id="rUnMachResale" min="0" max="100" step="1" value="20" inputmode="numeric"><span class="unit">% · 신품 대비 중고가</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card tint-royal">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span> 24개월 누적 손익 비교</h3><span class="badge royal">현금흐름 기준</span></div>
+      <div id="riskOut"></div>
+      <div id="riskChart" class="chart-wrap" style="margin-top:14px"></div>
+      <p class="hint">누적 손익 = −초기 투자 + 월 영업이익 × 개월. 선이 0을 넘는 시점이 원금 회수 시점입니다. “폐업 시 회수액”은 그 시점에 문을 닫으면 돌려받을 수 있는 돈(잔존가치)입니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg></span> 데이터로 본 무인매장·셀프사진관 리스크</h3></div>
+      <div id="riskFacts" class="grid-2"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 5: 제안서 ============ -->
+  <section class="tab-panel" data-panel="proposal" role="tabpanel" aria-label="기업 담당자용 B2B·ESG 제안서 생성기">
+    <div class="panel-head">
+      <h2><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span> 기업 담당자용 B2B · ESG 제안서 10초 생성기<small>정중한 이메일 초안 + 방문 제안서(A4) — 복사·인쇄</small></h2>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span> 대상 기업 정보</h3>
+        <button type="button" class="btn soft sm" id="btnProposalLoad"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span> 계산기 결과 불러오기</button>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>대상 기업명</span><input type="text" id="pCompany" maxlength="40" value="예시기업 주식회사" autocomplete="off"></label>
+        <label class="field"><span>업종</span><input type="text" id="pIndustry" maxlength="30" value="제조업" autocomplete="off"></label>
+        <label class="field"><span>상시근로자 수</span><input type="number" id="pWorkers" min="1" max="200000" step="1" value="300" inputmode="numeric"><span class="unit">명</span></label>
+        <label class="field"><span>담당자 호칭</span><input type="text" id="pContact" maxlength="24" value="담당자님" autocomplete="off"></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span>납품 품목</span><select id="pProduct"></select></label>
+        <label class="field"><span>예상 연간 부담금 (계산기)</span><input type="number" id="pLevy" min="0" max="100000000000" step="1000000" value="111888000" inputmode="numeric"><span class="unit">원</span></label>
+        <label class="field"><span>예상 연간 감면액 (계산기)</span><input type="number" id="pExemption" min="0" max="100000000000" step="1000000" value="10000000" inputmode="numeric"><span class="unit">원</span></label>
+        <label class="field"><span>연간 도급 계약 금액</span><input type="number" id="pContract" min="0" max="100000000000" step="1000000" value="20000000" inputmode="numeric"><span class="unit">원 · 체감 할인율 계산용</span></label>
+        <label class="field"><span>보내는 사람 표기</span><input type="text" id="pSender" maxlength="40" value="지역 연계고용 공급기업 담당자" autocomplete="off"></label>
+      </div>
+      <p class="hint">기업명·담당자 실명은 넣지 마세요. “지역 기업 거래처”, “담당자님”처럼 일반화된 표현을 쓰면 그대로 공유·발송하기 안전합니다. 감면액은 계산기 탭의 결과를 불러오면 정확히 채워집니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span> 생성 결과</h3><span class="badge gold">10초 초안 · 검토 후 발송</span></div>
+      <div class="proposal-out">
+        <div class="prop-block">
+          <h4><svg class="ic sm" aria-hidden="true"><use href="#i-doc"/></svg> ① 이메일 초안</h4>
+          <pre class="prop-pre" id="propEmail"></pre>
+          <div class="prop-actions">
+            <button type="button" class="btn primary sm" id="btnCopyEmail"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></span> 이메일 복사</button>
+          </div>
+        </div>
+        <div class="prop-block">
+          <h4><svg class="ic sm" aria-hidden="true"><use href="#i-doc"/></svg> ② 방문 제안서 (A4 1장)</h4>
+          <div id="proposalDoc" class="a4-doc"></div>
+          <div class="prop-actions">
+            <button type="button" class="btn royal sm" id="btnCopyDoc"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></span> 제안서 글 복사</button>
+            <button type="button" class="btn gold sm" id="btnPrintDoc"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg></span> A4 인쇄</button>
+            <button type="button" class="btn ghost sm" id="btnTxtDoc"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span> TXT 저장</button>
+          </div>
+        </div>
+      </div>
+      <div class="note-box" style="margin-top:12px">
+        <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
+        <div>제안서의 부담금·감면액은 <b>계산기 입력값 기준 예상치</b>입니다. 실제 감면은 공단 심사 결과에 따르며, 계약 전 공단·세무·노무 확인을 권한다는 문구를 넣어 두었습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 6: 체크리스트 ============ -->
+  <section class="tab-panel" data-panel="checklist" role="tabpanel" aria-label="연계고용 신청 절차 및 표준사업장 체크리스트">
+    <div class="panel-head">
+      <h2><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span> 연계고용 신청 절차 &amp; 표준사업장 체크리스트<small>계약 전 필수 확인 8단계 — 체크 내용은 이 기기에 자동 저장됩니다</small></h2>
+    </div>
+
+    <div class="card tint-teal">
+      <div class="card-head">
+        <h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span> 진행률</h3>
+        <span class="badge teal" id="ckCount">0 / 8</span>
+      </div>
+      <div class="progress"><span id="ckProgress" style="width:0%"></span></div>
+      <div class="hero-actions" style="margin:12px 0 0">
+        <button type="button" class="btn ghost sm" id="btnCkAll">전체 체크</button>
+        <button type="button" class="btn ghost sm" id="btnCkReset"><span class="btn-ic"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg></span> 체크 초기화</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span> 계약 전 필수 확인 8단계</h3></div>
+      <div id="ckList" class="check-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span> 신청 절차 5단계</h3></div>
+      <div id="ckTimeline" class="timeline"></div>
+      <div class="note-box" style="margin-top:14px">
+        <svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>
+        <div><b>감면 신청 구비서류 5종</b><div class="doc-chips" id="ckDocs"></div></div>
+      </div>
+      <div class="note-box warn">
+        <svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg>
+        <div><b>기한 주의</b> — 민간기업·공공기관은 <b>다음 연도 1월 10일</b>까지, 국가·지방자치단체·교육청은 <b>4월 30일</b>까지 사업체 본점 소재지 관할 공단 지역본부·지사에 전자·우편·방문으로 신청합니다. 접수 후 <b>15일 이내</b> 감면 여부·금액을 결정·통지합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 7: 시장 조사 ============ -->
+  <section class="tab-panel" data-panel="research" role="tabpanel" aria-label="국내·해외 시장 조사 및 출처">
+    <div class="panel-head">
+      <h2><span class="ph-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span> 국내 · 해외 시장 조사 &amp; 출처<small>플립플라워 사례 · 제도 통계 · 해외 ESG 조달 벤치마크 · 정직한 한계</small></h2>
+    </div>
+
+    <div id="flipCard" class="card tint-gold"></div>
+
+    <div class="card">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span> 국내 제도 · 시장 통계</h3><span class="badge soft">2026-12-24 확인</span></div>
+      <div id="statTables"></div>
+    </div>
+
+    <div class="panel-head" style="margin-top:22px">
+      <h2 style="font-size:1.14rem"><span class="ph-ic" style="width:1.35em;height:1.35em"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span> 해외 벤치마크 <small>사회적기업 · 장애인 소유 기업의 B2B 조달·구독 모델</small></h2>
+    </div>
+    <div id="globalGrid" class="grid-3" style="margin-bottom:16px"></div>
+
+    <div class="card">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg></span> 반면교사 — 무인매장·셀프사진관</h3><span class="badge rose">리스크</span></div>
+      <div id="flagGrid" class="grid-2"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span> 정직한 한계 안내</h3></div>
+      <ul id="limitList" class="limit-list"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3><span class="ci"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span> 출처 목록 <small>원문 링크 · 확인 내용</small></h3></div>
+      <ol id="sourceList" class="src-list"></ol>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <b>연계고용 B2B 매칭허브 (LinkedB2B Hub)</b> <span>v1.0 · 2026-12-24</span>
+      <p>연계고용 B2B 정기구독 · 부담금 감면 계산 · 마진 설계 · 리스크 비교 · 제안서 생성 · 자체 제작 아이콘 · 외부 자산 0건 · 외부 전송 0건 · 서비스워커 캐시 <code>linkedb2b-v1.0.0</code></p>
+      <p class="foot-note">이 앱의 모든 계산은 참고용 추정이며 법률·세무·투자 자문이 아닙니다. 의무고용률·부담기초액·감면 한도는 연도별 고시와 공단 심사로 확인하세요.</p>
+    </div>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
+</body>
+</html>
