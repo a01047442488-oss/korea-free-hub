@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ko" data-fs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마이크로아카데미 365 (MicroAcademy 365) — 무료 미니 교육 → 실전 평가 → 디지털 인증 → 유료 매칭 스튜디오</title>
+<meta name="description" content="마이크로아카데미 365 (MicroAcademy 365) v1.0 — 1인 강사·전문가를 위한 광고비 0원 퍼널 스튜디오. 무료 미니 코스 빌더(3~5강·실습 미션), 퀴즈·실전 평가와 합격 기준, 3D 골드·사파이어 디지털 수료증·인증 배지(PNG·A4 인쇄), 인증 인재 디렉토리와 매칭 보드, 의뢰 요청서 초안, 수익 시뮬레이터, 국내·해외 벤치마크 10종. 무료·회원가입 없음·서버 전송 0건·내 기기 localStorage 저장.">
+<meta name="theme-color" content="#5b46e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="마이크로아카데미 365">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script src="../shared/pwa-install.js" defer data-app="마이크로아카데미 365" data-sw="sw.js"></script>
+</head>
+<body>
+
+<!-- 공용 3D 글로시 아이콘 그라데이션 정의 (외부 자산 0건, 전부 인라인 SVG) -->
+<svg id="maDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="mag-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#3730a3"/></linearGradient>
+    <linearGradient id="mag-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="mag-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7f3d0"/><stop offset=".5" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="mag-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset=".45" stop-color="#f5c04a"/><stop offset="1" stop-color="#c98a0e"/></linearGradient>
+    <linearGradient id="mag-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="mag-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fecdd3"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <linearGradient id="mag-sapphire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset=".45" stop-color="#2563eb"/><stop offset="1" stop-color="#172554"/></linearGradient>
+    <linearGradient id="mag-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>
+    <linearGradient id="mag-aurora" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".45" stop-color="#8b5cf6"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+    <filter id="mag-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#1e1b4b" flood-opacity=".25"/></filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="마이크로아카데미 365 홈">
+      <span class="brand-logo" id="brandLogo" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>마이크로아카데미 365</strong>
+        <small>MicroAcademy 365 · v1.0</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="fs-group" role="group" aria-label="큰 글씨 설정">
+        <button type="button" class="fs-btn" data-size="0" aria-pressed="true" title="기본 글씨">가</button>
+        <button type="button" class="fs-btn" data-size="1" aria-pressed="false" title="글씨 크게">가+</button>
+        <button type="button" class="fs-btn" data-size="2" aria-pressed="false" title="글씨 아주 크게">가++</button>
+      </div>
+      <button type="button" id="btnShare" class="share-pill" aria-label="마이크로아카데미 365 공유하기">
+        <span class="share-ic" id="shareIcon" aria-hidden="true"></span><span class="share-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero">
+    <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-c" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="eyebrow"><span id="heroEyebrowIc" aria-hidden="true"></span> 1인 강사·전문가의 무료 교육 → 유료 인증·매칭 퍼널 스튜디오</span>
+      <h1>무료 미니 강의로 시작해,<br><span class="grad-text">인증 배지와 매칭 수익</span>까지<br><em>마이크로아카데미 365</em></h1>
+      <p>3~5강 <b>무료 미니 코스</b>를 만들고 → 학습자 모드로 <b>퀴즈 실전 평가</b>에 합격한 사람에게
+        <b>3D 골드·사파이어 디지털 수료증·인증 배지</b>를 발급 → <b>인증 인재 디렉토리·유료 매칭 보드</b>로 연결합니다.
+        <b>무료·회원가입 없음·서버 전송 0건</b>, 모든 데이터는 내 기기 브라우저에만 저장됩니다.</p>
+      <div class="hero-chips">
+        <span class="chip chip-new">NEW · v1.0 · 2026-12-24</span>
+        <span class="chip">무료 미니 코스 빌더</span>
+        <span class="chip">퀴즈·실전 평가</span>
+        <span class="chip">3D 수료증·인증 배지</span>
+        <span class="chip">인증 인재 매칭 보드</span>
+        <span class="chip">광고비 0원 수익 시뮬레이터</span>
+        <span class="chip">국내외 벤치마크 10종</span>
+        <span class="chip">큰 글씨 · 오프라인 PWA</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="hero-svg" viewBox="0 0 460 340" role="img" aria-label="무료 미니 강의 카드, 3D 골드·사파이어 수료증, 인증 배지, 상승하는 퍼널 막대가 하나로 모이는 3D 스타일 그래픽">
+        <defs>
+          <linearGradient id="ma-hero-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2ff"/><stop offset=".5" stop-color="#e0f2fe"/><stop offset="1" stop-color="#ecfdf5"/></linearGradient>
+          <linearGradient id="ma-hero-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f5f3ff"/></linearGradient>
+          <linearGradient id="ma-hero-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#4338ca"/></linearGradient>
+          <linearGradient id="ma-hero-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+          <linearGradient id="ma-hero-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#059669"/></linearGradient>
+          <linearGradient id="ma-hero-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="ma-hero-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#f5c04a"/><stop offset="1" stop-color="#c98a0e"/></linearGradient>
+          <linearGradient id="ma-hero-sapphire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset=".45" stop-color="#2563eb"/><stop offset="1" stop-color="#172554"/></linearGradient>
+          <filter id="ma-hero-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#312e81" flood-opacity=".2"/></filter>
+        </defs>
+        <rect x="10" y="10" width="440" height="320" rx="42" fill="url(#ma-hero-bg)"/>
+        <circle cx="388" cy="56" r="50" fill="#fff" opacity=".55"/>
+        <circle cx="62" cy="294" r="40" fill="#fff" opacity=".5"/>
+        <!-- 무료 미니 코스 카드 -->
+        <g filter="url(#ma-hero-sh)">
+          <rect x="40" y="42" width="212" height="152" rx="22" fill="url(#ma-hero-card)"/>
+          <rect x="40" y="42" width="212" height="42" rx="22" fill="url(#ma-hero-indigo)"/>
+          <rect x="40" y="64" width="212" height="20" fill="url(#ma-hero-indigo)"/>
+          <circle cx="64" cy="63" r="9" fill="#fff" opacity=".92"/>
+          <rect x="82" y="57" width="92" height="11" rx="5.5" fill="#fff" opacity=".88"/>
+          <rect x="182" y="56" width="52" height="14" rx="7" fill="#fde68a"/>
+        </g>
+        <g>
+          <rect x="54" y="94" width="30" height="24" rx="7" fill="#c7d2fe"/>
+          <rect x="92" y="98" width="120" height="9" rx="4.5" fill="#cbd5e1"/>
+          <rect x="92" y="112" width="80" height="6" rx="3" fill="#e2e8f0"/>
+          <rect x="54" y="124" width="30" height="24" rx="7" fill="#a7f3d0"/>
+          <rect x="92" y="128" width="110" height="9" rx="4.5" fill="#cbd5e1"/>
+          <rect x="92" y="142" width="72" height="6" rx="3" fill="#e2e8f0"/>
+          <rect x="54" y="154" width="30" height="24" rx="7" fill="#fde68a"/>
+          <rect x="92" y="158" width="130" height="9" rx="4.5" fill="#cbd5e1"/>
+          <rect x="92" y="172" width="60" height="6" rx="3" fill="#e2e8f0"/>
+        </g>
+        <!-- 수료증 카드 -->
+        <g filter="url(#ma-hero-sh)">
+          <rect x="244" y="66" width="178" height="196" rx="20" fill="#fff"/>
+          <rect x="254" y="76" width="158" height="176" rx="14" fill="none" stroke="url(#ma-hero-gold)" stroke-width="5"/>
+          <rect x="294" y="90" width="78" height="8" rx="4" fill="url(#ma-hero-indigo)"/>
+          <text x="333" y="126" text-anchor="middle" font-family="system-ui,'Noto Sans CJK KR',sans-serif" font-size="21" font-weight="900" fill="#312e81">수료증</text>
+          <rect x="282" y="140" width="102" height="6" rx="3" fill="#cbd5e1"/>
+          <rect x="294" y="154" width="78" height="6" rx="3" fill="#e2e8f0"/>
+          <rect x="304" y="178" width="58" height="10" rx="5" fill="url(#ma-hero-violet)"/>
+          <rect x="290" y="200" width="86" height="5" rx="2.5" fill="#e2e8f0"/>
+          <rect x="300" y="212" width="66" height="5" rx="2.5" fill="#e2e8f0"/>
+          <!-- 금빛 씰 -->
+          <circle cx="333" cy="234" r="19" fill="url(#ma-hero-gold)" stroke="#fff" stroke-width="4"/>
+          <path d="M333 221 l3.8 8 8.7 1.2 -6.3 6.1 1.5 8.7 -7.7 -4.1 -7.7 4.1 1.5 -8.7 -6.3 -6.1 8.7 -1.2z" fill="#fff"/>
+        </g>
+        <!-- 사파이어 인증 배지 + 리본 -->
+        <g filter="url(#ma-hero-sh)">
+          <path d="M372 300 l-14 30 14 -7 14 7 -14 -30z" fill="url(#ma-hero-gold)"/>
+          <circle cx="396" cy="270" r="32" fill="url(#ma-hero-gold)"/>
+          <circle cx="396" cy="270" r="24" fill="url(#ma-hero-sapphire)"/>
+          <path d="M396 254 l4.8 10 11 1.5 -8 7.8 1.9 11 -9.7 -5.2 -9.7 5.2 1.9 -11 -8 -7.8 11 -1.5z" fill="#fff"/>
+          <ellipse cx="388" cy="260" rx="7" ry="4" fill="#fff" opacity=".35"/>
+        </g>
+        <!-- 퍼널 막대 -->
+        <g>
+          <rect x="54" y="238" width="22" height="42" rx="8" fill="url(#ma-hero-sky)"/>
+          <rect x="84" y="222" width="22" height="58" rx="8" fill="url(#ma-hero-violet)"/>
+          <rect x="114" y="204" width="22" height="76" rx="8" fill="url(#ma-hero-mint)"/>
+          <rect x="144" y="182" width="22" height="98" rx="8" fill="url(#ma-hero-gold)"/>
+          <path d="M60 226 L92 208 L122 190 L154 166" stroke="#6366f1" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/>
+          <circle cx="154" cy="166" r="7" fill="#f59e0b" stroke="#fff" stroke-width="3"/>
+        </g>
+        <path d="M214 30 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z" fill="#fff" opacity=".95"/>
+        <path d="M428 200 l3.6 8 8 3.6 -8 3.6 -3.6 8 -3.6 -8 -8 -3.6 8 -3.6z" fill="#fde68a"/>
+        <text x="30" y="322" font-size="12" font-weight="700" fill="#4338ca" opacity=".75">예시 데이터 · 내 기기 저장 · 서버 전송 0</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= 온보딩 안내 카드 ================= -->
+  <section id="pgGuideBox" class="guide-box" aria-label="온보딩 안내">
+    <div class="guide-head">
+      <span class="guide-ic" id="guideIc" aria-hidden="true"></span>
+      <h2>처음 오셨나요? <small>이 플랫폼은? · 사용 방법 · 추천 대상</small></h2>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-col">
+        <h3><span class="guide-num">1</span> 이 플랫폼은?</h3>
+        <p><b>마이크로아카데미 365 (MicroAcademy 365)</b>는 1인 강사·전문가가
+          <b>무료 미니 코스 → 퀴즈·실전 평가 → 디지털 수료증·인증 배지 → 인증 인재 디렉토리 → 유료 매칭</b>까지
+          한 브라우저에서 직접 운영하는 <b>광고비 0원 퍼널 스튜디오</b>입니다.
+          해외 <b>aitrainer.work</b>(첫해 약 $39,000 · 광고비 0원)의 “무료 교육 → 유료 인증·매칭” 구조를 국내에서 그대로 실행하도록 만들었습니다.</p>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">2</span> 사용 방법 (3단계)</h3>
+        <ol>
+          <li><b>무료 코스·퀴즈 만들기</b> — [코스 빌더]에서 3~5강(핵심 3줄·실습 미션·소요시간)을 쓰거나, 대시보드의 <b>분야별 템플릿 4종</b>을 원클릭으로 불러옵니다. [퀴즈 평가]에서 문항과 합격선(예: 80점)을 정합니다.</li>
+          <li><b>학습자 모드로 응시 → 수료증 발급</b> — [퀴즈 평가] 오른쪽에서 이름을 넣고 실제로 응시해 합격하면, [수료증] 탭에서 이름·과정명을 확인하고 발급합니다. 검증번호가 자동 부여되고 <b>PNG 다운로드·A4 인쇄</b>로 저장됩니다.</li>
+          <li><b>인증 인재 매칭·수익 계산</b> — [매칭 보드]에서 인증 전문가 카드를 만들고 <b>의뢰 요청서 초안</b>을 뽑아 현황을 관리합니다. [수익 시뮬레이터]에서 월 무료 유입·수료율·전환율·단가를 넣어 첫 6개월 순수익과 시장 수수료를 비교합니다.</li>
+        </ol>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">3</span> 추천 대상</h3>
+        <ul>
+          <li>1인 강사·컨설턴트·튜터 — 강의 매출의 절반을 플랫폼에 떼지 않고 <b>내 이름으로 인증·매칭 퍼널</b>을 갖고 싶은 분</li>
+          <li>공인중개사·세무·노무·AI 자동화 등 <b>실무 전문가</b> — 무료 미니 강의로 신뢰를 쌓고 유료 컨설팅·매칭으로 연결하고 싶은 분</li>
+          <li>카페·매장·소상공인 컨설턴트, <b>50+ 디지털 강사</b> — 지역 기반 오프라인+온라인 혼합 코칭을 하는 분</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div id="exampleBanner" class="example-banner" role="status">
+    <span class="eb-ic" data-ic="sparkle" aria-hidden="true"></span>
+    <div><b>예시 데이터로 바로 체험 중</b> — 코스·퀴즈 템플릿 4종과 인재 4명은 체험용 예시입니다. 직접 수정하거나 [벤치마크·정보] 탭에서 초기화하세요.</div>
+    <button type="button" class="btn small primary" data-goto="bench">벤치마크·정보로 이동</button>
+  </div>
+
+  <nav id="tabbar" class="tabs" role="tablist" aria-label="주요 기능 탭"></nav>
+
+  <!-- ================= TAB 1: 스튜디오 대시보드 ================= -->
+  <section class="tab-panel active" data-panel="dashboard" role="tabpanel" aria-label="스튜디오 대시보드">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="home"></span> 스튜디오 대시보드 <small id="dashDateLabel"></small></h2>
+      <div class="panel-tools">
+        <button type="button" class="btn small ghost" data-goto="builder">📚 코스 편집</button>
+        <button type="button" class="btn small primary" data-goto="quiz">🎯 퀴즈 응시</button>
+      </div>
+    </div>
+    <div id="dashKpis" class="kpi-grid"></div>
+    <div class="card">
+      <div class="card-head">
+        <h3><span class="ci" data-ic="funnel"></span> 내 아카데미 퍼널 <small>무료 수강 → 퀴즈 통과 → 인증 배지 → 유료 매칭</small></h3>
+        <span class="badge gold">예시 수치 · 시뮬레이터 입력값 기준</span>
+      </div>
+      <div id="dashFunnel" class="funnel"></div>
+      <div id="dashFunnelNote" class="hint"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="check"></span> 퍼널 준비 체크리스트</h3><span class="badge soft" id="dashCheckCount"></span></div>
+        <div id="dashChecklist" class="checklist"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="medal"></span> 최근 활동</h3><span class="badge soft">내 기기 저장</span></div>
+        <div id="dashRecent" class="mini-list"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="sparkle"></span> 분야별 원클릭 템플릿 4종</h3><span class="badge gold">예시 템플릿</span></div>
+      <div id="tplGrid" class="tpl-grid"></div>
+      <p class="hint">템플릿을 불러오면 현재 코스·퀴즈가 템플릿 내용으로 바뀝니다(확인 후 적용). 인재 4명과 시뮬레이터 값은 그대로 유지됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: 무료 미니 코스 빌더 ================= -->
+  <section class="tab-panel" data-panel="builder" role="tabpanel" aria-label="무료 미니 코스 빌더">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="book"></span> 무료 미니 코스 빌더 <small>3~5강 마이크로 레슨 · 내 기기에 자동 저장</small></h2>
+      <span class="badge mint" id="builderCount">0강 · 0분</span>
+    </div>
+    <div class="grid-2 builder-grid">
+      <div>
+        <div class="card">
+          <div class="card-head"><h3><span class="ci" data-ic="book"></span> 코스 정보</h3><span class="badge gold">예시 데이터</span></div>
+          <div class="form-grid">
+            <label class="field span-2"><span>코스명 *</span><input type="text" id="courseTitle" maxlength="60" placeholder="예: 노코드 AI 업무 자동화 입문"></label>
+            <label class="field span-2"><span>한줄 소개</span><input type="text" id="courseTagline" maxlength="90" placeholder="예: 반복 업무를 AI·노코드 도구로 줄이는 5강 미니 코스"></label>
+            <label class="field"><span>분야</span><select id="courseField"></select></label>
+            <label class="field"><span>난이도</span><select id="courseLevel"><option>입문</option><option>초급</option><option>중급</option><option>고급</option></select></label>
+          </div>
+        </div>
+        <div class="lesson-toolbar">
+          <h3 class="sub-h">레슨 목록 <small id="lessonHint"></small></h3>
+          <button type="button" class="btn small primary" id="btnAddLesson">＋ 레슨 추가</button>
+        </div>
+        <div id="lessonList" class="lesson-list"></div>
+      </div>
+      <div class="preview-col">
+        <div class="card preview-card">
+          <div class="card-head"><h3><span class="ci" data-ic="eye"></span> 학습자 미리보기</h3><span class="badge soft" id="previewProgBadge"></span></div>
+          <div id="learnerPreview"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: 퀴즈·실전 평가 & 합격 기준기 ================= -->
+  <section class="tab-panel" data-panel="quiz" role="tabpanel" aria-label="퀴즈·실전 평가와 합격 기준기">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="target"></span> 퀴즈·실전 평가 &amp; 합격 기준기 <small>객관식/체크형 · 학습자 응시 → 채점 → 합격 즉시 판정</small></h2>
+      <div class="panel-tools">
+        <label class="pass-line">합격선 <input type="number" id="passScore" min="0" max="100" step="5" aria-label="합격선 점수"> 점</label>
+      </div>
+    </div>
+    <div class="grid-2 quiz-grid">
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h3><span class="ci" data-ic="target"></span> 문항 편집 <small id="quizMeta"></small></h3>
+            <div class="mini-actions">
+              <button type="button" class="btn small primary" id="btnAddQSingle">＋ 객관식 1개</button>
+              <button type="button" class="btn small ghost" id="btnAddQMulti">＋ 체크형(복수)</button>
+            </div>
+          </div>
+          <div id="quizBuilder" class="quiz-builder"></div>
+          <p class="hint">객관식은 정답 1개(라디오), 체크형은 정답 여러 개(체크박스)입니다. 체크형은 정답을 모두 맞춰야 점수를 줍니다. 문항당 동점, 100점 만점으로 환산합니다.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card" id="examCard">
+          <div class="card-head"><h3><span class="ci" data-ic="student"></span> 학습자 모드 · 실전 응시</h3><span class="badge mint" id="examBadge">대기</span></div>
+          <div id="examArea"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: 디지털 수료증·인증 배지 발급기 ================= -->
+  <section class="tab-panel" data-panel="cert" role="tabpanel" aria-label="디지털 수료증·인증 배지 발급기">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="medal"></span> 디지털 수료증·인증 배지 발급기 <small>3D 골드·사파이어 · PNG · A4 인쇄</small></h2>
+      <span class="badge gold">핵심 무기</span>
+    </div>
+    <div class="grid-2 cert-grid">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="medal"></span> 발급 정보</h3><span class="badge soft" id="certStatusBadge">미리보기</span></div>
+        <div class="form-grid">
+          <label class="field span-2"><span>합격자 이름 *</span><input type="text" id="certName" maxlength="30" placeholder="예: 홍길동"></label>
+          <label class="field span-2"><span>과정명 *</span><input type="text" id="certCourse" maxlength="60"></label>
+          <label class="field"><span>발급일</span><input type="date" id="certDate"></label>
+          <label class="field"><span>최종 점수 (선택)</span><input type="number" id="certScore" min="0" max="100" placeholder="예: 90"></label>
+          <div class="field span-2">
+            <span>고유 검증번호 (자동 부여)</span>
+            <div class="cert-no-row">
+              <input type="text" id="certNo" readonly aria-label="고유 검증번호">
+              <button type="button" class="btn small ghost" id="btnNewCode">↻ 새 번호</button>
+            </div>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn primary big" id="btnIssueCert"><span class="btn-ic" data-ic="medal"></span> 수료증 발급</button>
+          <button type="button" class="btn ghost" id="btnFillFromAttempt">최근 합격자 불러오기</button>
+        </div>
+        <p class="hint">이름·과정명을 넣고 [수료증 발급]을 누르면 아래 발급 이력에 저장되고 검증번호가 확정됩니다. 발급 전 미리보기 상태에서도 PNG 다운로드·A4 인쇄를 바로 쓸 수 있습니다.</p>
+        <div class="row-actions">
+          <button type="button" class="btn primary" id="btnCertPng">⬇ 수료증 PNG 다운로드</button>
+          <button type="button" class="btn ghost" id="btnCertPrint">🖨 A4 인쇄 / PDF</button>
+          <button type="button" class="btn ghost" id="btnBadgePng">⬇ 인증 배지 PNG</button>
+        </div>
+        <p class="hint strong">※ 이 수료증은 마이크로아카데미 365 스튜디오가 자체 발급하는 수료 증명서입니다. 국가공인 자격이 아니며, 민간자격으로 등록·표시하려면 관계 법령과 표시광고 규정을 확인하세요.</p>
+      </div>
+      <div>
+        <div class="card cert-preview-card">
+          <div class="card-head"><h3><span class="ci" data-ic="medal"></span> 3D 골드·사파이어 수료증 미리보기</h3><span class="badge gold" id="certPreviewBadge">미리보기</span></div>
+          <div class="cert-canvas-wrap"><canvas id="certCanvas" width="1200" height="849" aria-label="수료증 미리보기"></canvas></div>
+          <div class="badge-row">
+            <div class="badge-canvas-wrap"><canvas id="badgeCanvas" width="512" height="512" aria-label="인증 배지 미리보기"></canvas></div>
+            <div class="badge-info">
+              <b>디지털 인증 배지</b>
+              <span>수료증과 같은 검증번호로 자동 발급됩니다. SNS·프로필에 올리거나 매칭 카드에 붙여 보세요.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="list"></span> 발급 이력 <small id="certCountLabel"></small></h3><span class="badge soft">이 기기 저장</span></div>
+        <div id="certList" class="mini-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="search"></span> 검증번호 조회</h3><span class="badge soft">localStorage 내 기록</span></div>
+        <div class="inline-form">
+          <input type="text" id="verifyInput" placeholder="예: MA365-20261224-XXXX-XXXX" maxlength="30" aria-label="검증번호 입력">
+          <button type="button" class="btn primary small" id="btnVerify">조회</button>
+        </div>
+        <div id="verifyResult" class="verify-result"></div>
+        <p class="hint">검증번호는 <b>이 브라우저에 발급 기록이 있는 경우에만</b> "유효"로 나옵니다. 다른 기기·다른 사람은 이 기록을 조회할 수 없습니다(정적 스튜디오의 한계).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 5: 인증 인재 디렉토리 & 유료 매칭 보드 ================= -->
+  <section class="tab-panel" data-panel="match" role="tabpanel" aria-label="인증 인재 디렉토리와 유료 매칭 보드">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="handshake"></span> 인증 인재 디렉토리 &amp; 유료 매칭 보드 <small>인증 전문가 카드 · 의뢰 요청서 초안</small></h2>
+      <div class="panel-tools"><button type="button" class="btn small primary" id="btnTalentOpen">＋ 인재 직접 추가</button></div>
+    </div>
+
+    <div class="card add-card" id="talentAddCard" hidden>
+      <div class="card-head"><h3>새 인증 인재 카드</h3><span class="badge soft">직접 입력</span></div>
+      <div class="form-grid">
+        <label class="field"><span>이름 *</span><input type="text" id="tName" maxlength="20" placeholder="예: 홍길동"></label>
+        <label class="field"><span>분야</span><select id="tField"></select></label>
+        <label class="field span-2"><span>한줄 강점 *</span><input type="text" id="tStrength" maxlength="90" placeholder="예: 매장 손익분기 계산을 1시간에 잡아 드립니다"></label>
+        <label class="field"><span>희망 단가 *</span><input type="number" id="tRate" min="0" step="1000" placeholder="예: 50000"></label>
+        <label class="field"><span>단가 기준</span><select id="tUnit"><option>시간당</option><option>건당</option><option>월</option><option>프로젝트당</option></select></label>
+        <label class="field"><span>가능 지역</span><input type="text" id="tRegion" maxlength="30" placeholder="예: 포항 · 온라인"></label>
+        <label class="field"><span>인증 배지</span><select id="tCert"></select></label>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn primary" id="btnTalentSave">인재 카드 추가</button>
+        <button type="button" class="btn ghost" id="btnTalentCancel">취소</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div id="talentFilterChips" class="chip-row" role="group" aria-label="분야 필터"></div>
+      <span class="badge gold" id="talentExampleBadge">예시 인재 · 예시 데이터</span>
+    </div>
+    <div id="talentGrid" class="talent-grid"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="doc"></span> 의뢰 요청서 초안 생성기</h3><span class="badge soft">복사 · 매칭 보드 등록</span></div>
+        <div class="form-grid">
+          <label class="field"><span>의뢰인 / 회사명 *</span><input type="text" id="dqClient" maxlength="40" placeholder="예: 흥해 카페 3호점"></label>
+          <label class="field"><span>연락 방법 (선택)</span><input type="text" id="dqContact" maxlength="50" placeholder="예: 카톡 ID / 이메일"></label>
+          <label class="field"><span>분야 *</span><select id="dqField"></select></label>
+          <label class="field"><span>매칭 희망 전문가</span><select id="dqExpert"></select></label>
+          <label class="field span-2"><span>해결하려는 문제 *</span><input type="text" id="dqProblem" maxlength="120" placeholder="예: 메뉴 원가율이 높아 남는 게 없어요"></label>
+          <label class="field span-2"><span>원하는 결과물 *</span><input type="text" id="dqResult" maxlength="120" placeholder="예: 인기 메뉴 5개 원가표 + 가격 조정안"></label>
+          <label class="field"><span>예산 *</span><input type="text" id="dqBudget" maxlength="30" placeholder="예: 30만 원 이내"></label>
+          <label class="field"><span>희망 일정</span><input type="text" id="dqSchedule" maxlength="40" placeholder="예: 1월 첫째 주까지"></label>
+          <label class="field span-2"><span>지역 · 방식</span><input type="text" id="dqRegion" maxlength="50" placeholder="예: 포항 · 온라인 화상 가능"></label>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn primary" id="btnDraftMake"><span class="btn-ic" data-ic="sparkle"></span> 요청서 초안 만들기</button>
+          <button type="button" class="btn ghost" id="btnDraftClear">입력 비우기</button>
+        </div>
+        <textarea id="dqOutput" class="doc-output" rows="13" spellcheck="false" placeholder="왼쪽 입력을 채우고 [요청서 초안 만들기]를 누르면 의뢰 요청서 초안이 여기에 만들어집니다." aria-label="의뢰 요청서 초안"></textarea>
+        <div class="row-actions">
+          <button type="button" class="btn small ghost" id="btnDraftCopy">복사</button>
+          <button type="button" class="btn small primary" id="btnDraftSave">매칭 보드에 등록</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="board"></span> 유료 매칭 보드 <small id="reqCountLabel"></small></h3><span class="badge gold">수수료 예시 10%</span></div>
+        <div id="reqList" class="mini-list"></div>
+        <p class="hint">등록한 의뢰는 <b>신규 → 연락 중 → 매칭 완료 → 정산 완료</b>로 상태를 바꿔 가며 관리하세요. "예상 중개 수수료"는 예산 글자에서 숫자만 읽어 10%로 계산한 예시입니다(실제 결제 없음).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 6: 광고비 0원 퍼널 수익 시뮬레이터 ================= -->
+  <section class="tab-panel" data-panel="sim" role="tabpanel" aria-label="광고비 0원 퍼널 수익 시뮬레이터">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="coins"></span> 광고비 0원 퍼널 수익 시뮬레이터 <small>월 무료 유입 × 수료율 × 인증 전환율 × 단가</small></h2>
+      <div class="panel-tools" id="simPresetRow"></div>
+    </div>
+    <div class="grid-2 sim-grid">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="sliders"></span> 가정 입력 <small>바꾸면 즉시 다시 계산 · 자동 저장</small></h3><span class="badge gold">예시 가정</span></div>
+        <div class="sim-inputs" id="simInputs"></div>
+      </div>
+      <div>
+        <div id="simCards" class="kpi-grid sim-kpi"></div>
+        <div id="simWarn" class="warn-box"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="chart"></span> 첫 3~6개월 성장 구간 <small>월 유입 성장률 반영</small></h3><span class="badge soft" id="simGrowthBadge"></span></div>
+      <div class="matrix-wrap"><table id="simMonths" class="matrix-table sim-table"></table></div>
+      <p class="hint">※ 산술 시뮬레이션입니다. 실제로는 첫 1~3개월이 가장 낮고(aitrainer.work도 1~3분기 합계 $783), 제휴·매칭 수수료는 2~3개월 늦게 정산될 수 있습니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="scale"></span> 시장 대비 수수료 비교 <small id="simCompareBase"></small></h3><span class="badge soft">환율 1,339원/$ 가정</span></div>
+      <div class="matrix-wrap"><table id="simCompare" class="matrix-table"></table></div>
+      <p class="hint">비교 기준 매출 = <b>1개월차 인증 매출</b>(내가 직접 파는 유료 인증·수료증 매출). 플랫폼 수수료율은 2026-12 공개 요금표 기반이며, 카드 처리 수수료가 별도인 플랫폼은 표에 함께 적었습니다. "내 손에 남는 금액"은 플랫폼 이용료·수수료만 뺀 값(세금·환불·광고비 제외)입니다. 매칭 중개 수수료 수입은 시장 플랫폼에 없는 이 스튜디오만의 별도 추가 수익이라 표에서 제외했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= TAB 7: 국내·해외 벤치마크 & JSON 백업 ================= -->
+  <section class="tab-panel" data-panel="bench" role="tabpanel" aria-label="국내·해외 벤치마크와 앱 정보">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="chart"></span> 국내·해외 벤치마크 &amp; 앱 정보 <small>2026-12-22~24 공개 자료 · 출처 링크 포함</small></h2>
+      <span class="badge mint">외부 요청 0건 · 자체 제작</span>
+    </div>
+
+    <h3 class="bench-h"><span class="bh-flag">📈</span> 시장·수요 한눈에 <small>공개 통계 8개</small></h3>
+    <div id="marketStats" class="stat-grid"></div>
+
+    <div class="card aitrainer-card">
+      <div class="card-head"><h3><span class="ci" data-ic="sparkle"></span> aitrainer.work 해부 — 시드 ④번 아이템의 원형</h3><span class="badge gold">운영자 자체 신고 수치</span></div>
+      <div class="matrix-wrap"><table id="aitTable" class="matrix-table"></table></div>
+      <div id="aitMonths" class="month-chips"></div>
+      <ul id="aitMilestones" class="limit-list"></ul>
+      <p class="hint strong" id="aitCaveat"></p>
+    </div>
+
+    <h3 class="bench-h"><span class="bh-flag">🌍</span> 해외 2026 벤치마크 <small>aitrainer.work · Skool · Maven · Circle · Podia · Kajabi</small></h3>
+    <div id="overseasGrid" class="bench-grid"></div>
+
+    <h3 class="bench-h"><span class="bh-flag">🇰🇷</span> 국내 2026 벤치마크 <small>인프런 · 클래스101 · 크몽 · 숨고</small></h3>
+    <div id="domesticGrid" class="bench-grid"></div>
+
+    <h3 class="bench-h"><span class="bh-flag">⚖️</span> 한눈에 비교 매트릭스 (10종)</h3>
+    <div class="matrix-wrap"><table id="matrixTable" class="matrix-table"></table></div>
+    <p class="hint" id="extraFeesNote"></p>
+
+    <h3 class="bench-h"><span class="bh-flag">💎</span> 마이크로아카데미 365의 차별점</h3>
+    <ul id="edgeList" class="edge-list"></ul>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="warn"></span> 정직한 한계 · 주의 안내</h3><span class="badge mint">서버 전송 0건</span></div>
+        <ul id="limitList" class="limit-list"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="lock"></span> 내 데이터 관리 (JSON 백업)</h3><span class="badge soft">localStorage</span></div>
+        <p class="hint strong">이 앱의 코스·퀴즈·수료증·인재·의뢰는 <b>이 브라우저(localStorage)에만</b> 저장됩니다. 계정·회원가입·서버 전송이 없습니다. 브라우저 데이터를 지우거나 기기를 바꾸기 전에 JSON으로 백업해 두세요.</p>
+        <div class="row-actions">
+          <button type="button" id="btnBackup" class="btn primary"><span class="btn-ic" data-ic="download"></span> JSON 백업 다운로드</button>
+          <label class="btn ghost file-label" for="fileRestore">JSON 복원<input type="file" id="fileRestore" accept="application/json,.json"></label>
+          <button type="button" id="btnReset" class="btn danger">전체 초기화</button>
+        </div>
+        <div id="restoreConfirm" class="confirm-box" hidden></div>
+        <div id="resetConfirm" class="confirm-box" hidden></div>
+        <div id="dataStats" class="data-stats"></div>
+        <div class="tips-box">
+          <h4>사용 팁</h4>
+          <ul id="tipList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="bench-h"><span class="bh-flag">🔗</span> 출처 링크 <small id="sourceCount"></small></h3>
+    <div id="sourceList" class="source-list"></div>
+
+    <div class="card pricing-note-card" id="feeNoteCard">
+      <div class="card-head"><h3><span class="ci" data-ic="coins"></span> 이 스튜디오 v1.0 운영 원칙 <small>2026-12-24 오픈</small></h3><span class="badge gold">v1.0 전체 기능 무료 체험</span></div>
+      <div class="pricing-tiers">
+        <article class="tier">
+          <div class="tier-top"><h4>지금 (v1.0)</h4><span class="tier-badge">0원</span></div>
+          <p class="tier-sub">모든 기능 무료 체험 · 회원가입 없음</p>
+          <ul>
+            <li>코스 빌더·퀴즈 평가·수료증 발급 <b>무제한</b></li>
+            <li>인재 디렉토리·매칭 보드·수익 시뮬레이터</li>
+            <li>내 기기(localStorage) 저장 · 서버 전송 0건</li>
+          </ul>
+        </article>
+        <article class="tier tier-featured">
+          <div class="tier-top"><h4>광고비 0원 원칙</h4><span class="tier-badge">0원</span></div>
+          <p class="tier-sub">유료 광고 없이 무료 코스·인증·매칭으로 성장</p>
+          <ul>
+            <li>플랫폼 수수료 대신 <b>내 브랜드</b>로 직접 운영</li>
+            <li>베타 플랫폼 대비 수수료 비교표 제공</li>
+            <li>계정·결제 연동은 <b>v1.1 예고</b> (현재 미연동)</li>
+          </ul>
+        </article>
+        <article class="tier tier-gold">
+          <div class="tier-top"><h4>인증·매칭 수익</h4><span class="tier-badge">내 설정</span></div>
+          <p class="tier-sub">인증 시험 단가 + 매칭 중개 수수료(예시 10%)</p>
+          <ul>
+            <li>인증 단가·매칭 수수료는 시뮬레이터에서 조정</li>
+            <li>모든 수익은 내 스튜디오 몫 (더 이상 떼지 않음)</li>
+            <li>수익 보장 아님 — 초기 저수익 구간은 경고로 안내</li>
+          </ul>
+        </article>
+      </div>
+      <div class="pricing-note">
+        <b>지금은 v1.0 오픈 체험판입니다.</b> 회원가입·결제·서버 검증은 아직 없으며, 수료증·검증번호는 이 브라우저에만 저장됩니다.
+        계정·실결제·검증 페이지 연동은 <b>v1.1 예고</b>입니다.
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="foot-brand"><span id="footLogo" aria-hidden="true"></span><b>마이크로아카데미 365</b> <span>MicroAcademy 365 · v1.0.0 · 2026-12-24</span></div>
+    <p>1인 무료 미니 교육 → 실전 평가 → 디지털 인증 배지 → 유료 매칭 스튜디오 · 무료 · 회원가입 없음 · 서버 전송 0건 · 내 기기 브라우저 저장</p>
+    <p class="foot-note">이 앱이 발급하는 수료증은 자체 수료 증명서이며 국가공인 자격이 아닙니다. 벤치마크 수치는 공개 자료 기준으로 실제와 다를 수 있습니다.</p>
+  </footer>
+</main>
+
+<!-- 토스트 -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 공용 모달 -->
+<div id="maModal" class="modal-overlay" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">제목</h3>
+      <button type="button" class="modal-close" data-modal-close aria-label="닫기">✕</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- 인쇄 전용 영역 -->
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
+</body>
+</html>
