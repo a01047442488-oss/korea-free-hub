@@ -22,7 +22,7 @@
  *   1) 오른쪽 아래 「📲 앱 설치」 알약 버튼(FAB). 하단 고정 바가 있으면 그 위로 자동 회피.
  *   2) 클릭 → 설치 안내 모달(Android·Chrome / iPhone·Safari / PC·Chrome·Edge / 인앱 브라우저).
  *   3) beforeinstallprompt 를 받아 두면 모달의 「지금 설치하기」로 즉시 설치 프롬프트 호출.
- *   4) 인앱 브라우저(카카오톡·네이버·인스타그램·페이스북·라인·다음·Android WebView)면 상단 강조 배너.
+ *   4) 인앱 브라우저(카카오톡·네이버·인스타그램·페이스북·라인·다음·밴드·에브리타임·피클·Android WebView)면 상단 강조 배너.
  *   5) 이미 설치(standalone) 상태면 FAB·배너 숨김.
  *   6) window.PWAInstall = { open, close, isStandalone, isInApp, promptAvailable }
  * ---------------------------------------------------------------------------
@@ -180,8 +180,8 @@
 
   function isInApp() {
     var ua = navigator.userAgent || '';
-    // 카카오톡 · 네이버 인앱 · 인스타그램 · 페이스북 · 라인 · 다음 · Android WebView(일반)
-    return /KAKAOTALK|NAVER\(in-app\)|NAVER_INAPP|Instagram|FBAN|FBAV|FB_IAB|Line\/\d|DaumApps|; wv\)|Pickle/i.test(ua);
+    // 카카오톡 · 네이버 인앱(NAVER) · 인스타그램 · 페이스북 · 라인 · 다음 · 밴드 · 에브리타임 · 피클 · Android WebView(일반)
+    return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/\d|DaumApps|;\s*wv\)|Pickle|EveryTimeApp|BAND\//i.test(ua);
   }
 
   /* ---------- beforeinstallprompt 보관 ---------- */

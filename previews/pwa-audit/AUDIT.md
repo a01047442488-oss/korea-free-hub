@@ -46,7 +46,7 @@
 ### 공용 스크립트 변경 (`shared/pwa-install.js`)
 - 신규 옵션 `data-adopt="1"`: 기존 설치 버튼 자동 인계(캡처 클릭 → `openModal()`, hidden/display:none 해제, 상시 노출 보장, mutation observer로 재숨김 방지, standalone/appinstalled 시에만 숨김). 버튼이 없으면 공용 FAB 자동 생성.
 - 신규 옵션 `data-keep-fab="1"`: 자체 버튼과 공용 FAB 동시 유지.
-- 인앱 UA 정규식에 `Pickle` 추가. `buildBanner()`에서 스타일 주입 누락 버그 수정(버튼을 인계받아 FAB가 없을 때 배너 CSS가 빠지던 문제).
+- 인앱 UA 정규식 확장: `/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/\d|DaumApps|;\s*wv\)|Pickle|EveryTimeApp|BAND\//i` (카카오톡·네이버 인앱·인스타그램·페이스북·라인·다음·안드로이드 WebView·피클·에브리타임·밴드). `buildBanner()`에서 스타일 주입 누락 버그 수정(버튼을 인계받아 FAB가 없을 때 배너 CSS가 빠지던 문제).
 
 ## 3. 전수 점검 표 (보완 전 → 보완 후)
 
@@ -153,3 +153,25 @@
 - 라이브 `pilji-studio-3d` 자체 버튼: 모바일 390에서 `#btnInstall` visible → 공용 모달 열림/닫힘 OK.
 - 라이브 `app-boutique`(읽기 전용): `#installBtnTop`·`#installBtnHero` visible(숨김 없음) → 자체 `#installModal` 열림 OK.
 - 라이브 SW 캐시 격리(표본 `ai-clerk`·`ansimmedi24`): 자기 prefix 옛 캐시만 삭제, 타 앱 캐시(`ZZZ-other-shell-v9`, `app-boutique-v13.20-unified`) 보존, 새 캐시 생성, SW active 확인.
+
+## 7. 상대 측(박상준 님 비서) 리포트와 교차 확인 — 지적 6종 + 인앱 UA
+
+출처: `memory/clones/a605f9ff-parksangjun51/pickle/2026-12-24-1028/received/0-앱부티크_전웹앱_PWA설치버튼_전수조사_2026-12-24.md` (라이브 v13.20 기준 113종 전수, 우리 측 66종 중 6종 보완 요청)
+
+### 7-1. 숨김 3종 (`beforeinstallprompt` 의존) — 전부 해결
+| 앱 | 수정 전 | 수정 후 | 라이브 검증(2026-12-24, 390px) |
+|---|---|---|---|
+| `ai-call-ready` (콜패스포트) | `#btnInstall` `hidden`, JS가 `beforeinstallprompt` 때만 `hidden=false`, 없으면 클릭 시 다시 숨김 | `hidden` 삭제, 숨김 토글 제거, `data-adopt="1"` 공용 모달 연결, SW prefix 격리 | 버튼 visible ✓ → 공용 모달(인앱·Android·iOS·PC) 열림/닫힘 ✓, 오류 0, 넘침 0 |
+| `hon-pt` (혼피티) | `#btnInstall style="display:none"`, `beforeinstallprompt` 때만 표시, 대체 토스트 | `display:none` 삭제, 공용 모달 연결, SW prefix 격리 | 버튼 visible ✓ → 공용 모달 열림/닫힘 ✓, 오류 0, 넘침 0 |
+| `cart-bridge` (카트브릿지) | `#btnInstall display:none`(이벤트 때만), `#btnInstall2` 숨겨진 패널 안 | `display:none` 삭제, `#btnInstall`·`#btnInstall2` 공용 모달 인계(패널 안 `#btnInstall2`는 패널 열림 시 동작), SW prefix 격리 | `#btnInstall` visible ✓ → 공용 모달 열림/닫힘 ✓, 오류 0, 넘침 0 |
+
+### 7-2. 안내 모달 미구현·토스트만 3종 — 전부 해결
+| 앱 | 수정 전 | 수정 후 | 라이브 검증(2026-12-24, 390px) |
+|---|---|---|---|
+| `health-info-guide` (진료첫단추) | `#installBtn` 보임, 클릭 시 토스트 한 줄만(모달 없음) | `data-adopt="1"` 공용 모달 연결(4단계 안내), SW prefix 격리 | 버튼 visible ✓ → 공용 모달 열림/닫힘 ✓, 오류 0, 넘침 0 |
+| `shop-one-chat` (한줄점장) | `#installBtn` 초기 `hidden` 후 1.2초 JS 표시, 클릭 시 토스트만 | `hidden` 삭제·1.2초 표시 타이머 제거(즉시 상시 노출), 공용 모달 연결, SW prefix 격리 | 버튼 visible ✓ → 공용 모달 열림/닫힘 ✓, 오류 0, 넘침 0 |
+| `ai-team-builder` (팀지도) | `#installBtn` 보임, 클릭 시 토스트만 | `data-adopt="1"` 공용 모달 연결, SW prefix 격리 | 버튼 visible ✓ → 공용 모달 열림/닫힘 ✓, 오류 0, 넘침 0 |
+
+### 7-3. 인앱 브라우저 감지 정규식 — 지적 범위 전부 포함
+- 최종 정규식(`shared/pwa-install.js` → `isInApp()`): `/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/\d|DaumApps|;\s*wv\)|Pickle|EveryTimeApp|BAND\//i`
+- UA별 실측(로컬, `previews/pwa-audit/inapp-ua-matrix.json`): 카카오톡·Pickle·EveryTimeApp·`BAND/`·`NAVER(in-app)`·`NAVER`·Android `; wv)`·Line·Instagram → `isInApp=true` + 상단 인앱 배너 표시 ✓ / 일반 Android Chrome·iOS Safari → `false`(배너 없음) ✓.
