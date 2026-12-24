@@ -511,6 +511,7 @@ footer.ft b{color:var(--ink2)}
  #printArea .pr-cut{margin-top:12mm;border-top:1px dashed #999;padding-top:3mm;font-size:9pt;color:#777}
 }
 </style>
+  <script src="../shared/pwa-install.js" defer data-app="한줄점장" data-adopt="1"></script>
 </head>
 
 <body>
@@ -528,7 +529,7 @@ footer.ft b{color:var(--ink2)}
     </div>
     <div class="top-actions">
       <button type="button" class="icon-btn txt-ico" id="bigTextBtn" aria-pressed="false" title="글씨 크게 보기">가+</button>
-      <button type="button" class="icon-btn" id="installBtn" hidden><span class="mini" data-ico="install" aria-hidden="true"></span><span>앱 설치</span></button>
+      <button type="button" class="icon-btn" id="installBtn"><span class="mini" data-ico="install" aria-hidden="true"></span><span>앱 설치</span></button>
     </div>
   </div>
 </header>
@@ -1857,7 +1858,6 @@ var deferredPrompt = null;
 function initPwa() {
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); deferredPrompt = e;
-    var b = $('#installBtn'); if (b) b.hidden = false;
   });
   var ib = $('#installBtn');
   if (ib) ib.addEventListener('click', function () {
@@ -1873,10 +1873,6 @@ function initPwa() {
       navigator.serviceWorker.register('sw.js').catch(function () {});
     });
   }
-  setTimeout(function () {
-    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-    if (ib && !deferredPrompt && !standalone) ib.hidden = false;
-  }, 1200);
 }
 
 /* =====================================================================

@@ -582,6 +582,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 </style>
+  <script src="../shared/pwa-install.js" defer data-app="콜패스포트" data-adopt="1"></script>
 </head>
 <body>
 <a class="skip-link" href="#work">본문으로 건너뛰기</a>
@@ -605,7 +606,7 @@ ul, ol { margin: 0; padding: 0; }
     </nav>
     <div class="hdr-tools">
       <span class="net-pill" id="netPill" title="오프라인에서도 열립니다"><span class="net-dot"></span><span id="netTxt">온라인</span></span>
-      <button class="tool-btn" id="btnInstall" hidden>앱 설치</button>
+      <button class="tool-btn" id="btnInstall">앱 설치</button>
       <button class="tool-btn" id="btnFs" aria-pressed="false" title="글자 크게 보기">가+</button>
     </div>
   </div>
@@ -2878,13 +2879,11 @@ var STATS = [
     window.addEventListener('beforeinstallprompt', function (ev) {
       ev.preventDefault();
       deferredPrompt = ev;
-      btnInstall.hidden = false;
     });
     btnInstall.addEventListener('click', function () {
-      if (!deferredPrompt) { btnInstall.hidden = true; return; }
+      if (!deferredPrompt) return;
       deferredPrompt.prompt();
       deferredPrompt = null;
-      btnInstall.hidden = true;
     });
     window.addEventListener('appinstalled', function () { btnInstall.hidden = true; toast('홈 화면에 앱을 설치했습니다.'); });
   }

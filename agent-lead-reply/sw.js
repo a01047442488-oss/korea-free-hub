@@ -1,6 +1,7 @@
 /* 실무중개일번지 (Silmu Broker 1) v2.0 — 오프라인 셸 서비스워커 (network-first · 구 캐시 전부 삭제) */
 'use strict';
 var CACHE_NAME = 'silmubroker1-shell-v2.0.0';
+var CACHE_PREFIX = 'silmubroker1-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
   './index.html',
@@ -27,7 +28,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+        return Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
       })
       .then(function () { return self.clients.claim(); })
   );

@@ -10,6 +10,12 @@
  *   data-sw        서비스워커 경로. 아직 SW 등록이 없는 페이지에만 넘깁니다.
  *   data-lang      "en"이면 안내 문구를 영어로 표시(기본 ko)
  *   data-no-fab    "1"이면 기본 알약 버튼을 만들지 않음(페이지 자체 버튼에서 PWAInstall.open() 호출)
+ *   data-adopt     "1"이면 페이지에 이미 있는 「앱 설치」 버튼(#{btnInstall, installBtn, installBtnTop,
+ *                  installBtnHero, pwaInstallBtn, installOpen, btnInstall2, topInstall, heroInstall,
+ *                  [data-install], .btn-install, .install-btn, .header-install})을 자동으로 찾아
+ *                  공용 환경별 안내 모달에 연결하고, hidden·display:none으로 가려진 버튼은 상시 노출로 되돌립니다.
+ *                  (버튼을 찾으면 기본 알약 버튼은 만들지 않음 — data-keep-fab="1"이면 둘 다 유지, 버튼이 없으면 알약 버튼 생성)
+ *   data-keep-fab  "1"이면 data-adopt로 버튼을 찾아도 기본 알약 버튼을 함께 유지
  *   data-pos       "bl"이면 왼쪽 아래, 기본은 오른쪽 아래(br)
  *
  * 동작:
@@ -38,7 +44,63 @@
   var SW_URL = DS.sw || '';
   var LANG = (DS.lang || 'ko').toLowerCase() === 'en' ? 'en' : 'ko';
   var NO_FAB = DS.noFab === '1' || DS.noFab === 'true';
+  var ADOPT = DS.adopt === '1' || DS.adopt === 'true';
+  var KEEP_FAB = DS.keepFab === '1' || DS.keepFab === 'true';
   var POS = DS.pos === 'bl' ? 'bl' : 'br';
+
+  /* ---------- 기존 앱 설치 버튼 자동 인계(data-adopt) ---------- */
+  var ADOPT_SELECTOR = [
+    '#btnInstall', '#installBtn', '#installBtnTop', '#installBtnHero', '#pwaInstallBtn',
+    '#installOpen', '#btnInstall2', '#topInstall', '#heroInstall', '#btnInstallTop',
+    '[data-install]', '.btn-install', '.install-btn', '.header-install'
+  ].join(',');
+  var ADOPT_EXCLUDE = /(close|now|prompt|tab|panel|status|note|wrap|icon|ico|badge|modal|overlay|backdrop|guide)/i;
+  var adoptTargets = [];
+
+  function isInsideDialog(el) {
+    try {
+      return !!(el.closest && el.closest('[role="dialog"],dialog,.modal,.modal-backdrop,.modal-overlay,.overlay,.drawer'));
+    } catch (e) { return false; }
+  }
+
+  function adoptButton(el) {
+    if (!el || el.__kfhpiAdopted) return;
+    if (el.id && /^kfhpi-/.test(el.id)) return;
+    var key = (el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : '');
+    if (el.id && ADOPT_EXCLUDE.test(el.id)) return;
+    if (!el.id && ADOPT_EXCLUDE.test(key)) return;
+    if (isInsideDialog(el)) return;
+    el.__kfhpiAdopted = true;
+    el.setAttribute('data-kfhpi-adopted', '1');
+    var orig = el.style.display === 'none' ? '' : (el.style.display || '');
+    el.dataset.kfhpiOrigDisplay = orig;
+    el.removeAttribute('hidden');
+    el.style.display = orig;
+    el.setAttribute('aria-haspopup', 'dialog');
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openModal();
+    }, true);
+    adoptTargets.push(el);
+    try {
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(function () {
+          if (!isStandalone() && (el.hidden || el.style.display === 'none')) {
+            el.hidden = false;
+            el.style.display = el.dataset.kfhpiOrigDisplay || '';
+          }
+        });
+        mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'style'] });
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function runAdopt() {
+    if (!ADOPT || !document.querySelectorAll) return;
+    var list = document.querySelectorAll(ADOPT_SELECTOR);
+    for (var i = 0; i < list.length; i++) adoptButton(list[i]);
+  }
 
   /* ---------- 문구 ---------- */
   var T = LANG === 'en' ? {
@@ -119,7 +181,7 @@
   function isInApp() {
     var ua = navigator.userAgent || '';
     // 카카오톡 · 네이버 인앱 · 인스타그램 · 페이스북 · 라인 · 다음 · Android WebView(일반)
-    return /KAKAOTALK|NAVER\(in-app\)|NAVER_INAPP|Instagram|FBAN|FBAV|FB_IAB|Line\/\d|DaumApps|; wv\)/i.test(ua);
+    return /KAKAOTALK|NAVER\(in-app\)|NAVER_INAPP|Instagram|FBAN|FBAV|FB_IAB|Line\/\d|DaumApps|; wv\)|Pickle/i.test(ua);
   }
 
   /* ---------- beforeinstallprompt 보관 ---------- */
@@ -136,6 +198,7 @@
     deferredPrompt = null;
     if (fab) fab.hidden = true;
     if (banner) banner.hidden = true;
+    hideAdopted(true);
     hideModal();
   });
 
@@ -236,6 +299,7 @@
 
   function buildBanner() {
     if (banner) return;
+    injectCSS();
     banner = document.createElement('div');
     banner.id = 'kfhpi-banner';
     banner.setAttribute('role', 'status');
@@ -371,9 +435,23 @@
     } catch (e) { /* ignore */ }
   }
 
+  function hideAdopted(hide) {
+    for (var i = 0; i < adoptTargets.length; i++) {
+      var el = adoptTargets[i];
+      if (hide) {
+        el.hidden = true;
+        el.style.display = 'none';
+      } else {
+        el.hidden = false;
+        el.style.display = el.dataset.kfhpiOrigDisplay || '';
+      }
+    }
+  }
+
   function syncVisibility() {
     var installed = isStandalone();
     if (fab) fab.hidden = installed;
+    hideAdopted(installed);
     if (banner) {
       if (installed) banner.hidden = true;
       else refreshBanner();
@@ -383,7 +461,8 @@
   /* ---------- 준비 ---------- */
   function afterReady() {
     if (!document.body) return;
-    buildFab();
+    runAdopt();
+    if (!(ADOPT && adoptTargets.length > 0 && !KEEP_FAB)) buildFab();
     buildBanner();
     syncVisibility();
 
