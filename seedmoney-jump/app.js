@@ -1,5 +1,5 @@
-/* 시드머니 점프 (SeedMoney Jump) v1.0 — app.js
- * 10개 핵심 모듈 · localStorage 저장 · JSON/CSV · 인쇄/PNG · 오프라인 SW · 외부 전송 0건
+/* 시드머니 점프 (SeedMoney Jump) v1.1 — app.js
+ * 10개 핵심 모듈 + v1.1 1회차 신규 추천 5선(회차 필터) · localStorage 저장 · JSON/CSV · 인쇄/PNG · 오프라인 SW · 외부 전송 0건
  * 모든 계산은 가상 시뮬레이션이며 미래 수익을 보장하지 않습니다. */
 (function () {
   'use strict';
@@ -8,8 +8,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var LS_STATE = 'smj_state_v1';
   var LS_SC = 'smj_scenarios_v1';
-  var APP_VERSION = 'v1.0';
-  var APP_DATE = '2026-12-21';
+  var APP_VERSION = 'v1.1';
+  var APP_DATE = '2026-12-24';
   var MAX_SCENARIOS = 20;
   var state = null;
 
@@ -89,9 +89,26 @@
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 800);
   }
+  function allPrograms() { return D.ALL_PROGRAMS || D.PROGRAMS; }
+  function r1Programs() { return D.PROGRAMS_R1 || []; }
+  function isNewProg(p) { return !!(p && p.cohort === 'r1'); }
   function programById(id) {
-    for (var i = 0; i < D.PROGRAMS.length; i++) if (D.PROGRAMS[i].id === id) return D.PROGRAMS[i];
+    var all = allPrograms();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
     return D.PROGRAMS[0];
+  }
+  function progRankLabel(p) {
+    return isNewProg(p) ? (p.round + ' 신규 ' + p.rank + '순위') : ('v1.0 기본 ' + p.rank + '순위');
+  }
+  function progFilterNow() {
+    var f = state && state.progFilter;
+    return (f === 'r1' || f === 'base') ? f : 'all';
+  }
+  function visiblePrograms() {
+    var f = progFilterNow();
+    if (f === 'r1') return r1Programs();
+    if (f === 'base') return D.PROGRAMS;
+    return r1Programs().concat(D.PROGRAMS);
   }
 
   /* ---------------- 상태 ---------------- */
@@ -102,6 +119,7 @@
       gross: 45, ad: 8, fee: 6, tax: 12,
       cycleVal: 1, cycleUnit: 'month', reinvest: 100,
       programId: 'p1',
+      progFilter: 'all',
       emergencyPct: 28,
       gates: {},
       grantSelf: 800, grantType: '10',
@@ -136,6 +154,7 @@
     s.cycleVal = clamp(s.cycleVal, 1, 365);
     if (['day', 'week', 'month'].indexOf(s.cycleUnit) < 0) s.cycleUnit = 'month';
     if (!D.WEAPON_WEIGHTS[s.programId]) s.programId = 'p1';
+    if (['all', 'r1', 'base'].indexOf(s.progFilter) < 0) s.progFilter = 'all';
     s.emergencyPct = clamp(s.emergencyPct, 25, 30);
     s.fs = Number(s.fs) === 1 ? 1 : 0;
     return s;
@@ -211,7 +230,7 @@
   }
   function weaponFit() {
     var out = {};
-    D.PROGRAMS.forEach(function (p) {
+    allPrograms().forEach(function (p) {
       var w = D.WEAPON_WEIGHTS[p.id] || {}, sum = 0, tot = 0;
       D.WEAPONS.forEach(function (wp) {
         var wt = Number(w[wp.id]) || 0;
@@ -224,7 +243,7 @@
   }
   function topProgramId() {
     var fit = weaponFit(), best = D.PROGRAMS[0].id, bv = -1;
-    D.PROGRAMS.forEach(function (p) { if (fit[p.id] > bv) { bv = fit[p.id]; best = p.id; } });
+    allPrograms().forEach(function (p) { if (fit[p.id] > bv) { bv = fit[p.id]; best = p.id; } });
     return best;
   }
   function lossCalc() {
@@ -278,7 +297,7 @@
    * ================================================================ */
   var TABS = [
     { id: 'dashboard', label: '대시보드', icon: 'home' },
-    { id: 'programs', label: '프로그램 5선', icon: 'star', badge: '추천' },
+    { id: 'programs', label: '프로그램 10선', icon: 'star', badge: 'v1.1' },
     { id: 'sim', label: '회전 시뮬레이터', icon: 'refresh' },
     { id: 'planner', label: '1/3 플래너', icon: 'pie' },
     { id: 'grants', label: '지원금 캘린더', icon: 'calendar' },
@@ -399,42 +418,108 @@
       '<p>' + esc(top.fitNote) + '</p>' +
       '<div class="prog-actions">' +
       '<button type="button" class="btn apply small" data-apply="' + top.id + '">' + ic('refresh', 'sm') + ' 시뮬레이터에 적용</button>' +
-      '<button type="button" class="btn ghost small" data-detail="' + top.id + '">' + ic('doc', 'sm') + ' 프로그램 5선에서 보기</button>' +
+      '<button type="button" class="btn ghost small" data-detail="' + top.id + '">' + ic('doc', 'sm') + ' 프로그램 10선에서 보기</button>' +
       '</div></div>' +
       '<p class="hint" style="margin-top:0">현재 선택된 프로그램: <b>' + esc(cur.name) + '</b> (' + esc(cur.margin) + ' · ' + esc(cur.sub) + ')</p>';
   }
 
   /* ================================================================
-   * 프로그램 5선
+   * 추천 프로그램 10선 (v1.1: 2026-12-24 1회차 신규 5선 + v1.0 기본 5선)
    * ================================================================ */
+  function renderV11Banner() {
+    var el = $('v11Banner');
+    if (!el || !D.ROUND11) return;
+    var m = D.ROUND11;
+    el.innerHTML = '<div class="vb-head"><span class="vb-badge">NEW · v1.1 · 2026-12-24 1회차 업데이트</span></div>' +
+      '<p>' + esc(m.note) + '</p>' +
+      '<div class="vb-stats">' + m.stats.map(function (s) {
+        return '<span class="vb-stat"><small>' + esc(s[0]) + '</small><b>' + esc(s[1]) + '</b></span>';
+      }).join('') + '</div>';
+  }
+  function renderProgFilters() {
+    var el = $('progFilters');
+    if (!el) return;
+    var f = progFilterNow();
+    var n1 = r1Programs().length, nb = D.PROGRAMS.length;
+    var defs = [
+      { id: 'all', label: '전체', cnt: n1 + nb },
+      { id: 'r1', label: 'NEW · 2026-12-24 1회차 신규', cnt: n1 },
+      { id: 'base', label: '기본 5선 (v1.0)', cnt: nb }
+    ];
+    el.innerHTML = defs.map(function (d) {
+      var on = f === d.id;
+      return '<button type="button" class="prog-filter' + (on ? ' active' : '') + '" data-prog-filter="' + d.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        esc(d.label) + ' <span class="cnt">' + d.cnt + '</span></button>';
+    }).join('') + '<span class="prog-count" id="progCount"></span>';
+  }
+  function progSourcesHtml(p, sep) {
+    if (p.sources && p.sources.length) {
+      return p.sources.map(function (s) {
+        return '<a class="src-link" href="' + esc(s.href) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + '</a>';
+      }).join(sep || ' · ');
+    }
+    return (p.source || []).map(esc).join(sep || ' · ');
+  }
+  function progCardHtml(p) {
+    var sel = p.id === state.programId;
+    var nw = isNewProg(p);
+    var figs = nw && p.keyFigures ? '<div class="prog-figs">' + p.keyFigures.map(function (f) {
+      return '<span class="prog-fig"><small>' + esc(f[0]) + '</small><b>' + esc(f[1]) + '</b></span>';
+    }).join('') + '</div>' : '';
+    var caution = nw && p.cautionNote ? '<div class="prog-caution"><b>⚠ 주의·리스크</b> ' + esc(p.cautionNote) + '</div>' : '';
+    var src = (nw || (p.source && p.source.length)) ? '<div class="prog-sources"><b>원본 출처</b> ' + progSourcesHtml(p, ' · ') + '</div>' : '';
+    var rank = nw
+      ? '<span class="prog-rank">1회차 신규 ' + p.rank + '</span><span class="prog-cohort new">NEW · 2026-12-24</span>'
+      : '<span class="prog-rank">추천 ' + p.rank + '순위</span><span class="prog-cohort base">기본 5선 v1.0</span>';
+    return '<article class="prog-card' + (sel ? ' selected' : '') + (nw ? ' is-new' : '') + '" data-prog="' + p.id + '" data-cohort="' + (nw ? 'r1' : 'base') + '" style="--ac:' + p.accent + '" tabindex="0" aria-label="' + esc(p.name) + '">' +
+      '<div class="prog-top"><span class="prog-ic">' + ic(p.icon) + '</span>' +
+      '<div style="min-width:0"><div class="prog-badges">' + rank + '</div><div class="prog-name">' + esc(p.name) + '</div><div class="prog-sub">' + esc(p.sub) + '</div></div></div>' +
+      '<div class="prog-tag">' + esc(p.tag) + '</div>' +
+      '<p class="prog-summary">' + esc(p.summary) + '</p>' +
+      figs +
+      '<div class="prog-metrics">' +
+      '<div class="pm"><small>마진</small><b>' + esc(p.margin) + '</b></div>' +
+      '<div class="pm"><small>자본</small><b>' + esc(p.capital) + '</b></div>' +
+      '<div class="pm"><small>첫 수익</small><b>' + esc(p.firstRevenue) + '</b></div>' +
+      '<div class="pm"><small>난이도 · 위험</small><b>' + esc(p.difficulty) + ' · ' + esc(p.risk) + '</b></div></div>' +
+      caution + src +
+      '<div class="prog-actions"><button type="button" class="btn apply small" data-apply="' + p.id + '">' + ic('refresh', 'sm') + ' 시뮬레이터에 적용</button>' +
+      '<span class="hint" style="margin:0;align-self:center">' + (sel ? '선택됨' : '카드를 눌러 상세 보기') + '</span></div></article>';
+  }
   function renderPrograms() {
-    $('programCards').innerHTML = D.PROGRAMS.map(function (p) {
-      var sel = p.id === state.programId;
-      return '<article class="prog-card' + (sel ? ' selected' : '') + '" data-prog="' + p.id + '" style="--ac:' + p.accent + '" tabindex="0" aria-label="' + esc(p.name) + '">' +
-        '<div class="prog-top"><span class="prog-ic">' + ic(p.icon) + '</span>' +
-        '<div style="min-width:0"><span class="prog-rank">추천 ' + p.rank + '순위</span><div class="prog-name">' + esc(p.name) + '</div><div class="prog-sub">' + esc(p.sub) + '</div></div></div>' +
-        '<div class="prog-tag">' + esc(p.tag) + '</div>' +
-        '<p class="prog-summary">' + esc(p.summary) + '</p>' +
-        '<div class="prog-metrics">' +
-        '<div class="pm"><small>마진</small><b>' + esc(p.margin) + '</b></div>' +
-        '<div class="pm"><small>자본</small><b>' + esc(p.capital) + '</b></div>' +
-        '<div class="pm"><small>첫 수익</small><b>' + esc(p.firstRevenue) + '</b></div>' +
-        '<div class="pm"><small>난이도 · 위험</small><b>' + esc(p.difficulty) + ' · ' + esc(p.risk) + '</b></div></div>' +
-        '<div class="prog-actions"><button type="button" class="btn apply small" data-apply="' + p.id + '">' + ic('refresh', 'sm') + ' 시뮬레이터에 적용</button>' +
-        '<span class="hint" style="margin:0;align-self:center">' + (sel ? '선택됨' : '카드를 눌러 상세 보기') + '</span></div></article>';
-    }).join('');
+    renderProgFilters();
+    var f = progFilterNow();
+    var list = visiblePrograms();
+    var html = '';
+    if (f === 'all') {
+      html += '<div class="prog-group-label new"><span>NEW · 2026-12-24 1회차 신규 5선</span><small>v1.1 업데이트</small></div>';
+      html += r1Programs().map(progCardHtml).join('');
+      html += '<div class="prog-group-label base"><span>v1.0 기본 5선</span><small>2026-12-21 초판 그대로 보존</small></div>';
+      html += D.PROGRAMS.map(progCardHtml).join('');
+    } else {
+      html += list.map(progCardHtml).join('');
+    }
+    $('programCards').innerHTML = html;
+    var pc = $('progCount');
+    if (pc) pc.textContent = '표시 중 ' + list.length + ' / ' + allPrograms().length + '선';
     renderProgramDetail();
   }
   function renderProgramDetail() {
     var p = programById(state.programId);
     var fit = weaponFit();
+    var nw = isNewProg(p);
     var capOneThird = state.seed / 3;
     var allocHtml = p.allocation.map(function (a) {
       return '<span class="alloc-chip">' + esc(a[0]) + ' ' + a[1] + '% · ' + fmtMoney(capOneThird * a[1] / 100) + '</span>';
     }).join('');
+    var figs = nw && p.keyFigures ? '<div class="pd-figs">' + p.keyFigures.map(function (f) {
+      return '<span class="prog-fig"><small>' + esc(f[0]) + '</small><b>' + esc(f[1]) + '</b></span>';
+    }).join('') + '</div>' : '';
+    var change = nw && p.change ? '<div class="pd-change"><b>직전(v1.0) 대비 달라진 점</b> ' + esc(p.change) + '</div>' : '';
+    var caution = nw && p.cautionNote ? '<div class="pd-caution"><b>⚠ 주의·리스크</b> ' + esc(p.cautionNote) + '</div>' : '';
     $('programDetail').innerHTML =
       '<div class="pd-head"><span class="prog-ic">' + ic(p.icon) + '</span>' +
-      '<div class="pd-title"><h3>' + esc(p.name) + '</h3><p>' + esc(p.sub) + ' · ' + esc(p.tag) + ' · 내 적합도 ' + fit[p.id] + '점</p></div>' +
+      '<div class="pd-title"><h3>' + esc(p.name) + '</h3><p>' + (nw ? 'NEW · ' + esc(p.round) + ' 신규' : 'v1.0 기본 5선') + ' · ' + esc(p.sub) + ' · ' + esc(p.tag) + ' · 내 적합도 ' + fit[p.id] + '점</p></div>' +
       '<div class="prog-actions">' +
       '<button type="button" class="btn apply" data-apply="' + p.id + '">' + ic('refresh', 'sm') + ' 시뮬레이터에 적용</button>' +
       '<button type="button" class="btn ghost" data-goto-plan="1">' + ic('doc', 'sm') + ' A4 실행서에 반영</button>' +
@@ -444,6 +529,7 @@
       [['순마진', p.margin], ['초기 자본', p.capital], ['첫 수익', p.firstRevenue], ['난이도', p.difficulty], ['재고 리스크', p.inventory], ['위험도', p.risk]].map(function (x) {
         return '<div class="pm"><small>' + esc(x[0]) + '</small><b>' + esc(x[1]) + '</b></div>';
       }).join('') + '</div>' +
+      figs + change + caution +
       '<p class="lead" style="margin-bottom:12px">' + esc(p.summary) + '</p>' +
       '<div class="pd-grid">' +
       '<div class="pd-section"><h4>' + ic('compass', 'sm') + ' 실행 방법</h4><ol>' + p.how.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol></div>' +
@@ -452,7 +538,7 @@
         return '<tr><td><b>' + esc(w.week) + '</b><br><small>' + esc(w.label) + '</small></td><td style="white-space:normal">' + w.tasks.map(function (t) { return '· ' + esc(t); }).join('<br>') + '</td></tr>';
       }).join('') + '</tbody></table></div></div>' +
       '<div class="pd-section"><h4>' + ic('pie', 'sm') + ' 첫 1/3 검증비 배분 예시 (' + fmtMoney(capOneThird) + ')</h4><div class="pd-alloc">' + allocHtml + '</div>' +
-      '<div class="pd-source"><b>근거 출처</b><br>' + p.source.map(esc).join('<br>') + (p.presetNote ? '<br><b>시뮬레이터 환산 메모:</b> ' + esc(p.presetNote) : '') + '</div></div>' +
+      '<div class="pd-source"><b>근거 출처</b><br>' + progSourcesHtml(p, '<br>') + (p.presetNote ? '<br><b>시뮬레이터 환산 메모:</b> ' + esc(p.presetNote) : '') + '</div></div>' +
       '<div class="pd-section pd-guard"><h4>' + ic('shield', 'sm') + ' 리스크 가드</h4><ul>' + p.guard.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
       '<p class="hint" style="margin-top:8px">' + esc(p.fitNote) + '</p></div>' +
       '</div>';
@@ -475,6 +561,8 @@
   function renderSimStatic() {
     $('simPresets').innerHTML = D.PROGRAMS.map(function (p) {
       return '<button type="button" class="preset-btn' + (p.id === state.programId ? ' active' : '') + '" data-preset="' + p.id + '">' + esc(p.name.split(' ')[0]) + ' 프리셋</button>';
+    }).join('') + r1Programs().map(function (p) {
+      return '<button type="button" class="preset-btn new' + (p.id === state.programId ? ' active' : '') + '" data-preset="' + p.id + '">NEW ' + esc(p.short || p.name) + '</button>';
     }).join('');
     $('simFormulas').innerHTML = D.FORMULAS.map(function (f) {
       return '<div class="formula-row"><b>' + esc(f.name) + '</b><code>' + esc(f.expr) + '</code><small>' + esc(f.note) + '</small></div>';
@@ -783,7 +871,7 @@
   }
   function renderWeaponResults() {
     var fit = weaponFit();
-    var sorted = D.PROGRAMS.slice().sort(function (a, b) { return fit[b.id] - fit[a.id]; });
+    var sorted = allPrograms().slice().sort(function (a, b) { return fit[b.id] - fit[a.id]; });
     var top = sorted[0];
     $('weaponTop').innerHTML = '<div class="wt-label">' + ic('trophy', 'sm') + ' 1순위 추천 로드맵 · 적합도 ' + fit[top.id] + '점</div>' +
       '<div class="wt-name">' + ic(top.icon) + ' ' + esc(top.name) + '<span class="prog-sub" style="margin-left:8px">' + esc(top.sub) + '</span></div>' +
@@ -856,11 +944,11 @@
   }
   function renderPlanSheet() {
     var d = planData();
-    $('planProgramNote').textContent = '현재 반영된 프로그램: ' + d.p.name + ' (' + d.p.sub + ') · 프로그램 변경은 [프로그램 5선] 탭에서';
+    $('planProgramNote').textContent = '현재 반영된 프로그램: ' + d.p.name + ' (' + d.p.sub + ') · 프로그램 변경은 [프로그램 10선] 탭에서';
     $('planSheet').innerHTML =
-      '<div class="ps-top"><div><h3>시드머니 점프 실행 계획서</h3><small>SeedMoney Jump v1.0 · A4 1장 실행서 · ' + d.date + '</small></div>' +
+      '<div class="ps-top"><div><h3>시드머니 점프 실행 계획서</h3><small>SeedMoney Jump ' + APP_VERSION + ' · A4 1장 실행서 · ' + d.date + '</small></div>' +
       '<div style="text-align:right"><small><b>시드 ' + fmtMoney(d.seed) + ' → 목표 ' + d.mult + '× (' + fmtMoney(d.seed * d.mult) + ')</b></small><br><small>가상 시뮬레이션 · 수익 보장 아님</small></div></div>' +
-      '<p class="ps-program">추천 ' + d.p.rank + '순위 · ' + esc(d.p.name) + ' <span style="font-weight:700;color:#6b7280">— ' + esc(d.p.sub) + '</span></p>' +
+      '<p class="ps-program">' + esc(progRankLabel(d.p)) + ' · ' + esc(d.p.name) + ' <span style="font-weight:700;color:#6b7280">— ' + esc(d.p.sub) + '</span></p>' +
       '<p class="ps-sub">' + esc(d.p.tag) + ' · 내 적합도 ' + d.fit[d.p.id] + '점 · 1순위 매칭: ' + esc(d.top.name) + ' (' + d.fit[d.top.id] + '점)</p>' +
       '<div class="ps-grid">' +
       '<div class="ps-cell"><small>현재 시드머니</small><b>' + fmtMoney(d.seed) + '</b></div>' +
@@ -893,13 +981,13 @@
       '<h4>꼭 지킬 것</h4><ul>' +
       d.p.guard.slice(0, 3).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') +
       '<li>수익·지원금·세금·법률 정보는 가상 시뮬레이션과 공개 자료 정리이며, 공식 공고문과 전문가 확인을 거친다.</li></ul>' +
-      '<div class="ps-foot"><span>시드머니 점프 (SeedMoney Jump) v1.0 · 무료 오프라인 PWA · 외부 전송 0건</span><span>본 실행서는 가상 시뮬레이션이며 수익을 보장하지 않습니다.</span></div>';
+      '<div class="ps-foot"><span>시드머니 점프 (SeedMoney Jump) ' + APP_VERSION + ' · 무료 오프라인 PWA · 외부 전송 0건</span><span>본 실행서는 가상 시뮬레이션이며 수익을 보장하지 않습니다.</span></div>';
   }
   function planText() {
     var d = planData();
     var lines = [];
-    lines.push('■ 시드머니 점프 실행 계획서 (SeedMoney Jump v1.0 · ' + d.date + ')');
-    lines.push('추천 ' + d.p.rank + '순위 · ' + d.p.name + ' — ' + d.p.sub);
+    lines.push('■ 시드머니 점프 실행 계획서 (SeedMoney Jump ' + APP_VERSION + ' · ' + d.date + ')');
+    lines.push(progRankLabel(d.p) + ' · ' + d.p.name + ' — ' + d.p.sub);
     lines.push(d.p.tag + ' · 내 적합도 ' + d.fit[d.p.id] + '점 · 1순위 매칭: ' + d.top.name + ' (' + d.fit[d.top.id] + '점)');
     lines.push('');
     lines.push('▶ 요약');
@@ -933,7 +1021,7 @@
     d.p.guard.slice(0, 3).forEach(function (g) { lines.push('- ' + g); });
     lines.push('- 수익·지원금·세금·법률 정보는 가상 시뮬레이션과 공개 자료 정리이며, 공식 공고문과 전문가 확인을 거칩니다.');
     lines.push('');
-    lines.push('※ 본 실행서는 가상 시뮬레이션이며 수익을 보장하지 않습니다. · 시드머니 점프 v1.0');
+    lines.push('※ 본 실행서는 가상 시뮬레이션이며 수익을 보장하지 않습니다. · 시드머니 점프 ' + APP_VERSION);
     return lines.join('\n');
   }
   function printPlan() {
@@ -989,9 +1077,9 @@
       return yy + 24;
     }
     text('시드머니 점프 실행 계획서', 40, y, 26, 900, '#065f46'); y += 20;
-    text('SeedMoney Jump v1.0 · A4 1장 실행서 · ' + d.date, 40, y, 10.5, 700, '#6b7280');
+    text('SeedMoney Jump ' + APP_VERSION + ' · A4 1장 실행서 · ' + d.date, 40, y, 10.5, 700, '#6b7280');
     text('가상 시뮬레이션 · 수익 보장 아님', 754, y, 10.5, 700, '#6b7280', 'right'); y += 26;
-    text('추천 ' + d.p.rank + '순위 · ' + d.p.name + ' — ' + d.p.sub, 40, y, 17, 900, '#111827'); y += 20;
+    text(progRankLabel(d.p) + ' · ' + d.p.name + ' — ' + d.p.sub, 40, y, 17, 900, '#111827'); y += 20;
     y = wrap(d.p.tag + ' · 내 적합도 ' + d.fit[d.p.id] + '점 · 1순위 매칭: ' + d.top.name + ' (' + d.fit[d.top.id] + '점)', 40, y, 714, 11.5, 700, '#6b7280', 16) + 10;
 
     // 요약 4칸
@@ -1062,7 +1150,7 @@
     keep.forEach(function (g) { y = wrap('• ' + g, 48, y, 700, 10.5, 600, '#374151', 15) + 1; });
 
     ctx.fillStyle = '#e5e7eb'; ctx.fillRect(40, H - 54, 714, 1);
-    text('시드머니 점프 (SeedMoney Jump) v1.0 · 무료 오프라인 PWA · 외부 전송 0건', 40, H - 34, 9.5, 600, '#6b7280');
+    text('시드머니 점프 (SeedMoney Jump) ' + APP_VERSION + ' · 무료 오프라인 PWA · 외부 전송 0건', 40, H - 34, 9.5, 600, '#6b7280');
     text('본 실행서는 가상 시뮬레이션이며 수익을 보장하지 않습니다.', 754, H - 34, 9.5, 600, '#6b7280', 'right');
 
     c.toBlob(function (blob) {
@@ -1226,9 +1314,9 @@
    * ================================================================ */
   function shareText() {
     var sim = computeSim();
-    return '시드머니 점프 (SeedMoney Jump) v1.0 — ' + fmtMoney(state.seed) + ' → ' + fmtMoney(state.seed * state.targetMult) +
+    return '시드머니 점프 (SeedMoney Jump) ' + APP_VERSION + ' — ' + fmtMoney(state.seed) + ' → ' + fmtMoney(state.seed * state.targetMult) +
       ' (' + state.targetMult + '×) · 순마진 ' + netMarginPct() + '% · ' + reachInfo(sim, state.targetMult).text +
-      ' · 합법 비주식·비코인 시드 성장 로드맵 + 추천 프로그램 5선';
+      ' · 합법 비주식·비코인 시드 성장 로드맵 + 추천 프로그램 10선(기본 5선 + 2026-12-24 1회차 신규 5선)';
   }
   function copyShare() {
     var url = location.href.split('#')[0].split('?')[0];
@@ -1335,11 +1423,19 @@
     });
     $('dashRecBody').addEventListener('click', function (e) {
       var ap = e.target.closest('[data-apply]'); if (ap) { applyProgram(ap.getAttribute('data-apply')); return; }
-      var dt = e.target.closest('[data-detail]'); if (dt) { state.programId = dt.getAttribute('data-detail'); saveState(); renderPrograms(); renderPlanSheet(); activateTab('programs'); }
+      var dt = e.target.closest('[data-detail]'); if (dt) { state.programId = dt.getAttribute('data-detail'); state.progFilter = 'all'; saveState(); renderPrograms(); renderPlanSheet(); activateTab('programs'); }
     });
 
-    // 프로그램 5선
+    // 프로그램 10선
+    $('progFilters').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-prog-filter]'); if (!b) return;
+      state.progFilter = b.getAttribute('data-prog-filter');
+      var list = visiblePrograms();
+      if (list.length && !list.some(function (p) { return p.id === state.programId; })) state.programId = list[0].id;
+      saveState(); renderPrograms(); renderDashboard(); renderPlanSheet();
+    });
     $('programCards').addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
       var ap = e.target.closest('[data-apply]'); if (ap) { applyProgram(ap.getAttribute('data-apply')); return; }
       var card = e.target.closest('.prog-card'); if (!card) return;
       state.programId = card.getAttribute('data-prog'); saveState(); renderPrograms(); renderDashboard(); renderPlanSheet();
@@ -1419,7 +1515,7 @@
     });
     $('weaponTop').addEventListener('click', function (e) {
       var ap = e.target.closest('[data-apply-top]'); if (ap) { applyProgram(ap.getAttribute('data-apply-top')); return; }
-      var dt = e.target.closest('[data-detail]'); if (dt) { state.programId = dt.getAttribute('data-detail'); saveState(); renderPrograms(); renderPlanSheet(); activateTab('programs'); }
+      var dt = e.target.closest('[data-detail]'); if (dt) { state.programId = dt.getAttribute('data-detail'); state.progFilter = 'all'; saveState(); renderPrograms(); renderPlanSheet(); activateTab('programs'); }
     });
 
     // 사기 체크
@@ -1462,6 +1558,7 @@
     bindEvents();
     syncInputsFromState();
     renderCompare();     // 정적 표·합법성·사기 체크
+    renderV11Banner();   // v1.1 1회차 업데이트 요약
     renderAllOutputs();
     activateTab('dashboard', true);
 
