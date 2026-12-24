@@ -79,7 +79,8 @@ python3 -m http.server 8000
 - 제안서 이메일·A4 문서 생성·품목 변경 반영·A4 PDF 인쇄(print 미디어에서 proposalDoc만 노출)
 - 체크리스트 8단계 localStorage 유지(새로고침 후 2/8 유지), 글씨 크기 가/가+/가++ 16/18/20px
 - PWA 설치 모달 4단계 열림·닫힘, SW 캐시 `linkedb2b-v1.0.0` 등록, 다른 앱 캐시(`seedmoneyjump-shell-old`) 보존 확인
-- 1440·390 전 탭 가로 넘침 0px, 390에서 #mb-back 과 PWA 버튼 비겹침
+- 1440·390 전 탭 가로 넘침 0px(390에서 innerWidth=scrollWidth=390), 390에서 #mb-back(12~93px)과 PWA 버튼(285~376px) 비겹침
+- **라이브 검증**(GitHub Pages 빌드 완료 후, 커밋 68e7c68): https://a01047442488-oss.github.io/korea-free-hub/linked-b2b-studio/ 에서 동일 90개 체크 0 실패 · 오류 0 · 외부 요청 0 · 스크린샷 `previews/linked-b2b-studio/`
 
 ## 면책
 
