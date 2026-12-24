@@ -145,3 +145,11 @@
 - 75개 스크립트(sw.js 74 + `shared/pwa-install.js`) JS 문법 검사 OK.
 - 대표 스크린샷: `previews/pwa-audit/01`~`09` PNG 참고.
 
+## 6. 라이브(배포 후) 검증 — GitHub Pages
+- 배포 커밋: `3f10b0e236f363117ea9c1b7278d8a7a9faf3a9c` (main) · Pages run `51481780545` — **completed / success**
+- 라이브 원자료: `previews/pwa-audit/live-verification.json`
+- 라이브 모바일 390 전수(Playwright Chromium): 71개 앱 중 69개 완전 OK + `matjido365`·`misik-hanbakwi`는 버튼·모달 정상이고 기존 db-tracker 404 콘솔 1건만 존재. 모든 앱에서 `manifest` 200·`sw.js` 200(prefix 격리 `indexOf(...)===0` 확인)·`shared/pwa-install.js` 200·SW 등록 `regs>=1` 확인. 가로 넘침 0, `#mb-back` 겹침 0.
+- 라이브 대표 모드 검증(8개 앱 × 데스크톱 1440 / 인앱 UA / iOS Safari UA): 전부 OK — 인앱 UA에서 상단 배너 노출·모달 인앱 안내 표시, iOS 안내 문구 존재, 모달 열기/닫기 정상, 넘침 0, 오류 0.
+- 라이브 `pilji-studio-3d` 자체 버튼: 모바일 390에서 `#btnInstall` visible → 공용 모달 열림/닫힘 OK.
+- 라이브 `app-boutique`(읽기 전용): `#installBtnTop`·`#installBtnHero` visible(숨김 없음) → 자체 `#installModal` 열림 OK.
+- 라이브 SW 캐시 격리(표본 `ai-clerk`·`ansimmedi24`): 자기 prefix 옛 캐시만 삭제, 타 앱 캐시(`ZZZ-other-shell-v9`, `app-boutique-v13.20-unified`) 보존, 새 캐시 생성, SW active 확인.
