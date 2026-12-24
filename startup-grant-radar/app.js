@@ -354,6 +354,8 @@
       var az = a.p.supportMaxMan > 0 ? 1 : 0, bz = b.p.supportMaxMan > 0 ? 1 : 0;
       if (bz !== az) { return bz - az; }
       if ((b.p.supportMaxMan || 0) !== (a.p.supportMaxMan || 0)) { return (b.p.supportMaxMan || 0) - (a.p.supportMaxMan || 0); }
+      var ad = daysUntil(a.p.estDate), bd = daysUntil(b.p.estDate);
+      if (ad != null && bd != null && ad !== bd) { return ad - bd; }
       return (b.p.budgetEok || 0) - (a.p.budgetEok || 0);
     });
 
