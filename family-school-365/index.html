@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ko" data-fs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>패밀리스쿨 365 (FamilySchool 365) — 학부모·학생을 위한 올인원 AI 가정통신·일정·학습 비서</title>
+<meta name="description" content="패밀리스쿨 365 (FamilySchool 365) v1.0 — 학교 알림장·가정통신문·학원 문자를 붙여넣으면 마감일·준비물·제출 서류·담당자를 1초 만에 정리하는 무료 PWA. AI 공지 스마트 판독기, 다자녀 할 일·준비물 보드, 주간 시간표 충돌 감지, 결석계·체험학습·투약의뢰서 초안, 수행평가·독서 포트폴리오, 급식 19종 알레르기 검사, 4개국어 안내 카드, 국내·해외 벤치마크. 학부모 모드 ↔ 학생 모드, 큰 글씨(가/가+/가++), 서버 전송 0건·내 기기 localStorage 저장.">
+<meta name="theme-color" content="#7c5cf6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="패밀리스쿨 365">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script src="../shared/pwa-install.js" defer data-app="패밀리스쿨 365" data-sw="sw.js"></script>
+</head>
+<body data-mode="parent">
+
+<!-- 공용 3D 글로시 아이콘 그라데이션 정의 (외부 자산 0건, 전부 인라인 SVG) -->
+<svg id="fsDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="fsg-lav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <linearGradient id="fsg-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
+    <linearGradient id="fsg-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7f3d0"/><stop offset=".5" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient>
+    <linearGradient id="fsg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    <linearGradient id="fsg-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fecdd3"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+    <linearGradient id="fsg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset=".5" stop-color="#c084fc"/><stop offset="1" stop-color="#7e22ce"/></linearGradient>
+    <linearGradient id="fsg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+    <linearGradient id="fsg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99f6e4"/><stop offset=".5" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <linearGradient id="fsg-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7d2fe"/><stop offset=".5" stop-color="#818cf8"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+    <linearGradient id="fsg-lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f99d"/><stop offset=".5" stop-color="#a3e635"/><stop offset="1" stop-color="#4d7c0f"/></linearGradient>
+    <linearGradient id="fsg-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>
+    <linearGradient id="fsg-aurora" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".45" stop-color="#60a5fa"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <filter id="fsg-soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#2e1065" flood-opacity=".28"/></filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="패밀리스쿨 365 홈">
+      <span class="brand-logo" id="brandLogo" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>패밀리스쿨 365</strong>
+        <small>FamilySchool 365 · v1.0</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="fs-group" role="group" aria-label="큰 글씨 설정">
+        <button type="button" class="fs-btn" data-size="0" aria-pressed="true" title="기본 글씨">가</button>
+        <button type="button" class="fs-btn" data-size="1" aria-pressed="false" title="글씨 크게">가+</button>
+        <button type="button" class="fs-btn" data-size="2" aria-pressed="false" title="글씨 아주 크게(조부모님 배려)">가++</button>
+      </div>
+      <button type="button" id="btnShare" class="share-pill" aria-label="패밀리스쿨 365 공유하기">
+        <span class="share-ic" id="shareIcon" aria-hidden="true"></span><span class="share-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= 히어로 ================= -->
+  <section class="hero">
+    <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-c" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="eyebrow"><span id="heroEyebrowIc"></span> 학부모·학생을 위한 올인원 AI 가정통신·일정·학습 비서</span>
+      <h1>흩어진 학교·학원 공지,<br><span class="grad-text">패밀리스쿨 365</span>로 <em>한눈에</em></h1>
+      <p>가정통신문·알림장·학원 문자를 그대로 붙여넣으면 <b>마감일·준비물·제출 서류·담당자</b>를 1초 만에 정리합니다.
+        다자녀 할 일 보드, 주간 시간표 충돌 감지, 서류 초안, 급식 알레르기 검사, 4개국어 안내 카드까지 —
+        <b>무료·회원가입 없음·서버 전송 0건</b>, 내 기기 브라우저에만 저장됩니다.</p>
+      <div class="hero-controls">
+        <div class="mode-switch" role="group" aria-label="학부모 모드와 학생 모드 전환">
+          <button type="button" class="mode-btn active" data-mode="parent" id="modeBtnParent" aria-pressed="true"><span class="mode-ic" data-ic="parent"></span>학부모 모드</button>
+          <button type="button" class="mode-btn" data-mode="student" id="modeBtnStudent" aria-pressed="false"><span class="mode-ic" data-ic="student"></span>학생 모드</button>
+        </div>
+        <div id="childSwitch" class="child-switch" role="group" aria-label="자녀 선택"></div>
+      </div>
+      <div class="hero-chips">
+        <span class="chip chip-new">NEW · v1.0 · 2026-12-24</span>
+        <span class="chip">AI 공지 스마트 판독기</span>
+        <span class="chip">다자녀 할 일·준비물 보드</span>
+        <span class="chip">시간표 충돌 감지</span>
+        <span class="chip">서류 10초 초안</span>
+        <span class="chip">칭찬 스티커·학생 모드</span>
+        <span class="chip">급식 알레르기 19종</span>
+        <span class="chip">4개국어 · 큰 글씨</span>
+        <span class="chip">오프라인 PWA</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="hero-svg" viewBox="0 0 460 340" role="img" aria-label="가족과 학교 알림장, 주간 시간표, 별 칭찬 스티커가 하나로 모이는 3D 스타일 그래픽">
+        <defs>
+          <linearGradient id="fs-hero-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ede9fe"/><stop offset=".5" stop-color="#e0f2fe"/><stop offset="1" stop-color="#d1fae5"/></linearGradient>
+          <linearGradient id="fs-hero-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f5f3ff"/></linearGradient>
+          <linearGradient id="fs-hero-lav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+          <linearGradient id="fs-hero-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="fs-hero-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#059669"/></linearGradient>
+          <linearGradient id="fs-hero-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+          <filter id="fs-hero-sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4c1d95" flood-opacity=".18"/></filter>
+        </defs>
+        <rect x="10" y="10" width="440" height="320" rx="42" fill="url(#fs-hero-bg)"/>
+        <circle cx="380" cy="58" r="52" fill="#fff" opacity=".55"/>
+        <circle cx="66" cy="290" r="42" fill="#fff" opacity=".5"/>
+        <!-- 주간 시간표 카드 -->
+        <g filter="url(#fs-hero-sh)">
+          <rect x="44" y="52" width="232" height="176" rx="24" fill="url(#fs-hero-card)"/>
+          <rect x="44" y="52" width="232" height="46" rx="24" fill="url(#fs-hero-lav)"/>
+          <rect x="44" y="78" width="232" height="20" fill="url(#fs-hero-lav)"/>
+          <circle cx="68" cy="75" r="9" fill="#fff" opacity=".9"/>
+          <rect x="88" y="68" width="88" height="12" rx="6" fill="#fff" opacity=".85"/>
+        </g>
+        <g>
+          <rect x="62" y="112" width="28" height="22" rx="7" fill="#ddd6fe"/>
+          <rect x="98" y="112" width="28" height="22" rx="7" fill="#bae6fd"/>
+          <rect x="134" y="112" width="28" height="22" rx="7" fill="#a7f3d0"/>
+          <rect x="170" y="112" width="28" height="22" rx="7" fill="#fde68a"/>
+          <rect x="206" y="112" width="28" height="22" rx="7" fill="#fbcfe8"/>
+          <rect x="242" y="112" width="20" height="22" rx="7" fill="#e2e8f0"/>
+          <rect x="62" y="146" width="58" height="30" rx="8" fill="url(#fs-hero-sky)" opacity=".92"/>
+          <rect x="128" y="146" width="58" height="30" rx="8" fill="url(#fs-hero-mint)" opacity=".92"/>
+          <rect x="194" y="146" width="44" height="30" rx="8" fill="url(#fs-hero-gold)" opacity=".92"/>
+          <rect x="128" y="184" width="58" height="26" rx="8" fill="url(#fs-hero-lav)" opacity=".85"/>
+          <rect x="194" y="184" width="44" height="26" rx="8" fill="url(#fs-hero-sky)" opacity=".7"/>
+          <rect x="62" y="184" width="58" height="26" rx="8" fill="#e9d5ff"/>
+        </g>
+        <!-- 가정통신문 카드 -->
+        <g filter="url(#fs-hero-sh)">
+          <rect x="248" y="96" width="168" height="196" rx="22" fill="#fff"/>
+          <rect x="248" y="96" width="168" height="58" rx="22" fill="url(#fs-hero-sky)"/>
+          <rect x="248" y="132" width="168" height="22" fill="url(#fs-hero-sky)"/>
+          <circle cx="278" cy="124" r="12" fill="#fff" opacity=".92"/>
+          <rect x="300" y="114" width="84" height="10" rx="5" fill="#fff" opacity=".9"/>
+          <rect x="300" y="130" width="56" height="8" rx="4" fill="#fff" opacity=".65"/>
+        </g>
+        <g font-family="system-ui, sans-serif">
+          <rect x="270" y="172" width="112" height="14" rx="7" fill="#8b5cf6"/>
+          <rect x="270" y="198" width="124" height="10" rx="5" fill="#cbd5e1"/>
+          <rect x="270" y="218" width="96" height="10" rx="5" fill="#cbd5e1"/>
+          <rect x="270" y="238" width="112" height="10" rx="5" fill="#cbd5e1"/>
+          <rect x="270" y="258" width="64" height="14" rx="7" fill="url(#fs-hero-mint)"/>
+        </g>
+        <!-- 별 칭찬 스티커 -->
+        <g filter="url(#fs-hero-sh)">
+          <circle cx="386" cy="262" r="42" fill="url(#fs-hero-gold)"/>
+          <circle cx="386" cy="262" r="33" fill="#fde047"/>
+          <path d="M386 236 l7.4 15.4 17 2.5 -12.3 12 2.9 17 -15 -8 -15 8 2.9 -17 -12.3 -12 17 -2.5z" fill="#fff"/>
+          <path d="M386 246 l4.6 9.6 10.6 1.5 -7.7 7.5 1.8 10.6 -9.3 -5 -9.3 5 1.8 -10.6 -7.7 -7.5 10.6 -1.5z" fill="#f59e0b"/>
+        </g>
+        <!-- 가족 아바타 -->
+        <g filter="url(#fs-hero-sh)">
+          <circle cx="64" cy="248" r="26" fill="url(#fs-hero-lav)"/>
+          <circle cx="64" cy="241" r="10" fill="#fff" opacity=".9"/>
+          <path d="M48 264 a16 12 0 0 1 32 0z" fill="#fff" opacity=".85"/>
+          <circle cx="104" cy="268" r="20" fill="url(#fs-hero-mint)"/>
+          <circle cx="104" cy="263" r="8" fill="#fff" opacity=".9"/>
+          <path d="M90 278 a14 10 0 0 1 28 0z" fill="#fff" opacity=".85"/>
+          <circle cx="134" cy="252" r="17" fill="url(#fs-hero-sky)"/>
+          <circle cx="134" cy="248" r="6.5" fill="#fff" opacity=".9"/>
+          <path d="M123 261 a11 8 0 0 1 22 0z" fill="#fff" opacity=".85"/>
+        </g>
+        <path d="M214 36 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z" fill="#fff" opacity=".95"/>
+        <path d="M424 200 l3.6 8 8 3.6 -8 3.6 -3.6 8 -3.6 -8 -8 -3.6 8 -3.6z" fill="#fde68a"/>
+        <text x="30" y="322" font-size="12" font-weight="700" fill="#6d28d9" opacity=".75">예시 데이터 · 내 기기 저장 · 서버 전송 0</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= 온보딩 안내 카드 ================= -->
+  <section id="pgGuideBox" class="guide-box" aria-label="온보딩 안내">
+    <div class="guide-head">
+      <span class="guide-ic" id="guideIc" aria-hidden="true"></span>
+      <h2>처음 오셨나요? <small>이 플랫폼은? · 사용 방법 · 추천 대상</small></h2>
+    </div>
+    <div class="guide-grid">
+      <article class="guide-col">
+        <h3><span class="guide-num">1</span> 이 플랫폼은?</h3>
+        <p><b>패밀리스쿨 365 (FamilySchool 365)</b>는 학교·학원에서 쏟아지는 가정통신문·알림장·문자를
+          <b>마감일·준비물·제출 서류·담당자</b>로 바꿔 주는 <b>무료 가족 비서</b>입니다.
+          AI 판독기, 다자녀 할 일 보드, 주간 시간표 충돌 감지, 서류 초안, 수행평가·독서 포트폴리오,
+          급식 알레르기 검사, 4개국어 안내 카드를 한곳에 담았습니다.</p>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">2</span> 사용 방법 (3단계)</h3>
+        <ol>
+          <li><b>공지 붙여넣기</b> — [AI 공지 판독기] 탭에서 알림장·가정통신문을 붙여넣고 [1초 정리하기]를 누릅니다. 샘플 4종으로 바로 체험할 수 있어요.</li>
+          <li><b>가족 보드에 등록</b> — 결과 카드에서 자녀·마감일·담당자를 확인하고 [가족 보드에 등록]을 누르면 오늘의 브리핑과 할 일 보드에 즉시 반영됩니다.</li>
+          <li><b>함께 챙기기</b> — 학부모 모드에서 담당자를 나누고, 학생 모드에서 큰 체크박스로 준비물·숙제를 끝내 칭찬 스티커를 모읍니다. 시간표 탭에서 겹침과 픽업 빈칸도 확인하세요.</li>
+        </ol>
+      </article>
+      <article class="guide-col">
+        <h3><span class="guide-num">3</span> 추천 대상</h3>
+        <ul>
+          <li>학교·학원·돌봄 공지가 <b>여러 앱과 문자로 흩어져</b> 일일이 메모하는 <b>맞벌이 학부모</b></li>
+          <li>초·중등 <b>다자녀</b>의 준비물·회신·픽업을 한눈에 챙기고 싶은 가정과 <b>조부모님</b></li>
+          <li>결석계·체험학습 신청서를 매번 처음부터 쓰는 <b>학부모</b>, 스스로 준비물을 챙기는 습관을 만들 <b>학생</b>, 다문화·외국인 가정</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div id="exampleBanner" class="example-banner" role="status">
+    <span class="eb-ic" data-ic="sparkle" aria-hidden="true"></span>
+    <div><b>예시 데이터로 바로 체험 중</b> — 자녀 2명(하은·민준)과 할 일·일정·평가는 체험용 예시입니다. [자녀 관리]에서 실제 자녀로 바꾸거나 [벤치마크·정보] 탭에서 초기화하세요.</div>
+    <button type="button" id="btnChildManageTop" class="btn small primary">👧 자녀 관리</button>
+  </div>
+
+  <nav id="tabbar" class="tabs" role="tablist" aria-label="주요 기능 탭"></nav>
+
+  <!-- ================= TAB 1: 오늘의 가족 브리핑 ================= -->
+  <section class="tab-panel active" data-panel="dashboard" role="tabpanel" aria-label="오늘의 가족 브리핑">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="home"></span> 오늘의 가족 브리핑 <small id="dashDateLabel"></small></h2>
+      <div class="panel-tools"><button type="button" class="btn small ghost" id="btnChildManage2">👧 자녀 관리</button></div>
+    </div>
+    <div id="dashParent" class="dash-view"></div>
+    <div id="dashStudent" class="dash-view" hidden></div>
+  </section>
+
+  <!-- ================= TAB 2: AI 공지 스마트 판독기 ================= -->
+  <section class="tab-panel" data-panel="parser" role="tabpanel" aria-label="AI 공지 스마트 판독기">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="sparkle"></span> AI 공지 스마트 판독기 <small>붙여넣기 → 1초 정리 → 가족 보드 등록</small></h2>
+      <span class="badge mint">오프라인 100% · 규칙 기반</span>
+    </div>
+    <div class="grid-2 parser-grid">
+      <div class="card">
+        <div class="card-head">
+          <h3>① 공지 붙여넣기</h3>
+          <span class="badge soft">샘플 4종</span>
+        </div>
+        <div class="sample-row" id="sampleRow"></div>
+        <label class="field">
+          <span>학교 알림장 · 가정통신문 · 학원 문자 · 오픈채팅 공지 내용</span>
+          <textarea id="noticeInput" rows="11" placeholder="여기에 공지 내용을 아무렇게나 붙여넣으세요. 예)&#10;[별빛초등학교 가정통신문]&#10;12월 29일(화) 현장체험학습 안내&#10;- 참가 동의서는 12월 28일(월)까지 제출&#10;- 준비물: 도시락, 물통, 우비&#10;- 참가비 12,000원"></textarea>
+        </label>
+        <div class="row-actions">
+          <button type="button" id="btnParse" class="btn primary big"><span class="btn-ic" data-ic="sparkle"></span> 1초 정리하기</button>
+          <button type="button" id="btnClearNotice" class="btn ghost">지우기</button>
+        </div>
+        <p class="hint">줄바꿈이 깨진 카톡 복사본도 괜찮아요. 자녀 이름·학년, 날짜, "준비물", "까지·제출·신청", 금액(원) 같은 단서를 찾아 규칙 기반으로 정리합니다. 등록 전에 결과 카드의 날짜·항목을 꼭 확인해 주세요.</p>
+      </div>
+      <div class="card" id="parseCard">
+        <div class="card-head">
+          <h3>② 정리 결과 <small>확인 후 등록</small></h3>
+          <span id="parseBadge" class="badge soft">대기</span>
+        </div>
+        <div id="parseResult" class="parse-result">
+          <div class="empty">
+            <div class="empty-ic" data-ic="sparkle"></div>
+            <b>아직 정리한 공지가 없어요.</b>
+            <p>왼쪽에 공지를 붙여넣거나 샘플 버튼을 눌러 [1초 정리하기]를 눌러 보세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: 다자녀 할 일·준비물·회신 보드 ================= -->
+  <section class="tab-panel" data-panel="board" role="tabpanel" aria-label="다자녀 할 일·준비물·회신 보드">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="check"></span> 다자녀 할 일·준비물·회신 보드 <small>모두 내 기기에 저장</small></h2>
+      <div class="panel-tools"><button type="button" class="btn primary small" id="btnAddTaskOpen">＋ 할 일 직접 추가</button></div>
+    </div>
+
+    <div class="card add-card" id="taskAddCard" hidden>
+      <div class="card-head"><h3>새 할 일 추가</h3><span class="badge soft">직접 입력</span></div>
+      <div class="form-grid">
+        <label class="field span-2"><span>할 일 제목 *</span><input type="text" id="ntTitle" placeholder="예: 미술 준비물 색연필 챙기기" maxlength="80"></label>
+        <label class="field"><span>자녀</span><select id="ntChild"></select></label>
+        <label class="field"><span>분류</span><select id="ntCategory"><option value="준비물">준비물</option><option value="제출·회신">제출·회신</option><option value="일정">일정</option><option value="학습">학습</option></select></label>
+        <label class="field"><span>마감일</span><input type="date" id="ntDue"></label>
+        <label class="field"><span>마감 시간 (선택)</span><input type="time" id="ntDueTime"></label>
+        <div class="field span-2"><span>담당자</span><div class="assignee-pick" id="ntAssignees"></div></div>
+        <label class="field span-2"><span>준비물 (쉼표로 구분, 선택)</span><input type="text" id="ntSupplies" placeholder="예: 색연필, 도화지, 물통"></label>
+        <label class="field span-2"><span>메모 (선택)</span><input type="text" id="ntNote" placeholder="예: 두 번째 수업 전까지" maxlength="100"></label>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn primary" id="btnAddTaskSave">보드에 추가</button>
+        <button type="button" class="btn ghost" id="btnAddTaskCancel">취소</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div id="statusChips" class="chip-row" role="group" aria-label="상태 필터"></div>
+      <div class="filter-selects">
+        <select id="boardChildFilter" aria-label="자녀별 필터"></select>
+        <select id="boardAssigneeFilter" aria-label="담당자별 필터">
+          <option value="all">담당자 전체</option>
+          <option value="엄마">엄마</option>
+          <option value="아빠">아빠</option>
+          <option value="조부모">조부모</option>
+          <option value="학생">학생</option>
+        </select>
+      </div>
+    </div>
+    <div id="boardSummary" class="mini-summary"></div>
+    <div id="taskList" class="task-list"></div>
+  </section>
+
+  <!-- ================= TAB 4: 가족 주간 시간표 · 충돌 감지기 ================= -->
+  <section class="tab-panel" data-panel="timetable" role="tabpanel" aria-label="가족 주간 시간표 · 충돌 감지기">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="calendar"></span> 가족 주간 시간표 · 충돌 감지기 <small>수업·방과후·돌봄·학원·픽업</small></h2>
+      <div class="panel-tools"><button type="button" class="btn primary small" id="btnAddEventOpen">＋ 일정 추가</button></div>
+    </div>
+
+    <div class="card add-card" id="eventAddCard" hidden>
+      <div class="card-head"><h3>새 주간 일정 추가</h3><span class="badge soft">요일 반복</span></div>
+      <div class="form-grid">
+        <label class="field"><span>자녀</span><select id="neChild"></select></label>
+        <label class="field"><span>요일</span><select id="neDay"><option value="0">월요일</option><option value="1">화요일</option><option value="2">수요일</option><option value="3">목요일</option><option value="4">금요일</option><option value="5">토요일</option><option value="6">일요일</option></select></label>
+        <label class="field span-2"><span>일정 이름 *</span><input type="text" id="neTitle" placeholder="예: 태권도" maxlength="40"></label>
+        <label class="field"><span>시작 시간</span><input type="time" id="neStart" value="15:00"></label>
+        <label class="field"><span>종료 시간</span><input type="time" id="neEnd" value="16:00"></label>
+        <label class="field"><span>종류</span><select id="neType"><option value="학교">학교</option><option value="방과후">방과후</option><option value="돌봄">돌봄</option><option value="학원">학원</option><option value="기타">기타</option></select></label>
+        <label class="field"><span>픽업 담당자</span><select id="nePickup"><option value="엄마">엄마</option><option value="아빠">아빠</option><option value="조부모">조부모</option><option value="학생">학생(직접 하교)</option><option value="">미정</option></select></label>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn primary" id="btnAddEventSave">일정 추가</button>
+        <button type="button" class="btn ghost" id="btnAddEventCancel">취소</button>
+      </div>
+    </div>
+
+    <div id="conflictBox" class="conflict-box" aria-live="polite"></div>
+    <div class="tt-legend" aria-hidden="true">
+      <span class="lg lg-school">학교</span><span class="lg lg-after">방과후</span><span class="lg lg-care">돌봄</span><span class="lg lg-acad">학원</span><span class="lg lg-etc">기타</span>
+      <span class="lg-note">⚠ 겹침 = 같은 자녀의 일정 겹침 · 픽업 미정 = 담당자 빈칸</span>
+    </div>
+    <div id="weekGrid" class="week-grid"></div>
+    <p class="hint">같은 요일에 같은 자녀의 일정이 겹치면 두 일정에 빨간 ⚠ 겹침 배지가 붙고 위 경고 상자에 몇 분이 겹치는지 표시됩니다(예: 수학학원 15:00~16:00 ↔ 태권도 15:50~16:50 → 10분 겹침). 다른 자녀라도 같은 픽업 담당자의 시간이 겹치면 함께 경고합니다. 픽업 담당자가 비어 있어도 노란 경고가 뜹니다.</p>
+  </section>
+
+  <!-- ================= TAB 5: 결석계·체험학습·투약의뢰서 10초 작성기 ================= -->
+  <section class="tab-panel" data-panel="docs" role="tabpanel" aria-label="결석계·체험학습·투약의뢰서 10초 작성기">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="doc"></span> 서류 10초 작성기 <small>결석계 · 체험학습 · 투약의뢰 · 상담 메시지</small></h2>
+      <span class="badge gold">A4 인쇄 · 복사</span>
+    </div>
+    <div id="docTemplateRow" class="template-row" role="tablist" aria-label="서류 양식 선택"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3 id="docFormTitle">입력</h3><span class="badge soft" id="docFormBadge">양식</span></div>
+        <div id="docForm" class="doc-form"></div>
+        <div class="row-actions">
+          <button type="button" id="btnDocMake" class="btn primary big"><span class="btn-ic" data-ic="doc"></span> 문안 만들기</button>
+          <button type="button" id="btnDocClear" class="btn ghost">입력 비우기</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>완성 문안 <small>직접 수정 가능</small></h3>
+          <div class="mini-actions">
+            <button type="button" id="btnDocCopy" class="btn small ghost">복사</button>
+            <button type="button" id="btnDocPrint" class="btn small primary">인쇄 / PDF</button>
+          </div>
+        </div>
+        <textarea id="docOutput" class="doc-output" rows="20" spellcheck="false" placeholder="왼쪽 입력을 채우고 [문안 만들기]를 누르면 제출용 문안이 여기에 만들어집니다." aria-label="완성 문안"></textarea>
+        <p class="hint">※ 이 문안은 참고용 초안입니다. 학교마다 지정 양식(하이클래스·e알리미·학교종이 양식 등)이 있을 수 있으니 제출 전 학교 양식과 담임 선생님 안내를 우선 확인하세요. 법적 효력은 학교 제출·승인 절차로 생깁니다. [인쇄 / PDF]를 누르면 문안만 A4로 인쇄됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 6: 학생 성장 · 수행평가 · 독서 포트폴리오 ================= -->
+  <section class="tab-panel" data-panel="portfolio" role="tabpanel" aria-label="학생 성장 · 수행평가 · 독서 포트폴리오">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="star"></span> 학생 성장 포트폴리오 <small>수행평가 D-day · 독서 · 칭찬 스티커 · 응원 한마디</small></h2>
+      <div class="panel-tools"><div id="pfChildChips" class="chip-row small" role="group" aria-label="포트폴리오 자녀 선택"></div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="assessCard">
+        <div class="card-head"><h3><span class="ci" data-ic="calendar"></span> 수행평가·시험 D-day 플래너</h3><span class="badge soft" id="assessCount"></span></div>
+        <div class="inline-form">
+          <select id="asChild" aria-label="평가 자녀"></select>
+          <select id="asType" aria-label="평가 종류"><option value="수행평가">수행평가</option><option value="시험">시험</option><option value="과제">과제</option></select>
+          <input type="text" id="asSubject" placeholder="과목 (예: 수학)" maxlength="16">
+          <input type="text" id="asTitle" placeholder="평가·과제 이름" maxlength="50">
+          <input type="date" id="asDate" aria-label="평가 날짜">
+          <button type="button" class="btn primary small" id="btnAddAssess">추가</button>
+        </div>
+        <div id="assessList" class="mini-list"></div>
+      </div>
+
+      <div class="card" id="readingCard">
+        <div class="card-head"><h3><span class="ci" data-ic="book"></span> 독서 기록장</h3><span class="badge soft" id="readingCount"></span></div>
+        <div class="inline-form">
+          <select id="rdChild" aria-label="독서 자녀"></select>
+          <input type="text" id="rdTitle" placeholder="책 제목" maxlength="50">
+          <input type="text" id="rdAuthor" placeholder="지은이 (선택)" maxlength="30">
+          <select id="rdStars" aria-label="별점"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select>
+          <input type="date" id="rdDate" aria-label="읽은 날짜">
+          <input type="text" id="rdOneLine" class="span-all" placeholder="한줄 소감 (예: 작고 못난 것도 소중하다는 걸 배웠어요)" maxlength="90">
+          <button type="button" class="btn primary small" id="btnAddReading">기록 추가</button>
+        </div>
+        <div id="readingList" class="mini-list"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="pointsCard">
+        <div class="card-head"><h3><span class="ci" data-ic="star"></span> 칭찬 스티커 · 성장 포인트</h3><div id="pointsChildChips" class="chip-row small" role="group" aria-label="포인트 자녀 선택"></div></div>
+        <div id="pointsSummary"></div>
+        <h4 class="sub-h">오늘의 습관 (하루 1번 스티커)</h4>
+        <div id="habitRow" class="habit-row"></div>
+        <h4 class="sub-h">받은 스티커</h4>
+        <div id="stickerWall" class="sticker-wall"></div>
+        <h4 class="sub-h">최근 기록</h4>
+        <div id="pointHistory" class="mini-list"></div>
+      </div>
+
+      <div class="card" id="praiseCard">
+        <div class="card-head"><h3><span class="ci" data-ic="heart"></span> 학부모 → 학생 응원 한마디</h3><span class="badge pink">학생 모드에 표시</span></div>
+        <div class="inline-form">
+          <select id="prChild" aria-label="응원 자녀"></select>
+          <select id="prFrom" aria-label="보내는 사람"><option value="엄마">엄마</option><option value="아빠">아빠</option><option value="조부모">조부모</option></select>
+          <input type="text" id="prText" class="span-all" placeholder="예: 오늘 가방 스스로 챙겼다니 정말 멋져! 체험학습도 즐겁게 다녀와 ♡" maxlength="120">
+          <button type="button" class="btn primary small" id="btnAddPraise">응원 보내기</button>
+        </div>
+        <div id="praiseList" class="praise-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 7: 급식·알레르기 체크 & 다국어/조부모 안내 카드 ================= -->
+  <section class="tab-panel" data-panel="lunch" role="tabpanel" aria-label="급식·알레르기 체크와 다국어 안내 카드">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="lunch"></span> 급식·알레르기 체크 &amp; 4개국어 안내 카드 <small>19종 표준 알레르기 · 한·영·중·베</small></h2>
+      <span class="badge mint">오프라인 작동</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="allergyCard">
+        <div class="card-head"><h3><span class="ci" data-ic="warn"></span> 자녀별 알레르기 등록 (19종)</h3><div id="allergyChildChips" class="chip-row small" role="group" aria-label="알레르기 자녀 선택"></div></div>
+        <div id="allergyGrid" class="allergy-grid"></div>
+        <div id="allergySummary" class="allergy-summary"></div>
+        <p class="hint">번호 1~19는 학교 급식 알레르기 유발 식품 표시에 쓰이는 표준 항목입니다. 학교 급식표의 번호 표기 방식이 다를 수 있으니 최종 확인은 급식표·영양교사·급식실에 문의하세요.</p>
+      </div>
+
+      <div class="card" id="lunchCheckCard">
+        <div class="card-head"><h3><span class="ci" data-ic="lunch"></span> 급식표 알레르기 검사</h3><span class="badge soft" id="lunchTargetBadge"></span></div>
+        <label class="field">
+          <span>오늘의 급식 식단을 붙여넣으세요 (줄바꿈·쉼표 구분)</span>
+          <textarea id="lunchInput" rows="7" placeholder="예)&#10;현미밥&#10;된장국&#10;계란찜&#10;돼지고기 불고기&#10;우유&#10;배추김치"></textarea>
+        </label>
+        <div class="row-actions">
+          <button type="button" id="btnCheckLunch" class="btn primary"><span class="btn-ic" data-ic="warn"></span> 위험 항목 검사</button>
+          <button type="button" id="btnLunchSample" class="btn ghost">예시 식단 넣기</button>
+        </div>
+        <div id="lunchResult" class="lunch-result"></div>
+      </div>
+    </div>
+
+    <div class="card" id="guideCard">
+      <div class="card-head"><h3><span class="ci" data-ic="globe"></span> 조부모님·다문화 가정 안내 카드 만들기</h3><span class="badge gold">한국어 · English · 中文 · Tiếng Việt</span></div>
+      <div class="form-grid">
+        <label class="field"><span>자녀</span><select id="guideChild"></select></label>
+        <label class="field"><span>일시 (예: 12월 29일(화) 오전 8:30 등교)</span><input type="text" id="guideWhen" placeholder="12월 29일(화) 오전 8:30 등교" maxlength="60"></label>
+        <label class="field"><span>내용 (목록에서 고르거나 직접 입력)</span><input type="text" id="guideWhat" list="whatList" placeholder="현장체험학습" maxlength="60"><datalist id="whatList"></datalist></label>
+        <label class="field"><span>준비물 (쉼표로 구분 — 내장 어휘는 자동 번역)</span><input type="text" id="guideBring" placeholder="도시락, 물통, 우비" maxlength="80"></label>
+        <label class="field span-2"><span>꼭 확인할 내용 (선택)</span><input type="text" id="guideMemo" placeholder="하교 오후 4:30 학교 정문 · 문의는 담임선생님께" maxlength="100"></label>
+      </div>
+      <div class="row-actions">
+        <button type="button" id="btnGuideMake" class="btn primary big"><span class="btn-ic" data-ic="globe"></span> 4개국어 안내 카드 만들기</button>
+      </div>
+      <div id="guideCards" class="guide-cards"></div>
+      <p class="hint">문장 틀과 자주 쓰는 준비물 단어(도시락·물통·우비·실내화 등)는 내장 번역 템플릿으로 번역됩니다. 사전에 없는 단어는 입력한 한국어가 그대로 표시되니, 중요한 안내는 학교 공식 번역이나 담임 선생님께 한 번 더 확인하세요. 한국어 카드는 조부모님을 위해 큰 글씨로 표시됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= TAB 8: 국내·해외 벤치마크 & 앱 정보 ================= -->
+  <section class="tab-panel" data-panel="bench" role="tabpanel" aria-label="국내·해외 벤치마크와 앱 정보">
+    <div class="panel-head">
+      <h2><span class="ph-ic" data-ic="chart"></span> 국내·해외 벤치마크 &amp; 앱 정보 <small>2026-12-24 공개 자료 조사</small></h2>
+      <span class="badge soft">v1.0.0</span>
+    </div>
+
+    <div class="callout">
+      <b>조사 기준일 2026-12-24.</b> 국내 8개·해외 8개 서비스의 공개 보도자료·공식 요금 페이지·앱스토어 정보를 확인해 요약했습니다.
+      가격·기능·규모는 시점에 따라 달라질 수 있으므로, 도입·가입 전에 각 출처 링크의 원문을 확인하세요. 비교표의 타사 이름은 사실 언급이며 제휴·후원 관계가 없습니다.
+    </div>
+
+    <!-- 확정 요금 안내 -->
+    <section class="pricing-card" id="pricingCard" aria-label="확정 요금 안내">
+      <div class="pricing-head">
+        <h3><span class="pr-ic" data-ic="star" aria-hidden="true"></span> 확정 요금 안내 <small>v1.1 유료 플랜 · 2026-12-24 확정</small></h3>
+        <span class="badge gold">현재 v1.0은 전체 기능 무료 체험 중</span>
+      </div>
+      <div class="pricing-tiers">
+        <article class="tier">
+          <div class="tier-top"><h4>무료 기본</h4><span class="tier-badge">0원</span></div>
+          <p class="tier-sub">앱부티크 입점 기본 기능</p>
+          <ul>
+            <li>AI 공지 판독기 <b>하루 3건</b></li>
+            <li>할 일 보드 <b>자녀 1명</b></li>
+            <li>급식 알레르기 체크</li>
+            <li>큰 글씨(가/가+/가++) · 학생 모드</li>
+          </ul>
+        </article>
+        <article class="tier tier-featured">
+          <div class="tier-top"><h4>패밀리</h4><span class="tier-badge">월 1,900원</span></div>
+          <p class="tier-sub">연 19,000원 · 월 1,583원 · 하루 약 52원</p>
+          <ul>
+            <li>무료 기본 기능 + <b>다자녀·판독 무제한</b></li>
+            <li>가족 담당자 배정 · 주간 시간표 충돌 감지</li>
+            <li>서류 10초 초안 · 수행평가·독서 포트폴리오</li>
+            <li>4개국어 안내 카드 · JSON 백업/복원</li>
+          </ul>
+        </article>
+        <article class="tier tier-gold">
+          <div class="tier-top"><h4>얼리버드 평생 패스</h4><span class="tier-badge">29,000원 1회</span></div>
+          <p class="tier-sub">선착순 100가정 한정 · 한 번 결제로 평생 이용</p>
+          <ul>
+            <li>패밀리 유료 기능 평생 제공</li>
+            <li>선착순 <b>100가정</b> 한정</li>
+            <li>추후 요금이 바뀌어도 그대로 유지</li>
+          </ul>
+        </article>
+        <article class="tier tier-b2b">
+          <div class="tier-top"><h4>기관 도입</h4><span class="tier-badge">0원</span></div>
+          <p class="tier-sub">학원 · 공부방 · 유치원 · 어린이집 · 방과후</p>
+          <ul>
+            <li>기관 <b>0원</b> B2B2C 제휴 도입</li>
+            <li>원장님·선생님 안내용 가정통신 정리 키트</li>
+            <li>학부모 가정은 무료 기본으로 시작</li>
+          </ul>
+        </article>
+      </div>
+      <div class="pricing-note">
+        <b>지금은 v1.0 오픈 체험판입니다.</b> 현재는 모든 기능을 무료로 체험 중이며 <b>실제 결제·기능 잠금·이용코드 발급은 아직 없습니다.</b>
+        유료 결제(패밀리·얼리버드 평생 패스)와 이용코드 발급은 <b>v1.1 오픈 예정</b>입니다.
+      </div>
+      <div class="price-compare">
+        <span>🌍 해외 비교(환율 약 1,339원/$ 기준): Hi Anna $20/월(약 2.7만 원) 대비 약 <b>1/14</b> · Ohai $9.99/월(약 1.3만 원) 대비 약 <b>1/7</b> 가격</span>
+      </div>
+    </section>
+
+    <h3 class="bench-h"><span class="bh-flag">🇰🇷</span> 국내 2026 현황 <small>포도(Podo) 등 8개</small></h3>
+    <div id="domesticGrid" class="bench-grid"></div>
+
+    <h3 class="bench-h"><span class="bh-flag">🌍</span> 해외 2026 벤치마크 <small>Hi Anna · Zazu · Cozi Max · Ohai · Skylight Plus · ClassDojo · ParentSquare · Seesaw</small></h3>
+    <div id="overseasGrid" class="bench-grid"></div>
+
+    <h3 class="bench-h"><span class="bh-flag">⚖️</span> 한눈에 비교 매트릭스</h3>
+    <div class="matrix-wrap"><table id="matrixTable" class="matrix-table"></table></div>
+
+    <h3 class="bench-h"><span class="bh-flag">💎</span> 패밀리스쿨 365의 차별점</h3>
+    <ul id="edgeList" class="edge-list"></ul>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="warn"></span> 데이터 한계 · 개인정보 안내</h3><span class="badge mint">서버 전송 0건</span></div>
+        <ul id="limitList" class="limit-list"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3><span class="ci" data-ic="lock"></span> 내 데이터 관리</h3><span class="badge soft">localStorage</span></div>
+        <p class="hint strong">이 앱의 자녀·할 일·일정·기록은 <b>이 브라우저(localStorage)에만</b> 저장됩니다. 계정·회원가입·서버 전송이 없습니다. 브라우저 데이터를 지우거나 기기를 바꾸기 전에 JSON으로 백업해 두세요.</p>
+        <div class="row-actions">
+          <button type="button" id="btnBackup" class="btn primary"><span class="btn-ic" data-ic="download"></span> JSON 백업 다운로드</button>
+          <label class="btn ghost file-label" for="fileRestore">JSON 복원<input type="file" id="fileRestore" accept="application/json,.json"></label>
+          <button type="button" id="btnReset" class="btn danger">전체 초기화</button>
+        </div>
+        <div id="restoreConfirm" class="confirm-box" hidden></div>
+        <div id="resetConfirm" class="confirm-box" hidden></div>
+        <div id="dataStats" class="data-stats"></div>
+        <div class="tips-box">
+          <h4>사용 팁</h4>
+          <ul id="tipList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="foot-brand"><span id="footLogo" aria-hidden="true"></span><b>패밀리스쿨 365</b> <span>FamilySchool 365 · v1.0.0 · 2026-12-24</span></div>
+    <p>학부모·학생을 위한 올인원 AI 가정통신·일정·학습 비서 · 무료 · 회원가입 없음 · 서버 전송 0건 · 내 기기 브라우저 저장</p>
+    <p class="foot-note">이 앱은 학교·교육청·학원의 공식 앱이 아니며, 공지 내용의 최종 확인은 학교·기관의 공식 안내를 우선하세요.</p>
+  </footer>
+</main>
+
+<!-- 토스트 -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 칭찬 스티커 팝 -->
+<div id="stickerPop" class="sticker-pop" aria-hidden="true"></div>
+
+<!-- 공용 모달 (자녀 관리·공유) -->
+<div id="fsModal" class="modal-overlay" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">제목</h3>
+      <button type="button" class="modal-close" data-action="close" aria-label="닫기">✕</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- 인쇄 전용 영역 (화면에서는 숨김, @media print에서만 표시) -->
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
+</body>
+</html>
