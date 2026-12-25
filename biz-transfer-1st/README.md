@@ -49,6 +49,7 @@
 - 1440·390·360 전 탭 가로 넘침 0px, 390에서 `← 앱부티크` 버튼과 PWA 설치 버튼 비겹침
 - 아이콘 참조(`<use>`) 전부 해결·중복 그라데이션 id 0건 확인
 - 브랜드 실명 grep: 타 민간 브랜드·서비스 실명 0건(남은 `apple` 문자열은 iOS 표준 메타·아이콘 파일명뿐)
+- **라이브 검증**(GitHub Pages 빌드 완료 후, 커밋 `dfd7c5e`, run `51726609412`): https://a01047442488-oss.github.io/korea-free-hub/biz-transfer-1st/ — 31/31 PASS · 콘솔 오류 0(오프라인 시험 구간 제외) · 앱 자체 요청 4xx/5xx 0 · SW 캐시 `biz-transfer-1st-v1` 활성 · 오프라인 새로고침 정상 · 1440·390 전 탭 가로 넘침 0px · 스크린샷 `previews/biz-transfer-1st/`
 - 실기기(Android/iPhone) 홈 화면 설치는 미검증
 
 ## 면책
