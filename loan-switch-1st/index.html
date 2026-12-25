@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대환설계 1번지 (LoanSwitch Lab 1st) — 소상공인 고금리 대출 4.5% 전환·정책자금 1조 시뮬레이터</title>
+<meta name="description" content="대환설계 1번지 (LoanSwitch Lab 1st) v1.0 — 2027 경제정책방향 기반 소상공인 고금리 대출 4.5% 전환·정책자금 1조 무료 시뮬레이터. 최대 5건 대출 월 이자 절감·손익분기 계산, 자격 진단, 서류·일정 체크리스트, A4 진단서, 불법 브로커 점검, 국내외 벤치마크 12유형. 대출 알선·중개 아님, 100% 무료 PWA.">
+<meta name="theme-color" content="#0d9488">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="대환설계 1번지">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="대환설계 1번지 — 소상공인 고금리 대출 4.5% 전환·정책자금 1조 무료 시뮬레이터">
+<meta property="og:description" content="7% 이상 고금리 대출을 4.5% 고정금리로 바꾸면 매달 얼마가 줄까? 대출 최대 5건 손익분기·자격 진단·서류 체크·진단서까지 한 곳에서. 무료 PWA.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script src="/korea-free-hub/shared/pwa-install.js" defer data-app="대환설계 1번지" data-sw="sw.js" data-adopt="1" data-keep-fab="1"></script>
+<script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-loan-switch-1st"></script>
+</head>
+<body>
+<div class="bg-blob-3" aria-hidden="true"></div>
+
+<!-- ============================================================
+     자체 제작 3D 글로시 SVG 아이콘 (외부 자산·저작권 0건)
+     ============================================================ -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="ls-emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="ls-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="ls-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+    <linearGradient id="ls-navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".5" stop-color="#1e40af"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+    <linearGradient id="ls-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+    <linearGradient id="ls-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="ls-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+    <linearGradient id="ls-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <linearGradient id="ls-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#4338ca"/></linearGradient>
+    <linearGradient id="ls-white" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="ls-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7f3d0"/><stop offset=".45" stop-color="#2dd4bf"/><stop offset=".8" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+    <radialGradient id="ls-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+
+    <!-- 홈 -->
+    <symbol id="ic-home" viewBox="0 0 48 48">
+      <path d="M24 4 46 22l-4.5 4.5L24 12.6 6.5 26.5 2 22z" fill="url(#ls-teal)"/>
+      <path d="M9 22v19a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2V22L24 10.5z" fill="url(#ls-white)"/>
+      <rect x="19.5" y="28" width="9" height="15" rx="2.5" fill="url(#ls-blue)"/>
+      <rect x="12" y="24" width="6" height="6" rx="1.8" fill="url(#ls-sky)"/><rect x="30" y="24" width="6" height="6" rx="1.8" fill="url(#ls-gold)"/>
+    </symbol>
+    <!-- 시뮬레이터 -->
+    <symbol id="ic-sim" viewBox="0 0 48 48">
+      <rect x="8" y="4" width="32" height="40" rx="8" fill="url(#ls-navy)"/>
+      <rect x="12" y="8" width="24" height="10" rx="3" fill="#fff"/>
+      <path d="M17 13h14" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="16" cy="24" r="3.2" fill="url(#ls-gold)"/><circle cx="24" cy="24" r="3.2" fill="url(#ls-teal)"/><circle cx="32" cy="24" r="3.2" fill="url(#ls-coral)"/>
+      <rect x="13" y="31" width="9" height="5" rx="2" fill="#fde68a"/><rect x="26" y="31" width="9" height="5" rx="2" fill="#a7f3d0"/>
+    </symbol>
+    <!-- 자격 진단 (타깃) -->
+    <symbol id="ic-diag" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="19" fill="url(#ls-coral)"/>
+      <circle cx="24" cy="24" r="14" fill="#fff"/>
+      <circle cx="24" cy="24" r="9" fill="url(#ls-gold)"/>
+      <circle cx="24" cy="24" r="4" fill="#fff"/>
+      <path d="M24 2v9M24 37v9M2 24h9M37 24h9" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- 서류 -->
+    <symbol id="ic-docs" viewBox="0 0 48 48">
+      <rect x="10" y="5" width="28" height="38" rx="7" fill="url(#ls-blue)"/>
+      <rect x="15" y="10" width="18" height="28" rx="3" fill="#fff"/>
+      <rect x="18" y="14" width="12" height="3" rx="1.5" fill="url(#ls-teal)"/>
+      <rect x="18" y="20" width="12" height="3" rx="1.5" fill="#93c5fd"/>
+      <rect x="18" y="26" width="8" height="3" rx="1.5" fill="#93c5fd"/>
+      <circle cx="35" cy="35" r="8" fill="url(#ls-emerald)"/>
+      <path d="M31.5 35.2l2.4 2.4 4.4-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 진단서 -->
+    <symbol id="ic-report" viewBox="0 0 48 48">
+      <path d="M10 4h20l10 10v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="url(#ls-violet)"/>
+      <path d="M30 4v10h10z" fill="#ddd6fe"/>
+      <rect x="14" y="19" width="20" height="4" rx="2" fill="#fff"/>
+      <rect x="14" y="27" width="7" height="10" rx="1.6" fill="url(#ls-gold)"/>
+      <rect x="23" y="24" width="7" height="13" rx="1.6" fill="url(#ls-teal)"/>
+      <rect x="32" y="21" width="4" height="16" rx="1.6" fill="url(#ls-coral)"/>
+    </symbol>
+    <!-- 브로커 점검 -->
+    <symbol id="ic-guard" viewBox="0 0 48 48">
+      <path d="M24 3 42 9v13c0 11-7.5 19.5-18 23C13.5 41.5 6 33 6 22V9z" fill="url(#ls-emerald)"/>
+      <path d="M24 8 37 12.5V22c0 8.2-5.4 14.7-13 17.6C16.4 36.7 11 30.2 11 22V12.5z" fill="#fff" opacity=".92"/>
+      <rect x="19" y="21" width="10" height="9" rx="2.5" fill="url(#ls-navy)"/>
+      <path d="M21 21v-3a3 3 0 0 1 6 0v3" fill="none" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="24" cy="25.5" r="1.8" fill="#fde68a"/>
+    </symbol>
+    <!-- 벤치마크 -->
+    <symbol id="ic-bench" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ls-sky)"/>
+      <ellipse cx="24" cy="24" rx="9" ry="20" fill="none" stroke="#fff" stroke-width="2.4" opacity=".7"/>
+      <path d="M4 24h40M8 14h32M8 34h32" fill="none" stroke="#fff" stroke-width="2.4" opacity=".7"/>
+      <circle cx="33" cy="15" r="7" fill="url(#ls-gold)"/>
+      <path d="M30 15l2 2 4-4.5" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 안내 -->
+    <symbol id="ic-info" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ls-blue)"/>
+      <circle cx="24" cy="24" r="15" fill="url(#ls-white)"/>
+      <circle cx="24" cy="15" r="3" fill="url(#ls-blue)"/>
+      <rect x="21" y="21" width="6" height="14" rx="3" fill="url(#ls-teal)"/>
+    </symbol>
+    <!-- 설치 -->
+    <symbol id="ic-download" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="url(#ls-teal)"/>
+      <path d="M24 11v17m-8-7 8 8 8-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 36h24" stroke="#fef08a" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <!-- 반짝임 -->
+    <symbol id="ic-sparkle" viewBox="0 0 48 48">
+      <path d="M24 4l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="url(#ls-gold)"/>
+      <circle cx="39" cy="10" r="3.5" fill="#fff"/><circle cx="9" cy="38" r="3" fill="#fef08a"/>
+    </symbol>
+    <!-- 원화 -->
+    <symbol id="ic-won" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="url(#ls-emerald)"/>
+      <circle cx="24" cy="24" r="16" fill="url(#ls-white)"/>
+      <path d="M14 17l4.5 15 5.5-11 5.5 11L34 17" fill="none" stroke="#047857" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 25h18M15 30h18" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <!-- 퍼센트 -->
+    <symbol id="ic-percent" viewBox="0 0 48 48">
+      <rect x="4" y="4" width="40" height="40" rx="12" fill="url(#ls-gold)"/>
+      <rect x="8" y="8" width="32" height="22" rx="8" fill="#fff" opacity=".28"/>
+      <circle cx="17" cy="17" r="5" fill="#fff"/><circle cx="31" cy="31" r="5" fill="#fff"/>
+      <path d="M32 14 16 34" stroke="#7c2d12" stroke-width="3.6" stroke-linecap="round"/>
+    </symbol>
+    <!-- 전환(스왑) -->
+    <symbol id="ic-swap" viewBox="0 0 48 48">
+      <rect x="4" y="4" width="40" height="40" rx="13" fill="url(#ls-teal)"/>
+      <path d="M13 18h20l-5-5M35 30H15l5 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="35" cy="15" r="5" fill="url(#ls-gold)"/>
+      <path d="M33 15h4M35 13v4" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <!-- 동전 더미 -->
+    <symbol id="ic-coins" viewBox="0 0 48 48">
+      <ellipse cx="18" cy="35" rx="13" ry="6" fill="url(#ls-gold)"/>
+      <ellipse cx="18" cy="30" rx="13" ry="6" fill="#fde68a"/><ellipse cx="18" cy="25" rx="13" ry="6" fill="url(#ls-gold)"/>
+      <ellipse cx="32" cy="30" rx="11" ry="5.5" fill="url(#ls-emerald)"/>
+      <ellipse cx="32" cy="24" rx="11" ry="5.5" fill="#6ee7b7"/>
+      <ellipse cx="32" cy="18" rx="11" ry="5.5" fill="url(#ls-emerald)"/>
+      <circle cx="32" cy="24" r="2.2" fill="#fff" opacity=".8"/>
+    </symbol>
+    <!-- 방패 -->
+    <symbol id="ic-shield" viewBox="0 0 48 48">
+      <path d="M24 4 42 10v12c0 11-7.5 19.5-18 22C13.5 41.5 6 33 6 22V10z" fill="url(#ls-blue)"/>
+      <path d="M24 9 37 13.5V22c0 8-5.2 14.5-13 17.2C16.2 36.5 11 30 11 22V13.5z" fill="#fff" opacity=".9"/>
+      <path d="M17 24l5 5 9-10" fill="none" stroke="#1d4ed8" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 기관(건물) -->
+    <symbol id="ic-bank" viewBox="0 0 48 48">
+      <path d="M24 4 44 15v5H4v-5z" fill="url(#ls-sky)"/>
+      <rect x="8" y="22" width="6" height="14" rx="2" fill="url(#ls-blue)"/><rect x="18" y="22" width="6" height="14" rx="2" fill="url(#ls-blue)"/>
+      <rect x="28" y="22" width="6" height="14" rx="2" fill="url(#ls-blue)"/><rect x="38" y="22" width="6" height="14" rx="2" fill="url(#ls-blue)"/>
+      <rect x="4" y="38" width="40" height="6" rx="3" fill="url(#ls-navy)"/>
+      <circle cx="24" cy="11" r="3" fill="url(#ls-gold)"/>
+    </symbol>
+    <!-- 경고 -->
+    <symbol id="ic-warn" viewBox="0 0 48 48">
+      <path d="M24 5 45 41a2 2 0 0 1-1.8 3H4.8A2 2 0 0 1 3 41z" fill="url(#ls-coral)"/>
+      <path d="M24 12 39 39H9z" fill="#fff" opacity=".28"/>
+      <rect x="21" y="19" width="6" height="13" rx="3" fill="#fff"/>
+      <circle cx="24" cy="37" r="3.2" fill="#fff"/>
+    </symbol>
+    <!-- 지갑 -->
+    <symbol id="ic-wallet" viewBox="0 0 48 48">
+      <rect x="5" y="12" width="38" height="28" rx="8" fill="url(#ls-emerald)"/>
+      <path d="M5 19c0-5 4-9 9-9h16c5 0 8 3 8 7v3z" fill="#a7f3d0"/>
+      <rect x="28" y="22" width="18" height="12" rx="5" fill="url(#ls-navy)"/>
+      <circle cx="34" cy="28" r="3" fill="url(#ls-gold)"/>
+    </symbol>
+    <!-- 휴대폰 -->
+    <symbol id="ic-phone" viewBox="0 0 48 48">
+      <rect x="11" y="3" width="26" height="42" rx="8" fill="url(#ls-navy)"/>
+      <rect x="15" y="8" width="18" height="29" rx="3" fill="#fff"/>
+      <rect x="18" y="12" width="12" height="4" rx="2" fill="url(#ls-teal)"/>
+      <rect x="18" y="19" width="12" height="3" rx="1.5" fill="#bfdbfe"/><rect x="18" y="24" width="8" height="3" rx="1.5" fill="#bfdbfe"/>
+      <circle cx="24" cy="41" r="2.2" fill="#e0f2fe"/>
+    </symbol>
+    <!-- 체크 -->
+    <symbol id="ic-check" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="url(#ls-emerald)"/>
+      <path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 사용자 -->
+    <symbol id="ic-user" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="url(#ls-blue)"/>
+      <circle cx="24" cy="18" r="7" fill="#fff"/>
+      <path d="M10 40c2-8 7.5-12 14-12s12 4 14 12" fill="#fff"/>
+    </symbol>
+    <!-- 파일 -->
+    <symbol id="ic-file" viewBox="0 0 48 48">
+      <rect x="10" y="4" width="28" height="40" rx="7" fill="url(#ls-sky)"/>
+      <rect x="15" y="10" width="18" height="6" rx="2" fill="#fff"/><rect x="15" y="20" width="18" height="4" rx="2" fill="#e0f2fe"/><rect x="15" y="27" width="12" height="4" rx="2" fill="#e0f2fe"/>
+      <circle cx="32" cy="36" r="6" fill="url(#ls-gold)"/>
+    </symbol>
+    <!-- 시계 -->
+    <symbol id="ic-clock" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="url(#ls-violet)"/>
+      <circle cx="24" cy="24" r="15" fill="#fff"/>
+      <path d="M24 15v10l6 4" fill="none" stroke="#6d28d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 화살표 -->
+    <symbol id="ic-arrow" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ls-teal)"/>
+      <path d="M18 24h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 복사 -->
+    <symbol id="ic-copy" viewBox="0 0 48 48">
+      <rect x="14" y="10" width="26" height="32" rx="6" fill="url(#ls-blue)"/>
+      <rect x="8" y="6" width="26" height="32" rx="6" fill="url(#ls-white)" stroke="#93c5fd" stroke-width="2"/>
+      <rect x="14" y="14" width="14" height="4" rx="2" fill="#3b82f6"/><rect x="14" y="22" width="14" height="4" rx="2" fill="#bfdbfe"/>
+    </symbol>
+    <!-- 인쇄 -->
+    <symbol id="ic-print" viewBox="0 0 48 48">
+      <rect x="8" y="18" width="32" height="18" rx="6" fill="url(#ls-navy)"/>
+      <rect x="14" y="6" width="20" height="14" rx="3" fill="#fff"/>
+      <rect x="14" y="30" width="20" height="14" rx="3" fill="url(#ls-white)" stroke="#bfdbfe" stroke-width="2"/>
+      <circle cx="35" cy="24" r="2.4" fill="url(#ls-gold)"/>
+    </symbol>
+    <!-- 초기화 -->
+    <symbol id="ic-reset" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ls-sky)"/>
+      <path d="M33 19a11 11 0 1 0 1 9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M34 10v10H24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 더하기 -->
+    <symbol id="ic-plus" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ls-emerald)"/>
+      <path d="M24 13v22M13 24h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <!-- 차트 -->
+    <symbol id="ic-chart" viewBox="0 0 48 48">
+      <rect x="6" y="6" width="36" height="36" rx="10" fill="url(#ls-white)"/>
+      <rect x="11" y="26" width="6" height="11" rx="2" fill="url(#ls-sky)"/>
+      <rect x="20" y="20" width="6" height="17" rx="2" fill="url(#ls-teal)"/>
+      <rect x="29" y="13" width="6" height="24" rx="2" fill="url(#ls-emerald)"/>
+      <path d="M11 20 20 15l8 3 8-7" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="36" cy="11" r="4" fill="url(#ls-gold)"/>
+    </symbol>
+    <!-- 목록 -->
+    <symbol id="ic-list" viewBox="0 0 48 48">
+      <rect x="5" y="7" width="38" height="34" rx="9" fill="url(#ls-teal)"/>
+      <rect x="11" y="13" width="26" height="4" rx="2" fill="#fff"/><rect x="11" y="22" width="26" height="4" rx="2" fill="#ccfbf1"/><rect x="11" y="31" width="16" height="4" rx="2" fill="#ccfbf1"/>
+      <circle cx="37" cy="33" r="5" fill="url(#ls-gold)"/>
+    </symbol>
+    <!-- 계산/퍼센트 원 -->
+    <symbol id="ic-percent2" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ls-indigo)"/>
+      <circle cx="17" cy="17" r="5" fill="#fff"/><circle cx="31" cy="31" r="5" fill="#fff"/>
+      <path d="M32 14 16 34" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+    </symbol>
+    <!-- 검색/돋보기 -->
+    <symbol id="ic-search" viewBox="0 0 48 48">
+      <circle cx="21" cy="21" r="13" fill="url(#ls-sky)"/>
+      <circle cx="21" cy="21" r="8" fill="#fff" opacity=".75"/>
+      <path d="M31 31l11 11" stroke="#0369a1" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 상단 바 -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home" aria-label="대환설계 1번지 홈">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="bl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#0d9488"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+        </defs>
+        <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#bl-g)"/>
+        <path d="M11 18h22l-5.5-5.5M37 30H15l5.5 5.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36" cy="14" r="7.5" fill="#fbbf24"/>
+        <path d="M33.4 14h5.2M36 11.4v5.2" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name"><b>대환설계 1번지</b></span>
+        <span class="brand-sub">LoanSwitch Lab 1st · 소상공인 대환·정책자금 시뮬레이터</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <button class="btn-install-top" id="btnInstall" type="button" data-install>
+        <svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg>앱 설치
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 탭 -->
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist" aria-label="주요 메뉴">
+    <button class="tab-btn active" type="button" role="tab" data-tab="home" aria-selected="true"><svg class="ico" aria-hidden="true"><use href="#ic-home"></use></svg>홈</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="sim" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-sim"></use></svg>대환 시뮬</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="diag" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-diag"></use></svg>자격 진단</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="docs" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-docs"></use></svg>서류·일정</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="report" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-report"></use></svg>진단서</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="guard" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-guard"></use></svg>브로커 점검</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="info" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-bench"></use></svg>벤치마크·안내</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============================================================
+     홈
+     ============================================================ -->
+<section class="panel active" id="panel-home" role="tabpanel">
+  <div class="hero">
+    <div>
+      <span class="hero-eyebrow"><svg class="ico" aria-hidden="true"><use href="#ic-sparkle"></use></svg>2027 경제정책방향 · 소상공인 고금리 대출 4.5% 전환 · 정책자금 1조</span>
+      <h1>7% 고금리 대출,<br><em>4.5% 고정금리</em>로 갈아타면<br>매달 얼마가 줄까?</h1>
+      <p class="lead">2027년 정부는 연 7% 이상 고금리 대출을 <b>연 4.5% 고정금리·10년 장기분할상환</b>으로 바꿔주고, 중·저신용 소상공인 저리 정책자금을 <b>7,000억원에서 1조원</b>으로 늘립니다. 보유 대출 최대 5건을 넣어 <b>월 이자 절감·총 이자 절감·중도상환수수료 회수 개월</b>을 계산하고, 자격·서류·일정까지 한 번에 준비하세요.</p>
+      <div class="hero-chips">
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-sim"></use></svg>대출 5건 손익 시뮬</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-diag"></use></svg>자격 자동 매칭</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-docs"></use></svg>서류 23종 체크리스트</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-report"></use></svg>A4 진단서</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-guard"></use></svg>불법 브로커 점검</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-bench"></use></svg>국내외 벤치마크 12유형</span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-white" type="button" data-go="sim"><svg class="ico" aria-hidden="true"><use href="#ic-sim"></use></svg>대환 손익 시뮬레이터</button>
+        <button class="btn btn-ghost-w" type="button" data-go="diag"><svg class="ico" aria-hidden="true"><use href="#ic-diag"></use></svg>자격 진단</button>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 300 270" role="img">
+        <defs>
+          <linearGradient id="ha-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99f6e4"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+          <linearGradient id="ha-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+          <linearGradient id="ha-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7f3d0"/><stop offset="1" stop-color="#059669"/></linearGradient>
+          <linearGradient id="ha-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+          <linearGradient id="ha-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+        </defs>
+        <circle cx="150" cy="130" r="112" fill="url(#ha-bg)" opacity=".95"/>
+        <ellipse cx="106" cy="76" rx="62" ry="34" fill="#fff" opacity=".22" transform="rotate(-26 106 76)"/>
+        <circle cx="150" cy="130" r="112" fill="url(#ls-glow)" opacity=".35"/>
+        <!-- 가게 지붕 -->
+        <path d="M54 152 150 84l96 68z" fill="url(#ha-blue)"/>
+        <path d="M70 152h160v74a8 8 0 0 1-8 8H78a8 8 0 0 1-8-8z" fill="#f8fafc"/>
+        <rect x="88" y="176" width="42" height="58" rx="5" fill="url(#ha-green)"/>
+        <rect x="98" y="186" width="22" height="20" rx="3" fill="#fff" opacity=".8"/>
+        <rect x="148" y="176" width="64" height="28" rx="6" fill="url(#ha-gold)"/>
+        <text x="180" y="195" text-anchor="middle" font-size="15" font-weight="900" fill="#78350f">4.5%</text>
+        <!-- 고금리 카드 -->
+        <g transform="rotate(-9 74 112)">
+          <rect x="26" y="84" width="94" height="56" rx="12" fill="url(#ha-red)"/>
+          <rect x="34" y="92" width="78" height="40" rx="8" fill="#fff" opacity=".18"/>
+          <text x="73" y="118" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">15%</text>
+        </g>
+        <!-- 전환 화살표 -->
+        <path d="M96 150c22 20 62 24 96 8" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <path d="M178 148l16 9-13 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- 저금리 카드 -->
+        <g transform="rotate(6 222 100)">
+          <rect x="168" y="62" width="100" height="60" rx="13" fill="url(#ha-green)"/>
+          <rect x="176" y="70" width="84" height="44" rx="9" fill="#fff" opacity=".2"/>
+          <text x="218" y="98" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">4.5%</text>
+        </g>
+        <!-- 동전 -->
+        <circle cx="238" cy="176" r="26" fill="url(#ha-gold)"/>
+        <circle cx="238" cy="176" r="19" fill="#fef3c7"/>
+        <text x="238" y="185" text-anchor="middle" font-size="23" font-weight="900" fill="#92400e">₩</text>
+        <circle cx="44" cy="66" r="7" fill="#fde68a"/><circle cx="264" cy="48" r="5" fill="#fff" opacity=".85"/><circle cx="28" cy="208" r="4" fill="#fff" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-sparkle"></use></svg>2027 정책자금 핵심 지표 4장</h2>
+      <p>2026-12-22 「2027년 경제정책방향」(중소벤처기업부) 공개 자료에서 확인한 확정 수치만 담았습니다. 배지로 확정·공고 전을 구분합니다.</p>
+    </div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="callout warn" style="margin-top:12px;">
+      <svg class="ico" aria-hidden="true"><use href="#ic-clock"></use></svg>
+      <div><b>2027년 소상공인 정책자금 융자계획 공고는 2026-12-24 기준 아직 발표 전입니다.</b> 예산(융자 4조 5,500억원)은 국회에서 확정됐지만, 자금별 한도·금리·접수일은 공고문에서 정해집니다. 2026년에는 12월 29일 공고 후 대리대출 1월 5일, 직접대출 1월 12일 접수가 시작됐습니다 — 이 날짜는 2027년 일정이 아닙니다.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-list"></use></svg>그 밖의 2027 변화</h2>
+    </div>
+    <div class="more-grid" id="moreChanges"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-sim"></use></svg>이 앱의 6가지 도구</h2>
+    </div>
+    <div class="feature-grid">
+      <button class="feature-card" type="button" data-go="sim">
+        <span class="ico-bubble tone-gold"><svg class="ico" aria-hidden="true"><use href="#ic-sim"></use></svg></span>
+        <span><h4>대환 손익 시뮬레이터</h4><p>고금리 대출 최대 5건을 넣어 4.5% 전환 시 월 상환액·월 이자 절감·10년 총 이자 절감·중도상환수수료 회수 개월(손익분기)을 막대·꺾은선 차트로 비교합니다. 가산금리 인하 효과도 함께 계산합니다.</p><span class="go">바로 계산하기 →</span></span>
+      </button>
+      <button class="feature-card" type="button" data-go="diag">
+        <span class="ico-bubble tone-coral"><svg class="ico" aria-hidden="true"><use href="#ic-diag"></use></svg></span>
+        <span><h4>자격·유형 자동 매칭 진단</h4><p>업력·매출·신용평점 구간·연체·대출 금리·업종·매출 감소 사유를 넣으면 2027 정책자금 후보를 랭킹으로 보여주고, 탈락·주의 사유와 준비 서류를 연결합니다.</p><span class="go">내 자격 진단하기 →</span></span>
+      </button>
+      <button class="feature-card" type="button" data-go="docs">
+        <span class="ico-bubble tone-blue"><svg class="ico" aria-hidden="true"><use href="#ic-docs"></use></svg></span>
+        <span><h4>서류 &amp; 일정 체크리스트</h4><p>사업자등록증·과세표준증명·소득금액증명·부채증명원·4대보험 완납 등 23종 서류와 진행률 링, D-14~D+14 접수 타임라인. 체크 상태는 이 기기에 자동 저장됩니다.</p><span class="go">서류 준비 시작 →</span></span>
+      </button>
+      <button class="feature-card" type="button" data-go="report">
+        <span class="ico-bubble tone-violet"><svg class="ico" aria-hidden="true"><use href="#ic-report"></use></svg></span>
+        <span><h4>대환 진단서 · 고객 브리프</h4><p>입력한 대출 내역·절감액·추천 자금·주의사항을 A4 한 장 진단 리포트로 만듭니다. 인쇄·복사용이며, 전화번호·주민번호·계좌번호는 자동 마스킹됩니다.</p><span class="go">진단서 만들기 →</span></span>
+      </button>
+      <button class="feature-card" type="button" data-go="guard">
+        <span class="ico-bubble tone-emerald"><svg class="ico" aria-hidden="true"><use href="#ic-guard"></use></svg></span>
+        <span><h4>불법 브로커 · 과다 수수료 점검</h4><p>정책자금 신청은 무료·본인만. 착수금·선입금 요구, 승인 확정 표현, 대행·허위 서류 제안 등 위험 신호 10가지를 점검하고 합법 상담과 피해야 할 유도를 비교합니다.</p><span class="go">위험 신호 점검 →</span></span>
+      </button>
+      <button class="feature-card" type="button" data-go="info">
+        <span class="ico-bubble tone-sky"><svg class="ico" aria-hidden="true"><use href="#ic-bench"></use></svg></span>
+        <span><h4>국내외 벤치마크 12유형 · 안내</h4><p>공공 정책자금 포털형부터 미국 공공 보증 매칭형, 영국 창업대출형, 일본 정책금융형까지 12유형을 일반 유형명으로 비교합니다. 이 플랫폼은? · 사용 방법 · FAQ · 출처.</p><span class="go">벤치마크 보기 →</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-shield"></use></svg>이 앱이 하는 일 · 하지 않는 일</h2>
+    </div>
+    <div class="twocol">
+      <div class="card flat">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg>하는 일</h3>
+        <ul class="dolist yes">
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span><b>대환 손익 계산</b> — 보유 대출 최대 5건의 월 상환액·이자 절감·중도상환수수료·손익분기</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span><b>자격·유형 자가진단</b> — 2027 정책자금 8개 후보 랭킹과 주의·탈락 사유</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span><b>서류·일정 준비</b> — 23종 체크리스트, 진행률, D-14~D+14 타임라인</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span><b>진단서 초안</b> — A4 인쇄·복사용 리포트와 개인정보 자동 마스킹</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span><b>브로커 위험 점검</b> — 위험 신호 10항목과 합법·불법 기준</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span><b>제도·벤치마크 안내</b> — 검증된 수치, 출처, 12유형 비교, FAQ</span></li>
+        </ul>
+      </div>
+      <div class="card flat">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg>하지 않는 일</h3>
+        <ul class="dolist no">
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg><span><b>대출 알선·중개·대행·심사가 아닙니다.</b> 어떤 기관·은행의 공식 서비스도 아닙니다.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg><span><b>승인을 보장하지 않습니다.</b> 결과는 소진공·보증기관·취급은행의 공식 심사로 정해집니다.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg><span><b>개인정보를 수집·전송하지 않습니다.</b> 계산과 저장은 이 브라우저 안에서만 이루어집니다.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg><span><b>금융상품 추천·투자 자문이 아닙니다.</b> 공개 제도를 정리한 참고 도구입니다.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg><span><b>대신 신청해 드리지 않습니다.</b> 실제 신청은 소상공인정책자금 누리집(ols.semas.or.kr), 소진공 지역센터, 취급은행에서 직접 하세요.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg><span><b>확정되지 않은 조건을 단정하지 않습니다.</b> 2027 공고 전 조건은 배지로 구분합니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="callout blue">
+      <svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg>
+      <div><b>이 앱은 무료 시뮬레이션·자격 점검·서류 준비 도구입니다.</b> 대출 알선·중개·승인 보장이 아닙니다. 실제 자격·한도·금리·접수 일정은 소상공인시장진흥공단·중소벤처기업진흥공단·지역신용보증재단·취급은행의 공식 공고로 확인하세요. 상담은 소상공인 통합콜센터 1533-0100(1번 정책자금), 중소기업통합콜센터 1357에서 무료로 받을 수 있습니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     대환 손익 시뮬레이터
+     ============================================================ -->
+<section class="panel" id="panel-sim" role="tabpanel">
+  <div class="section-head" style="margin-top:16px;">
+    <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-sim"></use></svg>월 이자 절감 · 대환 손익 시뮬레이터</h2>
+    <p>보유 대출을 최대 5건까지 입력하세요. 4.5% 고정금리·장기분할상환으로 전환했을 때의 월 상환액, 이자 절감, 중도상환수수료 회수 개월을 계산합니다. 입력값은 이 기기에만 저장됩니다.</p>
+  </div>
+
+  <div class="card">
+    <h3><svg class="ico" aria-hidden="true"><use href="#ic-percent2"></use></svg>전환 조건</h3>
+    <p class="card-sub">2027년 소상공인 대환대출은 연 4.5% 고정금리·10년(2년 거치 + 8년 분할 또는 10년 분할) 구조입니다(2026 공고 기준 상환 방식: 매월 원금균등분할).</p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="simNewRate">전환 금리(연 %)</label>
+        <div class="input-unit"><input class="input" id="simNewRate" type="number" inputmode="decimal" step="0.1" min="0.1" max="20" value="4.5"><span>%</span></div>
+        <span class="hint">2027 대환대출 고정금리 4.5%</span>
+      </div>
+      <div class="field">
+        <label for="simCap">전환 한도(총액)</label>
+        <div class="input-unit"><input class="input" id="simCap" type="number" inputmode="numeric" step="100" min="0" value="5000"><span>만원</span></div>
+        <span class="hint">2026 공고 기준 최대 5,000만원 · 초과분은 기존 유지</span>
+      </div>
+      <div class="field">
+        <label for="simExtra">기타 전환비용</label>
+        <div class="input-unit"><input class="input" id="simExtra" type="number" inputmode="numeric" step="1" min="0" value="0"><span>만원</span></div>
+        <span class="hint">인지세·기타 비용(없으면 0)</span>
+      </div>
+      <div class="field">
+        <label>전환 기간 · 방식</label>
+        <div class="seg" id="simTermSeg" role="group" aria-label="전환 기간">
+          <button class="seg-btn active" type="button" data-term="120g">10년 · 2년 거치</button>
+          <button class="seg-btn" type="button" data-term="120">10년 · 비거치</button>
+          <button class="seg-btn" type="button" data-term="same">잔여기간 유지</button>
+        </div>
+        <span class="hint">전환 후 상환 방식은 매월 원금균등분할</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <h3><svg class="ico" aria-hidden="true"><use href="#ic-list"></use></svg>보유 대출 내역 <span class="badge teal" id="loanCountBadge">2 / 5건</span></h3>
+    <p class="card-sub">대출명·잔액·현재 금리·잔여 기간·상환 방식·중도상환수수료율(잔액 기준)을 입력하세요. 자금 유형을 고르면 신용취약자금·긴급경영안정자금 가산금리 인하 효과를 따로 보여줍니다.</p>
+    <div class="loan-list" id="loanList"></div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn btn-soft btn-sm" id="btnAddLoan" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-plus"></use></svg>대출 추가 (최대 5건)</button>
+      <button class="btn btn-danger-soft btn-sm" id="btnSimReset" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-reset"></use></svg>예시값으로 초기화</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="callout coral" id="simWarn" hidden></div>
+    <div class="result-grid" style="margin-top:12px;">
+      <div class="res-card hl">
+        <span class="res-label"><svg class="ico ico-sm" aria-hidden="true"><use href="#ic-wallet"></use></svg>월 상환액 절감 <small id="simMonthlyWhen">(거치 후)</small></span>
+        <span class="res-val" id="simMonthlySave">0원</span>
+        <span class="res-sub" id="simMonthlySub">기존 0원 → 전환 후 0원</span>
+      </div>
+      <div class="res-card hl">
+        <span class="res-label"><svg class="ico ico-sm" aria-hidden="true"><use href="#ic-coins"></use></svg>10년(120개월) 총 이자 절감</span>
+        <span class="res-val" id="simInterestSave">0원</span>
+        <span class="res-sub" id="simInterestSub">기존 0원 → 전환 후 0원</span>
+      </div>
+      <div class="res-card gold">
+        <span class="res-label"><svg class="ico ico-sm" aria-hidden="true"><use href="#ic-clock"></use></svg>손익분기 (수수료 회수)</span>
+        <span class="res-val" id="simPayback">0개월</span>
+        <span class="res-sub" id="simPaybackSub">중도상환수수료 0원</span>
+      </div>
+      <div class="res-card">
+        <span class="res-label"><svg class="ico ico-sm" aria-hidden="true"><use href="#ic-swap"></use></svg>전환 대상 금액</span>
+        <span class="res-val" id="simConverted">0원</span>
+        <span class="res-sub" id="simConvertedSub">총 잔액 0원</span>
+      </div>
+      <div class="res-card">
+        <span class="res-label"><svg class="ico ico-sm" aria-hidden="true"><use href="#ic-percent"></use></svg>중도상환수수료 · 기타비용</span>
+        <span class="res-val" id="simFee">0원</span>
+        <span class="res-sub" id="simFeeSub">기존 대출 수수료는 본인 부담(2026 공고)</span>
+      </div>
+      <div class="res-card">
+        <span class="res-label"><svg class="ico ico-sm" aria-hidden="true"><use href="#ic-check"></use></svg>비용 차감 후 순절감액</span>
+        <span class="res-val" id="simNetSave">0원</span>
+        <span class="res-sub" id="simNetSub">10년 이자 절감 − 전환비용</span>
+      </div>
+    </div>
+    <div class="callout" id="simGraceInfo" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg>월 상환액 · 10년 총 이자 비교</h3>
+      <div class="chart-box" id="chartBar"></div>
+      <div class="chart-legend"><span><i style="background:linear-gradient(135deg,#fda4af,#e11d48)"></i>기존 유지</span><span><i style="background:linear-gradient(135deg,#6ee7b7,#047857)"></i>4.5% 전환 후</span></div>
+    </div>
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg>누적 순이자 절감 (수수료 차감)</h3>
+      <div class="chart-box" id="chartLine"></div>
+      <div class="chart-legend"><span><i style="background:linear-gradient(135deg,#93c5fd,#1d4ed8)"></i>누적 이자 절감 − 전환비용</span><span><i style="background:#f59e0b"></i>손익분기점</span></div>
+      <p class="card-sub" style="margin:8px 0 0;">기존 대출 만기가 지나면 새 대출 이자만 계속되어 곡선이 내려갈 수 있습니다. 곡선이 0선 위에 있는 구간이 실제 이득 구간입니다.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <h3><svg class="ico" aria-hidden="true"><use href="#ic-list"></use></svg>대출별 상세 비교</h3>
+    <div class="table-wrap">
+      <table class="tbl" id="simLoanTable">
+        <thead><tr><th>대출</th><th>잔액</th><th>전환금액</th><th>현재 금리</th><th>전환 후 월상환</th><th>월 절감</th><th>120개월 이자 절감</th><th>중도상환수수료</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="card-sub" style="margin-top:8px;">전환 후 월상환은 거치기간이 있으면 거치 종료 후 첫 달(25개월 차) 기준, 없으면 첫 달 기준입니다. 120개월 이자 절감은 향후 120개월 동안 두 방식이 발생시키는 이자 합계의 차이입니다.</p>
+  </div>
+
+  <div class="twocol" style="margin-top:14px;">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-percent"></use></svg>가산금리 인하 효과 (별도)</h3>
+      <div id="simRateCut" class="res-sub"></div>
+    </div>
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-coins"></use></svg>2027 신설 이차보전 참고</h3>
+      <div id="simSubsidy" class="res-sub"></div>
+    </div>
+  </div>
+
+  <div class="card flat" style="margin-top:14px;">
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnSimCopy" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>요약 복사</button>
+      <button class="btn btn-ghost" id="btnSimPrint" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-print"></use></svg>요약 인쇄</button>
+      <button class="btn btn-ghost" type="button" data-go="report"><svg class="ico" aria-hidden="true"><use href="#ic-report"></use></svg>A4 진단서로 만들기</button>
+    </div>
+    <p class="card-sub" style="margin-top:10px;">계산 결과는 입력한 가정에 따른 참고 수치입니다. 실제 금리·한도·수수료·승인 여부는 소진공·보증기관·취급은행의 공식 공고와 심사로 정해집니다. 이 앱은 대출을 알선·중개하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     자격·유형 자동 매칭 진단기
+     ============================================================ -->
+<section class="panel" id="panel-diag" role="tabpanel">
+  <div class="section-head" style="margin-top:16px;">
+    <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-diag"></use></svg>자격·유형 자동 매칭 진단기</h2>
+    <p>내 조건을 고르면 2027 정책자금·전환 후보 8개를 점수순으로 보여주고, 적합 사유와 주의·탈락 사유, 준비 서류를 연결합니다. 진단은 참고용이며 실제 자격은 공식 심사로 정해집니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="form-grid three">
+      <div class="field">
+        <label for="dIndustry">업종</label>
+        <select class="input" id="dIndustry"></select>
+      </div>
+      <div class="field">
+        <label for="dEmployees">상시근로자 수</label>
+        <select class="input" id="dEmployees"></select>
+        <span class="hint">소상공인: 제조·건설·운수·광업 10명 미만, 그 밖 5명 미만</span>
+      </div>
+      <div class="field">
+        <label for="dRevenue">연매출</label>
+        <select class="input" id="dRevenue"></select>
+      </div>
+      <div class="field">
+        <label for="dBizYears">업력</label>
+        <select class="input" id="dBizYears"></select>
+      </div>
+      <div class="field">
+        <label for="dCredit">개인신용평점 구간</label>
+        <select class="input" id="dCredit"></select>
+        <span class="hint">2026 공고 기준: 대환대출 919점 이하, 신용취약자금 839점 이하</span>
+      </div>
+      <div class="field">
+        <label for="dOverdue">연체·체납</label>
+        <select class="input" id="dOverdue"></select>
+      </div>
+      <div class="field">
+        <label for="dLoanRate">보유 대출 최고 금리</label>
+        <select class="input" id="dLoanRate"></select>
+      </div>
+      <div class="field">
+        <label for="dLoanAge">대출 승인(취급) 시점</label>
+        <select class="input" id="dLoanAge"></select>
+        <span class="hint">2027년 대환대출 대상: 2025년 말 이전 승인으로 확대</span>
+      </div>
+      <div class="field">
+        <label for="dLoanType">주요 대출 유형</label>
+        <select class="input" id="dLoanType"></select>
+      </div>
+      <div class="field">
+        <label for="dCrisis">매출 감소·재해 사유</label>
+        <select class="input" id="dCrisis"></select>
+      </div>
+      <div class="field">
+        <label for="dPolicy">정책자금 보유</label>
+        <select class="input" id="dPolicy"></select>
+      </div>
+      <div class="field">
+        <label for="dNeed">자금 목적</label>
+        <select class="input" id="dNeed"></select>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:14px;">
+      <button class="btn btn-primary" id="btnDiagRun" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-search"></use></svg>자격 진단하기</button>
+      <button class="btn btn-ghost" id="btnDiagReset" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-reset"></use></svg>초기화</button>
+      <span class="badge gray">입력값은 이 브라우저에만 저장 · 전송 없음</span>
+    </div>
+  </div>
+
+  <div class="callout warn" id="diagWarn" style="margin-top:12px;" hidden></div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-list"></use></svg>진단 결과 <span class="badge teal" id="diagCount"></span></h2>
+      <p id="diagSummary">아래 「자격 진단하기」를 누르면 후보 자금 랭킹이 나옵니다.</p>
+    </div>
+    <div class="diag-result" id="diagResult"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     서류 & 일정 체크리스트
+     ============================================================ -->
+<section class="panel" id="panel-docs" role="tabpanel">
+  <div class="section-head" style="margin-top:16px;">
+    <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-docs"></use></svg>대환·정책자금 신청 서류 &amp; 일정 체크리스트</h2>
+    <p>필수·선택 서류 23종과 D-14~D+14 접수 타임라인입니다. 체크 상태는 이 기기에 자동 저장됩니다. 서류는 정부24·홈택스·거래 은행 등 공식 창구에서 무료로 발급받으세요.</p>
+  </div>
+
+  <div class="card">
+    <div class="prog-head">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 96 96" aria-hidden="true">
+          <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset=".55" stop-color="#0d9488"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+          <circle class="ring-bg" cx="48" cy="48" r="40"></circle>
+          <circle class="ring-fg" id="docRing" cx="48" cy="48" r="40" stroke-dasharray="251.33" stroke-dashoffset="251.33"></circle>
+        </svg>
+        <div class="ring-txt"><div><b id="docPct">0%</b><br><span id="docCount">0 / 23</span></div></div>
+      </div>
+      <div class="prog-meta">
+        <h3>서류 준비 진행률</h3>
+        <p id="docSummary">아직 체크한 서류가 없습니다. 준비한 서류부터 하나씩 체크해 보세요.</p>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-ghost btn-sm" id="btnDocCopy" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>체크리스트 복사</button>
+          <button class="btn btn-ghost btn-sm" id="btnDocPrint" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-print"></use></svg>인쇄</button>
+          <button class="btn btn-danger-soft btn-sm" id="btnDocReset" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-reset"></use></svg>체크 초기화</button>
+        </div>
+      </div>
+    </div>
+    <div class="filter-chips" id="docFilters" role="group" aria-label="서류 분류">
+      <button class="chip active" type="button" data-group="all">전체</button>
+      <button class="chip" type="button" data-group="common">공통 필수</button>
+      <button class="chip" type="button" data-group="switch">대환·전환</button>
+      <button class="chip" type="button" data-group="new">신규 자금</button>
+      <button class="chip" type="button" data-group="crisis">위기·재해</button>
+    </div>
+    <div id="docList"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <h3><svg class="ico" aria-hidden="true"><use href="#ic-clock"></use></svg>접수 타임라인 (D-14 ~ D+14)</h3>
+    <p class="card-sub">2026년 실제 일정은 12월 29일 공고 → 대리대출 1월 5일 · 직접대출 1월 12일 접수였습니다. 2027년 날짜는 공고문에서 확인하세요. 접수 후 24시간 안에 신청서를 제출해야 합니다(2026 안내 기준).</p>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     대환 진단서 · 고객 브리프
+     ============================================================ -->
+<section class="panel" id="panel-report" role="tabpanel">
+  <div class="section-head" style="margin-top:16px;">
+    <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-report"></use></svg>대환 컨설팅 진단서 · 고객 브리프 생성기</h2>
+    <p>시뮬레이터의 대출 내역·절감액과 자격 진단의 추천 자금을 묶어 A4 한 장 진단 리포트로 만듭니다. 인쇄하거나 복사해 상담·검토용으로 쓰세요.</p>
+  </div>
+
+  <div class="card">
+    <div class="form-grid">
+      <div class="field">
+        <label for="rpName">상호 · 이름 (선택)</label>
+        <input class="input" id="rpName" type="text" maxlength="40" placeholder="예) 행복식당" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="rpIndustry">업종 (선택)</label>
+        <input class="input" id="rpIndustry" type="text" maxlength="40" placeholder="예) 음식점업" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="rpDate">작성일</label>
+        <input class="input" id="rpDate" type="date">
+      </div>
+      <div class="field">
+        <label for="rpMemo">상담 메모 (선택)</label>
+        <input class="input" id="rpMemo" type="text" maxlength="120" placeholder="예) 3월 접수 목표" autocomplete="off">
+      </div>
+    </div>
+    <div class="callout" style="margin-top:12px;">
+      <svg class="ico" aria-hidden="true"><use href="#ic-shield"></use></svg>
+      <div><b>개인정보 보호 안내 —</b> 주민등록번호·전화번호·계좌번호·상세 주소는 입력하지 마세요. 실수로 입력해도 진단서에는 자동으로 마스킹되어 표시되며, 입력값은 화면 밖으로 전송되지 않습니다.</div>
+    </div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn btn-primary" id="btnRpRefresh" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-reset"></use></svg>최신 계산으로 새로고침</button>
+      <button class="btn btn-blue" id="btnRpCopy" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>진단서 복사</button>
+      <button class="btn btn-gold" id="btnRpPrint" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-print"></use></svg>A4 인쇄</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="report-paper" id="reportPreview">
+      <p style="color:var(--muted);">진단서를 만드는 중입니다…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     불법 브로커 · 과다 수수료 주의 점검
+     ============================================================ -->
+<section class="panel" id="panel-guard" role="tabpanel">
+  <div class="section-head" style="margin-top:16px;">
+    <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-guard"></use></svg>불법 브로커 · 과다 수수료 주의 점검</h2>
+    <p>정책자금 신청·상담은 무료이고 신청은 대표자 본인만 할 수 있습니다. 아래 10개 문장 중 경험한 것이 있다면 체크하세요. 체크한 항목 수로 위험도를 보여줍니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="guard-head">
+      <div class="guard-gauge level-ok" id="guardGauge">
+        <b id="guardCount">0건</b>
+        <span id="guardLevel">안전 신호</span>
+      </div>
+      <div style="flex:1 1 240px;min-width:0;">
+        <h3 style="margin-bottom:4px;"><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg>위험 신호 체크리스트 10항목</h3>
+        <p class="card-sub" style="margin-bottom:0;">하나라도 해당되면 돈을 보내기 전에 공식 창구(소진공 1533-0100, 중기부 1357)에 먼저 확인하세요.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btnGuardReset" type="button"><svg class="ico" aria-hidden="true"><use href="#ic-reset"></use></svg>초기화</button>
+    </div>
+    <div class="guard-list" id="guardList"></div>
+    <div class="callout coral" id="guardAdvice" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-shield"></use></svg>무료 정책자금 상담에서 알아둘 4가지</h2>
+    </div>
+    <div class="fact-grid" id="guardFacts"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-check"></use></svg>합법적 무료 상담 vs 피해야 할 유도</h2>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h4><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg>이런 쪽이 안전합니다</h4>
+        <ul class="dolist yes" id="guardCompareOk"></ul>
+      </div>
+      <div class="compare-card bad">
+        <h4><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg>이런 유도는 끊으세요</h4>
+        <ul class="dolist no" id="guardCompareBad"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg>
+    <div><b>신청은 공식 창구에서 직접 하세요.</b> 소상공인정책자금 누리집 <b>ols.semas.or.kr</b>, 전국 소진공 지역센터, 취급은행 영업점. 정책자금 신청·상담은 무료이며, 이 앱은 어떤 업체도 소개하거나 알선하지 않습니다.</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     벤치마크 · 이 플랫폼은?
+     ============================================================ -->
+<section class="panel" id="panel-info" role="tabpanel">
+  <div class="section-head" style="margin-top:16px;">
+    <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-bench"></use></svg>이 플랫폼은? · 사용 방법 · 추천 대상</h2>
+  </div>
+
+  <div class="twocol">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg>이 플랫폼은?</h3>
+      <p style="font-size:14px;color:var(--ink-2);line-height:1.7;"><b>대환설계 1번지</b>는 2027년 정부의 소상공인 금융 지원(고금리 대출 4.5% 전환·정책자금 1조원·가산금리 인하·이차보전 신설)을 기준으로, 내 대출의 절감 효과를 계산하고 자격·서류·일정까지 준비하도록 돕는 <b>100% 무료 독립 웹앱(PWA)</b>입니다. 대출 상품을 팔거나 알선하지 않으며, 공개된 공공 자료만 정리합니다. 모든 계산과 저장은 내 기기 브라우저 안에서만 이루어집니다.</p>
+    </div>
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-user"></use></svg>추천 대상</h3>
+      <ul class="dolist yes">
+        <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span>연 7% 이상 고금리 사업자대출·카드론을 쓰는 소상공인</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span>2027년 정책자금·대환대출 신청을 준비하는 개인사업자·소기업 대표</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span>고객의 대환 절감액과 준비 서류를 정리해 주고 싶은 공인중개사·세무·컨설팅 실무자</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg><span>정책자금 상담을 받기 전에 수수료·브로커 위험을 먼저 점검하려는 분</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-list"></use></svg>사용 방법 4단계</h2>
+    </div>
+    <div class="info-steps">
+      <div class="info-step"><i>1</i><b>대출 내역 입력</b><p>대환 시뮬 탭에서 잔액·금리·잔여기간·상환방식·중도상환수수료율을 넣고 월 절감·손익분기를 확인합니다.</p></div>
+      <div class="info-step"><i>2</i><b>자격 진단</b><p>업력·매출·신용평점 구간·연체·대출 금리·업종을 넣어 후보 자금 랭킹과 주의 사유를 봅니다.</p></div>
+      <div class="info-step"><i>3</i><b>서류·일정 준비</b><p>체크리스트 23종을 체크하고 D-14~D+14 타임라인대로 서류·계정을 준비합니다.</p></div>
+      <div class="info-step"><i>4</i><b>진단서·공식 신청</b><p>A4 진단서를 인쇄·복사해 상담에 쓰고, 실제 신청은 ols.semas.or.kr·지역센터·취급은행에서 직접 합니다.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-bench"></use></svg>국내외 기존 플랫폼 벤치마크 비교 (12유형)</h2>
+      <p>국내외 기존 서비스 유형을 조사해 <b>일반 유형명</b>으로만 정리했습니다(민간 브랜드 실명 미노출). 공공·정부·제도 명칭만 사용합니다.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl bench" id="benchTable">
+        <thead><tr><th>#</th><th>지역</th><th>유형</th><th>대표 예시(유형·기관)</th><th>핵심 기능</th><th>강점</th><th>한계</th><th>이 앱과의 차이</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="callout blue" style="margin-top:12px;">
+      <svg class="ico" aria-hidden="true"><use href="#ic-sparkle"></use></svg>
+      <div><b>벤치마크에서 가져온 것 —</b> ① 해외 정책금융의 <b>고정금리·장기분할</b> 구조, ② 대출 매칭 마켓의 <b>"신용점수 확인 → 자격 점검 → 신청"</b> 순서, ③ 창업대출의 <b>단계별 동반 안내</b>, ④ 국내 공공 포털의 <b>공신력 있는 공고 연결</b>. 여기에 <b>여러 건 대출 손익분기·가산금리 인하·서류·브로커 점검</b>을 한 화면에 합쳤습니다.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2><svg class="ico ico-lg" aria-hidden="true"><use href="#ic-info"></use></svg>자주 묻는 질문 (FAQ)</h2>
+    </div>
+    <div id="faqList"></div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-warn"></use></svg>법적·사실 고지</h3>
+      <ul class="legal-list" id="legalList"></ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-file"></use></svg>공개 자료 출처</h3>
+      <ul class="src-list" id="sourceList"></ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card flat">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-sparkle"></use></svg>이 플랫폼은?</h3>
+      <p style="font-size:13.4px;color:var(--muted);line-height:1.7;">대환설계 1번지 (LoanSwitch Lab 1st) v1.0 · 2026-12-25 기준 자료 · 자체 제작 3D SVG 아이콘 30종 · 외부 이미지·CDN·폰트 0건 · 오프라인 PWA · 캐시 <code>loan-switch-1st-v1</code> · 입력 데이터는 localStorage에만 저장 · 누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="app-foot">
+  대환설계 1번지 (LoanSwitch Lab 1st) v1.0 · 2026-12-25 기준 공개 자료 · 무료 시뮬레이션·자격 점검·서류 준비 도구 · <b>대출 알선·중개·승인 보장 아님</b><br>
+  실제 신청은 소상공인정책자금 누리집(ols.semas.or.kr)·소진공 지역센터·취급은행에서 직접 · 자체 제작 3D SVG 아이콘 · 외부 자산 0건
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printSheet"></div>
+
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
+</body>
+</html>
