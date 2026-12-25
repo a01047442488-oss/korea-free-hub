@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>농수산무역 설계 1번지 (AgriTrade Lab 1st) — 농수산물 B2B 무역 데이터·수수료형 설계 도구</title>
+<meta name="description" content="농수산무역 설계 1번지 (AgriTrade Lab 1st) v1.0 — 수수료·데이터형 vs 직접 매입형 손익 시뮬레이터(원가율 90% 함정 경고), FOB·CIF·DDP 착지 원가·FTA 관세·환율 민감도 계산기, 품목·시즌·검역 체크리스트와 무역 서류 브리프 생성기, 글로벌 벤치마크 비교, 가상 매칭 예시 보드를 담은 100% 무료 오프라인 PWA.">
+<meta name="theme-color" content="#059669">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="농수산무역 설계 1번지">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="농수산무역 설계 1번지 (AgriTrade Lab 1st) — 농수산물 B2B 무역 설계 도구">
+<meta property="og:description" content="직접 사면 남는 게 없다 — 수수료·데이터형 손익 시뮬, 착지 원가(Landed Cost) 계산, 검역 체크리스트·무역 서류 브리프를 한 곳에서. 100% 무료 PWA.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script src="../shared/pwa-install.js" defer data-app="농수산무역 설계 1번지" data-sw="sw.js" data-adopt="1" data-keep-fab="1"></script>
+<script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-agri-trade-1st"></script>
+</head>
+<body>
+<div class="bg-blob-3" aria-hidden="true"></div>
+
+<!-- ============================================================
+     자체 제작 3D 글로시 SVG 아이콘 (외부 자산·저작권 0건)
+     ============================================================ -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="ag-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset=".5" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+    <linearGradient id="ag-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="ag-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+    <linearGradient id="ag-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="ag-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="ag-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#f43f5e"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <linearGradient id="ag-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="ag-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>
+    <linearGradient id="ag-white" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="ag-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset=".45" stop-color="#22c55e"/><stop offset=".8" stop-color="#0ea5e9"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <radialGradient id="ag-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+
+    <!-- 1 홈 -->
+    <symbol id="ic-home" viewBox="0 0 48 48">
+      <path d="M24 4 46 22l-4.5 4.5L24 12.6 6.5 26.5 2 22z" fill="url(#ag-green)"/>
+      <path d="M9 22v19a2 2 0 0 0 2 2h26a2 2 0 0 0 2-2V22L24 10.5z" fill="url(#ag-white)"/>
+      <rect x="19.5" y="28" width="9" height="15" rx="2.5" fill="url(#ag-blue)"/>
+      <rect x="12" y="24" width="6" height="6" rx="1.8" fill="url(#ag-sky)"/><rect x="30" y="24" width="6" height="6" rx="1.8" fill="url(#ag-sky)"/>
+    </symbol>
+    <!-- 2 계산기 -->
+    <symbol id="ic-calc" viewBox="0 0 48 48">
+      <rect x="9" y="4" width="30" height="40" rx="7" fill="url(#ag-blue)"/>
+      <rect x="13" y="8" width="22" height="11" rx="3" fill="#fff"/>
+      <rect x="15" y="23" width="6" height="5" rx="1.8" fill="#fde68a"/><rect x="23" y="23" width="6" height="5" rx="1.8" fill="#a7f3d0"/><rect x="31" y="23" width="4" height="5" rx="1.8" fill="#fff" opacity=".85"/>
+      <rect x="15" y="31" width="6" height="5" rx="1.8" fill="#fde68a"/><rect x="23" y="31" width="6" height="5" rx="1.8" fill="#a7f3d0"/><rect x="31" y="31" width="4" height="9" rx="1.8" fill="#fb7185"/>
+    </symbol>
+    <!-- 3 차트 -->
+    <symbol id="ic-chart" viewBox="0 0 48 48">
+      <rect x="6" y="6" width="36" height="36" rx="9" fill="url(#ag-white)"/>
+      <rect x="11" y="25" width="6" height="12" rx="2" fill="url(#ag-sky)"/>
+      <rect x="20" y="19" width="6" height="18" rx="2" fill="url(#ag-teal)"/>
+      <rect x="29" y="12" width="6" height="25" rx="2" fill="url(#ag-green)"/>
+      <path d="M11 18 20 13l8 3 8-7" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="36" cy="9" r="4" fill="url(#ag-amber)"/>
+    </symbol>
+    <!-- 4 배(컨테이너선) -->
+    <symbol id="ic-ship" viewBox="0 0 48 48">
+      <path d="M4 30h40l-6 11a4 4 0 0 1-3.5 2H13.5A4 4 0 0 1 10 41z" fill="url(#ag-blue)"/>
+      <rect x="9" y="20" width="9" height="9" rx="1.5" fill="url(#ag-amber)"/>
+      <rect x="19" y="20" width="9" height="9" rx="1.5" fill="url(#ag-green)"/>
+      <rect x="29" y="20" width="9" height="9" rx="1.5" fill="url(#ag-coral)"/>
+      <rect x="24" y="12" width="7" height="7" rx="1.5" fill="url(#ag-teal)"/>
+      <rect x="35" y="12" width="7" height="17" rx="2" fill="url(#ag-white)"/>
+      <rect x="37" y="15" width="3" height="3" rx="1" fill="#0ea5e9"/>
+      <path d="M2 44c4 2 7 2 11 0s7-2 11 0 7 2 11 0 7-2 11 0" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- 5 물고기 -->
+    <symbol id="ic-fish" viewBox="0 0 48 48">
+      <path d="M4 24c7-10 18-14 28-13 5 .5 9 2.5 12 5-3 2.5-7 4.5-12 5-10 1-21-3-28 3z" fill="url(#ag-sky)"/>
+      <path d="M32 24c4 1 8 4 12 9-5-1-9-3-12-9z" fill="url(#ag-teal)"/>
+      <path d="M18 18c2-5 6-8 10-9-2 4-3 7-3 9z" fill="url(#ag-teal)"/>
+      <circle cx="37" cy="21.5" r="2.2" fill="#fff"/><circle cx="37" cy="21.5" r="1.1" fill="#0f172a"/>
+      <path d="M12 24c4 0 7 1 10 3" fill="none" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>
+    </symbol>
+    <!-- 6 잎 -->
+    <symbol id="ic-leaf" viewBox="0 0 48 48">
+      <path d="M40 5C20 6 7 15 7 29c0 4 1 8 4 11 12-1 29-9 29-35z" fill="url(#ag-green)"/>
+      <path d="M11 44C18 30 28 20 38 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      <path d="M21 30c-1-5 0-9 2-13M28 24c4-1 7-1 10-2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <ellipse cx="15" cy="15" rx="4" ry="2.4" fill="#fff" opacity=".4" transform="rotate(-40 15 15)"/>
+    </symbol>
+    <!-- 7 문서 -->
+    <symbol id="ic-doc" viewBox="0 0 48 48">
+      <path d="M11 4h18l9 9v29a2.5 2.5 0 0 1-2.5 2.5h-24A2.5 2.5 0 0 1 9 42V6.5A2.5 2.5 0 0 1 11.5 4z" fill="url(#ag-white)"/>
+      <path d="M29 4v7a2 2 0 0 0 2 2h7z" fill="#93c5fd"/>
+      <rect x="15" y="18" width="18" height="3.4" rx="1.7" fill="#0284c7"/>
+      <rect x="15" y="25" width="18" height="3" rx="1.5" fill="#a7f3d0"/>
+      <rect x="15" y="31" width="12" height="3" rx="1.5" fill="#a7f3d0"/>
+      <circle cx="34" cy="36" r="6" fill="url(#ag-green)"/><path d="m31.4 36 1.9 1.9 3.3-3.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 8 클립보드 체크 -->
+    <symbol id="ic-clipboard" viewBox="0 0 48 48">
+      <rect x="8" y="8" width="32" height="37" rx="6" fill="url(#ag-white)"/>
+      <rect x="16" y="3" width="16" height="10" rx="4" fill="url(#ag-teal)"/>
+      <rect x="15" y="20" width="5" height="5" rx="1.5" fill="#22c55e"/><path d="m16 22.6 1.4 1.4 2.4-2.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="23" y="21" width="12" height="2.8" rx="1.4" fill="#86efac"/>
+      <rect x="15" y="29" width="5" height="5" rx="1.5" fill="#22c55e"/><path d="m16 31.6 1.4 1.4 2.4-2.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="23" y="30" width="12" height="2.8" rx="1.4" fill="#86efac"/>
+      <rect x="15" y="38" width="5" height="5" rx="1.5" fill="#cbd5e1"/><rect x="23" y="39" width="9" height="2.8" rx="1.4" fill="#e2e8f0"/>
+    </symbol>
+    <!-- 9 지구본 -->
+    <symbol id="ic-globe" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ag-sky)"/>
+      <path d="M20 5c-6 5-9 11-9 19s3 14 9 19c-2-6-3-12-3-19s1-13 3-19zM28 5c6 5 9 11 9 19s-3 14-9 19c2-6 3-12 3-19s-1-13-3-19z" fill="#fff" opacity=".55"/>
+      <path d="M6 18h36M6 30h36" fill="none" stroke="#fff" stroke-width="2" opacity=".65"/>
+      <ellipse cx="17" cy="13" rx="5" ry="2.6" fill="#fff" opacity=".45" transform="rotate(-30 17 13)"/>
+    </symbol>
+    <!-- 10 악수(연결) -->
+    <symbol id="ic-handshake" viewBox="0 0 48 48">
+      <circle cx="15" cy="20" r="11" fill="url(#ag-teal)" opacity=".95"/>
+      <circle cx="33" cy="20" r="11" fill="url(#ag-green)" opacity=".95"/>
+      <path d="M14 30c5 5 10 7 14 7 4 0 8-2 11-5" fill="none" stroke="url(#ag-amber)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M20 36h12" stroke="url(#ag-amber)" stroke-width="4" stroke-linecap="round"/>
+      <rect x="18" y="11" width="12" height="6" rx="3" fill="#fff" opacity=".85"/>
+    </symbol>
+    <!-- 11 저울 -->
+    <symbol id="ic-scale" viewBox="0 0 48 48">
+      <rect x="21.5" y="8" width="5" height="32" rx="2.5" fill="url(#ag-blue)"/>
+      <rect x="12" y="39" width="24" height="5" rx="2.5" fill="url(#ag-blue)"/>
+      <rect x="7" y="9" width="34" height="4.5" rx="2.2" fill="url(#ag-teal)"/>
+      <path d="M11 13 5.5 24h11L11 13z" fill="url(#ag-green)"/><path d="M5.5 24a5.5 5.5 0 0 0 11 0z" fill="url(#ag-green)"/>
+      <path d="M37 13l-5.5 11h11L37 13z" fill="url(#ag-amber)"/><path d="M31.5 24a5.5 5.5 0 0 0 11 0z" fill="url(#ag-amber)"/>
+    </symbol>
+    <!-- 12 경고 -->
+    <symbol id="ic-warning" viewBox="0 0 48 48">
+      <path d="M24 4 46 42a2.5 2.5 0 0 1-2.2 3.7H4.2A2.5 2.5 0 0 1 2 42z" fill="url(#ag-amber)"/>
+      <path d="M24 9 41.5 41h-35z" fill="#fff" opacity=".18"/>
+      <rect x="21" y="16" width="6" height="15" rx="3" fill="#fff"/><circle cx="24" cy="37" r="3.4" fill="#fff"/>
+    </symbol>
+    <!-- 13 반짝임 -->
+    <symbol id="ic-sparkle" viewBox="0 0 48 48">
+      <path d="M24 3c1.8 10.5 6.5 15.2 17 17-10.5 1.8-15.2 6.5-17 17-1.8-10.5-6.5-15.2-17-17 10.5-1.8 15.2-6.5 17-17z" fill="url(#ag-green)"/>
+      <path d="M39 30c.8 4.2 2.6 6 6.8 6.8-4.2.8-6 2.6-6.8 6.8-.8-4.2-2.6-6-6.8-6.8 4.2-.8 6-2.6 6.8-6.8z" fill="url(#ag-amber)"/>
+    </symbol>
+    <!-- 14 다운로드 -->
+    <symbol id="ic-download" viewBox="0 0 48 48">
+      <path d="M24 4a4 4 0 0 1 4 4v16l6-6 4.5 4.5L24 36 9.5 22.5 14 18l6 6V8a4 4 0 0 1 4-4z" fill="url(#ag-sky)"/>
+      <path d="M6 34h10a2 2 0 0 0 0-4H8a2 2 0 0 0-2 2zm36 0v-2a2 2 0 0 0-2-2H32a2 2 0 0 0 0 4z" fill="url(#ag-blue)"/>
+      <rect x="6" y="37" width="36" height="7" rx="3.5" fill="url(#ag-teal)"/>
+    </symbol>
+    <!-- 15 정보 -->
+    <symbol id="ic-info" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ag-green)"/>
+      <circle cx="24" cy="24" r="20" fill="url(#ag-glow)" opacity=".5"/>
+      <rect x="21.3" y="20" width="5.4" height="17" rx="2.7" fill="#fff"/><circle cx="24" cy="13.6" r="3.2" fill="#fff"/>
+    </symbol>
+    <!-- 16 목록 -->
+    <symbol id="ic-list" viewBox="0 0 48 48">
+      <rect x="6" y="7" width="36" height="34" rx="9" fill="url(#ag-white)"/>
+      <circle cx="14" cy="16" r="3" fill="url(#ag-green)"/><rect x="20" y="13.6" width="17" height="4.8" rx="2.4" fill="#86efac"/>
+      <circle cx="14" cy="24" r="3" fill="url(#ag-sky)"/><rect x="20" y="21.6" width="17" height="4.8" rx="2.4" fill="#bae6fd"/>
+      <circle cx="14" cy="32" r="3" fill="url(#ag-amber)"/><rect x="20" y="29.6" width="12" height="4.8" rx="2.4" fill="#fde68a"/>
+    </symbol>
+    <!-- 17 복사 -->
+    <symbol id="ic-copy" viewBox="0 0 48 48">
+      <rect x="15" y="15" width="27" height="29" rx="5" fill="url(#ag-teal)"/>
+      <rect x="6" y="6" width="27" height="33" rx="5" fill="url(#ag-white)" stroke="#0ea5e9" stroke-width="2"/>
+      <rect x="11" y="13" width="17" height="3.4" rx="1.7" fill="#7dd3fc"/><rect x="11" y="20" width="17" height="3.4" rx="1.7" fill="#bae6fd"/><rect x="11" y="27" width="11" height="3.4" rx="1.7" fill="#bae6fd"/>
+    </symbol>
+    <!-- 18 인쇄 -->
+    <symbol id="ic-print" viewBox="0 0 48 48">
+      <rect x="10" y="6" width="28" height="14" rx="3" fill="url(#ag-white)"/>
+      <rect x="5" y="18" width="38" height="18" rx="5" fill="url(#ag-blue)"/>
+      <rect x="12" y="30" width="24" height="14" rx="3" fill="url(#ag-white)"/>
+      <rect x="16" y="33" width="16" height="2.6" rx="1.3" fill="#86efac"/><rect x="16" y="38" width="11" height="2.6" rx="1.3" fill="#bae6fd"/>
+      <circle cx="37" cy="24" r="2" fill="#fde68a"/>
+    </symbol>
+    <!-- 19 쓰레기통 -->
+    <symbol id="ic-trash" viewBox="0 0 48 48">
+      <rect x="11" y="14" width="26" height="29" rx="5" fill="url(#ag-coral)"/>
+      <rect x="7" y="8" width="34" height="7" rx="3.5" fill="url(#ag-slate)"/>
+      <rect x="19" y="4" width="10" height="5" rx="2.5" fill="url(#ag-slate)"/>
+      <rect x="18" y="21" width="3.4" height="15" rx="1.7" fill="#fff" opacity=".75"/><rect x="26.6" y="21" width="3.4" height="15" rx="1.7" fill="#fff" opacity=".75"/>
+    </symbol>
+    <!-- 20 저장 -->
+    <symbol id="ic-save" viewBox="0 0 48 48">
+      <path d="M8 5h26l9 9v26a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="url(#ag-blue)"/>
+      <rect x="14" y="5" width="18" height="13" rx="2" fill="url(#ag-white)"/>
+      <rect x="31" y="8" width="4" height="7" rx="1.5" fill="#0ea5e9"/>
+      <rect x="12" y="24" width="24" height="14" rx="3" fill="url(#ag-white)"/>
+      <rect x="16" y="28" width="16" height="2.6" rx="1.3" fill="#86efac"/><rect x="16" y="33" width="10" height="2.6" rx="1.3" fill="#bae6fd"/>
+    </symbol>
+    <!-- 21 체크 -->
+    <symbol id="ic-check" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ag-green)"/>
+      <circle cx="24" cy="24" r="20" fill="url(#ag-glow)" opacity=".45"/>
+      <path d="m14 24.5 7 7 13-15" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 22 달력 -->
+    <symbol id="ic-calendar" viewBox="0 0 48 48">
+      <rect x="6" y="10" width="36" height="33" rx="7" fill="url(#ag-white)"/>
+      <rect x="6" y="10" width="36" height="12" rx="7" fill="url(#ag-coral)"/>
+      <rect x="6" y="17" width="36" height="5" fill="url(#ag-coral)"/>
+      <rect x="13" y="4" width="5" height="12" rx="2.5" fill="url(#ag-slate)"/><rect x="30" y="4" width="5" height="12" rx="2.5" fill="url(#ag-slate)"/>
+      <rect x="12" y="27" width="6" height="6" rx="2" fill="#fbbf24"/><rect x="21" y="27" width="6" height="6" rx="2" fill="#86efac"/><rect x="30" y="27" width="6" height="6" rx="2" fill="#7dd3fc"/>
+      <rect x="12" y="35" width="6" height="5" rx="2" fill="#e2e8f0"/><rect x="21" y="35" width="6" height="5" rx="2" fill="#e2e8f0"/>
+    </symbol>
+    <!-- 23 박스 -->
+    <symbol id="ic-box" viewBox="0 0 48 48">
+      <path d="M24 5 43 13v22L24 43 5 35V13z" fill="url(#ag-amber)"/>
+      <path d="M24 5 43 13 24 21 5 13z" fill="#fde68a"/>
+      <path d="M24 21v22l19-8V13z" fill="url(#ag-amber)" opacity=".85"/>
+      <path d="M24 5 43 13 24 21 5 13z" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/>
+      <rect x="29" y="16" width="9" height="4" rx="1" fill="#fff" opacity=".8" transform="rotate(22 29 16)"/>
+    </symbol>
+    <!-- 24 비행기 -->
+    <symbol id="ic-plane" viewBox="0 0 48 48">
+      <path d="M44 22c1.5 1.2 1.5 2.8 0 4l-9 3-8 13h-5l3-13-9 3-4 5H8l1.5-8L6 21h4l4 5 9 3-3-13h5l8 13z" fill="url(#ag-sky)"/>
+      <ellipse cx="30" cy="14" rx="3" ry="1.4" fill="#fff" opacity=".5" transform="rotate(-20 30 14)"/>
+    </symbol>
+    <!-- 25 동전(원) -->
+    <symbol id="ic-won" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ag-amber)"/>
+      <circle cx="24" cy="24" r="15" fill="#fff" opacity=".25"/>
+      <path d="M14 16l4 16 6-12 6 12 4-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 20h14M17 25h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+    </symbol>
+    <!-- 26 지갑 -->
+    <symbol id="ic-wallet" viewBox="0 0 48 48">
+      <rect x="5" y="11" width="38" height="30" rx="7" fill="url(#ag-green)"/>
+      <rect x="5" y="17" width="38" height="6" fill="#fff" opacity=".18"/>
+      <rect x="29" y="22" width="16" height="11" rx="5" fill="url(#ag-white)"/>
+      <circle cx="36" cy="27.5" r="2.6" fill="url(#ag-amber)"/>
+      <rect x="10" y="6" width="20" height="8" rx="4" fill="url(#ag-teal)"/>
+    </symbol>
+    <!-- 27 사람들 -->
+    <symbol id="ic-users" viewBox="0 0 48 48">
+      <circle cx="17" cy="16" r="7.5" fill="url(#ag-green)"/>
+      <path d="M2.5 41c0-8.5 6.5-14 14.5-14s14.5 5.5 14.5 14a2 2 0 0 1-2 2H4.5a2 2 0 0 1-2-2z" fill="url(#ag-green)"/>
+      <circle cx="33" cy="18" r="6" fill="url(#ag-sky)"/>
+      <path d="M31 27.5c7.5-.8 14.5 4 14.5 12.5a2 2 0 0 1-2 2H35c0-6-1.6-10.7-4-14.5z" fill="url(#ag-sky)"/>
+      <ellipse cx="14" cy="12.5" rx="2.6" ry="1.6" fill="#fff" opacity=".5" transform="rotate(-25 14 12.5)"/>
+    </symbol>
+    <!-- 28 로켓 -->
+    <symbol id="ic-rocket" viewBox="0 0 48 48">
+      <path d="M24 3c8 5 11 13 11 22l5 7-7-1c-2 4-5 8-9 11-4-3-7-7-9-11l-7 1 5-7c0-9 3-17 11-22z" fill="url(#ag-blue)"/>
+      <circle cx="24" cy="19" r="5" fill="url(#ag-white)"/><circle cx="24" cy="19" r="2.6" fill="#0ea5e9"/>
+      <path d="M19 38l-3 8 5-3 3 2 3-2 5 3-3-8z" fill="url(#ag-amber)"/>
+    </symbol>
+    <!-- 29 별 -->
+    <symbol id="ic-star" viewBox="0 0 48 48">
+      <path d="m24 4 6.2 12.7 14 2-10.1 9.9L36.5 43 24 36.4 11.5 43l2.4-14.4L3.8 18.7l14-2z" fill="url(#ag-amber)"/>
+      <path d="m24 9 4 8.2 9 1.3-6.5 6.3" fill="none" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+    </symbol>
+    <!-- 30 방패 -->
+    <symbol id="ic-shield" viewBox="0 0 48 48">
+      <path d="M24 4 42 10v12c0 10.5-7.2 18.4-18 22C13.2 40.4 6 32.5 6 22V10L24 4z" fill="url(#ag-teal)"/>
+      <path d="M24 8 38 12.6v9.2C38 30 32.6 36.2 24 39.4 15.4 36.2 10 30 10 21.8v-9.2L24 8z" fill="#fff" opacity=".18"/>
+      <path d="m16 24 5.6 5.6L32.6 18" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 31 인증서 -->
+    <symbol id="ic-cert" viewBox="0 0 48 48">
+      <rect x="6" y="6" width="36" height="27" rx="6" fill="url(#ag-white)"/>
+      <rect x="11" y="12" width="26" height="3.4" rx="1.7" fill="#86efac"/>
+      <rect x="11" y="18" width="18" height="3" rx="1.5" fill="#bae6fd"/>
+      <circle cx="34" cy="31" r="8" fill="url(#ag-amber)"/><circle cx="34" cy="31" r="4" fill="#fff" opacity=".6"/>
+      <path d="m30 37-2 8 6-3 6 3-2-8z" fill="url(#ag-coral)"/>
+    </symbol>
+    <!-- 32 시계 -->
+    <symbol id="ic-clock" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ag-sky)"/>
+      <circle cx="24" cy="24" r="14.5" fill="#fff"/>
+      <path d="M24 15v9.5l6.5 4" fill="none" stroke="#0369a1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 33 검색 -->
+    <symbol id="ic-search" viewBox="0 0 48 48">
+      <circle cx="20" cy="20" r="13" fill="url(#ag-white)" stroke="#10b981" stroke-width="4"/>
+      <circle cx="20" cy="20" r="8" fill="#d1fae5" opacity=".7"/>
+      <rect x="29" y="32" width="17" height="6.5" rx="3.2" fill="url(#ag-blue)" transform="rotate(45 29 32)"/>
+    </symbol>
+    <!-- 34 번개 -->
+    <symbol id="ic-bolt" viewBox="0 0 48 48">
+      <path d="M27 3 8 28h12l-3 17 19-26H24z" fill="url(#ag-amber)"/>
+      <path d="M26 6 12 26h8z" fill="#fff" opacity=".4"/>
+    </symbol>
+    <!-- 35 트로피 -->
+    <symbol id="ic-trophy" viewBox="0 0 48 48">
+      <path d="M12 6h24v10a12 12 0 0 1-24 0z" fill="url(#ag-amber)"/>
+      <path d="M12 9H6a2 2 0 0 0-2 2c0 5 3 8 8 9M36 9h6a2 2 0 0 1 2 2c0 5-3 8-8 9" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+      <rect x="21" y="28" width="6" height="8" rx="2" fill="url(#ag-amber)"/>
+      <rect x="13" y="36" width="22" height="7" rx="3.5" fill="url(#ag-blue)"/>
+      <path d="m24 11 2 4 4.4.6-3.2 3.1.8 4.4L24 21l-4 2.1.8-4.4-3.2-3.1L22 15z" fill="#fff" opacity=".85"/>
+    </symbol>
+    <!-- 36 닻 -->
+    <symbol id="ic-anchor" viewBox="0 0 48 48">
+      <circle cx="24" cy="9" r="5.5" fill="none" stroke="url(#ag-blue)" stroke-width="4"/>
+      <rect x="21.5" y="13" width="5" height="29" rx="2.5" fill="url(#ag-blue)"/>
+      <rect x="14" y="18" width="20" height="4.5" rx="2.2" fill="url(#ag-blue)"/>
+      <path d="M8 30c1 8 7.5 13 16 13s15-5 16-13" fill="none" stroke="url(#ag-teal)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M6 30h6M36 30h6" stroke="url(#ag-teal)" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <!-- 37 트럭 -->
+    <symbol id="ic-truck" viewBox="0 0 48 48">
+      <rect x="3" y="12" width="26" height="20" rx="4" fill="url(#ag-green)"/>
+      <path d="M29 18h8l7 7v7H29z" fill="url(#ag-white)"/>
+      <rect x="31" y="20" width="6" height="5" rx="1.5" fill="#7dd3fc"/>
+      <circle cx="12" cy="34" r="5" fill="url(#ag-slate)"/><circle cx="12" cy="34" r="2" fill="#fff"/>
+      <circle cx="36" cy="34" r="5" fill="url(#ag-slate)"/><circle cx="36" cy="34" r="2" fill="#fff"/>
+    </symbol>
+    <!-- 38 은행 -->
+    <symbol id="ic-bank" viewBox="0 0 48 48">
+      <path d="M24 4 46 18v5H2v-5z" fill="url(#ag-green)"/>
+      <rect x="6" y="24" width="6" height="16" rx="2" fill="url(#ag-teal)"/><rect x="15" y="24" width="6" height="16" rx="2" fill="url(#ag-teal)"/><rect x="27" y="24" width="6" height="16" rx="2" fill="url(#ag-teal)"/><rect x="36" y="24" width="6" height="16" rx="2" fill="url(#ag-teal)"/>
+      <rect x="3" y="40" width="42" height="5" rx="2.5" fill="url(#ag-green)"/>
+    </symbol>
+    <!-- 39 코드/규정 -->
+    <symbol id="ic-code" viewBox="0 0 48 48">
+      <rect x="4" y="6" width="40" height="36" rx="8" fill="url(#ag-slate)"/>
+      <rect x="8" y="10" width="32" height="28" rx="5" fill="#0f172a"/>
+      <path d="m18 18-6 6 6 6M30 18l6 6-6 6M26 15l-4 18" fill="none" stroke="#34d399" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 41 환율 -->
+    <symbol id="ic-fx" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="url(#ag-teal)"/>
+      <circle cx="24" cy="24" r="20" fill="url(#ag-glow)" opacity=".35"/>
+      <path d="M13 18h18l-4-4M35 30H17l4 4" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- 40 이력/흐름 -->
+    <symbol id="ic-flow" viewBox="0 0 48 48">
+      <rect x="4" y="8" width="13" height="13" rx="4" fill="url(#ag-green)"/>
+      <rect x="31" y="8" width="13" height="13" rx="4" fill="url(#ag-sky)"/>
+      <rect x="17.5" y="27" width="13" height="13" rx="4" fill="url(#ag-amber)"/>
+      <path d="M17 14.5h14M10.5 21v8a4 4 0 0 0 4 4.5h3M37.5 21v8a4 4 0 0 1-4 4.5h-3" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 상단 바 -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home" aria-label="농수산무역 설계 1번지 홈">
+      <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="bl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset=".5" stop-color="#22c55e"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+        </defs>
+        <rect x="1" y="1" width="46" height="46" rx="14" fill="url(#bl-g)"/>
+        <path d="M36 10C21 11 11 18 11 29c0 3 .7 5.5 2.6 7.6C22 36 34 30 36 10z" fill="#fff" opacity=".95"/>
+        <path d="M14 38C19 28 26 20 33 14" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="37" cy="35" r="7" fill="#fde68a"/><path d="M34 35h6M37 31.5v7" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name"><span>농수산무역 설계 1번지</span></span>
+        <span class="brand-sub">AgriTrade Lab 1st · B2B 무역 데이터·수수료형 설계 도구</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <button class="btn-install-top" id="btnInstall" type="button" data-install>
+        <svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg>앱 설치
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 탭 -->
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist" aria-label="주요 메뉴">
+    <button class="tab-btn active" type="button" role="tab" data-tab="home" aria-selected="true"><svg class="ico" aria-hidden="true"><use href="#ic-home"></use></svg>홈</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="model" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg>수익모델 시뮬</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="landed" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-calc"></use></svg>착지 원가 계산</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="docs" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-clipboard"></use></svg>검역·서류 브리프</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="bench" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-scale"></use></svg>벤치마크 비교</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="cards" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-globe"></use></svg>매칭 예시 보드</button>
+    <button class="tab-btn" type="button" role="tab" data-tab="info" aria-selected="false"><svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg>이 플랫폼은?</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============================================================
+     홈
+     ============================================================ -->
+<section class="panel active" id="panel-home" role="tabpanel">
+  <div class="hero">
+    <div>
+      <span class="hero-eyebrow"><svg class="ico" aria-hidden="true"><use href="#ic-sparkle"></use></svg>농수산물 B2B 무역 중개 — 데이터·수수료형 설계 도구</span>
+      <h1>직접 사지 말고,<br><em>수수료·데이터</em>로 잇고<br><em>착지원가</em>부터 계산하세요.</h1>
+      <p class="lead">한때 기업가치 3조 6,000억원까지 갔던 농식품 무역 플랫폼이 매출원가율 90%대 직접 트레이딩으로 자본잠식에 빠졌습니다. 재고·매입 없이 <b>수수료·데이터형 중개</b>만 남기고, FOB·CIF·DDP 착지 원가와 검역·서류까지 한 곳에서 설계하세요.</p>
+      <div class="hero-chips">
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg>수수료형 vs 직접매입형 손익</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-calc"></use></svg>FOB·CIF·DDP 착지 원가</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-clipboard"></use></svg>검역 체크리스트·서류 브리프</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-scale"></use></svg>글로벌 벤치마크 12종</span>
+        <span class="hero-chip"><svg class="ico" aria-hidden="true"><use href="#ic-globe"></use></svg>가상 매칭 예시 보드</span>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-white" type="button" data-go="model"><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg>수익모델 시뮬레이터</button>
+        <button class="btn btn-ghost-w" type="button" data-go="landed"><svg class="ico" aria-hidden="true"><use href="#ic-calc"></use></svg>착지 원가 계산</button>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 300 260" role="img">
+        <defs>
+          <linearGradient id="ha-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+          <linearGradient id="ha-globe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset=".5" stop-color="#22c55e"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="ha-box1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+          <linearGradient id="ha-box2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#f43f5e"/></linearGradient>
+          <linearGradient id="ha-box3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+        </defs>
+        <circle cx="150" cy="112" r="92" fill="url(#ha-globe)"/>
+        <ellipse cx="120" cy="72" rx="42" ry="24" fill="#fff" opacity=".22" transform="rotate(-28 120 72)"/>
+        <path d="M66 112c26-8 46-4 70 6s44 12 96 2M72 142c30 6 52 2 78-6s50-10 78-2M86 166c26 4 44 2 64-2s38-4 60 0" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+        <path d="M150 20c-26 30-38 62-38 92s12 62 38 92M150 20c26 30 38 62 38 92s-12 62-38 92M58 112h184" fill="none" stroke="#fff" stroke-width="3" opacity=".4"/>
+        <path d="M20 206c18-8 36-8 54 0s36 8 54 0 36-8 54 0 36 8 54 0 36-8 54 0v54H20z" fill="url(#ha-sea)" opacity=".95"/>
+        <path d="M76 214h150l-18 34H94z" fill="#1d4ed8"/>
+        <rect x="90" y="190" width="30" height="24" rx="4" fill="url(#ha-box1)"/>
+        <rect x="122" y="190" width="30" height="24" rx="4" fill="url(#ha-box3)"/>
+        <rect x="154" y="190" width="30" height="24" rx="4" fill="url(#ha-box2)"/>
+        <rect x="138" y="166" width="26" height="24" rx="4" fill="url(#ha-box1)"/>
+        <rect x="190" y="166" width="22" height="48" rx="5" fill="#fff"/>
+        <rect x="194" y="172" width="14" height="10" rx="2" fill="#7dd3fc"/>
+        <path d="M96 38c22-14 52-18 82-8 8 3 15 7 20 12-8 5-17 8-28 9-28 2-52-3-74-13z" fill="#fff" opacity=".92"/>
+        <circle cx="182" cy="44" r="4.5" fill="#0ea5e9"/><circle cx="182" cy="44" r="2" fill="#0f172a"/>
+        <path d="M52 74c8-30 30-48 56-54-10 22-26 46-56 54z" fill="#34d399"/>
+        <path d="M60 70c16-18 30-32 44-44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <circle cx="236" cy="84" r="24" fill="#fbbf24"/>
+        <circle cx="236" cy="84" r="17" fill="#fff" opacity=".28"/>
+        <path d="M225 76l6 22 9-16 9 16 6-22" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="150" r="13" fill="#fde68a"/><circle cx="48" cy="150" r="7" fill="#fff" opacity=".5"/>
+        <circle cx="256" cy="160" r="10" fill="#5eead4"/><circle cx="256" cy="160" r="5" fill="#fff" opacity=".55"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg>시장 기준 데이터</h2>
+      <p>2025~2026년 공개 보도·감사보고서 기반 · 출처 표기</p>
+    </div>
+    <div class="grid g4" id="marketGrid"></div>
+    <p class="table-caption">※ 특정 민간 기업·브랜드 실명은 앱 화면에 표기하지 않습니다. 수치는 공개 보도 기준이며 투자·법률 자문이 아닙니다.</p>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-sparkle"></use></svg>이 앱에서 할 수 있는 일</h2>
+      <p>7개 탭 · 전부 무료 · 오프라인 동작</p>
+    </div>
+    <div class="grid g3">
+      <div class="card feature-card">
+        <span class="ico-bubble green"><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg></span>
+        <h3>수수료·데이터형 vs 직접 매입형</h3>
+        <p class="hint">거래액·수수료율·원가율·폐기·환율·운송 리스크·운전자본을 넣으면 두 모델의 월 영업이익과 손익분기 거래액, 6개월 현금흐름을 비교합니다. <b>원가율 90% 함정</b>을 경고로 보여 줍니다.</p>
+        <div class="fc-more"><button class="btn btn-primary btn-sm" type="button" data-go="model">시뮬레이터 열기</button></div>
+      </div>
+      <div class="card feature-card">
+        <span class="ico-bubble blue"><svg class="ico" aria-hidden="true"><use href="#ic-calc"></use></svg></span>
+        <h3>착지 원가(Landed Cost) 계산기</h3>
+        <p class="hint">FOB·CIF·DDP 기준 단가, 냉장·냉동·항공 운임, MFN·FTA 관세 비교, 보험·통관·검역·국내운송, 부가세, 환율 ±10% 민감도와 목표 판매가 대비 마진율을 계산합니다.</p>
+        <div class="fc-more"><button class="btn btn-primary btn-sm" type="button" data-go="landed">계산기 열기</button></div>
+      </div>
+      <div class="card feature-card">
+        <span class="ico-bubble amber"><svg class="ico" aria-hidden="true"><use href="#ic-clipboard"></use></svg></span>
+        <h3>품목·시즌·검역 체크리스트</h3>
+        <p class="hint">품목군·수출입 방향·대상국가를 고르면 기본 서류, 품목별 검역·위생 요건, 국가별 요건 체크리스트가 생성됩니다. 12개월 품목 시즌 캘린더 포함.</p>
+        <div class="fc-more"><button class="btn btn-primary btn-sm" type="button" data-go="docs">체크리스트 열기</button></div>
+      </div>
+      <div class="card feature-card">
+        <span class="ico-bubble violet"><svg class="ico" aria-hidden="true"><use href="#ic-doc"></use></svg></span>
+        <h3>무역 서류 브리프 생성기</h3>
+        <p class="hint">거래 조건을 입력하면 인보이스·패킹리스트·원산지증명서·검역증·B/L·HACCP 등 필요 서류와 선적일 역산 일정을 한 장 브리프로 만듭니다. 복사·인쇄·저장.</p>
+        <div class="fc-more"><button class="btn btn-primary btn-sm" type="button" data-go="docs">브리프 만들기</button></div>
+      </div>
+      <div class="card feature-card">
+        <span class="ico-bubble teal"><svg class="ico" aria-hidden="true"><use href="#ic-scale"></use></svg></span>
+        <h3>국내외 벤치마크 비교 매트릭스</h3>
+        <p class="hint">글로벌 농식품 데이터·트레이딩, 산지 직거래 중개, 신선농산물 결제·파이낸싱, 곡물 블록체인 정산, 공공 수출입 정보 등 12개 유형의 강점·한계·수익모델을 비교합니다.</p>
+        <div class="fc-more"><button class="btn btn-primary btn-sm" type="button" data-go="bench">비교표 보기</button></div>
+      </div>
+      <div class="card feature-card">
+        <span class="ico-bubble pink"><svg class="ico" aria-hidden="true"><use href="#ic-globe"></use></svg></span>
+        <h3>글로벌 바이어·산지 공급자 매칭 예시 보드</h3>
+        <p class="hint">5종 필터(유형·품목군·지역·거래조건·인증)로 가상의 바이어·공급자 예시 카드를 찾아보며 매칭 조건과 인증 배지를 점검합니다.</p>
+        <div class="fc-more"><button class="btn btn-primary btn-sm" type="button" data-go="cards">매칭 보드 열기</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="grid g2">
+      <div class="note-box green"><b>이 앱이 하는 일</b><br>수수료·데이터형 수익 구조 손익 분석, 착지 원가·관세·환율 시뮬레이션, 품목·시즌·검역 체크리스트와 무역 서류 초안 생성, 공개 자료 기반 벤치마크 정리.</div>
+      <div class="note-box pink"><b>이 앱이 하지 않는 일</b><br>실제 무역 알선·중개, 통관 대행, 에스크로·결제, 환전·금융·보험 상품 제공, 바이어·공급자 실명 매칭. 모든 예시는 가상입니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     수익모델 시뮬레이터
+     ============================================================ -->
+<section class="panel" id="panel-model" role="tabpanel">
+  <div class="sec-head">
+    <h2><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg>수수료·데이터형 vs 직접 매입형 손익 시뮬레이터</h2>
+    <p>원가율 90% 직접 트레이딩의 함정을 숫자로 확인</p>
+  </div>
+
+  <div class="card grad-card">
+    <div class="card-title-row">
+      <span class="ico-bubble green"><svg class="ico" aria-hidden="true"><use href="#ic-calc"></use></svg></span>
+      <div><h3>거래·비용 가정 입력</h3><div class="hint">단위: 만원 · 입력 즉시 자동 계산 · 이 기기에만 저장(localStorage)</div></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="mdGmv">월 중개 거래액 (만원)</label><input type="number" id="mdGmv" inputmode="numeric" min="0" step="1000" value="100000"></div>
+      <div class="field"><label for="mdFee">수수료율 (%) <small>성공 시에만 과금 기준</small></label><input type="number" id="mdFee" inputmode="decimal" min="0" max="20" step="0.1" value="2.5"></div>
+      <div class="field"><label for="mdData">월 데이터·구독 수익 (만원)</label><input type="number" id="mdData" inputmode="numeric" min="0" step="10" value="150"></div>
+      <div class="field"><label for="mdSgaFee">수수료형 월 고정 운영비 (만원)</label><input type="number" id="mdSgaFee" inputmode="numeric" min="0" step="50" value="700"></div>
+      <div class="field"><label for="mdBadFee">수수료형 대손·미수 위험 (% 거래액)</label><input type="number" id="mdBadFee" inputmode="decimal" min="0" max="20" step="0.1" value="0.3"></div>
+      <div class="field"><label for="mdSettle">정산 대기일 (일) <small>에스크로·선결제면 0</small></label><input type="number" id="mdSettle" inputmode="numeric" min="0" max="90" step="1" value="15"></div>
+      <div class="field"><label for="mdEquity">보유 자기자본 (만원)</label><input type="number" id="mdEquity" inputmode="numeric" min="0" step="500" value="5000"></div>
+      <div class="field"><label for="mdRate">차입 금리 (연 %)</label><input type="number" id="mdRate" inputmode="decimal" min="0" max="30" step="0.5" value="6"></div>
+      <div class="field"><label for="mdCogs">직접 매입형 원가율 (%) <small>매입·가공 원가 / 판매액</small></label><input type="number" id="mdCogs" inputmode="decimal" min="0" max="120" step="0.5" value="91"></div>
+      <div class="field"><label for="mdWaste">폐기·손실률 (% 매입액)</label><input type="number" id="mdWaste" inputmode="decimal" min="0" max="50" step="0.1" value="4"></div>
+      <div class="field"><label for="mdFx">환율·운송 리스크 손실률 (% 거래액)</label><input type="number" id="mdFx" inputmode="decimal" min="0" max="30" step="0.1" value="2"></div>
+      <div class="field"><label for="mdInvDays">재고 회전일 (일)</label><input type="number" id="mdInvDays" inputmode="numeric" min="0" max="365" step="5" value="75"></div>
+      <div class="field"><label for="mdSgaDirect">직접 매입형 월 고정 운영비 (만원)</label><input type="number" id="mdSgaDirect" inputmode="numeric" min="0" step="50" value="1200"></div>
+      <div class="field"><label for="mdBadDirect">직접 매입형 대손 위험 (% 거래액)</label><input type="number" id="mdBadDirect" inputmode="decimal" min="0" max="20" step="0.1" value="2"></div>
+    </div>
+    <div class="doc-actions">
+      <button class="btn btn-primary btn-sm" type="button" id="mdCopy"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>시뮬레이션 요약 복사</button>
+      <button class="btn btn-soft btn-sm" type="button" id="mdReset">기본값으로 되돌리기</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="result-hero" id="mdHero">
+      <div class="result-label">수수료·데이터형 — 월 영업이익</div>
+      <div class="result-total" id="mdHeroTotal">—</div>
+      <div class="result-sub" id="mdHeroSub"></div>
+      <div class="result-grid">
+        <div class="result-mini"><b>직접 매입형 월 영업이익</b><span id="mdHeroDirect">—</span></div>
+        <div class="result-mini"><b>12개월 차이</b><span id="mdHeroDiff">—</span></div>
+        <div class="result-mini"><b>수수료형 손익분기 거래액</b><span id="mdHeroBep">—</span></div>
+      </div>
+    </div>
+    <div class="warn-strip" id="mdWarn"></div>
+  </div>
+
+  <div class="section">
+    <div class="cmp-grid">
+      <div class="cmp-card fee" id="mdFeeCard">
+        <h4><svg class="ico" aria-hidden="true"><use href="#ic-handshake"></use></svg>수수료·데이터형 (재고 0)</h4>
+        <div class="cmp-big" id="mdFeeProfit">—</div>
+        <div class="cmp-sub" id="mdFeeMargin">—</div>
+        <div class="stack-bar" id="mdFeeBar" style="margin:10px 0 2px;"></div>
+        <div class="stack-legend" id="mdFeeLegend"></div>
+        <div style="margin-top:10px;">
+          <div class="cmp-kv"><span>수수료 수익</span><b id="mdFeeRev1">—</b></div>
+          <div class="cmp-kv"><span>데이터·구독 수익</span><b id="mdFeeRev2">—</b></div>
+          <div class="cmp-kv"><span>월 고정 운영비</span><b id="mdFeeSga">—</b></div>
+          <div class="cmp-kv"><span>대손·미수 위험</span><b id="mdFeeBad">—</b></div>
+          <div class="cmp-kv"><span>운전자본 소요</span><b id="mdFeeWc">—</b></div>
+          <div class="cmp-kv"><span>운전자본 이자</span><b id="mdFeeInt">—</b></div>
+          <div class="cmp-kv"><span>연 영업이익</span><b id="mdFeeYear">—</b></div>
+        </div>
+      </div>
+      <div class="cmp-card direct" id="mdDirectCard">
+        <h4><svg class="ico" aria-hidden="true"><use href="#ic-box"></use></svg>직접 매입형 (재고 보유)</h4>
+        <div class="cmp-big" id="mdDirectProfit">—</div>
+        <div class="cmp-sub" id="mdDirectMargin">—</div>
+        <div class="stack-bar" id="mdDirectBar" style="margin:10px 0 2px;"></div>
+        <div class="stack-legend" id="mdDirectLegend"></div>
+        <div style="margin-top:10px;">
+          <div class="cmp-kv"><span>매출 (거래액)</span><b id="mdDirectRev">—</b></div>
+          <div class="cmp-kv"><span>매출원가 (원가율 적용)</span><b id="mdDirectCogs">—</b></div>
+          <div class="cmp-kv"><span>폐기·손실</span><b id="mdDirectWaste">—</b></div>
+          <div class="cmp-kv"><span>환율·운송 리스크</span><b id="mdDirectFx">—</b></div>
+          <div class="cmp-kv"><span>대손 위험</span><b id="mdDirectBad">—</b></div>
+          <div class="cmp-kv"><span>월 고정 운영비</span><b id="mdDirectSga">—</b></div>
+          <div class="cmp-kv"><span>운전자본 소요 (재고+미수)</span><b id="mdDirectWc">—</b></div>
+          <div class="cmp-kv"><span>운전자본 이자</span><b id="mdDirectInt">—</b></div>
+          <div class="cmp-kv"><span>연 영업이익</span><b id="mdDirectYear">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-clock"></use></svg>6개월 현금흐름 — 자기자본에서 시작</h3>
+      <p class="hint" style="margin-bottom:10px;">단순화 가정: 매월 영업이익이 그대로 현금에 반영된다고 보고, 자기자본(보유 현금)에서 출발합니다. 실제로는 정산 주기·재고 매입 시점에 따라 달라집니다.</p>
+      <div class="table-scroll-x">
+        <table class="mini-table" id="mdCashTable">
+          <thead><tr><th>월</th><th>수수료형 현금잔액</th><th>직접 매입형 현금잔액</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-warning"></use></svg>원가율 민감도 — 직접 매입형은 원가율 몇 %에서 무너지나</h3>
+      <p class="hint" style="margin-bottom:10px;">다른 입력값은 그대로 두고 원가율만 바꿔 계산한 월 영업이익입니다.</p>
+      <div class="table-scroll-x">
+        <table class="mini-table" id="mdCogsTable">
+          <thead><tr><th>원가율</th><th>직접 매입형 월 영업이익</th><th>수수료형 월 영업이익</th><th>차이</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="note-box blue" style="margin-top:12px;">
+        <b>핵심 교훈</b> — 매출원가율이 90%를 웃돌면 매출 100억원을 만들어도 남는 게 10억원 미만이고, 여기서 폐기·환율·운송·대손·판관비·이자를 빼면 금세 적자로 돌아섭니다. 같은 거래를 <b>수수료·데이터형</b>으로 중개하면 재고·매입·환율 리스크 없이 수수료율만큼 남습니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="note-box">
+      <b>계산 기준 안내</b> — 이 시뮬레이터는 사용자가 입력한 가정으로 계산하는 참고 도구이며, 실제 무역·투자 수익을 보장하지 않습니다. 세금·관세·부가세·환율 헤지 비용 등은 별도입니다.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     착지 원가 계산기
+     ============================================================ -->
+<section class="panel" id="panel-landed" role="tabpanel">
+  <div class="sec-head">
+    <h2><svg class="ico" aria-hidden="true"><use href="#ic-calc"></use></svg>수출입·도매 단가 &amp; 착지 원가(Landed Cost) 계산기</h2>
+    <p>FOB · CIF · DDP · FTA 관세 · 환율 민감도</p>
+  </div>
+
+  <div class="card grad-card">
+    <div class="card-title-row">
+      <span class="ico-bubble blue"><svg class="ico" aria-hidden="true"><use href="#ic-ship"></use></svg></span>
+      <div><h3>거래 조건 입력</h3><div class="hint">품목을 고르면 참고 기본값이 채워집니다. 모든 값은 직접 수정할 수 있습니다.</div></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="lcItem">품목 (참고 기본값)</label><select id="lcItem"></select></div>
+      <div class="field"><label for="lcTerm">거래 조건 (Incoterms)</label>
+        <div class="seg" id="lcTermSeg">
+          <button class="seg-btn active" type="button" data-term="FOB">FOB<small>본선 인도</small></button>
+          <button class="seg-btn" type="button" data-term="CIF">CIF<small>운임·보험 포함</small></button>
+          <button class="seg-btn" type="button" data-term="DDP">DDP<small>관세까지 포함</small></button>
+        </div>
+      </div>
+      <div class="field"><label for="lcQty">수량 (kg)</label><input type="number" id="lcQty" inputmode="numeric" min="1" step="100" value="20000"></div>
+      <div class="field"><label for="lcUsd">단가 (USD/kg)</label><input type="number" id="lcUsd" inputmode="decimal" min="0" step="0.1" value="2.5"></div>
+      <div class="field"><label for="lcFx">환율 (원/USD)</label><input type="number" id="lcFx" inputmode="numeric" min="500" max="3000" step="10" value="1380"></div>
+      <div class="field"><label for="lcMode">운송 방식 (참고 운임 원/kg)</label><select id="lcMode"></select></div>
+      <div class="field"><label for="lcFreight">운임 (원/kg) <small>CIF·DDP는 단가에 포함</small></label><input type="number" id="lcFreight" inputmode="numeric" min="0" step="10" value="260"></div>
+      <div class="field"><label for="lcIns">보험료율 (%) <small>물품가+운임 기준</small></label><input type="number" id="lcIns" inputmode="decimal" min="0" max="5" step="0.05" value="0.35"></div>
+      <div class="field"><label for="lcMfn">관세율 — MFN (%)</label><input type="number" id="lcMfn" inputmode="decimal" min="0" max="100" step="0.5" value="20"></div>
+      <div class="field"><label for="lcFtaRate">FTA 관세율 (%)</label><input type="number" id="lcFtaRate" inputmode="decimal" min="0" max="100" step="0.5" value="0"></div>
+      <div class="field"><label>FTA 협정 적용</label>
+        <label class="check-row" style="padding:9px 12px;"><input type="checkbox" id="lcFta" checked><span><b>FTA 관세율 적용 (원산지증명서 보유)</b><span>원산지증명서가 없으면 MFN 세율이 적용됩니다.</span></span></label>
+      </div>
+      <div class="field"><label for="lcVat">부가세율 (%)</label><input type="number" id="lcVat" inputmode="decimal" min="0" max="30" step="1" value="10"></div>
+      <div class="field"><label>부가세 면제</label>
+        <label class="check-row" style="padding:9px 12px;"><input type="checkbox" id="lcVatEx"><span><b>수입 부가세 면제 (해당 품목만)</b><span>일부 미가공 농산물 등은 면세입니다. 품목별 확인 필요.</span></span></label>
+      </div>
+      <div class="field"><label for="lcClear">통관비 (원/건)</label><input type="number" id="lcClear" inputmode="numeric" min="0" step="10000" value="180000"></div>
+      <div class="field"><label for="lcQuar">검역·검사비 (원/건)</label><input type="number" id="lcQuar" inputmode="numeric" min="0" step="10000" value="60000"></div>
+      <div class="field"><label for="lcHandling">하역·창고비 (원/건)</label><input type="number" id="lcHandling" inputmode="numeric" min="0" step="10000" value="250000"></div>
+      <div class="field"><label for="lcInland">국내운송비 (원/건)</label><input type="number" id="lcInland" inputmode="numeric" min="0" step="10000" value="350000"></div>
+      <div class="field"><label for="lcTarget">목표 판매가 (원/kg) <small>도매·온라인 판매 기준</small></label><input type="number" id="lcTarget" inputmode="numeric" min="0" step="100" value="5200"></div>
+    </div>
+    <div class="doc-actions">
+      <button class="btn btn-primary btn-sm" type="button" id="lcCopy"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>착지 원가 요약 복사</button>
+      <button class="btn btn-soft btn-sm" type="button" id="lcReset">기본값으로 되돌리기</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="result-hero" id="lcHero">
+      <div class="result-label">착지 원가 (kg당)</div>
+      <div class="result-total" id="lcHeroPerKg">—</div>
+      <div class="result-sub" id="lcHeroSub"></div>
+      <div class="result-grid">
+        <div class="result-mini"><b>총 착지 원가</b><span id="lcHeroTotal">—</span></div>
+        <div class="result-mini"><b>목표 판매가 대비 마진율</b><span id="lcHeroMargin">—</span></div>
+        <div class="result-mini"><b>FTA 관세 절감액</b><span id="lcHeroFta">—</span></div>
+      </div>
+    </div>
+    <div class="warn-strip" id="lcWarn"></div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-list"></use></svg>원가 구성 (총 착지 원가 기준)</h3>
+      <div class="stack-bar" id="lcBar" style="height:26px;margin:8px 0;"></div>
+      <div class="stack-legend" id="lcLegend"></div>
+      <div class="break-list" id="lcBreak"></div>
+      <div class="kpi-row">
+        <div class="kpi-box"><b>최대 허용 단가 (목표가 유지)</b><span id="lcMaxUsd">—</span><small>FOB USD/kg 기준 · 관세·부가세 포함 역산</small></div>
+        <div class="kpi-box"><b>손익분기 판매가</b><span id="lcBep">—</span><small>부가세 제외 실질 원가 기준</small></div>
+        <div class="kpi-box"><b>kg당 총 부대비용</b><span id="lcExtra">—</span><small>운임·보험·관세·부가세·고정비 합계</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-fx"></use></svg>환율 민감도 — ±10%</h3>
+      <p class="hint" style="margin-bottom:10px;">환율만 바꿔 다시 계산한 kg당 착지 원가와 목표 판매가 대비 마진율입니다.</p>
+      <div class="table-scroll-x">
+        <table class="mini-table" id="lcFxTable">
+          <thead><tr><th>환율 (원/USD)</th><th>변동</th><th>착지 원가 (원/kg)</th><th>마진율</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-scale"></use></svg>MFN vs FTA 관세 비교</h3>
+      <div class="table-scroll-x">
+        <table class="mini-table" id="lcDutyTable">
+          <thead><tr><th>구분</th><th>관세율</th><th>관세액</th><th>총 착지 원가</th><th>kg당</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="price-note">※ 관세율 기본값은 참고용입니다. 실제 세율·FTA 원산지 충족 여부는 관세청 UNI-PASS와 해당 협정 원산지 기준으로 확인하세요. 부가세는 사업자에게 환급될 수 있으나 자금 부담으로 착지 원가에 포함했습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     검역·서류 브리프
+     ============================================================ -->
+<section class="panel" id="panel-docs" role="tabpanel">
+  <div class="sec-head">
+    <h2><svg class="ico" aria-hidden="true"><use href="#ic-clipboard"></use></svg>품목·시즌·검역 체크리스트 &amp; 무역 서류 브리프</h2>
+    <p>수출·수입 방향과 대상국가에 맞춰 자동 생성</p>
+  </div>
+
+  <div class="card grad-card">
+    <div class="card-title-row">
+      <span class="ico-bubble green"><svg class="ico" aria-hidden="true"><use href="#ic-leaf"></use></svg></span>
+      <div><h3>체크리스트 조건</h3><div class="hint">체크 상태는 이 기기에 저장됩니다.</div></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="ckCat">품목군</label><select id="ckCat"></select></div>
+      <div class="field"><label for="ckCountry">대상국가</label><select id="ckCountry"></select></div>
+      <div class="field"><label>방향</label>
+        <div class="seg" id="ckDirSeg">
+          <button class="seg-btn active" type="button" data-dir="export"><svg class="ico" aria-hidden="true"><use href="#ic-ship"></use></svg>수출<small>한국 → 해외</small></button>
+          <button class="seg-btn" type="button" data-dir="import"><svg class="ico" aria-hidden="true"><use href="#ic-plane"></use></svg>수입<small>해외 → 한국</small></button>
+        </div>
+      </div>
+      <div class="field"><label>진행률</label>
+        <div class="trust-summary">
+          <div class="ring" id="ckRing" style="--p:0"><b id="ckRingNum">0<small>%</small></b></div>
+          <div class="trust-verdict"><div class="tv" id="ckVerdict">0 / 0 항목 확인</div><div class="td" id="ckVerdictSub">필요 서류·검역 항목을 체크해 보세요.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-clipboard"></use></svg>내 체크리스트 <span class="badge-dot" id="ckCount">0건</span></h3>
+      <div class="check-grid" id="ckList"></div>
+      <div class="doc-actions">
+        <button class="btn btn-primary btn-sm" type="button" id="ckCopy"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>체크리스트 복사</button>
+        <button class="btn btn-soft btn-sm" type="button" id="ckPrint"><svg class="ico" aria-hidden="true"><use href="#ic-print"></use></svg>인쇄</button>
+        <button class="btn btn-soft btn-sm" type="button" id="ckReset">체크 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-calendar"></use></svg>품목별 12개월 시즌 캘린더</h3>
+      <p class="hint" style="margin-bottom:10px;">● 성수기(제철·출하 집중) · ○ 비수기·물량 적음. 품목·산지·기상에 따라 달라지는 참고값입니다.</p>
+      <div class="season-wrap"><table class="season" id="seasonTable"></table></div>
+      <div class="season-legend">※ 가공식품(김치·소스·라면 등)은 연중 물량이 유지되어 전 월이 성수기로 표시됩니다.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card grad-card">
+      <div class="card-title-row">
+        <span class="ico-bubble amber"><svg class="ico" aria-hidden="true"><use href="#ic-doc"></use></svg></span>
+        <div><h3>무역 서류 브리프 생성기</h3><div class="hint">인보이스·패킹리스트·원산지증명서·검역증·B/L·HACCP 등 필요 서류와 일정을 한 장으로</div></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="form-grid">
+            <div class="field"><label for="bfExporter">수출자 (회사명)</label><input type="text" id="bfExporter" placeholder="예: OO농산영농조합"></div>
+            <div class="field"><label for="bfImporter">수입자 (회사명)</label><input type="text" id="bfImporter" placeholder="예: OO Trading LLC"></div>
+            <div class="field"><label for="bfProduct">품목명</label><input type="text" id="bfProduct" placeholder="예: 신선 배 (냉장)"></div>
+            <div class="field"><label for="bfQty">수량 (kg)</label><input type="number" id="bfQty" min="1" step="100" value="18000"></div>
+            <div class="field"><label for="bfUsd">단가 (USD/kg)</label><input type="number" id="bfUsd" min="0" step="0.1" value="2.4"></div>
+            <div class="field"><label for="bfTerm">거래조건</label><select id="bfTerm"><option>FOB</option><option>CIF</option><option>DDP</option></select></div>
+            <div class="field"><label for="bfFrom">선적항</label><input type="text" id="bfFrom" placeholder="예: Busan, Korea"></div>
+            <div class="field"><label for="bfTo">도착항</label><input type="text" id="bfTo" placeholder="예: Los Angeles, USA"></div>
+            <div class="field"><label for="bfDate">선적예정일</label><input type="date" id="bfDate"></div>
+            <div class="field"><label for="bfPay">결제방식</label><select id="bfPay"><option>선결제 (T/T in advance)</option><option>T/T 30일</option><option>L/C at sight</option><option>D/P (Documents against Payment)</option><option>에스크로(제3자 보관)</option></select></div>
+            <div class="field"><label for="bfCat">품목군</label><select id="bfCat"></select></div>
+            <div class="field"><label for="bfCountry">대상국가</label><select id="bfCountry"></select></div>
+            <div class="field" style="grid-column:1/-1;"><label for="bfMemo">추가 메모 (인증·검수 조건 등)</label><textarea id="bfMemo" placeholder="예: Halal 인증 필수, 선적 전 검수 사진 송부, 라벨 아랍어 병기"></textarea></div>
+          </div>
+          <div class="doc-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="bfSave"><svg class="ico" aria-hidden="true"><use href="#ic-save"></use></svg>브리프 저장</button>
+            <button class="btn btn-soft btn-sm" type="button" id="bfCopy"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>복사</button>
+            <button class="btn btn-soft btn-sm" type="button" id="bfPrint"><svg class="ico" aria-hidden="true"><use href="#ic-print"></use></svg>인쇄</button>
+            <button class="btn btn-soft btn-sm" type="button" id="bfReset">입력 초기화</button>
+          </div>
+        </div>
+        <div>
+          <div class="doc-preview" id="briefPreview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-save"></use></svg>저장한 브리프</h3>
+      <div class="saved-list" id="briefSaved"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="note-box">
+      <b>안내</b> — 체크리스트와 브리프는 공개된 일반 무역 실무 정보를 바탕으로 만든 초안 도구입니다. 국가·품목·시점에 따라 요건이 달라지므로, 실제 수출입 전에는 aT KATI, 관세청 UNI-PASS, 대상국 검역·식품 당국의 최신 규정을 확인하세요.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     벤치마크
+     ============================================================ -->
+<section class="panel" id="panel-bench" role="tabpanel">
+  <div class="sec-head">
+    <h2><svg class="ico" aria-hidden="true"><use href="#ic-scale"></use></svg>국내외 벤치마크 비교 매트릭스</h2>
+    <p>실제 조사한 12개 유형 · 앱 화면에는 일반 표현만 노출</p>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table class="bench" id="benchTable">
+        <thead><tr><th>구분</th><th>유형</th><th>강점</th><th>한계·리스크</th><th>수익 모델</th><th>우리 앱 반영</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-caption">※ 비교표의 유형명은 실제 조사한 국내외 플랫폼을 일반 표현으로 순화한 것입니다. 특정 민간 기업·브랜드 실명은 표기하지 않았으며, 공공·제도명(농림축산식품부, 해양수산부, aT, 관세청, FTA 등)만 그대로 사용했습니다.</p>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <h2><svg class="ico" aria-hidden="true"><use href="#ic-sparkle"></use></svg>장점만 합친 8가지</h2>
+      <p>각 유형의 강점을 우리 앱 기능으로</p>
+    </div>
+    <div class="grid g4" id="mergedGrid"></div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-warning"></use></svg>직접 매입형의 함정 — 숫자로 보기</h3>
+      <div class="grid g4">
+        <div class="stat-card"><span class="ico-bubble amber"><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg></span><div><div class="stat-label">2023년 매출원가율</div><div class="stat-value">91.1%</div><div class="stat-sub">매출 674억 · 매출원가 614억</div></div></div>
+        <div class="stat-card"><span class="ico-bubble amber"><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg></span><div><div class="stat-label">2024년 매출원가율</div><div class="stat-value">89.3%</div><div class="stat-sub">매출 420억 · 매출원가 375억</div></div></div>
+        <div class="stat-card"><span class="ico-bubble pink"><svg class="ico" aria-hidden="true"><use href="#ic-wallet"></use></svg></span><div><div class="stat-label">2024년 판관비</div><div class="stat-value">284억</div><div class="stat-sub">매출 420억 대비 과다 · 2023년 393억</div></div></div>
+        <div class="stat-card"><span class="ico-bubble coral" style="background:linear-gradient(145deg,#fff1f5,#ffe4ec);"><svg class="ico" aria-hidden="true"><use href="#ic-warning"></use></svg></span><div><div class="stat-label">대손충당금 (2024년 말)</div><div class="stat-value">306억</div><div class="stat-sub">매출채권 102억 + 단기대여금 108억 + 미수금 39억</div></div></div>
+      </div>
+      <div class="note-box blue" style="margin-top:14px;">
+        한때 기업가치 3조 6,000억원을 인정받은 국내 농식품 무역 플랫폼은 2023~2024년 연속 매출원가율 90% 안팎의 직접 트레이딩 비중이 매출의 97%에 달했고, 2024년 감사보고서에서 "계속 기업 존속 능력의 유의적 불확실성" 의견이 나왔습니다. 2026년 1월에는 기업가치가 800억원에도 못 미치는 수준으로 재평가됐다는 보도가 있었습니다. <b>같은 거래를 직접 매입하지 않고 수수료·데이터로 중개하면 재고·환율·운송·대손 리스크를 떠안지 않습니다.</b>
+      </div>
+      <p class="price-note">출처: 매일경제 2025-12-18, 한국경제 마켓인사이트 2026-01-14, 퍼블릭뉴스 2025-11-26 등 공개 보도 기준. 특정 기업 실명은 표기하지 않았습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     매칭 예시 보드
+     ============================================================ -->
+<section class="panel" id="panel-cards" role="tabpanel">
+  <div class="sec-head">
+    <h2><svg class="ico" aria-hidden="true"><use href="#ic-globe"></use></svg>글로벌 바이어·산지 공급자 매칭 예시 보드</h2>
+    <p>5종 필터 · 모든 카드는 가상의 예시</p>
+  </div>
+
+  <div class="card">
+    <div class="example-note"><svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg>아래 카드는 모두 가상의 예시입니다. 실제 바이어·공급자·기업과 무관하며, 실제 중개·알선을 하지 않습니다.</div>
+    <div class="filter-grid">
+      <div class="field"><label for="fType">유형</label><select id="fType"><option value="all">전체</option><option value="buyer">바이어</option><option value="supplier">공급자</option></select></div>
+      <div class="field"><label for="fCat">품목군</label><select id="fCat"><option value="all">전체</option><option>과일·채소</option><option>축산·가금</option><option>수산물</option><option>가공식품</option><option>곡물</option></select></div>
+      <div class="field"><label for="fRegion">지역</label><select id="fRegion"><option value="all">전체</option><option>국내</option><option>일본</option><option>중국</option><option>동남아</option><option>중동</option><option>미주</option><option>유럽</option></select></div>
+      <div class="field"><label for="fCond">거래조건</label><select id="fCond"><option value="all">전체</option><option>FOB</option><option>CIF</option><option>DDP</option></select></div>
+      <div class="field"><label for="fCert">인증</label><select id="fCert"><option value="all">전체</option><option>HACCP</option><option>할랄</option><option>유기농</option><option>GLOBALG.A.P.</option><option>FDA</option><option>ASC</option></select></div>
+    </div>
+    <div class="doc-actions">
+      <span class="result-count" id="cardCount" style="align-self:center;"></span>
+      <button class="btn btn-soft btn-sm" type="button" id="cardReset">필터 초기화</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="care-grid" id="cardGrid"></div>
+  </div>
+
+  <div class="section">
+    <div class="note-box">
+      <b>매칭 카드 읽는 법</b> — 첫째, 유형(바이어/공급자)과 품목군이 맞는지. 둘째, 거래조건(FOB·CIF·DDP)이 부담 구조와 맞는지(착지 원가 계산기로 연결). 셋째, 인증 배지(초록=보유, 회색=미보유)를 확인하고 없는 인증은 비용·기간을 따로 잡아야 합니다. 넷째, 물량·시즌이 내 공급 능력과 맞는지.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     이 플랫폼은?
+     ============================================================ -->
+<section class="panel" id="panel-info" role="tabpanel">
+  <div class="sec-head">
+    <h2><svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg>이 플랫폼은?</h2>
+    <p>사용 방법 · 추천 대상 · 설치 안내 · 고지</p>
+  </div>
+
+  <div class="card">
+    <h3><svg class="ico" aria-hidden="true"><use href="#ic-leaf"></use></svg>이 플랫폼은?</h3>
+    <p style="font-size:.92rem; font-weight:600; color:var(--ink-2);">「농수산무역 설계 1번지 (AgriTrade Lab 1st)」는 농수산물 B2B 무역 중개 사업을 <b>수수료·데이터형</b>으로 설계하려는 분들을 위한 무료 계산·점검·문서 초안 도구입니다. 직접 매입(재고·원가율 90% 함정)과 수수료·데이터 중개 모델의 손익을 비교하고, FOB·CIF·DDP 착지 원가와 관세·환율 민감도를 계산하며, 품목·국가별 검역 체크리스트와 무역 서류 브리프를 만들어 줍니다. 국내외 12개 유형의 플랫폼을 벤치마킹해 장점을 기능으로 합쳤습니다.</p>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-list"></use></svg>사용 방법</h3>
+      <div class="step-flow">
+        <div class="step"><b>STEP 1</b>수익모델 시뮬에서 월 거래액·수수료율·원가율을 넣고 수수료형 vs 직접 매입형 손익을 비교합니다.</div>
+        <div class="step"><b>STEP 2</b>착지 원가 계산에서 품목·FOB 단가·환율·운임·관세(FTA)·부가세를 넣어 kg당 원가와 마진을 확인합니다.</div>
+        <div class="step"><b>STEP 3</b>검역·서류 탭에서 품목군·방향·대상국가를 고르고 체크리스트를 점검합니다.</div>
+        <div class="step"><b>STEP 4</b>무역 서류 브리프에 거래 조건을 입력해 서류 목록과 선적 역산 일정을 저장·인쇄합니다.</div>
+        <div class="step"><b>STEP 5</b>벤치마크 비교와 매칭 예시 보드로 사업 모델·인증 조건을 점검하고, 공식 기관 자료로 최종 확인합니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head"><h2><svg class="ico" aria-hidden="true"><use href="#ic-users"></use></svg>추천 대상</h2></div>
+    <div class="grid g3">
+      <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#ic-users"></use></svg>농수산물 수출입 예비 창업자</h3><p class="hint">직접 매입 없이 중개·데이터로 시작하려는 분. 수수료율·거래액·고정비로 손익분기점을 미리 계산할 수 있습니다.</p></div>
+      <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#ic-box"></use></svg>산지 조합·농가·수산 가공업체</h3><p class="hint">해외 바이어 조건(FOB/CIF/DDP·인증)을 이해하고, 내 상품의 착지 원가와 필요 서류를 점검합니다.</p></div>
+      <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#ic-truck"></use></svg>식품·유통 수입 담당자</h3><p class="hint">FTA 적용 전후 관세, 환율 민감도, 부대비용을 포함한 착지 원가를 빠르게 비교합니다.</p></div>
+      <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#ic-globe"></use></svg>무역 대행·컨설팅 예비 종사자</h3><p class="hint">표준 체크리스트와 서류 브리프로 고객에게 같은 조건의 안내 자료를 만들 수 있습니다.</p></div>
+      <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#ic-cert"></use></svg>공공기관·교육기관 무역 교육</h3><p class="hint">수수료형 vs 직접매입형, 착지 원가, 벤치마크 비교를 실습용으로 활용할 수 있습니다.</p></div>
+      <div class="card"><h3><svg class="ico" aria-hidden="true"><use href="#ic-rocket"></use></svg>수출입 부업·사이드 프로젝트</h3><p class="hint">소량 항공·냉장 운임, 검역·인증 비용을 숫자로 확인하고 리스크를 줄입니다.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg>앱으로 설치해 쓰기 (PWA)</h3>
+      <p class="hint" style="margin-bottom:10px;">한 번 방문하면 오프라인에서도 열립니다. 아래 버튼을 누르면 기기별 설치 안내가 나옵니다.</p>
+      <div class="grid g3">
+        <div class="note-box blue"><b>Android · Chrome</b><br>주소창 메뉴 ⋮ → 「앱 설치」 또는 「홈 화면에 추가」. 설치 버튼이 자동으로 뜨면 바로 누르세요.</div>
+        <div class="note-box green"><b>iPhone · Safari</b><br>하단 공유 버튼 → 「홈 화면에 추가」 → 추가.</div>
+        <div class="note-box"><b>PC · Chrome / Edge</b><br>주소창 오른쪽 설치 아이콘 또는 메뉴 → 「앱으로 설치」.</div>
+      </div>
+      <div class="doc-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-install><svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg>설치 안내 열기</button>
+      </div>
+      <p class="hint" style="margin-top:8px;">인앱 브라우저(메신저 앱 내부 브라우저 등)로 열었다면 오른쪽 위 ⋮ → 「Chrome으로 열기」를 누른 뒤 설치해 주세요.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="disclaimer">
+      <b>법적·사실 고지</b><br>
+      1. 이 앱은 <b>무료 설계·비교·시뮬레이션·양식 도구</b>이며, 실제 무역 알선·중개, 통관 대행, 에스크로·결제 대행, 환전·금융·보험 상품 제공을 하지 않습니다.<br>
+      2. 모든 비용·관세·운임·수수료 수치는 공개 자료 기반 참고 범위이며 공식 요율표가 아닙니다. 실제 세율·요건은 관세청 UNI-PASS, aT KATI, 대상국 검역·식품 당국에서 확인하세요.<br>
+      3. 시뮬레이션 결과는 사용자가 입력한 가정에 따른 참고 수치이며 수익을 보장하지 않습니다.<br>
+      4. 체크리스트·무역 서류 브리프는 일반 실무 정보를 바탕으로 한 초안이며 법률·세무·통관 자문이 아닙니다.<br>
+      5. 매칭 예시 카드와 벤치마크 비교표는 가상의 예시·일반 표현이며 특정 민간 기업·브랜드와 관련이 없습니다.<br>
+      6. 입력값과 저장한 브리프·체크 상태는 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg>자주 묻는 질문</h3>
+      <details class="faq"><summary>이 앱으로 실제로 수출입 거래를 중개해 주나요?</summary><p>아니요. 이 앱은 계산·점검·문서 초안 도구입니다. 바이어·공급자 소개, 대금 결제, 통관 대행을 하지 않습니다. 계산 결과를 들고 실제 거래는 공식 기관·전문 대행사와 확인하세요.</p></details>
+      <details class="faq"><summary>수수료율은 얼마로 잡아야 하나요?</summary><p>벤치마크한 산지 직거래 중개형은 성공 시에만 누적 거래액 구간별로 7.5%→5% 수수료를 받고, 신선농산물 결제·파이낸싱형은 거래 1건당 0.5~10% 수수료에 금융·데이터 수익을 더합니다. 국내외 거래 조건에 따라 1~5% 범위에서 시작해 시뮬레이터로 손익분기를 확인해 보세요. 이는 참고 범위입니다.</p></details>
+      <details class="faq"><summary>원가율 90%가 왜 위험한가요?</summary><p>매출 100억원 중 매입원가가 90억원이면 남는 건 10억원입니다. 여기서 폐기·환율·운송·대손·판관비·이자를 빼면 금세 적자로 돌아섭니다. 실제로 한때 기업가치 3조 6,000억원이던 국내 농식품 무역 플랫폼이 매출원가율 90%대 직접 트레이딩 탓에 자본잠식에 빠졌습니다. 재고를 직접 보유하지 않는 수수료·데이터형으로 같은 거래를 중개하는 것이 핵심입니다.</p></details>
+      <details class="faq"><summary>관세율 기본값은 실제 세율인가요?</summary><p>아니요. 품목별 참고 기본값일 뿐입니다. 실제 관세율과 FTA 협정세율, 원산지증명서 요건은 관세청 UNI-PASS와 해당 협정의 원산지 기준으로 반드시 확인하세요.</p></details>
+      <details class="faq"><summary>무역 서류 브리프는 공식 서류인가요?</summary><p>아니요. 인보이스·패킹리스트·원산지증명서·검역증·B/L·HACCP 등 필요한 서류 목록과 거래 조건을 정리한 <b>초안·체크리스트</b>입니다. 공식 서류는 발급 기관(세관, 검역본부, 상공회의소 등) 양식으로 발급받아야 합니다.</p></details>
+      <details class="faq"><summary>입력한 정보는 어디에 저장되나요?</summary><p>시뮬레이터 입력값, 체크리스트 상태, 저장한 브리프는 이 기기의 브라우저 저장소(localStorage)에만 저장됩니다. 서버로 보내지 않으며 다른 기기와 자동 동기화되지 않습니다.</p></details>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-list"></use></svg>공개 자료 출처</h3>
+      <ul class="src-list" id="sourceList" style="margin-top:8px;"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="app-foot">
+  농수산무역 설계 1번지 (AgriTrade Lab 1st) v1.0 · 2026-12-25 기준 자료 · 무료 설계·비교·양식 도구 · 실제 중개·결제·통관·금융 아님<br>
+  자체 제작 3D SVG 아이콘 · 외부 자산 0건
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printSheet"></div>
+
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+<script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
+</body>
+</html>
