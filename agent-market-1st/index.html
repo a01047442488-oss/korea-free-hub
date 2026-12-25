@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>에이전트 중개소 1번지 — AI 에이전트가 앱을 고르는 스펙 도구 (무료 PWA)</title>
+<meta name="description" content="AI 에이전트가 앱을 골라 쓰는 시대. 앱부티크 무료 웹앱을 MCP 도구 정의·agent.json·llms.txt·JSON-LD 스펙 카드로 바꿔 주는 무료 오프라인 PWA. 카탈로그 36종 검색, 에이전트 호출 미리보기, 매니페스트 빌더, 신뢰·권한·결제 안전 등급(A~C), 국내외 벤치마크 비교, 수수료·수익 시뮬레이터. 실제 결제·중개 마켓 백엔드가 아닙니다.">
+<meta name="theme-color" content="#4F46E5">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="에이전트 중개소 1번지">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="에이전트 중개소 1번지">
+<meta property="og:title" content="에이전트 중개소 1번지 — AI 에이전트가 앱을 고르는 중개 스펙 도구">
+<meta property="og:description" content="앱부티크 124종을 에이전트가 읽는 언어로 · MCP 도구 정의 · agent.json · llms.txt · JSON-LD · 안전 등급 A~C · 수익 시뮬 · 무료 PWA">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* =========================================================
+   에이전트 중개소 1번지 (Agent Brokerage 1st) — 스타일
+   밝고 환한 컬러풀 · 프리미엄: 화이트 · 인디고 · 바이올렛 · 핑크 · 시안
+   ========================================================= */
+:root {
+  --white: #FFFFFF;
+  --paper: #FBFCFF;
+  --ink: #171B3A;
+  --ink-2: #2B3160;
+  --muted: #5E6690;
+  --line: #E4E8F7;
+  --line-2: #EEF1FB;
+  --indigo: #4F46E5;
+  --indigo-d: #3D34C9;
+  --violet: #7C3AED;
+  --blue: #2563EB;
+  --cyan: #06B6D4;
+  --pink: #EC4899;
+  --rose: #F43F5E;
+  --amber: #F59E0B;
+  --orange: #FB7185;
+  --green: #10B981;
+  --indigo-soft: #EEF0FF;
+  --violet-soft: #F3EDFF;
+  --pink-soft: #FDECF6;
+  --cyan-soft: #E3F8FC;
+  --amber-soft: #FFF4DE;
+  --green-soft: #E3F8F0;
+  --red: #D92D4A;
+  --red-soft: #FDECEF;
+  --radius: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 2px 10px rgba(23, 27, 58, 0.05);
+  --shadow: 0 18px 44px rgba(79, 70, 229, 0.10);
+  --shadow-lg: 0 30px 80px rgba(79, 70, 229, 0.18);
+  --grad-main: linear-gradient(135deg, #4F46E5 0%, #7C3AED 48%, #EC4899 100%);
+  --grad-cool: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+  --grad-warm: linear-gradient(135deg, #F59E0B 0%, #FB7185 55%, #EC4899 100%);
+  --grad-mint: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+  --font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15.5px;
+  line-height: 1.66;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 520px at 8% -4%, rgba(124, 58, 237, 0.10), transparent 62%),
+    radial-gradient(820px 500px at 96% 4%, rgba(6, 182, 212, 0.10), transparent 60%),
+    radial-gradient(760px 520px at 50% 46%, rgba(236, 72, 153, 0.05), transparent 62%),
+    var(--paper);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+img, svg { max-width: 100%; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; letter-spacing: -0.025em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.wrap { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.grad-text { background: var(--grad-main); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ───── Skip link ───── */
+.skip { position: absolute; left: 12px; top: 8px; background: var(--indigo); color: #fff; padding: 8px 14px; border-radius: 10px; z-index: 200; text-decoration: none; font-weight: 700; transform: translateY(-200%); }
+.skip:focus { transform: translateY(0); }
+
+/* ───── Buttons ───── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid transparent; border-radius: 14px;
+  padding: 11px 18px; font-size: 14px; font-weight: 800; line-height: 1.2;
+  text-decoration: none; white-space: nowrap;
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease, background .12s ease, border-color .12s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--grad-main); color: #FFFFFF; box-shadow: 0 10px 24px rgba(109, 58, 231, 0.30); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-cool { background: var(--grad-cool); color: #FFFFFF; box-shadow: 0 10px 24px rgba(6, 132, 212, 0.24); }
+.btn-cool:hover { filter: brightness(1.06); }
+.btn-outline { background: #FFFFFF; color: var(--indigo); border-color: #C9CBF8; }
+.btn-outline:hover { background: var(--indigo-soft); }
+.btn-ghost { background: var(--white); color: var(--ink-2); border-color: var(--line); }
+.btn-ghost:hover { background: var(--line-2); }
+.btn-soft { background: var(--indigo-soft); color: var(--indigo-d); border-color: transparent; }
+.btn-soft:hover { background: #E2E5FF; }
+.btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 11px; }
+.btn-xs { padding: 5px 9px; font-size: 12px; border-radius: 9px; font-weight: 700; }
+.btn-lg { padding: 15px 24px; font-size: 16px; border-radius: 16px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.36); outline-offset: 2px;
+}
+
+/* ───── Topbar ───── */
+.topbar {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in { display: flex; align-items: center; gap: 12px; height: 66px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; flex: 0 0 auto; }
+.brand-mark { flex: 0 0 auto; width: 42px; height: 42px; display: inline-flex; }
+.brand-mark svg { width: 42px; height: 42px; filter: drop-shadow(0 6px 10px rgba(79, 70, 229, 0.28)); }
+.brand-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand-txt strong { font-size: 16.5px; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.brand-txt small { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.nav a {
+  text-decoration: none; font-size: 13.5px; font-weight: 700; color: var(--ink-2);
+  padding: 8px 11px; border-radius: 10px; white-space: nowrap;
+}
+.nav a:hover { background: var(--indigo-soft); color: var(--indigo-d); }
+.install-btn { flex: 0 0 auto; background: var(--grad-main); color: #fff; box-shadow: 0 8px 18px rgba(109, 58, 231, 0.26); }
+.install-btn:hover { filter: brightness(1.06); }
+.mob-nav { display: none; }
+
+/* ───── Hero ───── */
+.hero { position: relative; padding: 42px 0 26px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 34px; align-items: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 999px;
+  padding: 7px 14px 7px 8px; font-size: 12.5px; font-weight: 800; color: var(--indigo-d);
+  box-shadow: var(--shadow-sm);
+}
+.eyebrow .dot { width: 22px; height: 22px; border-radius: 999px; background: var(--grad-main); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; }
+.eyebrow .sep { color: #C3C8E6; }
+.hero h1 { font-size: clamp(30px, 4.4vw, 52px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.16; margin: 18px 0 16px; text-wrap: balance; }
+.hero-lead { font-size: 16.5px; color: var(--ink-2); max-width: 580px; }
+.hero-lead b { color: var(--indigo-d); font-weight: 800; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hero-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); display: flex; align-items: flex-start; gap: 7px; }
+.hero-note span:first-child { flex: 0 0 auto; }
+
+.hero-visual {
+  position: relative; border-radius: 30px; padding: 18px;
+  background: linear-gradient(150deg, #EEF0FF 0%, #F5F0FF 40%, #FFF0F8 78%, #E7FBFF 100%);
+  border: 1px solid #E2E5FA;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.hero-visual::before {
+  content: ""; position: absolute; inset: -40% -20% auto auto; width: 320px; height: 320px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.20), transparent 65%);
+}
+.hero-visual svg { display: block; width: 100%; height: auto; border-radius: 20px; position: relative; }
+.hero-float {
+  position: absolute; background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line);
+  border-radius: 14px; padding: 8px 12px; font-size: 12px; font-weight: 800; color: var(--ink-2);
+  box-shadow: 0 10px 26px rgba(79, 70, 229, 0.16); display: flex; align-items: center; gap: 7px;
+  backdrop-filter: blur(8px);
+}
+.hero-float i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.hf1 { top: 26px; right: 22px; }
+.hf2 { bottom: 24px; left: 22px; }
+
+/* ───── Stats ───── */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.stat {
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px;
+  box-shadow: var(--shadow-sm); position: relative; overflow: hidden; min-width: 0;
+}
+.stat::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad-main); }
+.stat:nth-child(2)::after { background: var(--grad-cool); }
+.stat:nth-child(3)::after { background: var(--grad-warm); }
+.stat:nth-child(4)::after { background: var(--grad-mint); }
+.stat .k { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; }
+.stat .v { font-size: 22px; font-weight: 900; letter-spacing: -0.03em; margin-top: 2px; line-height: 1.25; }
+.stat .d { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+/* ───── Sections ───── */
+.section { padding: 46px 0 10px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+.sec-title { display: flex; align-items: center; gap: 13px; }
+.sec-num {
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 15px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 900; color: #fff; background: var(--grad-main);
+  box-shadow: 0 10px 20px rgba(109, 58, 231, 0.28); letter-spacing: 0.02em;
+}
+.sec-num.cool { background: var(--grad-cool); box-shadow: 0 10px 20px rgba(6, 132, 212, 0.24); }
+.sec-num.warm { background: var(--grad-warm); box-shadow: 0 10px 20px rgba(236, 72, 153, 0.24); }
+.sec-num.mint { background: var(--grad-mint); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.22); }
+.sec-title h2 { font-size: clamp(22px, 2.8vw, 32px); font-weight: 900; letter-spacing: -0.035em; }
+.sec-title .sub { font-size: 14px; color: var(--muted); margin-top: 4px; max-width: 760px; }
+.sec-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.panel { background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+.panel-tight { padding: 16px; }
+
+/* ───── Catalog ───── */
+.toolbar { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.62fr)); gap: 10px; }
+.search-box { position: relative; }
+.search-box input {
+  width: 100%; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper);
+  padding: 13px 14px 13px 42px; font-size: 15px; font-weight: 600; outline: none;
+}
+.search-box input:focus { border-color: #A5A2F5; background: #fff; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10); }
+.search-box .ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; opacity: 0.65; }
+.sel {
+  width: 100%; border: 1.5px solid var(--line); border-radius: 14px; background: var(--paper);
+  padding: 13px 32px 13px 13px; font-size: 14px; font-weight: 700; outline: none;
+  appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #7A80A8 50%), linear-gradient(135deg, #7A80A8 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+}
+.sel:focus { border-color: #A5A2F5; background-color: #fff; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: #FFFFFF;
+  border-radius: 999px; padding: 7px 13px 7px 9px; font-size: 13px; font-weight: 800; color: var(--ink-2);
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.chip svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.chip:hover { border-color: #C9CBF8; background: var(--indigo-soft); }
+.chip[aria-pressed="true"] { background: var(--grad-main); border-color: transparent; color: #fff; box-shadow: 0 8px 18px rgba(109, 58, 231, 0.26); }
+.chip .n { font-size: 11.5px; font-weight: 800; opacity: .72; }
+.cat-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.cat-meta b { color: var(--indigo-d); font-weight: 900; }
+
+.cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.cat-card {
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+  box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.cat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #D5D6FA; }
+.cat-top { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
+.cat-ico { flex: 0 0 auto; width: 46px; height: 46px; }
+.cat-ico svg { width: 46px; height: 46px; }
+.cat-nm { min-width: 0; flex: 1 1 auto; }
+.cat-nm h3 { font-size: 16.5px; font-weight: 900; letter-spacing: -0.03em; }
+.cat-nm .en { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.grade {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; border-radius: 999px;
+  padding: 4px 9px; font-size: 12px; font-weight: 900; border: 1px solid transparent;
+}
+.grade.gA { background: var(--green-soft); color: #067A59; border-color: #B8ECDA; }
+.grade.gB { background: var(--amber-soft); color: #A15A05; border-color: #F3D9A8; }
+.grade.gC { background: var(--red-soft); color: #B32440; border-color: #F5C6CF; }
+.cat-line { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; min-height: 42px; }
+.cat-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { font-size: 11.5px; font-weight: 700; color: #555C8C; background: var(--line-2); border-radius: 7px; padding: 2px 7px; }
+.cat-meta-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 3px 9px; border: 1px solid transparent; white-space: nowrap; }
+.pill.cat { background: var(--indigo-soft); color: var(--indigo-d); }
+.pill.free { background: var(--green-soft); color: #067A59; }
+.pill.partial { background: var(--amber-soft); color: #A15A05; }
+.pill.sub { background: var(--pink-soft); color: #B42575; }
+.pill.read { background: var(--cyan-soft); color: #08748A; }
+.pill.approval { background: var(--violet-soft); color: #5B21B6; }
+.cat-actions { display: flex; gap: 7px; margin-top: auto; padding-top: 4px; }
+.cat-actions .btn { flex: 1 1 0; min-width: 0; }
+.empty { text-align: center; padding: 34px 16px; color: var(--muted); font-weight: 700; border: 1.5px dashed var(--line); border-radius: 18px; margin-top: 14px; }
+
+/* ───── Modal ───── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 140; background: rgba(23, 27, 58, 0.46);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+  backdrop-filter: blur(4px);
+}
+.modal {
+  width: 100%; max-width: 720px; max-height: 88vh; overflow: auto;
+  background: #FFFFFF; border-radius: 24px; padding: 20px 20px 18px;
+  box-shadow: 0 40px 100px rgba(23, 27, 58, 0.35);
+}
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.modal-head h3 { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; display: flex; align-items: center; gap: 9px; }
+.modal-head h3 svg { width: 34px; height: 34px; flex: 0 0 auto; }
+.modal-note { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.icon-btn {
+  flex: 0 0 auto; width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line);
+  background: #fff; font-size: 15px; font-weight: 800; color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn:hover { background: var(--line-2); }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 8px; }
+.tab {
+  border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 7px 11px;
+  font-size: 12.5px; font-weight: 800; color: var(--ink-2);
+}
+.tab[aria-selected="true"] { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+pre.code {
+  margin: 0; background: #141833; color: #E7E9FF; border-radius: 14px; padding: 14px;
+  font-family: var(--mono); font-size: 12.2px; line-height: 1.55; white-space: pre-wrap; word-break: break-all;
+  max-height: 340px; overflow: auto;
+}
+.modal .spec-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.copy-modal textarea { width: 100%; min-height: 180px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; font-family: var(--mono); font-size: 12.5px; margin-top: 10px; background: var(--paper); }
+
+/* ───── Simulator ───── */
+.sim-wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 16px; }
+.sim-input-side { display: flex; flex-direction: column; gap: 12px; }
+.sim-examples { display: flex; flex-wrap: wrap; gap: 7px; }
+.ex-chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.ex-chip:hover { background: var(--indigo-soft); border-color: #C9CBF8; color: var(--indigo-d); }
+.sim-input textarea {
+  width: 100%; min-height: 92px; resize: vertical; border: 1.5px solid var(--line); border-radius: 16px;
+  padding: 13px 14px; font-size: 15px; font-weight: 600; background: var(--paper); outline: none; line-height: 1.55;
+}
+.sim-input textarea:focus { border-color: #A5A2F5; background: #fff; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10); }
+.sim-out { background: linear-gradient(160deg, #F3F4FF 0%, #FDF3FA 55%, #EAFBFF 100%); border: 1px solid #E2E5FA; border-radius: 22px; padding: 16px; min-width: 0; }
+.sim-empty { font-size: 13.5px; color: var(--muted); font-weight: 600; padding: 14px 6px; text-align: center; }
+.step-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.step-n {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 9px; background: var(--grad-main); color: #fff;
+  font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.step-body { min-width: 0; flex: 1 1 auto; }
+.step-body h4 { font-size: 13.5px; font-weight: 900; color: var(--indigo-d); }
+.step-body p { font-size: 13px; color: var(--ink-2); }
+.match-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.match-item { background: rgba(255, 255, 255, 0.86); border: 1px solid var(--line); border-radius: 12px; padding: 8px 11px; display: flex; align-items: center; gap: 9px; min-width: 0; }
+.match-item b { font-size: 13px; font-weight: 900; }
+.match-item .sc { margin-left: auto; font-size: 12px; font-weight: 900; color: var(--indigo-d); white-space: nowrap; }
+.match-item .bar { flex: 0 0 54px; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.match-item .bar i { display: block; height: 100%; background: var(--grad-main); border-radius: 999px; }
+.approval-box { border-radius: 12px; padding: 9px 11px; font-size: 12.5px; font-weight: 700; margin-top: 6px; line-height: 1.5; }
+.approval-box.ok { background: var(--green-soft); color: #066C50; border: 1px solid #B8ECDA; }
+.approval-box.warn { background: var(--amber-soft); color: #8C4E04; border: 1px solid #F3D9A8; }
+
+/* ───── Builder ───── */
+.builder-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 12.5px; font-weight: 800; color: var(--ink-2); display: flex; align-items: center; gap: 5px; }
+.field label .req { color: var(--pink); font-size: 11px; }
+.field input[type="text"], .field input[type="url"], .field input[type="number"], .field select, .field textarea {
+  width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper);
+  padding: 10px 12px; font-size: 14px; font-weight: 600; outline: none;
+}
+.field textarea { min-height: 70px; resize: vertical; line-height: 1.5; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #A5A2F5; background: #fff; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.09); }
+.field .hint { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.field .err { font-size: 11.5px; color: var(--red); font-weight: 700; }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.check {
+  display: flex; align-items: flex-start; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px;
+  padding: 9px 11px; background: #fff; font-size: 12.8px; font-weight: 700; line-height: 1.45; cursor: pointer; min-width: 0;
+}
+.check input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--indigo); flex: 0 0 auto; }
+.check small { display: block; font-weight: 600; color: var(--muted); font-size: 11.5px; }
+.check.on { border-color: #C5C2FA; background: var(--indigo-soft); }
+.schema-block { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: var(--paper); }
+.schema-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.schema-head h4 { font-size: 13.5px; font-weight: 900; color: var(--indigo-d); display: flex; align-items: center; gap: 6px; }
+.schema-row { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.72fr) 62px minmax(0, 1.2fr) 34px; gap: 6px; margin-bottom: 6px; align-items: center; }
+.schema-row input, .schema-row select { width: 100%; border: 1.5px solid var(--line); border-radius: 9px; background: #fff; padding: 7px 8px; font-size: 12.5px; font-weight: 600; outline: none; min-width: 0; }
+.schema-row .rq { display: flex; align-items: center; justify-content: flex-start; font-size: 11px; font-weight: 800; color: var(--muted); gap: 3px; white-space: nowrap; }
+.schema-row .rq input { width: 14px; height: 14px; padding: 0; accent-color: var(--indigo); }
+.schema-row .rm { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--red); font-weight: 900; font-size: 14px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.schema-row .rm:hover { background: var(--red-soft); }
+.preview-panel { position: sticky; top: 80px; }
+.preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.preview-head h3 { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; }
+.preview-head h3 svg { width: 28px; height: 28px; }
+.preview-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16); }
+
+/* ───── Safety ───── */
+.safety-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 16px; align-items: start; }
+.safe-list { display: flex; flex-direction: column; gap: 8px; }
+.safe-item {
+  display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 14px;
+  padding: 11px 12px; background: #fff; cursor: pointer; transition: border-color .12s ease, background .12s ease;
+}
+.safe-item:hover { border-color: #C9CBF8; }
+.safe-item input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--indigo); flex: 0 0 auto; }
+.safe-item .txt { min-width: 0; flex: 1 1 auto; }
+.safe-item .t { font-size: 14px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.safe-item .d { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.safe-item .w { font-size: 11px; font-weight: 800; background: var(--line-2); color: #555C8C; border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.safe-item .must { font-size: 11px; font-weight: 900; background: var(--pink-soft); color: #B42575; border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.safe-item.on { border-color: #C5C2FA; background: linear-gradient(135deg, #F4F5FF 0%, #FDF2FA 100%); }
+.grade-card { background: linear-gradient(160deg, #2B2360 0%, #4F46E5 55%, #7C3AED 100%); color: #fff; border-radius: 22px; padding: 20px; position: relative; overflow: hidden; }
+.grade-card::after { content: ""; position: absolute; right: -50px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 65%); }
+.grade-top { display: flex; align-items: center; gap: 14px; }
+.ring { flex: 0 0 auto; width: 108px; height: 108px; position: relative; }
+.ring svg { width: 108px; height: 108px; transform: rotate(-90deg); }
+.ring .num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+.ring .num b { font-size: 26px; font-weight: 900; }
+.ring .num small { font-size: 10.5px; font-weight: 700; opacity: .82; }
+.grade-letter { font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+.grade-desc { font-size: 13px; opacity: .92; font-weight: 600; margin-top: 3px; line-height: 1.5; }
+.grade-reason { margin-top: 12px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.grade-meter { margin-top: 14px; }
+.meter-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; position: relative; }
+.meter-track i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #34D399, #FDE047, #F472B6); border-radius: 999px; transition: width .25s ease; }
+.meter-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: .82; margin-top: 5px; }
+.flow3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.flow-step { background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 9px 10px; }
+.flow-step b { display: block; font-size: 12.5px; font-weight: 900; }
+.flow-step span { font-size: 11.5px; opacity: .88; font-weight: 600; line-height: 1.4; display: block; margin-top: 2px; }
+.safety-side-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+.safety-extra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.mini-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 13px; box-shadow: var(--shadow-sm); }
+.mini-card b { display: block; font-size: 13.5px; font-weight: 900; }
+.mini-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+
+/* ───── Benchmark ───── */
+.bench-filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+.bench-table-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+table.bench { width: 100%; min-width: 1100px; border-collapse: collapse; font-size: 12.6px; table-layout: fixed; }
+table.bench th {
+  text-align: left; font-size: 12px; font-weight: 900; color: #fff; background: var(--grad-main);
+  padding: 11px 12px; white-space: nowrap; position: sticky; top: 0;
+}
+table.bench td { padding: 11px 10px; vertical-align: top; border-top: 1px solid var(--line); line-height: 1.5; color: var(--ink-2); }
+table.bench tbody tr:nth-child(even) td { background: #FAFBFF; }
+table.bench td.type { font-weight: 900; color: var(--ink); font-size: 13.2px; min-width: 150px; }
+table.bench td .reg { display: inline-block; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 2px 8px; margin-bottom: 5px; }
+.reg.global { background: var(--indigo-soft); color: var(--indigo-d); }
+.reg.kr { background: var(--pink-soft); color: #B42575; }
+.reg.public { background: var(--cyan-soft); color: #08748A; }
+table.bench td ul { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+table.bench td ul li { padding-left: 12px; position: relative; }
+table.bench td ul li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--grad-main); }
+table.bench td .src { display: block; font-size: 11.2px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.bench-cards { display: none; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.bench-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 15px; box-shadow: var(--shadow-sm); }
+.bench-card h4 { font-size: 15.5px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 3px; }
+.bench-card dl { margin: 8px 0 0; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 5px 8px; font-size: 12.6px; }
+.bench-card dt { font-weight: 900; color: var(--indigo-d); }
+.bench-card dd { margin: 0; color: var(--ink-2); line-height: 1.5; }
+.bench-card .adopt { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 5px; }
+.bench-card .adopt span { font-size: 11.5px; font-weight: 800; background: var(--green-soft); color: #066C50; border-radius: 7px; padding: 3px 8px; }
+.bench-card .src { display: block; margin-top: 8px; font-size: 11.3px; color: var(--muted); font-weight: 600; }
+.market-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.mstat { border-radius: 20px; padding: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+.mstat .big { font-size: 21px; font-weight: 900; letter-spacing: -0.03em; background: var(--grad-main); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.25; }
+.mstat .lb { font-size: 13px; font-weight: 800; margin-top: 4px; color: var(--ink); }
+.mstat .sb { font-size: 11.8px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+.mstat .sr { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 6px; }
+.adopt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin-top: 14px; list-style: none; }
+.adopt-list li { display: flex; gap: 8px; font-size: 13.3px; font-weight: 600; color: var(--ink-2); line-height: 1.5; }
+.adopt-list li .dot { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 7px; background: var(--grad-main); color: #fff; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.sub-h3 { font-size: 17px; font-weight: 900; letter-spacing: -0.03em; margin: 22px 0 2px; display: flex; align-items: center; gap: 8px; }
+.sub-h3 svg { width: 26px; height: 26px; }
+
+/* ───── Revenue ───── */
+.rev-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 16px; align-items: start; }
+.rev-controls { display: flex; flex-direction: column; gap: 11px; }
+.slider-row { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fff; }
+.slider-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+.slider-head output { font-size: 13.5px; font-weight: 900; color: var(--indigo-d); white-space: nowrap; }
+.slider-row input[type="range"] { width: 100%; margin: 7px 0 0; accent-color: var(--violet); height: 24px; }
+.slider-sub { font-size: 11.5px; color: var(--muted); }
+.rev-out { position: sticky; top: 80px; }
+.rev-hero { background: linear-gradient(150deg, #1E1B4B 0%, #4F46E5 52%, #EC4899 120%); color: #fff; border-radius: 22px; padding: 20px; position: relative; overflow: hidden; }
+.rev-hero::after { content: ""; position: absolute; right: -40px; top: -50px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 65%); }
+.rev-hero .k { font-size: 12px; font-weight: 800; opacity: .85; }
+.rev-hero .v { font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; margin-top: 3px; }
+.rev-hero .sub { font-size: 12.5px; font-weight: 600; opacity: .88; margin-top: 5px; }
+.rev-lines { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+.rev-line { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.rev-line .top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; }
+.rev-line .top span:last-child { font-weight: 900; color: var(--ink); white-space: nowrap; }
+.rev-line .track { height: 8px; background: var(--line-2); border-radius: 999px; margin-top: 6px; overflow: hidden; }
+.rev-line .track i { display: block; height: 100%; border-radius: 999px; }
+.rev-line .pct { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+.rev-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px; min-width: 0; }
+.kpi .k { font-size: 11px; font-weight: 800; color: var(--muted); }
+.kpi .v { font-size: 15.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
+.gate { margin-top: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 13px; }
+.gate .gt { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; }
+.gate .track { height: 10px; background: var(--line-2); border-radius: 999px; margin-top: 7px; overflow: hidden; }
+.gate .track i { display: block; height: 100%; background: var(--grad-mint); border-radius: 999px; }
+.gate .gn { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 5px; line-height: 1.45; }
+.scen-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.scen { border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.scen:hover { background: var(--indigo-soft); border-color: #C9CBF8; }
+.scen[aria-pressed="true"] { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+.note { font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 10px; display: flex; gap: 6px; align-items: flex-start; }
+
+/* ───── About ───── */
+.about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.about-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: var(--shadow-sm); }
+.about-card .ico { width: 52px; height: 52px; margin-bottom: 10px; }
+.about-card .ico svg { width: 52px; height: 52px; }
+.about-card h3 { font-size: 17px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 6px; }
+.about-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.66; }
+
+.notice {
+  margin-top: 18px; border-radius: 20px; padding: 16px 18px;
+  background: linear-gradient(135deg, #FFF7E8 0%, #FFF0F6 60%, #EEF4FF 100%);
+  border: 1px solid #F3E1C3; font-size: 12.8px; color: #5A4632; line-height: 1.65;
+}
+.notice b { color: #8C4E04; font-weight: 900; }
+.notice ul { margin-top: 6px; padding-left: 16px; list-style: disc; display: flex; flex-direction: column; gap: 3px; }
+
+.footer { margin-top: 40px; padding: 26px 0 40px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.7); }
+.foot-in { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.foot-brand { display: flex; align-items: center; gap: 9px; font-weight: 900; color: var(--ink); font-size: 14px; }
+.foot-brand svg { width: 30px; height: 30px; }
+.foot-links { display: flex; gap: 12px; flex-wrap: wrap; }
+.foot-links a { font-weight: 700; text-decoration: none; }
+.foot-links a:hover { color: var(--indigo-d); }
+
+/* ───── Toast ───── */
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 200;
+  background: #171B3A; color: #fff; font-size: 13.5px; font-weight: 700;
+  padding: 11px 18px; border-radius: 999px; box-shadow: 0 16px 40px rgba(23, 27, 58, 0.3);
+  max-width: calc(100vw - 32px); text-align: center;
+}
+
+/* ───── Responsive ───── */
+@media (max-width: 1060px) {
+  .nav { display: none; }
+  .mob-nav {
+    display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 10px; margin: 0 -24px; padding-left: 24px; padding-right: 24px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .mob-nav::-webkit-scrollbar { display: none; }
+  .mob-nav a {
+    flex: 0 0 auto; text-decoration: none; font-size: 12.5px; font-weight: 800; color: var(--ink-2);
+    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; white-space: nowrap;
+  }
+  .mob-nav a:hover { background: var(--indigo-soft); color: var(--indigo-d); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero-visual { max-width: 640px; }
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .market-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .builder-grid, .rev-grid, .sim-wrap, .safety-grid { grid-template-columns: minmax(0, 1fr); }
+  .preview-panel, .rev-out { position: static; }
+  .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-box { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .wrap { padding: 0 16px; }
+  .mob-nav { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+  .topbar-in { height: 60px; }
+  .brand-mark, .brand-mark svg { width: 38px; height: 38px; }
+  .brand-txt strong { font-size: 15px; }
+  .brand-txt small { font-size: 10px; }
+  .install-btn { padding: 8px 11px; font-size: 12.5px; border-radius: 11px; }
+  .hero { padding: 26px 0 14px; }
+  .hero-lead { font-size: 15px; }
+  .hero-visual { border-radius: 24px; padding: 10px; }
+  .hero-float { font-size: 11px; padding: 6px 9px; }
+  .hf1 { top: 14px; right: 12px; }
+  .hf2 { bottom: 12px; left: 12px; }
+  .stats { grid-template-columns: minmax(0, 1fr); gap: 9px; margin-top: 20px; }
+  .stat { padding: 13px 15px; }
+  .stat .v { font-size: 19px; }
+  .section { padding: 34px 0 6px; }
+  .sec-num { width: 40px; height: 40px; border-radius: 13px; font-size: 13px; }
+  .panel { padding: 15px; border-radius: 20px; }
+  .cat-grid { grid-template-columns: minmax(0, 1fr); }
+  .toolbar { grid-template-columns: minmax(0, 1fr); }
+  .cat-line { min-height: 0; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .checks { grid-template-columns: minmax(0, 1fr); }
+  .schema-row { grid-template-columns: minmax(0, 1fr) 82px 60px 34px; }
+  .schema-row .f-desc { grid-column: 1 / -1; grid-row: 2; }
+  .schema-row .rm { grid-column: 4; grid-row: 1; justify-self: end; }
+  .safety-extra { grid-template-columns: minmax(0, 1fr); }
+  .adopt-list { grid-template-columns: minmax(0, 1fr); }
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .market-stats { grid-template-columns: minmax(0, 1fr); }
+  .rev-kpis { grid-template-columns: minmax(0, 1fr); }
+  .flow3 { grid-template-columns: minmax(0, 1fr); }
+  .bench-table-wrap { display: none; }
+  .bench-cards { display: grid; }
+  .modal { padding: 16px 14px 14px; border-radius: 20px; max-height: 90vh; }
+  .modal-head h3 { font-size: 16.5px; }
+  .toast { bottom: 76px; }
+}
+
+@media (max-width: 480px) {
+  .eyebrow .sep { display: none; }
+}
+
+@media (max-width: 420px) {
+  .hero-cta .btn { width: 100%; }
+  .cat-actions { flex-wrap: wrap; }
+  .cat-actions .btn { flex: 1 1 44%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalog">본문으로 바로가기</a>
+
+<header class="topbar" id="top">
+  <div class="wrap">
+    <div class="topbar-in">
+      <a class="brand" href="#top" aria-label="에이전트 중개소 1번지 홈으로">
+        <span class="brand-mark" data-icon="logo"></span>
+        <span class="brand-txt">
+          <strong>에이전트 중개소 1번지</strong>
+          <small>Agent Brokerage 1st · 무료 PWA</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#catalog">카탈로그</a>
+        <a href="#agent">에이전트 호출</a>
+        <a href="#builder">매니페스트</a>
+        <a href="#safety">안전 등급</a>
+        <a href="#bench">벤치마크</a>
+        <a href="#revenue">수익 시뮬</a>
+        <a href="#about">소개</a>
+      </nav>
+      <button id="installBtnTop" class="btn install-btn" type="button" aria-label="앱 설치 안내 열기">📲 앱 설치</button>
+    </div>
+    <nav class="mob-nav" aria-label="모바일 섹션 바로가기">
+      <a href="#catalog">카탈로그</a>
+      <a href="#agent">에이전트 호출</a>
+      <a href="#builder">매니페스트</a>
+      <a href="#safety">안전 등급</a>
+      <a href="#bench">벤치마크</a>
+      <a href="#revenue">수익 시뮬</a>
+      <a href="#about">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ───────── Hero ───────── -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="dot">✦</span>
+            <span>무료 · 오프라인 PWA</span><span class="sep">|</span>
+            <span>앱부티크 124종 공급</span><span class="sep">|</span>
+            <span>수수료 0원 원칙</span>
+          </div>
+          <h1 id="heroTitle">AI 에이전트가 앱을 고르는 시대,<br><span class="grad-text">앱부티크를 에이전트가 읽는 언어로.</span></h1>
+          <p class="hero-lead">
+            앱을 사람이 눌러 쓰던 시대에서 <b>AI 에이전트가 골라 쓰는 중개</b>의 시대로 넘어갑니다.
+            이 플랫폼은 앱부티크 대표 무료 웹앱을 <b>MCP 도구 정의·agent.json·llms.txt·JSON-LD 스펙 카드</b>로 바꾸고,
+            내 앱의 매니페스트 생성·권한·승인·결제 안전 등급·수익 시뮬레이션까지 한 화면에서 도와드립니다.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#catalog">카탈로그 둘러보기</a>
+            <a class="btn btn-outline btn-lg" href="#builder">내 앱 매니페스트 만들기</a>
+          </div>
+          <p class="hero-note"><span>🛈</span><span>실제 결제·중개 마켓 백엔드가 아닌 <b>카탈로그 설계·매니페스트 생성·안전 점검·수익 시뮬레이션</b> 도구입니다. 입력한 내용은 이 기기에만 저장됩니다.</span></p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 520 400" role="img" aria-label="AI 에이전트가 앱 타일들을 연결하는 3D 일러스트">
+            <defs>
+              <linearGradient id="hvBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#F6F4FF"/><stop offset="1" stop-color="#FFF2FA"/>
+              </linearGradient>
+              <linearGradient id="hvOrb" x1="0.15" y1="0.1" x2="0.9" y2="0.95">
+                <stop offset="0" stop-color="#8B5CF6"/><stop offset="0.5" stop-color="#4F46E5"/><stop offset="1" stop-color="#2563EB"/>
+              </linearGradient>
+              <radialGradient id="hvOrbHi" cx="0.3" cy="0.22" r="0.5">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hvBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+              <linearGradient id="hvPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9A8D4"/><stop offset="1" stop-color="#DB2777"/></linearGradient>
+              <linearGradient id="hvAmber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD34D"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+              <linearGradient id="hvMint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+              <linearGradient id="hvPlat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0E1FF"/><stop offset="1" stop-color="#C7C9FA"/></linearGradient>
+              <filter id="hvSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4F46E5" flood-opacity="0.22"/></filter>
+              <filter id="hvSh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#171B3A" flood-opacity="0.18"/></filter>
+            </defs>
+
+            <rect x="0" y="0" width="520" height="400" rx="22" fill="url(#hvBg)"/>
+            <circle cx="76" cy="330" r="70" fill="#C7D2FE" opacity="0.30"/>
+            <circle cx="452" cy="86" r="64" fill="#FBCFE8" opacity="0.36"/>
+            <circle cx="264" cy="150" r="150" fill="#DDD6FE" opacity="0.22"/>
+
+            <!-- platform -->
+            <ellipse cx="260" cy="330" rx="182" ry="32" fill="#B9BCF5" opacity="0.45"/>
+            <ellipse cx="260" cy="322" rx="168" ry="26" fill="url(#hvPlat)"/>
+
+            <!-- dashed connectors -->
+            <g fill="none" stroke="#8B8DF0" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 9">
+              <path d="M214 168 C 168 138, 148 118, 128 104"/>
+              <path d="M306 168 C 348 132, 372 116, 396 100"/>
+              <path d="M206 214 C 160 224, 130 240, 108 256"/>
+              <path d="M314 214 C 362 222, 392 236, 418 246"/>
+            </g>
+
+            <!-- tiles -->
+            <g filter="url(#hvSh)">
+              <rect x="58" y="48" width="92" height="92" rx="26" fill="url(#hvBlue)"/>
+              <rect x="66" y="54" width="76" height="34" rx="17" fill="#FFFFFF" opacity="0.24"/>
+              <g fill="#FFFFFF"><rect x="82" y="96" width="12" height="22" rx="4"/><rect x="100" y="84" width="12" height="34" rx="4"/><rect x="118" y="74" width="12" height="44" rx="4"/></g>
+            </g>
+            <g filter="url(#hvSh)">
+              <rect x="372" y="44" width="92" height="92" rx="26" fill="url(#hvPink)"/>
+              <rect x="380" y="50" width="76" height="34" rx="17" fill="#FFFFFF" opacity="0.24"/>
+              <g fill="#FFFFFF"><rect x="392" y="80" width="22" height="22" rx="6"/><rect x="420" y="80" width="22" height="22" rx="6"/><rect x="392" y="108" width="22" height="22" rx="6"/><rect x="420" y="108" width="22" height="22" rx="6" opacity="0.75"/></g>
+            </g>
+            <g filter="url(#hvSh)">
+              <rect x="36" y="214" width="92" height="92" rx="26" fill="url(#hvAmber)"/>
+              <rect x="44" y="220" width="76" height="34" rx="17" fill="#FFFFFF" opacity="0.28"/>
+              <g fill="#FFFFFF"><path d="M60 284 L60 262 L74 250 L88 262 L88 284 Z"/><rect x="70" y="268" width="8" height="16" rx="2" fill="#F59E0B"/><rect x="94" y="256" width="16" height="28" rx="3"/><rect x="98" y="262" width="8" height="6" rx="2" fill="#F59E0B"/><rect x="98" y="272" width="8" height="6" rx="2" fill="#F59E0B"/></g>
+            </g>
+            <g filter="url(#hvSh)">
+              <rect x="386" y="204" width="92" height="92" rx="26" fill="url(#hvMint)"/>
+              <rect x="394" y="210" width="76" height="34" rx="17" fill="#FFFFFF" opacity="0.24"/>
+              <g fill="#FFFFFF"><path d="M432 240 L458 250 L458 270 C458 282 446 290 432 294 C418 290 406 282 406 270 L406 250 Z"/><path d="M421 266 L430 275 L444 258" fill="none" stroke="#0D9488" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </g>
+
+            <!-- orbit ring -->
+            <ellipse cx="260" cy="190" rx="96" ry="34" fill="none" stroke="#C4B5FD" stroke-width="3" stroke-dasharray="6 8" transform="rotate(-14 260 190)"/>
+
+            <!-- agent orb -->
+            <g filter="url(#hvSh)">
+              <circle cx="260" cy="188" r="64" fill="url(#hvOrb)"/>
+              <circle cx="260" cy="188" r="64" fill="url(#hvOrbHi)"/>
+              <ellipse cx="238" cy="162" rx="26" ry="14" fill="#FFFFFF" opacity="0.34" transform="rotate(-24 238 162)"/>
+              <circle cx="238" cy="180" r="10" fill="#FFFFFF"/><circle cx="282" cy="180" r="10" fill="#FFFFFF"/>
+              <circle cx="241" cy="183" r="4.6" fill="#312E81"/><circle cx="285" cy="183" r="4.6" fill="#312E81"/>
+              <path d="M234 206 Q260 228 286 206" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="260" cy="118" r="7" fill="#FDE047" stroke="#FFFFFF" stroke-width="3"/>
+            </g>
+
+            <!-- sparkles -->
+            <g fill="#F472B6"><path d="M466 160 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/></g>
+            <g fill="#38BDF8"><path d="M24 156 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/></g>
+            <g fill="#FBBF24"><path d="M344 306 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/></g>
+            <g fill="#A78BFA"><circle cx="146" cy="336" r="5"/><circle cx="396" cy="330" r="4"/><circle cx="250" cy="44" r="4"/></g>
+
+            <!-- bottom pill -->
+            <g>
+              <rect x="126" y="352" width="268" height="34" rx="17" fill="#FFFFFF" stroke="#E0E2FA"/>
+              <circle cx="146" cy="369" r="5" fill="#10B981"/>
+              <text x="158" y="374" font-family="Arial, sans-serif" font-size="13.5" font-weight="700" fill="#3F3A8F">MCP · agent.json · llms.txt · JSON-LD</text>
+            </g>
+          </svg>
+          <div class="hero-float hf1"><i style="background:#10B981"></i> 에이전트 호출 준비 완료</div>
+          <div class="hero-float hf2"><i style="background:#EC4899"></i> 사람 승인선 기본 켜짐</div>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="핵심 지표">
+        <div class="stat"><div class="k">앱부티크 공급 앱</div><div class="v">124종</div><div class="d">실제 라이브 119종 + 예시 5종 · 모두 무료 웹앱</div></div>
+        <div class="stat"><div class="k">2027 미국 에이전틱 이커머스 전망</div><div class="v">약 850억 달러</div><div class="d">미국 전체 이커머스의 3.1% (2029년 9% 수준)</div></div>
+        <div class="stat"><div class="k">AI 에이전트 장터 거래액</div><div class="v">15.7억 → 20.6억 달러</div><div class="d">2026년 → 2027년 · 2035년 178.6억 달러 전망</div></div>
+        <div class="stat"><div class="k">입장료·수수료 원칙</div><div class="v">0원</div><div class="d">무료 유지 · 유료 전환은 사용자 5,000명 도달 후 검토</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 01 Catalog ───────── -->
+  <section class="section" id="catalog" aria-labelledby="catalogTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">01</span>
+          <div>
+            <h2 id="catalogTitle">AI 에이전트 친화형 카탈로그 &amp; 검색기</h2>
+            <p class="sub">앱부티크 대표 무료 웹앱 41종을 예시 카탈로그로 담았습니다. 검색·필터로 찾고, 카드를 누르면 에이전트가 읽을 <b>agent.json · llms.txt · JSON-LD · MCP 도구 정의</b>를 바로 복사할 수 있어요.</p>
+          </div>
+        </div>
+        <div class="sec-tools">
+          <button id="downloadCatalogBtn" class="btn btn-ghost btn-sm" type="button">⬇ 전체 카탈로그 llms.txt</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#4F46E5" stroke-width="2.4"/><path d="M16.5 16.5 L21 21" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <input id="catSearch" type="search" placeholder="앱 이름·기능·태그 검색 (예: 공실, 지원금, 경매, 키워드)" aria-label="카탈로그 검색" autocomplete="off">
+          </div>
+          <select id="catPerm" class="sel" aria-label="권한 필터">
+            <option value="all">권한: 전체</option>
+            <option value="read">읽기 전용만</option>
+            <option value="approval">사람 승인 필수</option>
+          </select>
+          <select id="catPrice" class="sel" aria-label="가격 필터">
+            <option value="all">가격: 전체</option>
+            <option value="free">무료만</option>
+            <option value="partial">부분 유료</option>
+            <option value="sub">구독</option>
+          </select>
+          <select id="catSort" class="sel" aria-label="정렬">
+            <option value="grade">정렬: 신뢰등급순</option>
+            <option value="name">정렬: 이름순</option>
+            <option value="price">정렬: 무료 먼저</option>
+          </select>
+        </div>
+        <div class="chips" id="catChips" role="group" aria-label="카테고리 선택"></div>
+        <div class="cat-meta">
+          <span>검색 결과 <b id="catCount">0</b>종 <span id="catFilterNote"></span></span>
+          <span>기준일 2026-12-25 · 예시 등급은 공개 설명 기준 자가 점검값</span>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+        <div class="empty" id="catEmpty" hidden>조건에 맞는 앱이 없어요. 검색어를 줄이거나 필터를 “전체”로 바꿔 보세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 02 Agent call simulator ───────── -->
+  <section class="section" id="agent" aria-labelledby="agentTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num cool">02</span>
+          <div>
+            <h2 id="agentTitle">에이전트 호출 미리보기</h2>
+            <p class="sub">사람이 말한 요청을 AI 에이전트가 카탈로그에서 앱으로 골라 호출하는 과정을 그대로 재현해 봅니다. 규칙 기반 로컬 시뮬레이션이며 실제 AI·외부 호출이 아닙니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="sim-wrap">
+          <div class="sim-input-side">
+            <div class="sim-examples" id="simExamples" aria-label="예시 요청"></div>
+            <div class="sim-input">
+              <textarea id="simInput" placeholder="예: 포항 상가 공실 수익성 계산해줘" aria-label="에이전트에게 맡길 요청 입력"></textarea>
+            </div>
+            <div class="sec-tools">
+              <button id="simRunBtn" class="btn btn-primary" type="button">✦ 에이전트처럼 골라 보기</button>
+              <button id="simClearBtn" class="btn btn-ghost" type="button">지우기</button>
+            </div>
+          </div>
+          <div class="sim-out" id="simOut" aria-live="polite">
+            <div class="sim-empty">요청을 입력하고 <b>에이전트처럼 골라 보기</b>를 눌러 주세요.<br>요청 해석 → 카탈로그 검색 → 도구 선택 → 권한·승인 게이트 → 호출 예시까지 4단계로 보여 드립니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 03 Manifest builder ───────── -->
+  <section class="section" id="builder" aria-labelledby="builderTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">03</span>
+          <div>
+            <h2 id="builderTitle">에이전트 호출 스펙(매니페스트) 빌더</h2>
+            <p class="sub">내 앱 이름·주소·입출력 스키마·가격·권한을 입력하면 <b>agent.json / llms.txt / JSON-LD / MCP 도구 정의</b>가 즉시 만들어집니다. 복사·다운로드하고 자동으로 이 기기에 저장하세요.</p>
+          </div>
+        </div>
+        <div class="sec-tools">
+          <button id="fillSampleBtn" class="btn btn-soft btn-sm" type="button">예시 값 채우기</button>
+          <button id="resetBuilderBtn" class="btn btn-ghost btn-sm" type="button">처음부터</button>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <form class="panel" id="builderForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fName">앱 이름 (국문) <span class="req">필수</span></label>
+              <input id="fName" type="text" placeholder="예: 마이 상가 분석기" maxlength="60" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="fNameEn">앱 이름 (영문)</label>
+              <input id="fNameEn" type="text" placeholder="예: My Store Analyzer" maxlength="60" autocomplete="off">
+            </div>
+            <div class="field full">
+              <label for="fLine">한 줄 소개 <span class="req">필수</span></label>
+              <input id="fLine" type="text" placeholder="에이전트가 이 앱을 고를 이유를 한 문장으로" maxlength="120">
+            </div>
+            <div class="field full">
+              <label for="fUrl">라이브 주소 (https) <span class="req">필수</span></label>
+              <input id="fUrl" type="url" placeholder="https://example.com/app/" inputmode="url">
+              <div class="err" id="fUrlErr" hidden>https로 시작하는 주소를 입력해 주세요.</div>
+            </div>
+            <div class="field">
+              <label for="fCat">카테고리</label>
+              <select id="fCat">
+                <option value="pub">공공·혜택</option>
+                <option value="auc">경매</option>
+                <option value="est">부동산·중개</option>
+                <option value="mkt">상권·마케팅</option>
+                <option value="off">업무·AI</option>
+                <option value="life">생활·여행·건강</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fPrice">가격 모델</label>
+              <select id="fPrice">
+                <option value="free">무료 (0원)</option>
+                <option value="partial">부분 유료</option>
+                <option value="sub">구독</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fPriceKrw">월 가격 (원, 무료면 0)</label>
+              <input id="fPriceKrw" type="number" min="0" step="100" value="0" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="fContact">운영자 · 연락처</label>
+              <input id="fContact" type="text" placeholder="예: 운영자 이메일 또는 문의 페이지" maxlength="80">
+            </div>
+            <div class="field full">
+              <label for="fTags">검색 태그 (쉼표 구분)</label>
+              <input id="fTags" type="text" placeholder="상가, 임대, 수지, 포항" maxlength="120">
+            </div>
+            <div class="field full">
+              <label for="fOutDesc">출력(결과) 설명</label>
+              <textarea id="fOutDesc" placeholder="예: { score, breakeven_months, top_biz_types[] }">예: {"score":0,"breakeven_months":0,"summary":""}</textarea>
+            </div>
+          </div>
+
+          <div class="schema-block">
+            <div class="schema-head">
+              <h4>권한 범위 · 데이터 처리</h4>
+            </div>
+            <div class="checks" id="builderChecks">
+              <label class="check"><input type="checkbox" data-perm="read_only" checked><span>읽기 전용 도구 제공<small>계산·조회만 하고 바깥에 아무것도 쓰지 않음</small></span></label>
+              <label class="check"><input type="checkbox" data-perm="writes"><span>쓰기 기능 포함<small>발송·예약·주문 변경 등</small></span></label>
+              <label class="check"><input type="checkbox" data-perm="approval" checked><span>결제·확정은 사람 승인 필수<small>에이전트는 최종 실행을 대신하지 않음</small></span></label>
+              <label class="check"><input type="checkbox" data-perm="local_only" checked><span>개인정보 기기 저장만<small>서버로 보내지 않음</small></span></label>
+            </div>
+          </div>
+
+          <div class="schema-block">
+            <div class="schema-head">
+              <h4>입력 스키마</h4>
+              <button class="btn btn-soft btn-xs" type="button" id="addInputBtn">＋ 필드 추가</button>
+            </div>
+            <div id="inputRows"></div>
+          </div>
+
+          <div class="schema-block">
+            <div class="schema-head">
+              <h4>출력 스키마 (선택)</h4>
+              <button class="btn btn-soft btn-xs" type="button" id="addOutputBtn">＋ 필드 추가</button>
+            </div>
+            <div id="outputRows"></div>
+          </div>
+        </form>
+
+        <div class="panel preview-panel">
+          <div class="preview-head">
+            <h3><span data-icon="builder"></span> 생성 결과 <span class="live-dot" aria-hidden="true"></span></h3>
+            <span class="src" style="font-size:11.5px;color:var(--muted);font-weight:700">입력하는 즉시 갱신 · 이 기기에 자동 저장</span>
+          </div>
+          <div class="tabs" role="tablist" aria-label="생성 파일 선택">
+            <button class="tab" role="tab" data-file="agent.json" aria-selected="true" type="button">agent.json</button>
+            <button class="tab" role="tab" data-file="llms.txt" aria-selected="false" type="button">llms.txt</button>
+            <button class="tab" role="tab" data-file="JSON-LD" aria-selected="false" type="button">JSON-LD</button>
+            <button class="tab" role="tab" data-file="MCP tool" aria-selected="false" type="button">MCP 도구 정의</button>
+            <button class="tab" role="tab" data-file="에이전트 프롬프트" aria-selected="false" type="button">호출 예시</button>
+          </div>
+          <pre class="code" id="builderPreview" tabindex="0" aria-label="생성된 매니페스트 미리보기"></pre>
+          <div class="preview-actions">
+            <button class="btn btn-primary btn-sm" id="copyPreviewBtn" type="button">📋 이 파일 복사</button>
+            <button class="btn btn-outline btn-sm" id="downloadPreviewBtn" type="button">⬇ 이 파일 다운로드</button>
+            <button class="btn btn-ghost btn-sm" id="downloadAllBtn" type="button">⬇ agent.json + llms.txt 저장</button>
+          </div>
+          <p class="note"><span>🛈</span><span>생성된 파일은 초안입니다. 실제 배포 전 주소가 공개 https로 열리는지, 권한 설명이 실제 동작과 맞는지 확인해 주세요.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 04 Safety grade ───────── -->
+  <section class="section" id="safety" aria-labelledby="safetyTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num warm">04</span>
+          <div>
+            <h2 id="safetyTitle">신뢰 · 권한 · 결제 안전 등급 자가 진단</h2>
+            <p class="sub">에이전트가 앱을 자동으로 부르기 전에 확인해야 할 12항목입니다. 체크하면 100점 만점 점수와 A~C 등급, 부족한 항목 TOP 3를 알려 드려요. <b>필수 3항목</b>을 모두 충족해야 A 등급이 나옵니다.</p>
+          </div>
+        </div>
+        <div class="sec-tools">
+          <button id="resetSafetyBtn" class="btn btn-ghost btn-sm" type="button">체크 초기화</button>
+        </div>
+      </div>
+
+      <div class="safety-grid">
+        <div class="panel">
+          <div class="safe-list" id="safeList"></div>
+        </div>
+        <div>
+          <div class="grade-card" id="gradeCard">
+            <div class="grade-top">
+              <div class="ring" aria-hidden="true">
+                <svg viewBox="0 0 108 108">
+                  <circle cx="54" cy="54" r="44" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="12"/>
+                  <circle id="gradeRing" cx="54" cy="54" r="44" fill="none" stroke="#FDE047" stroke-width="12" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+                </svg>
+                <div class="num"><b id="gradeScore">0</b><small>/ 100점</small></div>
+              </div>
+              <div>
+                <div class="grade-letter" id="gradeLetter">C</div>
+                <div class="grade-desc" id="gradeDesc">항목을 체크하면 등급이 계산됩니다.</div>
+              </div>
+            </div>
+            <div class="grade-meter">
+              <div class="meter-track"><i id="gradeBar" style="width:0%"></i></div>
+              <div class="meter-labels"><span>C · 0~64</span><span>B · 65~84</span><span>A · 85~100</span></div>
+            </div>
+            <div class="grade-reason" id="gradeReason">필수 3항목: 읽기 전용 우선 · 쓰기 전 사람 승인 · 결제는 사람이 직접</div>
+            <div class="flow3" aria-label="결제 안전 3단계">
+              <div class="flow-step"><b>① 탐색</b><span>에이전트가 읽기 전용으로 앱을 찾고 계산</span></div>
+              <div class="flow-step"><b>② 승인 요청</b><span>주문서·초안을 사람에게 보여 주고 확인 요청</span></div>
+              <div class="flow-step"><b>③ 사람이 실행</b><span>결제·예약 확정·발송은 사람이 직접 누름</span></div>
+            </div>
+            <div class="safety-side-actions">
+              <button id="copyGradeBtn" class="btn btn-sm" type="button" style="background:#fff;color:#3D34C9">📋 등급 카드 복사</button>
+            </div>
+          </div>
+          <div class="safety-extra" id="safetyExtra" style="grid-template-columns:minmax(0,1fr)"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 05 Benchmark ───────── -->
+  <section class="section" id="bench" aria-labelledby="benchTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num cool">05</span>
+          <div>
+            <h2 id="benchTitle">글로벌 · 국내 벤치마크 비교 매트릭스</h2>
+            <p class="sub">국내외 대표 플랫폼 12종을 공개 문서·보도로 확인해 장점만 추렸습니다. 화면 표기 원칙상 비공개 브랜드·기업 실명은 <b>유형 이름</b>으로 순화했고, 수치는 확인 기준일과 함께 적었습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="bench-filters" id="benchFilters" role="group" aria-label="지역 필터">
+          <button class="chip" data-region="all" aria-pressed="true" type="button">전체 12</button>
+          <button class="chip" data-region="global" aria-pressed="false" type="button">글로벌 8</button>
+          <button class="chip" data-region="kr" aria-pressed="false" type="button">국내 3</button>
+          <button class="chip" data-region="public" aria-pressed="false" type="button">공공 1</button>
+        </div>
+        <div class="bench-table-wrap">
+          <table class="bench" id="benchTable">
+            <colgroup><col style="width:13%"><col style="width:16.5%"><col style="width:13.5%"><col style="width:13%"><col style="width:11%"><col style="width:13.5%"><col style="width:19.5%"></colgroup>
+            <thead>
+              <tr>
+                <th scope="col">유형 · 대표 모델</th>
+                <th scope="col">규모 · 수치 (기준일)</th>
+                <th scope="col">수수료 · 판매 조건</th>
+                <th scope="col">검색 · 노출</th>
+                <th scope="col">연결 규격</th>
+                <th scope="col">안전 · 검증</th>
+                <th scope="col">가져온 장점</th>
+              </tr>
+            </thead>
+            <tbody id="benchBody"></tbody>
+          </table>
+        </div>
+        <div class="bench-cards" id="benchCards"></div>
+      </div>
+
+      <h3 class="sub-h3"><span data-icon="market"></span> 시장 규모 스냅샷</h3>
+      <p class="sub" style="font-size:13px;color:var(--muted)">자료마다 ‘에이전틱’의 정의와 지역이 달라 숫자를 단순 비교하면 안 됩니다. 아래는 각 출처가 밝힌 정의 그대로 적었습니다.</p>
+      <div class="market-stats" id="marketStats"></div>
+
+      <h3 class="sub-h3"><span data-icon="safety"></span> 장점만 추린 통합 원칙 8가지</h3>
+      <ul class="adopt-list" id="adoptList"></ul>
+    </div>
+  </section>
+
+  <!-- ───────── 06 Revenue ───────── -->
+  <section class="section" id="revenue" aria-labelledby="revTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num mint">06</span>
+          <div>
+            <h2 id="revTitle">수수료 · 수익 시뮬레이터</h2>
+            <p class="sub">앱부티크 원칙은 <b>기본 무료 유지 + 사용자 5,000명 도달 시 부분 유료(구독·API 호출·추천 제휴) 검토</b>입니다. 슬라이더를 움직여 월 매출 구성을 가늠해 보세요. 모든 값은 예시 가정이며 수익을 보장하지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rev-grid">
+        <div class="panel">
+          <div class="scen-row" id="scenRow" role="group" aria-label="시나리오 프리셋">
+            <button class="scen" data-scen="now" type="button">지금 · 전면 무료</button>
+            <button class="scen" data-scen="gate5k" aria-pressed="true" type="button">5,000명 기준</button>
+            <button class="scen" data-scen="global" type="button">글로벌 확장 (5만)</button>
+          </div>
+          <div class="rev-controls" id="revControls" style="margin-top:12px"></div>
+        </div>
+
+        <div class="rev-out" id="revOut" aria-live="polite">
+          <div class="rev-hero">
+            <div class="k">월 순수입 (결제 수수료 차감 후)</div>
+            <div class="v" id="revNet">0원</div>
+            <div class="sub" id="revNetSub">월 매출 총액 0원 · 연 환산 0원</div>
+          </div>
+          <div class="rev-lines" id="revLines"></div>
+          <div class="rev-kpis">
+            <div class="kpi"><div class="k">사용자 1인당 월 매출(ARPU)</div><div class="v" id="revArpu">0원</div></div>
+            <div class="kpi"><div class="k">공급 앱 1종당 월 기여</div><div class="v" id="revPerApp">0원</div></div>
+            <div class="kpi"><div class="k">결제 수수료 차감액</div><div class="v" id="revFee">0원</div></div>
+          </div>
+          <div class="gate">
+            <div class="gt"><span>5,000명 기준선까지</span><span id="gatePct">0%</span></div>
+            <div class="track"><i id="gateBar" style="width:0%"></i></div>
+            <div class="gn" id="gateNote"></div>
+          </div>
+          <p class="note"><span>🛈</span><span>구독·API 호출·추천 제휴·입점 수수료(기본 0원)의 단순 합산 모델입니다. 실제 수익은 전환율·이용률·환불·세금에 따라 달라지며, 이 화면은 투자·수익 권유가 아닙니다.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── About ───────── -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">07</span>
+          <div>
+            <h2 id="aboutTitle">이 플랫폼은? · 사용 방법 · 추천 대상</h2>
+          </div>
+        </div>
+      </div>
+      <div class="about-grid" id="aboutGrid"></div>
+
+      <div class="notice" id="honestNotice">
+        <b>꼭 읽어 주세요.</b>
+        <ul>
+          <li>이 앱은 실제 결제·예약·중개가 일어나는 라이브 마켓 백엔드가 아닙니다. <b>카탈로그 설계 · 매니페스트 생성 · 안전 점검 · 수익 시뮬레이션</b>을 브라우저 안에서 돕는 무료 도구입니다.</li>
+          <li>카탈로그의 41종은 앱부티크 공개 목록 중 대표 예시이며, 신뢰등급은 공개 설명을 바탕으로 한 자가 점검 예시값입니다. 실제 앱의 기능·요금·정책은 각 앱에서 확인하세요.</li>
+          <li>벤치마크 수치는 공개 문서·보도·외부 집계를 2026-12-25에 확인해 정리한 참고값이며, 시점에 따라 달라질 수 있습니다. 비교표의 유형 이름은 비공개 브랜드·기업 실명을 일반 표현으로 순화한 것입니다.</li>
+          <li>시장 전망치·수익 시뮬레이션은 예시 가정이며 수익을 보장하지 않습니다. 의료·법률·세무·투자 판단의 근거로 쓰지 마세요.</li>
+          <li>입력한 내용은 외부 서버로 보내지 않고 이 브라우저(localStorage)에만 저장됩니다. 외부 자산·저작권 0건, 아이콘·일러스트 모두 자체 제작입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><span data-icon="logo"></span> 에이전트 중개소 1번지</div>
+    <div>무료 · 오프라인 PWA · 수수료 0원 원칙 · 기준일 2026-12-25</div>
+    <div class="foot-links">
+      <a href="https://a01047442488-oss.github.io/korea-free-hub/app-boutique/" target="_blank" rel="noopener">앱부티크 열기 ↗</a>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- 카탈로그 스펙 카드 모달 -->
+<div id="specModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="specTitle">
+    <div class="modal-head">
+      <h3 id="specTitle"><span id="specIcon" data-icon="catalog"></span><span id="specName">앱 이름</span></h3>
+      <button id="specCloseBtn" class="icon-btn" type="button" aria-label="스펙 카드 닫기">✕</button>
+    </div>
+    <div class="spec-meta" id="specMeta"></div>
+    <p class="modal-note" id="specLine"></p>
+    <div class="tabs" role="tablist" aria-label="스펙 파일 선택" id="specTabs">
+      <button class="tab" data-spec="agent.json" aria-selected="true" type="button">agent.json</button>
+      <button class="tab" data-spec="llms.txt" aria-selected="false" type="button">llms.txt</button>
+      <button class="tab" data-spec="JSON-LD" aria-selected="false" type="button">JSON-LD</button>
+      <button class="tab" data-spec="MCP tool" aria-selected="false" type="button">MCP 도구 정의</button>
+    </div>
+    <pre class="code" id="specCode" tabindex="0"></pre>
+    <div class="modal-actions">
+      <button id="specCopyBtn" class="btn btn-primary btn-sm" type="button">📋 복사</button>
+      <button id="specDownloadBtn" class="btn btn-outline btn-sm" type="button">⬇ 다운로드</button>
+      <button id="specCloseBtn2" class="btn btn-ghost btn-sm" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 앱 설치 안내 모달 -->
+<div id="installModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-head">
+      <h3 id="installTitle">📲 홈 화면에 앱처럼 설치하기</h3>
+      <button id="installCloseBtn" class="icon-btn" type="button" aria-label="설치 안내 닫기">✕</button>
+    </div>
+    <p class="modal-note">이 앱은 PWA(설치형 웹 앱)라서 인터넷이 없어도 열리고, 입력한 내용은 이 기기에만 저장됩니다. 브라우저 메뉴에 “설치” 또는 “홈 화면에 추가”가 보이면 바로 설치할 수 있어요.</p>
+    <div class="install-steps">
+      <div class="step"><b>🤖 안드로이드 · Chrome</b>주소창 오른쪽 ⋮ 메뉴 → “앱 설치” 또는 “홈 화면에 추가”를 누르세요.</div>
+      <div class="step"><b>🪟 인앱 브라우저로 열려 있다면</b>오른쪽 위 ⋮ 메뉴 → “Chrome으로 열기”(또는 기본 브라우저로 열기)를 누른 뒤 위 방법으로 설치하세요.</div>
+      <div class="step"><b>🍎 아이폰 · Safari</b>하단 공유 버튼 → “홈 화면에 추가” → “추가”를 누르세요.</div>
+      <div class="step"><b>💻 PC · Chrome / Edge</b>주소창 오른쪽의 설치 아이콘(⊕ 모양)을 누르거나 메뉴 → “앱으로 설치”를 선택하세요.</div>
+    </div>
+    <div class="modal-actions">
+      <button id="installNowBtn" class="btn btn-primary" type="button" hidden>지금 설치하기</button>
+      <button id="installCloseBtn2" class="btn btn-ghost" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 직접 복사 안내 모달 -->
+<div id="copyModal" class="modal-backdrop" hidden>
+  <div class="modal copy-modal" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+    <div class="modal-head">
+      <h3 id="copyTitle">📋 직접 복사해 주세요</h3>
+      <button id="copyCloseBtn" class="icon-btn" type="button" aria-label="복사 안내 닫기">✕</button>
+    </div>
+    <p class="modal-note">자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 전체 선택한 뒤 복사해 사용해 주세요.</p>
+    <textarea id="copyFallbackText" readonly aria-label="복사할 내용"></textarea>
+    <div class="modal-actions">
+      <button id="copySelectBtn" class="btn btn-primary" type="button">전체 선택</button>
+      <button id="copyCloseBtn2" class="btn btn-ghost" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+
+<script>
+/* =========================================================
+   에이전트 중개소 1번지 (Agent Brokerage 1st) — 데이터
+   · 카탈로그 예시(앱부티크 라이브 앱 124종 중 대표 41종)
+   · 벤치마크 매트릭스(글로벌·국내·공공, 비공개 브랜드명은 일반 표현으로 순화)
+   · 신뢰·권한·결제 안전 등급 자가진단 12항목
+   기준일: 2026-12-25
+   ========================================================= */
+var DATA_DATE = '2026-12-25';
+
+var CATS = [
+  { key: 'all',  label: '전체',            icon: 'grid' },
+  { key: 'pub',  label: '공공·혜택',        icon: 'public' },
+  { key: 'auc',  label: '경매',            icon: 'gavel' },
+  { key: 'est',  label: '부동산·중개',      icon: 'estate' },
+  { key: 'mkt',  label: '상권·마케팅',      icon: 'market' },
+  { key: 'off',  label: '업무·AI',          icon: 'robot' },
+  { key: 'life', label: '생활·여행·건강',    icon: 'life' }
+];
+
+var PRICE_LABEL = { free: '무료', partial: '부분 유료', sub: '구독' };
+var PERM_LABEL = { read: '읽기 전용', approval: '사람 승인 필수' };
+var GRADE_LABEL = { A: 'A · 자동 호출 권장', B: 'B · 사람 확인 병행', C: 'C · 보강 필요' };
+
+/* ─────────────────────────────────────────────────────────
+   카탈로그 예시 41종
+   inputs: [키, 타입(string|number|boolean|enum), 설명, 예시값]
+   ───────────────────────────────────────────────────────── */
+var CATALOG = [
+  /* ── 공공·혜택 ── */
+  {
+    id: 'public-demand-1st', name: '공공수요 1번지', en: 'Public Demand 1st', cat: 'pub',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/public-demand-1st/',
+    line: '공고문을 7대 수요로 분류하고 직접 공급·정식 중개·공급처 매칭·공동수급 4경로로 연결합니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'analyze_public_demand',
+    tags: ['공공', '공고', '입찰', '용역', '납품', '공급처', '매칭', 'B2G'],
+    inputs: [['tender_text', 'string', '분석할 공고문 원문', '2027년 청사 시설관리 용역 공고…'], ['region', 'string', '지역(시·군·구)', '포항시']],
+    output: '{ demand_type, agency_type, budget_krw, deadline, routes[4], proposal_points[], cautions[] }',
+    sample: '수요 유형: 시설관리 · 추천 경로: 정식 공동수급 · 마감 2027-01-15 · 확인 필요: 자격 요건 원문'
+  },
+  {
+    id: 'biz-1st', name: '사업자 지원 1번지', en: 'Biz Support 1st', cat: 'pub',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/biz-1st/',
+    line: '사업자등록번호 체크섬 검증과 6항목 원스톱 진단, 전국 17개 시·도 지원사업 안내.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'match_biz_support',
+    tags: ['지원금', '보조금', '소상공인', '사업자', '정책자금', '진단'],
+    inputs: [['biz_no', 'string', '사업자등록번호 10자리', '123-45-67890'], ['region', 'string', '사업장 지역', '포항시 북구']],
+    output: '{ valid_checksum, profile_score, matched_programs[], deadline_days[] }',
+    sample: '체크섬 통과 · 적합 지원사업 5건 · 마감 임박 1건(2027-01-10)'
+  },
+  {
+    id: 'startup-grant-radar', name: '창업자금 나침반 2027', en: 'Startup Grant Compass', cat: 'pub',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/startup-grant-radar/',
+    line: '2027 창업지원 통합공고 기준으로 창업자금·모집 일정·자격을 매칭합니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'match_startup_grant',
+    tags: ['창업', '창업자금', '예비창업', '지원사업', '정책자금', '공고'],
+    inputs: [['stage', 'enum', '창업 단계(예비|초기|도약)', '예비'], ['age', 'number', '대표 나이', '38']],
+    output: '{ candidate_programs[], eligibility[], deadline[], required_docs[] }',
+    sample: '후보 4건 · 예비창업 패키지 적합 · 필수 서류 3종'
+  },
+  {
+    id: 'seedmoney-jump', name: '시드머니 점프', en: 'SeedMoney Jump', cat: 'pub',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/seedmoney-jump/',
+    line: '1,000만 → 2,000만 → 4,000만 종잣돈 성장 로드맵과 복리 회전율 역산기.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'plan_seedmoney_roadmap',
+    tags: ['종잣돈', '시드머니', '복리', '로드맵', '자금'],
+    inputs: [['seed_krw', 'number', '현재 종잣돈(원)', '10000000'], ['months', 'number', '목표 기간(개월)', '24']],
+    output: '{ monthly_target, rotation_rate, safety_split{1/3}, timeline[] }',
+    sample: '월 목표 회전 1.8회 · 1/3 분할 집행 · 24개월 시나리오 3안'
+  },
+  {
+    id: 'telecom-save-ai', name: '빌튠 · 고정비 정비소', en: 'BillTune', cat: 'pub',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/telecom-save-ai/',
+    line: '휴대폰·인터넷TV·렌탈·구독 4대 고정비 점검과 절감 시뮬레이션.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'audit_fixed_costs',
+    tags: ['고정비', '절감', '구독', '약정', '통신비', '렌탈'],
+    inputs: [['monthly_krw', 'number', '월 고정비 합계(원)', '280000'], ['contract_end', 'string', '약정 만료일', '2027-03-01']],
+    output: '{ savings_krw_month, savings_krw_year, expiring_contracts[], talk_script }',
+    sample: '월 4.2만 원 절감 가능 · 90일 내 만료 1건 · 상담 스크립트 3문장'
+  },
+  {
+    id: 'insurance-check-pro', name: '보장돋보기', en: 'CoverLoupe', cat: 'pub',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/insurance-check-pro/',
+    line: '보험 보장 중복·누락 셀프 점검과 상담 질문 체크리스트.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'check_insurance_coverage',
+    tags: ['보험', '보장', '실손', '중복', '누락', '점검'],
+    inputs: [['coverage_list', 'string', '가입 보장 항목(쉼표 구분)', '실손의료비, 암진단비'], ['family', 'number', '부양가족 수', '2']],
+    output: '{ overlap[], gap[], questions_for_consult[], priority[] }',
+    sample: '중복 1건(실손) · 누락 2건(소아·배상책임) · 상담 질문 6개'
+  },
+
+  /* ── 경매 ── */
+  {
+    id: 'auction-nodaji', name: '경매노다지', en: 'Auction Nodaji', cat: 'auc',
+    url: 'https://sangjun-park-psj.github.io/auction-nodaji/',
+    line: '경매 물건 종합 기회 점수 레이더와 국토·개발 10·20년 시나리오, 권리 안전마진 계산.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'score_auction_opportunity',
+    tags: ['경매', '낙찰', '법원경매', '권리분석', '점수', '물건'],
+    inputs: [['case_no', 'string', '사건번호', '2026타경12345'], ['region', 'string', '물건 소재지', '포항시 북구']],
+    output: '{ opportunity_score, rights_margin, scenarios{10y,20y}, risk_flags[] }',
+    sample: '기회 점수 78/100 · 권리 안전마진 확보 · 유의: 임차인 대항력 확인 필요'
+  },
+  {
+    id: 'auction-rebirth', name: '경매 환골탈태', en: 'Auction Rebirth', cat: 'auc',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/auction-rebirth/',
+    line: '저가 낙찰 → 용도변경·리모델링 → 재조달 → 매각 수익 시뮬레이터.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'simulate_auction_rebirth',
+    tags: ['경매', '리모델링', '용도변경', '수익', '재조달', '매각'],
+    inputs: [['win_bid', 'number', '예상 낙찰가(원)', '180000000'], ['renovation', 'number', '공사비(원)', '35000000']],
+    output: '{ total_cost, refinance_loan, net_profit, roi_pct, stress_test[] }',
+    sample: '총 투자 2.4억 · 예상 순수익 3,800만 · 스트레스(-10%)에도 흑자'
+  },
+  {
+    id: 'thehyunjang-auction', name: '경매 임장·입찰 대리 데스크', en: 'Auction Field Desk', cat: 'auc',
+    url: 'https://sangjun-park-psj.github.io/thehyunjang-auction/',
+    line: '포항·경주·대구경북 법원경매 임장대행과 입찰대리 안내(현장 임장 15만 원~).',
+    price: 'partial', priceNote: '현장 임장 15만 원~', perm: 'approval', grade: 'B', tool: 'request_auction_field_visit',
+    tags: ['경매', '임장', '입찰대리', '포항', '경주', '현장'],
+    inputs: [['case_no', 'string', '사건번호', '2026타경12345'], ['visit_date', 'string', '희망 임장일', '2027-01-08']],
+    output: '{ request_id, checklist[], quote_krw, approval_required: true }',
+    sample: '임장 요청서 초안 생성 · 견적 15만 원~ · 사람 승인 후 접수'
+  },
+
+  /* ── 부동산·중개 ── */
+  {
+    id: 'gongsil-regen', name: '공실 상가 재생 프로젝트', en: 'Vacancy Regen Studio', cat: 'est',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/gongsil-regen/',
+    line: '공실 상가를 업종 8종 수지 비교와 재생 프로젝트 수익 계산으로 설계합니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'simulate_vacancy_regen',
+    tags: ['공실', '상가', '창업', '수지', '임대', '재생', '업종'],
+    inputs: [['deposit_krw', 'number', '보증금(원)', '30000000'], ['rent_krw', 'number', '월세(원)', '1500000'], ['area', 'number', '면적(㎡)', '66']],
+    output: '{ best_biz_types[3], monthly_pnl[], breakeven_months, vacancy_risk }',
+    sample: '추천 업종: 무인 카페·세탁·편의 — 월 순수익 210만 · 손익분기 9개월'
+  },
+  {
+    id: 'estate-outlook', name: '부동산 시세 예보', en: 'SiseForecast', cat: 'est',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/estate-outlook/',
+    line: '10대 변수 3시나리오로 전국 17개 시·도 252개 시·군·구 시세를 전망합니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'forecast_real_estate_price',
+    tags: ['시세', '전망', '아파트', '지역', '시나리오', '변수'],
+    inputs: [['region', 'string', '시·군·구', '포항시 남구'], ['horizon', 'enum', '기간(1y|3y|5y)', '3y']],
+    output: '{ base_rate_pct, scenarios{up,flat,down}, drivers[10], confidence }',
+    sample: '기준 시나리오 +1.8% · 상방 +4.1% / 하방 -2.3% · 주도 변수: 금리·공급'
+  },
+  {
+    id: 'pilji-studio-3d', name: '필지가설계3D', en: 'Pilji Sketch 3D', cat: 'est',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/',
+    line: '3단계 간편 입력으로 360° 3D 가설계와 10단계 공사비 견적을 만듭니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'sketch_site_3d',
+    tags: ['필지', '건폐율', '용적률', '공사비', '3D', '설계', '토지'],
+    inputs: [['land_m2', 'number', '대지면적(㎡)', '420'], ['zone', 'string', '용도지역', '일반상업지역'], ['floors', 'number', '층수', '4']],
+    output: '{ buildable_area, building_coverage, floor_area_ratio, cost_estimate_krw, massing_summary }',
+    sample: '건폐율 60%·용적률 800% 적용 · 연면적 1,340㎡ · 공사비 18.6억(±15%)'
+  },
+  {
+    id: 'agent-lead-reply', name: '실무중개일번지', en: 'Silmu Broker 1', cat: 'est',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/agent-lead-reply/',
+    line: '공인중개사 실무 12개 모듈 — 매물장·고객 CRM·자동 매칭·원탭 승인 응대·임장 브리핑.',
+    price: 'free', perm: 'approval', grade: 'A', tool: 'assist_broker_workflow',
+    tags: ['중개', '매물', '고객', 'CRM', '임장', '응대', '공인중개사'],
+    inputs: [['lead_note', 'string', '고객 문의 메모', '상가 60평 임대 문의, 예산 월 200'], ['listing_id', 'string', '매물 번호', 'L-1042']],
+    output: '{ matched_listings[], reply_draft, approval_required: true }',
+    sample: '매칭 2건 · 응대 초안 생성 · 발송 전 원탭 승인 필요'
+  },
+  {
+    id: 'naepyeon', name: '내편중개 (매수인 정액 중개)', en: 'BuySide Korea', cat: 'est',
+    url: 'https://sangjun-park-psj.github.io/naepyeon/',
+    line: '매수인 편에서 진행하는 정액 중개 안내(정액 49만·149만 원).',
+    price: 'sub', priceNote: '정액 49만·149만 원', perm: 'approval', grade: 'B', tool: 'describe_buyside_service',
+    tags: ['중개', '매수인', '정액', '상담', '매수'],
+    inputs: [['budget_krw', 'number', '매수 예산(원)', '400000000'], ['region', 'string', '희망 지역', '포항시 북구']],
+    output: '{ service_tier, fixed_fee_krw, process_steps[], approval_required: true }',
+    sample: '정액형 안내 · 진행 5단계 · 상담 신청은 사람 확인 후'
+  },
+
+  /* ── 상권·마케팅 ── */
+  {
+    id: 'trade-decode', name: '상권해독', en: 'TradeDecode', cat: 'mkt',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/trade-decode/',
+    line: '전국 256개 시·군·구 상권 입지 해독 — 산식 공개 종합 입지 지수·업종 적합도·손익분기 시뮬레이터.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'analyze_trade_area',
+    tags: ['상권', '입지', '창업', '매출', '손익분기', '업종', '유동인구'],
+    inputs: [['region', 'string', '시·군·구', '포항시 남구'], ['biz_type', 'string', '업종', '카페'], ['rent_krw', 'number', '월세(원)', '1200000']],
+    output: '{ location_index, biz_fit_score, breakeven_sales_krw, comparison[3] }',
+    sample: '종합 입지 72점 · 카페 적합도 B+ · 손익분기 월 매출 690만 원'
+  },
+  {
+    id: 'geo-rec-compass', name: '추천나침반 (AI 검색 GEO)', en: 'Rec Compass', cat: 'mkt',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/geo-rec-compass/',
+    line: 'AI 검색 추천 진단과 질문 팩 20개·답변 정밀 분석 — 질문에 먼저 추천되게 점검합니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'audit_ai_search_visibility',
+    tags: ['AI검색', 'GEO', '추천', '노출', '마케팅', '질문'],
+    inputs: [['brand', 'string', '브랜드·가게 이름', '마초마린'], ['topic', 'string', '업종·주제', '포항 카페']],
+    output: '{ question_pack[20], mention_rate, gap_fixes[], recommended_schema }',
+    sample: '질문 팩 20개 · 언급률 35% · 보강: 구조화 데이터·FAQ 8문항'
+  },
+  {
+    id: 'keyword-segong', name: '키워드세공', en: 'Keyword Segong', cat: 'mkt',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/keyword-segong/index.html',
+    line: '가성비 키워드·해시태그·롱테일 제목을 발굴합니다(무료 기본판, PRO 별도).',
+    price: 'partial', priceNote: '무료 기본판 · PRO 정액 29,000원', perm: 'read', grade: 'A', tool: 'find_keywords',
+    tags: ['키워드', '해시태그', '제목', '블로그', '검색', '롱테일'],
+    inputs: [['seed', 'string', '씨앗 키워드', '포항 카페'], ['channel', 'enum', '채널(blog|shorts|store)', 'blog']],
+    output: '{ keywords[], longtail_titles[], hashtags[], difficulty[] }',
+    sample: '롱테일 12개 · 제목 3안 · 해시태그 10개'
+  },
+  {
+    id: 'item-compass', name: '아이템나침반', en: 'Item Compass', cat: 'mkt',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/item-compass/index.html',
+    line: '검색 기반 아이템·키워드 기회점수 발굴(기본 무료, 일부 기능 월 3,900원 예정).',
+    price: 'partial', priceNote: '기본 무료 · 일부 월 3,900원 예정', perm: 'read', grade: 'B', tool: 'score_business_idea',
+    tags: ['아이템', '창업', '기회점수', '검색량', '시장'],
+    inputs: [['idea', 'string', '아이템 설명', '반려동물 수제간식'], ['region', 'string', '지역', '대한민국']],
+    output: '{ opportunity_score, competition, keywords[], verdict }',
+    sample: '기회점수 64 · 경쟁 중간 · 추천 키워드 8개'
+  },
+  {
+    id: 'agentic-commerce-kit', name: 'AI 커머스 입점 킷', en: 'Agentic Commerce Kit', cat: 'mkt',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/agentic-commerce-kit/',
+    line: 'AI 쇼핑 입점 준비도 20항목 진단 · JSON-LD·llms.txt·상품 피드 CSV 생성.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'check_agentic_commerce_readiness',
+    tags: ['커머스', '입점', 'JSON-LD', 'llms.txt', '상품피드', '쇼핑', '에이전틱'],
+    inputs: [['product_name', 'string', '상품명', '제주 감귤 5kg'], ['price_krw', 'number', '가격(원)', '18900']],
+    output: '{ readiness_score, checklist[20], product_jsonld, llms_txt, feed_csv_url }',
+    sample: '준비도 62/100 · 부족 8항목 · Product JSON-LD 초안 생성'
+  },
+  {
+    id: 'cart-bridge', name: '카트브릿지', en: 'CartBridge', cat: 'mkt',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/cart-bridge/',
+    line: '대화형 커머스 규격 파일 생성과 2단계 사람 승인 주문 시뮬레이터.',
+    price: 'free', perm: 'approval', grade: 'A', tool: 'design_conversational_checkout',
+    tags: ['커머스', '주문', '결제', '승인', '규격', '대화형'],
+    inputs: [['store_name', 'string', '상점 이름', '마초마린 카페'], ['item', 'string', '대표 상품', '크루저 요트 라테']],
+    output: '{ spec_files[], checkout_flow[], approval_required: true, fee_simulation }',
+    sample: '규격 파일 3종 생성 · 주문 → 사람 승인 → 결제 2단계 흐름'
+  },
+  {
+    id: 'finishpack-studio', name: '완성본 스튜디오', en: 'FinishPack Studio', cat: 'mkt',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/finishpack-studio/',
+    line: '1회 입력으로 브랜드 소개서·랜딩 페이지·홍보 글 3종·포스터 PNG 3테마를 만듭니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'build_brand_kit',
+    tags: ['브랜딩', '랜딩', '홍보', '포스터', '소개서', '카피'],
+    inputs: [['name', 'string', '브랜드 이름', '마초마린'], ['one_line', 'string', '한 줄 소개', '바다 위 9.77톤 크루저 카페']],
+    output: '{ brand_intro, landing_html, promo_posts[3], poster_themes[3], geo_faq[] }',
+    sample: '소개서 1부 · 랜딩 HTML · 홍보 글 3종 · 포스터 3테마'
+  },
+  {
+    id: 'kbrand-export-ai', name: '히트매치', en: 'HitMatch', cat: 'mkt',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/kbrand-export-ai/',
+    line: 'K-브랜드 해외 인플루언서·공동구매 수출 매칭 워크벤치.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'match_export_partner',
+    tags: ['수출', '인플루언서', '공동구매', 'K브랜드', '해외', '매칭'],
+    inputs: [['category', 'string', '제품군', 'K-뷰티'], ['market', 'string', '목표 시장', '동남아']],
+    output: '{ partner_candidates[], fit_score[], outreach_draft }',
+    sample: '후보 6명 · 적합도 상위 3명 · 첫 연락 초안 2안'
+  },
+
+  /* ── 업무·AI ── */
+  {
+    id: 'proposal-atelier', name: '제안아틀리에', en: 'Proposal Atelier', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/proposal-atelier/',
+    line: 'AI 특화·공모 기획 워크벤치 — 과제 매칭·자격 점검 15항목·PSST 5단 빌더.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'draft_proposal',
+    tags: ['제안서', '공모', '기획', '사업계획', 'PSST', '자격'],
+    inputs: [['program', 'string', '공모 사업명', '지역 AI 특화 지원사업'], ['goal', 'string', '제안 목표', '상권 분석 서비스']],
+    output: '{ matched_tasks[], eligibility[15], psst_outline, budget_plan, gantt }',
+    sample: '과제 매칭 2건 · 자격 12/15 · PSST 5단 개요'
+  },
+  {
+    id: 'ai-teamroom', name: 'AI 팀룸', en: 'AI TeamRoom', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/ai-teamroom/',
+    line: '7개 업종 × AI 직원 11명(77역할)과 반복 업무 템플릿 50개.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'list_ai_teammates',
+    tags: ['AI직원', '업무', '템플릿', '팀', '자동화'],
+    inputs: [['industry', 'string', '업종', '카페'], ['task', 'string', '반복 업무', '주간 매출 정리']],
+    output: '{ recommended_roles[], template_text, checklist[] }',
+    sample: '추천 역할 3명 · 주간 매출 정리 템플릿 · 체크 6개'
+  },
+  {
+    id: 'smb-office-hub', name: '소기업총무실', en: 'SMB Office Hub', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/smb-office-hub/',
+    line: '소기업 인사·급여·세무·경비업 행정 올인원 — 4대보험·급여·퇴직금 계산기, 배치신고 D-7.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'calculate_hr_payroll',
+    tags: ['급여', '4대보험', '총무', '퇴직금', '경비', '행정', '인사'],
+    inputs: [['monthly_wage', 'number', '월 급여(원)', '2600000'], ['hire_date', 'string', '입사일', '2024-03-02']],
+    output: '{ gross, deductions{}, net, severance_estimate, deadlines[] }',
+    sample: '실수령 2,348,200원 · 공제 4종 · 배치신고 마감 D-7'
+  },
+  {
+    id: 'ai-bizdesk', name: 'AI 행정데스크', en: 'AI BizDesk', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/ai-bizdesk/',
+    line: '행정 비서 10주제·문서 생성기 4종·세무·행정 D-Day 15건.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'draft_admin_document',
+    tags: ['행정', '문서', '세무', '일정', '비서', 'D-Day'],
+    inputs: [['topic', 'string', '행정 주제', '부가세 신고'], ['due', 'string', '기한', '2027-01-25']],
+    output: '{ document_draft, checklist[], deadlines[], notes }',
+    sample: '문서 초안 1부 · 준비물 5개 · 남은 일정 2건'
+  },
+  {
+    id: 'ai-call-ready', name: '콜패스포트', en: 'Call Passport', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/ai-call-ready/',
+    line: 'AI 수신 준비 100점 진단 · 응대 표준표·JSON-LD·llms.txt·통화 시뮬레이터.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'audit_call_readiness',
+    tags: ['전화', '응대', '예약', '수신', 'AI', '진단'],
+    inputs: [['store', 'string', '가게 이름', '마초마린'], ['hours', 'string', '영업시간', '10:00-19:00']],
+    output: '{ readiness_score, faq_table[], jsonld, llms_txt, simulation[] }',
+    sample: '준비도 71/100 · FAQ 12개 · 통화 시나리오 3개'
+  },
+  {
+    id: 'customer-memory-ai', name: '단골메모리 AI', en: 'Customer Memory AI', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/customer-memory-ai/',
+    line: '단골 고객 기억 카드·상담 메모 정리·개인화 안내 생성(이 기기에만 저장).',
+    price: 'free', perm: 'read', grade: 'A', tool: 'summarize_customer_memo',
+    tags: ['고객', '단골', '메모', 'CRM', '개인화', '상담'],
+    inputs: [['memo', 'string', '상담 메모 원문', '주말 오전 방문, 아이스 아메리카노 연하게'], ['visit_count', 'number', '방문 횟수', '4']],
+    output: '{ memory_card, preferences[], followup_message }',
+    sample: '기억 카드 1장 · 취향 태그 3개 · 안내 문구 초안'
+  },
+  {
+    id: 'ai-ops-guard', name: 'AI 운영관제 스튜디오', en: 'AI Ops Guard', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/ai-ops-guard/',
+    line: '6개 업종 × 36칸 권한 매트릭스·예산 차단 시뮬레이터·정책서 생성.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'build_ai_permission_matrix',
+    tags: ['권한', '예산', '정책', 'AI운영', '매트릭스', '차단'],
+    inputs: [['industry', 'string', '업종', '중개사무소'], ['budget_krw', 'number', '월 예산 한도(원)', '300000']],
+    output: '{ permission_matrix[6x6], budget_guard_rules[], policy_doc }',
+    sample: '36칸 매트릭스 · 결제·발송 차단 규칙 · 정책서 1부'
+  },
+  {
+    id: 'ai-safety-lab', name: 'AI 안전검수 랩', en: 'AI Safety Lab', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/ai-safety-lab/',
+    line: '출시 전 안전·신뢰 30항목 자가진단(100점·등급·TOP 5)과 고위험 시나리오 8종.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'run_safety_review',
+    tags: ['안전', '점검', '신뢰', '출시', '등급', '시나리오'],
+    inputs: [['app_summary', 'string', '앱 요약', 'AI가 상가 임대차 조건을 비교해 주는 앱'], ['writes', 'boolean', '쓰기 기능 여부', 'false']],
+    output: '{ score, grade, top5_fixes[], high_risk_scenarios[8] }',
+    sample: '88점 A · TOP 5 보완 항목 · 고위험 시나리오 8종'
+  },
+  {
+    id: 'ai-team-builder', name: '팀지도', en: 'TeamJido', cat: 'off',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/ai-team-builder/',
+    line: '1인 사업자 AI 직원 조직도·4단계 승인 게이트·체크인 시뮬레이터·규정 빌더.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'design_ai_org',
+    tags: ['조직도', '승인', 'AI직원', '1인사업자', '규정', '게이트'],
+    inputs: [['business', 'string', '사업 유형', '공인중개사'], ['risk', 'enum', '위험 수준(low|mid|high)', 'mid']],
+    output: '{ org_chart, approval_gates[4], rules_doc, checkin_simulation[] }',
+    sample: 'AI 직원 4명 조직도 · 4단계 승인 게이트 · 규정 1부'
+  },
+
+  /* ── 생활·여행·건강 ── */
+  {
+    id: 'seniorjob', name: '다시일터', en: 'Senior Job', cat: 'life',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/seniorjob/index.html',
+    line: '시니어·중장년 맞춤 일자리·부업 정보를 정리합니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'find_senior_jobs',
+    tags: ['일자리', '시니어', '중장년', '부업', '취업'],
+    inputs: [['age', 'number', '나이', '58'], ['region', 'string', '지역', '포항시']],
+    output: '{ job_categories[], local_matches[], cautions[] }',
+    sample: '분류 3개 · 지역 연계 2건 · 유의 문구 포함'
+  },
+  {
+    id: 'health-info-guide', name: '진료첫단추', en: 'GwaGuide KR', cat: 'life',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/health-info-guide/',
+    line: '10부위·60증상 진료과 길잡이 · 16개 응급 레드플래그 · 1분 문진표.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'guide_medical_department',
+    tags: ['병원', '진료과', '증상', '응급', '문진', '건강'],
+    inputs: [['symptom', 'string', '증상', '오른쪽 배가 아프고 열이 나요'], ['days', 'number', '지속 일수', '2']],
+    output: '{ department_candidates[], red_flags[], triage_note }',
+    sample: '후보 진료과: 내과·외과 · 응급 신호 없음 · 진단 아님 안내 포함'
+  },
+  {
+    id: 'hand-wellness-guide', name: '손끝웰니스', en: 'HandWell Care', cat: 'life',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/hand-wellness-guide/',
+    line: '16포인트 SVG 손 지도·비의료 손 케어 웰니스 루틴.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'suggest_hand_care_routine',
+    tags: ['손', '웰니스', '케어', '루틴', '건강'],
+    inputs: [['area', 'string', '관심 부위', '엄지 아래'], ['minutes', 'number', '케어 시간(분)', '10']],
+    output: '{ routine_steps[], points[], disclaimer }',
+    sample: '루틴 4단계 · 10분 · 의료 행위 아님 안내'
+  },
+  {
+    id: 'lucky-drawer', name: '행운서랍', en: 'Lucky Drawer', cat: 'life',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/lucky-drawer/',
+    line: '합법 경품·이벤트 관리와 사기 감별 — 응모 장부·댓글 초안 3안·제세공과금 계산.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'manage_giveaway',
+    tags: ['경품', '이벤트', '응모', '사기', '마감', '제세공과금'],
+    inputs: [['event_name', 'string', '이벤트 이름', '오픈 기념 커피 쿠폰'], ['deadline', 'string', '마감일', '2027-01-05']],
+    output: '{ legality_check, fraud_flags[], comment_drafts[3], tax_estimate }',
+    sample: '합법 체크 통과 · 사기 신호 0 · 댓글 초안 3안'
+  },
+  {
+    id: 'family-school-365', name: '패밀리스쿨 365', en: 'FamilySchool 365', cat: 'life',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/family-school-365/',
+    line: '가정통신문·알림장·학원 문자를 붙여넣으면 마감일·준비물로 정리합니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'summarize_school_notice',
+    tags: ['학부모', '알림장', '가정통신문', '준비물', '일정', '학원'],
+    inputs: [['notice_text', 'string', '알림장 원문', '다음 주 화요일 현장학습 준비물…'], ['child_grade', 'string', '학년', '초등 3']],
+    output: '{ events[], checklist[], money_krw, reminders[] }',
+    sample: '일정 3건 · 준비물 5개 · 제출 마감 D-4'
+  },
+  {
+    id: 'freepark', name: '주차콕', en: 'FreePark', cat: 'life',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/freepark/index.html',
+    line: '전국 무료·공영주차장과 개방 화장실을 안내합니다.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'find_free_parking',
+    tags: ['주차', '주차장', '화장실', '여행', '무료', '공영'],
+    inputs: [['place', 'string', '장소', '포항 영일대해수욕장']],
+    output: '{ parking_lots[], toilets[], notes[] }',
+    sample: '주차장 3곳 · 화장실 2곳 · 야간 개방 여부 표시'
+  },
+  {
+    id: 'stay-radar', name: '스테이레이더', en: 'StayRadar', cat: 'life',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/stay-radar/',
+    line: '여행 의도 분석·숙소 채널별 최고 수익 라우터·직거래 0% 안내.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'compare_stay_channels',
+    tags: ['숙소', '펜션', '여행', '수익', '직거래', '예약'],
+    inputs: [['nights', 'number', '숙박 일수', '2'], ['guests', 'number', '인원', '4']],
+    output: '{ intent, channel_compare[], net_revenue, warnings[] }',
+    sample: '직거래 0% 우선 · 채널 수수료 비교 3안 · 순수익 차이 표시'
+  },
+  {
+    id: 'kstay-travel', name: 'K-Stay Travel', en: 'K-Stay Travel', cat: 'life',
+    url: 'https://a01047442488-oss.github.io/korea-free-hub/kstay-travel/',
+    line: '전국 7개 권역 명소 65곳·추천 코스 14개·교통 가이드.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'plan_korea_trip',
+    tags: ['여행', '코스', '관광', '명소', '교통', '일정'],
+    inputs: [['region', 'string', '권역', '경상권'], ['days', 'number', '여행 일수', '2']],
+    output: '{ spots[], course[], transport_guide[] }',
+    sample: '명소 6곳 · 1박 2일 코스 · 이동 시간 포함'
+  },
+  {
+    id: 'misik-hanbakwi', name: '미식한바퀴', en: 'Misik Hanbakwi', cat: 'life',
+    url: 'https://sangjun-park-psj.github.io/misik-hanbakwi/',
+    line: '전국 7개 권역 맛집·핫플·명소와 추천 여행 코스 7선.',
+    price: 'free', perm: 'read', grade: 'A', tool: 'find_local_attractions',
+    tags: ['맛집', '핫플', '명소', '여행코스', '음식'],
+    inputs: [['region', 'string', '권역', '경상권'], ['mood', 'string', '원하는 분위기', '바다 보며 조용히']],
+    output: '{ places[], course[], notes[] }',
+    sample: '맛집 3곳 · 핫플 2곳 · 코스 1개'
+  },
+  {
+    id: 'marketing-30', name: '마케팅 30단계 전자책·30강', en: 'Marketing 30', cat: 'mkt',
+    url: 'https://sangjun-park-psj.github.io/marketing-30/',
+    line: '광고비 0원으로 내 사업 살리는 실전 마케팅 30단계 안내(정액 29,000원~).',
+    price: 'sub', priceNote: '정액 29,000원~', perm: 'approval', grade: 'B', tool: 'describe_marketing_course',
+    tags: ['마케팅', '전자책', '강의', '광고비', '30단계'],
+    inputs: [['biz', 'string', '사업 유형', '동네 카페']],
+    output: '{ outline[30], price_krw, approval_required: true }',
+    sample: '30단계 개요 · 정액 29,000원~ · 구매는 사람 확인 후'
+  }
+];
+
+/* ─────────────────────────────────────────────────────────
+   벤치마크 매트릭스 12종 (비공개 브랜드명은 일반 표현으로 순화)
+   region: global | kr | public
+   ───────────────────────────────────────────────────────── */
+var REGION_LABEL = { global: '글로벌', kr: '국내', public: '공공' };
+
+var BENCH = [
+  {
+    id: 'b1', region: 'global', type: '글로벌 AI 챗봇 스토어형',
+    model: '대화형 AI 안에 앱(플러그인) 디렉터리 — MCP 기반 앱 SDK로 제출·심사 후 게재',
+    scale: '2025-12-17 제출 개방 · 2026-11-29 외부 집계 플러그인 16,729개(앱 15,397개) · 2026-12-24 집계 28,780개 · 주당 신규 약 1,900개',
+    fee: '앱 수익화·수익 배분은 미공개(예고만) · 게재 수수료 공개 없음',
+    discover: '카테고리 18종·추천 선반·대화 중 앱 추천',
+    protocol: 'MCP 기반 앱 SDK · 심사용 테스트 케이스(긍정 5·부정 3) 제출',
+    safety: '게재 심사·정책 동의 · 원격 서버 HTTPS·인증 정보 검수',
+    adopt: ['MCP 기반 스펙 카드', '긍정 5·부정 3 테스트 케이스 양식', '대화 중 추천(에이전트 호출 미리보기)'],
+    source: '공식 개발자 문서·공개 집계 블로그 (2026-12-25 확인)'
+  },
+  {
+    id: 'b2', region: 'global', type: '글로벌 AI 모델사 커넥터 디렉터리형',
+    model: 'AI 모델 제공사가 운영하는 커넥터(연결 프로그램) 디렉터리 — 검증·커뮤니티 라벨',
+    scale: '2026-06 기준 타사 커넥터 300+ · 2026-11-29 로그인 기준 디렉터리 14,607개(외부 집계)',
+    fee: '추천 유료 배치·광고 없음 · 앱 판매 수수료 미공개',
+    discover: '사용량 기반 순위 · 대화 중 상황에 맞는 커넥터 자동 제안 · 이름을 말하면 선택 단계 생략',
+    protocol: 'MCP(원격·로컬) · 디렉터리 등재와 공개 레지스트리는 별도',
+    safety: '검증(Verified)·커뮤니티(Community) 라벨이 보안 감사는 아님을 명시',
+    adopt: ['검증과 참여 라벨 분리', '사용량 기반 정렬 + 무료 추천 원칙', '상황별 자동 제안 규칙'],
+    source: '공식 문서 (2026-12-25 확인)·외부 집계 (2026-11-29)'
+  },
+  {
+    id: 'b3', region: 'global', type: '오픈 MCP 레지스트리형',
+    model: 'MCP 서버 메타데이터 공개 레지스트리(미리보기) — 네임스페이스 소유 확인',
+    scale: '총계 비공개 · 읽기 전용 공개 API · 다운스트림 디렉터리의 원천 데이터',
+    fee: '무료 (가동률 보장 없음)',
+    discover: '메타데이터 검색 · 여러 디렉터리로 공급',
+    protocol: 'MCP · 서버 이름(네임스페이스/이름)·버전·설명·저장소 메타데이터',
+    safety: '도메인 또는 코드 저장소 소유 확인 · 서버 동작 자체를 보증하지 않음',
+    adopt: ['네임스페이스 소유 확인 개념', '읽기 전용 공개 API 형태의 JSON·llms.txt 내보내기', '“소유 증명 ≠ 안전 보증” 문구'],
+    source: '공식 문서·소개 (2026-12-25 확인)'
+  },
+  {
+    id: 'b4', region: 'global', type: '오픈소스 도구 연결 허브형',
+    model: '커뮤니티 운영 MCP 서버 대형 디렉터리 — 필터·브라우저 인스펙터·게이트웨이',
+    scale: '2026-12-25 자체 집계 서버 152,552개·커넥터 81,103개 · 다른 한 곳은 2026-10-31 연결 프록시 종료 후 215개 디렉터리로 축소',
+    fee: '목록 대부분 무료 · 유료 등재 옵션(한 곳 39달러 일회성)',
+    discover: '다수 필터·정렬 · 라이선스·품질·유지보수 등급 · 브라우저에서 도구 호출 테스트',
+    protocol: 'MCP · 원격 커넥터와 로컬 서버 구분',
+    safety: '등급은 자체 기준 · “건강함” 표시도 로그인 필요 서버를 죽은 것으로 볼 수 있음 — 참고용',
+    adopt: ['라이선스·품질·유지보수 3등급 표기', '브라우저에서 스펙 미리보기', '프록시 의존 최소화 — 공급자 주소 직접 연결'],
+    source: '공개 사이트 집계 (2026-12-25)·비교 자료 (2026-12-23)'
+  },
+  {
+    id: 'b5', region: 'global', type: '글로벌 쇼핑 플랫폼 앱스토어형',
+    model: '상점 운영 플랫폼의 앱 장터 + AI 채널 진열(에이전트 스토어프론트) + 상점 카탈로그 MCP',
+    scale: '앱 16,000개+ (2025-04 공지) · AI 채널 진열 2026-03-24 라이브',
+    fee: '등록 개발자 평생 첫 100만 달러 수익 배분 0%, 초과분 15% · 결제 수수료 2.9% · 파트너 등록비 19달러(일회성)',
+    discover: '검색·카테고리·추천 · AI 채널이 상점 카탈로그를 읽어 상품 추천·장바구니 연결',
+    protocol: '상점 카탈로그 MCP · 공개 커머스 연동 표준(UCP)',
+    safety: '앱 심사·성능 기준 배지 · AI 채널 결제는 채널별 조건',
+    adopt: ['첫 100만 달러 0% 수수료 모델', '카탈로그를 에이전트가 읽는 MCP 진열', '심사 배지(상위 기준 충족 표시)'],
+    source: '공식 요금·문서 (2026-12-04 확인)·공개 보도 (2026-03)'
+  },
+  {
+    id: 'b6', region: 'global', type: '대형 클라우드 마켓플레이스형',
+    model: '클라우드 청구서에 통합되는 AI 에이전트·도구 전용 카테고리 (2025-07 개설)',
+    scale: '수천 개 에이전트·도구·MCP 서버 · 일부 호출당 결제(x402) 시범',
+    fee: 'SaaS 3% · 서버 제품 20% · 프라이빗 오퍼 3%→1.5% 구간별',
+    discover: 'AI 검색·카테고리·배포 방식 필터·고객 리뷰',
+    protocol: 'MCP·A2A 지원 표기 · 컨테이너·에이전트 런타임 배포',
+    safety: '목록별 보안 리뷰를 일괄 명시하지 않음 — 판매자 약관 확인 필요',
+    adopt: ['호출당 과금(API 단가) 시뮬레이터', '통합 청구·프라이빗 오퍼 개념', '배포 방식별 수수료 차등(0원 입장 → 단계별)'],
+    source: '공개 해설 (2026-12-06)·공식 요금 페이지'
+  },
+  {
+    id: 'b7', region: 'global', type: '엔터프라이즈 CRM 에이전트 장터형',
+    model: '고객관계관리(CRM)·업무 메신저 생태계를 하나로 묶은 에이전트 장터',
+    scale: '13,000개+ 앱·에이전트·MCP 서버 (2026-12)',
+    fee: '목록별 맞춤 가격·프라이빗 오퍼·통합 청구 · 판매자 수수료 비공개',
+    discover: '의미 검색으로 업무 의도에 맞는 에이전트 추천 · 빌더 안에서 바로 배포',
+    protocol: 'MCP·서브에이전트·스킬·플러그인',
+    safety: '전 목록 보안 리뷰 · 신뢰 센터 링크 · 세분화된 API 권한 범위 · 데이터 마스킹',
+    adopt: ['의미 검색 기반 추천', '권한 범위 최소화·세분화', '신뢰 센터(검증 근거) 링크 표기'],
+    source: '공식 페이지·공개 해설 (2026-12-08)'
+  },
+  {
+    id: 'b8', region: 'global', type: '에이전트 빌드·런타임 레지스트리형',
+    model: '에이전트 배포·운영 플랫폼의 중앙 레지스트리와 오케스트레이션 런타임',
+    scale: '중앙 레지스트리·버전 관리·즉시 롤백 · 에이전트 실행 인프라(판매 장터 아님)',
+    fee: '인프라 플랜 과금(Plus·Enterprise) — 앱 판매 수수료 없음',
+    discover: '조직·프로젝트 단위 레지스트리 검색',
+    protocol: 'MCP·A2A·에이전트 프로토콜 · 사람 승인(HIL) 실행',
+    safety: '사람 승인 단계·내구성 있는 실행·감사 추적',
+    adopt: ['사람 승인(HIL) 흐름을 스펙에 포함', '버전·롤백·레지스트리 개념', '“장터”와 “실행 인프라” 구분'],
+    source: '공식 문서 (2026-11 명칭 변경 안내)'
+  },
+  {
+    id: 'b9', region: 'kr', type: '국내 메신저 연동 커머스형',
+    model: '국내 대표 메신저의 사업자용 AI 에이전트 연동 플랫폼 (2026-12-16 출범)',
+    scale: '14개 파트너사·20여 브랜드 채널로 시작 · 새 에이전트가 붙어도 연동 1회 유지',
+    fee: '현재 AI 판매 별도 수수료 없음 · 별도 제휴 계약',
+    discover: '메신저 채널 대화 안에서 상품 추천·주문서·결제까지 이어짐',
+    protocol: '공개 커머스 연동 표준(UCP) + 자체 확장(쿠폰·멤버십·한국식 주문서)',
+    safety: '결제는 이용자가 주문서 확인 후 지문·얼굴 인식으로 직접 승인 · 상품·주문 데이터는 파트너가 직접 관리 · AI가 가격을 계산하지 않고 파트너 시스템 응답을 그대로 표시',
+    adopt: ['한 번 연동으로 여러 에이전트에 연결', '가격·재고는 공급자 시스템 값을 그대로 노출', '결제 실행은 사람 승인'],
+    source: '정부·언론 보도 (2026-12-16)·공식 쇼케이스 페이지'
+  },
+  {
+    id: 'b10', region: 'kr', type: '국내 포털 AI 에이전트형',
+    model: '국내 대표 포털의 개인형 AI 에이전트 (2026-12-16 출시) — 자사 서비스 API 연동',
+    scale: '쇼핑·예약·지도·캘린더·메일 자체 API 연동 · 일부 작업 최대 8배 빠른 실행(자사 측정)',
+    fee: '소비자용 서비스 · 별도 마켓 수수료 없음',
+    discover: '대화창 하나에서 서비스 넘나들기 · 먼저 제안하는 선제 알림',
+    protocol: '자사 API · 간편 로그인 연동',
+    safety: '결제·예약 확정·로그인·본인 인증은 반드시 이용자 최종 승인 · 개인별 암호화 키 분리 · 19세 이상 실명·휴대폰 인증',
+    adopt: ['최종 승인 필수 4단계(결제·예약 확정·로그인·본인 인증)', '선제 제안(기한·마감 알림)', '개인별 데이터 분리 저장'],
+    source: '공식 보도자료·언론 (2026-12-16)'
+  },
+  {
+    id: 'b11', region: 'kr', type: '국내 AI 스토어형',
+    model: '노코드로 만든 AI 도구·챗봇을 무료로 공개·이용하는 스토어',
+    scale: '2024-01 보도 기준 AI 도구 6,000개+·챗봇 2만개+ · 업무·학습·창작·생활 카테고리',
+    fee: '이용 무료 중심',
+    discover: '카테고리별 전문 AI 탐색 · 나만의 AI 만들기',
+    protocol: '자체 스튜디오 규격(비공개)',
+    safety: '공개 게시 구조 · 검수 기준 비공개',
+    adopt: ['무료 이용·공개 등재 중심', '생활 카테고리 친화적 탐색'],
+    source: '언론 보도 (2024-01)·공식 안내'
+  },
+  {
+    id: 'b12', region: 'public', type: '공공 AI 에이전트 마켓플레이스형',
+    model: '정부·공공기관이 함께 여는 AI 에이전트·MCP·스킬 등록·유통 마켓 (2026-12-04 개시)',
+    scale: '여행 특화 통합 에이전트 1종·독립 3종·전용 MCP 8종 우선 등재',
+    fee: '공공 개방 플랫폼 · 사용 신청·API 키 발급 절차',
+    discover: '자연어 요구로 맞는 에이전트 추천 · 사용 전 체험 · AI 빌더로 제작·시험',
+    protocol: 'MCP·스킬 · 마켓 자체를 MCP 형태로 제공 · 외부 AI 플랫폼 연계',
+    safety: '등록·검수 체계 · 성능·안전·신뢰성 평가·검증',
+    adopt: ['자연어 요구 → 추천 → 체험 3단 흐름', '등록·검수 체계', '마켓 자체를 MCP로 제공'],
+    source: '정부 보도자료 (2026-12-04)'
+  }
+];
+
+/* ─────────────────────────────────────────────────────────
+   시장 규모 스냅샷 (정의가 서로 달라 단순 비교 금지)
+   ───────────────────────────────────────────────────────── */
+var MARKET_STATS = [
+  { big: '약 850억 달러', label: '2027년 미국 에이전틱 이커머스 전망', sub: '미국 전체 이커머스의 3.1% · 2029년 9% 수준 · 2025~2029 CAGR 127%', src: '글로벌 경영컨설팅사 공개 보고서 (2026-04)' },
+  { big: '15.7억 → 20.6억 달러', label: 'AI 에이전트 장터 거래액 2026 → 2027', sub: '2025년 12억 달러 → 2035년 178.6억 달러 · CAGR 31%', src: '글로벌 시장조사기관 보고서 (2026-12-12)' },
+  { big: '124종', label: '앱부티크가 공급자가 될 수 있는 무료 앱', sub: '실제 라이브 119종 + 예시 5종 (앱부티크 v13.23 · 2026-12-25)', src: '앱부티크 공개 목록 (llms.txt)' },
+  { big: '28,780개', label: '글로벌 대화형 AI 앱 디렉터리 규모 (2026-12-24 집계)', sub: '2025-12-17 제출 개방 · 2026-11-29 외부 집계 16,729개에서 한 달 만에 약 1.7배', src: '외부 공개 집계 사이트 (2026-12-24)' }
+];
+
+/* ─────────────────────────────────────────────────────────
+   신뢰·권한·결제 안전 등급 자가진단 12항목 (합계 100점)
+   필수 3항목 미충족 시 A 등급 불가(상한 B)
+   ───────────────────────────────────────────────────────── */
+var SAFETY_ITEMS = [
+  { id: 's1', w: 15, req: true,  title: '읽기 전용 기능부터 먼저 연다', desc: '쓰기·발송 기능과 분리된 읽기 스펙을 먼저 제공하고, 읽기만으로 쓸 수 있는 도구가 있다.' },
+  { id: 's2', w: 15, req: true,  title: '쓰기·발송·예약 전 사람 승인 단계가 있다', desc: '에이전트는 초안까지 만들고, 실제 발송·예약·변경은 사람이 승인 버튼을 누른 뒤 실행한다.' },
+  { id: 's3', w: 15, req: true,  title: '결제·계약·예약 확정은 사람이 직접 실행한다', desc: '에이전트는 결제창·주문서까지 준비하되, 최종 결제·확정·본인 인증은 사람이 직접 누른다.' },
+  { id: 's4', w: 12, req: false, title: '가격·재고·일정은 공급자 시스템 값을 그대로 보여 준다', desc: 'AI가 금액을 추정·계산하지 않고, 앱·상점 시스템이 답한 값을 그대로 표시한다.' },
+  { id: 's5', w: 8,  req: false, title: '개인정보는 기기에만 저장한다', desc: '입력·메모·진단 결과를 서버로 보내지 않고 브라우저에만 저장하며, 삭제 방법을 안내한다.' },
+  { id: 's6', w: 8,  req: false, title: '외부 저작권 자산 0건 — 자체 제작', desc: '아이콘·이미지·음원·글을 직접 만들고, 외부 이미지·폰트·음원을 불러오지 않는다.' },
+  { id: 's7', w: 6,  req: false, title: '외부 스크립트·추적을 최소화하고 공개한다', desc: '불러오는 외부 스크립트가 무엇이며 왜 부르는지 안내한다.' },
+  { id: 's8', w: 6,  req: false, title: '요금·과금 시점·환불 조건을 공개한다', desc: '무료 범위와 유료 전환 시점, 금액, 해지·환불 방법을 화면에 적는다.' },
+  { id: 's9', w: 5,  req: false, title: '권한은 최소로, 범위를 설명한다', desc: '필요한 읽기·쓰기 권한만 요청하고, 각 권한이 무엇을 하는지 한 줄로 설명한다.' },
+  { id: 's10', w: 4, req: false, title: '오류 시 안전하게 멈춘다', desc: '실패하면 되돌릴 수 없는 상태를 만들지 않고 멈추며, 다음 행동을 사람에게 묻는다.' },
+  { id: 's11', w: 3, req: false, title: '결과의 근거·기준일·출처를 표시한다', desc: '조회 기준일과 근거를 함께 보여 주고, 확인되지 않은 값은 “미확인”으로 표시한다.' },
+  { id: 's12', w: 3, req: false, title: '문의·철회·삭제·연결 해제 방법을 안내한다', desc: '연결 해제·데이터 삭제·문의 창구를 찾기 쉽게 둔다.' }
+];
+
+/* ─────────────────────────────────────────────────────────
+   예시 프롬프트(에이전트 호출 미리보기)
+   ───────────────────────────────────────────────────────── */
+var AGENT_EXAMPLES = [
+  '포항 상가 공실 수익성 계산해줘',
+  '이번 달 정부 지원금 뭐 받을 수 있어?',
+  '경매 물건 기회 점수 매겨줘',
+  '우리 가게가 AI 검색에 추천되게 하려면?',
+  '블로그 키워드랑 제목 좀 뽑아줘',
+  '고객 문의 답장 초안 만들어줘',
+  '가정통신문 준비물 정리해줘',
+  '숙소 어디로 예약하는 게 수익이 좋아?'
+];
+
+/* 기능 카드(이 플랫폼은? · 사용 방법 · 추천 대상) */
+var ABOUT_CARDS = [
+  { icon: 'catalog', title: '이 플랫폼은?', body: 'AI 에이전트가 앱을 골라 쓰는 시대에 맞춰, 앱부티크 무료 웹앱을 에이전트가 읽을 수 있는 스펙 카드(agent.json·llms.txt·JSON-LD·MCP 도구 정의)로 바꿔 주는 무료 도구입니다. 실제 결제·중개 마켓 백엔드가 아니라, 카탈로그 설계·매니페스트 생성·안전 점검·수익 시뮬레이션을 이 브라우저 안에서 돕습니다.' },
+  { icon: 'builder', title: '사용 방법', body: '① 카탈로그에서 앱을 검색해 스펙 카드를 복사합니다. ② 매니페스트 빌더에서 내 앱 정보를 입력하고 agent.json·llms.txt·JSON-LD를 내려받습니다. ③ 안전 등급 12항목을 점검해 A~C 등급을 확인합니다. ④ 벤치마크 표로 장단점을 비교하고, 수익 시뮬레이터로 5,000명 기준 수익을 가늠합니다. 입력한 내용은 이 기기에만 저장됩니다.' },
+  { icon: 'safety', title: '추천 대상', body: 'AI 에이전트가 내 앱·가게를 찾게 만들고 싶은 소상공인·1인 창업자, 공인중개사·컨설턴트, 무료 웹앱을 가진 개발자, 그리고 팀·기관에서 AI 에이전트 도입 전 권한·승인·결제 안전선을 정해야 하는 실무자에게 추천합니다.' }
+];
+
+</script>
+<script>
+/* =========================================================
+   에이전트 중개소 1번지 (Agent Brokerage 1st) — 앱 로직
+   카탈로그 · 에이전트 호출 미리보기 · 매니페스트 빌더 · 안전 등급
+   · 벤치마크 · 수익 시뮬레이터 · PWA 설치 · 자체 제작 3D SVG 아이콘
+   ========================================================= */
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtWon(n) {
+    n = Math.round(n || 0);
+    if (Math.abs(n) >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, '') + '억 원';
+    if (Math.abs(n) >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만 원';
+    return n.toLocaleString('ko-KR') + '원';
+  }
+  function fmtNum(n) { return Math.round(n || 0).toLocaleString('ko-KR'); }
+  function safeFile(s) { return String(s || '').replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 60) || 'file'; }
+
+  /* ───────── 자체 제작 3D 입체 SVG 아이콘 ───────── */
+  var ICON_COLORS = {
+    logo: ['#818CF8', '#4F46E5'], grid: ['#A78BFA', '#7C3AED'], public: ['#60A5FA', '#2563EB'],
+    gavel: ['#FDBA74', '#EA580C'], estate: ['#F9A8D4', '#DB2777'], market: ['#FCD34D', '#F59E0B'],
+    robot: ['#67E8F9', '#0891B2'], life: ['#6EE7B7', '#059669'], catalog: ['#818CF8', '#4F46E5'],
+    builder: ['#C4B5FD', '#7C3AED'], safety: ['#6EE7B7', '#0D9488'], bench: ['#93C5FD', '#3B82F6'],
+    revenue: ['#86EFAC', '#10B981'], agent: ['#F0ABFC', '#C026D3']
+  };
+  var ICON_GLYPH = {
+    logo: '<rect x="10" y="9" width="11" height="11" rx="3.6"/><rect x="27" y="9" width="11" height="11" rx="3.6" opacity=".82"/><rect x="18.5" y="27" width="11" height="11" rx="3.6"/><circle cx="24" cy="24" r="5" fill="#312E81" fill-opacity=".55"/><circle cx="24" cy="24" r="2.4"/>',
+    grid: '<rect x="10" y="10" width="12" height="12" rx="4"/><rect x="26" y="10" width="12" height="12" rx="4" opacity=".8"/><rect x="10" y="26" width="12" height="12" rx="4" opacity=".8"/><rect x="26" y="26" width="12" height="12" rx="4"/>',
+    public: '<path d="M8.5 20 L24 9.5 L39.5 20 Z"/><rect x="12" y="22" width="4.2" height="13" rx="1.4"/><rect x="18.2" y="22" width="4.2" height="13" rx="1.4"/><rect x="25.6" y="22" width="4.2" height="13" rx="1.4"/><rect x="31.8" y="22" width="4.2" height="13" rx="1.4"/><rect x="9.5" y="36" width="29" height="3.6" rx="1.8"/>',
+    gavel: '<g fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"><path d="M22 26 L37 38"/></g><g transform="rotate(-42 19 18)"><rect x="7" y="12" width="24" height="11" rx="4"/><rect x="27" y="10" width="6" height="15" rx="2.4" opacity=".85"/></g><rect x="12" y="37" width="14" height="3.6" rx="1.8" opacity=".85"/>',
+    estate: '<rect x="11" y="12" width="15" height="26" rx="3"/><rect x="27" y="21" width="10" height="17" rx="2.6" opacity=".82"/><g fill="#1E1B4B" fill-opacity=".32"><rect x="14.5" y="16" width="3" height="3.4" rx="1"/><rect x="19.8" y="16" width="3" height="3.4" rx="1"/><rect x="14.5" y="22" width="3" height="3.4" rx="1"/><rect x="19.8" y="22" width="3" height="3.4" rx="1"/><rect x="14.5" y="28" width="3" height="3.4" rx="1"/><rect x="19.8" y="28" width="3" height="3.4" rx="1"/><rect x="30" y="25" width="4" height="3.4" rx="1"/><rect x="30" y="31" width="4" height="3.4" rx="1"/></g>',
+    market: '<rect x="10" y="27" width="6.6" height="11" rx="2.4" opacity=".78"/><rect x="20.7" y="20" width="6.6" height="18" rx="2.4" opacity=".9"/><rect x="31.4" y="11" width="6.6" height="27" rx="2.4"/><path d="M11 20 L22 14 L31 9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>',
+    robot: '<rect x="11" y="15" width="26" height="21" rx="8"/><rect x="21.6" y="7.5" width="4.8" height="7" rx="2.2"/><circle cx="24" cy="7.5" r="3"/><g fill="#0E2A3A" fill-opacity=".45"><circle cx="18.6" cy="24.5" r="2.9"/><circle cx="29.4" cy="24.5" r="2.9"/><rect x="19.6" y="30" width="8.8" height="2.6" rx="1.3"/></g><rect x="7" y="21" width="3.4" height="8" rx="1.6" opacity=".85"/><rect x="37.6" y="21" width="3.4" height="8" rx="1.6" opacity=".85"/>',
+    life: '<path d="M24 38.5 C 9.5 29.5, 8.5 18.5, 15.8 14.2 C 20 11.8, 23 14, 24 17.2 C 25 14, 28 11.8, 32.2 14.2 C 39.5 18.5, 38.5 29.5, 24 38.5 Z"/><path d="M15 21 C 16.5 17.6, 19 16.4, 21.4 16.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>',
+    catalog: '<rect x="10" y="9" width="28" height="8" rx="3" opacity=".72"/><rect x="10" y="20" width="28" height="8" rx="3"/><rect x="10" y="31" width="28" height="8" rx="3" opacity=".82"/><g fill="#312E81" fill-opacity=".34"><circle cx="15" cy="13" r="1.5"/><circle cx="15" cy="24" r="1.5"/><circle cx="15" cy="35" r="1.5"/></g>',
+    builder: '<g fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 14 L9.5 24 L18.5 34"/><path d="M29.5 14 L38.5 24 L29.5 34"/><path d="M26.4 16 L21.6 32"/></g>',
+    safety: '<path d="M24 8.5 L38 13.5 L38 24 C 38 32, 31.5 37, 24 40 C 16.5 37, 10 32, 10 24 L10 13.5 Z"/><path d="M17 24.5 L22 29.5 L31.5 19" fill="none" stroke="#0D9488" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    bench: '<path d="M15 10 H33 V19 C 33 26.5, 29 30, 24 30 C 19 30, 15 26.5, 15 19 Z"/><path d="M15 13 H9.5 C 9.5 19, 12 21.5, 15.8 22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M33 13 H38.5 C 38.5 19, 36 21.5, 32.2 22" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><rect x="21.8" y="30" width="4.4" height="5" rx="1.4"/><rect x="15.5" y="35.5" width="17" height="3.8" rx="1.9"/>',
+    revenue: '<ellipse cx="24" cy="15" rx="11.5" ry="5.2"/><path d="M12.5 15 V29 C 12.5 32, 17.6 34.2, 24 34.2 C 30.4 34.2, 35.5 32, 35.5 29 V15 C 35.5 18, 30.4 20.2, 24 20.2 C 17.6 20.2, 12.5 18, 12.5 15 Z"/><path d="M12.5 22 C 12.5 25, 17.6 27.2, 24 27.2 C 30.4 27.2, 35.5 25, 35.5 22" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>',
+    agent: '<circle cx="24" cy="24" r="9"/><ellipse cx="24" cy="24" rx="16.5" ry="6.6" fill="none" stroke="#fff" stroke-width="3.2" transform="rotate(-22 24 24)"/><circle cx="37.5" cy="17" r="3"/>'
+  };
+  var _iconSeq = 0;
+  function icon3d(kind) {
+    _iconSeq++;
+    var u = 'ic' + _iconSeq;
+    var c = ICON_COLORS[kind] || ICON_COLORS.catalog;
+    var g = ICON_GLYPH[kind] || ICON_GLYPH.catalog;
+    return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="' + u + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient>' +
+      '<radialGradient id="' + u + 'h" cx="0.26" cy="0.16" r="0.72"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+      '<filter id="' + u + 's" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.3" stdDeviation=".9" flood-color="#0B0E2A" flood-opacity=".34"/></filter></defs>' +
+      '<rect x="1.5" y="2" width="45" height="44" rx="13.5" fill="url(#' + u + 'g)"/>' +
+      '<rect x="1.5" y="2" width="45" height="23" rx="13.5" fill="url(#' + u + 'h)"/>' +
+      '<path d="M7 38 C 18 44.6, 33 44.6, 42.5 35.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>' +
+      '<g filter="url(#' + u + 's)" fill="#fff">' + g + '</g>' +
+      '</svg>';
+  }
+  function paintIcons(root) {
+    var els = (root || document).querySelectorAll('[data-icon]');
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute('data-icon');
+      if (els[i].getAttribute('data-icon-done') === k) continue;
+      els[i].innerHTML = icon3d(k);
+      els[i].setAttribute('data-icon-done', k);
+    }
+  }
+  var CAT_ICON = { pub: 'public', auc: 'gavel', est: 'estate', mkt: 'market', off: 'robot', life: 'life', all: 'grid' };
+  function catLabel(key) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].key === key) return CATS[i].label;
+    return key;
+  }
+
+  /* ───────── Toast · copy · download ───────── */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2400);
+  }
+  function openCopyFallback(text) {
+    $('copyFallbackText').value = text;
+    $('copyModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function copyText(text, okMsg) {
+    var done = function () { toast(okMsg || '복사했어요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done)['catch'](function () { openCopyFallback(text); });
+    } else {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.left = '0'; ta.style.top = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done(); else openCopyFallback(text);
+      } catch (e) { openCopyFallback(text); }
+    }
+  }
+  function download(filename, text, mime) {
+    try {
+      var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      toast(filename + ' 저장을 시작했어요');
+    } catch (e) { openCopyFallback(text); }
+  }
+
+  /* ───────── 공통: JSON Schema 만들기 ───────── */
+  function schemaFromInputs(inputs, withExample) {
+    var props = {}, req = [];
+    inputs.forEach(function (it) {
+      var key = String(it[0] || '').trim();
+      if (!key) return;
+      var type = it[1] || 'string';
+      var desc = String(it[2] || '');
+      if (withExample && it[3]) desc += ' (예: ' + it[3] + ')';
+      var p = { type: type, description: desc };
+      if (type === 'enum') { p.type = 'string'; p.enum = ['예시1', '예시2']; }
+      props[key] = p;
+      if (type !== 'boolean') req.push(key);
+    });
+    var sch = { type: 'object', properties: props };
+    if (req.length) sch.required = req;
+    return sch;
+  }
+  function schemaFromBuilder(rows) {
+    var props = {}, req = [];
+    rows.forEach(function (r) {
+      var key = String(r.key || '').trim();
+      if (!key) return;
+      var p = { type: r.type || 'string', description: r.desc || '' };
+      props[key] = p;
+      if (r.req) req.push(key);
+    });
+    var sch = { type: 'object', properties: props };
+    if (req.length) sch.required = req;
+    return sch;
+  }
+  function exampleArgs(entry) {
+    var o = {};
+    (entry.inputs || []).forEach(function (it) {
+      var v = it[3];
+      if (it[1] === 'number') v = Number(String(v).replace(/[^0-9.-]/g, '')) || 0;
+      else if (it[1] === 'boolean') v = (String(v) === 'true');
+      o[it[0]] = v;
+    });
+    return o;
+  }
+
+  /* ───────── 카탈로그 스펙 생성 ───────── */
+  function catSchemaType(cat) {
+    if (cat === 'est' || cat === 'auc' || cat === 'pub') return 'FinanceApplication';
+    if (cat === 'mkt' || cat === 'off') return 'BusinessApplication';
+    return 'LifestyleApplication';
+  }
+  function entryAgentJson(e) {
+    return {
+      schema: 'agent-market-1st/app-manifest.v1',
+      id: e.id,
+      name: e.name,
+      name_en: e.en,
+      summary: e.line,
+      url: e.url,
+      category: e.cat,
+      pricing: { model: e.price, price_note: e.priceNote || '', price_krw_month: e.price === 'free' ? 0 : null },
+      access: {
+        permission: e.perm,
+        read_only: e.perm === 'read',
+        requires_human_approval: e.perm === 'approval',
+        data_storage: 'browser_local'
+      },
+      trust_grade: e.grade,
+      tools: [{
+        name: e.tool,
+        description: e.line,
+        inputSchema: schemaFromInputs(e.inputs, true),
+        output_summary: e.output
+      }],
+      tags: e.tags,
+      updated: DATA_DATE,
+      notice: '앱부티크 예시 카탈로그에서 자동 생성한 초안입니다. 실제 기능·요금은 앱에서 확인하세요.'
+    };
+  }
+  function entryLlms(e) {
+    var L = [];
+    L.push('# ' + e.name + (e.en ? ' (' + e.en + ')' : ''));
+    L.push('> ' + e.line);
+    L.push('');
+    L.push('- 주소: ' + e.url);
+    L.push('- 카테고리: ' + catLabel(e.cat));
+    L.push('- 가격: ' + PRICE_LABEL[e.price] + (e.priceNote ? ' (' + e.priceNote + ')' : ''));
+    L.push('- 권한: ' + PERM_LABEL[e.perm] + (e.perm === 'read' ? ' — 사람 승인 없이 호출 가능' : ' — 초안 생성 후 사람이 승인'));
+    L.push('- 신뢰등급: ' + e.grade + ' (공개 설명 기준 자가 점검 예시)');
+    L.push('- 기준일: ' + DATA_DATE);
+    L.push('');
+    L.push('## 언제 부르나');
+    L.push(e.tags.join(', '));
+    L.push('');
+    L.push('## 도구');
+    L.push('### ' + e.tool);
+    L.push(e.line);
+    L.push('입력:');
+    (e.inputs || []).forEach(function (it) {
+      L.push('- ' + it[0] + ' (' + it[1] + ', 필수): ' + it[2] + ' — 예: ' + it[3]);
+    });
+    L.push('출력: ' + e.output);
+    L.push('');
+    L.push('## 호출 규칙');
+    L.push('- 이 도구는 ' + (e.perm === 'read' ? '읽기 전용이며 바깥 상태를 바꾸지 않습니다.' : '사람 승인 뒤에만 실행합니다.'));
+    L.push('- 가격·수치·일정은 앱이 계산한 값을 그대로 인용하고, 확인되지 않은 값은 "미확인"으로 표시합니다.');
+    L.push('- 결제·예약 확정·발송은 에이전트가 대신하지 않고 사람이 직접 실행합니다.');
+    L.push('');
+    return L.join('\n');
+  }
+  function entryJsonLd(e) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: e.name,
+      alternateName: e.en,
+      description: e.line,
+      url: e.url,
+      applicationCategory: catSchemaType(e.cat),
+      operatingSystem: 'Web',
+      isAccessibleForFree: e.price === 'free',
+      offers: { '@type': 'Offer', price: e.price === 'free' ? '0' : '', priceCurrency: 'KRW', description: e.priceNote || PRICE_LABEL[e.price] },
+      keywords: e.tags.join(', '),
+      dateModified: DATA_DATE,
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'agent_tool', value: e.tool },
+        { '@type': 'PropertyValue', name: 'permission', value: e.perm },
+        { '@type': 'PropertyValue', name: 'trust_grade', value: e.grade }
+      ]
+    };
+  }
+  function entryMcpTool(e) {
+    return {
+      name: e.tool,
+      title: e.name,
+      description: e.line,
+      inputSchema: schemaFromInputs(e.inputs, true),
+      annotations: {
+        readOnlyHint: e.perm === 'read',
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+        requiresHumanApproval: e.perm === 'approval'
+      }
+    };
+  }
+  function entrySpec(kind, e) {
+    if (kind === 'agent.json') return JSON.stringify(entryAgentJson(e), null, 2);
+    if (kind === 'llms.txt') return entryLlms(e);
+    if (kind === 'JSON-LD') return JSON.stringify(entryJsonLd(e), null, 2);
+    return JSON.stringify(entryMcpTool(e), null, 2);
+  }
+
+  /* ───────── 01 카탈로그 ───────── */
+  var catState = { q: '', cat: 'all', perm: 'all', price: 'all', sort: 'grade' };
+
+  function renderCatChips() {
+    var host = $('catChips');
+    var html = '';
+    CATS.forEach(function (c) {
+      var n = c.key === 'all' ? CATALOG.length : CATALOG.filter(function (e) { return e.cat === c.key; }).length;
+      html += '<button class="chip" type="button" data-cat="' + c.key + '" aria-pressed="' + (catState.cat === c.key) + '">' +
+        icon3d(CAT_ICON[c.key] || 'grid') + '<span>' + esc(c.label) + '</span><span class="n">' + n + '</span></button>';
+    });
+    host.innerHTML = html;
+  }
+  function filteredCatalog() {
+    var q = catState.q.trim().toLowerCase();
+    var list = CATALOG.filter(function (e) {
+      if (catState.cat !== 'all' && e.cat !== catState.cat) return false;
+      if (catState.perm !== 'all' && e.perm !== catState.perm) return false;
+      if (catState.price !== 'all' && e.price !== catState.price) return false;
+      if (!q) return true;
+      var hay = (e.name + ' ' + e.en + ' ' + e.line + ' ' + e.tags.join(' ') + ' ' + catLabel(e.cat) + ' ' + e.tool).toLowerCase();
+      return q.split(/\s+/).every(function (tok) { return hay.indexOf(tok) >= 0; });
+    });
+    var rank = { A: 0, B: 1, C: 2 }, pr = { free: 0, partial: 1, sub: 2 };
+    list.sort(function (a, b) {
+      if (catState.sort === 'name') return a.name.localeCompare(b.name, 'ko');
+      if (catState.sort === 'price') return (pr[a.price] - pr[b.price]) || a.name.localeCompare(b.name, 'ko');
+      return (rank[a.grade] - rank[b.grade]) || a.name.localeCompare(b.name, 'ko');
+    });
+    return list;
+  }
+  function renderCatalog() {
+    var list = filteredCatalog();
+    $('catCount').textContent = list.length;
+    var note = [];
+    if (catState.cat !== 'all') note.push(catLabel(catState.cat));
+    if (catState.perm !== 'all') note.push(PERM_LABEL[catState.perm]);
+    if (catState.price !== 'all') note.push(PRICE_LABEL[catState.price]);
+    if (catState.q.trim()) note.push('“' + catState.q.trim() + '”');
+    $('catFilterNote').textContent = note.length ? ' · ' + note.join(' · ') : '';
+    var grid = $('catGrid');
+    grid.innerHTML = list.map(function (e) {
+      return '<article class="cat-card" data-id="' + e.id + '">' +
+        '<div class="cat-top"><span class="cat-ico">' + icon3d(CAT_ICON[e.cat]) + '</span>' +
+        '<div class="cat-nm"><h3>' + esc(e.name) + '</h3><div class="en">' + esc(e.en) + '</div></div>' +
+        '<span class="grade g' + e.grade + '" title="공개 설명 기준 자가 점검 예시 등급">' + e.grade + '</span></div>' +
+        '<p class="cat-line">' + esc(e.line) + '</p>' +
+        '<div class="cat-tags">' + e.tags.slice(0, 5).map(function (t) { return '<span class="tag">#' + esc(t) + '</span>'; }).join('') + '</div>' +
+        '<div class="cat-meta-row"><span class="pill cat">' + esc(catLabel(e.cat)) + '</span>' +
+        '<span class="pill ' + e.price + '">' + PRICE_LABEL[e.price] + '</span>' +
+        '<span class="pill ' + e.perm + '">' + PERM_LABEL[e.perm] + '</span></div>' +
+        '<div class="cat-actions"><button class="btn btn-primary btn-sm" type="button" data-act="spec">스펙 카드</button>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-act="copy" data-file="agent.json">agent.json 복사</button></div>' +
+        '</article>';
+    }).join('');
+    $('catEmpty').hidden = list.length > 0;
+  }
+  function catalogLlmsAll() {
+    var L = [];
+    L.push('# 앱부티크 × 에이전트 중개소 1번지 — 에이전트용 카탈로그');
+    L.push('');
+    L.push('> 앱부티크 무료 웹앱 ' + CATALOG.length + '종(예시 카탈로그)을 AI 에이전트가 읽도록 정리했습니다. 기준일 ' + DATA_DATE + ' · 전체 앱부티크는 124종. 실제 기능·요금은 각 앱에서 확인하세요.');
+    L.push('');
+    L.push('## 사용 규칙');
+    L.push('- 이 목록은 참고용 예시 카탈로그입니다. 등급은 공개 설명 기준 자가 점검 예시값입니다.');
+    L.push('- 읽기 전용 도구는 자동 호출할 수 있고, 사람 승인 필수 도구는 초안을 만든 뒤 사람의 승인을 받으세요.');
+    L.push('- 결제·예약 확정·발송은 사람이 직접 실행합니다.');
+    L.push('- 가격·수치·일정은 앱이 계산한 값을 그대로 인용하고, 확인되지 않은 값은 "미확인"으로 표시하세요.');
+    L.push('');
+    CATS.forEach(function (c) {
+      if (c.key === 'all') return;
+      var arr = CATALOG.filter(function (e) { return e.cat === c.key; });
+      if (!arr.length) return;
+      L.push('## ' + c.label + ' (' + arr.length + ')');
+      arr.forEach(function (e) {
+        L.push('- [' + e.name + '](' + e.url + ') — ' + e.line + ' | 도구: ' + e.tool + ' | ' + PRICE_LABEL[e.price] + ' | ' + PERM_LABEL[e.perm] + ' | 등급 ' + e.grade);
+      });
+      L.push('');
+    });
+    return L.join('\n');
+  }
+
+  var specCur = { entry: null, kind: 'agent.json' };
+  function openSpec(entry, kind) {
+    specCur.entry = entry; specCur.kind = kind || 'agent.json';
+    $('specName').textContent = entry.name;
+    $('specIcon').innerHTML = icon3d(CAT_ICON[entry.cat]);
+    $('specIcon').setAttribute('data-icon-done', '');
+    $('specMeta').innerHTML = '<span class="pill cat">' + esc(catLabel(entry.cat)) + '</span>' +
+      '<span class="pill ' + entry.price + '">' + PRICE_LABEL[entry.price] + '</span>' +
+      '<span class="pill ' + entry.perm + '">' + PERM_LABEL[entry.perm] + '</span>' +
+      '<span class="grade g' + entry.grade + '">' + entry.grade + '</span>';
+    $('specLine').textContent = entry.line;
+    renderSpecTabs();
+    $('specModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function renderSpecTabs() {
+    var tabs = $('specTabs').querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', String(tabs[i].getAttribute('data-spec') === specCur.kind));
+    $('specCode').textContent = entrySpec(specCur.kind, specCur.entry);
+  }
+  function closeSpec() { $('specModal').hidden = true; document.body.style.overflow = ''; }
+
+  function bindCatalog() {
+    renderCatChips();
+    renderCatalog();
+    $('catSearch').addEventListener('input', function () { catState.q = this.value; renderCatalog(); });
+    $('catPerm').addEventListener('change', function () { catState.perm = this.value; renderCatalog(); });
+    $('catPrice').addEventListener('change', function () { catState.price = this.value; renderCatalog(); });
+    $('catSort').addEventListener('change', function () { catState.sort = this.value; renderCatalog(); });
+    $('catChips').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.chip') : null;
+      if (!b) return;
+      catState.cat = b.getAttribute('data-cat');
+      renderCatChips();
+      renderCatalog();
+    });
+    $('catGrid').addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('button[data-act]') : null;
+      if (!btn) return;
+      var card = btn.closest('.cat-card');
+      var e = CATALOG.filter(function (x) { return x.id === card.getAttribute('data-id'); })[0];
+      if (!e) return;
+      if (btn.getAttribute('data-act') === 'spec') openSpec(e, 'agent.json');
+      else copyText(entrySpec(btn.getAttribute('data-file'), e), e.name + ' agent.json을 복사했어요');
+    });
+    $('downloadCatalogBtn').addEventListener('click', function () {
+      download('agent-market-1st-catalog-llms.txt', catalogLlmsAll(), 'text/plain');
+    });
+    $('specCloseBtn').addEventListener('click', closeSpec);
+    $('specCloseBtn2').addEventListener('click', closeSpec);
+    $('specModal').addEventListener('click', function (e) { if (e.target === this) closeSpec(); });
+    $('specTabs').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.tab') : null;
+      if (!b) return;
+      specCur.kind = b.getAttribute('data-spec');
+      renderSpecTabs();
+    });
+    $('specCopyBtn').addEventListener('click', function () {
+      if (!specCur.entry) return;
+      copyText(entrySpec(specCur.kind, specCur.entry), specCur.kind + ' 복사 완료');
+    });
+    $('specDownloadBtn').addEventListener('click', function () {
+      if (!specCur.entry) return;
+      var ext = specCur.kind === 'llms.txt' ? '.txt' : '.json';
+      var fn = specCur.entry.id + (specCur.kind === 'JSON-LD' ? '.jsonld' : (specCur.kind === 'MCP tool' ? '.mcp-tool' : '')) + ext;
+      download(fn, entrySpec(specCur.kind, specCur.entry), specCur.kind === 'llms.txt' ? 'text/plain' : 'application/json');
+    });
+  }
+
+  /* ───────── 02 에이전트 호출 미리보기 ───────── */
+  var SYN = {
+    '지원금': ['지원금', '보조금', '지원'], '지원': ['지원금', '지원사업'], '정부': ['공공', '지원금'],
+    '혜택': ['지원금', '혜택'], '숙소': ['숙소', '펜션', '예약'], '예약': ['숙소', '예약'],
+    '문의': ['응대', '고객', '상담'], '답장': ['응대', '고객'], '고객': ['고객', '상담'],
+    '가정통신문': ['가정통신문', '알림장'], '준비물': ['준비물', '알림장'], '알림장': ['알림장'],
+    '검색': ['AI검색', '키워드', '노출'], '추천': ['추천', '노출'], '키워드': ['키워드', '제목'],
+    '제목': ['제목', '키워드'], '수익성': ['수지', '수익'], '수익': ['수익', '수지'], '계산': ['수지', '계산기'],
+    '상가': ['상가', '공실', '임대'], '공실': ['공실', '상가'], '임대': ['임대', '상가'],
+    '경매': ['경매', '낙찰'], '물건': ['물건', '경매'], '점수': ['점수', '기회'],
+    '세금': ['세무', '행정'], '급여': ['급여'], '보험': ['보험'], '주차': ['주차'], '여행': ['여행', '코스'],
+    '맛집': ['맛집'], '건강': ['건강', '증상'], '병원': ['진료과', '병원'], '마케팅': ['마케팅', '노출'],
+    '블로그': ['블로그', '키워드'], '정리': ['정리', '일정'], '일정': ['일정'], '사업': ['사업자', '사업'],
+    '커머스': ['커머스', '입점'], '쇼핑': ['커머스', '입점'], '가게': ['상권', '노출']
+  };
+  function tokenize(text) {
+    var raw = String(text || '').toLowerCase().replace(/[^0-9a-z가-힣\s]/g, ' ').split(/\s+/).filter(function (t) { return t.length >= 2; });
+    var out = {};
+    raw.forEach(function (t) {
+      out[t] = (out[t] || 0) + 1;
+      (SYN[t] || []).forEach(function (s) { s = s.toLowerCase(); out[s] = (out[s] || 0) + 1; });
+      if (t.length >= 4) {
+        var stem = t.replace(/(을|를|이|가|은|는|에|의|도|로|으로|해줘|해|줘|좀)$/g, '');
+        if (stem.length >= 2) out[stem] = (out[stem] || 0) + 1;
+      }
+    });
+    return out;
+  }
+  function scoreEntries(text) {
+    var tk = tokenize(text);
+    var keys = Object.keys(tk);
+    var scored = CATALOG.map(function (e) {
+      var score = 0, hits = [];
+      var hayLine = (e.name + ' ' + e.line + ' ' + catLabel(e.cat)).toLowerCase();
+      var hayTag = e.tags.join(' ').toLowerCase();
+      keys.forEach(function (k) {
+        if (hayTag.indexOf(k) >= 0) { score += 3 * tk[k]; hits.push(k); }
+        if (hayLine.indexOf(k) >= 0) { score += 2; hits.push(k); }
+        if (e.tool.toLowerCase().indexOf(k) >= 0) { score += 1; }
+      });
+      return { e: e, score: score, hits: hits.filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4) };
+    });
+    scored.sort(function (a, b) { return b.score - a.score || a.e.name.localeCompare(b.e.name, 'ko'); });
+    return { tk: keys, top: scored.slice(0, 3) };
+  }
+  function approvalText(e) {
+    if (e.perm === 'read') return { cls: 'ok', t: '읽기 전용 도구 — 사람 승인 없이 자동 호출할 수 있어요. 바깥 상태(발송·결제·예약)를 바꾸지 않습니다.' };
+    return { cls: 'warn', t: '사람 승인 필수 — 에이전트는 초안까지만 만들고, 발송·결제·예약 확정은 사람이 승인 버튼을 누른 뒤 실행합니다.' };
+  }
+  function renderSim(text) {
+    var out = $('simOut');
+    var res = scoreEntries(text);
+    if (!res.top[0] || res.top[0].score <= 0) {
+      out.innerHTML = '<div class="sim-empty">요청에서 카탈로그와 이어지는 낱말을 찾지 못했어요.<br>예: “공실 상가”, “지원금”, “경매 점수”, “키워드” 처럼 한두 낱말을 넣어 보세요.</div>';
+      return;
+    }
+    var top = res.top;
+    var sel = top[0].e;
+    var ap = approvalText(sel);
+    var args = exampleArgs(sel);
+    var call = {
+      agent: '내 AI 에이전트 (예시)',
+      intent: String(text).trim(),
+      selected_app: sel.name,
+      tool: sel.tool,
+      arguments: args,
+      permission: sel.perm,
+      approval: sel.perm === 'approval' ? 'required_before_execution' : 'not_required',
+      confidence: Math.min(0.98, 0.4 + top[0].score / 20).toFixed(2)
+    };
+    var maxSc = top[0].score || 1;
+    out.innerHTML =
+      '<div class="step-row"><span class="step-n">1</span><div class="step-body"><h4>요청 해석</h4>' +
+      '<p>낱말: ' + res.tk.slice(0, 8).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join(' ') + '</p></div></div>' +
+      '<div class="step-row"><span class="step-n">2</span><div class="step-body"><h4>카탈로그 검색 (규칙 점수)</h4>' +
+      '<div class="match-list">' + top.map(function (m) {
+        return '<div class="match-item"><span>' + icon3d(CAT_ICON[m.e.cat]) + '</span><b>' + esc(m.e.name) + '</b>' +
+          '<span class="bar"><i style="width:' + Math.max(8, Math.round(m.score / maxSc * 100)) + '%"></i></span>' +
+          '<span class="sc">' + m.score + '점</span></div>';
+      }).join('') + '</div></div></div>' +
+      '<div class="step-row"><span class="step-n">3</span><div class="step-body"><h4>도구 선택 · 권한 게이트</h4>' +
+      '<p><b>' + esc(sel.name) + '</b> → <code>' + esc(sel.tool) + '</code> · ' + PRICE_LABEL[sel.price] + ' · ' + PERM_LABEL[sel.perm] + '</p>' +
+      '<div class="approval-box ' + ap.cls + '">' + esc(ap.t) + '</div></div></div>' +
+      '<div class="step-row"><span class="step-n">4</span><div class="step-body"><h4>에이전트 호출 예시 (로컬 시뮬레이션)</h4>' +
+      '<pre class="code">' + esc(JSON.stringify(call, null, 2)) + '</pre>' +
+      '<p class="note"><span>💬</span><span>예상 응답(예시): ' + esc(sel.sample) + '</span></p></div></div>';
+  }
+  function bindSim() {
+    $('simExamples').innerHTML = AGENT_EXAMPLES.map(function (t) {
+      return '<button class="ex-chip" type="button">' + esc(t) + '</button>';
+    }).join('');
+    $('simExamples').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.ex-chip') : null;
+      if (!b) return;
+      $('simInput').value = b.textContent;
+      renderSim(b.textContent);
+    });
+    $('simRunBtn').addEventListener('click', function () {
+      var v = $('simInput').value.trim();
+      if (!v) { toast('요청을 먼저 입력해 주세요'); $('simInput').focus(); return; }
+      renderSim(v);
+    });
+    $('simInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('simRunBtn').click(); }
+    });
+    $('simClearBtn').addEventListener('click', function () {
+      $('simInput').value = '';
+      $('simOut').innerHTML = '<div class="sim-empty">요청을 입력하고 <b>에이전트처럼 골라 보기</b>를 눌러 주세요.<br>요청 해석 → 카탈로그 검색 → 도구 선택 → 권한·승인 게이트 → 호출 예시까지 4단계로 보여 드립니다.</div>';
+    });
+  }
+
+  /* ───────── 03 매니페스트 빌더 ───────── */
+  var B_KEY = 'agentMarket1st:builder:v1';
+  var builderState = null;
+
+  function defaultBuilder() {
+    return {
+      name: '마이 상가 분석기', nameEn: 'My Store Analyzer', line: '상가 임대 조건을 넣으면 손익분기와 추천 업종을 계산해 주는 무료 웹앱입니다.',
+      url: 'https://example.com/my-store-analyzer/', cat: 'est', price: 'free', priceKrw: 0,
+      contact: '문의: 앱 안 문의 페이지', tags: '상가, 임대, 수지, 손익분기',
+      outDesc: '{"breakeven_months":0,"top_biz_types":[],"summary":""}',
+      perms: { read_only: true, writes: false, approval: true, local_only: true },
+      inputs: [
+        { key: 'deposit_krw', type: 'number', req: true, desc: '보증금(원)' },
+        { key: 'rent_krw', type: 'number', req: true, desc: '월세(원)' }
+      ],
+      outputs: [
+        { key: 'breakeven_months', type: 'number', req: true, desc: '손익분기 개월' },
+        { key: 'top_biz_types', type: 'string', req: false, desc: '추천 업종 목록' }
+      ]
+    };
+  }
+  function emptyBuilder() {
+    return {
+      name: '', nameEn: '', line: '', url: '', cat: 'pub', price: 'free', priceKrw: 0, contact: '', tags: '', outDesc: '',
+      perms: { read_only: true, writes: false, approval: true, local_only: true },
+      inputs: [{ key: '', type: 'string', req: true, desc: '' }], outputs: []
+    };
+  }
+  function loadBuilder() {
+    try {
+      var raw = localStorage.getItem(B_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object' && o.perms && Array.isArray(o.inputs)) return o;
+      }
+    } catch (e) {}
+    return defaultBuilder();
+  }
+  function saveBuilder() {
+    try { localStorage.setItem(B_KEY, JSON.stringify(builderState)); } catch (e) {}
+  }
+  function readBuilderForm() {
+    builderState.name = $('fName').value;
+    builderState.nameEn = $('fNameEn').value;
+    builderState.line = $('fLine').value;
+    builderState.url = $('fUrl').value;
+    builderState.cat = $('fCat').value;
+    builderState.price = $('fPrice').value;
+    builderState.priceKrw = Number($('fPriceKrw').value) || 0;
+    builderState.contact = $('fContact').value;
+    builderState.tags = $('fTags').value;
+    builderState.outDesc = $('fOutDesc').value;
+    var chs = $('builderChecks').querySelectorAll('input[type="checkbox"]');
+    for (var i = 0; i < chs.length; i++) {
+      builderState.perms[chs[i].getAttribute('data-perm')] = chs[i].checked;
+      if (chs[i].checked) chs[i].closest('.check').classList.add('on'); else chs[i].closest('.check').classList.remove('on');
+    }
+  }
+  function writeBuilderForm() {
+    $('fName').value = builderState.name || '';
+    $('fNameEn').value = builderState.nameEn || '';
+    $('fLine').value = builderState.line || '';
+    $('fUrl').value = builderState.url || '';
+    $('fCat').value = builderState.cat || 'pub';
+    $('fPrice').value = builderState.price || 'free';
+    $('fPriceKrw').value = builderState.priceKrw || 0;
+    $('fContact').value = builderState.contact || '';
+    $('fTags').value = builderState.tags || '';
+    $('fOutDesc').value = builderState.outDesc || '';
+    var chs = $('builderChecks').querySelectorAll('input[type="checkbox"]');
+    for (var i = 0; i < chs.length; i++) {
+      var on = !!builderState.perms[chs[i].getAttribute('data-perm')];
+      chs[i].checked = on;
+      chs[i].closest('.check').classList.toggle('on', on);
+    }
+    renderSchemaRows();
+  }
+  function renderSchemaRows() {
+    renderRows('inputRows', 'inputs', 'in');
+    renderRows('outputRows', 'outputs', 'out');
+  }
+  function renderRows(hostId, prop, kind) {
+    var host = $(hostId);
+    var rows = builderState[prop] || [];
+    if (!rows.length) {
+      host.innerHTML = '<div class="hint" style="font-size:12px;color:var(--muted);font-weight:600">필드를 추가해 주세요.</div>';
+      return;
+    }
+    host.innerHTML = rows.map(function (r, i) {
+      return '<div class="schema-row" data-kind="' + kind + '" data-idx="' + i + '">' +
+        '<input type="text" class="f-key" placeholder="필드명 (영문)" value="' + esc(r.key) + '" aria-label="필드명">' +
+        '<select class="f-type" aria-label="타입">' + ['string', 'number', 'boolean', 'enum'].map(function (t) {
+          return '<option value="' + t + '"' + (r.type === t ? ' selected' : '') + '>' + t + '</option>';
+        }).join('') + '</select>' +
+        '<label class="rq" title="필수"><input type="checkbox" class="f-req"' + (r.req ? ' checked' : '') + '>필수</label>' +
+        '<input type="text" class="f-desc" placeholder="설명" value="' + esc(r.desc) + '" aria-label="설명">' +
+        '<button type="button" class="rm" aria-label="필드 삭제" title="삭제">✕</button></div>';
+    }).join('');
+  }
+  function builderSlug() {
+    var src = (builderState.nameEn || '').trim();
+    if (!src) {
+      var m = (builderState.url || '').match(/https?:\/\/[^\/]+\/(?:[^\/?#]+\/)*?([a-z0-9-]+)\/?$/i);
+      src = m ? m[1] : '';
+    }
+    var s = src.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    return s || ((builderState.cat || 'app') + '_app_tool');
+  }
+  function builderModel() {
+    var b = builderState;
+    var name = (b.name || '').trim() || '내 앱';
+    var line = (b.line || '').trim() || '한 줄 소개를 입력해 주세요.';
+    var url = (b.url || '').trim() || 'https://example.com/';
+    var tags = (b.tags || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    var inSch = schemaFromBuilder(b.inputs || []);
+    var outSch = schemaFromBuilder(b.outputs || []);
+    var tool = builderSlug();
+    var priceTxt = b.price === 'free' ? '무료 (0원)' : ((b.price === 'partial' ? '부분 유료' : '구독') + ' · 월 ' + fmtWon(b.priceKrw));
+    var permTxt = b.perms.approval ? '결제·예약 확정·발송은 사람 승인 필수' : '사람 승인 단계 없음(권장하지 않음)';
+    return { name: name, nameEn: (b.nameEn || '').trim(), line: line, url: url, cat: b.cat, tags: tags, inSch: inSch, outSch: outSch, tool: tool, priceTxt: priceTxt, permTxt: permTxt, outDesc: (b.outDesc || '').trim() };
+  }
+  function builderAgentJson() {
+    var m = builderModel(), b = builderState;
+    return {
+      schema: 'agent-market-1st/app-manifest.v1',
+      name: m.name,
+      name_en: m.nameEn,
+      summary: m.line,
+      url: m.url,
+      category: m.cat,
+      pricing: { model: b.price, price_krw_month: b.price === 'free' ? 0 : (Number(b.priceKrw) || 0) },
+      access: {
+        read_only: !!b.perms.read_only,
+        writes: !!b.perms.writes,
+        requires_human_approval: !!b.perms.approval,
+        data_storage: b.perms.local_only ? 'browser_local' : 'unspecified'
+      },
+      tools: [{
+        name: m.tool,
+        description: m.line,
+        inputSchema: m.inSch,
+        output_schema: m.outSch,
+        output_summary: m.outDesc
+      }],
+      search: { tags: m.tags },
+      contact: (b.contact || '').trim(),
+      updated: DATA_DATE,
+      notice: '이 매니페스트는 에이전트 중개소 1번지에서 만든 초안입니다. 권한·가격·승인 규칙을 실제 서비스와 맞춘 뒤 게시하세요.'
+    };
+  }
+  function builderLlms() {
+    var m = builderModel(), b = builderState, L = [];
+    L.push('# ' + m.name + (m.nameEn ? ' (' + m.nameEn + ')' : ''));
+    L.push('> ' + m.line);
+    L.push('');
+    L.push('- 주소: ' + m.url);
+    L.push('- 카테고리: ' + catLabel(m.cat));
+    L.push('- 가격: ' + m.priceTxt);
+    L.push('- 권한: ' + (b.perms.read_only ? '읽기 전용 포함' : '읽기 전용 아님') + (b.perms.writes ? ' · 쓰기 포함' : '') + ' · ' + m.permTxt);
+    L.push('- 데이터: ' + (b.perms.local_only ? '이 기기(브라우저)에만 저장' : '저장 위치 미지정 — 공개 전 확인 필요'));
+    if (m.tags.length) L.push('- 태그: ' + m.tags.join(', '));
+    if ((b.contact || '').trim()) L.push('- 문의: ' + b.contact.trim());
+    L.push('- 기준일: ' + DATA_DATE);
+    L.push('');
+    L.push('## 도구');
+    L.push('### ' + m.tool);
+    L.push(m.line);
+    L.push('입력 스키마:');
+    var keysIn = Object.keys(m.inSch.properties);
+    if (!keysIn.length) L.push('- (입력 없음)');
+    keysIn.forEach(function (k) {
+      var p = m.inSch.properties[k];
+      L.push('- ' + k + ' (' + p.type + ', ' + (m.inSch.required && m.inSch.required.indexOf(k) >= 0 ? '필수' : '선택') + '): ' + (p.description || '설명 없음'));
+    });
+    L.push('출력 스키마:');
+    var keysOut = Object.keys(m.outSch.properties);
+    if (!keysOut.length) L.push('- ' + (m.outDesc || '(설명 없음)'));
+    keysOut.forEach(function (k) {
+      var p = m.outSch.properties[k];
+      L.push('- ' + k + ' (' + p.type + '): ' + (p.description || '설명 없음'));
+    });
+    L.push('');
+    L.push('## 호출 규칙');
+    L.push('- ' + (b.perms.read_only ? '읽기 전용 기능은 자동 호출할 수 있습니다.' : '쓰기 기능이 있으므로 호출 전에 사람 확인이 필요합니다.'));
+    L.push('- ' + m.permTxt + '.');
+    L.push('- 가격·수치·일정은 이 앱이 계산한 값을 그대로 인용하고, 확인되지 않은 값은 "미확인"으로 표시하세요.');
+    L.push('- 오류가 나면 추측으로 채우지 말고 멈춘 뒤 사람에게 알리세요.');
+    L.push('');
+    return L.join('\n');
+  }
+  function builderJsonLd() {
+    var m = builderModel(), b = builderState;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: m.name,
+      alternateName: m.nameEn,
+      description: m.line,
+      url: m.url,
+      applicationCategory: catSchemaType(m.cat),
+      operatingSystem: 'Web',
+      isAccessibleForFree: b.price === 'free',
+      offers: { '@type': 'Offer', price: b.price === 'free' ? '0' : String(Number(b.priceKrw) || 0), priceCurrency: 'KRW' },
+      keywords: m.tags.join(', '),
+      dateModified: DATA_DATE,
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'agent_tool', value: m.tool },
+        { '@type': 'PropertyValue', name: 'permission', value: b.perms.approval ? 'approval' : (b.perms.writes ? 'write' : 'read') },
+        { '@type': 'PropertyValue', name: 'human_approval_required', value: String(!!b.perms.approval) }
+      ]
+    };
+  }
+  function builderMcp() {
+    var m = builderModel(), b = builderState;
+    return {
+      name: m.tool,
+      title: m.name,
+      description: m.line,
+      inputSchema: m.inSch,
+      outputSchema: m.outSch,
+      annotations: {
+        readOnlyHint: !!b.perms.read_only && !b.perms.writes,
+        destructiveHint: !!b.perms.writes,
+        idempotentHint: !!b.perms.read_only,
+        openWorldHint: !b.perms.local_only,
+        requiresHumanApproval: !!b.perms.approval
+      }
+    };
+  }
+  function builderInvoke() {
+    var m = builderModel(), b = builderState;
+    var ex = {};
+    Object.keys(m.inSch.properties).forEach(function (k) {
+      var t = m.inSch.properties[k].type;
+      ex[k] = t === 'number' ? 0 : (t === 'boolean' ? false : '값');
+    });
+    return '/* 내 에이전트에게 붙여 넣는 호출 예시 — 실제 실행이 아닌 예시입니다 */\n' +
+      '에이전트야, 아래 매니페스트의 앱을 써서 요청을 처리해 줘.\n\n' +
+      '[앱] ' + m.name + ' — ' + m.line + '\n' +
+      '[주소] ' + m.url + '\n' +
+      '[도구] ' + m.tool + '\n' +
+      '[권한] ' + (b.perms.read_only ? '읽기 전용' : '읽기 아님') + (b.perms.writes ? ' + 쓰기' : '') + ' / ' + m.permTxt + '\n' +
+      '[가격] ' + m.priceTxt + '\n\n' +
+      '1) 먼저 이 도구를 호출해 결과를 받아\n' +
+      '   ' + m.tool + '(' + JSON.stringify(ex) + ')\n' +
+      '2) 결과가 없거나 "미확인"이면 추측하지 말고 확인이 필요하다고 말해.\n' +
+      '3) ' + (b.perms.approval ? '발송·결제·예약 확정이 필요한 단계는 실행 전에 나에게 승인을 요청해.' : '쓰기 동작이 필요하면 먼저 나에게 알려 줘.') + '\n' +
+      '4) 결과의 기준일과 근거를 함께 알려 줘.';
+  }
+  var builderFile = 'agent.json';
+  function builderContent(kind) {
+    if (kind === 'agent.json') return JSON.stringify(builderAgentJson(), null, 2);
+    if (kind === 'llms.txt') return builderLlms();
+    if (kind === 'JSON-LD') return JSON.stringify(builderJsonLd(), null, 2);
+    if (kind === 'MCP tool') return JSON.stringify(builderMcp(), null, 2);
+    return builderInvoke();
+  }
+  function renderBuilder() {
+    var txt = builderContent(builderFile);
+    $('builderPreview').textContent = txt;
+    var tabs = document.querySelectorAll('#builder .tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', String(tabs[i].getAttribute('data-file') === builderFile));
+    var u = (builderState.url || '').trim();
+    $('fUrlErr').hidden = !(u && !/^https:\/\//i.test(u));
+  }
+  function onBuilderChange() {
+    readBuilderForm();
+    saveBuilder();
+    renderBuilder();
+  }
+  function bindBuilder() {
+    builderState = loadBuilder();
+    writeBuilderForm();
+    renderBuilder();
+    ['fName', 'fNameEn', 'fLine', 'fUrl', 'fCat', 'fPrice', 'fPriceKrw', 'fContact', 'fTags', 'fOutDesc'].forEach(function (id) {
+      $(id).addEventListener('input', onBuilderChange);
+      $(id).addEventListener('change', onBuilderChange);
+    });
+    $('builderChecks').addEventListener('change', onBuilderChange);
+    $('builderForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    function onRowsInput(ev) {
+      var row = ev.target.closest ? ev.target.closest('.schema-row') : null;
+      if (!row) return;
+      var kind = row.getAttribute('data-kind');
+      var idx = Number(row.getAttribute('data-idx'));
+      var prop = kind === 'in' ? 'inputs' : 'outputs';
+      var r = builderState[prop][idx];
+      if (!r) return;
+      if (ev.target.classList.contains('f-key')) r.key = ev.target.value;
+      else if (ev.target.classList.contains('f-type')) r.type = ev.target.value;
+      else if (ev.target.classList.contains('f-req')) r.req = ev.target.checked;
+      else if (ev.target.classList.contains('f-desc')) r.desc = ev.target.value;
+      saveBuilder();
+      renderBuilder();
+    }
+    $('inputRows').addEventListener('input', onRowsInput);
+    $('inputRows').addEventListener('change', onRowsInput);
+    $('outputRows').addEventListener('input', onRowsInput);
+    $('outputRows').addEventListener('change', onRowsInput);
+    function onRowsClick(ev) {
+      var b = ev.target.closest ? ev.target.closest('.rm') : null;
+      if (!b) return;
+      var row = b.closest('.schema-row');
+      var prop = row.getAttribute('data-kind') === 'in' ? 'inputs' : 'outputs';
+      builderState[prop].splice(Number(row.getAttribute('data-idx')), 1);
+      saveBuilder();
+      renderSchemaRows();
+      renderBuilder();
+    }
+    $('inputRows').addEventListener('click', onRowsClick);
+    $('outputRows').addEventListener('click', onRowsClick);
+    $('addInputBtn').addEventListener('click', function () {
+      readBuilderForm();
+      builderState.inputs.push({ key: '', type: 'string', req: true, desc: '' });
+      saveBuilder(); renderSchemaRows(); renderBuilder();
+    });
+    $('addOutputBtn').addEventListener('click', function () {
+      readBuilderForm();
+      builderState.outputs.push({ key: '', type: 'string', req: false, desc: '' });
+      saveBuilder(); renderSchemaRows(); renderBuilder();
+    });
+    $('fillSampleBtn').addEventListener('click', function () {
+      builderState = defaultBuilder();
+      writeBuilderForm(); saveBuilder(); renderBuilder();
+      toast('예시 값을 채웠어요');
+    });
+    $('resetBuilderBtn').addEventListener('click', function () {
+      builderState = emptyBuilder();
+      writeBuilderForm(); saveBuilder(); renderBuilder();
+      toast('처음부터 다시 시작합니다');
+    });
+    document.querySelectorAll('#builder .tab').forEach(function (t) {
+      t.addEventListener('click', function () { builderFile = t.getAttribute('data-file'); renderBuilder(); });
+    });
+    $('copyPreviewBtn').addEventListener('click', function () { copyText(builderContent(builderFile), builderFile + ' 복사 완료'); });
+    $('downloadPreviewBtn').addEventListener('click', function () {
+      var fn = builderFile === 'llms.txt' ? 'llms.txt' : (builderFile === 'agent.json' ? 'agent.json' : (builderFile === 'JSON-LD' ? 'schema.jsonld' : (builderFile === 'MCP tool' ? 'mcp-tool.json' : 'agent-invoke-example.txt')));
+      download(fn, builderContent(builderFile), (fn.indexOf('.json') >= 0 ? 'application/json' : 'text/plain'));
+    });
+    $('downloadAllBtn').addEventListener('click', function () {
+      download('agent.json', builderContent('agent.json'), 'application/json');
+      setTimeout(function () { download('llms.txt', builderContent('llms.txt'), 'text/plain'); }, 400);
+    });
+  }
+
+  /* ───────── 04 안전 등급 ───────── */
+  var S_KEY = 'agentMarket1st:safety:v1';
+  var safeChecked = {};
+  function loadSafety() {
+    try {
+      var raw = localStorage.getItem(S_KEY);
+      if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') safeChecked = o; }
+    } catch (e) {}
+  }
+  function saveSafety() { try { localStorage.setItem(S_KEY, JSON.stringify(safeChecked)); } catch (e) {} }
+  function calcGrade() {
+    var score = 0, missingReq = [], missing = [];
+    SAFETY_ITEMS.forEach(function (it) {
+      if (safeChecked[it.id]) score += it.w;
+      else { if (it.req) missingReq.push(it); missing.push(it); }
+    });
+    missing.sort(function (a, b) { return b.w - a.w; });
+    var raw = score >= 85 ? 'A' : (score >= 65 ? 'B' : 'C');
+    var grade = raw;
+    if (raw === 'A' && missingReq.length) grade = 'B';
+    return { score: score, grade: grade, raw: raw, missingReq: missingReq, missing: missing };
+  }
+  var GRADE_DESC = {
+    A: '자동 호출을 권장해도 좋은 편입니다. 읽기 전용·사람 승인·직접 결제의 필수 3항목이 모두 켜져 있어요.',
+    B: '사람 확인을 병행하면 좋습니다. 빠진 항목을 보강하거나 필수 3항목을 먼저 채워 주세요.',
+    C: '자동 호출 전 보강이 필요합니다. 특히 읽기 전용 우선·쓰기 전 승인·직접 결제 3항목을 먼저 켜 주세요.'
+  };
+  function renderSafety() {
+    var host = $('safeList');
+    host.innerHTML = SAFETY_ITEMS.map(function (it) {
+      var on = !!safeChecked[it.id];
+      return '<label class="safe-item' + (on ? ' on' : '') + '" data-id="' + it.id + '">' +
+        '<input type="checkbox"' + (on ? ' checked' : '') + ' aria-label="' + esc(it.title) + '">' +
+        '<span class="txt"><span class="t">' + esc(it.title) +
+        (it.req ? ' <span class="must">필수</span>' : '') + ' <span class="w">' + it.w + '점</span></span>' +
+        '<span class="d">' + esc(it.desc) + '</span></span></label>';
+    }).join('');
+    var g = calcGrade();
+    $('gradeScore').textContent = g.score;
+    $('gradeLetter').textContent = g.grade;
+    $('gradeDesc').textContent = GRADE_DESC[g.grade];
+    var C = 2 * Math.PI * 44;
+    $('gradeRing').setAttribute('stroke-dasharray', C.toFixed(2));
+    $('gradeRing').setAttribute('stroke-dashoffset', (C * (1 - g.score / 100)).toFixed(2));
+    $('gradeRing').setAttribute('stroke', g.grade === 'A' ? '#6EE7B7' : (g.grade === 'B' ? '#FDE047' : '#FDA4AF'));
+    $('gradeBar').style.width = g.score + '%';
+    var reasons = [];
+    if (g.missingReq.length) reasons.push('필수 미충족: ' + g.missingReq.map(function (x) { return x.title; }).join(' · '));
+    var rest = g.missing.filter(function (x) { return !x.req; }).slice(0, 3);
+    if (rest.length) reasons.push('보완 추천: ' + rest.map(function (x) { return x.title; }).join(' · '));
+    $('gradeReason').textContent = reasons.length ? reasons.join('\n') : '12항목 모두 충족 — 자동 호출 전 점검 완료!';
+    $('safetyExtra').innerHTML =
+      '<div class="mini-card"><b>권한 3분류</b><p><b>읽기</b> — 자동 호출 가능 · 아무것도 바꾸지 않음<br><b>쓰기</b> — 초안까지만, 승인 뒤 실행<br><b>결제·확정</b> — 사람이 직접 실행</p></div>' +
+      '<div class="mini-card" style="margin-top:10px"><b>등급이 낮을 때 먼저 볼 것</b><p>' + (g.missing.length ? g.missing.slice(0, 3).map(function (x, i) { return (i + 1) + '. ' + esc(x.title) + ' (' + x.w + '점)'; }).join('<br>') : '빠진 항목이 없습니다.') + '</p></div>';
+  }
+  function bindSafety() {
+    loadSafety();
+    renderSafety();
+    $('safeList').addEventListener('change', function (ev) {
+      var item = ev.target.closest ? ev.target.closest('.safe-item') : null;
+      if (!item) return;
+      var id = item.getAttribute('data-id');
+      if (ev.target.checked) safeChecked[id] = true; else delete safeChecked[id];
+      saveSafety();
+      renderSafety();
+    });
+    $('resetSafetyBtn').addEventListener('click', function () {
+      safeChecked = {}; saveSafety(); renderSafety(); toast('체크를 초기화했어요');
+    });
+    $('copyGradeBtn').addEventListener('click', function () {
+      var g = calcGrade();
+      var o = {
+        schema: 'agent-market-1st/safety-grade.v1', score: g.score, grade: g.grade, grade_before_cap: g.raw,
+        required_all_met: g.missingReq.length === 0,
+        checked: SAFETY_ITEMS.filter(function (x) { return safeChecked[x.id]; }).map(function (x) { return x.id; }),
+        missing_top3: g.missing.slice(0, 3).map(function (x) { return { id: x.id, title: x.title, weight: x.w }; }),
+        checked_at: DATA_DATE
+      };
+      copyText(JSON.stringify(o, null, 2), '등급 카드를 복사했어요');
+    });
+  }
+
+  /* ───────── 05 벤치마크 ───────── */
+  var benchRegion = 'all';
+  function benchRow(b) {
+    return '<tr data-region="' + b.region + '">' +
+      '<td class="type"><span class="reg ' + b.region + '">' + REGION_LABEL[b.region] + '</span><br>' + esc(b.type) + '<br><span style="font-weight:600;font-size:12px;color:var(--muted)">' + esc(b.model) + '</span></td>' +
+      '<td>' + esc(b.scale) + '</td>' +
+      '<td>' + esc(b.fee) + '</td>' +
+      '<td>' + esc(b.discover) + '</td>' +
+      '<td>' + esc(b.protocol) + '</td>' +
+      '<td>' + esc(b.safety) + '</td>' +
+      '<td><ul>' + b.adopt.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul><span class="src">출처: ' + esc(b.source) + '</span></td>' +
+      '</tr>';
+  }
+  function benchCard(b) {
+    return '<article class="bench-card"><span class="reg ' + b.region + '">' + REGION_LABEL[b.region] + '</span><h4>' + esc(b.type) + '</h4>' +
+      '<p style="font-size:12.6px;color:var(--muted);font-weight:600">' + esc(b.model) + '</p>' +
+      '<dl><dt>규모</dt><dd>' + esc(b.scale) + '</dd><dt>수수료</dt><dd>' + esc(b.fee) + '</dd><dt>검색·노출</dt><dd>' + esc(b.discover) + '</dd>' +
+      '<dt>연결 규격</dt><dd>' + esc(b.protocol) + '</dd><dt>안전·검증</dt><dd>' + esc(b.safety) + '</dd></dl>' +
+      '<div class="adopt">' + b.adopt.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' +
+      '<span class="src">출처: ' + esc(b.source) + '</span></article>';
+  }
+  function renderBench() {
+    var list = BENCH.filter(function (b) { return benchRegion === 'all' || b.region === benchRegion; });
+    $('benchBody').innerHTML = list.map(benchRow).join('');
+    $('benchCards').innerHTML = list.map(benchCard).join('');
+    var chips = $('benchFilters').querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', String(chips[i].getAttribute('data-region') === benchRegion));
+  }
+  function bindBench() {
+    renderBench();
+    $('benchFilters').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.chip') : null;
+      if (!b) return;
+      benchRegion = b.getAttribute('data-region');
+      renderBench();
+    });
+    $('marketStats').innerHTML = MARKET_STATS.map(function (m) {
+      return '<div class="mstat"><div class="big">' + esc(m.big) + '</div><div class="lb">' + esc(m.label) + '</div><div class="sb">' + esc(m.sub) + '</div><div class="sr">출처: ' + esc(m.src) + '</div></div>';
+    }).join('');
+    var adopt = [
+      '에이전트가 읽는 스펙을 기본으로 — MCP 도구 정의 + agent.json + llms.txt',
+      '읽기 전용 우선, 쓰기·결제는 사람 승인선 뒤에',
+      '수수료 0원으로 시작 — 입장료 없이, 유료 전환은 사용자 5,000명 도달 후 검토',
+      '공급자 주소로 직접 연결 — 중개 프록시 없이 안정적으로',
+      '신뢰 라벨 + 근거 링크 — 등급과 출처를 함께 표시',
+      '자연어 요구 → 추천 → 체험 3단 흐름',
+      '가격·재고·일정은 공급자 시스템 값을 그대로',
+      '자체 제작 · 개인정보 기기 저장 최소 수집'
+    ];
+    $('adoptList').innerHTML = adopt.map(function (a, i) {
+      return '<li><span class="dot">' + (i + 1) + '</span><span>' + esc(a) + '</span></li>';
+    }).join('');
+  }
+
+  /* ───────── 06 수익 시뮬레이터 ───────── */
+  var REV_FIELDS = [
+    { id: 'apps', label: '공급 앱 수', min: 1, max: 300, step: 1, def: 124, fmt: function (v) { return fmtNum(v) + '종'; }, sub: '앱부티크 라이브 119종 + 예시 5종' },
+    { id: 'users', label: '활성 사용자', min: 0, max: 60000, step: 500, def: 5000, fmt: function (v) { return fmtNum(v) + '명'; }, sub: '무료 전환 기준선은 5,000명' },
+    { id: 'conv', label: '유료 전환율', min: 0, max: 20, step: 0.5, def: 3, fmt: function (v) { return v + '%'; }, sub: '활성 사용자 중 구독 전환 비율' },
+    { id: 'sub', label: '월 구독료', min: 0, max: 29900, step: 100, def: 4900, fmt: function (v) { return fmtNum(v) + '원'; }, sub: '부분 유료 고급 기능 월 요금' },
+    { id: 'apiPrice', label: 'API 호출 단가', min: 0, max: 500, step: 10, def: 50, fmt: function (v) { return fmtNum(v) + '원'; }, sub: '에이전트가 도구를 1회 부를 때' },
+    { id: 'apiCalls', label: '사용자 1인당 월 API 호출', min: 0, max: 60, step: 1, def: 4, fmt: function (v) { return v + '회'; }, sub: '에이전트 대신 호출 포함' },
+    { id: 'affRate', label: '추천 제휴 전환율', min: 0, max: 20, step: 0.5, def: 1, fmt: function (v) { return v + '%'; }, sub: '제휴 상품·서비스로 이어진 비율' },
+    { id: 'affFee', label: '제휴 1건당 수수료', min: 0, max: 100000, step: 1000, def: 5000, fmt: function (v) { return fmtNum(v) + '원'; }, sub: '성사 1건당 받는 수수료' },
+    { id: 'listingFee', label: '공급 앱 입점 수수료 (앱당 월)', min: 0, max: 100000, step: 1000, def: 0, fmt: function (v) { return fmtNum(v) + '원'; }, sub: '0원 원칙 — 받지 않는 것을 기본값으로' },
+    { id: 'pg', label: '결제 수수료율', min: 0, max: 10, step: 0.1, def: 2.9, fmt: function (v) { return v + '%'; }, sub: '유료 결제에 붙는 결제 대행 수수료' }
+  ];
+  var revVals = {};
+  var SCEN = {
+    now: { apps: 124, users: 5000, conv: 0, sub: 4900, apiPrice: 0, apiCalls: 4, affRate: 0, affFee: 5000, listingFee: 0, pg: 2.9 },
+    gate5k: { apps: 124, users: 5000, conv: 3, sub: 4900, apiPrice: 50, apiCalls: 4, affRate: 1, affFee: 5000, listingFee: 0, pg: 2.9 },
+    global: { apps: 124, users: 50000, conv: 2, sub: 4900, apiPrice: 50, apiCalls: 6, affRate: 1, affFee: 5000, listingFee: 0, pg: 2.9 }
+  };
+  function setScen(key) {
+    var s = SCEN[key];
+    REV_FIELDS.forEach(function (f) { revVals[f.id] = s[f.id]; });
+    renderRevControls();
+    renderRev();
+    var btns = $('scenRow').querySelectorAll('.scen');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-scen') === key));
+  }
+  function renderRevControls() {
+    $('revControls').innerHTML = REV_FIELDS.map(function (f) {
+      var v = revVals[f.id];
+      return '<div class="slider-row"><div class="slider-head"><label for="rev_' + f.id + '">' + esc(f.label) + '</label><output id="revOut_' + f.id + '">' + f.fmt(v) + '</output></div>' +
+        '<input id="rev_' + f.id + '" type="range" min="' + f.min + '" max="' + f.max + '" step="' + f.step + '" value="' + v + '" data-rev="' + f.id + '">' +
+        '<div class="slider-sub">' + esc(f.sub) + '</div></div>';
+    }).join('');
+  }
+  function calcRev() {
+    var v = revVals;
+    var subRev = v.users * (v.conv / 100) * v.sub;
+    var apiRev = v.users * v.apiCalls * v.apiPrice;
+    var affRev = v.users * (v.affRate / 100) * v.affFee;
+    var listRev = v.apps * v.listingFee;
+    var gross = subRev + apiRev + affRev + listRev;
+    var pgFee = (subRev + apiRev + affRev) * (v.pg / 100);
+    var net = gross - pgFee;
+    return { subRev: subRev, apiRev: apiRev, affRev: affRev, listRev: listRev, gross: gross, pgFee: pgFee, net: net };
+  }
+  function renderRev() {
+    var r = calcRev(), v = revVals;
+    $('revNet').textContent = fmtWon(r.net) + ' / 월';
+    $('revNetSub').textContent = '월 매출 총액 ' + fmtWon(r.gross) + ' · 연 환산 ' + fmtWon(r.net * 12);
+    var lines = [
+      { k: '구독 (부분 유료)', v: r.subRev, c: 'linear-gradient(90deg,#4F46E5,#7C3AED)', d: fmtNum(v.users * v.conv / 100) + '명 × 월 ' + fmtNum(v.sub) + '원' },
+      { k: 'API 호출', v: r.apiRev, c: 'linear-gradient(90deg,#2563EB,#06B6D4)', d: fmtNum(v.users) + '명 × ' + fmtNum(v.apiCalls) + '회 × ' + fmtNum(v.apiPrice) + '원' },
+      { k: '추천 제휴', v: r.affRev, c: 'linear-gradient(90deg,#F59E0B,#EC4899)', d: fmtNum(v.users * v.affRate / 100) + '건 × ' + fmtNum(v.affFee) + '원' },
+      { k: '입점 수수료', v: r.listRev, c: 'linear-gradient(90deg,#10B981,#06B6D4)', d: fmtNum(v.apps) + '종 × 앱당 월 ' + fmtNum(v.listingFee) + '원 (0원 원칙)' }
+    ];
+    var max = Math.max.apply(null, lines.map(function (x) { return x.v; }).concat([1]));
+    $('revLines').innerHTML = lines.map(function (x) {
+      var pct = r.gross > 0 ? Math.round(x.v / r.gross * 100) : 0;
+      return '<div class="rev-line"><div class="top"><span>' + esc(x.k) + '</span><span>' + fmtWon(x.v) + '</span></div>' +
+        '<div class="track"><i style="width:' + Math.max(x.v > 0 ? 4 : 0, Math.round(x.v / max * 100)) + '%;background:' + x.c + '"></i></div>' +
+        '<div class="pct">' + esc(x.d) + ' · 비중 ' + pct + '%</div></div>';
+    }).join('');
+    $('revArpu').textContent = v.users > 0 ? fmtWon(r.gross / v.users) : '0원';
+    $('revPerApp').textContent = v.apps > 0 ? fmtWon(r.net / v.apps) : '0원';
+    $('revFee').textContent = '-' + fmtWon(r.pgFee);
+    var pct = Math.min(100, Math.round(v.users / 5000 * 100));
+    $('gatePct').textContent = pct + '%';
+    $('gateBar').style.width = pct + '%';
+    $('gateNote').textContent = v.users < 5000
+      ? '아직 무료 유지 단계 — 5,000명까지 ' + fmtNum(5000 - v.users) + '명 남았습니다. 유료 전환은 그 뒤에 다시 검토해요.'
+      : (v.users === 5000 ? '5,000명 도달 — 부분 유료 전환 검토 시점입니다(재방문 확인 후).' : '5,000명 기준선을 넘었습니다 — 무료 범위는 유지하고 고급 기능만 부분 유료로 검토합니다.');
+  }
+  function bindRevenue() {
+    REV_FIELDS.forEach(function (f) { revVals[f.id] = f.def; });
+    renderRevControls();
+    renderRev();
+    $('revControls').addEventListener('input', function (ev) {
+      var el = ev.target;
+      if (!el.getAttribute || !el.getAttribute('data-rev')) return;
+      var id = el.getAttribute('data-rev');
+      var f = REV_FIELDS.filter(function (x) { return x.id === id; })[0];
+      revVals[id] = Number(el.value);
+      $('revOut_' + id).textContent = f.fmt(revVals[id]);
+      renderRev();
+      var btns = $('scenRow').querySelectorAll('.scen');
+      for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', 'false');
+    });
+    $('scenRow').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.scen') : null;
+      if (!b) return;
+      setScen(b.getAttribute('data-scen'));
+    });
+  }
+
+  /* ───────── About ───────── */
+  function renderAbout() {
+    $('aboutGrid').innerHTML = ABOUT_CARDS.map(function (c) {
+      return '<div class="about-card"><div class="ico">' + icon3d(c.icon) + '</div><h3>' + esc(c.title) + '</h3><p>' + esc(c.body) + '</p></div>';
+    }).join('');
+  }
+
+  /* ───────── 모달 · 설치 · SW ───────── */
+  var deferredInstall = null;
+  function openInstallModal() { $('installModal').hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeInstallModal() { $('installModal').hidden = true; document.body.style.overflow = ''; }
+  function closeCopyModal() { $('copyModal').hidden = true; document.body.style.overflow = ''; }
+  function bindInstall() {
+    $('installBtnTop').addEventListener('click', openInstallModal);
+    $('installCloseBtn').addEventListener('click', closeInstallModal);
+    $('installCloseBtn2').addEventListener('click', closeInstallModal);
+    $('installModal').addEventListener('click', function (e) { if (e.target === this) closeInstallModal(); });
+    $('installNowBtn').addEventListener('click', function () {
+      if (!deferredInstall) { toast('브라우저 메뉴의 설치 안내를 따라 주세요'); return; }
+      var p = deferredInstall;
+      deferredInstall = null;
+      $('installNowBtn').hidden = true;
+      try {
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) {
+          p.userChoice.then(function (res) {
+            if (res && res.outcome === 'accepted') toast('홈 화면에 설치를 시작했어요');
+          })['catch'](function () {});
+        }
+      } catch (e) {}
+      closeInstallModal();
+    });
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      $('installNowBtn').hidden = false;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      $('installNowBtn').hidden = true;
+      toast('홈 화면에 설치했어요');
+    });
+    $('copyCloseBtn').addEventListener('click', closeCopyModal);
+    $('copyCloseBtn2').addEventListener('click', closeCopyModal);
+    $('copyModal').addEventListener('click', function (e) { if (e.target === this) closeCopyModal(); });
+    $('copySelectBtn').addEventListener('click', function () {
+      var ta = $('copyFallbackText');
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('specModal').hidden) closeSpec();
+      else if (!$('installModal').hidden) closeInstallModal();
+      else if (!$('copyModal').hidden) closeCopyModal();
+    });
+  }
+  function registerSW() {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        try { navigator.serviceWorker.register('./sw.js')['catch'](function () {}); } catch (e) {}
+      });
+    }
+  }
+
+  function init() {
+    paintIcons(document);
+    renderAbout();
+    bindCatalog();
+    bindSim();
+    bindBuilder();
+    bindSafety();
+    bindBench();
+    bindRevenue();
+    bindInstall();
+    registerSW();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+<script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
+<script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-agent-market-1st"></script>
+
+</body>
+</html>
