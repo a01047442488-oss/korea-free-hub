@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중개데스크 1번지 (Broker Desk 1st) — 공인중개사 사무실 상담·서류 초안·고객 알림 무료 도구</title>
+<meta name="description" content="중개데스크 1번지 (Broker Desk 1st) v1.0 — 공인중개사 사무실의 상담 기록 CRM, 임대차 계약서·중개대상물 확인·설명서 체크 초안, 중개보수 법정 상한 참고 계산, 상황별 고객 알림 문구 12종, JSON 백업과 사무실 수익 시뮬레이터를 담은 100% 무료 로컬 저장형 PWA. 누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구.">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="중개데스크 1번지">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="중개데스크 1번지 (Broker Desk 1st) — 공인중개사 사무실 실무 데스크">
+<meta property="og:description" content="상담 기록 · 임대차 서류 초안 · 확인설명서 체크 · 알림 문구 12종 · 만기 D-Day · JSON 백업을 한 화면에. 100% 무료, 가입 없이 내 기기에만 저장.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://a01047442488-oss.github.io/korea-free-hub/broker-desk-1st/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script src="../shared/pwa-install.js" defer data-app="중개데스크 1번지" data-sw="sw.js" data-adopt="1"></script>
+<script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-broker-desk-1st"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     자체 제작 3D 글로시 SVG 아이콘 (외부 이미지·CDN·폰트 0건)
+     ============================================================ -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="bd-indigo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset=".5" stop-color="#4f46e5"/><stop offset="1" stop-color="#3730a3"/></linearGradient>
+    <linearGradient id="bd-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="bd-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#f43f5e"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <linearGradient id="bd-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="bd-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="bd-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="bd-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#475569"/></linearGradient>
+    <linearGradient id="bd-white" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="bd-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset=".45" stop-color="#4f46e5"/><stop offset=".8" stop-color="#14b8a6"/><stop offset="1" stop-color="#f43f5e"/></linearGradient>
+    <radialGradient id="bd-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <symbol id="ic-home" viewBox="0 0 48 48">
+    <path d="M24 4 46 21.5l-4.4 5L24 12.8 6.4 26.5 2 21.5z" fill="url(#bd-indigo)"/>
+    <path d="M9 21.5v19a2.5 2.5 0 0 0 2.5 2.5h25a2.5 2.5 0 0 0 2.5-2.5v-19L24 10.8z" fill="url(#bd-white)"/>
+    <rect x="19" y="27.5" width="10" height="15.5" rx="3" fill="url(#bd-teal)"/>
+    <rect x="12" y="24" width="6" height="6" rx="1.8" fill="url(#bd-sky)"/><rect x="30" y="24" width="6" height="6" rx="1.8" fill="url(#bd-sky)"/>
+    <ellipse cx="24" cy="10" rx="10" ry="3" fill="url(#bd-glow)" opacity=".55"/>
+  </symbol>
+  <symbol id="ic-users" viewBox="0 0 48 48">
+    <circle cx="17" cy="15" r="8" fill="url(#bd-indigo)"/><ellipse cx="14.5" cy="12" rx="3.4" ry="2.2" fill="#fff" opacity=".5"/>
+    <path d="M3 41c0-8 6.5-13 14-13s14 5 14 13z" fill="url(#bd-indigo)"/>
+    <circle cx="33" cy="18" r="6.5" fill="url(#bd-teal)"/><ellipse cx="31" cy="15.6" rx="2.6" ry="1.7" fill="#fff" opacity=".5"/>
+    <path d="M27 42c0-6.5 4.6-10.6 10.2-10.6S47.5 35.5 47.5 42z" fill="url(#bd-teal)"/>
+    <rect x="27" y="29" width="5" height="4" rx="2" fill="#fff" opacity=".55"/>
+  </symbol>
+  <symbol id="ic-doc" viewBox="0 0 48 48">
+    <path d="M10 5h18l10 10v26a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="url(#bd-white)"/>
+    <path d="M28 5v8a3 3 0 0 0 3 3h7z" fill="url(#bd-sky)"/>
+    <rect x="13" y="20" width="18" height="3.2" rx="1.6" fill="url(#bd-indigo)"/>
+    <rect x="13" y="27" width="14" height="3.2" rx="1.6" fill="url(#bd-slate)"/>
+    <rect x="13" y="34" width="10" height="3.2" rx="1.6" fill="url(#bd-slate)"/>
+    <circle cx="35" cy="36" r="7" fill="url(#bd-teal)"/><path d="m31.7 36 2.3 2.3 4.3-4.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-bell" viewBox="0 0 48 48">
+    <path d="M24 6a13 13 0 0 0-13 13v9l-4 6h34l-4-6v-9A13 13 0 0 0 24 6z" fill="url(#bd-amber)"/>
+    <ellipse cx="19" cy="17" rx="4" ry="6" fill="#fff" opacity=".35" transform="rotate(-20 19 17)"/>
+    <circle cx="24" cy="39" r="5" fill="url(#bd-coral)"/>
+    <rect x="22" y="2" width="4" height="5" rx="2" fill="url(#bd-coral)"/>
+  </symbol>
+  <symbol id="ic-tools" viewBox="0 0 48 48">
+    <rect x="5" y="6" width="38" height="36" rx="10" fill="url(#bd-violet)"/>
+    <rect x="11" y="13" width="26" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+    <circle cx="31" cy="15.5" r="3.2" fill="url(#bd-amber)"/>
+    <rect x="11" y="22" width="26" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+    <circle cx="17" cy="24.5" r="3.2" fill="url(#bd-teal)"/>
+    <rect x="11" y="31" width="26" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+    <circle cx="27" cy="33.5" r="3.2" fill="url(#bd-coral)"/>
+  </symbol>
+  <symbol id="ic-info" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="url(#bd-sky)"/>
+    <circle cx="24" cy="24" r="15" fill="#fff" opacity=".24"/>
+    <circle cx="24" cy="15" r="3" fill="#fff"/><rect x="21" y="21" width="6" height="14" rx="3" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-user-plus" viewBox="0 0 48 48">
+    <circle cx="19" cy="15" r="8" fill="url(#bd-coral)"/><ellipse cx="16.5" cy="12" rx="3.2" ry="2" fill="#fff" opacity=".5"/>
+    <path d="M3 41c0-8 7-13 16-13 4.6 0 8.6 1.1 11.5 3.2-2.3 2.6-3.7 6-3.7 9.8z" fill="url(#bd-coral)"/>
+    <circle cx="37" cy="33" r="9.5" fill="url(#bd-teal)"/><path d="M37 28v10M32 33h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ic-search" viewBox="0 0 48 48">
+    <circle cx="20" cy="20" r="13" fill="url(#bd-sky)"/><circle cx="20" cy="20" r="8" fill="#fff" opacity=".28"/>
+    <rect x="29" y="30" width="16" height="6.5" rx="3.2" transform="rotate(45 29 30)" fill="url(#bd-indigo)"/>
+  </symbol>
+  <symbol id="ic-download" viewBox="0 0 48 48">
+    <rect x="6" y="6" width="36" height="36" rx="11" fill="url(#bd-indigo)"/>
+    <path d="M24 12v17M16.5 22.5 24 30l7.5-7.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="14" y="33" width="20" height="4" rx="2" fill="#fff" opacity=".85"/>
+  </symbol>
+  <symbol id="ic-upload" viewBox="0 0 48 48">
+    <rect x="6" y="6" width="36" height="36" rx="11" fill="url(#bd-teal)"/>
+    <path d="M24 31V14M16.5 20.5 24 13l7.5 7.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="14" y="34" width="20" height="4" rx="2" fill="#fff" opacity=".85"/>
+  </symbol>
+  <symbol id="ic-copy" viewBox="0 0 48 48">
+    <rect x="15" y="5" width="26" height="32" rx="6" fill="url(#bd-amber)"/>
+    <rect x="7" y="13" width="26" height="30" rx="6" fill="url(#bd-white)"/>
+    <rect x="12" y="19" width="16" height="3.4" rx="1.7" fill="url(#bd-indigo)"/>
+    <rect x="12" y="26" width="16" height="3.4" rx="1.7" fill="url(#bd-slate)"/>
+    <rect x="12" y="33" width="10" height="3.4" rx="1.7" fill="url(#bd-slate)"/>
+  </symbol>
+  <symbol id="ic-print" viewBox="0 0 48 48">
+    <rect x="8" y="18" width="32" height="18" rx="6" fill="url(#bd-slate)"/>
+    <rect x="13" y="5" width="22" height="16" rx="3" fill="url(#bd-white)"/>
+    <rect x="11" y="30" width="26" height="14" rx="3" fill="url(#bd-white)"/>
+    <rect x="15" y="34" width="18" height="2.6" rx="1.3" fill="url(#bd-indigo)"/><rect x="15" y="38.5" width="12" height="2.6" rx="1.3" fill="url(#bd-slate)"/>
+    <circle cx="37" cy="23" r="2.4" fill="url(#bd-teal)"/>
+  </symbol>
+  <symbol id="ic-save" viewBox="0 0 48 48">
+    <path d="M7 8h26l8 8v24a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="url(#bd-teal)"/>
+    <rect x="12" y="5" width="18" height="13" rx="2.5" fill="url(#bd-white)"/>
+    <rect x="11" y="26" width="24" height="15" rx="3" fill="url(#bd-white)"/>
+    <rect x="15" y="30" width="16" height="3" rx="1.5" fill="url(#bd-indigo)"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="url(#bd-teal)"/><circle cx="24" cy="24" r="15" fill="#fff" opacity=".2"/>
+    <path d="m14.5 24.5 6.5 6.5 12.5-13.5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-clock" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="url(#bd-amber)"/><circle cx="24" cy="24" r="15" fill="url(#bd-white)"/>
+    <path d="M24 14v10l7 4.5" fill="none" stroke="url(#bd-indigo)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-key" viewBox="0 0 48 48">
+    <circle cx="15" cy="16" r="10" fill="url(#bd-amber)"/><circle cx="15" cy="16" r="4.2" fill="#fff"/>
+    <rect x="21" y="21" width="22" height="6" rx="3" transform="rotate(45 21 21)" fill="url(#bd-amber)"/>
+    <rect x="31" y="30" width="6" height="8" rx="2" transform="rotate(45 31 30)" fill="url(#bd-amber)"/>
+    <rect x="37" y="36" width="6" height="8" rx="2" transform="rotate(45 37 36)" fill="url(#bd-coral)"/>
+  </symbol>
+  <symbol id="ic-house" viewBox="0 0 48 48">
+    <rect x="13" y="20" width="22" height="22" rx="3" fill="url(#bd-teal)"/>
+    <path d="M24 5 45 22h-7L24 11 10 22H3z" fill="url(#bd-coral)"/>
+    <rect x="20" y="28" width="8" height="14" rx="2" fill="url(#bd-white)"/>
+    <rect x="15" y="24" width="5" height="5" rx="1.5" fill="url(#bd-sky)"/><rect x="28" y="24" width="5" height="5" rx="1.5" fill="url(#bd-sky)"/>
+  </symbol>
+  <symbol id="ic-store" viewBox="0 0 48 48">
+    <rect x="7" y="20" width="34" height="22" rx="4" fill="url(#bd-amber)"/>
+    <path d="M6 20 10 8h28l4 12z" fill="url(#bd-coral)"/>
+    <path d="M10 8v12M18 8v12M26 8v12M34 8v12M42 8v12" stroke="#fff" stroke-width="2.4" opacity=".65"/>
+    <rect x="13" y="27" width="10" height="10" rx="2" fill="url(#bd-white)"/><rect x="27" y="27" width="8" height="15" rx="2" fill="url(#bd-teal)"/>
+  </symbol>
+  <symbol id="ic-coin" viewBox="0 0 48 48">
+    <ellipse cx="20" cy="32" rx="15" ry="11" fill="url(#bd-amber)"/>
+    <circle cx="20" cy="31" r="4" fill="#fff" opacity=".8"/>
+    <ellipse cx="30" cy="20" rx="14" ry="10" fill="url(#bd-amber)"/><ellipse cx="30" cy="18" rx="14" ry="10" fill="url(#bd-white)"/>
+    <path d="M30 11v14M25.5 14.5h7M25.5 19.5h7M27 23l3-3 3 3" stroke="url(#bd-amber)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="ic-chart" viewBox="0 0 48 48">
+    <rect x="6" y="6" width="36" height="36" rx="10" fill="url(#bd-white)"/>
+    <rect x="11" y="26" width="6" height="11" rx="2" fill="url(#bd-sky)"/>
+    <rect x="20" y="20" width="6" height="17" rx="2" fill="url(#bd-teal)"/>
+    <rect x="29" y="13" width="6" height="24" rx="2" fill="url(#bd-indigo)"/>
+    <path d="m12 21 8-7 7 5 8-9" fill="none" stroke="url(#bd-coral)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-shield" viewBox="0 0 48 48">
+    <path d="M24 4 42 11v13c0 11-8 18-18 21C14 42 6 35 6 24V11z" fill="url(#bd-indigo)"/>
+    <path d="M24 9 37 14v10c0 8-6 13.6-13 16-7-2.4-13-8-13-16V14z" fill="url(#bd-white)" opacity=".92"/>
+    <path d="m16.5 24 5 5 10-11" fill="none" stroke="url(#bd-teal)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-spark" viewBox="0 0 48 48">
+    <path d="M24 4c1.6 9.8 6.2 14.4 16 16-9.8 1.6-14.4 6.2-16 16-1.6-9.8-6.2-14.4-16-16 9.8-1.6 14.4-6.2 16-16z" fill="url(#bd-amber)"/>
+    <circle cx="38" cy="36" r="5" fill="url(#bd-coral)"/><circle cx="10" cy="38" r="3.4" fill="url(#bd-teal)"/>
+  </symbol>
+  <symbol id="ic-alert" viewBox="0 0 48 48">
+    <path d="M24 5 44 41H4z" fill="url(#bd-coral)"/><rect x="21" y="17" width="6" height="14" rx="3" fill="#fff"/><circle cx="24" cy="35.5" r="3" fill="#fff"/>
+  </symbol>
+  <symbol id="ic-trash" viewBox="0 0 48 48">
+    <rect x="8" y="13" width="32" height="30" rx="6" fill="url(#bd-slate)"/>
+    <rect x="5" y="8" width="38" height="7" rx="3.5" fill="url(#bd-coral)"/><rect x="18" y="4" width="12" height="6" rx="2.5" fill="url(#bd-coral)"/>
+    <rect x="16" y="20" width="4" height="16" rx="2" fill="#fff" opacity=".8"/><rect x="28" y="20" width="4" height="16" rx="2" fill="#fff" opacity=".8"/>
+  </symbol>
+  <symbol id="ic-edit" viewBox="0 0 48 48">
+    <rect x="5" y="31" width="34" height="12" rx="6" fill="url(#bd-indigo)"/>
+    <path d="M30 6.5 39 15.5 22 32.5l-11 2 2-11z" fill="url(#bd-amber)"/>
+    <path d="m28 8.5 9 9" stroke="#fff" stroke-width="2.6" opacity=".7"/>
+  </symbol>
+  <symbol id="ic-calendar" viewBox="0 0 48 48">
+    <rect x="5" y="9" width="38" height="35" rx="8" fill="url(#bd-white)"/>
+    <rect x="5" y="9" width="38" height="12" rx="8" fill="url(#bd-indigo)"/>
+    <rect x="12" y="4" width="5" height="10" rx="2.5" fill="url(#bd-coral)"/><rect x="31" y="4" width="5" height="10" rx="2.5" fill="url(#bd-coral)"/>
+    <rect x="11" y="26" width="7" height="6" rx="2" fill="url(#bd-teal)"/><rect x="21" y="26" width="7" height="6" rx="2" fill="url(#bd-amber)"/><rect x="31" y="26" width="7" height="6" rx="2" fill="url(#bd-sky)"/>
+    <rect x="11" y="35" width="7" height="5" rx="2" fill="url(#bd-slate)"/><rect x="21" y="35" width="7" height="5" rx="2" fill="url(#bd-slate)"/>
+  </symbol>
+  <symbol id="ic-desk" viewBox="0 0 48 48">
+    <rect x="4" y="21" width="40" height="6" rx="3" fill="url(#bd-amber)"/>
+    <rect x="8" y="27" width="5" height="16" rx="2.5" fill="url(#bd-slate)"/><rect x="35" y="27" width="5" height="16" rx="2.5" fill="url(#bd-slate)"/>
+    <rect x="12" y="5" width="24" height="17" rx="4" fill="url(#bd-indigo)"/>
+    <rect x="15" y="8" width="18" height="11" rx="2" fill="url(#bd-white)"/>
+    <rect x="18" y="12" width="6" height="4" rx="1.5" fill="url(#bd-teal)"/><rect x="26" y="10" width="4" height="6" rx="1.5" fill="url(#bd-coral)"/>
+    <rect x="33" y="14" width="8" height="7" rx="2" fill="url(#bd-teal)"/>
+  </symbol>
+  <symbol id="ic-link" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="url(#bd-sky)"/>
+    <path d="M20.5 27.5a7 7 0 0 0 10 0l4-4a7 7 0 0 0-10-10l-2 2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M27.5 20.5a7 7 0 0 0-10 0l-4 4a7 7 0 0 0 10 10l2-2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="중개데스크 1번지 홈">
+      <span class="brand-badge"><svg aria-hidden="true"><use href="#ic-desk"></use></svg></span>
+      <span class="brand-txt">
+        <span class="brand-name">중개데스크 1번지 <small>Broker Desk 1st</small></span>
+        <span class="brand-sub">공인중개사 사무실의 상담·서류 초안·고객 알림을 한 책상에</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <button class="btn font-btn" id="fontToggle" type="button" title="글씨 크기 바꾸기" aria-label="글씨 크기 바꾸기">가</button>
+      <button class="btn btn-primary btn-sm btn-install-top" id="btnInstall" type="button" data-install>
+        <svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg><span>앱 설치</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="주요 메뉴">
+  <div class="wrap tabbar-in" role="tablist" id="tabbar">
+    <button class="tab" type="button" role="tab" id="tabbtn-home" data-tab="home" aria-controls="tab-home" aria-selected="true">
+      <svg class="ico" aria-hidden="true"><use href="#ic-home"></use></svg><span class="tab-label">홈</span><span class="tab-num">1</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tabbtn-crm" data-tab="crm" aria-controls="tab-crm" aria-selected="false" tabindex="-1">
+      <svg class="ico" aria-hidden="true"><use href="#ic-users"></use></svg><span class="tab-label">고객관리</span><span class="tab-num">2</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tabbtn-docs" data-tab="docs" aria-controls="tab-docs" aria-selected="false" tabindex="-1">
+      <svg class="ico" aria-hidden="true"><use href="#ic-doc"></use></svg><span class="tab-label">서류 초안</span><span class="tab-num">3</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tabbtn-alerts" data-tab="alerts" aria-controls="tab-alerts" aria-selected="false" tabindex="-1">
+      <svg class="ico" aria-hidden="true"><use href="#ic-bell"></use></svg><span class="tab-label">알림 문구</span><span class="tab-num">4</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tabbtn-tools" data-tab="tools" aria-controls="tab-tools" aria-selected="false" tabindex="-1">
+      <svg class="ico" aria-hidden="true"><use href="#ic-tools"></use></svg><span class="tab-label">사무실 도구</span><span class="tab-num">5</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tabbtn-about" data-tab="about" aria-controls="tab-about" aria-selected="false" tabindex="-1">
+      <svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg><span class="tab-label">벤치마크·안내</span><span class="tab-num">6</span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ================= 1. 홈 ================= -->
+  <section class="tab-panel is-active" id="tab-home" data-panel="home" role="tabpanel" aria-labelledby="tabbtn-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="hero-kicker"><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg>공인중개사 사무실용 미니 데스크 · 100% 무료</span>
+        <h1>오늘의 상담도,<br><span>계약서 초안도</span> 한 책상에서.</h1>
+        <p>고객 상담 기록·임대차 서류 초안·확인설명서 체크·고객 알림 문구·만기 D-Day를 한 화면에. 가입도 서버도 없이 내 기기에만 저장됩니다.</p>
+        <div class="hero-chips" id="heroChips"></div>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" type="button" data-goto="crm" data-action="new-customer"><svg class="ico" aria-hidden="true"><use href="#ic-user-plus"></use></svg>고객 추가</button>
+          <button class="btn btn-soft btn-lg" type="button" data-goto="docs"><svg class="ico" aria-hidden="true"><use href="#ic-doc"></use></svg>서류 초안 만들기</button>
+          <button class="btn btn-lg" type="button" data-goto="alerts"><svg class="ico" aria-hidden="true"><use href="#ic-bell"></use></svg>알림 문구</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 480 360" role="img" aria-label="책상 위 모니터·서류·열쇠·집 일러스트">
+          <ellipse cx="240" cy="326" rx="196" ry="20" fill="#4f46e5" opacity=".12"/>
+          <rect x="92" y="44" width="296" height="186" rx="22" fill="url(#bd-indigo)"/>
+          <rect x="106" y="58" width="268" height="150" rx="14" fill="#ffffff"/>
+          <rect x="122" y="74" width="92" height="54" rx="12" fill="#eef0ff"/>
+          <rect x="134" y="110" width="14" height="10" rx="3" fill="url(#bd-sky)"/>
+          <rect x="154" y="98" width="14" height="22" rx="3" fill="url(#bd-teal)"/>
+          <rect x="174" y="88" width="14" height="32" rx="3" fill="url(#bd-indigo)"/>
+          <rect x="122" y="140" width="92" height="10" rx="5" fill="#e2e8f0"/>
+          <rect x="122" y="158" width="64" height="10" rx="5" fill="#e2e8f0"/>
+          <rect x="230" y="74" width="128" height="28" rx="10" fill="#e3fbf6"/>
+          <circle cx="246" cy="88" r="8" fill="url(#bd-teal)"/>
+          <rect x="260" y="81" width="70" height="6" rx="3" fill="#99f6e4"/>
+          <rect x="260" y="91" width="48" height="6" rx="3" fill="#ccfbf1"/>
+          <rect x="230" y="110" width="128" height="28" rx="10" fill="#fff0ef"/>
+          <circle cx="246" cy="124" r="8" fill="url(#bd-coral)"/>
+          <rect x="260" y="117" width="80" height="6" rx="3" fill="#fecdd3"/>
+          <rect x="260" y="127" width="54" height="6" rx="3" fill="#ffe4e6"/>
+          <rect x="230" y="146" width="128" height="28" rx="10" fill="#fff6e2"/>
+          <circle cx="246" cy="160" r="8" fill="url(#bd-amber)"/>
+          <rect x="260" y="153" width="66" height="6" rx="3" fill="#fde68a"/>
+          <rect x="260" y="163" width="44" height="6" rx="3" fill="#fef3c7"/>
+          <rect x="216" y="214" width="48" height="28" rx="8" fill="url(#bd-slate)"/>
+          <rect x="160" y="242" width="160" height="18" rx="9" fill="url(#bd-coral)"/>
+          <rect x="180" y="260" width="18" height="56" rx="8" fill="url(#bd-slate)"/>
+          <rect x="282" y="260" width="18" height="56" rx="8" fill="url(#bd-slate)"/>
+          <!-- 서류 더미 -->
+          <g transform="rotate(-8 88 292)">
+            <rect x="34" y="252" width="108" height="74" rx="12" fill="url(#bd-white)"/>
+            <rect x="46" y="266" width="56" height="7" rx="3.5" fill="url(#bd-indigo)"/>
+            <rect x="46" y="281" width="80" height="6" rx="3" fill="url(#bd-slate)" opacity=".5"/>
+            <rect x="46" y="294" width="66" height="6" rx="3" fill="url(#bd-slate)" opacity=".5"/>
+            <circle cx="118" cy="304" r="12" fill="url(#bd-teal)"/>
+            <path d="m112 304 4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- 집 -->
+          <g transform="translate(352 232)">
+            <rect x="14" y="34" width="76" height="62" rx="10" fill="url(#bd-teal)"/>
+            <path d="M52 0 104 44H84L52 18 20 44H0z" fill="url(#bd-coral)"/>
+            <rect x="40" y="58" width="24" height="38" rx="6" fill="url(#bd-white)"/>
+            <rect x="22" y="44" width="14" height="14" rx="4" fill="url(#bd-sky)"/>
+            <rect x="68" y="44" width="14" height="14" rx="4" fill="url(#bd-sky)"/>
+          </g>
+          <!-- 열쇠 -->
+          <g transform="translate(368 120) rotate(18)">
+            <circle cx="22" cy="22" r="20" fill="url(#bd-amber)"/><circle cx="22" cy="22" r="8" fill="#fff"/>
+            <rect x="38" y="16" width="56" height="12" rx="6" fill="url(#bd-amber)"/>
+            <rect x="62" y="26" width="10" height="16" rx="4" fill="url(#bd-amber)"/>
+            <rect x="78" y="26" width="10" height="16" rx="4" fill="url(#bd-coral)"/>
+          </g>
+          <!-- 코인 -->
+          <circle cx="428" cy="292" r="26" fill="url(#bd-amber)"/><circle cx="428" cy="292" r="18" fill="#fff" opacity=".3"/>
+          <text x="428" y="301" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" font-family="Arial, sans-serif">₩</text>
+          <circle cx="66" cy="78" r="10" fill="url(#bd-violet)" opacity=".85"/>
+          <circle cx="432" cy="66" r="7" fill="url(#bd-sky)"/>
+          <circle cx="26" cy="160" r="6" fill="url(#bd-coral)" opacity=".8"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid g-4" id="dashKpis"></div>
+
+    <div class="grid g-2" style="margin-top:16px">
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-clock"></use></svg> 오늘의 팔로업</h3>
+        <div id="dashFollowups" class="stack"></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-key"></use></svg> 만기·갱신 D-Day</h3>
+        <div id="dashMaturities" class="stack"></div>
+      </div>
+    </div>
+    <div class="grid g-2" style="margin-top:16px">
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-doc"></use></svg> 진행 중 계약</h3>
+        <div id="dashContracts" class="stack"></div>
+      </div>
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-users"></use></svg> 최근 상담</h3>
+        <div id="dashRecent" class="stack"></div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <b>안내</b> · 처음 열면 이해를 돕기 위한 <b>샘플 고객 6명·계약 4건</b>이 들어 있습니다. 전부 예시이며 <b>즉시 수정·삭제</b>할 수 있고, 모든 변경은 이 기기의 <code>localStorage</code>에 자동 저장됩니다.
+      이 도구는 실제 전자계약·법률/세무 자문·외부 자동 문자 발송 서비스가 아닌 <b>로컬 저장 기반 무료 상담·서류 초안·알림 문구 도구</b>입니다. 주민등록번호 등 민감정보는 입력하지 마세요.
+    </div>
+  </section>
+
+  <!-- ================= 2. 고객관리 ================= -->
+  <section class="tab-panel" id="tab-crm" data-panel="crm" role="tabpanel" aria-labelledby="tabbtn-crm">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">고객·매물 <span class="accent">상담 기록</span></h2>
+        <p class="panel-desc">매수·매도·임대·임차·상가 고객을 단계별로 정리하고, 다음 약속일과 만기 D-Day를 놓치지 않게 관리합니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" type="button" id="btnNewCustomer"><svg class="ico" aria-hidden="true"><use href="#ic-user-plus"></use></svg>고객 추가</button>
+      <button class="btn" type="button" id="btnCsv"><svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg>CSV 내보내기</button>
+    </div>
+
+    <div class="info small" style="margin-bottom:14px">고객명은 <b>별칭</b>(예: “흥해 전세 신혼”)을 권장합니다. 주민등록번호·계좌번호 등 민감정보는 입력하지 마세요. 모든 기록은 이 기기에만 저장됩니다.</div>
+
+    <div class="card" id="custFormCard" hidden style="margin-bottom:16px">
+      <h3 id="custFormTitle">새 고객 추가</h3>
+      <form id="customerForm" novalidate>
+        <input type="hidden" id="c-id" autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="c-name">고객명 · 별칭 <span class="req">*</span></label>
+            <input type="text" id="c-name" maxlength="40" placeholder="예: 흥해 전세 신혼" required>
+            <span class="hint">실명 대신 별칭 권장</span>
+          </div>
+          <div class="field">
+            <label for="c-role">구분</label>
+            <select id="c-role"></select>
+          </div>
+          <div class="field">
+            <label for="c-deal">거래 유형</label>
+            <select id="c-deal"></select>
+          </div>
+          <div class="field">
+            <label for="c-stage">상담 단계</label>
+            <select id="c-stage"></select>
+          </div>
+          <div class="field">
+            <label for="c-budget">예산 (만원 또는 메모)</label>
+            <input type="text" id="c-budget" inputmode="numeric" maxlength="24" placeholder="예: 35000 또는 보1000/월55">
+          </div>
+          <div class="field">
+            <label for="c-region">희망 지역</label>
+            <input type="text" id="c-region" maxlength="40" placeholder="예: 포항 북구 흥해읍">
+          </div>
+          <div class="field">
+            <label for="c-area">희망 면적 · 유형</label>
+            <input type="text" id="c-area" maxlength="30" placeholder="예: 전용 84㎡ · 아파트">
+          </div>
+          <div class="field">
+            <label for="c-next">다음 약속일</label>
+            <input type="date" id="c-next">
+          </div>
+          <div class="field span-full">
+            <label for="c-memo">핵심 요구사항 · 상담 메모</label>
+            <textarea id="c-memo" maxlength="600" placeholder="예: 신축 선호, 즉시 입주, 주차 2대 필수. 매도측 호가 협의 여지 확인 필요."></textarea>
+          </div>
+        </div>
+        <div class="toolbar" style="margin:14px 0 0">
+          <button class="btn btn-primary" type="submit" id="c-save"><svg class="ico" aria-hidden="true"><use href="#ic-save"></use></svg>저장</button>
+          <button class="btn" type="button" id="c-cancel">취소</button>
+          <button class="btn btn-danger" type="button" id="c-delete" hidden><svg class="ico" aria-hidden="true"><use href="#ic-trash"></use></svg>삭제</button>
+          <span class="tiny dim" id="c-edit-note" hidden>수정 중</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg class="ico" aria-hidden="true"><use href="#ic-search"></use></svg>
+        <input type="text" id="c-search" placeholder="별칭·지역·메모 검색" aria-label="고객 검색">
+      </div>
+      <select id="c-filter-role" aria-label="구분 필터"></select>
+      <select id="c-filter-stage" aria-label="단계 필터"></select>
+      <div class="seg" role="group" aria-label="보기 방식">
+        <button type="button" id="c-view-kanban" aria-pressed="true">칸반</button>
+        <button type="button" id="c-view-list" aria-pressed="false">목록</button>
+      </div>
+      <span class="chip" id="c-count">0명</span>
+    </div>
+    <div id="crmBoard"></div>
+  </section>
+
+  <!-- ================= 3. 서류 초안 ================= -->
+  <section class="tab-panel" id="tab-docs" data-panel="docs" role="tabpanel" aria-labelledby="tabbtn-docs">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">임대차 계약서 · 확인·설명서 <span class="accent">초안 생성기</span></h2>
+        <p class="panel-desc">거래 유형과 금액·기간·특약을 입력하면 ① 임대차 계약서 초안 ② 중개대상물 확인·설명서 체크 초안 ③ 정산 요약표(중개보수 법정 상한 참고)가 실시간으로 만들어집니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <select id="d-saved" aria-label="저장한 초안 불러오기" style="min-height:40px;border:1.5px solid var(--line-2);border-radius:12px;padding:8px 12px;font-family:inherit;font-size:.84rem;background:#fff;color:var(--ink);max-width:220px"><option value="">저장한 초안…</option></select>
+      <button class="btn btn-sm" type="button" id="d-load">불러오기</button>
+      <button class="btn btn-sm btn-danger" type="button" id="d-del-saved">삭제</button>
+    </div>
+
+    <div class="note" style="margin-bottom:14px">
+      <b>중요 고지</b> · 이 초안은 <b>법적 효력이 있는 공식 계약서·전자서명이 아닙니다.</b> 작성 전 <b>등기부등본(대법원 인터넷등기소)·건축물대장·토지이용계획·최신 법정 서식</b>을 반드시 확인하세요. 실제 전자계약은 <b>국토교통부 부동산거래전자계약시스템</b>을 이용하고, 세무·법률 판단은 전문가에게 확인하세요. 주민등록번호·계좌번호는 입력하지 마세요.
+    </div>
+
+    <div class="doc-layout">
+      <div class="card doc-form">
+        <h3>입력</h3>
+        <form id="docForm" novalidate>
+          <div class="subhead"><span class="n">A</span>거래 · 당사자</div>
+          <div class="form-grid col-2">
+            <div class="field">
+              <label for="d-type">거래 유형</label>
+              <select id="d-type"></select>
+            </div>
+            <div class="field">
+              <label for="d-date">계약일</label>
+              <input type="date" id="d-date">
+            </div>
+            <div class="field span-full">
+              <label for="d-address">소재지</label>
+              <input type="text" id="d-address" maxlength="90" placeholder="예: 경상북도 포항시 북구 흥해읍 초곡리 000-0 아파트 101동 1203호">
+            </div>
+            <div class="field">
+              <label for="d-area">전용면적 (㎡)</label>
+              <input type="text" id="d-area" inputmode="decimal" maxlength="10" placeholder="예: 84.97">
+            </div>
+            <div class="field">
+              <label for="d-area2">공급면적 (㎡)</label>
+              <input type="text" id="d-area2" inputmode="decimal" maxlength="10" placeholder="예: 110.2">
+            </div>
+            <div class="field">
+              <label for="d-floor">층 · 용도</label>
+              <input type="text" id="d-floor" maxlength="30" placeholder="예: 12층 / 공동주택(아파트)">
+            </div>
+            <div class="field">
+              <label for="d-landlord">임대인</label>
+              <input type="text" id="d-landlord" maxlength="40" placeholder="성명 또는 법인명">
+            </div>
+            <div class="field">
+              <label for="d-tenant">임차인</label>
+              <input type="text" id="d-tenant" maxlength="40" placeholder="성명 또는 법인명">
+            </div>
+            <div class="field">
+              <label for="d-balancedate">잔금일</label>
+              <input type="date" id="d-balancedate">
+            </div>
+          </div>
+
+          <div class="subhead"><span class="n">B</span>금액 · 기간</div>
+          <div class="form-grid col-2">
+            <div class="field">
+              <label for="d-deposit">보증금 (만원)</label>
+              <input type="number" id="d-deposit" min="0" step="10" inputmode="numeric" placeholder="예: 2000">
+            </div>
+            <div class="field">
+              <label for="d-rent">월세 (만원, 전세는 0)</label>
+              <input type="number" id="d-rent" min="0" step="1" inputmode="numeric" placeholder="예: 75">
+            </div>
+            <div class="field">
+              <label for="d-mgmt">관리비 (만원)</label>
+              <input type="number" id="d-mgmt" min="0" step="1" inputmode="numeric" placeholder="예: 8">
+            </div>
+            <div class="field">
+              <label for="d-mgmt-items">관리비 포함 항목</label>
+              <input type="text" id="d-mgmt-items" maxlength="70" placeholder="예: 일반관리비·청소·공용수도·공용전기">
+            </div>
+            <div class="field">
+              <label for="d-start">계약 시작일</label>
+              <input type="date" id="d-start">
+            </div>
+            <div class="field">
+              <label for="d-end">계약 종료일</label>
+              <input type="date" id="d-end">
+            </div>
+            <div class="field">
+              <label for="d-down">계약금 (만원)</label>
+              <input type="number" id="d-down" min="0" step="10" inputmode="numeric" placeholder="비우면 보증금 10% 자동">
+            </div>
+            <div class="field">
+              <label for="d-mid">중도금 (만원)</label>
+              <input type="number" id="d-mid" min="0" step="10" inputmode="numeric" placeholder="없으면 비움">
+            </div>
+          </div>
+
+          <div class="subhead"><span class="n">C</span>중개사무소</div>
+          <div class="form-grid col-2">
+            <div class="field">
+              <label for="d-office">중개사무소명</label>
+              <input type="text" id="d-office" maxlength="50" placeholder="예: ○○공인중개사사무소">
+            </div>
+            <div class="field">
+              <label for="d-agent">대표 공인중개사</label>
+              <input type="text" id="d-agent" maxlength="40" placeholder="성명">
+            </div>
+            <div class="field">
+              <label for="d-regno">등록번호</label>
+              <input type="text" id="d-regno" maxlength="40" placeholder="예: 000-00-00000">
+            </div>
+            <div class="field">
+              <label for="d-fee-rate">적용 중개보수 요율 (%)</label>
+              <input type="number" id="d-fee-rate" min="0" step="0.01" inputmode="decimal" placeholder="비우면 법정 상한 적용">
+              <span class="hint">상한 이내 협의 요율. 비우면 법정 상한으로 계산</span>
+            </div>
+            <div class="field span-full">
+              <label class="check" for="d-vat" style="max-width:320px"><input type="checkbox" id="d-vat"><span>부가가치세 10% 별도로 표시<small>일반과세자 기준 · 간이과세자는 다를 수 있음</small></span></label>
+            </div>
+          </div>
+
+          <div class="subhead"><span class="n">D</span>특약 프리셋 <span class="tiny dim" style="font-weight:700">— 체크한 항목이 계약서 특약 조항에 들어갑니다</span></div>
+          <div class="check-grid" id="d-specials"></div>
+          <div class="field" style="margin-top:10px">
+            <label for="d-extra">직접 입력 특약 (한 줄에 한 조항)</label>
+            <textarea id="d-extra" maxlength="800" placeholder="예: 반려동물 사육 시 퇴거 시점에 별도 소독 및 복구 비용을 임차인이 부담한다."></textarea>
+          </div>
+          <div class="toolbar" style="margin:14px 0 0">
+            <button class="btn btn-primary" type="button" id="d-generate"><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg>초안 생성·새로고침</button>
+            <button class="btn" type="button" id="d-save"><svg class="ico" aria-hidden="true"><use href="#ic-save"></use></svg>이 입력 저장</button>
+            <button class="btn btn-soft" type="button" id="d-toContract"><svg class="ico" aria-hidden="true"><use href="#ic-calendar"></use></svg>만기 일정에 추가</button>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <div class="toolbar doc-preview-tools" style="margin-bottom:8px">
+          <div class="doc-tabs" role="tablist" aria-label="문서 종류" style="margin:0">
+            <button type="button" class="doc-tab" data-docview="contract" aria-selected="true">① 임대차 계약서 초안</button>
+            <button type="button" class="doc-tab" data-docview="checklist" aria-selected="false">② 확인·설명서 체크 초안</button>
+            <button type="button" class="doc-tab" data-docview="settle" aria-selected="false">③ 정산 요약표</button>
+          </div>
+          <div class="spacer" style="flex:1"></div>
+          <button class="btn btn-sm" type="button" id="d-copy"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>복사</button>
+          <button class="btn btn-sm btn-teal" type="button" id="d-print"><svg class="ico" aria-hidden="true"><use href="#ic-print"></use></svg>인쇄</button>
+        </div>
+        <div class="paper" id="docPreview">
+          <div class="doc-view is-active" id="doc-contract" data-docview="contract"></div>
+          <div class="doc-view" id="doc-checklist" data-docview="checklist"></div>
+          <div class="doc-view" id="doc-settle" data-docview="settle"></div>
+        </div>
+        <p class="tiny dim" style="margin:8px 2px 0">※ 초안은 입력값을 바탕으로 만든 참고 문서입니다. 서명 전 최신 법정 서식·등기부·건축물대장 확인 필수.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 알림 문구 ================= -->
+  <section class="tab-panel" id="tab-alerts" data-panel="alerts" role="tabpanel" aria-labelledby="tabbtn-alerts">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">고객 맞춤 <span class="accent">알림 · 메시지 문구</span></h2>
+        <p class="panel-desc">상황별 12종 문구에 고객 정보를 자동으로 채워 넣습니다. <b>외부 자동 발송이 아니며</b>, 복사해서 문자·카카오톡에 직접 붙여넣어 보내는 방식입니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <span class="chip chip-teal"><svg class="ico" aria-hidden="true"><use href="#ic-shield"></use></svg>발송 기록은 이 기기에만</span>
+    </div>
+
+    <div class="grid g-2">
+      <div class="card">
+        <h3>1. 상황 고르기</h3>
+        <div class="tpl-grid" id="a-templates"></div>
+      </div>
+      <div class="card">
+        <h3>2. 고객 · 변수 채우기</h3>
+        <div class="form-grid col-2">
+          <div class="field span-full">
+            <label for="a-customer">고객 불러오기 (CRM 연동)</label>
+            <select id="a-customer"><option value="">— 직접 입력 —</option></select>
+          </div>
+          <div class="field">
+            <label for="a-name">고객명</label>
+            <input type="text" id="a-name" maxlength="40" placeholder="예: 흥해 전세 신혼">
+          </div>
+          <div class="field">
+            <label for="a-office">사무소명</label>
+            <input type="text" id="a-office" maxlength="40" placeholder="예: ○○공인중개사사무소">
+          </div>
+          <div class="field">
+            <label for="a-region">지역</label>
+            <input type="text" id="a-region" maxlength="40" placeholder="예: 포항 북구 흥해읍">
+          </div>
+          <div class="field">
+            <label for="a-budget">예산·금액</label>
+            <input type="text" id="a-budget" maxlength="30" placeholder="예: 전세 2억">
+          </div>
+          <div class="field">
+            <label for="a-property">매물</label>
+            <input type="text" id="a-property" maxlength="60" placeholder="예: 초원아파트 101동 1203호">
+          </div>
+          <div class="field">
+            <label for="a-date">날짜</label>
+            <input type="date" id="a-date">
+          </div>
+          <div class="field">
+            <label for="a-time">시간</label>
+            <input type="text" id="a-time" maxlength="20" placeholder="예: 오후 3시">
+          </div>
+          <div class="field">
+            <label for="a-place">장소</label>
+            <input type="text" id="a-place" maxlength="50" placeholder="예: 사무소 또는 현장">
+          </div>
+          <div class="field span-full">
+            <label for="a-condition">조건 · 기타 변수 (조건)</label>
+            <input type="text" id="a-condition" maxlength="80" placeholder="예: 즉시 입주, 주차 2대, 3월 초">
+          </div>
+        </div>
+        <div class="toolbar" style="margin:12px 0 0">
+          <button class="btn btn-primary" type="button" id="a-apply"><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg>문구에 채우기</button>
+          <button class="btn" type="button" id="a-reset">입력 비우기</button>
+        </div>
+        <p class="tiny dim" style="margin:10px 0 0">치환 변수: <code>{고객명}</code> <code>{사무소명}</code> <code>{지역}</code> <code>{예산}</code> <code>{조건}</code> <code>{매물}</code> <code>{매물1}</code> <code>{매물2}</code> <code>{매물3}</code> <code>{일시}</code> <code>{날짜}</code> <code>{시간}</code> <code>{장소}</code> <code>{금액}</code> <code>{링크}</code></p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="toolbar" style="margin-bottom:8px">
+        <h3 style="margin:0" id="a-title">3. 문구 확인 · 복사</h3>
+        <div class="spacer" style="flex:1"></div>
+        <button class="btn btn-primary" type="button" id="a-copy"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>원클릭 복사</button>
+        <button class="btn btn-teal" type="button" id="a-sent"><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg>발송 완료 체크</button>
+      </div>
+      <textarea class="msg-box" id="a-output" spellcheck="false" aria-label="생성된 메시지 문구"></textarea>
+      <div class="msg-meta">
+        <span class="chip chip-gray" id="a-len">0자</span>
+        <span class="chip chip-amber" id="a-sms">문자 기준: 0건</span>
+        <span class="dim">문구는 자유롭게 수정해 보내세요. 발송은 직접!</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>발송 완료 기록</h3>
+      <div id="a-log" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. 사무실 도구 ================= -->
+  <section class="tab-panel" id="tab-tools" data-panel="tools" role="tabpanel" aria-labelledby="tabbtn-tools">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">사무실 <span class="accent">도구 · 백업</span></h2>
+        <p class="panel-desc">JSON 백업·복원으로 다른 PC·휴대폰으로 옮기고, 사무실 월간 수익 모델을 가안으로 비교합니다.</p>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-save"></use></svg> JSON 백업 · 복원</h3>
+        <p class="small muted" style="margin-top:0">고객·계약·발송 기록·저장한 서류 초안을 파일 하나로 내려받고 다른 기기에서 복원합니다. <b>모든 데이터는 내 기기에만</b> 있습니다.</p>
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" id="t-backup"><svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg>JSON 백업 내려받기</button>
+          <button class="btn btn-teal" type="button" id="t-restore"><svg class="ico" aria-hidden="true"><use href="#ic-upload"></use></svg>JSON 복원</button>
+          <input type="file" id="t-restore-file" accept="application/json,.json" hidden>
+        </div>
+        <div class="note small" style="margin-top:6px">복원은 현재 데이터를 덮어씁니다. 먼저 백업하세요. 브라우저 데이터를 지우면 localStorage 기록도 사라집니다.</div>
+        <div class="toolbar" style="margin-top:12px">
+          <button class="btn btn-sm" type="button" id="t-sample">샘플 데이터 다시 불러오기</button>
+          <button class="btn btn-sm btn-danger" type="button" id="t-clear">모든 고객·계약 비우기</button>
+        </div>
+        <div class="tiny dim" id="t-stats" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg> 사무실 월간 수익 시뮬레이터 <span class="tiny dim" style="font-weight:700">(가안 비교용)</span></h3>
+        <p class="small muted" style="margin-top:0">월 3~5만 원 구독 모델을 사무실 수로 가안 비교합니다. 실제 사업 계획·수익 보장이 아닌 참고용 계산입니다.</p>
+        <div class="form-grid col-2">
+          <div class="field">
+            <label for="sim-price">월 구독료 (원)</label>
+            <select id="sim-price">
+              <option value="30000">30,000원</option>
+              <option value="40000" selected>40,000원</option>
+              <option value="50000">50,000원</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sim-count">구독 사무실 수</label>
+            <input type="number" id="sim-count" min="0" step="1" value="50">
+          </div>
+          <div class="field">
+            <label for="sim-churn">월 해지율 (%)</label>
+            <input type="number" id="sim-churn" min="0" max="100" step="0.5" value="3">
+          </div>
+          <div class="field">
+            <label for="sim-cost">사무실당 월 원가 (원)</label>
+            <input type="number" id="sim-cost" min="0" step="500" value="3000">
+          </div>
+          <div class="field span-full">
+            <label for="sim-fixed">월 고정비 (원)</label>
+            <input type="number" id="sim-fixed" min="0" step="10000" value="200000">
+          </div>
+        </div>
+        <div class="sim-out" id="simOut" style="margin-top:12px"></div>
+        <div class="table-wrap" style="margin-top:12px">
+          <table class="tbl" id="simTable"></table>
+        </div>
+        <p class="tiny dim" style="margin:8px 0 0">계산식: MRR = 구독 사무실 수 × 구독료, 월 영업이익 = MRR − (사무실 수 × 원가 + 고정비), 손익분기 사무실 수 = 고정비 ÷ (구독료 − 원가). 세금·결제수수료·마케팅비 제외.</p>
+      </div>
+    </div>
+
+    <div class="grid g-2" style="margin-top:16px">
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg> 글씨 크기 · 화면</h3>
+        <p class="small muted" style="margin-top:0">글씨 크기를 3단계로 바꿉니다(가 / 가+ / 가++). 선택은 이 기기에 저장됩니다.</p>
+        <div class="seg" role="group" aria-label="글씨 크기">
+          <button type="button" data-fontset="0">가 기본</button>
+          <button type="button" data-fontset="1">가+ 크게</button>
+          <button type="button" data-fontset="2">가++ 아주 크게</button>
+        </div>
+        <h4 style="margin-top:18px">빠른 키보드 · 탭 전환</h4>
+        <ul class="small muted" style="margin:0; padding-left:18px; line-height:1.8">
+          <li><b>Alt + 1~6</b> (Mac Option + 1~6): 탭 바로 이동</li>
+          <li><b>Alt + ← / →</b>: 이전·다음 탭</li>
+          <li>입력 칸에 글을 쓰는 중에는 단축키가 동작하지 않습니다</li>
+          <li>모바일: 화면 아래 탭 6개로 바로 이동</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-shield"></use></svg> 개인정보 보호</h3>
+        <ul class="small" style="margin:0; padding-left:18px; line-height:1.8; color:var(--ink-2)">
+          <li>모든 고객·계약·발송 기록은 <b>이 브라우저의 localStorage에만</b> 저장됩니다. 서버로 전송하지 않습니다.</li>
+          <li>계정·로그인·결제가 없고, 운영자도 입력 내용을 볼 수 없습니다.</li>
+          <li>방문자 수 확인을 위해 공용 트래커 스크립트 1개만 익명으로 로드합니다(입력 내용과 무관).</li>
+          <li>민감정보(주민등록번호·계좌번호·상세 주소)는 입력하지 마세요. 고객명은 별칭을 권장합니다.</li>
+          <li>기기를 바꾸거나 브라우저를 정리하기 전에 <b>JSON 백업</b>을 받아 두세요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. 벤치마크 · 안내 ================= -->
+  <section class="tab-panel" id="tab-about" data-panel="about" role="tabpanel" aria-labelledby="tabbtn-about">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">이 플랫폼은? · <span class="accent">벤치마크 · 안내</span></h2>
+        <p class="panel-desc">국내외 13개 유형의 기존 서비스를 조사해, 1인·소규모 공인중개사 사무실이 매일 바로 쓰는 얇고 빠른 로컬 데스크로 다시 만들었습니다.</p>
+      </div>
+    </div>
+
+    <div class="grid g-3">
+      <div class="card-tight card" style="background:linear-gradient(160deg,#eef0ff,#fff)">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-desk"></use></svg> 이 플랫폼은?</h3>
+        <p class="small muted" style="margin-top:0">공인중개사 사무실의 <b>고객 상담 기록</b>, <b>임대차 계약서·중개대상물 확인·설명서 체크 초안</b>, <b>고객 알림 문구 12종</b>, <b>만기·갱신 D-Day</b>를 한 화면에 모은 무료 로컬 웹앱(PWA)입니다. 실제 전자계약·법률/세무 자문·외부 자동 문자 발송 서비스가 아닌 <b>로컬 저장 기반 무료 상담·서류 초안·알림 문구 도구</b>입니다.</p>
+      </div>
+      <div class="card-tight card" style="background:linear-gradient(160deg,#e6fbf7,#fff)">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg> 사용 방법</h3>
+        <ol class="small muted" id="howtoList" style="margin:0; padding-left:18px; line-height:1.7"></ol>
+      </div>
+      <div class="card-tight card" style="background:linear-gradient(160deg,#fff0ef,#fff)">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-users"></use></svg> 추천 대상</h3>
+        <ul class="small muted" id="audienceList" style="margin:0; padding-left:18px; line-height:1.7"></ul>
+        <button class="btn btn-primary btn-sm" type="button" data-install style="margin-top:10px"><svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg>앱 설치 안내 열기</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg> 국내외 벤치마크 비교 매트릭스 <span class="chip chip-teal" id="benchCount">13개 유형</span></h3>
+      <div class="legend">
+        <span class="chip chip-gray">※ 민간 브랜드·서비스 실명 0건 — 유형명으로만 정리</span>
+        <span class="chip chip-amber">가격은 공개 안내·보도 기준(2026-12), 변동 가능</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl" id="benchTable"></table>
+      </div>
+    </div>
+
+    <div class="grid g-2" style="margin-top:16px">
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg> 원문 · 사실 검증 노트 <span class="tiny dim" style="font-weight:700">(2026-12-25 확인)</span></h3>
+        <ul class="verify" id="verifyList"></ul>
+        <p class="tiny dim" style="margin-bottom:0">원문 기사의 수치를 모두 그대로 옮기지 않고, 공개 1차 자료로 확인·보정한 내용을 함께 적었습니다.</p>
+      </div>
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-shield"></use></svg> 개인정보 보호 · 법적 고지</h3>
+        <div class="ok small" style="margin-bottom:10px"><b>모든 데이터는 사용자 기기의 <code>localStorage</code>에만 저장되고 서버로 전송되지 않습니다.</b> 회원가입·로그인·결제가 없습니다.</div>
+        <ul class="small" style="margin:0 0 10px; padding-left:18px; line-height:1.75; color:var(--ink-2)">
+          <li>이 도구는 <b>실제 전자계약·전자서명 도구가 아닙니다.</b> 공식 전자계약은 국토교통부 부동산거래전자계약시스템을 이용하세요.</li>
+          <li>계약서·확인·설명서 초안은 <b>작성 보조용</b>이며 법적 효력이 없습니다. 서명 전 등기부등본·건축물대장·토지이용계획·최신 법정 서식 확인이 필수입니다.</li>
+          <li>중개보수 계산은 공인중개사법 시행규칙 별표 1·제20조의 <b>법정 상한 참고값</b>입니다. 시·도 조례·과세유형·협의 요율에 따라 달라집니다.</li>
+          <li><b>법률·세무 자문이 아니며</b>, 외부 자동 문자 발송 서비스가 아닙니다.</li>
+          <li>주민등록번호·계좌번호 등 민감정보 입력 금지. 고객명은 별칭 권장.</li>
+        </ul>
+        <div class="note small"><b>홍보 문구</b> · 이 도구는 “누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구”입니다.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg> 자주 묻는 질문 (FAQ)</h3>
+      <div class="stack" id="faqList"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-link"></use></svg> 공개 출처 · 공공기관 링크</h3>
+      <ul class="src-list" id="sourceList"></ul>
+      <p class="tiny dim" style="margin-bottom:0">외부 링크는 새 창에서 열립니다. 공공·법령·기사 출처만 표시하며, 경쟁 민간 서비스 실명은 넣지 않았습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div style="max-width:56ch">
+      <b>중개데스크 1번지 (Broker Desk 1st) v1.0</b> — 공인중개사 사무실의 상담·서류 초안·고객 알림을 한 책상에.<br>
+      누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구 · 모든 데이터는 내 기기에만 저장 · 서버 전송 없음 · 회원가입 없음.
+    </div>
+    <div class="tiny dim" style="max-width:60ch">
+      법적 고지: 이 도구는 실제 전자계약·법률/세무 자문·외부 자동 문자 발송 서비스가 아닌 <b>로컬 저장 기반 무료 상담·서류 초안·알림 문구 도구</b>입니다. 계약서·확인·설명서 초안은 법적 효력이 없으며, 작성 전 등기부등본·건축물대장·최신 법정 서식 확인이 필수입니다. 중개보수 계산은 법정 상한 참고값입니다. 주민등록번호 등 민감정보 입력 금지.<br>
+      © 2026 · 자체 제작(외부 이미지·폰트·CDN 0건) · 문의는 앱부티크를 통해.
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
+</body>
+</html>
