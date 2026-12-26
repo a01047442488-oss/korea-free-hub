@@ -1,7 +1,7 @@
-/* 부동산 시세 예보 (SiseForecast) v1.0 — 오프라인 셸 캐시 서비스워커 */
+/* 부동산 시세 예보 (SiseForecast) v1.1 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'siseforecast-shell-v1.0.0';
+var CACHE_NAME = 'siseforecast-shell-v1.1.0';
 var CACHE_PREFIX = 'siseforecast-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -9,6 +9,7 @@ var SHELL_FILES = [
   './styles.css',
   './data.js',
   './app.js',
+  './nonapt.js',
   './manifest.webmanifest',
   './llms.txt',
   './icons/icon-192.png',

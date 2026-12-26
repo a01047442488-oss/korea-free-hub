@@ -643,7 +643,7 @@
   ].join('\n');
 
   window.EO = {
-    VERSION: '1.0.0',
+    VERSION: '1.1.0',
     BRAND_KO: '부동산 시세 예보',
     BRAND_EN: 'SiseForecast',
     levelInfo: levelInfo,

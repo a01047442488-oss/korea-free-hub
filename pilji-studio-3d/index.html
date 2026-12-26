@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>필지가설계3D v5.0 — 건축사무소급 정밀 3D 도면·CAD 치수선·평면 배치도·공사비 10단계 견적기</title>
-<meta name="description" content="필지가설계3D v5.0 — 주소·지번, 건축 스타일 6종, 규모 계획 딱 3가지만 고르면 용도지역 21종 법정 건폐율·용적률과 9개 지자체 도시계획조례를 근거 조항·원문 링크와 함께 자동 반영해 건축 CG 감성의 정밀 3D 조감도(다층 창호·발코니·캐노피·옥상 설비·외장 패턴·시간대 하늘·노을 점등 창호·도로·보도·가로등·차량·조경수)를 보여 주고, CAD 치수선·평면 배치도·CAD 선도면·태양·그림자·일조권 사선·A/B/C 비교·PNG/A4 리포트·공사비 10단계 사양 견적기(참고 추정치·BOM CSV·HTML 견적 참고표)·시공사 견적서 감별기를 무료로 제공하는 오프라인 PWA 웹앱. 토지이음 결과 텍스트 스마트 자동 인식 지원.">
+<title>필지가설계3D v6.0 — 정밀 3D 도면·CAD 치수선·공사비 10단계 견적·수익·일조·법규 재검증·자재 발주량 계산기</title>
+<meta name="description" content="필지가설계3D v6.0 — 주소·지번, 건축 스타일 6종, 규모 계획 딱 3가지만 고르면 용도지역 21종 법정 건폐율·용적률과 9개 지자체 도시계획조례를 근거 조항·원문 링크와 함께 자동 반영해 건축 CG 감성의 정밀 3D 조감도(다층 창호·발코니·캐노피·옥상 설비·외장 패턴·시간대 하늘·노을 점등 창호·도로·보도·가로등·차량·조경수)를 보여 주고, CAD 치수선·평면 배치도·CAD 선도면·태양·그림자·일조권 사선·A/B/C 비교·PNG/A4 리포트·공사비 10단계 사양 견적기(참고 추정치·BOM CSV·HTML 견적 참고표)·시공사 견적서 감별기를 무료로 제공하는 오프라인 PWA 웹앱. 토지이음 결과 텍스트 스마트 자동 인식 지원. v6.0 신규: 수익·일조·법규 3축 재검증 리포트, 현장 사진·메모 기반 자재 발주량·로스율·시공 단가 비교표.">
 <meta name="theme-color" content="#0F233D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -680,6 +680,60 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .topbar,.viewer,.tabbar,.panel,.sec.export,.sec.guide,.pgg-wrap{display:none!important}
   body{background:#fff}
 }
+
+/* ============ v6.0 · 기준 검증 시뮬레이터 · 자재 발주 계산기 ============ */
+.vfy-wrap,.mat-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.vfy-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;min-width:0}
+.vfy-card h3{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vfy-card h3 .hint{font-weight:600;font-size:10.5px}
+.vfy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vfy-fld{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--muted);min-width:0}
+.vfy-fld input,.vfy-fld select,.vfy-fld textarea{width:100%;border:1px solid var(--line2);border-radius:9px;padding:8px 9px;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;min-width:0;font-family:inherit}
+.vfy-fld textarea{resize:vertical;line-height:1.55}
+.vfy-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.vfy-kpi{background:linear-gradient(180deg,#F8F7F4,#fff);border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.vfy-kpi span{display:block;font-size:10px;font-weight:700;color:var(--muted)}
+.vfy-kpi strong{display:block;font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.01em;word-break:break-all;line-height:1.3}
+.vfy-kpi em{font-style:normal;font-size:10px;color:var(--muted);font-weight:600}
+.vfy-chk{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:11.5px;line-height:1.5;background:#fff}
+.vfy-chk .st{flex:0 0 auto;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.vfy-chk.pass .st{background:var(--sage-soft);color:var(--sage)}
+.vfy-chk.warn .st{background:#FBF1DC;color:#8A5A10}
+.vfy-chk.fail .st{background:#FBE5DF;color:var(--danger)}
+.vfy-chk.miss .st{background:#EEF2F7;color:var(--navy2)}
+.vfy-chk b{display:block;color:var(--navy);font-size:12px}
+.vfy-chk small{display:block;color:var(--muted);font-size:11px;margin-top:2px;font-weight:600}
+.vfy-verdict{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-radius:12px;padding:11px 13px;font-weight:800;font-size:13px;margin-bottom:10px}
+.vfy-verdict.ok{background:var(--sage-soft);color:var(--sage)}
+.vfy-verdict.warn{background:#FBF1DC;color:#8A5A10}
+.vfy-verdict.fail{background:#FBE5DF;color:var(--danger)}
+.vfy-verdict small{font-size:11px;font-weight:700;opacity:.85}
+.vfy-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.vfy-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:8px}
+.vfy-note b{color:var(--navy)}
+.vfy-sep{font-size:12px;font-weight:800;color:var(--navy);margin:12px 0 6px;padding-left:8px;border-left:3px solid var(--gold)}
+.mat-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mat-photo{position:relative;width:84px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#F3F1EB}
+.mat-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.mat-photo button{position:absolute;top:3px;right:3px;border:0;background:rgba(15,35,61,.75);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;cursor:pointer}
+.mat-table{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff}
+.mat-table th,.mat-table td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.mat-table th{background:#F8F7F4;color:var(--muted);font-size:10.5px;font-weight:800;white-space:nowrap}
+.mat-table td b{color:var(--navy)}
+.mat-table input{width:100%;min-width:64px;border:1px solid var(--line2);border-radius:8px;padding:6px 7px;font-size:12px;font-weight:700;color:var(--navy)}
+.mat-table tr.mat-best td{background:var(--sage-soft)}
+.mat-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mat-memo-line{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:2px 0;border-bottom:1px dashed var(--line2)}
+.mat-memo-line b{color:var(--navy)}
+@media (max-width:1080px){
+  .vfy-wrap,.mat-wrap{grid-template-columns:1fr}
+  .vfy-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vfy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabbar{gap:0;padding:6px 2px 0}
+  #tabbar .tab{padding:8px 1px 7px;font-size:10px}
+  #tabbar .tab i{font-size:12px}
+}
+@media (max-width:380px){ #tabbar .tab{font-size:9px} }
 </style>
 
 <script src="../shared/pwa-install.js" defer data-app="필지가설계3D" data-no-fab="1"></script>
@@ -690,7 +744,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0F233D"/><circle cx="36.5" cy="11.5" r="5" fill="#E2C276"/><path d="M9 31.5 20 26l10 5.5v9L20 46 9 40.5z" fill="#2F6F5E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M30 31.5 20 26v14.5l10-5.5z" fill="#2C547E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M20 21l10 5.5L20 32l-10-5.5z" fill="#D4B06B" transform="translate(0,-5) scale(.92) translate(2 2)"/></svg>
     <div class="brand-txt">
       <h1>필지가설계<span>3D</span></h1>
-      <p>PILJI STUDIO 3D v5.0 · 정밀 3D 도면 · CAD 치수선 · 평면 배치도 · 견적</p>
+      <p>PILJI STUDIO 3D v6.0 · 정밀 3D 도면 · CAD 치수선 · 견적 · 검증 시뮬레이션 · 자재 발주</p>
     </div>
   </div>
   <div class="top-actions">
@@ -713,7 +767,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="pgg-grid">
       <section class="pgg-block">
         <h3 class="pgg-h"><span class="pgg-chip">1</span>이 플랫폼은?</h3>
-        <p class="pgg-p">필지가설계3D v5.0은 <strong>3단계 간편 입력</strong>만으로 용도지역 21종의 법정 건폐율·용적률과 <strong>9개 지자체(서울·부산·대구·인천·제주·수원·성남·포항·경주) 도시계획조례</strong>를 자동 반영해 3D 가설계를 보여 주는 무료 웹 앱이에요. 주소·지번에 지자체 키워드를 넣으면 조례가 <strong>자동 적용</strong>되고, 토지이음 화면을 복사해 붙여넣으면 <strong>용도지역·대지면적을 스마트 자동 인식</strong>해요. 건축 스타일 6종 3D 매스, 태양·그림자, 정북 일조권 사선(2026.11.12 시행), 공사비 시뮬레이터, <strong>A/B/C안 한눈에 비교</strong>, 손님 브리핑용 3D PNG·A4 리포트까지 한 화면에서 쓰고, 모든 계산은 이 브라우저 안에서만 처리돼요. <strong>v5.0 신규:</strong> 다층 창호·멀리언·반사광·커튼·창턱, 층간 슬래브 띠·옥상 파라펫·두겁·옥탑·HVAC·태양광·루프탑 데크·미니 풀, 입체 발코니·캐노피·양개 유리문·스트라이프 어닝·외장 줄눈 패턴까지 살린 <strong>건축 CG 감성 정밀 3D 외관</strong>(스타일 6종 개성화), 시간대별 하늘·노을 골든아워·저녁 점등 창호, 도로·연석·보도·횡단보도·가로등·주차 번호판·3D 차량·다층 조경수·생울타리, <strong>CAD 치수선 토글</strong>(대지 가로·세로·전면/측면 이격·건물 높이), 건축사사무소 스타일 <strong>평면 배치도</strong>(대지 경계·이격선 점선·지붕 해칭·계단실/출입구 화살표·주차 구획 번호·조경 해칭·방위표·스케일 바·요약 스탬프)와 <strong>CAD 선도면</strong>(외곽선·창호·치수선·층고 보조선)을 더했어요. <strong>v4.0 기능:</strong> 현재 연면적·스타일에 바로 연동되는 <strong>공사비 10단계 사양 견적기</strong>(Lv.1 인허가 최소 충족~Lv.10 최고급 하이엔드, 공종별 사양·참고 단가·±12% 범위·VAT 토글·BOM CSV·HTML 견적 참고표)와 <strong>시공사 견적서 감별기</strong>(‘일식’ 뭉뚱그리기·누락 공종·과다/저가 신호등·업체에 보낼 확인 질문 리스트 복사)를 더했어요.</p>
+        <p class="pgg-p">필지가설계3D v5.0은 <strong>3단계 간편 입력</strong>만으로 용도지역 21종의 법정 건폐율·용적률과 <strong>9개 지자체(서울·부산·대구·인천·제주·수원·성남·포항·경주) 도시계획조례</strong>를 자동 반영해 3D 가설계를 보여 주는 무료 웹 앱이에요. 주소·지번에 지자체 키워드를 넣으면 조례가 <strong>자동 적용</strong>되고, 토지이음 화면을 복사해 붙여넣으면 <strong>용도지역·대지면적을 스마트 자동 인식</strong>해요. 건축 스타일 6종 3D 매스, 태양·그림자, 정북 일조권 사선(2026.11.12 시행), 공사비 시뮬레이터, <strong>A/B/C안 한눈에 비교</strong>, 손님 브리핑용 3D PNG·A4 리포트까지 한 화면에서 쓰고, 모든 계산은 이 브라우저 안에서만 처리돼요. <strong>v5.0 신규:</strong> 다층 창호·멀리언·반사광·커튼·창턱, 층간 슬래브 띠·옥상 파라펫·두겁·옥탑·HVAC·태양광·루프탑 데크·미니 풀, 입체 발코니·캐노피·양개 유리문·스트라이프 어닝·외장 줄눈 패턴까지 살린 <strong>건축 CG 감성 정밀 3D 외관</strong>(스타일 6종 개성화), 시간대별 하늘·노을 골든아워·저녁 점등 창호, 도로·연석·보도·횡단보도·가로등·주차 번호판·3D 차량·다층 조경수·생울타리, <strong>CAD 치수선 토글</strong>(대지 가로·세로·전면/측면 이격·건물 높이), 건축사사무소 스타일 <strong>평면 배치도</strong>(대지 경계·이격선 점선·지붕 해칭·계단실/출입구 화살표·주차 구획 번호·조경 해칭·방위표·스케일 바·요약 스탬프)와 <strong>CAD 선도면</strong>(외곽선·창호·치수선·층고 보조선)을 더했어요. <strong>v4.0 기능:</strong> 현재 연면적·스타일에 바로 연동되는 <strong>공사비 10단계 사양 견적기</strong>(Lv.1 인허가 최소 충족~Lv.10 최고급 하이엔드, 공종별 사양·참고 단가·±12% 범위·VAT 토글·BOM CSV·HTML 견적 참고표)와 <strong>시공사 견적서 감별기</strong>(‘일식’ 뭉뚱그리기·누락 공종·과다/저가 신호등·업체에 보낼 확인 질문 리스트 복사)를 더했어요. <strong>v6.0 신규:</strong> 현재 설계(대지·연면적·층수·용도지역·조례·일조권 사선)를 그대로 불러와 <strong>수익·일조·법규 3축을 다시 계산하고 오류·누락을 잡아내는 재검증 리포트</strong>(통과·주의·오류·누락 항목별 점검·A4 저장)와 <strong>현장 사진·손글씨 메모에서 치수를 읽어 자재 발주량·로스율·업체 3곳 시공 단가를 비교하는 자재 발주 계산기</strong>(BOM CSV·A4 저장)를 더했어요.</p>
       </section>
       <section class="pgg-block">
         <h3 class="pgg-h"><span class="pgg-chip">2</span>따라 하기 (3단계)</h3>
@@ -777,6 +831,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <button class="tab" role="tab" type="button" data-tabbtn="compare" aria-selected="false"><i>⚖️</i>비교</button>
   <button class="tab" role="tab" type="button" data-tabbtn="cost" aria-selected="false"><i>💰</i>견적</button>
   <button class="tab" role="tab" type="button" data-tabbtn="export" aria-selected="false"><i>📤</i>내보내기</button>
+  <button class="tab" role="tab" type="button" data-tabbtn="verify" aria-selected="false"><i>🧪</i>검증</button>
+  <button class="tab" role="tab" type="button" data-tabbtn="material" aria-selected="false"><i>🧱</i>자재</button>
   <button class="tab" role="tab" type="button" data-tabbtn="guide" aria-selected="false"><i>ℹ️</i>안내</button>
 </div>
 
@@ -1133,6 +1189,99 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     </div>
   </section>
 
+  <!-- ===================== v6.0 · 기준 검증형 설계 시뮬레이터 (아이템 22-5) ===================== -->
+  <section id="secVerify" class="sec verify" data-tab="verify" aria-label="기준 검증형 설계 시뮬레이터와 오류 누락 재검증 리포트">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-kicker">VERIFY · 수익 · 일조 · 법규 3축 시뮬레이션 → 재검증 리포트</span>
+        <h2>기준 검증형 설계 시뮬레이터 — 조건을 넣으면 수익·일조·법규를 다시 계산해 오류·누락을 잡아냅니다</h2>
+        <p>위 설계의 <b>대지면적·연면적·층수·용도지역·조례값·일조권 사선</b>을 그대로 불러와 ① 수익성 ② 일조 ③ 법규 세 축을 규칙 기반으로 다시 계산하고, <b>통과·주의·오류·누락</b>을 항목별 재검증 리포트로 정리합니다. 모든 수치는 참고용 추정 시뮬레이션이며 인허가·세무·금융 판단이 아닙니다.</p>
+      </div>
+      <div class="vfy-wrap">
+        <div class="vfy-card">
+          <h3>① 시뮬레이션 조건 입력 <span class="hint">위 설계면적·층수·조례는 자동 연동</span></h3>
+          <div class="vfy-grid">
+            <label class="vfy-fld">평당 월 임대료 (만원)<input id="vfRent" type="number" min="0" step="0.5" inputmode="decimal" value="5"></label>
+            <label class="vfy-fld">공실률 (%)<input id="vfVac" type="number" min="0" max="80" step="1" inputmode="numeric" value="5"></label>
+            <label class="vfy-fld">운영비 비율 (임대수익 대비 %)<input id="vfOpex" type="number" min="0" max="60" step="1" inputmode="numeric" value="18"></label>
+            <label class="vfy-fld">평당 토지비 (만원)<input id="vfLand" type="number" min="0" step="10" inputmode="numeric" value="300"></label>
+            <label class="vfy-fld">대출 비율 LTV (%)<input id="vfLtv" type="number" min="0" max="90" step="5" inputmode="numeric" value="60"></label>
+            <label class="vfy-fld">대출 금리 (연 %)<input id="vfRate" type="number" min="0" max="20" step="0.1" inputmode="decimal" value="4.5"></label>
+            <label class="vfy-fld">인접 북측 건물 높이 (m)<input id="vfNbH" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="9"></label>
+            <label class="vfy-fld">인접 북측 건물까지 거리 (m)<input id="vfNbD" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="6"></label>
+            <label class="vfy-fld">위도 (북위 °)<input id="vfLat" type="number" min="33" max="39" step="0.1" inputmode="decimal" value="36"></label>
+            <label class="vfy-fld">설계 등급 (공사비 Lv.)<input id="vfCostLv" type="number" min="1" max="10" step="1" inputmode="numeric" value="5"></label>
+          </div>
+          <div class="vfy-btns">
+            <button class="btn btn-navy btn-sm" id="vfRun" type="button">🔁 재검증 실행</button>
+            <button class="btn btn-soft btn-sm" id="vfCopy" type="button">📋 리포트 복사</button>
+            <button class="btn btn-gold btn-sm" id="vfPrint" type="button">📄 A4 저장/인쇄</button>
+          </div>
+          <p class="vfy-note"><b>일조 모델 안내:</b> 동지(12월 하지) 정오 태양 고도 = 90° − 위도 − 23.44° 로 계산한 <b>간이 기하 모델</b>입니다(북측 건물 그림자 길이 = 높이 ÷ tan(고도)). 실제 일조시간은 대지 고저·방위·창호·지형에 따라 달라지므로 인허가용 일조분석은 전문가 검토가 필요합니다.</p>
+        </div>
+        <div class="vfy-card">
+          <h3>② 오류·누락 재검증 리포트 <span class="hint" id="vfStamp"></span></h3>
+          <div id="vfVerdict"></div>
+          <div class="vfy-kpis" id="vfKpis"></div>
+          <div class="vfy-kpis" id="vfKpis2"></div>
+          <div class="vfy-sep">항목별 재검증 체크</div>
+          <div id="vfChecks"></div>
+          <p class="vfy-note" id="vfFootnote">모든 항목은 현재 설계 조건·입력값을 규칙으로 점검한 참고 결과입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== v6.0 · 현장 사진·메모 → 자재 발주량·로스율·시공 단가 비교 (아이템 42-2) ===================== -->
+  <section id="secMaterial" class="sec material" data-tab="material" aria-label="현장 사진과 메모로 자재 발주량 로스율 계산과 시공 단가 비교표">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-kicker">MATERIAL LIST · 현장 사진 · 손글씨 메모 → 발주량 · 로스율 · 단가 비교</span>
+        <h2>자재 발주량·로스율 계산기 — 현장 사진과 메모에서 면적을 읽어 발주량과 시공 단가를 비교합니다</h2>
+        <p>현장 사진을 첨부해 기록으로 남기고, 손글씨 메모(예: <code>거실 5200x3400</code>)를 붙여넣으면 치수를 자동으로 읽어 면적을 합산합니다. 공종별 규격·로스율·단가를 적용해 <b>발주량(장·롤·통·박스)</b>과 <b>자재비·시공비</b>, 업체 3곳 <b>시공 단가 비교표</b>를 만듭니다. 사진 자동 인식(AI)은 하지 않으며 사진은 미리보기·기록용입니다.</p>
+      </div>
+      <div class="mat-wrap">
+        <div class="vfy-card">
+          <h3>① 현장 사진 · 손글씨 메모</h3>
+          <label class="vfy-fld">현장 사진 첨부 (미리보기 · 기록용, 최대 6장)
+            <input id="matPhoto" type="file" accept="image/*" multiple>
+          </label>
+          <div class="mat-photos" id="matPhotos"></div>
+          <label class="vfy-fld" style="margin-top:10px">손글씨 메모 / 현장 치수 붙여넣기 (한 줄에 하나씩)
+            <textarea id="matMemo" rows="5" placeholder="예)&#10;거실 5200x3400&#10;안방 3.6 x 4.1&#10;주방 2.9*3.2&#10;현관 1200×2400"></textarea>
+          </label>
+          <div class="vfy-btns">
+            <button id="matParse" class="btn btn-soft btn-sm" type="button">📐 메모에서 면적 읽기</button>
+            <button id="matSample" class="btn btn-soft btn-sm" type="button">메모 샘플</button>
+          </div>
+          <div id="matMemoOut" class="vfy-note"></div>
+          <div class="vfy-sep">공종 · 규격 · 단가</div>
+          <div class="vfy-grid">
+            <label class="vfy-fld">공종 / 자재<select id="matTrade"></select></label>
+            <label class="vfy-fld">총 면적 (㎡)<input id="matArea" type="number" min="0" step="0.1" inputmode="decimal" value="0"></label>
+            <label class="vfy-fld">로스율 (%)<input id="matLoss" type="number" min="0" max="60" step="1" inputmode="numeric" value="10"></label>
+            <label class="vfy-fld">자재 단가 (원/단위)<input id="matUnit" type="number" min="0" step="100" inputmode="numeric" value="15000"></label>
+            <label class="vfy-fld">시공 단가 (원/㎡)<input id="matLabor" type="number" min="0" step="100" inputmode="numeric" value="35000"></label>
+            <label class="vfy-fld">면적 단위<input id="matUnitTxt" type="text" value="1장 = 0.36㎡" readonly></label>
+          </div>
+          <p class="vfy-note" id="matSpec"></p>
+        </div>
+        <div class="vfy-card">
+          <h3>② 발주량 · 로스율 · 시공 단가 비교표</h3>
+          <div class="vfy-kpis" id="matKpis"></div>
+          <div class="mat-scroll"><table class="mat-table" id="matCompare"></table></div>
+          <div class="vfy-btns">
+            <button id="matCalc" class="btn btn-navy btn-sm" type="button">🧮 계산 · 비교 갱신</button>
+            <button id="matCopy" class="btn btn-soft btn-sm" type="button">📋 복사</button>
+            <button id="matCsv" class="btn btn-soft btn-sm" type="button">📥 CSV</button>
+            <button id="matPrint" class="btn btn-gold btn-sm" type="button">📄 A4 저장/인쇄</button>
+          </div>
+          <p class="vfy-note"><b>단가는 예시(참고)</b>입니다 — 실제 자재·시공 단가는 브랜드·지역·물량·시점·현장 조건에 따라 달라집니다. 로스율은 타일 10~15%, 벽지 10~20%, 도장 5~10%, 목재 8~15%가 일반적인 참고 범위입니다(현장 재단·파손·시공 여유 반영).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== MARKET RESEARCH ===================== -->
   <section id="secMarket" class="sec market" data-tab="compare" aria-label="국내 글로벌 플랫폼 비교">
     <div class="sec-inner">
@@ -1291,7 +1440,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </section>
 
   <footer class="foot">
-    <b>필지가설계3D (Pilji Studio 3D)</b> v5.0 · 상담·기획용 정밀 3D 도면·CAD 치수선·공사비 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
+    <b>필지가설계3D (Pilji Studio 3D)</b> v6.0 · 상담·기획용 정밀 3D 도면·검증 시뮬레이션·자재 발주 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
     법령 기준: 국토계획법 시행령 제84·85조, 건축법 제61조(2026.11.12 시행) · 실제 인허가·시공은 건축사 검토가 필요합니다.
   </footer>
 </div>
@@ -4442,6 +4591,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     updateUI(Mcur);
     updateCostUI(Mcur);
     onContextChanged();
+    if (window.__piljiVerifyRender) window.__piljiVerifyRender();
     requestDraw();
     persist();
   }
@@ -4863,6 +5013,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     var els = document.querySelectorAll('[data-tab]');
     for (var j = 0; j < els.length; j++) els[j].classList.toggle('tab-on', els[j].getAttribute('data-tab') === name);
     if (name === 'compare') setTimeout(renderScenarios, 0);
+    if (name === 'verify' || name === 'material') setTimeout(function () { if (window.__piljiVerifyRender) window.__piljiVerifyRender(); }, 0);
     requestDraw();
   }
 
@@ -5818,6 +5969,548 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
+})();
+
+</script>
+<script>
+/* =====================================================================
+   필지가설계3D v6.0 — 기준 검증형 설계 시뮬레이터(22-5) · 자재 발주량·로스율·시공 단가 비교(42-2)
+   · 100% 브라우저 안에서 동작 · 외부 요청 0건 · 참고용 규칙 기반 시뮬레이션
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var PY = 3.305785;
+  var V_KEY = 'pilji_v6_verify';
+  var M_KEY = 'pilji_v6_material';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function nf(v, d) { var x = Number(v); return isFinite(x) ? x : (d || 0); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function fmtNum(v, d) { var x = Number(v); if (!isFinite(x)) return '—'; return x.toLocaleString('ko-KR', { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: d == null ? 0 : d }); }
+  function fmtMan(v) { if (!isFinite(v)) return '—'; if (Math.abs(v) >= 10000) return (v / 10000).toFixed(2) + '억원'; return fmtNum(Math.round(v)) + '만원'; }
+  function fmtWon(v) { if (!isFinite(v)) return '—'; return fmtNum(Math.round(v)) + '원'; }
+  function today() { var d = new Date(); var p = function (x) { return (x < 10 ? '0' : '') + x; }; return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function toast(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+  function copyText(text, okMsg) {
+    var done = function (ok) { toast(ok ? (okMsg || '복사했습니다.') : '복사가 제한되어 창을 열지 못했습니다.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else done(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  function downloadBlob(blob, filename) {
+    try {
+      var url = URL.createObjectURL(blob); var a = document.createElement('a');
+      a.href = url; a.download = filename; a.style.display = 'none'; document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 900);
+      toast(filename + ' 저장을 시작했습니다.');
+    } catch (e) { toast('파일을 저장하지 못했습니다.'); }
+  }
+  function dateStamp() { var d = new Date(); var p = function (x) { return (x < 10 ? '0' : '') + x; }; return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()); }
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 실패 무시 */ } }
+
+  /* =====================================================================
+     1) 기준 검증형 설계 시뮬레이터 (22-5)
+     ===================================================================== */
+  var VF_IDS = ['vfRent', 'vfVac', 'vfOpex', 'vfLand', 'vfLtv', 'vfRate', 'vfNbH', 'vfNbD', 'vfLat', 'vfCostLv'];
+  var vfLast = null;
+
+  function loadVerify() {
+    var s = lsGet(V_KEY); if (!s) return;
+    VF_IDS.forEach(function (id) { if (s[id] != null && $(id)) $(id).value = s[id]; });
+  }
+  function saveVerify() {
+    var o = {}; VF_IDS.forEach(function (id) { if ($(id)) o[id] = $(id).value; }); lsSet(V_KEY, o);
+  }
+  function getMetrics() { try { return window.__pilji3d && window.__pilji3d.metrics ? window.__pilji3d.metrics() : null; } catch (e) { return null; } }
+  function getState() { try { return window.__pilji3d && window.__pilji3d.state ? window.__pilji3d.state() : null; } catch (e) { return null; } }
+
+  function calcVerify() {
+    var M = getMetrics(), st = getState();
+    if (!M || !st) return null;
+    var rent = Math.max(0, nf($('vfRent').value, 0)), vac = clamp(nf($('vfVac').value, 0), 0, 95), opex = clamp(nf($('vfOpex').value, 0), 0, 90);
+    var landPP = Math.max(0, nf($('vfLand').value, 0)), ltv = clamp(nf($('vfLtv').value, 0), 0, 90), rate = Math.max(0, nf($('vfRate').value, 0));
+    var nbH = Math.max(0, nf($('vfNbH').value, 0)), nbD = Math.max(0, nf($('vfNbD').value, 0)), lat = clamp(nf($('vfLat').value, 36), 33, 39);
+    var lv = clamp(Math.round(nf($('vfCostLv').value, st.costLevel || 5)), 1, 10);
+
+    var gfaP = M.gfa / PY, landP = M.A / PY;
+    var monthlyRent = gfaP * rent * (1 - vac / 100);          /* 만원 */
+    var annualRent = monthlyRent * 12;
+    var annualOpex = annualRent * opex / 100;
+    var noi = annualRent - annualOpex;
+    var costMan = 0;
+    try { costMan = window.__pilji3d.costTotal(lv, M.gfa, st.costVat) / 10000; } catch (e) { costMan = M.cost; }
+    var landMan = landP * landPP;
+    var totalInvest = costMan + landMan;
+    var loan = totalInvest * ltv / 100;
+    var equity = totalInvest - loan;
+    var interest = loan * rate / 100;
+    var cf = noi - interest;
+    var roe = equity > 0 ? cf / equity * 100 : 0;
+    var payback = cf > 0 ? equity / cf : Infinity;
+    var capRate = totalInvest > 0 ? noi / totalInvest * 100 : 0;
+
+    /* 일조 — 동지 정오 간이 기하 모델 */
+    var alt = 90 - lat - 23.44;
+    var tan = Math.tan(alt * Math.PI / 180);
+    var shadow = (nbH > 0 && tan > 0) ? nbH / tan : 0;
+    var dReq = function (z) { return z <= 10 ? 1.5 : (z <= 17 ? 5 : z / 2); };
+    var sunReq = M.sunLawActive ? dReq(M.height) : 0;
+    var sunAvail = Math.max(0, M.D / 2 - M.yn);  /* 북측 이격 여유 */
+    var sunLawBlocked = M.clippedFloors > 0 || M.stoppedFloors > 0;
+
+    var checks = [];
+    function add(level, title, text) { checks.push({ level: level, title: title, text: text }); }
+
+    /* 법규 */
+    if (M.builtFloors === 0) add('fail', '법규 · 배치 불가', '이격거리와 일조권 제한 안에 건물을 배치할 공간이 부족합니다.');
+    if (M.bcrActual > st.ordBcr + 0.05) add('fail', '법규 · 건폐율 초과', '건폐율 ' + M.bcrActual.toFixed(1) + '% > 한도 ' + st.ordBcr + '% — 계획 건폐율을 낮춰야 합니다.');
+    else add('pass', '법규 · 건폐율', '건폐율 ' + M.bcrActual.toFixed(1) + '% / 한도 ' + st.ordBcr + '% (여유 ' + (st.ordBcr - M.bcrActual).toFixed(1) + '%p)');
+    if (M.farActual > st.ordFar + 0.05) add('fail', '법규 · 용적률 초과', '용적률 ' + M.farActual.toFixed(1) + '% > 한도 ' + st.ordFar + '% — 층수·건폐율 조정이 필요합니다.');
+    else add('pass', '법규 · 용적률', '용적률 ' + M.farActual.toFixed(1) + '% / 한도 ' + st.ordFar + '% (여유 ' + (st.ordFar - M.farActual).toFixed(1) + '%p)');
+    if (M.sunLawActive) {
+      if (sunLawBlocked) add('warn', '일조 · 정북 일조권 사선 후퇴', '사선 제한으로 ' + M.clippedFloors + '개 층 후퇴 · ' + M.stoppedFloors + '개 층 제외됨. 최고 높이 ' + M.height.toFixed(1) + 'm 기준 필요 이격 ' + sunReq.toFixed(2) + 'm / 확보 ' + sunAvail.toFixed(2) + 'm');
+      else add('pass', '일조 · 정북 일조권 사선 통과', '최고 높이 ' + M.height.toFixed(1) + 'm 기준 필요 이격 ' + sunReq.toFixed(2) + 'm ≤ 확보 ' + sunAvail.toFixed(2) + 'm (2026.11.12 시행 기준, 건축법 제61조)');
+    } else {
+      add('pass', '일조 · 사선 미적용', '현재 용도지역(' + M.zone.name + ')은 일조권 사선 적용 대상(전용·일반주거)이 아닙니다.');
+    }
+    if (nbH > 0) {
+      if (shadow > nbD) add('warn', '일조 · 북측 건물 그림자', '동지 정오 기준 인접 건물 그림자 길이 약 ' + shadow.toFixed(1) + 'm > 거리 ' + nbD.toFixed(1) + 'm — 우리 대지 남측 저층 일조 저해 가능. 인접 건물 높이·거리 실측 후 전문 일조분석을 확인하세요.');
+      else add('pass', '일조 · 북측 건물 그림자', '동지 정오 기준 그림자 길이 약 ' + shadow.toFixed(1) + 'm ≤ 거리 ' + nbD.toFixed(1) + 'm — 우리 대지까지 닿지 않는 것으로 추정(간이 기하 모델).');
+    }
+    if (st.region === 'legal') add('warn', '법규 · 지자체 조례 미적용', '현재 법정 상한만 적용 중입니다. 지자체 도시계획조례(건폐율·용적률·높이)를 확인해 조례값을 입력하세요.');
+    else add('pass', '법규 · 지자체 조례 적용', '지자체 조례값 적용 중 — 건폐율 ' + st.ordBcr + '% · 용적률 ' + st.ordFar + '% (근거 조항·원문 링크는 안내 탭 참고).');
+    if (M.parking && M.parking.n < M.parkCount) add('warn', '법규 · 주차', '권장 주차 약 ' + M.parkCount + '대 대비 표시 구획 ' + M.parking.n + '대 — 부설주차장 설치 기준(지자체 조례) 확인이 필요합니다.');
+    else add('pass', '법규 · 주차', '권장 주차 약 ' + M.parkCount + '대 · 표시 구획 ' + (M.parking ? M.parking.n : 0) + '대 (개략 참고치).');
+
+    /* 수익 */
+    if (rent <= 0) add('miss', '누락 · 임대료 미입력', '평당 월 임대료가 0입니다. 수익성(임대수익·NOI·수익률)을 계산할 수 없습니다.');
+    else {
+      if (vac >= 60) add('warn', '수익 · 공실률 높음', '공실률 ' + vac + '% — 임대수익이 크게 줄어든 가정입니다.');
+      else add('pass', '수익 · 임대수익', '연 임대수익 ' + fmtMan(annualRent) + ' (평당 월 ' + rent + '만원 × ' + fmtNum(gfaP, 1) + '평 × 공실률 ' + vac + '% 반영)');
+      if (roe < rate) add('warn', '수익 · 자기자본수익률 < 대출금리', '자기자본수익률 ' + roe.toFixed(1) + '% < 대출금리 ' + rate.toFixed(1) + '% — 레버리지 효과가 음(-)입니다.');
+      else add('pass', '수익 · 자기자본수익률', '자기자본수익률 ' + roe.toFixed(1) + '% ≥ 대출금리 ' + rate.toFixed(1) + '% (연 현금흐름 ' + fmtMan(cf) + ')');
+      if (isFinite(payback) && payback > 25) add('warn', '수익 · 회수기간 장기', '단순 회수기간 약 ' + payback.toFixed(1) + '년 — 25년 초과로 장기입니다.');
+      else if (isFinite(payback)) add('pass', '수익 · 회수기간', '단순 회수기간 약 ' + payback.toFixed(1) + '년 (자기자본 ÷ 연 현금흐름, 이자·운영비 반영)');
+      else add('warn', '수익 · 현금흐름 적자', '연 이자·운영비를 빼면 현금흐름이 0 이하입니다. 임대료·LTV·금리를 조정해 보세요.');
+    }
+    if (landPP <= 0) add('miss', '누락 · 토지비 미입력', '평당 토지비가 0입니다. 자기자본·회수기간은 공사비만 반영된 값입니다.');
+    if (ltv > 70) add('warn', '수익 · LTV 높음', 'LTV ' + ltv + '% — 금리 상승·공실 시 이자 부담이 커집니다(참고 기준 70% 이하 권장).');
+    add('pass', '근거 · 공사비 참고단가', 'Lv.' + lv + ' 사양 참고단가 ' + fmtMan(costMan) + ' — 실제 시공사 견적(2~3곳)과 비교가 필요합니다.');
+
+    var cnt = { pass: 0, warn: 0, fail: 0, miss: 0 };
+    checks.forEach(function (c) { cnt[c.level]++; });
+    var verdict = cnt.fail ? 'fail' : (cnt.miss ? 'warn' : (cnt.warn ? 'warn' : 'ok'));
+    var verdictTxt = cnt.fail ? '재검토 필요 — 오류 ' + cnt.fail + '건' : (cnt.miss ? '누락 입력 ' + cnt.miss + '건 보완 필요' : (cnt.warn ? '보완 후 진행 권장 — 주의 ' + cnt.warn + '건' : '검증 통과(참고) — 오류·누락 0건'));
+
+    return {
+      M: M, st: st, rent: rent, vac: vac, opex: opex, landPP: landPP, ltv: ltv, rate: rate, nbH: nbH, nbD: nbD, lat: lat, lv: lv,
+      gfaP: gfaP, landP: landP, monthlyRent: monthlyRent, annualRent: annualRent, annualOpex: annualOpex, noi: noi,
+      costMan: costMan, landMan: landMan, totalInvest: totalInvest, loan: loan, equity: equity, interest: interest, cf: cf,
+      roe: roe, payback: payback, capRate: capRate, alt: alt, shadow: shadow, sunReq: sunReq, sunAvail: sunAvail,
+      checks: checks, cnt: cnt, verdict: verdict, verdictTxt: verdictTxt
+    };
+  }
+
+  function renderVerify() {
+    if (!$('vfChecks')) return;
+    var R = calcVerify(); if (!R) return;
+    vfLast = R;
+    var M = R.M;
+    $('vfStamp').textContent = '재검증 ' + today();
+    $('vfVerdict').innerHTML = '<div class="vfy-verdict ' + R.verdict + '"><span>' + esc(R.verdictTxt) + '</span><small>통과 ' + R.cnt.pass + ' · 주의 ' + R.cnt.warn + ' · 오류 ' + R.cnt.fail + ' · 누락 ' + R.cnt.miss + '</small></div>';
+    $('vfKpis').innerHTML =
+      kpi('연 임대수익 (공실 반영)', fmtMan(R.annualRent), '평당 월 ' + R.rent + '만원 기준') +
+      kpi('NOI (운영비 차감)', fmtMan(R.noi), '운영비 ' + R.opex + '%') +
+      kpi('자기자본수익률', R.roe.toFixed(1) + '%', '연 현금흐름 ' + fmtMan(R.cf)) +
+      kpi('단순 회수기간', isFinite(R.payback) ? R.payback.toFixed(1) + '년' : '적자', '자기자본 ÷ 연 현금흐름') +
+      kpi('총사업비 (참고)', fmtMan(R.totalInvest), '공사비 ' + fmtMan(R.costMan) + ' + 토지 ' + fmtMan(R.landMan)) +
+      kpi('Cap Rate', R.capRate.toFixed(2) + '%', 'NOI ÷ 총사업비');
+    $('vfKpis2').innerHTML =
+      kpi('건폐율 / 한도', M.bcrActual.toFixed(1) + '% / ' + R.st.ordBcr + '%', '용적률 ' + M.farActual.toFixed(1) + '% / ' + R.st.ordFar + '%') +
+      kpi('연면적 · 높이', fmtNum(M.gfa) + '㎡', M.builtFloors + '층 · ' + M.height.toFixed(1) + 'm') +
+      kpi('일조권 사선', M.sunLawActive ? (R.M.clippedFloors || R.M.stoppedFloors ? '후퇴·제한' : '통과') : '미적용', M.sunLawActive ? ('필요 ' + R.sunReq.toFixed(2) + 'm / 확보 ' + R.sunAvail.toFixed(2) + 'm') : M.zone.name) +
+      kpi('동지 정오 그림자', R.shadow.toFixed(1) + 'm', '인접 건물 높이 ' + R.nbH + 'm · 거리 ' + R.nbD + 'm') +
+      kpi('대출 · 자기자본', fmtMan(R.loan) + ' / ' + fmtMan(R.equity), 'LTV ' + R.ltv + '% · 금리 ' + R.rate + '%') +
+      kpi('연 이자', fmtMan(R.interest), '대출 ' + fmtMan(R.loan) + ' × ' + R.rate + '%');
+    $('vfChecks').innerHTML = R.checks.map(function (c) {
+      var lbl = c.level === 'pass' ? '통과' : c.level === 'warn' ? '주의' : c.level === 'fail' ? '오류' : '누락';
+      return '<div class="vfy-chk ' + c.level + '"><span class="st">' + lbl + '</span><div><b>' + esc(c.title) + '</b><small>' + esc(c.text) + '</small></div></div>';
+    }).join('');
+    $('vfFootnote').textContent = '※ 규칙 기반 참고 시뮬레이션(' + today() + ') — 실제 인허가·세무·금융 판단이 아니며, 대출·세금·임대 시세는 공식 기관·전문가 확인이 필요합니다.';
+  }
+  function kpi(label, strong, em) {
+    return '<div class="vfy-kpi"><span>' + esc(label) + '</span><strong>' + esc(strong) + '</strong><em>' + esc(em || '') + '</em></div>';
+  }
+
+  function verifyReportText() {
+    var R = vfLast || calcVerify(); if (!R) return '';
+    var M = R.M, L = [];
+    L.push('【필지가설계3D v6.0 · 오류·누락 재검증 리포트】');
+    L.push('작성: ' + today());
+    L.push('설계: ' + M.style.name + ' · ' + M.zone.name + ' · 대지 ' + fmtNum(M.A, 1) + '㎡(' + R.landP.toFixed(1) + '평) · 연면적 ' + fmtNum(M.gfa) + '㎡ · ' + M.builtFloors + '층 · 높이 ' + M.height.toFixed(1) + 'm');
+    L.push('조례값: 건폐율 ' + R.st.ordBcr + '% / 용적률 ' + R.st.ordFar + '% (지자체: ' + (R.st.region === 'legal' ? '법정 상한' : R.st.region) + ')');
+    L.push('종합 판정: ' + R.verdictTxt + ' (통과 ' + R.cnt.pass + ' · 주의 ' + R.cnt.warn + ' · 오류 ' + R.cnt.fail + ' · 누락 ' + R.cnt.miss + ')');
+    L.push('');
+    L.push('— 수익 시뮬레이션 —');
+    L.push('평당 월 임대료 ' + R.rent + '만원 · 공실률 ' + R.vac + '% · 운영비 ' + R.opex + '% · LTV ' + R.ltv + '% · 금리 ' + R.rate + '%');
+    L.push('연 임대수익 ' + fmtMan(R.annualRent) + ' / NOI ' + fmtMan(R.noi) + ' / 총사업비 ' + fmtMan(R.totalInvest) + ' (공사비 Lv.' + R.lv + ' ' + fmtMan(R.costMan) + ' + 토지 ' + fmtMan(R.landMan) + ')');
+    L.push('대출 ' + fmtMan(R.loan) + ' · 자기자본 ' + fmtMan(R.equity) + ' · 연 이자 ' + fmtMan(R.interest) + ' · 연 현금흐름 ' + fmtMan(R.cf));
+    L.push('자기자본수익률 ' + R.roe.toFixed(1) + '% · 단순 회수기간 ' + (isFinite(R.payback) ? R.payback.toFixed(1) + '년' : '적자') + ' · Cap Rate ' + R.capRate.toFixed(2) + '%');
+    L.push('');
+    L.push('— 일조·법규 —');
+    L.push('건폐율 ' + M.bcrActual.toFixed(1) + '% / ' + R.st.ordBcr + '% · 용적률 ' + M.farActual.toFixed(1) + '% / ' + R.st.ordFar + '%');
+    L.push('일조권 사선: ' + (M.sunLawActive ? ('적용 · 필요 이격 ' + R.sunReq.toFixed(2) + 'm / 확보 ' + R.sunAvail.toFixed(2) + 'm' + ((M.clippedFloors || M.stoppedFloors) ? ' · 후퇴 ' + M.clippedFloors + '층 / 제한 ' + M.stoppedFloors + '층' : '')) : '미적용(' + M.zone.name + ')'));
+    L.push('동지 정오 태양 고도 ' + R.alt.toFixed(1) + '° · 인접 건물(' + R.nbH + 'm) 그림자 약 ' + R.shadow.toFixed(1) + 'm / 거리 ' + R.nbD + 'm');
+    L.push('');
+    L.push('— 항목별 재검증 —');
+    R.checks.forEach(function (c) {
+      var lbl = c.level === 'pass' ? '[통과]' : c.level === 'warn' ? '[주의]' : c.level === 'fail' ? '[오류]' : '[누락]';
+      L.push(lbl + ' ' + c.title + ' — ' + c.text);
+    });
+    L.push('');
+    L.push('※ 규칙 기반 참고 시뮬레이션입니다. 실제 인허가·일조분석·시공비·금융·세무는 공식 기관·전문가 확인이 필요합니다.');
+    L.push('필지가설계3D v6.0 · ' + (typeof location !== 'undefined' ? location.href.split('#')[0] : ''));
+    return L.join('\n');
+  }
+
+  function verifyReportHtml() {
+    var R = vfLast || calcVerify(); if (!R) return '';
+    var M = R.M;
+    var rows = R.checks.map(function (c) {
+      var lbl = c.level === 'pass' ? '통과' : c.level === 'warn' ? '주의' : c.level === 'fail' ? '오류' : '누락';
+      return '<tr><td class="lv ' + c.level + '">' + lbl + '</td><td><b>' + esc(c.title) + '</b><br>' + esc(c.text) + '</td></tr>';
+    }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<title>필지가설계3D v6.0 — 오류·누락 재검증 리포트</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#17212E;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:10.5pt;line-height:1.55}' +
+      '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:14mm 13mm 12mm}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F233D;padding-bottom:8px;margin-bottom:12px}' +
+      '.top h1{margin:0;font-size:16pt;color:#0F233D}.top .sub{font-size:8.5pt;color:#5F6B7A}' +
+      'h2{font-size:11pt;color:#0F233D;margin:14px 0 6px;padding-left:8px;border-left:4px solid #B8934A}' +
+      'table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #E4E0D6;padding:5px 8px;text-align:left;vertical-align:top}th{background:#F8F7F4;color:#5F6B7A}' +
+      'td.lv{width:52px;text-align:center;font-weight:800}td.lv.pass{color:#2F6F5E;background:#E3EFEA}td.lv.warn{color:#8A5A10;background:#FBF1DC}td.lv.fail{color:#B3412E;background:#FBE5DF}td.lv.miss{color:#1C3A5C;background:#EEF2F7}' +
+      '.verdict{font-weight:800;padding:9px 12px;border-radius:8px;margin-bottom:10px;background:#F1E6CF;color:#5E4A1F}' +
+      '.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.kpi div{border:1px solid #E4E0D6;border-radius:8px;padding:6px 8px}.kpi span{display:block;font-size:8pt;color:#5F6B7A}.kpi b{font-size:11pt;color:#0F233D}' +
+      '.notice{margin-top:14px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}' +
+      '.foot{margin-top:12px;padding-top:8px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A}@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}</style></head><body><div class="sheet">' +
+      '<div class="top"><div><h1>필지가설계<span style="color:#B8934A">3D</span> v6.0 · 오류·누락 재검증 리포트</h1><div class="sub">수익 · 일조 · 법규 3축 시뮬레이션 (참고용)</div></div><div class="sub">' + esc(today()) + '</div></div>' +
+      '<div class="verdict">' + esc(R.verdictTxt) + ' — 통과 ' + R.cnt.pass + ' · 주의 ' + R.cnt.warn + ' · 오류 ' + R.cnt.fail + ' · 누락 ' + R.cnt.miss + '</div>' +
+      '<h2>설계 조건</h2><table><tr><th>스타일·용도지역</th><td>' + esc(M.style.name + ' · ' + M.zone.name) + '</td></tr>' +
+      '<tr><th>대지 · 연면적</th><td>' + fmtNum(M.A, 1) + '㎡ (' + R.landP.toFixed(1) + '평) · ' + fmtNum(M.gfa) + '㎡ · ' + M.builtFloors + '층 · 높이 ' + M.height.toFixed(1) + 'm</td></tr>' +
+      '<tr><th>조례값</th><td>건폐율 ' + R.st.ordBcr + '% / 용적률 ' + R.st.ordFar + '% · 지자체 ' + esc(R.st.region === 'legal' ? '법정 상한' : R.st.region) + '</td></tr></table>' +
+      '<h2>수익 · 일조 · 법규 요약</h2><div class="kpi">' +
+      '<div><span>연 임대수익</span><b>' + esc(fmtMan(R.annualRent)) + '</b></div><div><span>NOI</span><b>' + esc(fmtMan(R.noi)) + '</b></div><div><span>총사업비</span><b>' + esc(fmtMan(R.totalInvest)) + '</b></div>' +
+      '<div><span>자기자본수익률</span><b>' + R.roe.toFixed(1) + '%</b></div><div><span>회수기간</span><b>' + (isFinite(R.payback) ? R.payback.toFixed(1) + '년' : '적자') + '</b></div><div><span>Cap Rate</span><b>' + R.capRate.toFixed(2) + '%</b></div>' +
+      '<div><span>건폐율 / 한도</span><b>' + M.bcrActual.toFixed(1) + '% / ' + R.st.ordBcr + '%</b></div><div><span>용적률 / 한도</span><b>' + M.farActual.toFixed(1) + '% / ' + R.st.ordFar + '%</b></div><div><span>동지 그림자</span><b>' + R.shadow.toFixed(1) + 'm</b></div></div>' +
+      '<h2>항목별 재검증</h2><table>' + rows + '</table>' +
+      '<div class="notice"><b>참고용 안내 —</b> 이 리포트는 현재 입력값과 설계 조건을 규칙으로 점검한 참고 결과입니다. 일조는 동지 정오 태양 고도(' + R.alt.toFixed(1) + '°) 기반 간이 기하 모델이며, 실제 인허가용 일조분석·구조·설비·조례 해석은 건축사사무소·전문가·해당 지자체 확인이 필요합니다. 공사비·임대료·금리·세금은 예시·입력값 기반 추정입니다.</div>' +
+      '<div class="foot">필지가설계3D v6.0 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리 · 인쇄: Ctrl+P → A4</div></div></body></html>';
+  }
+
+  function bindVerify() {
+    if (!$('vfRun')) return;
+    loadVerify();
+    VF_IDS.forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', function () { saveVerify(); renderVerify(); }); });
+    $('vfRun').addEventListener('click', function () { saveVerify(); renderVerify(); toast('수익·일조·법규 재검증을 다시 실행했습니다.'); });
+    $('vfCopy').addEventListener('click', function () { copyText(verifyReportText(), '재검증 리포트를 복사했습니다.'); });
+    $('vfPrint').addEventListener('click', function () { downloadBlob(new Blob([verifyReportHtml()], { type: 'text/html;charset=utf-8' }), '필지가설계3D_재검증리포트_' + dateStamp() + '.html'); });
+  }
+
+  /* =====================================================================
+     2) 현장 사진·메모 → 자재 발주량 · 로스율 · 시공 단가 비교표 (42-2)
+     ===================================================================== */
+  var TRADES = [
+    { id: 'tile600', name: '타일 600×600 (바닥)', unit: '장', unitArea: 0.36, loss: 10, price: 15000, labor: 35000, spec: '600×600mm 타일 · 1장 = 0.36㎡' },
+    { id: 'tile300', name: '타일 300×600 (벽)', unit: '장', unitArea: 0.18, loss: 12, price: 8000, labor: 40000, spec: '300×600mm 타일 · 1장 = 0.18㎡' },
+    { id: 'wallpaper', name: '벽지 (1롤 = 5평)', unit: '롤', unitArea: 16.53, loss: 15, price: 25000, labor: 12000, spec: '1롤 = 5평(16.53㎡) 기준' },
+    { id: 'paint', name: '도장 (1통 18L = 약 60㎡·2회)', unit: '통', unitArea: 60, loss: 8, price: 120000, labor: 8000, spec: '18L 1통 = 약 60㎡ 2회 도장 기준' },
+    { id: 'floor', name: '강마루 (1박스 = 2.0㎡)', unit: '박스', unitArea: 2.0, loss: 8, price: 60000, labor: 15000, spec: '1박스 = 2.0㎡ 기준' },
+    { id: 'deck', name: '데크 (1장 2.4m×140mm)', unit: '장', unitArea: 0.336, loss: 12, price: 12000, labor: 25000, spec: '1장 = 2.4m×0.14m = 0.336㎡' },
+    { id: 'plywood', name: '합판 1220×2440', unit: '장', unitArea: 2.977, loss: 10, price: 25000, labor: 0, spec: '1장 = 1.22m×2.44m = 2.977㎡' }
+  ];
+  var matVendors = [];
+  var matPhotos = [];
+
+  function tradeById(id) { for (var i = 0; i < TRADES.length; i++) if (TRADES[i].id === id) return TRADES[i]; return TRADES[0]; }
+  function buildTradeSelect() {
+    var sel = $('matTrade'); if (!sel) return;
+    sel.innerHTML = TRADES.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + '</option>'; }).join('');
+  }
+  function freshVendors(t) {
+    return [
+      { name: '업체 A', unit: t.price, labor: t.labor, loss: t.loss },
+      { name: '업체 B', unit: Math.round(t.price * 1.08 / 100) * 100, labor: Math.round(t.labor * 1.06 / 100) * 100, loss: t.loss },
+      { name: '업체 C', unit: Math.round(t.price * 0.95 / 100) * 100, labor: Math.round(t.labor * 0.94 / 100) * 100, loss: t.loss }
+    ];
+  }
+  function loadMaterial() {
+    var s = lsGet(M_KEY);
+    buildTradeSelect();
+    var t = TRADES[0];
+    if (s && s.trade) t = tradeById(s.trade);
+    $('matTrade').value = t.id;
+    if (s) {
+      if (s.memo != null) $('matMemo').value = s.memo;
+      if (s.area != null) $('matArea').value = s.area;
+      if (s.loss != null) $('matLoss').value = s.loss;
+      if (s.unit != null) $('matUnit').value = s.unit;
+      if (s.labor != null) $('matLabor').value = s.labor;
+      if (Array.isArray(s.vendors) && s.vendors.length === 3) matVendors = s.vendors;
+    }
+    if (!matVendors.length) {
+      applyTrade(t, true);
+    } else {
+      $('matUnitTxt').value = '1' + t.unit + ' = ' + t.unitArea + '㎡';
+      $('matSpec').innerHTML = '<b>규격:</b> ' + esc(t.spec) + ' · <b>단위</b> ' + esc(t.unit) + ' · 로스율 참고 범위 ' + Math.max(0, t.loss - 5) + '~' + (t.loss + 5) + '%';
+    }
+  }
+  function applyTrade(t, keepLoss) {
+    if (!keepLoss) { $('matLoss').value = t.loss; }
+    $('matUnit').value = t.price;
+    $('matLabor').value = t.labor;
+    $('matUnitTxt').value = '1' + t.unit + ' = ' + t.unitArea + '㎡';
+    $('matSpec').innerHTML = '<b>규격:</b> ' + esc(t.spec) + ' · <b>단위</b> ' + esc(t.unit) + ' · 로스율 참고 범위 ' + Math.max(0, t.loss - 5) + '~' + (t.loss + 5) + '%';
+    matVendors = freshVendors(t);
+  }
+  function saveMaterial() {
+    lsSet(M_KEY, {
+      trade: $('matTrade').value, memo: $('matMemo').value, area: $('matArea').value,
+      loss: $('matLoss').value, unit: $('matUnit').value, labor: $('matLabor').value, vendors: matVendors
+    });
+  }
+
+  function parseMemo(text) {
+    var lines = String(text || '').split(/\r?\n/), out = [], total = 0;
+    lines.forEach(function (ln) {
+      var s = ln.trim(); if (!s) return;
+      var m = s.match(/(\d+(?:\.\d+)?)\s*(?:mm|cm|m|㎜|㎝|미터)?\s*[x×X*]\s*(\d+(?:\.\d+)?)/);
+      if (m) {
+        var a = parseFloat(m[1]), b = parseFloat(m[2]);
+        if (!isFinite(a) || !isFinite(b)) return;
+        var big = Math.max(a, b);
+        if (big >= 50) { a = a / 1000; b = b / 1000; }   /* mm → m */
+        var area = a * b;
+        out.push({ label: s.replace(/\s+/g, ' ').slice(0, 40), w: a, d: b, area: area });
+        total += area; return;
+      }
+      var p = s.match(/(\d+(?:\.\d+)?)\s*평/);
+      if (p) {
+        var v = parseFloat(p[1]); if (!isFinite(v)) return;
+        var ar = v * PY;
+        out.push({ label: s.replace(/\s+/g, ' ').slice(0, 40), w: 0, d: 0, area: ar });
+        total += ar;
+      }
+    });
+    return { items: out, total: total };
+  }
+
+  function matCalcRow(area, unitArea, loss, unit, labor) {
+    var need = area / unitArea;
+    var qty = Math.ceil(need * (1 + loss / 100));
+    var matCost = qty * unit;
+    var laborCost = area * labor;
+    return { need: need, qty: qty, lossQty: qty - Math.ceil(need - 1e-9), matCost: matCost, laborCost: laborCost, total: matCost + laborCost };
+  }
+
+  function matState() {
+    var t = tradeById($('matTrade').value);
+    var area = Math.max(0, nf($('matArea').value, 0));
+    var loss = clamp(nf($('matLoss').value, t.loss), 0, 60);
+    var unit = Math.max(0, nf($('matUnit').value, 0));
+    var labor = Math.max(0, nf($('matLabor').value, 0));
+    var row = matCalcRow(area, t.unitArea, loss, unit, labor);
+    var rows = matVendors.map(function (v, i) {
+      var r = matCalcRow(area, t.unitArea, clamp(nf(v.loss, t.loss), 0, 60), Math.max(0, nf(v.unit, 0)), Math.max(0, nf(v.labor, 0)));
+      r.idx = i; r.name = v.name || ('업체 ' + 'ABC'[i]); r.unit = nf(v.unit, 0); r.labor = nf(v.labor, 0); r.loss = nf(v.loss, t.loss);
+      return r;
+    });
+    var sorted = rows.slice().sort(function (a, b) { return a.total - b.total; });
+    var bestIdx = sorted.length ? sorted[0].idx : -1;
+    return { t: t, area: area, loss: loss, unit: unit, labor: labor, row: row, rows: rows, bestIdx: bestIdx, best: sorted[0] || null };
+  }
+
+  function renderMaterial() {
+    if (!$('matKpis')) return;
+    var S = matState(), r = S.row, t = S.t;
+    $('matKpis').innerHTML =
+      kpi('총 면적', fmtNum(S.area, 1) + '㎡', (S.area / PY).toFixed(1) + '평') +
+      kpi('발주량 (로스 ' + S.loss + '% 포함)', fmtNum(r.qty) + ' ' + t.unit, '필요 ' + fmtNum(r.need, 1) + ' ' + t.unit + ' · 로스 ' + fmtNum(r.lossQty) + ' ' + t.unit) +
+      kpi('자재비', fmtWon(r.matCost), fmtNum(r.qty) + ' ' + t.unit + ' × ' + fmtWon(S.unit)) +
+      kpi('시공비', fmtWon(r.laborCost), fmtNum(S.area, 1) + '㎡ × ' + fmtWon(S.labor) + '/㎡') +
+      kpi('합계 (자재+시공)', fmtWon(r.total), 'VAT 별도 · 참고 단가') +
+      kpi('최저가 업체', S.best ? esc(S.best.name) : '—', S.best ? fmtWon(S.best.total) : '');
+    var html = '<thead><tr><th>업체</th><th>자재 단가(원/' + esc(t.unit) + ')</th><th>시공 단가(원/㎡)</th><th>로스율(%)</th><th>발주량(' + esc(t.unit) + ')</th><th>자재비</th><th>시공비</th><th>합계</th><th>순위</th></tr></thead><tbody>';
+    S.rows.forEach(function (v, i) {
+      var rank = S.rows.slice().sort(function (a, b) { return a.total - b.total; }).map(function (x) { return x.idx; }).indexOf(v.idx) + 1;
+      html += '<tr' + (v.idx === S.bestIdx ? ' class="mat-best"' : '') + '>' +
+        '<td><input type="text" data-mv="name" data-mi="' + i + '" value="' + esc(v.name) + '" aria-label="업체명"></td>' +
+        '<td><input type="number" data-mv="unit" data-mi="' + i + '" value="' + esc(v.unit) + '" min="0" step="100" aria-label="자재 단가"></td>' +
+        '<td><input type="number" data-mv="labor" data-mi="' + i + '" value="' + esc(v.labor) + '" min="0" step="100" aria-label="시공 단가"></td>' +
+        '<td><input type="number" data-mv="loss" data-mi="' + i + '" value="' + esc(v.loss) + '" min="0" max="60" step="1" aria-label="로스율"></td>' +
+        '<td>' + fmtNum(v.qty) + '</td><td>' + fmtWon(v.matCost) + '</td><td>' + fmtWon(v.laborCost) + '</td><td><b>' + fmtWon(v.total) + '</b></td><td>' + rank + '위</td></tr>';
+    });
+    html += '</tbody>';
+    $('matCompare').innerHTML = html;
+  }
+
+  function matReportText() {
+    var S = matState(), r = S.row, t = S.t, L = [];
+    L.push('【필지가설계3D v6.0 · 자재 발주량·로스율·시공 단가 비교표】');
+    L.push('작성: ' + today());
+    L.push('공종: ' + t.name + ' (' + t.spec + ')');
+    L.push('총 면적: ' + fmtNum(S.area, 1) + '㎡ (' + (S.area / PY).toFixed(1) + '평) · 로스율 ' + S.loss + '% · 자재 단가 ' + fmtWon(S.unit) + '/' + t.unit + ' · 시공 단가 ' + fmtWon(S.labor) + '/㎡');
+    L.push('필요 수량: ' + fmtNum(r.need, 1) + ' ' + t.unit + ' → 로스 포함 발주량: ' + fmtNum(r.qty) + ' ' + t.unit + ' (로스 ' + fmtNum(r.lossQty) + ' ' + t.unit + ')');
+    L.push('자재비 ' + fmtWon(r.matCost) + ' + 시공비 ' + fmtWon(r.laborCost) + ' = 합계 ' + fmtWon(r.total) + ' (VAT 별도 · 참고 단가)');
+    var memo = parseMemo($('matMemo').value);
+    if (memo.items.length) {
+      L.push(''); L.push('— 메모에서 읽은 치수 —');
+      memo.items.forEach(function (it) { L.push(it.label + ' → ' + it.area.toFixed(2) + '㎡' + (it.w ? ' (' + it.w + 'm × ' + it.d + 'm)' : '')); });
+      L.push('메모 면적 합계: ' + memo.total.toFixed(2) + '㎡');
+    }
+    L.push(''); L.push('— 업체 3곳 시공 단가 비교 —');
+    L.push('업체 | 자재 단가 | 시공 단가 | 로스율 | 발주량 | 자재비 | 시공비 | 합계');
+    S.rows.forEach(function (v) { L.push(v.name + ' | ' + fmtWon(v.unit) + ' | ' + fmtWon(v.labor) + ' | ' + v.loss + '% | ' + fmtNum(v.qty) + ' ' + t.unit + ' | ' + fmtWon(v.matCost) + ' | ' + fmtWon(v.laborCost) + ' | ' + fmtWon(v.total)); });
+    if (S.best) L.push('최저가: ' + S.best.name + ' (' + fmtWon(S.best.total) + ')');
+    L.push(''); L.push('※ 단가는 예시(참고)이며 실제 자재·시공 단가는 브랜드·지역·물량·시점·현장 조건에 따라 달라집니다. 사진 자동 인식(AI)은 하지 않았습니다.');
+    L.push('필지가설계3D v6.0 · ' + (typeof location !== 'undefined' ? location.href.split('#')[0] : ''));
+    return L.join('\n');
+  }
+
+  function matReportHtml() {
+    var S = matState(), r = S.row, t = S.t, memo = parseMemo($('matMemo').value);
+    var vrows = S.rows.map(function (v) {
+      return '<tr' + (v.idx === S.bestIdx ? ' style="background:#E3EFEA;font-weight:800"' : '') + '><td>' + esc(v.name) + '</td><td>' + fmtWon(v.unit) + '</td><td>' + fmtWon(v.labor) + '</td><td>' + v.loss + '%</td><td>' + fmtNum(v.qty) + ' ' + esc(t.unit) + '</td><td>' + fmtWon(v.matCost) + '</td><td>' + fmtWon(v.laborCost) + '</td><td>' + fmtWon(v.total) + '</td></tr>';
+    }).join('');
+    var mrows = memo.items.map(function (it) { return '<tr><td>' + esc(it.label) + '</td><td>' + (it.w ? it.w + 'm × ' + it.d + 'm' : '평 환산') + '</td><td>' + it.area.toFixed(2) + '㎡</td></tr>'; }).join('');
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>필지가설계3D v6.0 — 자재 발주량·시공 단가 비교표</title>' +
+      '<style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#17212E;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:10.5pt;line-height:1.55}' +
+      '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:14mm 13mm 12mm}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F233D;padding-bottom:8px;margin-bottom:12px}.top h1{margin:0;font-size:16pt;color:#0F233D}.top .sub{font-size:8.5pt;color:#5F6B7A}' +
+      'h2{font-size:11pt;color:#0F233D;margin:14px 0 6px;padding-left:8px;border-left:4px solid #B8934A}table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #E4E0D6;padding:5px 8px;text-align:left;vertical-align:top}th{background:#F8F7F4;color:#5F6B7A}' +
+      '.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.kpi div{border:1px solid #E4E0D6;border-radius:8px;padding:6px 8px}.kpi span{display:block;font-size:8pt;color:#5F6B7A}.kpi b{font-size:11pt;color:#0F233D}' +
+      '.notice{margin-top:14px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}.foot{margin-top:12px;padding-top:8px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A}@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}</style></head><body><div class="sheet">' +
+      '<div class="top"><div><h1>필지가설계<span style="color:#B8934A">3D</span> v6.0 · 자재 발주량·시공 단가 비교표</h1><div class="sub">현장 메모 치수 → 면적 → 발주량(로스율 포함) → 업체 3곳 비교</div></div><div class="sub">' + esc(today()) + '</div></div>' +
+      '<h2>발주 요약</h2><div class="kpi">' +
+      '<div><span>공종</span><b>' + esc(t.name) + '</b></div><div><span>총 면적</span><b>' + fmtNum(S.area, 1) + '㎡ (' + (S.area / PY).toFixed(1) + '평)</b></div><div><span>로스율</span><b>' + S.loss + '%</b></div>' +
+      '<div><span>발주량</span><b>' + fmtNum(r.qty) + ' ' + esc(t.unit) + '</b></div><div><span>자재비</span><b>' + esc(fmtWon(r.matCost)) + '</b></div><div><span>시공비</span><b>' + esc(fmtWon(r.laborCost)) + '</b></div>' +
+      '<div><span>합계 (VAT 별도)</span><b>' + esc(fmtWon(r.total)) + '</b></div><div><span>필요 수량</span><b>' + fmtNum(r.need, 1) + ' ' + esc(t.unit) + '</b></div><div><span>로스 수량</span><b>' + fmtNum(r.lossQty) + ' ' + esc(t.unit) + '</b></div></div>' +
+      (memo.items.length ? '<h2>현장 메모에서 읽은 치수 (합계 ' + memo.total.toFixed(2) + '㎡)</h2><table><tr><th>메모</th><th>치수</th><th>면적</th></tr>' + mrows + '</table>' : '') +
+      '<h2>업체 3곳 시공 단가 비교</h2><table><tr><th>업체</th><th>자재 단가(원/' + esc(t.unit) + ')</th><th>시공 단가(원/㎡)</th><th>로스율</th><th>발주량</th><th>자재비</th><th>시공비</th><th>합계</th></tr>' + vrows + '</table>' +
+      '<div class="notice"><b>참고용 안내 —</b> 단가는 예시(참고)이며 실제 자재·시공 단가는 브랜드·지역·물량·시점·현장 조건에 따라 달라집니다. 로스율은 재단·파손·시공 여유를 반영한 참고값이므로 실제 시공사 견적·내역서와 비교한 뒤 발주하세요. 현장 사진은 자동 분석(AI)하지 않으며 기록·미리보기 용도입니다.</div>' +
+      '<div class="foot">필지가설계3D v6.0 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리 · 인쇄: Ctrl+P → A4</div></div></body></html>';
+  }
+
+  function renderPhotos() {
+    var host = $('matPhotos'); if (!host) return;
+    host.innerHTML = matPhotos.map(function (p, i) {
+      return '<div class="mat-photo"><img src="' + p + '" alt="현장 사진 ' + (i + 1) + '"><button type="button" data-pi="' + i + '" aria-label="사진 삭제">✕</button></div>';
+    }).join('');
+  }
+
+  function bindMaterial() {
+    if (!$('matCalc')) return;
+    loadMaterial();
+    renderMaterial();
+
+    $('matTrade').addEventListener('change', function () {
+      applyTrade(tradeById(this.value), false);
+      saveMaterial(); renderMaterial();
+    });
+    ['matArea', 'matLoss', 'matUnit', 'matLabor'].forEach(function (id) {
+      $(id).addEventListener('input', function () { saveMaterial(); renderMaterial(); });
+    });
+    $('matCalc').addEventListener('click', function () { saveMaterial(); renderMaterial(); toast('발주량·로스율·단가 비교를 갱신했습니다.'); });
+    $('matParse').addEventListener('click', function () {
+      var m = parseMemo($('matMemo').value);
+      if (!m.items.length) { $('matMemoOut').innerHTML = '<b>읽을 치수가 없습니다.</b> 예: 거실 5200x3400 · 안방 3.6 x 4.1 · 3.2평'; return; }
+      $('matMemoOut').innerHTML = m.items.map(function (it) { return '<div class="mat-memo-line"><span>' + esc(it.label) + '</span><b>' + it.area.toFixed(2) + '㎡</b></div>'; }).join('') +
+        '<div class="mat-memo-line"><span><b>합계</b></span><b>' + m.total.toFixed(2) + '㎡ (' + (m.total / PY).toFixed(1) + '평)</b></div>';
+      $('matArea').value = (Math.round(m.total * 10) / 10);
+      saveMaterial(); renderMaterial();
+      toast('메모에서 ' + m.items.length + '개 치수를 읽어 면적을 반영했습니다.');
+    });
+    $('matSample').addEventListener('click', function () {
+      $('matMemo').value = '거실 5200x3400\n안방 3.6 x 4.1\n주방 2.9*3.2\n현관 1200×2400';
+      saveMaterial();
+    });
+    $('matPhoto').addEventListener('change', function () {
+      var files = Array.prototype.slice.call(this.files || []);
+      files.slice(0, Math.max(0, 6 - matPhotos.length)).forEach(function (f) {
+        var rd = new FileReader();
+        rd.onload = function () { matPhotos.push(String(rd.result)); renderPhotos(); };
+        rd.readAsDataURL(f);
+      });
+      this.value = '';
+      if (files.length) toast('현장 사진 ' + Math.min(files.length, 6) + '장을 미리보기에 추가했습니다(기록용).');
+    });
+    $('matPhotos').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-pi]') : null;
+      if (!b) return;
+      matPhotos.splice(Number(b.getAttribute('data-pi')), 1); renderPhotos();
+    });
+    $('matCompare').addEventListener('input', function (e) {
+      var el = e.target; if (!el.getAttribute || !el.getAttribute('data-mv')) return;
+      var i = Number(el.getAttribute('data-mi')), k = el.getAttribute('data-mv');
+      if (!matVendors[i]) return;
+      matVendors[i][k] = (k === 'name') ? el.value : Number(el.value);
+      saveMaterial();
+      matVendors = matVendors;
+      renderMaterial();
+    });
+    $('matCopy').addEventListener('click', function () { copyText(matReportText(), '자재 발주 리포트를 복사했습니다.'); });
+    $('matCsv').addEventListener('click', function () {
+      var S = matState(), t = S.t, r = S.row;
+      var q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+      var lines = [['공종', '면적(㎡)', '로스율(%)', '자재단가(원/' + t.unit + ')', '시공단가(원/㎡)', '필요수량', '발주량(' + t.unit + ')', '자재비', '시공비', '합계'].map(q).join(',')];
+      lines.push([t.name, S.area, S.loss, S.unit, S.labor, r.need.toFixed(2), r.qty, r.matCost, r.laborCost, r.total].map(q).join(','));
+      lines.push('');
+      lines.push(['업체', '자재단가', '시공단가', '로스율(%)', '발주량', '자재비', '시공비', '합계'].map(q).join(','));
+      S.rows.forEach(function (v) { lines.push([v.name, v.unit, v.labor, v.loss, v.qty, v.matCost, v.laborCost, v.total].map(q).join(',')); });
+      downloadBlob(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), '필지가설계3D_자재발주_' + dateStamp() + '.csv');
+    });
+    $('matPrint').addEventListener('click', function () { downloadBlob(new Blob([matReportHtml()], { type: 'text/html;charset=utf-8' }), '필지가설계3D_자재발주비교_' + dateStamp() + '.html'); });
+  }
+
+  /* =====================================================================
+     공개 훅 · 탭 진입 시 렌더
+     ===================================================================== */
+  window.__piljiVerifyRender = function () {
+    try { renderVerify(); renderMaterial(); } catch (e) { /* 렌더 오류가 본 앱을 막지 않게 */ }
+  };
+
+  function boot() {
+    bindVerify();
+    bindMaterial();
+    try { renderVerify(); renderMaterial(); } catch (e) {}
+    var tb = $('tabbar');
+    if (tb) tb.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.tab') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-tabbtn');
+      if (k === 'verify' || k === 'material') setTimeout(function () { try { renderVerify(); renderMaterial(); } catch (err) {} }, 0);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* 진단용(읽기 전용) 훅 */
+  window.__pilji3dV6 = {
+    verify: function () { return calcVerify(); },
+    verifyText: verifyReportText,
+    parseMemo: parseMemo,
+    material: function () { return matState(); },
+    trades: TRADES
+  };
 })();
 
 </script>

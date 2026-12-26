@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>공실 상가 재생 프로젝트 (Vacancy Regen Studio) — 공실을 알짜배기 프로젝트로</title>
-<meta name="description" content="공실 상가 재생 프로젝트 v1.0 — 일반 중개·경매 매물을 입력하고 업종 8종 수익 비교, 8가지 자금·딜 구조(정부지원·자기자금·정책융자·공동투자·마스터리스·수익연동 임대차·공유상점·협동조합), 월 20% 수익률 역산, 공실 방치 손실·조건 협상, 정부 공모용 제안서 100점 자가점검과 투자 IR까지 한 화면에서 계산하는 무료 오프라인 PWA. 외부 전송 0건·외부 자산 0건.">
+<meta name="description" content="공실 상가 재생 프로젝트 v1.1 — 일반 중개·경매 매물을 입력하고 업종 8종 수익 비교, 8가지 자금·딜 구조(정부지원·자기자금·정책융자·공동투자·마스터리스·수익연동 임대차·공유상점·협동조합), 월 20% 수익률 역산, 공실 방치 손실·조건 협상, 정부 공모용 제안서 100점 자가점검과 투자 IR까지 한 화면에서 계산하는 무료 오프라인 PWA. 외부 전송 0건·외부 자산 0건. v1.1 신규: 공실·호실 상담 데스크(24시간 상담 접수·임시 홀드·가계약 체크리스트·문서 발송 템플릿).">
 <meta name="theme-color" content="#0d9488">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="공실 상가 재생">
@@ -120,7 +120,7 @@
       <span class="brand-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-logo"></use></svg></span>
       <span class="brand-text">
         <strong>공실 상가 재생 프로젝트</strong>
-        <small>Vacancy Regen Studio · v1.0</small>
+        <small>Vacancy Regen Studio · v1.1</small>
       </span>
     </a>
     <div class="top-actions">
@@ -249,6 +249,7 @@
     <button type="button" class="tab-btn" data-tab="funding"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-coins"></use></svg><span>자금조달 8구조</span></button>
     <button type="button" class="tab-btn" data-tab="policy"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-bank"></use></svg><span>정부지원·인허가</span></button>
     <button type="button" class="tab-btn" data-tab="vacancy"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-hourglass"></use></svg><span>공실 손실·협상</span></button>
+    <button type="button" class="tab-btn" data-tab="desk"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-clock"></use></svg><span>상담·홀드</span></button>
     <button type="button" class="tab-btn" data-tab="ir"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-doc"></use></svg><span>제안서·IR</span></button>
     <button type="button" class="tab-btn" data-tab="playbook"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-globe"></use></svg><span>글로벌 해법</span></button>
     <button type="button" class="tab-btn" data-tab="comparecat"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-compass"></use></svg><span>카테고리·한계</span></button>
@@ -621,6 +622,62 @@
       </div>
     </section>
 
+    <!-- ============================================================ ⑫ 24시간 상담 · 임시 홀드 · 가계약 데스크 (v1.1 · 아이템 25-4) ============================================================ -->
+    <section class="tab-panel" id="panel-desk" data-panel="desk" aria-label="공실 호실 24시간 상담, 임시 홀드, 가계약 체크리스트, 문서 발송 템플릿">
+      <div class="card">
+        <div class="card-h"><span class="card-ic sky"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-clock"></use></svg></span><div><h3>공실·호실 24시간 상담 · 임시 홀드 데스크 <span class="badge sky">v1.1 신규</span></h3><p>호실(공실)마다 <b>보증금·월세·상태(공실/홀드/계약)</b>를 관리하고, 문의가 오면 <b>24시간 임시 홀드</b>로 잠가 두었다가 만료 시 자동으로 공실로 되돌립니다. 상담 답장과 문서 템플릿은 아래에서 바로 만듭니다.</p></div></div>
+        <div class="note-inline"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-info"></use></svg> 이 데스크는 <b>24시간 자동 응대 로봇이 아닙니다.</b> 실시간 호실 조회·본인확인(KYC)·문자·이메일 자동 발송은 외부 연동 없이 이 브라우저에서 하지 않으며, <b>상담 접수·호실 잠금(임시 홀드)·체크리스트·문서 문구를 정리하는 참고 도구</b>입니다. 실제 계약·본인확인·발송은 대표님이 직접 확인하고 실행하세요.</div>
+        <div id="deskRooms"></div>
+        <div class="btn-row" style="margin-top:10px">
+          <button type="button" class="btn primary sm" data-action="desk-add-room"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-plus"></use></svg>호실 추가</button>
+          <button type="button" class="btn outline sm" data-action="desk-refresh"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-refresh"></use></svg>상태 새로고침</button>
+          <span class="pill-note" id="deskSummary">—</span>
+        </div>
+      </div>
+
+      <div class="dash-2col">
+        <div class="card">
+          <div class="card-h"><span class="card-ic amber"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-users"></use></svg></span><div><h3>24시간 상담 접수 → 요약 · 답장 문구</h3><p>문의 내용을 넣으면 <b>호실·조건 요약</b>과 <b>안내 답장(문자/메신저용)</b>을 만들어 줍니다. 개인정보(주민번호·계좌번호 등)는 적지 마세요.</p></div></div>
+          <div class="form-grid g2">
+            <label class="field"><span>문의자 이름/닉네임</span><input type="text" id="deskName" maxlength="30" placeholder="예: 김○○ (업종: 카페)"></label>
+            <label class="field"><span>연락처 (선택)</span><input type="text" id="deskContact" maxlength="30" placeholder="예: 010-0000-0000"></label>
+            <label class="field"><span>희망 호실</span><select id="deskRoomSel"></select></label>
+            <label class="field"><span>희망 입주일</span><input type="date" id="deskMoveIn"></label>
+          </div>
+          <label class="field" style="margin-top:8px"><span>문의 내용</span><textarea id="deskMsg" rows="3" maxlength="400" placeholder="예: 101호 보증금 조정 가능한가요? 주차 1대 필요하고 3월 초 입주 희망합니다."></textarea></label>
+          <label class="field" style="margin-top:8px"><span>임시 홀드 시간 (시간)</span>
+            <select id="deskHoldHours"><option value="12">12시간</option><option value="24" selected>24시간</option><option value="48">48시간</option><option value="72">72시간</option></select>
+          </label>
+          <div class="btn-row" style="margin-top:10px">
+            <button type="button" class="btn primary sm" data-action="desk-make-reply"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-sparkle"></use></svg>상담 요약 · 답장 만들기</button>
+            <button type="button" class="btn outline sm" data-action="desk-hold-sel"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-lock"></use></svg>이 호실 임시 홀드</button>
+          </div>
+          <div id="deskReply" class="desk-out"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="card-ic em"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-check"></use></svg></span><div><h3>가계약(임시 계약) 체크리스트 <span class="badge em" id="deskChkScore">0/12</span></h3><p>계약금을 받기 전에 확인할 12가지를 점검합니다. 체크 상태는 이 브라우저에 저장됩니다.</p></div></div>
+          <div id="deskChecklist" class="desk-chk-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="card-ic indigo"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-doc"></use></svg></span><div><h3>문서 발송 템플릿 — 상담 안내 · 임시 홀드 확인 · 가계약 안내 · 호실 소개서</h3><p>호실 정보와 위 상담 내용이 자동으로 들어간 문자·메신저 발송용 문구입니다. 복사·TXT 저장·A4 인쇄를 지원합니다.</p></div></div>
+        <div class="btn-row">
+          <button type="button" class="btn outline sm desk-tpl-btn" data-action="desk-tpl" data-tpl="inquiry">① 24시간 상담 접수 안내</button>
+          <button type="button" class="btn outline sm desk-tpl-btn" data-action="desk-tpl" data-tpl="hold">② 임시 홀드 확인</button>
+          <button type="button" class="btn outline sm desk-tpl-btn" data-action="desk-tpl" data-tpl="precontract">③ 가계약 안내</button>
+          <button type="button" class="btn outline sm desk-tpl-btn" data-action="desk-tpl" data-tpl="room">④ 호실 소개서</button>
+        </div>
+        <pre id="deskTplOut" class="desk-tpl-out" aria-live="polite"></pre>
+        <div class="btn-row">
+          <button type="button" class="btn primary sm" data-action="desk-tpl-copy"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-copy"></use></svg>문구 복사</button>
+          <button type="button" class="btn outline sm" data-action="desk-tpl-txt"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-download"></use></svg>TXT 저장</button>
+          <button type="button" class="btn amber sm" data-action="desk-tpl-print"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-print"></use></svg>A4 인쇄 / PDF</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================================================ 🌍 글로벌 해법 ============================================================ -->
     <section class="tab-panel" id="panel-playbook" data-panel="playbook" aria-label="글로벌 공실 해결 플레이북">
       <div class="card">
@@ -733,9 +790,9 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-logo"></use></svg><b>공실 상가 재생 프로젝트</b> <span>Vacancy Regen Studio · v1.0.0</span></div>
+    <div class="footer-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-logo"></use></svg><b>공실 상가 재생 프로젝트</b> <span>Vacancy Regen Studio · v1.1.0</span></div>
     <p>참고용 시뮬레이션 · 투자 권유·법률·세무 자문 아님 · 원금과 수익은 보장되지 않습니다 · 외부 전송 0건 · 외부 자산 0건</p>
-    <p class="footer-small">서비스워커 캐시: gongsil-regen-shell-v1.0.0 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</p>
+    <p class="footer-small">서비스워커 캐시: gongsil-regen-shell-v1.1.0 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</p>
   </div>
 </footer>
 

@@ -1,7 +1,7 @@
-/* 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.0 — 오프라인 셸 캐시 서비스워커 */
+/* 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.1 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'gongsil-regen-shell-v1.0.0';
+var CACHE_NAME = 'gongsil-regen-shell-v1.1.0';
 var CACHE_PREFIX = 'gongsil-regen-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

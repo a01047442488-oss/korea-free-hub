@@ -1,11 +1,12 @@
 /* 히트매치 (HitMatch) — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'hitmatch-shell-v1';
+var CACHE_NAME = 'hitmatch-shell-v1.1';
 var CACHE_PREFIX = 'hitmatch-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
   './index.html',
+  './geo.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

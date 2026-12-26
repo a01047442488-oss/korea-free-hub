@@ -588,6 +588,7 @@
       { id: 'dashboard', label: '전망 대시보드', icon: 'gauge' },
       { id: 'sim', label: '10대 변수 시뮬레이터', icon: 'target' },
       { id: 'longterm', label: '장기 시세 시뮬레이터', icon: 'calendar' },
+      { id: 'nonapt', label: '비아파트 분리 추정', icon: 'building' },
       { id: 'evidence', label: '근거 카드', icon: 'book' },
       { id: 'cycle', label: '사이클 · 3곳 비교', icon: 'wave' },
       { id: 'data', label: '데이터 · 도구', icon: 'file' }
@@ -1052,7 +1053,7 @@
     EO.PORTALS.forEach(function (p) { h += '<li><b>' + esc(p.name) + '</b> — ' + esc(p.url) + ' (' + esc(p.desc) + ')</li>'; });
     h += '</ul>';
     h += '<div class="rpt-box"><b>가정 및 면책 고지</b><br>· 어떤 AI·통계 모델도 부동산 가격의 “무조건 상승/하락”을 100% 보장할 수 없습니다. 본 리포트의 모든 수치는 화면 체험용 예시·추정 데이터로 실제 시세와 다를 수 있습니다.<br>· 3·5·10년 초장기 시나리오는 금리·인구·정책·공급 가정에 크게 좌우되는 교육·참고용 시뮬레이션이며 실제 미래 가격이나 수익을 보장하지 않습니다.<br>· 본 자료는 참고·교육 목적이며 특정 부동산의 매매·임대 권유 또는 투자 자문이 아닙니다. 계약·투자·입찰 판단 전 공식 공공 포털의 실거래·통계 원문과 법원 경매 공고를 직접 확인하세요.<br>· 정적 웹앱 특성상 실시간 정부 OpenAPI를 자동 호출하지 않으며, 모든 입력·파일 처리는 이용자 브라우저 안에서만 이뤄지고 외부로 전송되지 않습니다.</div>';
-    h += '<p class="rpt-foot">부동산 시세 예보 (SiseForecast) v' + EO.VERSION + ' · 오프라인 PWA · SW 캐시 siseforecast-shell-v1.0.0 · ' + esc(APP_URL) + '</p>';
+    h += '<p class="rpt-foot">부동산 시세 예보 (SiseForecast) v' + EO.VERSION + ' · 오프라인 PWA · SW 캐시 siseforecast-shell-v1.1.0 · ' + esc(APP_URL) + '</p>';
     h += '</div>';
     return h;
   }
@@ -1907,7 +1908,7 @@
     bindEvents();
     renderAll();
     saveState();
-    // 서비스워커 등록 (오프라인 셸 캐시 siseforecast-shell-v1.0.0)
+    // 서비스워커 등록 (오프라인 셸 캐시 siseforecast-shell-v1.1.0)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () { /* 오프라인 미지원 환경 무시 */ });

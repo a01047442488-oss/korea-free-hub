@@ -177,8 +177,10 @@
     if (!Array.isArray(s.compareIds)) s.compareIds = [];
     if (!s.settings) s.settings = { fontScale: 0 };
     if (!s.presetNote) s.presetNote = '';
-    var tabs = ['dashboard', 'property', 'compare', 'target20', 'funding', 'policy', 'vacancy', 'ir', 'playbook', 'comparecat', 'projects'];
+    var tabs = ['dashboard', 'property', 'compare', 'target20', 'funding', 'policy', 'vacancy', 'desk', 'ir', 'playbook', 'comparecat', 'projects'];
     if (tabs.indexOf(s.activeTab) < 0) s.activeTab = 'dashboard';
+    if (!s.salesDesk || typeof s.salesDesk !== 'object') s.salesDesk = defaultSalesDesk();
+    if (!Array.isArray(s.salesDesk.rooms)) s.salesDesk.rooms = defaultSalesDesk().rooms;
     return s;
   }
 
@@ -2520,6 +2522,10 @@
       case 'ir-print': doPrint(); break;
       case 'ir-copy': doCopyIR(); break;
       case 'ir-png': exportIRPngSafe(); break;
+      case 'desk-add-room': case 'desk-hold': case 'desk-release': case 'desk-contract': case 'desk-vacant':
+      case 'desk-del-room': case 'desk-refresh': case 'desk-hold-sel': case 'desk-make-reply':
+      case 'desk-tpl': case 'desk-tpl-copy': case 'desk-tpl-txt': case 'desk-tpl-print':
+        deskAction(act, el); break;
       default: break;
     }
     void e;
@@ -2611,6 +2617,266 @@
     });
   }
 
+  /* ============================================================
+     v1.1 · 24시간 상담 · 임시 홀드 · 가계약 체크리스트 · 문서 발송 템플릿 (아이템 25-4)
+     ============================================================ */
+  var DESK_CHECKS = [
+    { id: 'd1', t: '임대차 목적물(호실·면적·주소)과 도면 확인' },
+    { id: 'd2', t: '보증금·월세·관리비, 부가세 포함 여부 확인' },
+    { id: 'd3', t: '계약기간·입주일·인도일 확인' },
+    { id: 'd4', t: '가계약금 금액·지급일·입금 계좌 확인' },
+    { id: 'd5', t: '중도금·잔금 일정과 계좌 명의 확인' },
+    { id: 'd6', t: '시설 상태·원상복구 범위 확인(사진 남기기)' },
+    { id: 'd7', t: '인테리어·간판·영업신고 가능 여부(용도·소방) 확인' },
+    { id: 'd8', t: '주차 대수·사용료·배정 방식 확인' },
+    { id: 'd9', t: '임대인·임차인 신분증·사업자등록증 사본 확인' },
+    { id: 'd10', t: '등기부등본·근저당·가압류 등 권리관계 확인' },
+    { id: 'd11', t: '특약사항(렌트프리·월세 조정·갱신) 문서화' },
+    { id: 'd12', t: '중개보수·공과금·세금 정산 기준 확인' }
+  ];
+
+  function defaultSalesDesk() {
+    return {
+      rooms: [
+        { id: 'r101', name: '101호', pyeong: 22, dep: 2000, rent: 180, status: 'vacant', holdUntil: 0 },
+        { id: 'r102', name: '102호', pyeong: 18, dep: 1500, rent: 150, status: 'vacant', holdUntil: 0 },
+        { id: 'r201', name: '201호', pyeong: 33, dep: 3000, rent: 250, status: 'vacant', holdUntil: 0 },
+        { id: 'r202', name: '202호', pyeong: 33, dep: 3000, rent: 260, status: 'contract', holdUntil: 0 }
+      ],
+      checklist: {},
+      tpl: 'inquiry',
+      reply: null
+    };
+  }
+  function desk() {
+    if (!state.salesDesk || typeof state.salesDesk !== 'object') state.salesDesk = defaultSalesDesk();
+    var d = state.salesDesk;
+    if (!Array.isArray(d.rooms)) d.rooms = defaultSalesDesk().rooms;
+    if (!d.checklist) d.checklist = {};
+    if (!d.tpl) d.tpl = 'inquiry';
+    return d;
+  }
+  function deskExpire() {
+    var d = desk(), now = Date.now(), changed = false;
+    d.rooms.forEach(function (r) { if (r.status === 'hold' && (!r.holdUntil || r.holdUntil <= now)) { r.status = 'vacant'; r.holdUntil = 0; changed = true; } });
+    if (changed) persist();
+    return changed;
+  }
+  function deskRemain(ms) {
+    var m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60), mm = m % 60;
+    return h > 0 ? (h + '시간 ' + mm + '분 남음') : (mm + '분 남음');
+  }
+  function deskRoomName(id) {
+    var r = findById(desk().rooms, id);
+    return r ? r.name : '(호실 미선택)';
+  }
+  function deskRoomLine(r) {
+    return r.name + ' · ' + n(r.pyeong) + '평 · 보증금 ' + n(r.dep).toLocaleString('ko-KR') + '만원 / 월세 ' + n(r.rent).toLocaleString('ko-KR') + '만원';
+  }
+  function deskStatusText(r) {
+    if (r.status === 'hold') return '홀드 · ' + deskRemain(r.holdUntil - Date.now());
+    if (r.status === 'contract') return '계약 완료';
+    return '공실';
+  }
+  function deskInquiry() {
+    return {
+      name: ($('deskName') && $('deskName').value || '').trim(),
+      contact: ($('deskContact') && $('deskContact').value || '').trim(),
+      roomId: ($('deskRoomSel') && $('deskRoomSel').value) || '',
+      moveIn: ($('deskMoveIn') && $('deskMoveIn').value) || '',
+      msg: ($('deskMsg') && $('deskMsg').value || '').trim(),
+      hours: Number($('deskHoldHours') && $('deskHoldHours').value) || 24
+    };
+  }
+  function deskBuildReply() {
+    var q = deskInquiry(), d = desk();
+    var r = findById(d.rooms, q.roomId) || d.rooms[0] || null;
+    var lines = [];
+    lines.push('[' + (q.name || '문의자') + '님 24시간 상담 접수 요약]');
+    lines.push('· 접수 내용: ' + (q.msg || '(문의 내용 미입력)'));
+    lines.push('· 희망 호실: ' + (r ? deskRoomLine(r) + ' · 현재 ' + deskStatusText(r) : '(호실 미선택)'));
+    lines.push('· 희망 입주일: ' + (q.moveIn || '미정'));
+    lines.push('· 연락처: ' + (q.contact || '미입력'));
+    lines.push('');
+    lines.push('[안내 답장 문구 — 문자/메신저용]');
+    lines.push((q.name ? q.name + '님, ' : '') + '안녕하세요. 문의 감사합니다.');
+    lines.push('말씀하신 ' + (r ? r.name + '(' + n(r.pyeong) + '평, 보증금 ' + n(r.dep).toLocaleString('ko-KR') + '만원 / 월세 ' + n(r.rent).toLocaleString('ko-KR') + '만원)' : '호실') + '은 현재 ' + (r ? deskStatusText(r).split(' · ')[0] : '확인 중') + ' 상태입니다.');
+    lines.push(q.moveIn ? '희망 입주일(' + q.moveIn + ') 기준으로 일정 확인 후 답변드리겠습니다.' : '희망 입주일을 알려주시면 일정을 확인해 드리겠습니다.');
+    lines.push('조건 협의(보증금·월세·렌트프리 등)가 필요하시면 말씀해 주세요. 내방·실측 예약도 가능합니다.');
+    lines.push('※ 본 안내는 상담 접수 기준이며, 계약 확정이 아닙니다. 계약 조건·권리관계는 계약 전 반드시 직접 확인합니다.');
+    d.reply = { at: new Date().toISOString(), text: lines.join('\n'), roomId: r ? r.id : '' };
+    persist();
+    return d.reply;
+  }
+  function deskTemplateText(kind) {
+    var d = desk(), q = deskInquiry();
+    var r = findById(d.rooms, q.roomId) || d.rooms.filter(function (x) { return x.status === 'vacant'; })[0] || d.rooms[0] || null;
+    var L = [];
+    if (kind === 'hold') {
+      L.push('[임시 홀드 확인 안내]');
+      L.push((q.name || '고객') + '님, ' + (r ? r.name : '호실') + '을(를) ' + q.hours + '시간 임시 홀드해 두었습니다.');
+      L.push('· 호실: ' + (r ? deskRoomLine(r) : '-'));
+      L.push('· 홀드 만료: ' + (r && r.status === 'hold' ? new Date(r.holdUntil).toLocaleString('ko-KR') + ' (' + deskRemain(r.holdUntil - Date.now()) + ')' : '홀드 상태 아님'));
+      L.push('');
+      L.push('홀드 기간 안에 가계약금 입금 또는 계약 일정을 확정해 주시면 홀드를 연장합니다. 기한 내 연락이 없으면 자동으로 공실로 풀립니다.');
+      L.push('※ 임시 홀드는 계약 체결이 아니며, 계약금 입금 전에는 다른 문의가 들어올 수 있습니다.');
+    } else if (kind === 'precontract') {
+      L.push('[가계약(임시 계약) 안내]');
+      L.push((q.name || '고객') + '님, ' + (r ? deskRoomLine(r) : '호실') + ' 조건으로 가계약을 진행합니다.');
+      L.push('· 가계약금: (금액 기재) / 입금 계좌: (계좌 기재)');
+      L.push('· 본계약 예정일: (일자 기재) · 잔금·인도일: (일자 기재)');
+      L.push('· 가계약금은 본계약 체결 시 계약금으로 전환됩니다.');
+      L.push('· 특약사항: (렌트프리·월세 조정·원상복구·시설 인도 조건 기재)');
+      L.push('');
+      L.push('계약 전 확인: 등기부등본(권리관계)·임대인 신분증·시설 상태 사진·용도/소방 확인. 본 안내는 참고 문구이며 최종 조건은 계약서로 확정됩니다.');
+    } else if (kind === 'room') {
+      L.push('[호실 소개서] ' + (r ? r.name : '호실'));
+      L.push(r ? deskRoomLine(r) : '-');
+      L.push('· 현재 상태: ' + (r ? deskStatusText(r) : '-'));
+      L.push('· 위치·층: (주소·층 기재)');
+      L.push('· 추천 업종: (예: 카페·베이커리·미용실 등 — 주변 상권에 맞게 기재)');
+      L.push('· 주차: (대수·요금 기재) · 관리비: (금액·포함 항목 기재)');
+      L.push('· 시설: (수도·전기 용량·냉난방·화장실·간판 가능 여부 기재)');
+      L.push('· 인테리어·원상복구 조건: (내용 기재)');
+      L.push('');
+      L.push('문의·내방 예약 환영합니다. ※ 상기 조건은 참고용이며 실제 계약 조건과 다를 수 있습니다.');
+    } else {
+      L.push('[24시간 상담 접수 안내]');
+      L.push('문의 접수 감사합니다. 남겨주신 내용을 확인하고 영업시간 기준 순차적으로 답변드립니다.');
+      L.push('· 문의자: ' + (q.name || '미입력') + ' · 연락처: ' + (q.contact || '미입력'));
+      L.push('· 희망 호실: ' + (r ? deskRoomLine(r) : '(미선택)'));
+      L.push('· 희망 입주일: ' + (q.moveIn || '미정'));
+      L.push('· 문의 내용: ' + (q.msg || '(미입력)'));
+      L.push('');
+      L.push('24시간 안내: 아래 12개 항목을 미리 확인해 두시면 상담이 빨라집니다 — 희망 업종·필요 면적·예산(보증금/월세)·입주 시기·주차 필요 대수·시설 요청사항.');
+      L.push('※ 접수 안내는 자동 응대가 아니며, 계약 확정·조건 보장이 아닙니다.');
+    }
+    L.push('');
+    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.1 · ' + todayStr());
+    return L.join('\n');
+  }
+  function renderDesk() {
+    var host = $('deskRooms'); if (!host) return;
+    deskExpire();
+    var d = desk();
+    var now = Date.now();
+    var h = '';
+    d.rooms.forEach(function (r) {
+      var st = r.status || 'vacant';
+      var stText = st === 'hold' ? '⏳ ' + deskStatusText(r) : (st === 'contract' ? '✅ 계약 완료' : '🔵 공실');
+      h += '<div class="desk-room ' + st + '" data-room="' + esc(r.id) + '">' +
+        '<label><span class="dr-label">호실명</span><input type="text" data-desk-field="name" data-id="' + esc(r.id) + '" value="' + esc(r.name) + '" maxlength="20" aria-label="호실명"></label>' +
+        '<label><span class="dr-label">평</span><input type="number" data-desk-field="pyeong" data-id="' + esc(r.id) + '" value="' + esc(r.pyeong) + '" min="0" step="1" aria-label="평수"></label>' +
+        '<label><span class="dr-label">보증금(만원)</span><input type="number" data-desk-field="dep" data-id="' + esc(r.id) + '" value="' + esc(r.dep) + '" min="0" step="50" aria-label="보증금 만원"></label>' +
+        '<label><span class="dr-label">월세(만원)</span><input type="number" data-desk-field="rent" data-id="' + esc(r.id) + '" value="' + esc(r.rent) + '" min="0" step="5" aria-label="월세 만원"></label>' +
+        '<div><span class="dr-label">상태</span><span class="desk-badge ' + st + '">' + esc(stText) + '</span></div>' +
+        '<div class="desk-room-actions">' +
+        (st === 'vacant' ? '<button type="button" class="btn amber" data-action="desk-hold" data-id="' + esc(r.id) + '">' + ic('lock') + '홀드</button>' : '') +
+        (st === 'hold' ? '<button type="button" class="btn outline" data-action="desk-release" data-id="' + esc(r.id) + '">해제</button>' : '') +
+        (st !== 'contract' ? '<button type="button" class="btn primary" data-action="desk-contract" data-id="' + esc(r.id) + '">계약</button>' : '<button type="button" class="btn outline" data-action="desk-vacant" data-id="' + esc(r.id) + '">공실로</button>') +
+        '<button type="button" class="btn outline" data-action="desk-del-room" data-id="' + esc(r.id) + '" aria-label="호실 삭제">' + ic('trash') + '</button>' +
+        '</div></div>';
+    });
+    if (!d.rooms.length) h = '<div class="note-inline">등록된 호실이 없습니다. <b>호실 추가</b>를 눌러 공실을 등록하세요.</div>';
+    host.innerHTML = h;
+
+    /* 호실 선택 드롭다운 */
+    var sel = $('deskRoomSel');
+    if (sel) {
+      var prev = sel.value;
+      sel.innerHTML = d.rooms.map(function (r) {
+        return '<option value="' + esc(r.id) + '">' + esc(r.name + ' (' + deskStatusText(r).split(' · ')[0] + ', ' + n(r.pyeong) + '평)') + '</option>';
+      }).join('');
+      if (prev && findById(d.rooms, prev)) sel.value = prev;
+    }
+    var cVac = d.rooms.filter(function (r) { return (r.status || 'vacant') === 'vacant'; }).length;
+    var cHold = d.rooms.filter(function (r) { return r.status === 'hold'; }).length;
+    var cCon = d.rooms.filter(function (r) { return r.status === 'contract'; }).length;
+    if ($('deskSummary')) $('deskSummary').textContent = '총 ' + d.rooms.length + '호실 · 공실 ' + cVac + ' · 홀드 ' + cHold + ' · 계약 ' + cCon;
+
+    /* 체크리스트 */
+    var chk = $('deskChecklist');
+    if (chk) {
+      var done = 0;
+      chk.innerHTML = DESK_CHECKS.map(function (c) {
+        var on = !!d.checklist[c.id]; if (on) done++;
+        return '<label class="desk-chk' + (on ? ' done' : '') + '"><input type="checkbox" data-desk-chk="' + c.id + '"' + (on ? ' checked' : '') + '><span>' + esc(c.t) + '</span></label>';
+      }).join('');
+      if ($('deskChkScore')) $('deskChkScore').textContent = done + '/12';
+    }
+
+    /* 답장 */
+    if ($('deskReply')) {
+      $('deskReply').innerHTML = d.reply ? '<div class="desk-card">' + esc(d.reply.text) + '</div>' : '';
+    }
+    /* 템플릿 */
+    var tplOut = $('deskTplOut');
+    if (tplOut) tplOut.textContent = deskTemplateText(d.tpl || 'inquiry');
+    document.querySelectorAll('.desk-tpl-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tpl === (d.tpl || 'inquiry')); });
+  }
+  function deskTplHtml(text) {
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.1 — 문서 발송 템플릿</title>' +
+      '<style>@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:11pt;line-height:1.7}' +
+      '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:16mm 15mm 13mm}.top{border-bottom:2px solid #0d9488;padding-bottom:8px;margin-bottom:12px}.top h1{margin:0;font-size:15pt;color:#0f766e}.top .sub{font-size:8.5pt;color:#64748b}' +
+      'pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:10.5pt;line-height:1.75;margin:0}.notice{margin-top:16px;padding:10px 12px;border:1px solid #fde68a;background:#fffbeb;border-radius:8px;font-size:8.8pt;color:#78350f;line-height:1.6}' +
+      '.foot{margin-top:14px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:8pt;color:#64748b}@media print{body{background:#fff}.sheet{padding:0}}</style></head><body><div class="sheet">' +
+      '<div class="top"><h1>공실 상가 재생 프로젝트 v1.1 · 문서 발송 템플릿</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio</div></div><pre>' + esc(text) + '</pre>' +
+      '<div class="notice">참고 문구입니다. 실제 계약 조건·권리관계·본인확인·발송은 대표님이 직접 확인하고 진행하세요. 이 앱은 외부 연동·문자 발송·본인확인(KYC)을 하지 않습니다.</div>' +
+      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.1 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
+  }
+  function deskHoldRoom(id) {
+    var d = desk(), r = findById(d.rooms, id); if (!r) return;
+    if (r.status === 'contract') { toast('계약 완료 호실은 홀드할 수 없습니다.'); return; }
+    var q = deskInquiry();
+    r.status = 'hold'; r.holdUntil = Date.now() + (q.hours || 24) * 3600 * 1000;
+    persist(); renderDesk();
+    toast(r.name + '을(를) ' + (q.hours || 24) + '시간 임시 홀드했습니다 — ' + deskRemain(r.holdUntil - Date.now()));
+  }
+  function deskAction(act, el) {
+    var d = desk();
+    var id = el && el.dataset ? el.dataset.id : '';
+    if (act === 'desk-add-room') {
+      var maxNo = 100;
+      d.rooms.forEach(function (r) { var m = String(r.name).match(/(\d+)/); if (m) maxNo = Math.max(maxNo, Number(m[1])); });
+      d.rooms.push({ id: 'r' + Date.now().toString(36), name: (maxNo + 1) + '호', pyeong: 20, dep: 1000, rent: 100, status: 'vacant', holdUntil: 0 });
+      persist(); renderDesk(); toast('호실을 추가했습니다 — 이름·면적·보증금·월세를 고쳐 주세요.');
+    } else if (act === 'desk-hold') { deskHoldRoom(id); }
+    else if (act === 'desk-release') { var r1 = findById(d.rooms, id); if (r1) { r1.status = 'vacant'; r1.holdUntil = 0; persist(); renderDesk(); toast(r1.name + ' 홀드를 해제했습니다.'); } }
+    else if (act === 'desk-contract') { var r2 = findById(d.rooms, id); if (r2) { r2.status = 'contract'; r2.holdUntil = 0; persist(); renderDesk(); toast(r2.name + '을(를) 계약 완료로 표시했습니다.'); } }
+    else if (act === 'desk-vacant') { var r3 = findById(d.rooms, id); if (r3) { r3.status = 'vacant'; r3.holdUntil = 0; persist(); renderDesk(); toast(r3.name + '을(를) 공실로 되돌렸습니다.'); } }
+    else if (act === 'desk-del-room') { d.rooms = d.rooms.filter(function (x) { return x.id !== id; }); persist(); renderDesk(); toast('호실을 삭제했습니다.'); }
+    else if (act === 'desk-refresh') { deskExpire(); renderDesk(); toast('호실 상태를 새로고침했습니다.'); }
+    else if (act === 'desk-hold-sel') { var sel = $('deskRoomSel'); if (sel && sel.value) deskHoldRoom(sel.value); else toast('홀드할 호실을 선택하세요.'); }
+    else if (act === 'desk-make-reply') { deskBuildReply(); renderDesk(); toast('상담 요약과 답장 문구를 만들었습니다.'); }
+    else if (act === 'desk-tpl') { d.tpl = el.dataset.tpl; persist(); renderDesk(); }
+    else if (act === 'desk-tpl-copy') { copyText(deskTemplateText(d.tpl || 'inquiry'), '문서 템플릿 문구를 복사했습니다.'); }
+    else if (act === 'desk-tpl-txt') { downloadBlob('\ufeff' + deskTemplateText(d.tpl || 'inquiry'), 'text/plain;charset=utf-8', '공실상가_문서템플릿_' + (d.tpl || 'inquiry') + '_' + todayFile() + '.txt'); toast('TXT 파일을 저장했습니다.'); }
+    else if (act === 'desk-tpl-print') { downloadBlob(deskTplHtml(deskTemplateText(d.tpl || 'inquiry')), 'text/html;charset=utf-8', '공실상가_문서템플릿_' + (d.tpl || 'inquiry') + '_' + todayFile() + '.html'); toast('A4 문서 HTML을 저장했습니다 — 열어서 인쇄/PDF 저장하세요.'); }
+  }
+  function bindDeskEvents() {
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.dataset || !t.dataset.deskField) return;
+      var r = findById(desk().rooms, t.dataset.id); if (!r) return;
+      var f = t.dataset.deskField;
+      r[f] = (f === 'name') ? t.value : (Number(t.value) || 0);
+      persist();
+    });
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || !t.dataset) return;
+      if (t.dataset.deskChk) {
+        var d = desk(); d.checklist[t.dataset.deskChk] = t.checked; persist();
+        if (t.parentNode) t.parentNode.classList.toggle('done', t.checked);
+        var done = 0; DESK_CHECKS.forEach(function (c) { if (d.checklist[c.id]) done++; });
+        if ($('deskChkScore')) $('deskChkScore').textContent = done + '/12';
+      }
+    });
+    if (typeof setInterval === 'function') {
+      setInterval(function () { if (state.activeTab === 'desk' && deskExpire()) renderDesk(); }, 60000);
+    }
+  }
+
   function renderActive() {
     renderQuickbar();
     var tab = state.activeTab || 'dashboard';
@@ -2621,6 +2887,7 @@
     else if (tab === 'funding') renderFunding();
     else if (tab === 'policy') renderPolicy();
     else if (tab === 'vacancy') renderVacancy();
+    else if (tab === 'desk') renderDesk();
     else if (tab === 'ir') renderIR();
     else if (tab === 'playbook') renderPlaybook();
     else if (tab === 'comparecat') renderCompareCat();
@@ -2637,6 +2904,7 @@
     document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.toggle('active', p.dataset.panel === tab); });
     document.querySelectorAll('#tabbar .tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === tab); });
     bindEvents();
+    bindDeskEvents();
     renderActive();
     var btn = $('btnShare'); if (btn) btn.addEventListener('click', shareApp);
     registerSW();
