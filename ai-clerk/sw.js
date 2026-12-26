@@ -1,7 +1,7 @@
 /* AI 점원 스튜디오 — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'aiclerk-shell-v2';
+var CACHE_NAME = 'aiclerk-shell-v3';
 var CACHE_PREFIX = 'aiclerk-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

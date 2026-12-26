@@ -1,7 +1,7 @@
-/* 한줄점장 (OneLine Store Manager) — 오프라인 셸 캐시 서비스워커 */
+/* 한줄점장 (OneLine Store Manager) v1.1 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'hanjul-store-shell-v1';
+var CACHE_NAME = 'hanjul-store-shell-v1.1';
 var CACHE_PREFIX = 'hanjul-store-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

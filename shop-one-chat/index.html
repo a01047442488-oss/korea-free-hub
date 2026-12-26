@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>한줄점장 — 한 채팅방 통합 매장 운영 비서</title>
-<meta name="description" content="한줄점장은 카페·식당·동네 가게 사장님을 위한 100% 무료 한 채팅방 통합 매장 운영 비서입니다. chat 명령으로 휴무 공지·리뷰 답글·체험단 모집·홍보 문구 초안을 만들고, 사장 승인 후 복사하며, 사업자등록증·보건증·영업신고증 등 필수 서류 만료일을 D-Day 레이더와 .ics 일정으로 챙깁니다. 가입·로그인 없이 브라우저에만 저장됩니다.">
+<title>한줄점장 v1.1 — 한 채팅방 통합 매장 운영 비서</title>
+<meta name="description" content="한줄점장 (OneLine Store Manager) v1.1 — 카페·식당·동네 가게 사장님을 위한 100% 무료 한 채팅방 통합 매장 운영 비서. v1.1 신규: 아침 브리핑(놓친 문의·미결제 답장 초안·불만 우선 알림)·놓친 문의 후속 타이밍과 주간 전환 대시보드·날씨 연동 영업 판단과 안전 공지문·영수증 식자재 단가 인상 감지와 메뉴가 방어 계산·식자재 수급·알바 스케줄·수요 예측·운전자본·다점포 본부 뷰·고객 CRM·문자 캠페인·지역 SEO 점검·민감정보 마스킹 후기 답글과 사후 안부 시퀀스·미답변 리뷰 일괄 답글·부가세 예상액 계산기. 한줄점장 chat 명령으로 휴무 공지·리뷰 답글·체험단 모집·홍보 문구 초안을 만들고, 사장 승인 후 복사하며, 사업자등록증·보건증·영업신고증 등 필수 서류 만료일을 D-Day 레이더와 .ics 일정으로 챙깁니다. 가입·로그인 없이 브라우저에만 저장됩니다.">
 <meta name="theme-color" content="#FF5C8F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -510,6 +510,75 @@ footer.ft b{color:var(--ink2)}
  #printArea .pr-rule{width:40mm;height:1.2mm;background:#111;margin:5mm auto;border-radius:99px}
  #printArea .pr-cut{margin-top:12mm;border-top:1px dashed #999;padding-top:3mm;font-size:9pt;color:#777}
 }
+
+/* =====================================================================
+   한줄점장 v1.1 신규 모듈 (아침 브리핑 · 원가·인력 · 본부 뷰 · 고객·캠페인 · 후기 케어)
+   전부 자체 제작 CSS · 외부 자산 0건
+   ===================================================================== */
+.field input[type="datetime-local"],.field input[type="month"]{width:100%;min-width:0;min-height:46px;border-radius:14px;border:1.5px solid #E4D8F2;background:#fff;padding:9px 13px;font-size:.9rem;line-height:1.4;color:var(--ink)}
+.x-card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);padding:18px 20px;margin-top:16px;min-width:0}
+.x-col{min-width:0}
+.x-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.x-grid2>.x-card{margin-top:0}
+.x-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.x-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.x-stat{padding:11px 13px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);min-width:0}
+.x-stat b{display:block;font-size:1.2rem;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.x-stat span{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+.x-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;margin-top:10px;max-width:100%}
+.x-table{width:100%;border-collapse:collapse;font-size:.81rem;min-width:520px}
+.x-table th,.x-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+.x-table tr:last-child td{border-bottom:0}
+.x-table th{background:#FAF6FF;font-weight:800;color:var(--ink2);font-size:.72rem}
+.x-table td.num,.x-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+.x-table td.wrap{white-space:normal;min-width:150px}
+.x-table.tight th,.x-table.tight td{padding:8px 6px}
+.x-up{color:var(--danger);font-weight:800}
+.x-down{color:#0B7A5F;font-weight:800}
+.x-flat{color:var(--muted);font-weight:700}
+.x-item{border:1px solid var(--line);border-radius:18px;padding:11px 13px;background:#fff;display:flex;flex-direction:column;gap:6px;min-width:0}
+.x-item+.x-item{margin-top:8px}
+.x-item.is-urgent{border-color:#FFC0CE;background:#FFF7F9}
+.x-item.is-unpaid{border-color:#FFD9A8;background:#FFFBF4}
+.x-item.is-done{opacity:.6}
+.x-meta{font-size:.7rem;color:var(--muted);font-weight:700;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.x-text{font-size:.86rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.x-draft{background:#FAF7FF;border:1px dashed #CBB9FF;border-radius:14px;padding:9px 12px;font-size:.83rem;white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere;word-break:break-word}
+.x-hint{font-size:.72rem;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.x-empty{padding:14px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem}
+.x-bar{height:10px;border-radius:99px;background:#EFE9FA;overflow:hidden}
+.x-bar>i{display:block;height:100%;background:var(--grad-btn);border-radius:99px}
+.x-ok{color:#0B7A5F}
+.x-warn{color:#9A4C00}
+.x-danger{color:var(--danger)}
+.x-list{display:flex;flex-direction:column;gap:8px}
+.x-link{border:0;background:none;color:#5438C9;font-weight:800;font-size:.76rem;padding:5px 6px;text-decoration:underline;min-height:34px}
+.x-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:800;border:1px solid var(--line2);background:#fff;color:var(--ink2);white-space:nowrap}
+.x-tag.t-urgent{background:#FFE6EC;border-color:#FFC0CE;color:#A3122F}
+.x-tag.t-unpaid{background:#FFEBD6;border-color:#FFD0A0;color:#8A3D00}
+.x-tag.t-inquiry{background:#EAF3FF;border-color:#C4DDFF;color:#0F4EA8}
+.x-tag.t-ok{background:#DFF9F0;border-color:#9BE6D3;color:#065E4D}
+.x-tag.t-soft{background:#F3EEFF;border-color:#DCD0FF;color:#3F2AA8}
+.x-sec-title{margin:0 0 4px;font-size:.98rem;font-weight:900;letter-spacing:-.02em}
+.x-photo{max-width:180px;max-height:130px;border-radius:12px;border:1px solid var(--line2);margin-top:6px;object-fit:cover}
+.x-subbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.x-mini{font-size:.72rem;font-weight:800;padding:0 10px;min-height:34px;border-radius:999px}
+.x-check{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:.82rem;line-height:1.45;cursor:pointer;min-width:0}
+.x-check input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;accent-color:#7B5CFF}
+.x-check.is-on{background:#F4FBF8;border-color:#9BE6D3}
+.x-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:8px}
+.x-field-inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}
+@media (max-width:760px){
+ .x-card{padding:15px 14px;border-radius:22px}
+ .x-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .x-grid2{grid-template-columns:minmax(0,1fr)}
+ .x-table{min-width:480px}
+}
+@media (max-width:400px){
+ .x-stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .x-stat b{font-size:1.05rem}
+}
+
 </style>
   <script src="../shared/pwa-install.js" defer data-app="한줄점장" data-adopt="1"></script>
 </head>
@@ -524,7 +593,7 @@ footer.ft b{color:var(--ink2)}
       <span class="brand-logo" data-ico="logo" aria-hidden="true"></span>
       <div class="brand-txt">
         <p class="brand-name">한줄점장</p>
-        <p class="brand-sub">한 채팅방 통합 매장 운영 비서 · 100% 무료</p>
+        <p class="brand-sub">한 채팅방 통합 매장 운영 비서 · v1.1 · 100% 무료</p>
       </div>
     </div>
     <div class="top-actions">
@@ -538,10 +607,14 @@ footer.ft b{color:var(--ink2)}
 <div class="wrap tabs-row">
   <nav class="tabs" role="tablist" aria-label="한줄점장 주요 기능">
     <button type="button" class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true" data-tab="chat"><span class="tab-ico" data-ico="chat" aria-hidden="true"></span>채팅 허브</button>
+    <button type="button" class="tab" role="tab" id="tab-morning" aria-controls="panel-morning" aria-selected="false" data-tab="morning"><span class="tab-ico" data-ico="clock" aria-hidden="true"></span>아침 브리핑</button>
     <button type="button" class="tab" role="tab" id="tab-radar" aria-controls="panel-radar" aria-selected="false" data-tab="radar"><span class="tab-ico" data-ico="shield" aria-hidden="true"></span>서류 레이더</button>
     <button type="button" class="tab" role="tab" id="tab-notice" aria-controls="panel-notice" aria-selected="false" data-tab="notice"><span class="tab-ico" data-ico="megaphone" aria-hidden="true"></span>공지 5채널</button>
     <button type="button" class="tab" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" data-tab="review"><span class="tab-ico" data-ico="star" aria-hidden="true"></span>리뷰 답글</button>
     <button type="button" class="tab" role="tab" id="tab-event" aria-controls="panel-event" aria-selected="false" data-tab="event"><span class="tab-ico" data-ico="gift" aria-hidden="true"></span>이벤트·마감</button>
+    <button type="button" class="tab" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-tab="ops"><span class="tab-ico" data-ico="coin" aria-hidden="true"></span>원가·인력</button>
+    <button type="button" class="tab" role="tab" id="tab-hq" aria-controls="panel-hq" aria-selected="false" data-tab="hq"><span class="tab-ico" data-ico="chart" aria-hidden="true"></span>본부 뷰</button>
+    <button type="button" class="tab" role="tab" id="tab-crm" aria-controls="panel-crm" aria-selected="false" data-tab="crm"><span class="tab-ico" data-ico="gift" aria-hidden="true"></span>고객·캠페인</button>
     <button type="button" class="tab" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" data-tab="info"><span class="tab-ico" data-ico="chart" aria-hidden="true"></span>비교·내보내기</button>
   </nav>
 </div>
@@ -603,6 +676,147 @@ footer.ft b{color:var(--ink2)}
       <button type="submit" class="send-btn" id="chatSend"><span data-ico="send" aria-hidden="true"></span><span class="send-txt">보내기</span></button>
     </form>
     <p class="chat-foot-note">※ 한줄점장은 브라우저 안에서만 동작하는 무료 도우미예요. 생성된 초안은 실제 플랫폼(네이버·인스타그램·카카오채널·당근·배달앱 등)에 자동 게시되지 않으며, 사장님이 확인·승인한 뒤 직접 복사해서 올려 주세요. 입력한 내용은 서버로 전송되지 않고 이 기기에만 저장됩니다.</p>
+  </div>
+</section>
+
+<!-- ================= PANEL · MORNING BRIEFING (v1.1 · 24-1 · 7-2 · 41-4 · 38-2) ================= -->
+<section class="panel" id="panel-morning" role="tabpanel" aria-labelledby="tab-morning">
+  <div class="sec-head">
+    <span class="sec-ico" data-ico="clock" aria-hidden="true"></span>
+    <div class="sec-head-txt">
+      <span class="sec-kicker">v1.1 신규 · 아침 브리핑 · 놓친 문의 후속 · 불만 우선 알림 · 날씨 영업 판단</span>
+      <h2 class="sec-title">밤새 쌓인 일, 아침 한 화면에서</h2>
+      <p class="sec-desc">밤새 들어온 문의·미결제 건을 한곳에 모아 <b>긴급·불만 먼저</b> 정렬하고, 내 가게 말투로 <b>답장 초안</b>을 만들어 드려요. 놓친 문의의 <b>후속 타이밍</b>과 <b>주간 전환율</b>도 함께 챙기고, 오늘 날씨가 영업에 미치는 영향까지 판단합니다.</p>
+    </div>
+  </div>
+
+  <div class="x-stats" id="mStats" aria-live="polite"></div>
+
+  <div class="two-col" style="margin-top:14px">
+    <div class="form-card">
+      <h3><span class="h-ico" data-ico="plus" aria-hidden="true"></span>밤새 온 문의·미결제 접수</h3>
+      <div class="form-stack">
+        <div class="form-grid">
+          <div class="field">
+            <label for="mChannel">채널</label>
+            <select id="mChannel">
+              <option value="톡 메시지">톡 메시지</option>
+              <option value="문자">문자</option>
+              <option value="포털 예약">포털 예약·리뷰</option>
+              <option value="SNS">SNS</option>
+              <option value="전화">전화</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mWho">고객 (닉네임·성함)</label>
+            <input type="text" id="mWho" maxlength="20" placeholder="예: 김○○님">
+          </div>
+        </div>
+        <div class="field">
+          <label for="mText">받은 내용</label>
+          <textarea id="mText" rows="3" maxlength="400" placeholder="예: 오늘 저녁 7시 4명 예약 되나요?"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="mKind">구분</label>
+            <select id="mKind">
+              <option value="auto">자동 분류</option>
+              <option value="inquiry">문의</option>
+              <option value="unpaid">미결제·입금대기</option>
+              <option value="urgent">불만·긴급</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mWhen">접수 시각</label>
+            <input type="datetime-local" id="mWhen">
+          </div>
+        </div>
+        <div class="x-row">
+          <button type="button" class="btn btn-primary" id="mAddBtn"><span data-ico="plus" aria-hidden="true"></span>접수 추가</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="mSampleBtn">샘플 불러오기</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="mClearDoneBtn">답변 완료 비우기</button>
+        </div>
+        <div class="field">
+          <label for="mTone">우리 가게 말투 (답장 초안에 적용)</label>
+          <select id="mTone">
+            <option value="friendly">친근한 이웃형 (~요, 이모지 조금)</option>
+            <option value="formal">정중한 사장님형 (~습니다)</option>
+            <option value="short">짧고 간결형 (한두 줄)</option>
+            <option value="witty">유쾌한 카페형 (가볍고 밝게)</option>
+          </select>
+        </div>
+        <p class="hint">※ 답장은 초안만 만들어요. 실제 메시지·문자 발송은 사장님이 복사해서 직접 보냅니다. 받은 문의 내용은 이 브라우저에만 저장돼요.</p>
+      </div>
+    </div>
+
+    <div class="x-col">
+      <div class="x-card" style="margin-top:0">
+        <div class="out-head">
+          <div><h3>🌅 아침 브리핑</h3><p id="mBriefSub">접수한 문의·미결제 건이 여기에 정리돼요.</p></div>
+          <button type="button" class="btn btn-soft btn-sm" id="mBriefCopy"><span data-ico="copy" aria-hidden="true"></span>브리핑 복사</button>
+        </div>
+        <div id="mBrief"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="x-grid2" style="margin-top:16px">
+    <div class="x-card">
+      <div class="out-head"><div><h3>⏰ 놓친 문의 후속 타이밍</h3><p>접수 뒤 얼마나 지났는지에 맞춰 다음 행동을 알려드려요.</p></div></div>
+      <div id="mFollow"></div>
+    </div>
+    <div class="x-card">
+      <div class="out-head">
+        <div><h3>📈 주간 전환 대시보드</h3><p>문의 → 응답 → 예약·주문 전환을 이번 주와 지난 스냅샷으로 비교해요.</p></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="mSnapBtn">이번 주 스냅샷 저장</button>
+      </div>
+      <div id="mWeekly"></div>
+    </div>
+  </div>
+
+  <div class="x-card" id="mWeatherCard">
+    <div class="out-head"><div><h3>🌦️ 날씨 연동 영업 판단 · 안전 공지문</h3><p>오늘 예보를 고르면 우리 매장·현장 기준과 비교해 영업 판단과 공지문을 만들어요.</p></div></div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="wIndustry">업종·현장</label>
+        <select id="wIndustry">
+          <option value="cafe">카페·식당</option>
+          <option value="pension">펜션·숙소</option>
+          <option value="guard">경비·시설 현장</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="wKind">오늘 날씨 (기상 예보 기준)</label>
+        <select id="wKind">
+          <option value="clear">맑음·평범</option>
+          <option value="rain">비</option>
+          <option value="storm">호우·강한 비</option>
+          <option value="snow">눈·대설</option>
+          <option value="cold">한파 (영하 10℃ 안팎)</option>
+          <option value="heat">폭염 (33℃ 이상)</option>
+          <option value="wind">강풍·태풍</option>
+          <option value="dust">미세먼지 나쁨</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="wStart">오늘 영업 시작</label>
+        <input type="time" id="wStart" value="09:00">
+      </div>
+      <div class="field">
+        <label for="wEnd">오늘 영업 종료</label>
+        <input type="time" id="wEnd" value="20:00">
+      </div>
+      <div class="field grow">
+        <label for="wMemo">우리 기준 메모 (선택) — 예: 호우 30mm/h 넘으면 단축영업, 야외석 12석</label>
+        <input type="text" id="wMemo" maxlength="120" placeholder="예: 호우 30mm/h 이상이면 2시간 단축영업 · 야외석 12석">
+      </div>
+    </div>
+    <div class="x-row" style="margin-top:10px">
+      <button type="button" class="btn btn-primary" id="wRunBtn"><span data-ico="spark" aria-hidden="true"></span>영업 판단·공지문 만들기</button>
+      <span class="x-hint" style="margin:0">※ 실시간 기상 API는 연동하지 않아요(오프라인·외부 요청 0). 공식 기상 예보를 보고 고르면 우리 기준으로 판단합니다.</span>
+    </div>
+    <div id="wOut" style="margin-top:12px"></div>
   </div>
 </section>
 
@@ -851,6 +1065,70 @@ footer.ft b{color:var(--ink2)}
     </div>
     <div class="hist-list" id="histList"></div>
   </div>
+
+  <div class="x-card" id="careCard">
+    <div class="out-head">
+      <div><h3>🩹 후기 케어 센터 — 민감정보 마스킹 답글 · 사후 안부 시퀀스</h3><p>후기를 붙여넣으면 전화·이메일·계좌·차량번호·생년월일·주소를 가린 <b>마스킹본</b>으로 답글을 만들고, 재방문을 위한 안부 메시지 3단계를 준비해요.</p></div>
+    </div>
+    <div class="x-grid2">
+      <div class="form-card" style="box-shadow:none">
+        <div class="field">
+          <label for="careRaw">손님이 남긴 후기 (연락처·이름 등이 섞여 있어도 가려 드려요)</label>
+          <textarea id="careRaw" rows="4" maxlength="1000" placeholder="예: 010-1234-5678로 예약했는데… 김○○ 고객입니다. 차량 12가 3456 세워 뒀어요."></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="careStars">별점</label><select id="careStars"><option value="5">5점</option><option value="4">4점</option><option value="3" selected>3점</option><option value="2">2점</option><option value="1">1점</option></select></div>
+          <div class="field"><label for="careVisit">방문일</label><input type="date" id="careVisit"></div>
+          <div class="field"><label for="careTone">답글 톤</label><select id="careTone"><option value="warm">따뜻한 단골형</option><option value="formal">정중한 해결형</option><option value="witty">유쾌한 카페형</option></select></div>
+        </div>
+        <button type="button" class="btn btn-primary" id="careRunBtn" style="margin-top:10px"><span data-ico="spark" aria-hidden="true"></span>마스킹 + 답글 + 안부 시퀀스 만들기</button>
+      </div>
+      <div id="careOut"></div>
+    </div>
+  </div>
+
+  <div class="x-card" id="bulkCard">
+    <div class="out-head">
+      <div><h3>📋 미답변 리뷰 답글 일괄 준비</h3><p>리뷰를 한 줄에 하나씩 붙여넣으면(별점은 ★3 또는 '3점'으로 적으면 인식) 미답변 리뷰 답글을 한 번에 준비해요.</p></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="bulkClearBtn">완료 항목 지우기</button>
+    </div>
+    <div class="x-grid2">
+      <div class="form-card" style="box-shadow:none">
+        <div class="field">
+          <label for="blkRaw">리뷰 여러 개 (한 줄에 하나)</label>
+          <textarea id="blkRaw" rows="5" maxlength="2000" placeholder="★5 커피가 진하고 좋아요&#10;3점 기다린 시간이 길었어요&#10;★1 예약한 자리가 없었어요"></textarea>
+        </div>
+        <div class="form-grid" style="margin-top:8px">
+          <div class="field"><label for="blkTone">일괄 답글 톤</label><select id="blkTone"><option value="warm">따뜻한 단골형</option><option value="formal">정중한 해결형</option><option value="witty">유쾌한 카페형</option></select></div>
+          <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-primary" id="bulkRunBtn"><span data-ico="spark" aria-hidden="true"></span>답글 일괄 준비</button></div>
+        </div>
+      </div>
+      <div id="bulkOut"></div>
+    </div>
+  </div>
+
+  <div class="x-card" id="vatCardBox">
+    <div class="out-head"><div><h3>🧮 부가세 예상액 계산기 (개인사업자 참고용)</h3><p>과세 매출·매입 공급대가를 넣으면 이번 과세기간 예상 납부세액을 계산해요.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="vatPeriod">과세기간</label><select id="vatPeriod">
+        <option value="1g1">1기 예정 (1~3월 · 개인은 4월 고지)</option>
+        <option value="1g2" selected>1기 확정 (1~6월 · 7/1~7/25 신고)</option>
+        <option value="2g1">2기 예정 (7~9월 · 개인은 10월 고지)</option>
+        <option value="2g2">2기 확정 (7~12월 · 다음 해 1/1~1/25 신고)</option>
+        <option value="simple">간이과세자 (1~12월 · 다음 해 1/1~1/25)</option>
+      </select></div>
+      <div class="field"><label for="vatSales">과세 매출 공급대가 (부가세 포함 합계, 원)</label><input type="number" id="vatSales" min="0" step="1000" placeholder="60000000" inputmode="numeric"></div>
+      <div class="field"><label for="vatCard">그중 카드·현금영수증 결제액 (부가세 포함)</label><input type="number" id="vatCard" min="0" step="1000" placeholder="55000000" inputmode="numeric"></div>
+      <div class="field"><label for="vatPurchase">매입 공급대가 합계 (세금계산서·카드 매입, 원)</label><input type="number" id="vatPurchase" min="0" step="1000" placeholder="22000000" inputmode="numeric"></div>
+      <div class="field"><label for="vatPrepaid">이미 낸 예정고지·예정신고 세액 (원)</label><input type="number" id="vatPrepaid" min="0" step="1000" value="0" inputmode="numeric"></div>
+      <div class="field"><label for="vatRate">카드 매출세액 공제율 (%)</label><select id="vatRate"><option value="1.3" selected>1.3% (2026년 공급분·특례)</option><option value="1">1% (법 본문)</option><option value="0">공제 없음</option></select></div>
+    </div>
+    <div class="x-row" style="margin-top:10px">
+      <button type="button" class="btn btn-primary" id="vatRunBtn"><span data-ico="spark" aria-hidden="true"></span>예상 부가세 계산</button>
+      <span class="x-hint" style="margin:0">※ 참고용 추정입니다. 한도·공제 요건·간이과세 계산은 관할 세무서·홈택스·세무사 확인이 필요해요.</span>
+    </div>
+    <div id="vatOut" style="margin-top:12px"></div>
+  </div>
 </section>
 
 <!-- ================= PANEL 5 · EVENT & CHECKLIST ================= -->
@@ -948,6 +1226,233 @@ footer.ft b{color:var(--ink2)}
         <button type="button" class="btn btn-ghost btn-sm" id="ckPrintBtn"><span data-ico="print" aria-hidden="true"></span>인쇄</button>
       </div>
     </aside>
+  </div>
+</section>
+
+<!-- ================= PANEL · COST & STAFF (v1.1 · 16-1 · 18-2) ================= -->
+<section class="panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops">
+  <div class="sec-head">
+    <span class="sec-ico" data-ico="coin" aria-hidden="true"></span>
+    <div class="sec-head-txt">
+      <span class="sec-kicker">v1.1 신규 · 식자재 단가 인상 감지 · 메뉴가 방어 · 수급 · 알바 스케줄 · 수요 예측 · 운전자본</span>
+      <h2 class="sec-title">원가가 오르면, 메뉴가부터 지킨다</h2>
+      <p class="sec-desc">거래명세서·영수증을 붙여넣으면 <b>식자재 단가 인상</b>을 잡아내고, 영향받는 메뉴의 <b>가격 방어 계산</b>까지 해요. 재고 발주점·알바 스케줄·수요 예측·4주 현금 흐름도 한 탭에서 점검합니다.</p>
+    </div>
+  </div>
+
+  <div class="x-card" style="margin-top:0">
+    <div class="out-head">
+      <div><h3>🧾 ① 영수증·거래명세서 → 식자재 단가 인상 감지</h3><p>한 줄에 「품목, 수량(단위 포함 가능), 금액」 순서로 적어요. 금액은 그 줄의 합계 금액이에요.</p></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="oIngSampleBtn">샘플 거래명세서</button>
+    </div>
+    <div class="x-grid2">
+      <div class="form-card" style="box-shadow:none">
+        <div class="field">
+          <label for="oReceipt">거래명세서 붙여넣기 (한 줄에 품목 하나)</label>
+          <textarea id="oReceipt" rows="6" placeholder="원두 하우스블렌드, 1kg, 21000&#10;우유 1L, 12개, 27600&#10;생크림 1L, 1L, 4800"></textarea>
+        </div>
+        <div class="x-row" style="margin-top:10px">
+          <label class="btn btn-soft btn-sm" for="oReceiptPhoto" style="cursor:pointer"><span data-ico="plus" aria-hidden="true"></span>영수증 사진 첨부</label>
+          <input type="file" id="oReceiptPhoto" accept="image/*" class="sr-only">
+          <button type="button" class="btn btn-primary btn-sm" id="oIngApplyBtn">단가 반영</button>
+        </div>
+        <div id="oPhotoPrev"></div>
+        <p class="x-hint">※ 사진 속 글자를 자동으로 읽는 OCR은 이 오프라인 앱에 없어요. 사진은 보며 옮겨 적는 용도로만 이 화면에 미리 보이고 어디에도 저장·전송되지 않아요.</p>
+        <div class="x-field-inline" style="margin-top:10px">
+          <div class="field">
+            <label for="oRiseTh">인상 경보 기준 (%)</label>
+            <input type="number" id="oRiseTh" min="1" max="100" value="5" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+      <div id="oIngList"></div>
+    </div>
+  </div>
+
+  <div class="x-card">
+    <div class="out-head">
+      <div><h3>🛡️ ② 메뉴가 방어 계산</h3><p>인상된 식자재가 메뉴 원가에서 차지하는 비중을 넣으면 유지 시 마진과 권장 인상가를 계산해요.</p></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="oMenuSampleBtn">샘플 메뉴</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="oMenuName">메뉴명</label><input type="text" id="oMenuName" maxlength="30" placeholder="예: 카페라떼"></div>
+      <div class="field"><label for="oMenuPrice">판매가격 (원)</label><input type="number" id="oMenuPrice" min="0" step="100" placeholder="5000" inputmode="numeric"></div>
+      <div class="field"><label for="oMenuCost">현재 1인 원가 (원)</label><input type="number" id="oMenuCost" min="0" step="10" placeholder="1500" inputmode="numeric"></div>
+      <div class="field"><label for="oMenuIng">주요 식자재</label><select id="oMenuIng"></select></div>
+      <div class="field"><label for="oMenuShare">그 식자재가 메뉴 원가에서 차지하는 비중 (%)</label><input type="number" id="oMenuShare" min="1" max="100" value="40" inputmode="numeric"></div>
+      <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-soft" id="oMenuAddBtn"><span data-ico="plus" aria-hidden="true"></span>메뉴 추가</button></div>
+    </div>
+    <div id="oMenuOut" style="margin-top:12px"></div>
+  </div>
+
+  <div class="x-card">
+    <div class="out-head">
+      <div><h3>📦 ③ 식자재 수급 — 안전재고·발주점</h3><p>발주점 = (주간 사용량 ÷ 7 × 리드타임) + 안전재고. 현재 재고가 발주점 아래면 「발주 필요」로 알려드려요.</p></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="oStockSampleBtn">샘플</button>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="oStockName">품목</label><input type="text" id="oStockName" maxlength="30" placeholder="예: 우유 1L"></div>
+      <div class="field"><label for="oStockQty">현재 재고</label><input type="number" id="oStockQty" min="0" step="1" placeholder="8" inputmode="numeric"></div>
+      <div class="field"><label for="oStockSafe">안전재고</label><input type="number" id="oStockSafe" min="0" step="1" placeholder="6" inputmode="numeric"></div>
+      <div class="field"><label for="oStockWeekly">주간 사용량</label><input type="number" id="oStockWeekly" min="0" step="1" placeholder="24" inputmode="numeric"></div>
+      <div class="field"><label for="oStockLead">리드타임 (일)</label><input type="number" id="oStockLead" min="0" step="1" value="2" inputmode="numeric"></div>
+      <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-soft" id="oStockAddBtn"><span data-ico="plus" aria-hidden="true"></span>품목 추가</button></div>
+    </div>
+    <div id="oStockOut" style="margin-top:10px"></div>
+  </div>
+
+  <div class="x-card">
+    <div class="out-head"><div><h3>👥 ④ 알바 스케줄 · 주간 인건비</h3><p>직원과 근무 칸을 넣으면 주간 근로시간·예상 급여·주휴수당 대상을 계산해요.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="oStaffName">알바 이름</label><input type="text" id="oStaffName" maxlength="20" placeholder="예: 지은"></div>
+      <div class="field"><label for="oStaffWage">시급 (원)</label><input type="number" id="oStaffWage" min="0" step="100" value="10320" inputmode="numeric"></div>
+      <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-soft" id="oStaffAddBtn"><span data-ico="plus" aria-hidden="true"></span>직원 추가</button></div>
+      <div class="field"><label for="oShiftStaff">근무 직원</label><select id="oShiftStaff"></select></div>
+      <div class="field"><label for="oShiftDay">요일</label><select id="oShiftDay"><option value="1">월</option><option value="2">화</option><option value="3">수</option><option value="4">목</option><option value="5">금</option><option value="6">토</option><option value="0">일</option></select></div>
+      <div class="field"><label for="oShiftStart">시작</label><input type="time" id="oShiftStart" value="10:00"></div>
+      <div class="field"><label for="oShiftEnd">종료</label><input type="time" id="oShiftEnd" value="15:00"></div>
+      <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-primary" id="oShiftAddBtn"><span data-ico="plus" aria-hidden="true"></span>근무 칸 추가</button></div>
+    </div>
+    <div id="oShiftOut" style="margin-top:10px"></div>
+  </div>
+
+  <div class="x-card">
+    <div class="out-head"><div><h3>🔮 ⑤ 수요 예측 — 요일별 예상 손님·추천 인력</h3><p>요일별 평소 손님 수에 날씨 보정과 행사 인원을 더해 규칙 기반으로 추정해요.</p></div></div>
+    <div class="x-field-inline">
+      <div class="field"><label for="oDem0">일요일</label><input type="number" id="oDem0" min="0" value="52" inputmode="numeric"></div>
+      <div class="field"><label for="oDem1">월요일</label><input type="number" id="oDem1" min="0" value="30" inputmode="numeric"></div>
+      <div class="field"><label for="oDem2">화요일</label><input type="number" id="oDem2" min="0" value="32" inputmode="numeric"></div>
+      <div class="field"><label for="oDem3">수요일</label><input type="number" id="oDem3" min="0" value="36" inputmode="numeric"></div>
+      <div class="field"><label for="oDem4">목요일</label><input type="number" id="oDem4" min="0" value="40" inputmode="numeric"></div>
+      <div class="field"><label for="oDem5">금요일</label><input type="number" id="oDem5" min="0" value="55" inputmode="numeric"></div>
+      <div class="field"><label for="oDem6">토요일</label><input type="number" id="oDem6" min="0" value="70" inputmode="numeric"></div>
+      <div class="field"><label for="oDemWx">이번 주 날씨</label><select id="oDemWx"><option value="clear">맑음·평범</option><option value="rain">비 (-15%)</option><option value="storm">호우·대설 (-30%)</option><option value="cold">한파 (-20%)</option><option value="heat">폭염 (-10%)</option></select></div>
+      <div class="field"><label for="oDemEvent">행사·체험단 예상 인원</label><input type="number" id="oDemEvent" min="0" value="0" inputmode="numeric"></div>
+    </div>
+    <div class="x-row" style="margin-top:10px"><button type="button" class="btn btn-primary btn-sm" id="oDemRunBtn"><span data-ico="spark" aria-hidden="true"></span>수요 예측 계산</button><span class="x-hint" style="margin:0">※ 규칙 기반 추정 — POS 실데이터·날씨 API 미연동</span></div>
+    <div id="oDemOut" style="margin-top:10px"></div>
+  </div>
+
+  <div class="x-card">
+    <div class="out-head"><div><h3>💧 ⑥ 운전자본 — 4주 현금 흐름 전망</h3><p>월 고정비·변동원가율·현금 잔고로 4주 뒤 잔고를 미리 봐요.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="oCapFixed">월 고정비 (임대료·인건비·구독 등)</label><input type="number" id="oCapFixed" min="0" step="1000" value="4500000" inputmode="numeric"></div>
+      <div class="field"><label for="oCapVar">변동원가율 (%)</label><input type="number" id="oCapVar" min="0" max="95" value="38" inputmode="numeric"></div>
+      <div class="field"><label for="oCapSales">평소 월 매출</label><input type="number" id="oCapSales" min="0" step="1000" value="12000000" inputmode="numeric"></div>
+      <div class="field"><label for="oCapCash">현재 현금 잔고</label><input type="number" id="oCapCash" min="0" step="1000" value="3000000" inputmode="numeric"></div>
+      <div class="field"><label for="oCapRecv">곧 들어올 정산·미수금</label><input type="number" id="oCapRecv" min="0" step="1000" value="1500000" inputmode="numeric"></div>
+    </div>
+    <div class="x-row" style="margin-top:10px"><button type="button" class="btn btn-primary btn-sm" id="oCapRunBtn"><span data-ico="spark" aria-hidden="true"></span>4주 흐름 계산</button></div>
+    <div id="oCapOut" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- ================= PANEL · HQ MULTI-STORE VIEW (v1.1 · 16-2) ================= -->
+<section class="panel" id="panel-hq" role="tabpanel" aria-labelledby="tab-hq">
+  <div class="sec-head">
+    <span class="sec-ico" data-ico="chart" aria-hidden="true"></span>
+    <div class="sec-head-txt">
+      <span class="sec-kicker">v1.1 신규 · 다점포·프랜차이즈 본부 뷰 (매출 · 리뷰 · 상권 · 발주 비교)</span>
+      <h2 class="sec-title">점포가 늘어도, 한 화면에서</h2>
+      <p class="sec-desc">점포별 매출·리뷰·상권 지표·발주 상태를 한 표에서 비교하고, <b>매출 1위·리뷰 관리 필요·발주 지연·상권 대비 효율</b>까지 짚어 드려요. POS·리뷰 플랫폼 API는 연동하지 않아 직접 입력하거나 CSV로 붙여넣습니다.</p>
+    </div>
+  </div>
+
+  <div class="x-card" style="margin-top:0">
+    <div class="out-head"><div><h3>🏪 점포 추가</h3><p>이번 주(또는 이번 달) 숫자 한 번만 넣으면 바로 비교표에 반영돼요.</p></div><button type="button" class="btn btn-ghost btn-sm" id="hSampleBtn">샘플 3개 점포</button></div>
+    <div class="form-grid">
+      <div class="field"><label for="hName">점포명</label><input type="text" id="hName" maxlength="24" placeholder="예: 흥해 본점"></div>
+      <div class="field"><label for="hSales">매출 (원)</label><input type="number" id="hSales" min="0" step="10000" placeholder="18500000" inputmode="numeric"></div>
+      <div class="field"><label for="hPrev">전주 매출 (원)</label><input type="number" id="hPrev" min="0" step="10000" placeholder="17000000" inputmode="numeric"></div>
+      <div class="field"><label for="hRating">리뷰 평점 (0~5)</label><input type="number" id="hRating" min="0" max="5" step="0.1" placeholder="4.6" inputmode="decimal"></div>
+      <div class="field"><label for="hReviews">이번 주 신규 리뷰 수</label><input type="number" id="hReviews" min="0" placeholder="6" inputmode="numeric"></div>
+      <div class="field"><label for="hUnans">미답변 리뷰 수</label><input type="number" id="hUnans" min="0" placeholder="2" inputmode="numeric"></div>
+      <div class="field"><label for="hTraffic">일평균 유동인구 (명)</label><input type="number" id="hTraffic" min="0" placeholder="3200" inputmode="numeric"></div>
+      <div class="field"><label for="hComp">반경 300m 경쟁점 수</label><input type="number" id="hComp" min="0" placeholder="7" inputmode="numeric"></div>
+      <div class="field"><label for="hRent">월 임대료 (원)</label><input type="number" id="hRent" min="0" step="10000" placeholder="2100000" inputmode="numeric"></div>
+      <div class="field"><label for="hOrder">발주 상태</label><select id="hOrder"><option value="정상">정상</option><option value="지연">지연</option><option value="미발주">미발주</option></select></div>
+      <div class="field grow"><label for="hMemo">메모 (선택)</label><input type="text" id="hMemo" maxlength="60" placeholder="예: 신메뉴 출시 주 · 주차장 공사"></div>
+    </div>
+    <div class="x-row" style="margin-top:10px">
+      <button type="button" class="btn btn-primary" id="hAddBtn"><span data-ico="plus" aria-hidden="true"></span>점포 추가</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="hCsvBtn"><span data-ico="download" aria-hidden="true"></span>비교표 CSV 저장</button>
+    </div>
+    <details style="margin-top:12px">
+      <summary style="font-weight:800;font-size:.82rem;color:var(--ink2);cursor:pointer">CSV 붙여넣기로 한 번에 넣기 (점포명, 매출, 전주매출, 평점, 신규리뷰, 미답변리뷰, 유동인구, 경쟁점, 임대료, 발주상태)</summary>
+      <div class="field" style="margin-top:8px">
+        <label for="hPaste">CSV 붙여넣기</label>
+        <textarea id="hPaste" rows="4" placeholder="흥해 본점, 18500000, 17000000, 4.6, 6, 2, 3200, 7, 2100000, 정상"></textarea>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" id="hImportBtn" style="margin-top:8px">붙여넣은 CSV 반영</button>
+    </details>
+  </div>
+
+  <div id="hOut" style="margin-top:16px"></div>
+</section>
+
+<!-- ================= PANEL · CRM & CAMPAIGN (v1.1 · 41-1 · 28-1) ================= -->
+<section class="panel" id="panel-crm" role="tabpanel" aria-labelledby="tab-crm">
+  <div class="sec-head">
+    <span class="sec-ico" data-ico="gift" aria-hidden="true"></span>
+    <div class="sec-head-txt">
+      <span class="sec-kicker">v1.1 신규 · 고객 CRM · 문자 캠페인 · 지역 SEO 점검 통합 탭</span>
+      <h2 class="sec-title">단골은 기억하고, 문자는 승인 후에</h2>
+      <p class="sec-desc">고객 카드를 쌓고 <b>동의한 고객</b>만 골라 매출·리뷰·예약 캠페인 문구를 만들어요. 문구는 <b>🔒 사장 승인 후 복사</b>이며, 실제 발송·결제 연동은 없어요. 지역 검색 노출(SEO) 점검표도 함께 담았습니다.</p>
+    </div>
+  </div>
+
+  <div class="x-card" style="margin-top:0">
+    <div class="out-head"><div><h3>👥 ① 고객 CRM</h3><p>이름·마지막 방문일·메모·문자 수신 동의만 적어도 단골 관리가 돼요.</p></div><button type="button" class="btn btn-ghost btn-sm" id="cSampleBtn">샘플 고객 5명</button></div>
+    <div class="form-grid">
+      <div class="field"><label for="cName">고객 이름·닉네임</label><input type="text" id="cName" maxlength="20" placeholder="예: 박○○"></div>
+      <div class="field"><label for="cPhone">연락처 (선택)</label><input type="text" id="cPhone" maxlength="20" placeholder="010-0000-0000"></div>
+      <div class="field"><label for="cLast">마지막 방문일</label><input type="date" id="cLast"></div>
+      <div class="field"><label for="cVisits">누적 방문 횟수</label><input type="number" id="cVisits" min="1" value="1" inputmode="numeric"></div>
+      <div class="field"><label for="cMemo">메모 (관심 메뉴·좌석 등)</label><input type="text" id="cMemo" maxlength="60" placeholder="예: 라떼 무료 사이즈업 · 창가 자리"></div>
+      <div class="field" style="justify-content:flex-end">
+        <label class="x-check" for="cConsent" style="margin:0"><input type="checkbox" id="cConsent"><span>문자 수신 동의</span></label>
+      </div>
+      <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-primary" id="cAddBtn"><span data-ico="plus" aria-hidden="true"></span>고객 추가</button></div>
+    </div>
+    <div id="crmStats" class="x-stats" style="margin-top:12px"></div>
+    <div class="field" style="margin-top:10px"><label for="cSearch">고객 검색</label><input type="text" id="cSearch" maxlength="30" placeholder="이름·메모 검색"></div>
+    <div id="crmList" style="margin-top:10px"></div>
+    <p class="x-hint">※ 광고성 문자를 보내려면 사전 수신 동의를 받은 고객에게만, (광고) 표시와 무료 수신거부 방법을 함께 적어야 해요(정보통신망법). 이 앱은 문구만 만들고 발송하지 않아요.</p>
+  </div>
+
+  <div class="x-card">
+    <div class="out-head"><div><h3>💬 ② 문자·톡 승인형 캠페인 제안 (매출 · 리뷰 · 예약)</h3><p>고객 데이터를 보고 지금 보내면 좋은 캠페인을 제안해요. 🔒 승인한 문구만 복사할 수 있어요.</p></div></div>
+    <div id="crmProposals" class="x-grid2"></div>
+    <div class="x-card" style="box-shadow:none;background:#FCFAFF;margin-top:12px">
+      <h4 class="x-sec-title">✍️ 캠페인 문구 직접 만들기</h4>
+      <div class="form-grid">
+        <div class="field"><label for="cgPurpose">목적</label><select id="cgPurpose"><option value="sales">매출 (재방문·빈 시간)</option><option value="review">리뷰 부탁</option><option value="reserve">예약 안내</option></select></div>
+        <div class="field"><label for="cgTarget">대상</label><select id="cgTarget"><option value="all">동의한 전체 고객</option><option value="vip">단골 (3회 이상)</option><option value="risk">이탈 위험 (30일 이상 미방문)</option><option value="recent">최근 방문 (7일 이내)</option></select></div>
+        <div class="field"><label for="cgChannel">채널</label><select id="cgChannel"><option value="sms">문자</option><option value="talk">톡 메시지</option></select></div>
+        <div class="field"><label for="cgBenefit">혜택·내용 (선택)</label><input type="text" id="cgBenefit" maxlength="50" placeholder="예: 아메리카노 20% 할인"></div>
+      </div>
+      <div class="x-row" style="margin-top:10px">
+        <button type="button" class="btn btn-primary btn-sm" id="cgRunBtn"><span data-ico="spark" aria-hidden="true"></span>문구 만들기</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="cgCsvBtn"><span data-ico="download" aria-hidden="true"></span>대상 고객 CSV (동의 고객만)</button>
+      </div>
+      <div id="cgOut" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <div class="x-card">
+    <div class="out-head"><div><h3>🔍 ③ 지역 검색 노출(SEO) 점검</h3><p>지역명·업종을 넣으면 검색 키워드 세트를 만들고, 등록 항목을 체크해 점수를 냅니다.</p></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="sRegion">지역명</label><input type="text" id="sRegion" maxlength="20" value="포항 흥해"></div>
+      <div class="field"><label for="sCate">업종</label><select id="sCate"><option value="카페">카페</option><option value="식당">식당</option><option value="펜션">펜션·숙소</option><option value="미용실">미용·네일</option><option value="공방">공방·클래스</option></select></div>
+      <div class="field"><label for="sKeyword">핵심 메뉴·키워드</label><input type="text" id="sKeyword" maxlength="30" placeholder="예: 오션뷰 커피"></div>
+      <div class="field" style="justify-content:flex-end"><button type="button" class="btn btn-soft" id="seoKwBtn"><span data-ico="spark" aria-hidden="true"></span>키워드 세트 만들기</button></div>
+    </div>
+    <div id="seoKwOut" style="margin-top:10px"></div>
+    <div class="x-row" style="margin-top:14px;justify-content:space-between">
+      <div class="x-stats" style="flex:1 1 240px"><div class="x-stat"><b id="seoScore">0%</b><span>지역 SEO 점검 완료율</span></div></div>
+      <span class="x-hint" id="seoTop" style="margin:0;flex:2 1 240px"></span>
+    </div>
+    <div class="x-checks" id="seoChecks"></div>
   </div>
 </section>
 
@@ -1180,6 +1685,7 @@ footer.ft b{color:var(--ink2)}
         <h3 class="pgg-h"><span class="pgg-h-ico" data-ico="chat" aria-hidden="true"></span>이 플랫폼은?</h3>
         <p><b>한줄점장</b>은 카페·식당·미용실·동네 가게 사장님을 위한 <b>한 채팅방 통합 매장 운영 비서</b>예요. 휴무·영업시간 공지, 리뷰 답글, 체험단 모집, 홍보 문구, 사업자등록증·보건증 등 필수 서류 만료일까지 한곳에서 챙깁니다.</p>
         <p>마치 옆자리 점장에게 말하듯 <b>한 줄로 명령</b>하면 초안 카드가 나오고, <b>사장님이 승인한 것만</b> 복사·확정돼요. 외부 플랫폼에 자동으로 게시하지 않으며, 가입·로그인·이용료 없이 <b>이 브라우저에만</b> 저장됩니다.</p>
+        <p><b>v1.1 신규(2026-12-26).</b> <b>아침 브리핑</b>(밤새 놓친 문의·미결제 건 답장 초안, 불만·긴급 우선 알림, 후속 타이밍, 주간 전환 대시보드, 날씨 연동 영업 판단·안전 공지문) · <b>원가·인력</b>(영수증·거래명세서 식자재 단가 인상 감지, 메뉴가 방어 계산, 식자재 수급 발주점, 알바 스케줄·주휴수당 추정, 수요 예측, 4주 운전자본) · <b>본부 뷰</b>(다점포 매출·리뷰·상권·발주 비교) · <b>고객·캠페인</b>(고객 CRM, 문자·톡 승인형 캠페인, 지역 SEO 점검) · <b>리뷰 답글 탭 안</b>(민감정보 마스킹 후기 답글·사후 안부 시퀀스, 미답변 리뷰 일괄 답글, 부가세 예상액 계산기)을 더했어요. 외부 자동 발송·POS 연동은 하지 않아요.</p>
       </div>
       <div class="pgg-block blk-how">
         <h3 class="pgg-h"><span class="pgg-h-ico" data-ico="spark" aria-hidden="true"></span>따라 하기 4단계</h3>
@@ -1201,7 +1707,8 @@ footer.ft b{color:var(--ink2)}
 </div>
 
 <footer class="ft">
-  <b>한줄점장</b> · 한 채팅방 통합 매장 운영 비서 · 100% 무료 · 가입 없음 · 외부 자산 0건<br>
+  <b>한줄점장</b> v1.1 · 한 채팅방 통합 매장 운영 비서 · 100% 무료 · 가입 없음 · 외부 자산 0건<br>
+  v1.1 (2026-12-26) — 아침 브리핑 · 원가·인력 · 본부 뷰 · 고객·캠페인 · 후기 케어·부가세 모듈 추가 · 외부 발송·POS 연동 없음<br>
   생성된 문구는 참고용 초안이며 실제 플랫폼 게시·발송은 사장님이 확인 후 직접 진행합니다. 서류·세무·노무·위생 의무의 최종 확인은 관할 기관과 공식 공고를 기준으로 하세요.
 </footer>
 </div><!-- /app -->
@@ -3464,6 +3971,1455 @@ function initExport() {
 /* =====================================================================
    초기화
    ===================================================================== */
+/* =====================================================================
+   한줄점장 v1.1 신규 모듈 ① 아침 브리핑 · 놓친 문의 후속 · 주간 전환 · 날씨 영업 판단
+   (24-1 · 7-2 · 41-4 · 38-2) — 규칙 기반 · 외부 API 0 · 기기 저장만
+   ===================================================================== */
+var XLS = {
+  inbox: 'hanjul_v11_inbox', tone: 'hanjul_v11_tone', weekly: 'hanjul_v11_weekly',
+  wx: 'hanjul_v11_weather', ing: 'hanjul_v11_ing', menus: 'hanjul_v11_menus',
+  stock: 'hanjul_v11_stock', staff: 'hanjul_v11_staff', shifts: 'hanjul_v11_shifts',
+  demand: 'hanjul_v11_demand', capital: 'hanjul_v11_capital', stores: 'hanjul_v11_stores',
+  crm: 'hanjul_v11_crm', seo: 'hanjul_v11_seo', care: 'hanjul_v11_care', bulk: 'hanjul_v11_bulk', vat: 'hanjul_v11_vat'
+};
+function xNum(v, d) { var n = Number(String(v == null ? '' : v).replace(/[^\d.-]/g, '')); return isFinite(n) ? n : (d || 0); }
+function xWon(n) { n = Math.round(n || 0); return n.toLocaleString('ko-KR') + '원'; }
+function xPct(n) { return (Math.round((n || 0) * 10) / 10).toLocaleString('ko-KR'); }
+function xNowDTL() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function xDTLToDate(v) {
+  if (!v || typeof v !== 'string') return null;
+  var m = v.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  if (!m) return null;
+  var d = new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
+  return isNaN(d.getTime()) ? null : d;
+}
+function xWhenLabel(v) {
+  var d = xDTLToDate(v); if (!d) return '';
+  var today = todayDate();
+  var dd = Math.round((today.getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 86400000);
+  var dayTxt = dd === 0 ? '오늘' : (dd === 1 ? '어제' : (dd === 2 ? '그제' : (d.getMonth() + 1) + '/' + d.getDate()));
+  var h = d.getHours(), ap = h < 12 ? '오전' : '오후', hh = h % 12; if (hh === 0) hh = 12;
+  return dayTxt + ' ' + ap + ' ' + hh + ':' + pad2(d.getMinutes());
+}
+function xHoursSince(v) {
+  var d = xDTLToDate(v); if (!d) return 0;
+  return Math.max(0, (Date.now() - d.getTime()) / 3600000);
+}
+function xHrs(h) {
+  if (h < 1) return Math.round(h * 60) + '분';
+  if (h < 48) return (Math.round(h * 10) / 10) + '시간';
+  return Math.round(h / 24) + '일';
+}
+
+/* ---------- 접수함 (인박스) ---------- */
+var X_URGENT_RE = /환불|최악|화나|화가|신고|컴플레인|컴플레인|짜증|불친절|위생|머리카락|벌레|아프|병원|경찰|소보원|소비자원|급해|급한|당장|사장님\s*나와|항의|사과|못\s*받|누락|빠졌|잘못|먹고\s*나서|이게\s*뭐|실망|기분\s*나쁨|최고로\s*나쁜/;
+var X_UNPAID_RE = /입금|결제|송금|계좌|미결제|카드\s*결제\s*오류|결제가\s*안|무통장|페이\s*결제|결제\s*실패/;
+var X_INTENTS = [
+  { key: 'reservation', re: /예약|자리\s*있|인원|몇\s*명|시간\s*되|단체|룸\b|좌석/, label: '예약', line: '원하시는 날짜·시간·인원을 알려주시면 빈자리 확인해서 바로 예약 도와드릴게요.' },
+  { key: 'price', re: /가격|얼마|메뉴|추천|사이즈|가격표|인상|할인|세트/, label: '메뉴·가격', line: '찾으시는 메뉴와 가격을 바로 안내드릴게요. 원하시는 메뉴 이름을 알려주시면 더 정확히 알려드릴게요.' },
+  { key: 'parking', re: /주차|주차장|차\s*가져|발렛/, label: '주차', line: '매장 앞 주차 가능 시간과 가장 가까운 주차장을 함께 안내드릴게요.' },
+  { key: 'hours', re: /영업시간|몇\s*시|오픈|마감|라스트|휴무|오늘\s*열|문\s*닫|브레이크/, label: '영업시간', line: '오늘 영업시간과 마지막 주문 시간을 안내드릴게요. 방문 전에 한 번 더 확인해 주시면 확실해요.' },
+  { key: 'delivery', re: /배달|포장|택배|픽업|가지고\s*갈|테이크아웃/, label: '포장·배달', line: '포장·배달 가능한 메뉴와 픽업 가능 시간을 알려드릴게요.' },
+  { key: 'gift', re: /케이크|선물|상품권|기념일|생일|화환|답례/, label: '선물·케이크', line: '원하시는 날짜와 수량을 알려주시면 준비 가능 여부와 픽업 시간을 안내드릴게요.' }
+];
+function xDetectIntent(text) {
+  var t = String(text || '');
+  for (var i = 0; i < X_INTENTS.length; i++) if (X_INTENTS[i].re.test(t)) return X_INTENTS[i];
+  return { key: 'etc', label: '일반 문의', line: '문의 주신 내용 확인했습니다. 확인되는 대로 바로 안내드릴게요.' };
+}
+function xClassify(text, kind) {
+  if (kind && kind !== 'auto') {
+    if (kind === 'urgent' || kind === 'unpaid' || kind === 'inquiry') return kind;
+  }
+  var t = String(text || '');
+  if (X_URGENT_RE.test(t)) return 'urgent';
+  if (X_UNPAID_RE.test(t)) return 'unpaid';
+  return 'inquiry';
+}
+var X_KIND_LABEL = { urgent: '긴급·불만', unpaid: '미결제·입금대기', inquiry: '문의' };
+var X_KIND_PILL = { urgent: 't-urgent', unpaid: 't-unpaid', inquiry: 't-inquiry' };
+
+var xInbox = load(XLS.inbox, []);
+if (!Array.isArray(xInbox)) xInbox = [];
+var xTone = load(XLS.tone, 'friendly');
+var xWeeklySnaps = load(XLS.weekly, []);
+if (!Array.isArray(xWeeklySnaps)) xWeeklySnaps = [];
+var xWx = load(XLS.wx, { industry: 'cafe', kind: 'clear', start: '09:00', end: '20:00', memo: '' });
+var xWOutTexts = [];
+var xBriefCache = '';
+
+function xSaveInbox() { save(XLS.inbox, xInbox); }
+
+/* ---------- 말투별 답장 초안 (41-4) ---------- */
+function xWrapTone(tone, content) {
+  var store = getStore();
+  if (tone === 'formal') return '안녕하세요. ' + store + '입니다.\n' + content + '\n감사합니다.';
+  if (tone === 'short') return content;
+  if (tone === 'witty') return '안녕하세요, ' + store + ' 점장입니다 ☕\n' + content + '\n오늘도 기분 좋은 하루 보내세요!';
+  return '안녕하세요, ' + store + ' 사장이에요 😊\n' + content + '\n편하게 답장 주세요!';
+}
+function xDraftReply(it) {
+  var who = String(it.who || '').trim();
+  var call = who ? who.replace(/님$/, '') + '님, ' : '';
+  var tone = xTone || 'friendly';
+  var content;
+  if (it.kind === 'urgent') {
+    content = call + '불편을 드려 정말 죄송합니다. 말씀 주신 내용 바로 확인해서 처리해 드리겠습니다. 확인되는 대로 곧 연락드리겠습니다. 번거롭게 해 드려 다시 한 번 죄송합니다.';
+    return { tag: '불만·긴급', tone: tone, text: xWrapTone(tone, content), note: '환불·보상 금액 등 약속은 초안에 넣지 않았어요 — 사장님이 확인 후 직접 안내해 주세요.' };
+  }
+  if (it.kind === 'unpaid') {
+    content = call + '남겨 주신 주문이 아직 결제 전으로 남아 있어요. 주문을 이어서 진행하시려면 매장으로 연락 주시거나 안내드린 결제 방법으로 부탁드려요. 이미 결제하셨다면 이 메시지는 편하게 넘겨 주세요.';
+    return { tag: '미결제 안내', tone: tone, text: xWrapTone(tone, content), note: '결제 링크·계좌번호는 초안에 넣지 않았어요 — 사장님이 확인 후 본인 채널로 보내 주세요.' };
+  }
+  var itt = xDetectIntent(it.text);
+  content = call + '문의 주셔서 감사해요. ' + itt.line;
+  if (itt.key === 'reservation') content = call + '예약 문의 감사합니다! ' + itt.line;
+  else if (itt.key === 'hours') content = call + '영업시간 문의 감사합니다! ' + itt.line;
+  else if (itt.key === 'parking') content = call + '주차 문의 감사합니다! ' + itt.line;
+  else if (itt.key === 'price') content = call + '메뉴 문의 감사합니다! ' + itt.line;
+  else if (itt.key === 'delivery') content = call + '포장·배달 문의 감사합니다! ' + itt.line;
+  else if (itt.key === 'gift') content = call + '선물 문의 감사합니다! ' + itt.line;
+  return { tag: itt.label, tone: tone, text: xWrapTone(tone, content), note: '' };
+}
+
+/* ---------- 아침 브리핑 ---------- */
+function xSortInbox(list) {
+  var order = { urgent: 0, unpaid: 1, inquiry: 2 };
+  return list.slice().sort(function (a, b) {
+    if (!!a.answered !== !!b.answered) return a.answered ? 1 : -1;
+    var ka = order[a.kind] == null ? 3 : order[a.kind], kb = order[b.kind] == null ? 3 : order[b.kind];
+    if (ka !== kb) return ka - kb;
+    return String(a.at || '').localeCompare(String(b.at || ''));
+  });
+}
+function xStatCounts() {
+  var open = xInbox.filter(function (i) { return !i.answered; });
+  return {
+    total: xInbox.length,
+    open: open.length,
+    urgent: open.filter(function (i) { return i.kind === 'urgent'; }).length,
+    unpaid: open.filter(function (i) { return i.kind === 'unpaid'; }).length,
+    answered: xInbox.filter(function (i) { return i.answered; }).length,
+    converted: xInbox.filter(function (i) { return i.converted; }).length
+  };
+}
+function xRenderMStats() {
+  var el = $('#mStats'); if (!el) return;
+  var c = xStatCounts();
+  var rate = c.total ? Math.round((c.converted / c.total) * 100) : 0;
+  el.innerHTML =
+    '<div class="x-stat"><b>' + c.open + '건</b><span>밤새 놓친(미응답) 문의</span></div>' +
+    '<div class="x-stat"><b class="x-danger">' + c.urgent + '건</b><span>🔴 불만·긴급 — 먼저 응답</span></div>' +
+    '<div class="x-stat"><b class="x-warn">' + c.unpaid + '건</b><span>🟠 미결제·입금대기</span></div>' +
+    '<div class="x-stat"><b>' + rate + '%</b><span>전환율 (전환 ' + c.converted + ' / 전체 ' + c.total + ')</span></div>';
+}
+function xBriefPlainText() {
+  var c = xStatCounts();
+  var lines = ['[' + korDate(todayISO(), { year: true }) + ' ' + getStore() + ' 아침 브리핑]',
+    '· 밤새 놓친 문의 ' + c.open + '건 · 불만·긴급 ' + c.urgent + '건 · 미결제 ' + c.unpaid + '건'];
+  xSortInbox(xInbox.filter(function (i) { return !i.answered; })).forEach(function (it, n) {
+    var dr = xDraftReply(it);
+    lines.push('');
+    lines.push((n + 1) + '. [' + X_KIND_LABEL[it.kind] + ' · ' + (it.ch || '기타') + ' · ' + xWhenLabel(it.at) + '] ' + (it.who ? it.who + ' — ' : '') + it.text);
+    lines.push('→ 답장 초안: ' + dr.text.replace(/\n/g, ' / '));
+  });
+  if (c.open === 0) lines.push('', '미응답 문의가 없어요. 오늘도 좋은 하루!');
+  return lines.join('\n');
+}
+function xRenderBrief() {
+  var el = $('#mBrief'); if (!el) return;
+  var sub = $('#mBriefSub');
+  var c = xStatCounts();
+  if (sub) sub.textContent = c.open ? '미응답 ' + c.open + '건을 긴급·미결제·문의 순서로 정리했어요.' : '접수한 문의·미결제 건이 여기에 정리돼요.';
+  if (!xInbox.length) {
+    el.innerHTML = '<div class="x-empty">아직 접수한 문의가 없어요. 왼쪽에서 접수하거나 [샘플 불러오기]로 먼저 체험해 보세요.</div>';
+    xBriefCache = xBriefPlainText();
+    return;
+  }
+  var list = xSortInbox(xInbox);
+  var html = '';
+  list.forEach(function (it) {
+    var dr = it.answered ? null : xDraftReply(it);
+    var cls = 'x-item' + (it.answered ? ' is-done' : '') + (it.kind === 'urgent' && !it.answered ? ' is-urgent' : '') + (it.kind === 'unpaid' && !it.answered ? ' is-unpaid' : '');
+    html += '<div class="' + cls + '" data-xid="' + esc(it.id) + '">' +
+      '<div class="x-meta">' +
+        '<span class="x-tag ' + X_KIND_PILL[it.kind] + '">' + (it.kind === 'urgent' ? '🔴 ' : (it.kind === 'unpaid' ? '🟠 ' : '🔵 ')) + X_KIND_LABEL[it.kind] + '</span>' +
+        '<span class="x-tag t-soft">' + esc(it.ch || '기타') + '</span>' +
+        '<span>' + esc(xWhenLabel(it.at)) + ' · ' + xHrs(xHoursSince(it.at)) + ' 전</span>' +
+        (it.answered ? '<span class="x-tag t-ok">✓ 답변 완료</span>' : '') +
+        (it.converted ? '<span class="x-tag t-ok">전환됨</span>' : '') +
+      '</div>' +
+      '<div class="x-text">' + (it.who ? '<b>' + esc(it.who) + '</b> · ' : '') + esc(it.text) + '</div>' +
+      (dr ? ('<div class="x-draft">' + esc(dr.text) + '</div>' +
+        '<div class="x-meta"><span class="x-tag t-soft">답장 초안 · ' + esc(dr.tag) + '</span><span>말투: ' + ({ friendly: '친근한 이웃형', formal: '정중한 사장님형', short: '짧고 간결형', witty: '유쾌한 카페형' }[dr.tone] || '') + '</span></div>' +
+        (dr.note ? '<p class="x-hint" style="margin:0">' + esc(dr.note) + '</p>' : '')) : '') +
+      '<div class="x-subbtns">' +
+        (dr ? '<button type="button" class="btn btn-soft x-mini" data-act="copy" data-id="' + esc(it.id) + '">초안 복사</button>' : '') +
+        '<button type="button" class="btn btn-ghost x-mini" data-act="done" data-id="' + esc(it.id) + '">' + (it.answered ? '미응답으로 되돌리기' : '✓ 답변 완료') + '</button>' +
+        '<button type="button" class="btn btn-ghost x-mini" data-act="convert" data-id="' + esc(it.id) + '">' + (it.converted ? '전환 해제' : '예약·주문 전환됨') + '</button>' +
+        '<button type="button" class="btn btn-ghost x-mini" data-act="del" data-id="' + esc(it.id) + '">삭제</button>' +
+      '</div>' +
+    '</div>';
+  });
+  el.innerHTML = html;
+  xBriefCache = xBriefPlainText();
+}
+function xFindInbox(id) { for (var i = 0; i < xInbox.length; i++) if (xInbox[i].id === id) return xInbox[i]; return null; }
+
+/* ---------- 놓친 문의 후속 타이밍 (7-2) ---------- */
+function xFollowStep(h) {
+  if (h < 2) return { badge: '지금 바로 응답', cls: 't-urgent', msg: '접수한 지 얼마 안 됐어요. 지금 답장하면 예약·주문 전환율이 가장 높아요.' };
+  if (h < 12) return { badge: '오늘 안에 응답', cls: 't-unpaid', msg: '오늘 영업 시작 전에 답장해 주세요. 늦어도 오전 중이 좋아요.' };
+  if (h < 24) return { badge: 'D+1 팔로우업', cls: 't-soft', msg: '어제 문의 주신 내용을 놓치지 않도록 다시 안내드려요. 오늘 확인 가능한 시간을 알려드릴게요.' };
+  if (h < 72) return { badge: 'D+3 마지막 팔로우업', cls: 't-soft', msg: '지난번 문의 건 아직 자리·주문이 가능해요. 원하시면 다시 안내드릴게요.' };
+  return { badge: 'D+7 안부 또는 종결 검토', cls: 't-inquiry', msg: '바쁘셨을 텐데 잊지 않고 한 번 더 인사드려요. 다음에 편하게 들러 주세요.' };
+}
+function xRenderFollow() {
+  var el = $('#mFollow'); if (!el) return;
+  var open = xSortInbox(xInbox.filter(function (i) { return !i.answered; }));
+  if (!open.length) { el.innerHTML = '<div class="x-empty">미응답 문의가 없어요. 후속 타이밍을 챙길 것이 없습니다 👍</div>'; return; }
+  var html = '';
+  open.forEach(function (it) {
+    var h = xHoursSince(it.at);
+    var st = xFollowStep(h);
+    html += '<div class="x-item">' +
+      '<div class="x-meta"><span class="x-tag ' + X_KIND_PILL[it.kind] + '">' + X_KIND_LABEL[it.kind] + '</span><span class="x-tag ' + st.cls + '">' + st.badge + '</span><span>접수 후 ' + xHrs(h) + '</span></div>' +
+      '<div class="x-text"><b>' + esc(it.who || '고객') + '</b> · ' + esc(String(it.text || '').slice(0, 60)) + (String(it.text || '').length > 60 ? '…' : '') + '</div>' +
+      '<div class="x-draft">' + esc(st.msg) + '</div>' +
+      '<div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" data-act="copyfollow" data-id="' + esc(it.id) + '">후속 문구 복사</button></div>' +
+    '</div>';
+  });
+  el.innerHTML = html;
+}
+
+/* ---------- 주간 전환 대시보드 (7-2) ---------- */
+function xWeekStats() {
+  var from = Date.now() - 7 * 86400000;
+  var recent = xInbox.filter(function (i) { var d = xDTLToDate(i.at); return d && d.getTime() >= from; });
+  var n = recent.length;
+  var ans = recent.filter(function (i) { return i.answered; }).length;
+  var conv = recent.filter(function (i) { return i.converted; }).length;
+  return { n: n, ans: ans, conv: conv, respRate: n ? Math.round(ans / n * 100) : 0, convRate: n ? Math.round(conv / n * 100) : 0 };
+}
+function xRenderWeekly() {
+  var el = $('#mWeekly'); if (!el) return;
+  var s = xWeekStats();
+  var prev = xWeeklySnaps.length ? xWeeklySnaps[xWeeklySnaps.length - 1] : null;
+  var diffTxt = '';
+  if (prev) {
+    var d = s.convRate - prev.convRate;
+    diffTxt = '<p class="x-hint" style="margin:6px 0 0">지난 스냅샷(' + esc(prev.label) + '): 문의 ' + prev.n + ' · 전환율 ' + prev.convRate + '% → 이번 ' + s.convRate + '% (' + (d > 0 ? '+' : '') + d + '%p)</p>';
+  } else {
+    diffTxt = '<p class="x-hint" style="margin:6px 0 0">아직 저장된 스냅샷이 없어요. [이번 주 스냅샷 저장]을 누르면 다음 주 비교 기준이 돼요.</p>';
+  }
+  el.innerHTML =
+    '<div class="x-stats">' +
+      '<div class="x-stat"><b>' + s.n + '건</b><span>최근 7일 문의</span></div>' +
+      '<div class="x-stat"><b>' + s.respRate + '%</b><span>응답률 (' + s.ans + '/' + s.n + ')</span></div>' +
+      '<div class="x-stat"><b>' + s.convRate + '%</b><span>전환율 (' + s.conv + '/' + s.n + ')</span></div>' +
+    '</div>' +
+    '<div style="margin-top:10px"><div class="x-meta" style="justify-content:space-between"><span>문의 → 응답</span><span>' + s.ans + ' / ' + s.n + '</span></div><div class="x-bar" style="margin-top:4px"><i style="width:' + s.respRate + '%"></i></div></div>' +
+    '<div style="margin-top:8px"><div class="x-meta" style="justify-content:space-between"><span>문의 → 예약·주문 전환</span><span>' + s.conv + ' / ' + s.n + '</span></div><div class="x-bar" style="margin-top:4px"><i style="width:' + s.convRate + '%"></i></div></div>' +
+    diffTxt +
+    (xWeeklySnaps.length ? '<div class="x-meta" style="margin-top:8px;flex-wrap:wrap">' + xWeeklySnaps.slice(-5).map(function (p) { return '<span class="x-tag t-soft">' + esc(p.label) + ' · 문의 ' + p.n + ' · 전환 ' + p.convRate + '%</span>'; }).join(' ') + '</div>' : '');
+}
+
+/* ---------- 날씨 연동 영업 판단 (38-2) ---------- */
+var X_WX_LABEL = { clear: '맑음·평범', rain: '비', storm: '호우·강한 비', snow: '눈·대설', cold: '한파', heat: '폭염', wind: '강풍·태풍', dust: '미세먼지 나쁨' };
+var X_WX_RULES = {
+  cafe: {
+    clear: { lv: 'ok', badge: '정상영업', why: ['특이 날씨 없음 — 평소 영업 기준으로 운영하세요.'] },
+    rain: { lv: 'soft', badge: '정상영업 + 배달·포장 강조', why: ['비로 외출 손님이 줄어요 — 배달·포장·픽업 안내를 상단에 올려 주세요.', '매장 앞 미끄럼 주의 안내를 함께 붙이면 좋아요.'] },
+    storm: { lv: 'warn', badge: '단축영업 또는 임시휴무 검토', why: ['호우·호우주의보 수준이면 고객 이동이 위험해요 — 2~4시간 단축영업이나 임시휴무를 검토하세요.', '배달 중단 여부와 주차장 침수도 함께 확인하세요.'] },
+    snow: { lv: 'warn', badge: '단축영업·임시휴무 검토', why: ['대설이면 빙판·제설 상황에 따라 영업시간을 줄이는 것이 안전해요.', '배달·픽업 지연 안내를 함께 올려 주세요.'] },
+    cold: { lv: 'soft', badge: '정상영업 · 야외석 중단·따뜻한 음료 강조', why: ['한파에는 야외석을 접고 실내 위주로 운영하세요.', '동파 방지(수도꼭지)·난방 점검을 아침에 확인하세요.'] },
+    heat: { lv: 'soft', badge: '정상영업 · 냉방·음료 강조', why: ['폭염에는 냉방 가동과 찬 음료 안내를 강화하세요.', '야외 정리·운반 작업은 14~17시를 피하세요.'] },
+    wind: { lv: 'warn', badge: '강풍 대비 · 단축영업 검토', why: ['간판·고정물·야외 가구를 즉시 고정하거나 접으세요.', '강풍특보가 길면 단축영업을 검토하세요.'] },
+    dust: { lv: 'soft', badge: '정상영업 · 실내 환기·공기청정', why: ['미세먼지 나쁨에는 환기를 짧게 하고 공기청정을 켜세요.', '야외석 이용을 잠시 자제해 달라고 안내하세요.'] }
+  },
+  pension: {
+    clear: { lv: 'ok', badge: '정상 입·퇴실', why: ['특이 날씨 없음 — 평소 일정으로 운영하세요.'] },
+    rain: { lv: 'soft', badge: '정상 입·퇴실 · 우천 이동 안내', why: ['입·퇴실 정상, 우천 미끄럼·짐 이동 안내를 보내세요.', '바비큐·야외 공간 이용 가능 여부를 미리 알려 주세요.'] },
+    storm: { lv: 'warn', badge: '입·퇴실 시간 조정·예약 변경 안내 검토', why: ['호우·호우주의보에는 도로 침수·산사태 우려가 있어요 — 입·퇴실 시간 조정이나 예약 변경을 안내하세요.', '저지대·계곡 인근 경로를 피해 오시라고 안내하세요.'] },
+    snow: { lv: 'warn', badge: '입·퇴실 시간 조정·결빙 안내', why: ['대설이면 도로 결빙으로 접근이 어려워요 — 입·퇴실 시간을 조정하고 제설·염화칼슘 상태를 알려 주세요.', '차량 이동 전 기상·도로 상황 확인을 안내하세요.'] },
+    cold: { lv: 'soft', badge: '정상 · 동파·난방 점검', why: ['한파에는 동파 예방과 난방 점검을 먼저 확인하세요.', '입실 전 난방 예열·퇴실 시 수도 보온 안내를 넣어 주세요.'] },
+    heat: { lv: 'soft', badge: '정상 · 냉방·물놀이 안전', why: ['폭염에는 냉방·유아 안전, 야외 수영장·계곡 이용 시 안전 안내가 필요해요.'] },
+    wind: { lv: 'warn', badge: '외부 시설 고정 · 입실 시간 조정 검토', why: ['강풍·태풍에는 야외 가구·파라솔·타프를 고정하거나 철거하세요.', '예약자에게 입실 시간 조정과 외출 자제 안내를 보내세요.'] },
+    dust: { lv: 'soft', badge: '정상 · 실내 환기 안내', why: ['미세먼지 나쁨에는 창문을 닫고 공기청정·환기 안내를 보내세요.'] }
+  },
+  guard: {
+    clear: { lv: 'ok', badge: '정상 순찰·근무', why: ['특이 날씨 없음 — 평소 순찰 주기와 교대 기준으로 근무하세요.'] },
+    rain: { lv: 'soft', badge: '순찰 정상 · 배수·누수 취약지 점검', why: ['배수구·누수 취약지와 지하 출입구를 한 번 더 점검하세요.', '우천 시 순찰은 미끄럼 주의 구역을 표시해 두세요.'] },
+    storm: { lv: 'danger', badge: '순찰 강화 · 옥외 근무 최소화', why: ['호우·호우주의보에는 침수 취약지(지하주차장·기계실) 상시 확인이 필요해요.', '옥외·고소 작업은 중지하고, 교대 인력과 비상 연락망을 유지하세요. 불가피하면 경찰서·발주처에 배치 변경을 협의하세요.'] },
+    snow: { lv: 'warn', badge: '빙판길 순찰 주의 · 제설·미끄럼 방지', why: ['대설이면 계단·경사로·주차장 입구 제설과 염화칼슘 살포를 먼저 하세요.', '순찰은 빙판 구간을 나눠 돌고, 넘어짐 사고에 대비해 2인 1조를 권장해요.'] },
+    cold: { lv: 'warn', badge: '한파 근무 — 방한·교대 간격 단축', why: ['한파에는 옥외 근무를 짧게 나눠 교대하고 방한 장비를 챙기세요.', '배관 동파·계량기 점검을 순찰 항목에 추가하세요.'] },
+    heat: { lv: 'warn', badge: '폭염 — 14~17시 옥외 작업 회피', why: ['폭염에는 옥외 순찰·작업을 14~17시에 피하고 물·그늘 휴식을 보장하세요.', '온열질환 증상이 있으면 즉시 교대하고 119에 연락하세요.'] },
+    wind: { lv: 'danger', badge: '강풍·태풍 — 낙하물 점검·안전 구역만 순찰', why: ['강풍·태풍에는 옥상·간판·낙하물 위험 구역을 먼저 점검하고 출입을 통제하세요.', '순찰은 실내·안전 구역 위주로 하고, 옥외 점검은 2인 이상 함께 하세요.'] },
+    dust: { lv: 'soft', badge: '마스크 착용 · 장시간 옥외 근무 자제', why: ['미세먼지 나쁨에는 마스크를 착용하고 장시간 옥외 근무를 나눠서 하세요.'] }
+  }
+};
+function xAddMin(t, mins) {
+  var p = String(t || '09:00').split(':'); var m = (+p[0]) * 60 + (+p[1]) + mins;
+  m = ((m % 1440) + 1440) % 1440; return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+}
+function xWeatherOutput() {
+  var ind = xWx.industry || 'cafe', kind = xWx.kind || 'clear';
+  var rule = (X_WX_RULES[ind] && X_WX_RULES[ind][kind]) || X_WX_RULES.cafe.clear;
+  var store = getStore();
+  var start = xWx.start || '09:00', end = xWx.end || '20:00';
+  var wl = X_WX_LABEL[kind];
+  var why = rule.why.slice();
+  if (xWx.memo && xWx.memo.trim()) why.push('우리 기준 메모: ' + xWx.memo.trim());
+  var shorten = '';
+  if (rule.lv === 'warn' || rule.lv === 'danger') {
+    var s2 = xAddMin(start, 120), e2 = xAddMin(end, -120);
+    if (s2 < e2) shorten = '단축영업 예시: ' + s2 + ' ~ ' + e2 + ' (기존 ' + start + '~' + end + '에서 앞뒤 2시간 줄임)';
+  }
+  var indTxt = ind === 'cafe' ? '매장' : (ind === 'pension' ? '숙소' : '현장');
+  var cust = '', a4 = '', staff = '';
+  var when = xWx.start && xWx.end ? start + '~' + end : '';
+  if (kind === 'clear') {
+    cust = '[' + store + '] 오늘은 특이 날씨 없이 정상영업합니다 (' + when + '). 편하게 방문해 주세요!';
+    a4 = '오늘 정상영업\n' + when;
+    staff = '오늘 특이 날씨 없음 — 평소 순찰·근무 기준대로 진행해 주세요.';
+  } else if (ind === 'cafe') {
+    if (rule.lv === 'ok' || rule.lv === 'soft') {
+      cust = '[' + store + '] 오늘 ' + wl + ' 예보가 있어요. 정상영업(' + when + ')하지만 이동 시 안전에 유의해 주세요. 배달·포장 주문도 환영합니다!';
+      a4 = '오늘 정상영업\n' + when + '\n' + wl + ' 예보 — 이동 시 안전에 유의해 주세요';
+    } else {
+      cust = '[' + store + '] 오늘 ' + wl + ' 예보로 ' + (shorten ? shorten.replace('단축영업 예시: ', '') : when) + ' 단축영업합니다. 방문 전 꼭 확인해 주시고, 안전한 이동 부탁드립니다.';
+      a4 = '오늘 단축영업 안내\n' + (shorten ? shorten.replace('단축영업 예시: ', '') : when) + '\n' + wl + ' — 안전에 유의해 주세요';
+    }
+    staff = (ind === 'cafe' ? '' : '') + '직원 안내: 오늘 ' + wl + ' — 출·퇴근길 안전 주의, 빗물·눈·바람에 약한 야외 물건을 미리 정리해 주세요.' + (shorten ? ' (' + shorten + ')' : '');
+  } else if (ind === 'pension') {
+    if (rule.lv === 'ok' || rule.lv === 'soft') {
+      cust = '[' + store + '] 오늘 ' + wl + ' 예보예요. 입·퇴실은 정상 진행되며, 이동 시 안전에 유의해 주세요. 도착 전 연락 주시면 친절히 안내해 드릴게요.';
+      a4 = '오늘 입·퇴실 정상\n' + wl + ' 예보 — 이동 시 안전에 유의해 주세요';
+    } else {
+      cust = '[' + store + '] 오늘 ' + wl + ' 예보로 입·퇴실 시간 조정이 필요할 수 있어요. 방문 전 꼭 연락 주시면 안전한 시간으로 안내해 드리겠습니다.';
+      a4 = '오늘 ' + wl + ' 예보\n입·퇴실 시간 조정 가능 — 방문 전 연락 주세요';
+    }
+    staff = '숙소 관리 안내: 오늘 ' + wl + ' — 외부 시설(파라솔·타프·가구) 고정, 동파·누수·배수 점검, 예약자에게 시간 조정 안내를 보내 주세요.';
+  } else {
+    if (rule.lv === 'ok' || rule.lv === 'soft') {
+      cust = '[' + store + '] 오늘 ' + wl + ' 예보입니다. 현장 순찰과 근무는 정상 진행하니, 출입·주차 시 안전에 유의해 주세요.';
+      a4 = '오늘 ' + wl + ' 예보\n현장 순찰 정상 — 안전에 유의해 주세요';
+    } else {
+      cust = '[' + store + '] 오늘 ' + wl + ' 특보에 대비해 순찰을 강화하고 있습니다. 옥상·간판·지하 출입구 등 위험 구역 출입을 자제해 주시고, 이상이 있으면 즉시 연락 주세요.';
+      a4 = '오늘 ' + wl + ' 특보 대비\n순찰 강화 · 위험 구역 출입 자제\n이상 시 즉시 연락';
+    }
+    staff = '현장 안전 공지: 오늘 ' + wl + ' — ' + why[0] + ' ' + (why[1] || '') + ' 교대 인력·비상 연락망을 유지하고, 위험하면 즉시 119·관할 기관에 연락하세요.';
+  }
+  return { rule: rule, why: why, shorten: shorten, cust: cust, a4: a4, staff: staff, wl: wl, ind: ind, indTxt: indTxt };
+}
+function xRenderWeather() {
+  var el = $('#wOut'); if (!el) return;
+  var o = xWeatherOutput();
+  xWOutTexts = [o.cust, o.a4, o.staff];
+  var lvCls = o.rule.lv === 'danger' ? 't-urgent' : (o.rule.lv === 'warn' ? 't-unpaid' : (o.rule.lv === 'soft' ? 't-inquiry' : 't-ok'));
+  el.innerHTML =
+    '<div class="x-item">' +
+      '<div class="x-meta"><span class="x-tag ' + lvCls + '">영업 판단 · ' + esc(o.rule.badge) + '</span><span class="x-tag t-soft">' + esc(X_WX_LABEL[xWx.kind] || '') + '</span><span class="x-tag t-soft">' + esc({ cafe: '카페·식당', pension: '펜션·숙소', guard: '경비·시설 현장' }[o.ind] || '') + '</span></div>' +
+      '<ul style="margin:4px 0 0;padding-left:18px;font-size:.84rem;line-height:1.6">' + o.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
+      (o.shorten ? '<p class="x-hint" style="margin:2px 0 0;font-weight:800;color:var(--ink2)">⏱ ' + esc(o.shorten) + '</p>' : '') +
+    '</div>' +
+    '<div class="x-item"><div class="x-meta"><span class="x-tag t-soft">고객 안내 문구 (문자·SNS)</span></div><div class="x-draft">' + esc(o.cust) + '</div><div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" data-wcopy="0">복사</button></div></div>' +
+    '<div class="x-item"><div class="x-meta"><span class="x-tag t-soft">매장 앞 A4 공지</span></div><div class="x-draft">' + esc(o.a4) + '</div><div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" data-wcopy="1">복사</button></div></div>' +
+    '<div class="x-item"><div class="x-meta"><span class="x-tag t-soft">직원·현장 안전 공지</span></div><div class="x-draft">' + esc(o.staff) + '</div><div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" data-wcopy="2">복사</button></div></div>' +
+    '<p class="x-hint">※ 날씨 정보는 입력값 기준의 규칙 기반 판단이에요. 기상특보 발령·대피·작업중지 등 법적 의무는 관할 기관·공식 공고를 확인하세요.</p>';
+}
+
+/* ---------- 아침 브리핑 탭 초기화 ---------- */
+function xSampleInbox() {
+  var now = new Date();
+  function ago(h) {
+    var d = new Date(now.getTime() - h * 3600000);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  return [
+    { ch: '톡 메시지', who: '김○○', text: '오늘 저녁 7시 4명 예약 되나요? 창가 자리면 좋겠어요.', kind: 'auto', at: ago(9) },
+    { ch: '문자', who: '박○○', text: '어제 주문한 케이크 아직 입금 못 했어요. 계좌번호 다시 알려주세요.', kind: 'auto', at: ago(7) },
+    { ch: '포털 예약', who: '이○○', text: '환불 언제 되나요? 3일 전에 예약 취소했는데 아직 연락이 없네요. 실망입니다.', kind: 'auto', at: ago(11) },
+    { ch: 'SNS', who: 'SNS DM', text: '주차 가능한가요? 주말에 2시쯤 갈 것 같아요.', kind: 'auto', at: ago(5) },
+    { ch: '전화', who: '최○○', text: '오늘 영업시간 몇 시까지인가요?', kind: 'auto', at: ago(0.4) }
+  ];
+}
+function xInitMorning() {
+  var when = $('#mWhen');
+  if (when && !when.value) {
+    var d = new Date(Date.now() - 8 * 3600000);
+    when.value = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  var toneSel = $('#mTone');
+  if (toneSel) { toneSel.value = xTone || 'friendly'; toneSel.addEventListener('change', function () { xTone = toneSel.value; save(XLS.tone, xTone); xRenderBrief(); }); }
+  var addBtn = $('#mAddBtn');
+  if (addBtn) addBtn.addEventListener('click', function () {
+    var txt = ($('#mText').value || '').trim();
+    if (!txt) { toast('받은 내용을 적어 주세요.'); $('#mText').focus(); return; }
+    var atv = $('#mWhen').value || xNowDTL();
+    xInbox.push({ id: uid('in'), ch: $('#mChannel').value, who: ($('#mWho').value || '').trim(), text: txt, kind: xClassify(txt, $('#mKind').value), at: atv, answered: false, converted: false });
+    xSaveInbox();
+    $('#mText').value = ''; $('#mWho').value = '';
+    xRenderMorning();
+    toast('접수했습니다. 아침 브리핑에 정리했어요.');
+  });
+  var sBtn = $('#mSampleBtn');
+  if (sBtn) sBtn.addEventListener('click', function () {
+    xSampleInbox().forEach(function (it) { xInbox.push({ id: uid('in'), ch: it.ch, who: it.who, text: it.text, kind: xClassify(it.text, it.kind), at: it.at, answered: false, converted: false }); });
+    xSaveInbox(); xRenderMorning(); toast('샘플 문의 5건을 불러왔어요.');
+  });
+  var cBtn = $('#mClearDoneBtn');
+  if (cBtn) cBtn.addEventListener('click', function () {
+    var before = xInbox.length;
+    xInbox = xInbox.filter(function (i) { return !i.answered; });
+    xSaveInbox(); xRenderMorning();
+    toast(before === xInbox.length ? '답변 완료로 표시한 항목이 없어요.' : '답변 완료 항목을 비웠어요.');
+  });
+  var briefEl = $('#mBrief');
+  if (briefEl) briefEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act'), it = xFindInbox(b.getAttribute('data-id')); if (!it) return;
+    if (act === 'copy') { var dr = xDraftReply(it); copyText(dr.text, '답장 초안을 복사했어요. 붙여넣을 곳에 붙여 주세요.'); }
+    else if (act === 'done') { it.answered = !it.answered; xSaveInbox(); xRenderMorning(); toast(it.answered ? '답변 완료로 표시했어요.' : '미응답으로 되돌렸어요.'); }
+    else if (act === 'convert') { it.converted = !it.converted; if (it.converted) it.answered = true; xSaveInbox(); xRenderMorning(); toast(it.converted ? '예약·주문 전환으로 표시했어요.' : '전환 표시를 해제했어요.'); }
+    else if (act === 'del') { xInbox = xInbox.filter(function (i) { return i.id !== it.id; }); xSaveInbox(); xRenderMorning(); toast('삭제했어요.'); }
+  });
+  var followEl = $('#mFollow');
+  if (followEl) followEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act="copyfollow"]'); if (!b) return;
+    var it = xFindInbox(b.getAttribute('data-id')); if (!it) return;
+    copyText(xFollowStep(xHoursSince(it.at)).msg, '후속 문구를 복사했어요.');
+  });
+  var bc = $('#mBriefCopy');
+  if (bc) bc.addEventListener('click', function () { copyText(xBriefPlainText(), '아침 브리핑을 복사했어요.'); });
+  var snap = $('#mSnapBtn');
+  if (snap) snap.addEventListener('click', function () {
+    var s = xWeekStats();
+    var d = new Date();
+    xWeeklySnaps.push({ label: (d.getMonth() + 1) + '/' + d.getDate(), n: s.n, ans: s.ans, conv: s.conv, convRate: s.convRate });
+    if (xWeeklySnaps.length > 12) xWeeklySnaps = xWeeklySnaps.slice(-12);
+    save(XLS.weekly, xWeeklySnaps);
+    xRenderWeekly(); toast('이번 주 스냅샷을 저장했어요.');
+  });
+  // 날씨
+  ['wIndustry', 'wKind', 'wStart', 'wEnd', 'wMemo'].forEach(function (id) {
+    var el = $('#' + id); if (!el) return;
+    var map = { wIndustry: 'industry', wKind: 'kind', wStart: 'start', wEnd: 'end', wMemo: 'memo' };
+    if (xWx[map[id]] != null) el.value = xWx[map[id]];
+    el.addEventListener('change', function () { xWx[map[id]] = el.value; save(XLS.wx, xWx); xRenderWeather(); });
+  });
+  var wb = $('#wRunBtn');
+  if (wb) wb.addEventListener('click', function () {
+    xWx.industry = $('#wIndustry').value; xWx.kind = $('#wKind').value; xWx.start = $('#wStart').value; xWx.end = $('#wEnd').value; xWx.memo = $('#wMemo').value;
+    save(XLS.wx, xWx); xRenderWeather(); toast('영업 판단과 공지문을 만들었어요.');
+  });
+  var wo = $('#wOut');
+  if (wo) wo.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wcopy]'); if (!b) return;
+    var i = +b.getAttribute('data-wcopy');
+    if (xWOutTexts[i]) copyText(xWOutTexts[i], '공지문을 복사했어요.');
+  });
+  xRenderWeatherFromState();
+}
+function xRenderWeatherFromState() {
+  var ind = $('#wIndustry'); if (!ind) return;
+  ind.value = xWx.industry || 'cafe'; $('#wKind').value = xWx.kind || 'clear';
+  if (xWx.start) $('#wStart').value = xWx.start; if (xWx.end) $('#wEnd').value = xWx.end; if (xWx.memo) $('#wMemo').value = xWx.memo;
+  xRenderWeather();
+}
+function xRenderMorning() { xRenderMStats(); xRenderBrief(); xRenderFollow(); xRenderWeekly(); }
+
+/* =====================================================================
+   한줄점장 v1.1 신규 모듈 ② 원가·인력 (16-1 · 18-2)
+   식자재 단가 인상 감지 · 메뉴가 방어 · 수급 · 알바 스케줄 · 수요 예측 · 운전자본
+   ===================================================================== */
+var xIng = load(XLS.ing, []);
+if (!Array.isArray(xIng)) xIng = [];
+var xMenus = load(XLS.menus, []);
+if (!Array.isArray(xMenus)) xMenus = [];
+var xStock = load(XLS.stock, []);
+if (!Array.isArray(xStock)) xStock = [];
+var xStaff = load(XLS.staff, []);
+if (!Array.isArray(xStaff)) xStaff = [];
+var xShifts = load(XLS.shifts, []);
+if (!Array.isArray(xShifts)) xShifts = [];
+var xDemand = load(XLS.demand, { base: [52, 30, 32, 36, 40, 55, 70], wx: 'clear', event: 0 });
+var xCapital = load(XLS.capital, { fixed: 4500000, varRate: 38, sales: 12000000, cash: 3000000, recv: 1500000 });
+var xPhotoData = '';
+
+function xRound1(n) { return Math.round(n * 10) / 10; }
+function xParseQty(s) {
+  var m = String(s || '').match(/(\d+(?:\.\d+)?)\s*(kg|KG|g|G|L|l|ml|mL|ML|개|박스|봉|포|장|롤|캔|병|ea)?/);
+  if (!m) return { qty: 1, unit: '개' };
+  var unit = m[2] || '개';
+  if (unit === 'KG') unit = 'kg'; if (unit === 'G') unit = 'g'; if (unit === 'L') unit = 'L'; if (unit === 'l') unit = 'L';
+  if (unit === 'ML' || unit === 'ml' || unit === 'mL') unit = 'ml';
+  return { qty: +m[1] || 1, unit: unit };
+}
+function xParseReceipt(text) {
+  var out = [];
+  String(text || '').split(/\r?\n/).forEach(function (line) {
+    line = line.trim(); if (!line) return;
+    var arr = line.split(/[,\t|]/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ''; });
+    var name, qtyStr, amtStr;
+    if (arr.length >= 3) { name = arr[0]; qtyStr = arr[1]; amtStr = arr[arr.length - 1]; }
+    else if (arr.length === 2) {
+      // "품목 금액" 또는 공백 구분 "품목 1kg 21000"
+      name = arr[0]; amtStr = arr[1]; qtyStr = '1개';
+    } else {
+      var m = line.match(/^(.+?)\s+(\d+(?:\.\d+)?\s*(?:kg|g|L|ml|개|박스|봉|포|장|롤|캔|병)?)\s+([\d,]+)\s*원?$/i);
+      if (m) { name = m[1]; qtyStr = m[2]; amtStr = m[3]; }
+      else {
+        var m2 = line.match(/^(.+?)\s+([\d,]+)\s*원?$/);
+        if (m2) { name = m2[1]; qtyStr = '1개'; amtStr = m2[2]; } else return;
+      }
+    }
+    var amt = xNum(amtStr, 0); if (!name || amt <= 0) return;
+    var q = xParseQty(qtyStr); if (!q.qty) q.qty = 1;
+    out.push({ name: name.replace(/\s+/g, ' ').trim().slice(0, 30), qty: q.qty, unit: q.unit, amount: amt, unitPrice: xRound1(amt / q.qty) });
+  });
+  return out;
+}
+function xIngChange(it) {
+  if (!it || !it.prev || it.prev <= 0) return null;
+  return xRound1(((it.unitPrice - it.prev) / it.prev) * 100);
+}
+function xRiseTh() { return Math.max(1, xNum($('#oRiseTh') ? $('#oRiseTh').value : 5, 5)); }
+function xApplyReceipt() {
+  var rows = xParseReceipt($('#oReceipt') ? $('#oReceipt').value : '');
+  if (!rows.length) { toast('「품목, 수량, 금액」 형식으로 한 줄 이상 적어 주세요.'); return; }
+  var today = todayISO();
+  rows.forEach(function (r) {
+    var found = null;
+    for (var i = 0; i < xIng.length; i++) if (xIng[i].name === r.name) { found = xIng[i]; break; }
+    if (found) {
+      found.prev = found.unitPrice; found.prevAt = found.at;
+      found.qty = r.qty; found.unit = r.unit; found.amount = r.amount; found.unitPrice = r.unitPrice; found.at = today;
+    } else {
+      xIng.push({ name: r.name, qty: r.qty, unit: r.unit, amount: r.amount, unitPrice: r.unitPrice, prev: null, prevAt: '', at: today });
+    }
+  });
+  save(XLS.ing, xIng);
+  xRenderOps();
+  var rises = xIng.filter(function (it) { var c = xIngChange(it); return c != null && c >= xRiseTh(); });
+  toast(rows.length + '개 품목 반영 · 인상 경보 ' + rises.length + '품목');
+}
+function xIngRowHTML(it) {
+  var c = xIngChange(it);
+  var th = xRiseTh();
+  var cTxt = c == null ? '첫 기록' : ((c > 0 ? '+' : '') + c + '%');
+  var cCls = c == null ? 'x-flat' : (c > 0 ? (c >= th ? 'x-up' : 'x-warn') : (c < 0 ? 'x-down' : 'x-flat'));
+  var st = c == null ? '<span class="x-tag t-soft">기준 저장</span>' : (c >= th ? '<span class="x-tag t-urgent">▲ 인상 경보</span>' : (c < 0 ? '<span class="x-tag t-ok">▼ 인하</span>' : '<span class="x-tag t-soft">유지</span>'));
+  return '<tr>' +
+    '<td class="wrap"><b>' + esc(it.name) + '</b></td>' +
+    '<td>' + esc(it.unit) + '</td>' +
+    '<td class="num">' + (it.prev == null ? '-' : xWon(it.prev) + ' /' + esc(it.unit)) + '</td>' +
+    '<td class="num"><b>' + xWon(it.unitPrice) + ' /' + esc(it.unit) + '</b></td>' +
+    '<td class="num ' + cCls + '">' + cTxt + '</td>' +
+    '<td>' + st + '</td>' +
+    '<td class="num"><button type="button" class="x-link" data-ingdel="' + esc(it.name) + '">삭제</button></td>' +
+  '</tr>';
+}
+function xRenderIngList() {
+  var el = $('#oIngList'); if (!el) return;
+  if (!xIng.length) { el.innerHTML = '<div class="x-empty">아직 저장된 식자재 단가가 없어요. [샘플 거래명세서]를 눌러 먼저 체험해 보세요.</div>'; xFillIngSelect(); return; }
+  var th = xRiseTh();
+  var rises = xIng.filter(function (it) { var c = xIngChange(it); return c != null && c >= th; });
+  var falls = xIng.filter(function (it) { var c = xIngChange(it); return c != null && c < 0; });
+  el.innerHTML =
+    '<div class="x-stats" style="margin-bottom:8px">' +
+      '<div class="x-stat"><b>' + xIng.length + '개</b><span>기록된 식자재</span></div>' +
+      '<div class="x-stat"><b class="x-danger">' + rises.length + '개</b><span>인상 경보 (기준 ' + th + '%↑)</span></div>' +
+      '<div class="x-stat"><b class="x-ok">' + falls.length + '개</b><span>단가 인하</span></div>' +
+    '</div>' +
+    '<div class="x-table-wrap"><table class="x-table tight"><thead><tr><th>품목</th><th>단위</th><th class="num">지난 단가</th><th class="num">이번 단가</th><th class="num">변동</th><th>상태</th><th></th></tr></thead><tbody>' +
+    xIng.map(xIngRowHTML).join('') +
+    '</tbody></table></div>' +
+    '<div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" id="oBriefCopyBtn">원가 브리핑 문구 복사</button></div>' +
+    '<p class="x-hint">※ 지난 단가와 비교한 단순 계산이에요. 단위(kg·개·L)가 바뀌면 같은 품목명이라도 단가가 달라 보일 수 있으니 단위를 맞춰 적어 주세요.</p>';
+  xFillIngSelect();
+}
+function xFillIngSelect() {
+  var sel = $('#oMenuIng'); if (!sel) return;
+  var cur = sel.value;
+  if (!xIng.length) { sel.innerHTML = '<option value="">(먼저 식자재 단가를 넣어 주세요)</option>'; return; }
+  sel.innerHTML = xIng.map(function (it) { return '<option value="' + esc(it.name) + '">' + esc(it.name) + (xIngChange(it) != null ? ' (' + (xIngChange(it) > 0 ? '+' : '') + xIngChange(it) + '%)' : '') + '</option>'; }).join('');
+  if (cur && xIng.some(function (it) { return it.name === cur; })) sel.value = cur;
+}
+function xCostBriefText() {
+  var th = xRiseTh();
+  var rises = xIng.filter(function (it) { var c = xIngChange(it); return c != null && c >= th; });
+  var lines = ['[' + getStore() + ' 식자재 단가 브리핑 · ' + korDate(todayISO(), { year: true }) + ']'];
+  if (!rises.length) lines.push('· 경보 기준(' + th + '%)을 넘는 인상 품목이 없어요.');
+  else {
+    lines.push('· 단가 인상 ' + rises.length + '품목:');
+    rises.forEach(function (it) { lines.push('  - ' + it.name + ': ' + xWon(it.prev) + ' → ' + xWon(it.unitPrice) + ' (+' + xIngChange(it) + '%)'); });
+  }
+  xMenus.forEach(function (m) { lines.push('· ' + m.name + ': ' + xMenuDefense(m).line); });
+  return lines.join('\n');
+}
+function xMenuDefense(m) {
+  var ing = null; for (var i = 0; i < xIng.length; i++) if (xIng[i].name === m.ing) { ing = xIng[i]; break; }
+  var chg = ing ? (xIngChange(ing) || 0) : 0;
+  var delta = m.cost * (m.share / 100) * (chg / 100);
+  var newCost = m.cost + delta;
+  var marginNow = m.price > 0 ? (m.price - m.cost) / m.price * 100 : 0;
+  var marginAfter = m.price > 0 ? (m.price - newCost) / m.price * 100 : 0;
+  var rec = marginNow < 100 ? newCost / (1 - marginNow / 100) : m.price;
+  var recRounded = Math.ceil(rec / 100) * 100;
+  var inc = recRounded - m.price;
+  var line = chg > 0 ? ('원가 ' + xWon(m.cost) + '→' + xWon(newCost) + ' (' + (chg > 0 ? '+' : '') + xPct(delta) + '원), 마진 ' + xPct(marginNow) + '%→' + xPct(marginAfter) + '% · 마진 유지 권장가 ' + xWon(recRounded) + ' (+' + xWon(inc) + ')') : '주요 식자재 단가 변동 없음 (마진 ' + xPct(marginNow) + '%)';
+  return { chg: chg, delta: delta, newCost: newCost, marginNow: marginNow, marginAfter: marginAfter, rec: recRounded, inc: inc, line: line };
+}
+function xRenderMenuOut() {
+  var el = $('#oMenuOut'); if (!el) return;
+  if (!xMenus.length) { el.innerHTML = '<div class="x-empty">추가한 메뉴가 없어요. [샘플 메뉴]로 먼저 체험해 보세요.</div>'; return; }
+  var rows = xMenus.map(function (m) {
+    var d = xMenuDefense(m);
+    var afterCls = d.marginAfter < 0 ? 'x-danger' : (d.marginAfter < d.marginNow - 0.05 ? 'x-warn' : 'x-flat');
+    return '<tr>' +
+      '<td class="wrap"><b>' + esc(m.name) + '</b></td>' +
+      '<td class="num">' + xWon(m.price) + '</td>' +
+      '<td class="num">' + xWon(m.cost) + '</td>' +
+      '<td class="num">' + xWon(d.newCost) + (d.chg > 0 ? ' <span class="x-up">(+' + xPct(d.delta) + ')</span>' : '') + '</td>' +
+      '<td class="num">' + xPct(d.marginNow) + '%</td>' +
+      '<td class="num ' + afterCls + '">' + xPct(d.marginAfter) + '%</td>' +
+      '<td class="num"><b>' + (d.chg > 0 ? xWon(d.rec) + ' <span class="x-up">(+' + xWon(d.inc) + ')</span>' : '-') + '</b></td>' +
+      '<td class="wrap">' + (d.chg > 0 ? (d.marginAfter < 0 ? '<span class="x-tag t-urgent">적자 — 가격 조정 필요</span>' : (d.inc > 0 ? '<span class="x-tag t-unpaid">가격 조정 검토</span>' : '<span class="x-tag t-ok">현 가격 방어 가능</span>')) : '<span class="x-tag t-soft">변동 없음</span>') + '</td>' +
+      '<td class="num"><button type="button" class="x-link" data-menudel="' + esc(m.id) + '">삭제</button></td>' +
+    '</tr>';
+  }).join('');
+  el.innerHTML = '<div class="x-table-wrap"><table class="x-table"><thead><tr><th>메뉴</th><th class="num">판매가</th><th class="num">현재 원가</th><th class="num">인상 후 원가</th><th class="num">현재 마진</th><th class="num">유지 시 마진</th><th class="num">권장가 (마진 유지)</th><th>판단</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="x-hint">권장가 = 인상 후 원가 ÷ (1 − 현재 마진율), 100원 단위 올림. 실제 가격엔 인건비·임대료·경쟁 매장 가격을 함께 보고 정하세요.</p>';
+}
+function xRenderStock() {
+  var el = $('#oStockOut'); if (!el) return;
+  if (!xStock.length) { el.innerHTML = '<div class="x-empty">등록한 품목이 없어요. [샘플]을 눌러 보세요.</div>'; return; }
+  var need = 0;
+  var rows = xStock.map(function (s) {
+    var perDay = s.weekly / 7;
+    var rop = perDay * s.lead + s.safe;
+    var isNeed = s.qty <= rop;
+    if (isNeed) need++;
+    var sug = Math.max(0, Math.ceil(s.weekly * 2 + s.safe - s.qty));
+    return '<tr>' +
+      '<td class="wrap"><b>' + esc(s.name) + '</b></td>' +
+      '<td class="num">' + s.qty + '</td><td class="num">' + s.safe + '</td><td class="num">' + s.weekly + '</td><td class="num">' + s.lead + '일</td>' +
+      '<td class="num"><b>' + (Math.round(rop * 10) / 10) + '</b></td>' +
+      '<td>' + (isNeed ? '<span class="x-tag t-urgent">발주 필요</span>' : '<span class="x-tag t-ok">적정</span>') + '</td>' +
+      '<td class="num">' + (isNeed ? '<b>' + sug + '</b>' : '-') + '</td>' +
+      '<td class="num"><button type="button" class="x-link" data-stockdel="' + esc(s.id) + '">삭제</button></td>' +
+    '</tr>';
+  }).join('');
+  el.innerHTML = '<div class="x-stats" style="margin-bottom:8px"><div class="x-stat"><b>' + xStock.length + '품목</b><span>등록 재고</span></div><div class="x-stat"><b class="x-danger">' + need + '품목</b><span>오늘 발주 필요</span></div></div>' +
+    '<div class="x-table-wrap"><table class="x-table"><thead><tr><th>품목</th><th class="num">현재 재고</th><th class="num">안전재고</th><th class="num">주간 사용</th><th class="num">리드타임</th><th class="num">발주점</th><th>상태</th><th class="num">발주 제안</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="x-hint">발주 제안 = 「2주 사용량 + 안전재고 − 현재 재고」. 실제 발주량은 공급처 최소 주문 단위·유통기한을 확인해 조정하세요.</p>';
+}
+function xHM(t) { var p = String(t || '').split(':'); return (+p[0]) * 60 + (+p[1]); }
+function xShiftHours(sh) {
+  var a = xHM(sh.start), b = xHM(sh.end);
+  if (isNaN(a) || isNaN(b)) return 0;
+  var h = (b - a) / 60; if (h <= 0) h += 24;
+  return h;
+}
+function xRenderShift() {
+  var sel = $('#oShiftStaff'); if (!sel) return;
+  var cur = sel.value;
+  sel.innerHTML = xStaff.length ? xStaff.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('') : '<option value="">(직원을 먼저 추가)</option>';
+  if (cur && xStaff.some(function (s) { return s.id === cur; })) sel.value = cur;
+  var el = $('#oShiftOut'); if (!el) return;
+  var dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+  if (!xStaff.length) { el.innerHTML = '<div class="x-empty">직원을 추가하면 스케줄표가 만들어져요.</div>'; return; }
+  var totalCost = 0;
+  var cards = xStaff.map(function (s) {
+    var hrs = 0;
+    xShifts.forEach(function (sh) { if (sh.sid === s.id) hrs += xShiftHours(sh); });
+    var pay = hrs * s.wage;
+    var hol = hrs >= 15 ? (Math.min(hrs, 40) / 40) * 8 * s.wage : 0;
+    totalCost += pay + hol;
+    var flags = [];
+    if (hrs >= 15) flags.push('<span class="x-tag t-soft">주휴수당 대상</span>');
+    if (hrs > 52) flags.push('<span class="x-tag t-urgent">주 52시간 초과 — 확인 필요</span>');
+    if (hrs === 0) flags.push('<span class="x-tag t-soft">배정 없음</span>');
+    return '<div class="x-item"><div class="x-meta"><b>' + esc(s.name) + '</b><span>시급 ' + xWon(s.wage) + '</span>' + flags.join(' ') + '</div>' +
+      '<div class="x-text">근로 ' + xPct(hrs) + '시간 · 급여 ' + xWon(pay) + (hol ? ' + 주휴수당 추정 ' + xWon(hol) : '') + '</div>' +
+      '</div>';
+  }).join('');
+  var grid = '';
+  xStaff.forEach(function (s) {
+    grid += '<tr><td class="wrap"><b>' + esc(s.name) + '</b></td>';
+    for (var d = 1; d <= 7; d++) {
+      var dd = d % 7;
+      var list = xShifts.filter(function (sh) { return sh.sid === s.id && +sh.day === dd; });
+      grid += '<td class="wrap">' + (list.length ? list.map(function (sh) { return esc(sh.start) + '~' + esc(sh.end); }).join('<br>') : '<span class="x-flat">-</span>') + '</td>';
+    }
+    grid += '</tr>';
+  });
+  el.innerHTML = '<div class="x-grid2">' + cards + '</div>' +
+    '<div class="x-table-wrap"><table class="x-table"><thead><tr><th>직원</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th></tr></thead><tbody>' + grid + '</tbody></table></div>' +
+    '<p class="x-hint" style="font-weight:800;color:var(--ink2)">주간 예상 인건비: ' + xWon(totalCost) + ' (주휴수당 추정 포함 · 주 15시간 이상은 주휴수당 대상, 40시간 상한)</p>' +
+    '<p class="x-hint">※ 일반적인 근로기준법 기준의 간이 추정이에요. 최저임금·가산수당·근로계약·5인 이상 사업장 여부에 따라 달라질 수 있으니 노무사·관할 고용노동관서에 확인하세요.</p>' +
+    (xShifts.length ? '<div class="x-subbtns">' + xShifts.map(function (sh) { var st = null; xStaff.forEach(function (s) { if (s.id === sh.sid) st = s; }); return '<button type="button" class="x-link" data-shiftdel="' + esc(sh.id) + '">' + esc(st ? st.name : '?') + ' ' + dayNames[+sh.day] + ' ' + esc(sh.start) + '~' + esc(sh.end) + ' ✕</button>'; }).join('') + '</div>' : '');
+}
+function xRenderDemand() {
+  var el = $('#oDemOut'); if (!el) return;
+  var mult = { clear: 1, rain: 0.85, storm: 0.7, cold: 0.8, heat: 0.9 }[xDemand.wx] || 1;
+  var names = ['일', '월', '화', '수', '목', '금', '토'];
+  var total = 0;
+  var rows = xDemand.base.map(function (b, i) {
+    var f = Math.round(xNum(b, 0) * mult);
+    total += f;
+    var staff = Math.max(1, Math.ceil(f / 30));
+    var memo = f >= 60 ? '원두·베이커리 여유 준비' : (f >= 40 ? '평소 준비' : '발주 줄이기 검토');
+    return '<tr><td>' + names[i] + '요일</td><td class="num">' + xNum(b, 0) + '</td><td class="num"><b>' + f + '</b></td><td class="num">' + staff + '명</td><td class="wrap">' + memo + '</td></tr>';
+  }).join('');
+  var ev = xNum(xDemand.event, 0);
+  el.innerHTML = '<div class="x-stats" style="margin-bottom:8px"><div class="x-stat"><b>' + (total + ev) + '명</b><span>이번 주 예상 손님' + (ev ? ' (행사 +' + ev + ' 포함)' : '') + '</span></div><div class="x-stat"><b>' + (mult === 1 ? '보정 없음' : ('× ' + mult)) + '</b><span>날씨 보정</span></div><div class="x-stat"><b>' + Math.max(1, Math.ceil((total / 7) / 30)) + '명</b><span>하루 평균 추천 인력</span></div></div>' +
+    '<div class="x-table-wrap"><table class="x-table"><thead><tr><th>요일</th><th class="num">평소 손님</th><th class="num">예상 손님</th><th class="num">추천 인력</th><th>준비 메모</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    (ev ? '<p class="x-hint">행사·체험단 ' + ev + '명은 손님이 몰리는 요일(주말)에 더해 잡으세요.</p>' : '') +
+    '<p class="x-hint">※ 평소 손님 수 × 날씨 보정(비 −15% · 호우·대설 −30% · 한파 −20% · 폭염 −10%)의 규칙 기반 추정이에요. POS·날씨 API 실데이터가 아니에요.</p>';
+}
+function xRenderCapital() {
+  var el = $('#oCapOut'); if (!el) return;
+  var c = xCapital;
+  var inflow = c.sales * (1 - c.varRate / 100) / 4;
+  var fixedW = c.fixed / 4;
+  var bal = c.cash; var min = bal; var rows = ''; var brokeAt = 0;
+  for (var w = 1; w <= 4; w++) {
+    var recv = w === 1 ? c.recv : 0;
+    bal = bal + inflow + recv - fixedW;
+    if (bal < min) min = bal;
+    if (bal < 0 && !brokeAt) brokeAt = w;
+    rows += '<tr><td>' + w + '주차</td><td class="num">' + xWon(inflow + recv) + '</td><td class="num">' + xWon(fixedW) + '</td><td class="num"><b class="' + (bal < 0 ? 'x-danger' : 'x-ok') + '">' + xWon(bal) + '</b></td></tr>';
+  }
+  el.innerHTML = '<div class="x-stats" style="margin-bottom:8px">' +
+      '<div class="x-stat"><b>주 ' + xWon(inflow) + '</b><span>예상 매출 입금</span></div>' +
+      '<div class="x-stat"><b>주 ' + xWon(fixedW) + '</b><span>고정비 지출</span></div>' +
+      '<div class="x-stat"><b class="' + (min < 0 ? 'x-danger' : 'x-ok') + '">' + xWon(min) + '</b><span>4주 중 최저 잔고</span></div>' +
+    '</div>' +
+    '<div class="x-table-wrap"><table class="x-table"><thead><tr><th>주차</th><th class="num">입금 (정산·미수 포함)</th><th class="num">고정비</th><th class="num">주말 잔고</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    (min < 0 ? '<p class="x-hint" style="color:var(--danger);font-weight:800">⚠ 운전자금 부족 예상: 최대 ' + xWon(-min) + ' 부족' + (brokeAt ? ' (' + brokeAt + '주차에 잔고 0 아래)' : '') + '. ' + (c.recv ? '정산·미수금 입금 시점을 앞당기거나 고정비 지출을 조정해 보세요.' : '카드 정산 주기 확인·단기 여유자금을 미리 확보하세요.') + '</p>'
+      : '<p class="x-hint" style="color:#0B7A5F;font-weight:800">✓ 4주 내 현금 잔고가 0 아래로 떨어지지 않아요. 최저 잔고 ' + xWon(min) + '</p>') +
+    '<p class="x-hint">※ 매출·고정비가 매주 똑같다고 가정한 단순 추정이에요. 세금·4대보험·대출 상환·성수기 변동은 따로 넣어서 확인하세요.</p>';
+}
+function xRenderOps() { xRenderIngList(); xRenderMenuOut(); xRenderStock(); xRenderShift(); xRenderDemand(); xRenderCapital(); }
+function xSampleIng(A) {
+  return [
+    '원두 하우스블렌드, 1kg, 21000',
+    '우유 1L, 12개, 27600',
+    '생크림 1L, 1L, 4800',
+    '테이크아웃 컵 16oz, 1000개, 45000',
+    '바닐라 시럽, 1L, 13500'
+  ];
+}
+function xInitOps() {
+  // 샘플: 지난 단가가 있는 상태를 만들기 위해 두 번 반영하는 대신, 첫 샘플은 기준 단가만 심고 두 번째 샘플에서 인상 감지
+  var sBtn = $('#oIngSampleBtn');
+  if (sBtn) sBtn.addEventListener('click', function () {
+    var first = [
+      '원두 하우스블렌드, 1kg, 18600',
+      '우유 1L, 12개, 25200',
+      '생크림 1L, 1L, 4800',
+      '테이크아웃 컵 16oz, 1000개, 42000',
+      '바닐라 시럽, 1L, 13500'
+    ];
+    var had = xIng.length;
+    var today = todayISO();
+    first.forEach(function (line) {
+      var r = xParseReceipt(line)[0]; if (!r) return;
+      if (!xIng.some(function (it) { return it.name === r.name; })) {
+        xIng.push({ name: r.name, qty: r.qty, unit: r.unit, amount: r.amount, unitPrice: r.unitPrice, prev: null, prevAt: '', at: addDaysISO(-7, today) });
+      }
+    });
+    save(XLS.ing, xIng);
+    // 두 번째 샘플(이번 주 거래명세서)을 입력창에 채워 준다
+    $('#oReceipt').value = xSampleIng().join('\n');
+    xRenderOps();
+    toast(had ? '지난주 기준 단가를 보충했어요. [단가 반영]을 눌러 이번 주 인상을 감지해 보세요.' : '지난주 기준 단가 5품목을 넣었어요. 이제 [단가 반영]을 눌러 인상을 감지해 보세요.');
+  });
+  var ap = $('#oIngApplyBtn');
+  if (ap) ap.addEventListener('click', xApplyReceipt);
+  var th = $('#oRiseTh');
+  if (th) th.addEventListener('input', function () { xRenderIngList(); xRenderMenuOut(); });
+  var ph = $('#oReceiptPhoto');
+  if (ph) ph.addEventListener('change', function () {
+    var f = ph.files && ph.files[0]; if (!f) return;
+    if (f.size > 6 * 1024 * 1024) { toast('사진이 너무 커요(6MB 이하).'); ph.value = ''; return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      xPhotoData = fr.result;
+      $('#oPhotoPrev').innerHTML = '<img class="x-photo" alt="첨부한 영수증 사진 미리보기" src="' + String(xPhotoData) + '"><div class="x-hint">사진은 이 화면에서만 보여요 (저장·전송 안 함). 품목과 금액을 위 칸에 옮겨 적어 주세요.</div>';
+      toast('사진을 미리 보기로 열었어요. 품목·금액을 옮겨 적어 주세요.');
+    };
+    fr.readAsDataURL(f);
+  });
+  var il = $('#oIngList');
+  if (il) il.addEventListener('click', function (e) {
+    var d = e.target.closest('[data-ingdel]');
+    if (d) { var nm = d.getAttribute('data-ingdel'); xIng = xIng.filter(function (it) { return it.name !== nm; }); save(XLS.ing, xIng); xRenderOps(); toast('삭제했어요.'); return; }
+    if (e.target.closest('#oBriefCopyBtn')) copyText(xCostBriefText(), '원가 브리핑 문구를 복사했어요.');
+  });
+  var mAdd = $('#oMenuAddBtn');
+  if (mAdd) mAdd.addEventListener('click', function () {
+    var name = ($('#oMenuName').value || '').trim(); var price = xNum($('#oMenuPrice').value, 0); var cost = xNum($('#oMenuCost').value, 0);
+    if (!name || price <= 0 || cost <= 0) { toast('메뉴명·판매가격·원가를 모두 적어 주세요.'); return; }
+    xMenus.push({ id: uid('mn'), name: name, price: price, cost: cost, ing: $('#oMenuIng').value || '', share: Math.min(100, Math.max(1, xNum($('#oMenuShare').value, 40))) });
+    save(XLS.menus, xMenus); $('#oMenuName').value = ''; $('#oMenuPrice').value = ''; $('#oMenuCost').value = ''; xRenderOps(); toast('메뉴를 추가했어요.');
+  });
+  var mS = $('#oMenuSampleBtn');
+  if (mS) mS.addEventListener('click', function () {
+    if (!xIng.length) { toast('먼저 ①에서 식자재 단가를 넣어 주세요.'); return; }
+    var ingNames = xIng.map(function (i) { return i.name; });
+    var sample = [
+      { name: '카페라떼', price: 5000, cost: 1450, ing: ingNames[1] || ingNames[0], share: 55 },
+      { name: '아메리카노', price: 3800, cost: 780, ing: ingNames[0], share: 70 },
+      { name: '크림라떼', price: 5600, cost: 1900, ing: ingNames[2] || ingNames[0], share: 30 }
+    ];
+    sample.forEach(function (s) { if (!xMenus.some(function (m) { return m.name === s.name; })) xMenus.push({ id: uid('mn'), name: s.name, price: s.price, cost: s.cost, ing: s.ing, share: s.share }); });
+    save(XLS.menus, xMenus); xRenderOps(); toast('샘플 메뉴 3개를 넣었어요.');
+  });
+  var mo = $('#oMenuOut');
+  if (mo) mo.addEventListener('click', function (e) { var d = e.target.closest('[data-menudel]'); if (!d) return; var id = d.getAttribute('data-menudel'); xMenus = xMenus.filter(function (m) { return m.id !== id; }); save(XLS.menus, xMenus); xRenderOps(); toast('메뉴를 삭제했어요.'); });
+  // 재고
+  var sAdd = $('#oStockAddBtn');
+  if (sAdd) sAdd.addEventListener('click', function () {
+    var name = ($('#oStockName').value || '').trim(); if (!name) { toast('품목 이름을 적어 주세요.'); return; }
+    xStock.push({ id: uid('st'), name: name, qty: xNum($('#oStockQty').value, 0), safe: xNum($('#oStockSafe').value, 0), weekly: xNum($('#oStockWeekly').value, 0), lead: xNum($('#oStockLead').value, 2) });
+    save(XLS.stock, xStock); $('#oStockName').value = ''; xRenderStock(); toast('품목을 추가했어요.');
+  });
+  var sS = $('#oStockSampleBtn');
+  if (sS) sS.addEventListener('click', function () {
+    [['우유 1L', 8, 6, 24, 2], ['생크림 1L', 2, 3, 7, 2], ['테이크아웃 컵 16oz', 400, 300, 900, 4], ['원두 하우스블렌드(kg)', 1.5, 1, 3, 3]].forEach(function (a) {
+      if (!xStock.some(function (s) { return s.name === a[0]; })) xStock.push({ id: uid('st'), name: a[0], qty: a[1], safe: a[2], weekly: a[3], lead: a[4] });
+    });
+    save(XLS.stock, xStock); xRenderStock(); toast('샘플 재고 4품목을 넣었어요.');
+  });
+  var so = $('#oStockOut');
+  if (so) so.addEventListener('click', function (e) { var d = e.target.closest('[data-stockdel]'); if (!d) return; var id = d.getAttribute('data-stockdel'); xStock = xStock.filter(function (s) { return s.id !== id; }); save(XLS.stock, xStock); xRenderStock(); toast('삭제했어요.'); });
+  // 알바
+  var stAdd = $('#oStaffAddBtn');
+  if (stAdd) stAdd.addEventListener('click', function () {
+    var nm = ($('#oStaffName').value || '').trim(); if (!nm) { toast('알바 이름을 적어 주세요.'); return; }
+    xStaff.push({ id: uid('sf'), name: nm, wage: xNum($('#oStaffWage').value, 10320) });
+    save(XLS.staff, xStaff); $('#oStaffName').value = ''; xRenderShift(); toast('직원을 추가했어요.');
+  });
+  var shAdd = $('#oShiftAddBtn');
+  if (shAdd) shAdd.addEventListener('click', function () {
+    if (!xStaff.length) { toast('먼저 직원을 추가해 주세요.'); return; }
+    xShifts.push({ id: uid('sh'), sid: $('#oShiftStaff').value, day: $('#oShiftDay').value, start: $('#oShiftStart').value || '10:00', end: $('#oShiftEnd').value || '15:00' });
+    save(XLS.shifts, xShifts); xRenderShift(); toast('근무 칸을 추가했어요.');
+  });
+  var sho = $('#oShiftOut');
+  if (sho) sho.addEventListener('click', function (e) { var d = e.target.closest('[data-shiftdel]'); if (!d) return; var id = d.getAttribute('data-shiftdel'); xShifts = xShifts.filter(function (s) { return s.id !== id; }); save(XLS.shifts, xShifts); xRenderShift(); toast('근무 칸을 삭제했어요.'); });
+  // 수요 예측
+  for (var i = 0; i < 7; i++) { var el = $('#oDem' + i); if (el) el.value = xDemand.base[i] != null ? xDemand.base[i] : ''; }
+  if ($('#oDemWx')) $('#oDemWx').value = xDemand.wx || 'clear';
+  if ($('#oDemEvent')) $('#oDemEvent').value = xDemand.event || 0;
+  var dRun = $('#oDemRunBtn');
+  if (dRun) dRun.addEventListener('click', function () {
+    xDemand.base = []; for (var k = 0; k < 7; k++) xDemand.base.push(xNum($('#oDem' + k).value, 0));
+    xDemand.wx = $('#oDemWx').value; xDemand.event = xNum($('#oDemEvent').value, 0);
+    save(XLS.demand, xDemand); xRenderDemand(); toast('수요 예측을 계산했어요.');
+  });
+  // 운전자본
+  if ($('#oCapFixed')) $('#oCapFixed').value = xCapital.fixed; if ($('#oCapVar')) $('#oCapVar').value = xCapital.varRate;
+  if ($('#oCapSales')) $('#oCapSales').value = xCapital.sales; if ($('#oCapCash')) $('#oCapCash').value = xCapital.cash; if ($('#oCapRecv')) $('#oCapRecv').value = xCapital.recv;
+  var cRun = $('#oCapRunBtn');
+  if (cRun) cRun.addEventListener('click', function () {
+    xCapital = { fixed: xNum($('#oCapFixed').value, 0), varRate: xNum($('#oCapVar').value, 0), sales: xNum($('#oCapSales').value, 0), cash: xNum($('#oCapCash').value, 0), recv: xNum($('#oCapRecv').value, 0) };
+    save(XLS.capital, xCapital); xRenderCapital(); toast('4주 현금 흐름을 계산했어요.');
+  });
+  xRenderOps();
+}
+
+/* =====================================================================
+   한줄점장 v1.1 신규 모듈 ③ 본부 뷰(16-2) · 고객 CRM·캠페인·지역 SEO(41-1 · 28-1)
+   ===================================================================== */
+var xStores = load(XLS.stores, []);
+if (!Array.isArray(xStores)) xStores = [];
+var xCrm = load(XLS.crm, []);
+if (!Array.isArray(xCrm)) xCrm = [];
+var xApproved = load('hanjul_v11_approved', {});
+if (!xApproved || typeof xApproved !== 'object') xApproved = {};
+var xSeo = load(XLS.seo, { checks: {}, region: '포항 흥해', cate: '카페', keyword: '' });
+if (!xSeo || typeof xSeo !== 'object') xSeo = { checks: {} };
+if (!xSeo.checks) xSeo.checks = {};
+
+/* ---------- 본부 뷰 (16-2) ---------- */
+function xStoreGrowth(s) { return s.prev > 0 ? ((s.sales - s.prev) / s.prev) * 100 : 0; }
+function xStoreEff(s) { return s.traffic > 0 ? s.sales / s.traffic : 0; }
+function xStoreRentRate(s) { return s.sales > 0 ? (s.rent / s.sales) * 100 : 0; }
+function xRenderHQ() {
+  var el = $('#hOut'); if (!el) return;
+  if (!xStores.length) { el.innerHTML = '<div class="x-empty" style="background:#fff;border:1px solid var(--line);border-radius:24px">점포가 없어요. [샘플 3개 점포]를 눌러 먼저 체험해 보세요.</div>'; return; }
+  var bySales = xStores.slice().sort(function (a, b) { return b.sales - a.sales; });
+  var byGrowth = xStores.slice().sort(function (a, b) { return xStoreGrowth(b) - xStoreGrowth(a); });
+  var byUnans = xStores.slice().sort(function (a, b) { return b.unans - a.unans; });
+  var byEff = xStores.slice().sort(function (a, b) { return xStoreEff(b) - xStoreEff(a); });
+  var byRent = xStores.slice().sort(function (a, b) { return xStoreRentRate(b) - xStoreRentRate(a); });
+  var totalSales = xStores.reduce(function (a, s) { return a + s.sales; }, 0);
+  var totalPrev = xStores.reduce(function (a, s) { return a + s.prev; }, 0);
+  var alerts = [];
+  xStores.forEach(function (s) {
+    if (s.unans >= 3) alerts.push('📝 ' + s.name + ' — 미답변 리뷰 ' + s.unans + '건 (리뷰 답글이 늦어지고 있어요)');
+    if (s.order && s.order !== '정상') alerts.push('📦 ' + s.name + ' — 발주 ' + s.order + ' 상태 확인 필요');
+    if (s.prev > 0 && xStoreGrowth(s) <= -5) alerts.push('📉 ' + s.name + ' — 전주 대비 매출 ' + xStoreGrowth(s).toFixed(1) + '%');
+    if (s.rent > 0 && s.sales > 0 && xStoreRentRate(s) >= 15) alerts.push('🏠 ' + s.name + ' — 임대료율 ' + xStoreRentRate(s).toFixed(1) + '% (매출의 15% 이상)');
+    if (s.rating > 0 && s.rating < 4.0) alerts.push('⭐ ' + s.name + ' — 평점 ' + s.rating + ' (4.0 미만)');
+  });
+  var cards =
+    '<div class="x-stats">' +
+      '<div class="x-stat"><b>' + xStores.length + '곳</b><span>관리 점포</span></div>' +
+      '<div class="x-stat"><b>' + xWon(totalSales) + '</b><span>전체 매출 합계</span></div>' +
+      '<div class="x-stat"><b class="' + (totalSales >= totalPrev ? 'x-ok' : 'x-danger') + '">' + (totalPrev > 0 ? ((totalSales - totalPrev) / totalPrev * 100).toFixed(1) + '%' : '-') + '</b><span>전주 대비</span></div>' +
+      '<div class="x-stat"><b class="' + (alerts.length ? 'x-warn' : 'x-ok') + '">' + alerts.length + '건</b><span>본부 확인 필요</span></div>' +
+    '</div>' +
+    '<div class="x-grid2" style="margin-top:12px">' +
+      '<div class="x-card" style="margin-top:0"><h4 class="x-sec-title">🏆 점포별 1위</h4><div class="x-list">' +
+        '<div class="x-meta"><span class="x-tag t-soft">매출 1위</span><b>' + esc(bySales[0].name) + '</b><span>' + xWon(bySales[0].sales) + '</span></div>' +
+        '<div class="x-meta"><span class="x-tag t-soft">성장률 1위</span><b>' + esc(byGrowth[0].name) + '</b><span>' + xStoreGrowth(byGrowth[0]).toFixed(1) + '%</span></div>' +
+        '<div class="x-meta"><span class="x-tag t-soft">상권 대비 효율 1위</span><b>' + esc(byEff[0].name) + '</b><span>유동인구 1명당 ' + xWon(xStoreEff(byEff[0])) + '</span></div>' +
+        '<div class="x-meta"><span class="x-tag t-soft">리뷰 관리 필요</span><b>' + esc(byUnans[0].name) + '</b><span>미답변 ' + byUnans[0].unans + '건</span></div>' +
+        '<div class="x-meta"><span class="x-tag t-soft">임대료 부담 최고</span><b>' + esc(byRent[0].name) + '</b><span>매출의 ' + xStoreRentRate(byRent[0]).toFixed(1) + '%</span></div>' +
+      '</div></div>' +
+      '<div class="x-card" style="margin-top:0"><h4 class="x-sec-title">🚨 본부 확인 필요 알림</h4>' +
+        (alerts.length ? '<div class="x-list">' + alerts.map(function (a) { return '<div class="x-item" style="padding:9px 12px"><div class="x-text">' + esc(a) + '</div></div>'; }).join('') + '</div>' : '<div class="x-empty">확인이 필요한 알림이 없어요 👍</div>') +
+      '</div>' +
+    '</div>';
+  var rows = xStores.map(function (s) {
+    var g = xStoreGrowth(s);
+    return '<tr>' +
+      '<td class="wrap"><b>' + esc(s.name) + '</b>' + (s.memo ? '<br><span class="x-hint" style="margin:0">' + esc(s.memo) + '</span>' : '') + '</td>' +
+      '<td class="num">' + xWon(s.sales) + '</td>' +
+      '<td class="num ' + (g > 0 ? 'x-up' : (g < 0 ? 'x-down' : 'x-flat')) + '">' + (g > 0 ? '+' : '') + g.toFixed(1) + '%</td>' +
+      '<td class="num">' + (s.rating || '-') + '</td>' +
+      '<td class="num">' + (s.reviews || 0) + '</td>' +
+      '<td class="num ' + (s.unans >= 3 ? 'x-danger' : '') + '">' + (s.unans || 0) + '</td>' +
+      '<td class="num">' + (s.traffic || 0).toLocaleString('ko-KR') + '</td>' +
+      '<td class="num">' + (s.comp || 0) + '</td>' +
+      '<td class="num">' + xWon(s.rent) + '</td>' +
+      '<td class="num">' + (xStoreEff(s) ? xWon(xStoreEff(s)) : '-') + '</td>' +
+      '<td class="num ' + (xStoreRentRate(s) >= 15 ? 'x-danger' : '') + '">' + xStoreRentRate(s).toFixed(1) + '%</td>' +
+      '<td>' + (s.order === '정상' ? '<span class="x-tag t-ok">정상</span>' : '<span class="x-tag t-urgent">' + esc(s.order) + '</span>') + '</td>' +
+      '<td class="num"><button type="button" class="x-link" data-storedel="' + esc(s.id) + '">삭제</button></td>' +
+    '</tr>';
+  }).join('');
+  el.innerHTML = cards +
+    '<div class="x-card" style="margin-top:12px"><div class="out-head"><div><h3>📊 점포 비교표</h3><p>매출·리뷰·상권·발주를 한 표에서 비교해요. (표는 가로로 밀어서 볼 수 있어요)</p></div></div>' +
+    '<div class="x-table-wrap"><table class="x-table" style="min-width:960px"><thead><tr><th>점포</th><th class="num">매출</th><th class="num">전주 대비</th><th class="num">평점</th><th class="num">신규 리뷰</th><th class="num">미답변</th><th class="num">유동인구</th><th class="num">경쟁점</th><th class="num">임대료</th><th class="num">유동 1명당 매출</th><th class="num">임대료율</th><th>발주</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="x-hint">※ 직접 입력한 숫자 기준이에요(POS·리뷰 플랫폼 API 미연동). 상권 지표는 현장 관찰·공개 통계를 참고해 같은 기준으로 적어 주세요.</p></div>';
+}
+function xHqCsv() {
+  var head = ['점포명', '매출', '전주매출', '평점', '신규리뷰', '미답변리뷰', '유동인구', '경쟁점', '임대료', '발주상태', '메모'];
+  var lines = [head.join(',')];
+  xStores.forEach(function (s) {
+    lines.push([s.name, s.sales, s.prev, s.rating, s.reviews, s.unans, s.traffic, s.comp, s.rent, s.order, String(s.memo || '').replace(/,/g, ' ')].map(csvCell).join(','));
+  });
+  return '\uFEFF' + lines.join('\r\n');
+}
+function xHqAddFromFields() {
+  var name = ($('#hName').value || '').trim(); if (!name) { toast('점포명을 적어 주세요.'); return false; }
+  xStores.push({ id: uid('sq'), name: name, sales: xNum($('#hSales').value, 0), prev: xNum($('#hPrev').value, 0), rating: xNum($('#hRating').value, 0), reviews: xNum($('#hReviews').value, 0), unans: xNum($('#hUnans').value, 0), traffic: xNum($('#hTraffic').value, 0), comp: xNum($('#hComp').value, 0), rent: xNum($('#hRent').value, 0), order: $('#hOrder').value || '정상', memo: ($('#hMemo').value || '').trim() });
+  save(XLS.stores, xStores); return true;
+}
+function xHqImportCsv(text) {
+  var n = 0;
+  String(text || '').split(/\r?\n/).forEach(function (line) {
+    line = line.trim(); if (!line) return;
+    var a = line.split(/[,\t]/).map(function (s) { return s.trim(); });
+    if (a.length < 2) return;
+    if (/^점포명|^name/i.test(a[0])) return;
+    xStores.push({ id: uid('sq'), name: a[0].slice(0, 24), sales: xNum(a[1], 0), prev: xNum(a[2], 0), rating: xNum(a[3], 0), reviews: xNum(a[4], 0), unans: xNum(a[5], 0), traffic: xNum(a[6], 0), comp: xNum(a[7], 0), rent: xNum(a[8], 0), order: a[9] || '정상', memo: a[10] || '' });
+    n++;
+  });
+  if (n) { save(XLS.stores, xStores); xRenderHQ(); toast(n + '개 점포를 붙여넣은 CSV에서 추가했어요.'); }
+  else toast('CSV에서 점포를 찾지 못했어요. 형식을 확인해 주세요.');
+}
+function xInitHq() {
+  var ab = $('#hAddBtn');
+  if (ab) ab.addEventListener('click', function () {
+    if (!xHqAddFromFields()) return;
+    ['hName', 'hSales', 'hPrev', 'hRating', 'hReviews', 'hUnans', 'hTraffic', 'hComp', 'hRent', 'hMemo'].forEach(function (id) { var e = $('#' + id); if (e) e.value = ''; });
+    xRenderHQ(); toast('점포를 추가했어요.');
+  });
+  var sb = $('#hSampleBtn');
+  if (sb) sb.addEventListener('click', function () {
+    var sample = [
+      { name: '흥해 본점', sales: 18500000, prev: 17000000, rating: 4.6, reviews: 6, unans: 2, traffic: 3200, comp: 7, rent: 2100000, order: '정상', memo: '신메뉴 출시 주' },
+      { name: '죽도 2호점', sales: 13800000, prev: 14900000, rating: 4.2, reviews: 3, unans: 5, traffic: 2600, comp: 12, rent: 1850000, order: '지연', memo: '주차장 공사' },
+      { name: '보문 3호점', sales: 9600000, prev: 8700000, rating: 4.8, reviews: 4, unans: 0, traffic: 1400, comp: 3, rent: 1200000, order: '정상', memo: '펜션 제휴 방문 늘어남' }
+    ];
+    sample.forEach(function (s) { if (!xStores.some(function (x) { return x.name === s.name; })) { s.id = uid('sq'); xStores.push(s); } });
+    save(XLS.stores, xStores); xRenderHQ(); toast('샘플 점포 3곳을 넣었어요.');
+  });
+  var cb = $('#hCsvBtn');
+  if (cb) cb.addEventListener('click', function () {
+    if (!xStores.length) { toast('내보낼 점포가 없어요.'); return; }
+    download('한줄점장_본부_점포비교_' + todayISO() + '.csv', xHqCsv(), 'text/csv;charset=utf-8');
+    toast('비교표 CSV를 내려받았어요.');
+  });
+  var ib = $('#hImportBtn');
+  if (ib) ib.addEventListener('click', function () { xHqImportCsv($('#hPaste').value); $('#hPaste').value = ''; });
+  var o = $('#hOut');
+  if (o) o.addEventListener('click', function (e) {
+    var d = e.target.closest('[data-storedel]'); if (!d) return;
+    var id = d.getAttribute('data-storedel'); xStores = xStores.filter(function (s) { return s.id !== id; }); save(XLS.stores, xStores); xRenderHQ(); toast('점포를 삭제했어요.');
+  });
+  xRenderHQ();
+}
+
+/* ---------- 고객 CRM (41-1) ---------- */
+function xDaysSince(iso) { var d = diffDays(iso); return d == null ? null : -d; }
+function xCrmSeg() {
+  var today = todayISO();
+  var out = { all: [], consent: [], vip: [], risk: [], recent: [], newb: [] };
+  xCrm.forEach(function (c) {
+    out.all.push(c);
+    if (c.consent) out.consent.push(c);
+    if (c.visits >= 3) out.vip.push(c);
+    var ds = xDaysSince(c.last);
+    if (ds != null && ds >= 30) out.risk.push(c);
+    if (ds != null && ds >= 0 && ds <= 7) out.recent.push(c);
+    if (c.visits <= 1) out.newb.push(c);
+  });
+  return out;
+}
+function xRenderCrmStats() {
+  var el = $('#crmStats'); if (!el) return;
+  var sg = xCrmSeg();
+  el.innerHTML =
+    '<div class="x-stat"><b>' + sg.all.length + '명</b><span>전체 고객</span></div>' +
+    '<div class="x-stat"><b>' + sg.consent.length + '명</b><span>문자 수신 동의</span></div>' +
+    '<div class="x-stat"><b>' + sg.vip.length + '명</b><span>단골 (3회 이상)</span></div>' +
+    '<div class="x-stat"><b class="x-warn">' + sg.risk.length + '명</b><span>이탈 위험 (30일 이상 미방문)</span></div>';
+}
+function xRenderCrmList() {
+  var el = $('#crmList'); if (!el) return;
+  var q = (($('#cSearch') && $('#cSearch').value) || '').trim().toLowerCase();
+  var list = xCrm.filter(function (c) { return !q || (c.name + ' ' + (c.memo || '') + ' ' + (c.phone || '')).toLowerCase().indexOf(q) >= 0; });
+  if (!list.length) { el.innerHTML = '<div class="x-empty">' + (xMuch(xCrm.length) ? '검색 결과가 없어요.' : '등록된 고객이 없어요. [샘플 고객 5명]을 눌러 먼저 체험해 보세요.') + '</div>'; return; }
+  list.sort(function (a, b) { return String(a.last || '').localeCompare(String(b.last || '')); });
+  el.innerHTML = list.map(function (c) {
+    var ds = xDaysSince(c.last);
+    var tag = c.visits >= 3 ? '<span class="x-tag t-soft">단골 ' + c.visits + '회</span>' : '<span class="x-tag t-soft">' + c.visits + '회 방문</span>';
+    if (ds != null && ds >= 30) tag += ' <span class="x-tag t-unpaid">이탈 위험 ' + ds + '일</span>';
+    if (ds != null && ds <= 7) tag += ' <span class="x-tag t-ok">최근 방문</span>';
+    return '<div class="x-item"><div class="x-meta"><b>' + esc(c.name) + '</b>' + tag + (c.consent ? ' <span class="x-tag t-ok">문자 동의</span>' : ' <span class="x-tag t-soft">문자 미동의</span>') + '</div>' +
+      '<div class="x-meta">' + (c.last ? '마지막 방문 ' + esc(c.last) + (ds != null ? ' (' + ds + '일 전)' : '') : '방문 기록 없음') + (c.phone ? ' · ' + esc(c.phone) : '') + (c.memo ? ' · ' + esc(c.memo) : '') + '</div>' +
+      '<div class="x-subbtns"><button type="button" class="btn btn-ghost x-mini" data-crmtoggle="' + esc(c.id) + '">' + (c.consent ? '동의 해제' : '동의로 표시') + '</button><button type="button" class="btn btn-ghost x-mini" data-crmdel="' + esc(c.id) + '">삭제</button></div></div>';
+  }).join('');
+}
+function xMuch(n) { return n > 0; }
+/* ---------- 캠페인 (28-1 · 41-1) ---------- */
+function xToneWrapCampaign(tone, body) {
+  return body;
+}
+function xCampaignText(purpose, channel, benefit, namePrefix, c) {
+  var store = getStore();
+  var who = namePrefix ? (c && c.name ? c.name + '님, ' : '고객님, ') : '';
+  var b = benefit ? benefit : '';
+  var head = channel === 'sms' ? '[(광고) ' + store + '] ' : '';
+  var tail = channel === 'sms' ? '\n무료수신거부: 매장 대표번호' : '\n수신거부: 「거부」라고 답장';
+  var core = '';
+  if (purpose === 'review') {
+    core = who + '최근 ' + store + '를 찾아 주셔서 감사해요. 짧은 리뷰 한 줄 남겨 주시면 큰 힘이 돼요. ' + (b ? b + ' ' : '') + '다음에 더 정성껏 모시겠습니다!';
+  } else if (purpose === 'reserve') {
+    core = who + store + ' 예약 안내드려요. 원하시는 날짜·시간·인원을 알려주시면 빈자리 확인해서 바로 안내드릴게요. ' + (b ? b + ' ' : '') + '편하게 답장 주세요!';
+  } else {
+    core = who + (b ? b + ' 혜택 준비했어요. ' : '이번 주 새 소식이 있어요. ') + store + '에서 따뜻하게 맞이할게요. 지금 방문하시면 바로 드려요!';
+  }
+  return head + core + tail;
+}
+function xProposalDefs() {
+  var sg = xCrmSeg();
+  var out = [];
+  out.push({ id: 'p-sales', purpose: 'sales', title: '💰 매출 — 이탈 위험 고객 재방문', why: '30일 이상 오지 않으신 동의 고객 ' + sg.risk.length + '명에게 재방문 혜택 문구', count: sg.risk.length, text: xCampaignText('sales', 'sms', '재방문 웰컴 혜택(예: 아메리카노 20% 할인)', true, sg.risk[0]) });
+  out.push({ id: 'p-review', purpose: 'review', title: '⭐ 리뷰 — 최근 방문 고객 리뷰 부탁', why: '최근 7일 안에 오신 동의 고객 ' + sg.recent.length + '명에게 리뷰 부탁 문구', count: sg.recent.length, text: xCampaignText('review', 'sms', '', true, sg.recent[0]) });
+  out.push({ id: 'p-reserve', purpose: 'reserve', title: '📅 예약 — 단골 고객 예약 안내', why: '3회 이상 방문한 단골 동의 고객 ' + sg.vip.length + '명에게 예약 안내 문구', count: sg.vip.length, text: xCampaignText('reserve', 'talk', '', true, sg.vip[0]) });
+  if (xWx && (xWx.kind === 'rain' || xWx.kind === 'storm')) {
+    out.push({ id: 'p-wx', purpose: 'sales', title: '🌧️ 날씨 — 비 오는 날 배달·포장 안내', why: '오늘 날씨(' + (X_WX_LABEL[xWx.kind] || '') + ') 기준 · 동의 고객 ' + sg.consent.length + '명에게 배달·포장 안내', count: sg.consent.length, text: xCampaignText('sales', 'sms', '비 오는 날 배달·포장 주문 가능', true, sg.consent[0]) });
+  }
+  return out;
+}
+function xRenderProposals() {
+  var el = $('#crmProposals'); if (!el) return;
+  var list = xProposalDefs();
+  el.innerHTML = list.map(function (p) {
+    var ap = !!xApproved[p.id];
+    return '<div class="x-item' + (ap ? '' : '') + '" data-pid="' + p.id + '">' +
+      '<div class="x-meta"><b>' + esc(p.title) + '</b><span class="x-tag t-soft">대상 ' + p.count + '명</span>' + (ap ? '<span class="x-tag t-ok">✓ 사장 승인</span>' : '<span class="x-tag t-unpaid">승인 대기</span>') + '</div>' +
+      '<div class="x-hint" style="margin:0">' + esc(p.why) + '</div>' +
+      '<div class="x-draft">' + esc(p.text) + '</div>' +
+      '<div class="x-subbtns">' +
+        '<button type="button" class="btn ' + (ap ? 'btn-ghost' : 'btn-primary') + ' x-mini" data-cgapprove="' + p.id + '">' + (ap ? '승인 취소' : '🔒 사장 승인') + '</button>' +
+        '<button type="button" class="btn btn-soft x-mini" data-cgcopy="' + p.id + '"' + (ap ? '' : ' disabled') + '>문구 복사</button>' +
+      '</div>' +
+      (p.count === 0 ? '<p class="x-hint" style="margin:0">대상 고객이 없어요 — 고객을 더 쌓거나 동의 고객을 늘려 보세요.</p>' : '') +
+    '</div>';
+  }).join('');
+}
+function xCgTargetList(sel) {
+  var sg = xCrmSeg();
+  if (sel === 'vip') return sg.consent.filter(function (c) { return c.visits >= 3; });
+  if (sel === 'risk') return sg.consent.filter(function (c) { var d = xDaysSince(c.last); return d != null && d >= 30; });
+  if (sel === 'recent') return sg.consent.filter(function (c) { var d = xDaysSince(c.last); return d != null && d <= 7; });
+  return sg.consent;
+}
+function xCrmConsentCsv() {
+  var list = xCrm.filter(function (c) { return c.consent; });
+  var lines = ['이름,연락처,마지막방문,방문횟수'];
+  list.forEach(function (c) { lines.push([c.name, c.phone || '', c.last || '', c.visits].map(csvCell).join(',')); });
+  return '\uFEFF' + lines.join('\r\n');
+}
+/* ---------- 지역 SEO (41-1) ---------- */
+var X_SEO_CHECKS = [
+  ['s01', '지도·검색 프로필의 매장 이름·카테고리·영업시간이 최신인가요'],
+  ['s02', '대표 사진이 10장 이상 있나요 (외관·내부·메뉴·주차)'],
+  ['s03', '메뉴판·가격·대표 메뉴가 검색 프로필에 정리됐나요'],
+  ['s04', '휴무·임시휴무 공지를 올리면 바로 반영되나요'],
+  ['s05', '리뷰에 48시간 안에 답글을 다나요'],
+  ['s06', '소개글 첫 문단에 「지역명 + 업종」 키워드가 들어가나요'],
+  ['s07', '주소·도로명·주차 안내가 정확한가요'],
+  ['s08', '지도 앱 2곳 이상에 같은 이름·같은 정보로 등록됐나요'],
+  ['s09', '전화번호·예약 방법이 프로필 첫 화면에 보이나요'],
+  ['s10', '최근 3개월 안의 사진·영상 후기(블로그·SNS)가 있나요'],
+  ['s11', '예약·주문 링크(또는 전화)가 프로필에 있나요'],
+  ['s12', '공지·소식을 한 달에 4회 이상 올리나요'],
+  ['s13', '지역 커뮤니티·맛집 목록에 소개됐나요'],
+  ['s14', '고객 문의 답변이 24시간 안에 되나요']
+];
+function xRenderSeo() {
+  var el = $('#seoChecks'); if (!el) return;
+  el.innerHTML = X_SEO_CHECKS.map(function (c) {
+    var on = !!xSeo.checks[c[0]];
+    return '<label class="x-check' + (on ? ' is-on' : '') + '"><input type="checkbox" data-seo="' + c[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(c[1]) + '</span></label>';
+  }).join('');
+  var done = X_SEO_CHECKS.filter(function (c) { return xSeo.checks[c[0]]; }).length;
+  var pct = Math.round(done / X_SEO_CHECKS.length * 100);
+  var sc = $('#seoScore'); if (sc) sc.textContent = pct + '%';
+  var top = $('#seoTop');
+  if (top) {
+    var miss = X_SEO_CHECKS.filter(function (c) { return !xSeo.checks[c[0]]; }).slice(0, 3);
+    top.textContent = miss.length ? ('먼저 챙길 항목: ' + miss.map(function (c) { return '「' + c[1].split(' ')[0] + '…」'; }).join(', ')) : '모든 점검 항목을 완료했어요!';
+  }
+}
+function xSeoKeywords() {
+  var r = (xSeo.region || '').trim() || '지역명';
+  var c = xSeo.cate || '카페';
+  var k = (xSeo.keyword || '').trim();
+  var base = [r + ' ' + c, r + ' ' + c + ' 추천', r + ' ' + c + ' 맛집', r + ' ' + c + ' 주차', r + ' ' + c + ' 예약', r + ' ' + c + ' 영업시간', r + ' ' + c + ' 단체', r + ' ' + c + ' 인기', r + ' ' + c + ' 가성비', r + ' ' + c + ' 후기'];
+  if (k) base = [r + ' ' + k, r + ' ' + k + ' 추천', r + ' ' + k + ' 후기'].concat(base);
+  return base.filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 14);
+}
+function xRenderSeoKw() {
+  var el = $('#seoKwOut'); if (!el) return;
+  var list = xSeoKeywords();
+  el.innerHTML = '<div class="x-meta" style="margin-bottom:6px"><span class="x-tag t-soft">검색 키워드 세트 ' + list.length + '개</span></div>' +
+    '<div class="x-row">' + list.map(function (k) { return '<span class="x-tag">' + esc(k) + '</span>'; }).join('') + '</div>' +
+    '<div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" id="seoKwCopy">키워드 세트 복사</button></div>';
+}
+function xInitCrm() {
+  var ab = $('#cAddBtn');
+  if (ab) ab.addEventListener('click', function () {
+    var nm = ($('#cName').value || '').trim(); if (!nm) { toast('고객 이름을 적어 주세요.'); return; }
+    xCrm.push({ id: uid('cu'), name: nm, phone: ($('#cPhone').value || '').trim(), last: $('#cLast').value || todayISO(), visits: Math.max(1, xNum($('#cVisits').value, 1)), memo: ($('#cMemo').value || '').trim(), consent: !!$('#cConsent').checked });
+    save(XLS.crm, xCrm);
+    ['cName', 'cPhone', 'cMemo'].forEach(function (id) { $('#' + id).value = ''; });
+    $('#cConsent').checked = false; $('#cVisits').value = 1;
+    xRenderCrm(); toast('고객을 추가했어요.');
+  });
+  var sb = $('#cSampleBtn');
+  if (sb) sb.addEventListener('click', function () {
+    var d = todayISO();
+    [['김서연', '010-0000-1111', 2, 7, '라떼 사이즈업 · 창가', true], ['박준호', '010-0000-2222', 5, 45, '아메리카노 · 오전 방문', true], ['이하나', '', 4, 12, '디카페인 · 반려견 동반', false], ['최민수', '010-0000-3333', 1, 3, '케이크 예약 문의', true], ['정다온', '010-0000-4444', 8, 38, '단골 · 단체석 자주 이용', true]].forEach(function (a) {
+      if (!xCrm.some(function (c) { return c.name === a[0]; })) xCrm.push({ id: uid('cu'), name: a[0], phone: a[1], visits: a[2], last: addDaysISO(-a[3], d), memo: a[4], consent: a[5] });
+    });
+    save(XLS.crm, xCrm); xRenderCrm(); toast('샘플 고객 5명을 넣었어요.');
+  });
+  var se = $('#cSearch');
+  if (se) se.addEventListener('input', xRenderCrmList);
+  var cl = $('#crmList');
+  if (cl) cl.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-crmtoggle]'), d = e.target.closest('[data-crmdel]');
+    if (t) { var c = null; xCrm.forEach(function (x) { if (x.id === t.getAttribute('data-crmtoggle')) c = x; }); if (c) { c.consent = !c.consent; save(XLS.crm, xCrm); xRenderCrm(); xRenderProposals(); toast(c.consent ? '문자 수신 동의로 표시했어요.' : '동의를 해제했어요.'); } }
+    else if (d) { xCrm = xCrm.filter(function (x) { return x.id !== d.getAttribute('data-crmdel'); }); save(XLS.crm, xCrm); xRenderCrm(); xRenderProposals(); toast('고객을 삭제했어요.'); }
+  });
+  var pr = $('#crmProposals');
+  if (pr) pr.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-cgapprove]'), c = e.target.closest('[data-cgcopy]');
+    if (a) {
+      var id = a.getAttribute('data-cgapprove'); xApproved[id] = !xApproved[id]; if (!xApproved[id]) delete xApproved[id];
+      save('hanjul_v11_approved', xApproved); xRenderProposals(); toast(xApproved[id] ? '사장 승인 완료 — 이제 문구를 복사할 수 있어요.' : '승인을 취소했어요.');
+    } else if (c) {
+      var pid = c.getAttribute('data-cgcopy'); if (!xApproved[pid]) { toast('먼저 [🔒 사장 승인]을 눌러 주세요.'); return; }
+      var def = xProposalDefs().filter(function (p) { return p.id === pid; })[0]; if (def) copyText(def.text, '캠페인 문구를 복사했어요.');
+    }
+  });
+  var cgRun = $('#cgRunBtn');
+  if (cgRun) cgRun.addEventListener('click', function () {
+    var purpose = $('#cgPurpose').value, target = $('#cgTarget').value, channel = $('#cgChannel').value, benefit = ($('#cgBenefit').value || '').trim();
+    var list = xCgTargetList(target);
+    var txt = xCampaignText(purpose, channel, benefit, true, list[0]);
+    var id = 'cg-' + purpose + '-' + target;
+    xApproved[id] = false; delete xApproved[id];
+    var out = $('#cgOut');
+    out.innerHTML = '<div class="x-item" data-pid="' + id + '"><div class="x-meta"><b>' + ({ sales: '매출', review: '리뷰', reserve: '예약' }[purpose]) + ' · ' + ({ sms: '문자', talk: '톡 메시지' }[channel]) + '</b><span class="x-tag t-soft">대상 ' + list.length + '명</span><span class="x-tag t-unpaid">승인 대기</span></div>' +
+      '<div class="x-draft" id="cgDraft">' + esc(txt) + '</div>' +
+      '<div class="x-subbtns"><button type="button" class="btn btn-primary x-mini" id="cgApprove">🔒 사장 승인</button><button type="button" class="btn btn-soft x-mini" id="cgCopy" disabled>문구 복사</button></div>' +
+      '<p class="x-hint">※ 광고성 문자는 사전 동의 고객에게만, 「(광고)」 표시와 무료 수신거부 방법을 함께 적어야 해요(정보통신망법). 실제 발송은 사장님이 직접 해요.</p></div>';
+    var ap = $('#cgApprove'), cp = $('#cgCopy');
+    ap.addEventListener('click', function () { xApproved[id] = true; save('hanjul_v11_approved', xApproved); ap.textContent = '승인 취소'; cp.disabled = false; toast('사장 승인 완료 — 이제 문구를 복사할 수 있어요.'); });
+    cp.addEventListener('click', function () { if (!xApproved[id]) { toast('먼저 [🔒 사장 승인]을 눌러 주세요.'); return; } copyText($('#cgDraft').textContent, '캠페인 문구를 복사했어요.'); });
+  });
+  var cgCsv = $('#cgCsvBtn');
+  if (cgCsv) cgCsv.addEventListener('click', function () {
+    var list = xCrm.filter(function (c) { return c.consent; });
+    if (!list.length) { toast('문자 수신에 동의한 고객이 없어요.'); return; }
+    download('한줄점장_문자동의고객_' + todayISO() + '.csv', xCrmConsentCsv(), 'text/csv;charset=utf-8');
+    toast('동의 고객 ' + list.length + '명의 연락처 CSV를 내려받았어요.');
+  });
+  // SEO
+  if ($('#sRegion')) $('#sRegion').value = xSeo.region || '포항 흥해';
+  if ($('#sCate')) $('#sCate').value = xSeo.cate || '카페';
+  if ($('#sKeyword')) $('#sKeyword').value = xSeo.keyword || '';
+  var seoEl = $('#seoChecks');
+  if (seoEl) seoEl.addEventListener('change', function (e) {
+    var cb = e.target.closest('[data-seo]'); if (!cb) return;
+    xSeo.checks[cb.getAttribute('data-seo')] = cb.checked;
+    if (!cb.checked) delete xSeo.checks[cb.getAttribute('data-seo')];
+    save(XLS.seo, xSeo); xRenderSeo();
+  });
+  var kwBtn = $('#seoKwBtn');
+  if (kwBtn) kwBtn.addEventListener('click', function () {
+    xSeo.region = ($('#sRegion').value || '').trim(); xSeo.cate = $('#sCate').value; xSeo.keyword = ($('#sKeyword').value || '').trim();
+    save(XLS.seo, xSeo); xRenderSeoKw(); toast('지역 키워드 세트를 만들었어요.');
+  });
+  var kwOut = $('#seoKwOut');
+  if (kwOut) kwOut.addEventListener('click', function (e) { if (e.target.closest('#seoKwCopy')) copyText(xSeoKeywords().join(', '), '키워드 세트를 복사했어요.'); });
+  xRenderCrm(); xRenderSeo(); xRenderSeoKw();
+}
+function xRenderCrm() { xRenderCrmStats(); xRenderCrmList(); xRenderProposals(); }
+
+/* =====================================================================
+   한줄점장 v1.1 신규 모듈 ④ 후기 케어 센터(8-4) · 미답변 리뷰 일괄 답글 + 부가세(8-5)
+   ===================================================================== */
+var xCare = load(XLS.care, []);
+if (!Array.isArray(xCare)) xCare = [];
+var xBulk = load(XLS.bulk, []);
+if (!Array.isArray(xBulk)) xBulk = [];
+var xVat = load(XLS.vat, { period: '1g2', sales: 60000000, card: 55000000, purchase: 22000000, prepaid: 0, rate: '1.3' });
+var xCareLast = null;
+
+function xMask(text) {
+  var types = [];
+  var out = String(text || '');
+  var r = redactPII(out);
+  if (r.hasPII) { out = r.text; types = types.concat(r.types); }
+  var rules = [
+    ['주민·생년월일', /\b\d{6}\s?[-–]\s?\d{7}\b/g, '[생년월일 가림]'],
+    ['생년월일', /\b(?:19|20)\d{2}[.\-\/]\s?\d{1,2}[.\-\/]\s?\d{1,2}\b/g, '[생년월일 가림]'],
+    ['차량번호', /\b\d{2,3}\s?[가-힣]\s?\d{4}\b/g, '[차량번호 가림]'],
+    ['주소', /([가-힣]{2,}(?:로|길))\s?\d+(?:-\d+)?/g, '[주소 가림]'],
+    ['계정', /@[A-Za-z0-9_.]{2,}/g, '[계정 가림]'],
+    ['번호', /\b\d{2,6}[-\s]\d{2,6}[-\s]\d{4,8}\b/g, '[번호 가림]']
+  ];
+  rules.forEach(function (rl) {
+    var m = out.match(rl[1]);
+    if (m && m.length) { out = out.replace(rl[1], rl[2]); if (types.indexOf(rl[0]) < 0) types.push(rl[0]); }
+  });
+  return { text: out, types: types, has: types.length > 0 };
+}
+function xCareSeq(tone, visitISO) {
+  var store = getStore();
+  var base = visitISO || todayISO();
+  var d3 = addDaysISO(3, base), d14 = addDaysISO(14, base), d30 = addDaysISO(30, base);
+  var seq = [];
+  if (tone === 'formal') {
+    seq.push({ when: d3, label: 'D+3 안부', text: '안녕하세요. ' + store + '입니다.\n지난번 방문은 편안하셨는지 안부 여쭙고 싶어 연락드렸습니다. 다음 방문 때도 정성껏 모시겠습니다. 감사합니다.' });
+    seq.push({ when: d14, label: 'D+14 소식', text: '안녕하세요. ' + store + '입니다.\n이번 주 새로 준비한 메뉴가 있어 소식을 전해 드립니다. 편하실 때 들러 주시면 친절히 안내해 드리겠습니다.' });
+    seq.push({ when: d30, label: 'D+30 단골 감사', text: '안녕하세요. ' + store + '입니다.\n다시 찾아 주시는 손님께 작은 감사를 드리고 싶습니다. 다음 방문 시 말씀해 주시면 준비해 두겠습니다. 감사합니다.' });
+  } else if (tone === 'witty') {
+    seq.push({ when: d3, label: 'D+3 안부', text: '안녕하세요, ' + store + ' 점장입니다 ☕\n지난번에 다녀가신 뒤 잘 지내셨는지 궁금해서 슬쩍 인사드려요! 다음에 오시면 더 맛난 한 잔 준비해 둘게요 😄' });
+    seq.push({ when: d14, label: 'D+14 소식', text: '안녕하세요, ' + store + ' 점장입니다 ☕\n이번 주 신메뉴가 나왔어요! 소문만 듣고 오시면 손해 보실 수 있어요 😆 편하실 때 놀러 와 주세요!' });
+    seq.push({ when: d30, label: 'D+30 단골 감사', text: '안녕하세요, ' + store + ' 점장입니다 ☕\n벌써 한 달이 지났네요. 다시 오시면 사장이 살짝 챙겨 드릴게요. 또 뵈어요!' });
+  } else if (tone === 'short') {
+    seq.push({ when: d3, label: 'D+3 안부', text: store + '입니다. 지난번 방문 감사했어요. 다음에 편하게 들러 주세요.' });
+    seq.push({ when: d14, label: 'D+14 소식', text: store + ' 새 메뉴 소식이에요. 편하실 때 오세요!' });
+    seq.push({ when: d30, label: 'D+30 단골 감사', text: store + '입니다. 다시 오시면 작은 감사 드릴게요.' });
+  } else {
+    seq.push({ when: d3, label: 'D+3 안부', text: '안녕하세요, ' + store + ' 사장이에요 😊\n지난번 방문은 잘 하셨는지 안부 여쭙고 싶어 한 줄 남겨요. 다음에 오실 때 더 정성껏 준비해 둘게요!' });
+    seq.push({ when: d14, label: 'D+14 소식', text: '안녕하세요, ' + store + ' 사장이에요 😊\n이번 주 새로 준비한 메뉴가 있어요. 편하실 때 들러 주시면 반갑게 맞이할게요!' });
+    seq.push({ when: d30, label: 'D+30 단골 감사', text: '안녕하세요, ' + store + ' 사장이에요 😊\n다시 찾아 주시는 손님께 작은 감사를 드리고 싶어요. 다음에 오실 때 말씀해 주시면 챙겨 드릴게요. 고마워요!' });
+  }
+  return seq;
+}
+var xCareTexts = [];
+function xRunCare() {
+  var raw = ($('#careRaw').value || '').trim();
+  if (!raw) { toast('후기 내용을 붙여넣어 주세요.'); return; }
+  var stars = +($('#careStars').value || 3);
+  var visit = $('#careVisit').value || todayISO();
+  var tone = $('#careTone').value || 'warm';
+  var mk = xMask(raw);
+  var an = analyzeReview(mk.text, stars);
+  var reps = buildReplies(mk.text, stars, an);
+  var reply = reps[tone] || reps.warm;
+  var seq = xCareSeq(tone, visit);
+  xCareLast = { raw: raw, masked: mk.text, types: mk.types, stars: stars, visit: visit, tone: tone, reply: reply, seq: seq, sentiment: an.sentiment, topics: an.topics.map(function (t) { return t.label; }) };
+  xCareTexts = [reply].concat(seq.map(function (s) { return s.text; }));
+  xCare.unshift({ at: new Date().toISOString(), stars: stars, masked: mk.text.slice(0, 80), types: mk.types });
+  if (xCare.length > 10) xCare = xCare.slice(0, 10);
+  save(XLS.care, xCare);
+  var out = $('#careOut');
+  var sent = an.sentiment === 'pos' ? '긍정' : (an.sentiment === 'neg' ? '불만' : '중립');
+  out.innerHTML =
+    '<div class="x-item"><div class="x-meta"><span class="x-tag t-soft">① 마스킹본 (답글엔 이것만 사용)</span>' +
+      (mk.has ? mk.types.map(function (t) { return '<span class="x-tag t-urgent">' + esc(t) + ' 가림</span>'; }).join('') : '<span class="x-tag t-ok">가릴 민감정보 없음</span>') +
+    '</div><div class="x-draft">' + esc(mk.text) + '</div>' +
+    '<p class="x-hint" style="margin:0">' + (mk.has ? '원문의 ' + esc(mk.types.join('·')) + '을(를) 가렸어요. 답글에는 가린 본문만 쓰고, 고객 이름·직원 실명·좌석 번호도 넣지 마세요.' : '민감정보가 보이지 않아요. 그래도 답글에 개인정보는 넣지 마세요.') + '</p></div>' +
+    '<div class="x-item"><div class="x-meta"><span class="x-tag t-soft">② 후기 답글 초안</span><span class="x-tag t-soft">별점 ' + stars + ' · ' + sent + (xCareLast.topics.length ? ' · ' + esc(xCareLast.topics.slice(0, 3).join(', ')) : '') + '</span></div>' +
+      '<div class="x-draft">' + esc(reply) + '</div><div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" data-carecopy="0">답글 복사</button></div></div>' +
+    seq.map(function (s, i) {
+      return '<div class="x-item"><div class="x-meta"><span class="x-tag t-soft">③ ' + esc(s.label) + '</span><span>' + esc(s.when) + ' (' + esc(korDate(s.when)) + ')</span></div>' +
+        '<div class="x-draft">' + esc(s.text) + '</div><div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" data-carecopy="' + (i + 1) + '">안부 문구 복사</button></div></div>';
+    }).join('') +
+    '<p class="x-hint">※ 안부 시퀀스는 방문일 기준으로 계산한 발송 시점 제안이에요. 실제 발송은 사장님이 직접 해 주세요. 재방문 안부는 동의한 고객에게만 보내는 것이 안전해요.</p>';
+}
+function xParseBulkReviews(text) {
+  var out = [];
+  String(text || '').split(/\r?\n/).forEach(function (line) {
+    line = line.trim(); if (!line) return;
+    var stars = 3, t = line;
+    var m = line.match(/★\s*([1-5])/);
+    if (m) { stars = +m[1]; t = line.replace(/★\s*[1-5]/g, '').replace(/^[\s·\-:]+/, ''); }
+    else {
+      var m2 = line.match(/(?:별점\s*)?([1-5])\s*점/);
+      if (m2) { stars = +m2[1]; t = line.replace(m2[0], '').replace(/^[\s·\-:]+/, ''); }
+    }
+    t = t.trim(); if (!t) return;
+    out.push({ stars: stars, text: t });
+  });
+  return out;
+}
+var xBulkTexts = [];
+function xRenderBulk() {
+  var el = $('#bulkOut'); if (!el) return;
+  var open = xBulk.filter(function (b) { return !b.done; }).length;
+  if (!xBulk.length) { el.innerHTML = '<div class="x-empty">준비한 미답변 리뷰가 없어요. 왼쪽에 리뷰를 붙여넣고 [답글 일괄 준비]를 눌러 보세요.</div>'; return; }
+  xBulkTexts = xBulk.filter(function (b) { return !b.done; }).map(function (b) { return b.draft; });
+  var head = '<div class="x-meta" style="margin-bottom:6px"><span class="x-tag t-unpaid">미답변 ' + open + '건</span><span class="x-tag t-ok">답변 완료 ' + (xBulk.length - open) + '건</span><button type="button" class="btn btn-soft x-mini" id="bulkCopyAll"' + (open ? '' : ' disabled') + '>미답변 전체 복사</button></div>';
+  el.innerHTML = head + xBulk.map(function (b) {
+    var sent = b.sentiment === 'pos' ? '긍정' : (b.sentiment === 'neg' ? '불만' : '중립');
+    return '<div class="x-item' + (b.done ? ' is-done' : '') + '"><div class="x-meta"><span class="x-tag t-soft">★' + b.stars + ' · ' + sent + '</span>' + (b.done ? '<span class="x-tag t-ok">✓ 답변 완료</span>' : '<span class="x-tag t-unpaid">미답변</span>') + '<span>' + esc(String(b.text).slice(0, 40)) + (String(b.text).length > 40 ? '…' : '') + '</span></div>' +
+      '<div class="x-draft">' + esc(b.draft) + '</div>' +
+      '<div class="x-subbtns"><button type="button" class="btn btn-soft x-mini" data-bulkcopy="' + esc(b.id) + '">복사</button>' +
+      '<button type="button" class="btn btn-ghost x-mini" data-bulkdone="' + esc(b.id) + '">' + (b.done ? '미답변으로' : '✓ 답변 완료') + '</button>' +
+      '<button type="button" class="btn btn-ghost x-mini" data-bulkdel="' + esc(b.id) + '">삭제</button></div></div>';
+  }).join('');
+}
+function xBulkRun() {
+  var rows = xParseBulkReviews($('#blkRaw').value);
+  if (!rows.length) { toast('리뷰를 한 줄 이상 붙여넣어 주세요.'); return; }
+  var tone = $('#blkTone').value || 'warm';
+  var keep = xBulk.filter(function (b) { return b.done; });
+  rows.forEach(function (r) {
+    var mk = xMask(r.text);
+    var an = analyzeReview(mk.text, r.stars);
+    var rep = buildReplies(mk.text, r.stars, an)[tone] || buildReplies(mk.text, r.stars, an).warm;
+    keep.push({ id: uid('bk'), stars: r.stars, text: mk.text, draft: rep, done: false, sentiment: an.sentiment, tone: tone });
+  });
+  xBulk = keep; save(XLS.bulk, xBulk); xRenderBulk(); $('#blkRaw').value = '';
+  toast(rows.length + '건의 미답변 리뷰 답글을 일괄 준비했어요.');
+}
+/* ---------- 부가세 (8-5) ---------- */
+function xVatCalc() {
+  var p = xVat.period || '1g2';
+  var sales = xNum(xVat.sales, 0), card = xNum(xVat.card, 0), purchase = xNum(xVat.purchase, 0), prepaid = xNum(xVat.prepaid, 0), rate = xNum(xVat.rate, 1.3);
+  var dueMap = {
+    '1g1': '1기 예정 (1~3월) · 법인은 4/1~4/25 신고, 개인은 4월 예정고지(직전 납부세액의 50%)',
+    '1g2': '1기 확정 (1~6월) · 7/1~7/25 신고·납부',
+    '2g1': '2기 예정 (7~9월) · 법인은 10/1~10/25 신고, 개인은 10월 예정고지(직전 납부세액의 50%)',
+    '2g2': '2기 확정 (7~12월) · 다음 해 1/1~1/25 신고·납부',
+    'simple': '간이과세자 (1~12월) · 다음 해 1/1~1/25 신고·납부'
+  };
+  if (p === 'simple') {
+    var cd = Math.min(card * rate / 100, rate > 1.2 ? 10000000 : (rate > 0 ? 5000000 : 0));
+    return { simple: true, due: dueMap[p], sales: sales, card: card, cardDed: cd, rate: rate, msg: '간이과세자는 일반과세 계산식(매출세액 − 매입세액)이 적용되지 않아요. 납부세액은 「공급대가 × 업종별 부가가치율 × 10%」 등으로 따로 계산하고, 공급대가 4,800만원 미만이면 납부의무가 면제될 수 있어요. 정확한 금액은 홈택스 간이과세 신고 도우미·국세청(126)·세무사로 확인하세요.' };
+  }
+  var supply = sales / 11, outTax = sales / 11, inTax = purchase / 11;
+  var diff = outTax - inTax;
+  var cap = rate > 1.2 ? 10000000 : (rate > 0 ? 5000000 : 0);
+  var cardRaw = card * rate / 100;
+  var cardDed = Math.min(cardRaw, cap);
+  var before = Math.max(0, diff);
+  var dedUsed = Math.min(cardDed, before);
+  var afterDed = before - dedUsed;
+  var pay = Math.max(0, afterDed - prepaid);
+  var refund = diff < 0 ? -diff : 0;
+  return { simple: false, due: dueMap[p], sales: sales, supply: supply, outTax: outTax, inTax: inTax, diff: diff, card: card, rate: rate, cardRaw: cardRaw, cap: cap, cardDed: dedUsed, cardWasted: Math.max(0, cardDed - dedUsed), before: before, prepaid: prepaid, pay: pay, refund: refund, afterDed: afterDed };
+}
+function xRenderVat() {
+  var el = $('#vatOut'); if (!el) return;
+  var r = xVatCalc();
+  if (r.simple) {
+    el.innerHTML = '<div class="x-item"><div class="x-meta"><span class="x-tag t-soft">간이과세자</span><span>' + esc(r.due) + '</span></div>' +
+      '<div class="x-text">' + esc(r.msg) + '</div>' +
+      '<div class="x-draft">참고 · 카드·현금영수증 결제액 ' + xWon(r.card) + ' × ' + r.rate + '% = ' + xWon(r.cardDed) + ' (한도 ' + xWon(r.cap) + ' 적용 시) — 실제 공제 가능액은 납부세액 한도 안에서만.</div></div>' +
+      '<p class="x-hint">※ 참고용 추정입니다. 최종 신고는 홈택스·세무사 확인.</p>';
+    return;
+  }
+  el.innerHTML =
+    '<div class="x-stats">' +
+      '<div class="x-stat"><b>' + xWon(r.outTax) + '</b><span>매출세액 (공급대가 ÷ 11)</span></div>' +
+      '<div class="x-stat"><b>' + xWon(r.inTax) + '</b><span>매입세액 (매입 공급대가 ÷ 11)</span></div>' +
+      '<div class="x-stat"><b class="' + (r.diff < 0 ? 'x-ok' : '') + '">' + xWon(r.diff) + '</b><span>매출 − 매입세액</span></div>' +
+      '<div class="x-stat"><b>' + xWon(r.cardDed) + '</b><span>카드 매출세액 공제 (' + r.rate + '% · 한도 ' + xWon(r.cap) + ')</span></div>' +
+    '</div>' +
+    '<div class="x-table-wrap"><table class="x-table"><thead><tr><th>계산 단계</th><th class="num">금액</th><th>비고</th></tr></thead><tbody>' +
+      '<tr><td>과세 매출 공급대가</td><td class="num">' + xWon(r.sales) + '</td><td class="wrap">부가세 포함 합계</td></tr>' +
+      '<tr><td>ㄴ 공급가액 (÷1.1)</td><td class="num">' + xWon(r.supply) + '</td><td class="wrap">매출세액 = 공급대가 ÷ 11</td></tr>' +
+      '<tr><td>매출세액</td><td class="num">' + xWon(r.outTax) + '</td><td class="wrap">10%</td></tr>' +
+      '<tr><td>− 매입세액</td><td class="num">' + xWon(r.inTax) + '</td><td class="wrap">세금계산서·카드 매입 등 공급대가 ÷ 11</td></tr>' +
+      '<tr><td><b>차가감 납부세액</b></td><td class="num"><b>' + xWon(r.diff) + '</b></td><td class="wrap">' + (r.diff < 0 ? '환급 예상' : '') + '</td></tr>' +
+      '<tr><td>− 신용카드 매출세액 공제</td><td class="num">' + xWon(r.cardDed) + '</td><td class="wrap">결제액 ' + xWon(r.card) + ' × ' + r.rate + '% = ' + xWon(Math.round(r.cardRaw)) + (r.cardDed < Math.round(r.cardRaw) ? ' · 한도/세액 초과로 ' + xWon(Math.round(r.cardWasted)) + ' 공제 불가(환급 없음)' : '') + '</td></tr>' +
+      '<tr><td>− 이미 낸 예정고지·예정신고 세액</td><td class="num">' + xWon(r.prepaid) + '</td><td class="wrap">4월·10월 고지서 납부액</td></tr>' +
+      '<tr><td><b>예상 납부세액</b></td><td class="num"><b class="x-danger" style="font-size:1.05rem">' + xWon(r.pay) + '</b></td><td class="wrap">' + esc(r.due) + '</td></tr>' +
+    '</tbody></table></div>' +
+    (r.refund ? '<p class="x-hint" style="color:#0B7A5F;font-weight:800">✓ 매입세액이 더 커서 ' + xWon(r.refund) + ' 환급 예상 (카드 매출세액 공제는 환급액을 늘리지 않아요)</p>' : '') +
+    '<p class="x-hint">※ 참고용 추정입니다. 2026년 공급분 기준 카드 매출세액 공제율 1.3%·연 한도 1,000만 원(부가가치세법 제46조)을 기본값으로 두었어요. 2027년 이후 공제율·한도는 개정 법률 공포 내용을 확인하세요. 면세 매출·간이과세·예정신고 대상은 별도 계산이 필요하며, 최종 신고는 홈택스·세무사 확인이 기준입니다.</p>';
+}
+function xInitReview11() {
+  var rf = $('#careRaw'); if (rf && !$('#careVisit').value) $('#careVisit').value = todayISO();
+  var cr = $('#careRunBtn'); if (cr) cr.addEventListener('click', xRunCare);
+  var co = $('#careOut');
+  if (co) co.addEventListener('click', function (e) { var b = e.target.closest('[data-carecopy]'); if (!b) return; var i = +b.getAttribute('data-carecopy'); if (xCareTexts[i]) copyText(xCareTexts[i], '복사했어요. 붙여넣을 곳에 붙여 주세요.'); });
+  var br = $('#bulkRunBtn'); if (br) br.addEventListener('click', xBulkRun);
+  var bc = $('#bulkClearBtn');
+  if (bc) bc.addEventListener('click', function () { var n = xBulk.filter(function (b) { return b.done; }).length; xBulk = xBulk.filter(function (b) { return !b.done; }); save(XLS.bulk, xBulk); xRenderBulk(); toast(n ? '답변 완료 항목을 지웠어요.' : '지울 완료 항목이 없어요.'); });
+  var bo = $('#bulkOut');
+  if (bo) bo.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-bulkcopy]'), d = e.target.closest('[data-bulkdone]'), x = e.target.closest('[data-bulkdel]');
+    if (e.target.closest('#bulkCopyAll')) { var open = xBulk.filter(function (b) { return !b.done; }); if (open.length) copyText(open.map(function (b, i) { return (i + 1) + '. ' + b.draft; }).join('\n\n'), '미답변 답글 ' + open.length + '건을 복사했어요.'); return; }
+    if (c) { var b = xBulk.filter(function (y) { return y.id === c.getAttribute('data-bulkcopy'); })[0]; if (b) copyText(b.draft, '답글을 복사했어요.'); return; }
+    if (d) { var b2 = xBulk.filter(function (y) { return y.id === d.getAttribute('data-bulkdone'); })[0]; if (b2) { b2.done = !b2.done; save(XLS.bulk, xBulk); xRenderBulk(); } return; }
+    if (x) { xBulk = xBulk.filter(function (y) { return y.id !== x.getAttribute('data-bulkdel'); }); save(XLS.bulk, xBulk); xRenderBulk(); toast('삭제했어요.'); }
+  });
+  var vp = $('#vatPeriod'); if (vp) vp.value = xVat.period || '1g2';
+  if ($('#vatSales')) $('#vatSales').value = xVat.sales; if ($('#vatCard')) $('#vatCard').value = xVat.card;
+  if ($('#vatPurchase')) $('#vatPurchase').value = xVat.purchase; if ($('#vatPrepaid')) $('#vatPrepaid').value = xVat.prepaid;
+  if ($('#vatRate')) $('#vatRate').value = xVat.rate || '1.3';
+  var vr = $('#vatRunBtn');
+  if (vr) vr.addEventListener('click', function () {
+    xVat = { period: $('#vatPeriod').value, sales: xNum($('#vatSales').value, 0), card: xNum($('#vatCard').value, 0), purchase: xNum($('#vatPurchase').value, 0), prepaid: xNum($('#vatPrepaid').value, 0), rate: $('#vatRate').value };
+    save(XLS.vat, xVat); xRenderVat(); toast('예상 부가세를 계산했어요.');
+  });
+  xRenderBulk(); xRenderVat();
+}
+
+
 function init() {
   hydrateIcons(document);
   initTabs();
@@ -3477,8 +5433,14 @@ function init() {
   initEvent();
   initChecklist();
   initExport();
+  xInitMorning();
+  xInitOps();
+  xInitHq();
+  xInitCrm();
+  xInitReview11();
   renderDocs();
   updateHeroBrief();
+  xRenderMorning();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
