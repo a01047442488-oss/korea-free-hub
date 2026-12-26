@@ -1,14 +1,15 @@
-/* 국토선점 레이더 (Land Plan Radar) v1.0.0 — 오프라인 셸 캐시 서비스워커
+/* 국토선점 레이더 (Land Plan Radar) v2.0 — 오프라인 셸 캐시 서비스워커
  * 앱 고유 캐시 prefix 'land-plan-radar-'만 관리합니다. 다른 앱 캐시는 건드리지 않습니다.
  */
 'use strict';
 
-var CACHE_NAME = 'land-plan-radar-v1.0.0';
+var CACHE_NAME = 'land-plan-radar-v2.0';
 var CACHE_PREFIX = 'land-plan-radar-';
 var SHELL_FILES = [
   './',
   './index.html',
   './styles.css',
+  './auction-data.js',
   './data.js',
   './app.js',
   './manifest.webmanifest',

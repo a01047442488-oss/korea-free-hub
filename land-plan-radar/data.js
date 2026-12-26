@@ -6,7 +6,7 @@ window.LPR_DATA = {
   meta: {
     name: '국토선점 레이더',
     nameEn: 'Land Plan Radar',
-    version: '1.0.0',
+    version: '2.0.0',
     asOf: '2026-12-26',
     basis: '제5차 국토종합계획(2020~2040) · 전국 17개 시·도 도시기본계획 · 도시관리계획(용도지역·지구단위·고시) 공개 자료'
   },
