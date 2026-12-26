@@ -25,3 +25,9 @@
 ## 테스트
 - 정적 검사(외부 프로토콜/alert/confirm/prompt/navigator.clipboard/개인정보 0건) + Playwright 데스크톱 1440·모바일 390 기능/오프라인/다운로드 검증 완료.
 - 참고: 이 도구는 참고용 계산 도구이며 법률·세무·회계·감정평가 자문이 아닙니다.
+
+
+## v2.0 업그레이드 (2026-12-26)
+- 07 임대 운영 데스크(secOps) 추가: 세입자 통합 카드(11-2), 계약서 정보 추출·공실·수납 대조·점검 누락 감지(18-1), 공실·임대 관리 운영 에이전트 패키지(42-5).
+- 저장 키: leasepro.ops.tenants.v1 / leasepro.ops.recon.v1 / leasepro.ops.checks.v1 (기존 leasepro.v1 호환 유지).
+- sw.js 캐시: leaseproai-shell-v2.

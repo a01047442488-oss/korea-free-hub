@@ -2,7 +2,7 @@
    외부 요청 없음: 같은 출처의 앱 셸 파일만 캐시합니다. */
 'use strict';
 
-var CACHE_NAME = 'aibizdesk-shell-v2';
+var CACHE_NAME = 'aibizdesk-shell-v3';
 var CACHE_PREFIX = 'aibizdesk-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

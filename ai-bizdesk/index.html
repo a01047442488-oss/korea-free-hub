@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 행정데스크 (AI BizDesk) — 1인 창업·소상공인·공인중개사 행정 비서</title>
+<title>AI 행정데스크 (AI BizDesk) v2.0 — 1인 창업·소상공인·공인중개사 행정 비서·운영 워크벤치</title>
 <meta name="description" content="사업자등록·부가세·종합소득세·지원금 일정 안내부터 임대차 특약, 보증금 승계 확인서, 고객 안내 문자까지 — 대화형 행정 비서, 원클릭 문구 생성기 4종, 세무·행정 캘린더 D-Day 트래커. 100% 무료, 오프라인 PWA.">
 <meta name="theme-color" content="#1C2541">
 <link rel="manifest" href="manifest.webmanifest">
@@ -355,6 +355,64 @@ a{color:var(--cobalt-deep)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
+/* =========================================================
+   AI 행정데스크 v2.0 — 운영 워크벤치 추가 모듈
+   04 메신저 상주 행정·운영 템플릿 · 05 다점포 본사 워크벤치 · 06 영업 문의→견적→후속
+   ========================================================= */
+.bz-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bz-tab{border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;color:var(--slate);line-height:1.2}
+.bz-tab:hover{border-color:var(--cobalt);color:var(--cobalt-deep)}
+.bz-tab.active{background:var(--cobalt);border-color:var(--cobalt);color:#fff;box-shadow:0 8px 18px -8px rgba(45,91,227,.6)}
+.bz-panel{display:none}
+.bz-panel.active{display:block;animation:bzFade .2s ease}
+@keyframes bzFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.bz-block{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.bz-block h3{margin:0 0 4px;font-size:15.5px;font-weight:800;color:var(--ink);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bz-hint{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.bz-tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--cobalt-soft);color:var(--cobalt-deep);border:1px solid var(--cobalt-line)}
+.bz-tag.gold{background:var(--gold-soft);color:var(--gold-deep);border-color:var(--gold-line)}
+.bz-tag.green{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+.bz-tag.red{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
+.bz-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bz-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.bz-grid2,.bz-grid3{grid-template-columns:minmax(0,1fr)}}
+.bz-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bz-ta{width:100%;border:1px solid var(--line-strong);border-radius:13px;padding:10px 12px;font-size:13px;line-height:1.6;min-height:130px;background:#fff;color:var(--ink)}
+.bz-verdict{margin-top:10px;border-radius:13px;padding:11px 13px;font-size:13px;font-weight:700;line-height:1.6;background:var(--cobalt-soft);border:1px solid var(--cobalt-line);color:var(--cobalt-deep)}
+.bz-verdict.warn{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold-deep)}
+.bz-verdict.bad{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+.bz-verdict.ok{background:var(--green-soft);border-color:var(--green-line);color:var(--green)}
+.bz-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff;margin-top:8px}
+.bz-table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:600px}
+.bz-table th,.bz-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;word-break:keep-all}
+.bz-table th{background:var(--ivory);font-weight:800;color:var(--slate);white-space:nowrap}
+.bz-table tr:last-child td{border-bottom:0}
+.bz-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bz-table input,.bz-table select{padding:6px 8px;font-size:12.5px;border-radius:9px}
+.bz-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+@media (max-width:820px){.bz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bz-kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.bz-kpi span{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+.bz-kpi b{display:block;font-size:19px;font-weight:800;color:var(--ink);margin-top:2px;letter-spacing:-.02em}
+.bz-kpi b.up{color:var(--green)}
+.bz-kpi b.down{color:var(--red)}
+.bz-bar{height:8px;border-radius:999px;background:#e6ebf6;overflow:hidden;margin-top:4px;min-width:60px}
+.bz-bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cobalt),#6a8bff)}
+.bz-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bz-list li{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 12px;font-size:13px;line-height:1.55}
+.bz-list li .bz-li-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800}
+.bz-list li .bz-li-sub{font-size:12px;color:var(--muted)}
+.bz-list li .bz-li-acts{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.bz-mini{border:1px solid var(--line-strong);background:#fff;border-radius:9px;padding:5px 10px;font-size:11.5px;font-weight:800;color:var(--slate)}
+.bz-mini:hover{border-color:var(--cobalt);color:var(--cobalt-deep)}
+.bz-mini.red{color:var(--red);border-color:var(--red-line)}
+.bz-mini.green{color:var(--green);border-color:var(--green-line)}
+.bz-seq{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bz-seq li{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.bz-seq .bz-day{flex:none;min-width:56px;text-align:center;font-size:11.5px;font-weight:800;border-radius:9px;padding:4px 6px;background:var(--slate);color:#fff}
+.bz-seq .bz-body{flex:1;min-width:0;font-size:12.8px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.bz-seq .bz-body small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+
 </style>
 
 <style>
@@ -437,6 +495,9 @@ a{color:var(--cobalt-deep)}
       <a href="#assistant" class="secnav-link active">💬 행정 비서</a>
       <a href="#generator" class="secnav-link">📝 문구 생성기</a>
       <a href="#calendar" class="secnav-link">📅 세무 캘린더</a>
+      <a href="#messenger" class="secnav-link">📮 메신저 행정</a>
+      <a href="#hq" class="secnav-link">🏬 다점포 워크벤치</a>
+      <a href="#quote" class="secnav-link">🧾 영업 견적·후속</a>
     </div>
   </nav>
 </div>
@@ -874,6 +935,204 @@ a{color:var(--cobalt-deep)}
     </div>
   </section>
 
+
+  <!-- ================= 04 MESSENGER OPS (v2.0) ================= -->
+  <section class="section" id="messenger" aria-labelledby="h-messenger">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">04</span>
+      <div>
+        <p class="sec-eyebrow">MESSENGER RESIDENT OPS TEMPLATES</p>
+        <h2 id="h-messenger">메신저 상주형 <span class="hl">행정·운영 템플릿</span></h2>
+        <p class="sec-desc">경비·총무·일정·보고서 — 매일 메신저로 오가는 운영 업무를 템플릿에 값만 넣어 바로 보낼 문구로 만듭니다. 실제 메신저로 자동 전송되지는 않으니 복사해 쓰시는 채널(카톡·문자·사내 메신저)에 붙여 넣으세요.</p>
+      </div>
+    </div>
+
+    <div class="bz-tabs" id="bzMsgTabs" role="tablist" aria-label="운영 템플릿 종류">
+      <button type="button" class="bz-tab active" role="tab" aria-selected="true" data-bzm="guard">🛡️ 경비 일일 보고</button>
+      <button type="button" class="bz-tab" role="tab" aria-selected="false" data-bzm="general">🧾 총무 요청</button>
+      <button type="button" class="bz-tab" role="tab" aria-selected="false" data-bzm="schedule">📅 일정 조율</button>
+      <button type="button" class="bz-tab" role="tab" aria-selected="false" data-bzm="report">📊 주간 보고서</button>
+    </div>
+
+    <!-- 경비 -->
+    <div class="bz-panel active" id="bzMsgGuard" role="tabpanel">
+      <div class="card bz-block">
+        <h3>🛡️ 경비·보안 일일 보고 템플릿 <span class="bz-tag">교대 인계 포함</span></h3>
+        <div class="bz-grid3">
+          <div class="field"><label for="bzGdSite">현장명</label><input id="bzGdSite" type="text" maxlength="40" placeholder="예: ○○아파트 단지"></div>
+          <div class="field"><label for="bzGdDate">근무일</label><input id="bzGdDate" type="date"></div>
+          <div class="field"><label for="bzGdShift">근무조</label><select id="bzGdShift"><option>주간조</option><option>야간조</option><option>24시간 교대</option></select></div>
+          <div class="field"><label for="bzGdWorker">근무자</label><input id="bzGdWorker" type="text" maxlength="20" placeholder="예: 김○철"></div>
+          <div class="field"><label for="bzGdPatrol">순찰 횟수</label><input id="bzGdPatrol" type="number" min="0" max="24" step="1" value="4" inputmode="numeric"></div>
+          <div class="field"><label for="bzGdCheck">출입·방문 차량</label><input id="bzGdCheck" type="number" min="0" step="1" value="12" inputmode="numeric"></div>
+        </div>
+        <div class="bz-grid2" style="margin-top:10px;">
+          <div class="field"><label for="bzGdNote">특이사항 (이상 없으면 비워 두세요)</label><textarea id="bzGdNote" rows="2" placeholder="예: 후문 CCTV 화면 1대 깜빡임 — 관리사무소 전달"></textarea></div>
+          <div class="field"><label for="bzGdHandover">다음 조 인계사항</label><textarea id="bzGdHandover" rows="2" placeholder="예: 3동 지하 주차장 조명 점검 요청"></textarea></div>
+        </div>
+        <div class="bz-row">
+          <button type="button" class="btn btn-primary btn-sm" id="bzGdBuild">🏗️ 경비 일일 보고 만들기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bzGdCopy">보고 문구 복사</button>
+        </div>
+        <textarea id="bzGdOut" class="bz-ta" readonly aria-label="경비 일일 보고" style="margin-top:8px;"></textarea>
+      </div>
+    </div>
+
+    <!-- 총무 -->
+    <div class="bz-panel" id="bzMsgGeneral" role="tabpanel">
+      <div class="card bz-block">
+        <h3>🧾 총무·시설 요청 템플릿 <span class="bz-tag">비품·수리·소모품</span></h3>
+        <div class="bz-grid3">
+          <div class="field"><label for="bzGaWho">요청자</label><input id="bzGaWho" type="text" maxlength="20" placeholder="예: 101호 세입자"></div>
+          <div class="field"><label for="bzGaDept">요청 부서·현장</label><input id="bzGaDept" type="text" maxlength="30" placeholder="예: 본사 총무팀"></div>
+          <div class="field"><label for="bzGaType">요청 유형</label><select id="bzGaType"><option>시설 수리</option><option>비품 구매</option><option>소모품 보충</option><option>청소·방역</option><option>기타</option></select></div>
+          <div class="field"><label for="bzGaItem">품목·내용</label><input id="bzGaItem" type="text" maxlength="60" placeholder="예: 2층 복도 LED 등 2개 교체"></div>
+          <div class="field"><label for="bzGaQty">수량</label><input id="bzGaQty" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+          <div class="field"><label for="bzGaDue">희망 처리일</label><input id="bzGaDue" type="date"></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label for="bzGaWhy">사유·참고 (선택)</label><input id="bzGaWhy" type="text" maxlength="100" placeholder="예: 저녁에 어두워 미끄럼 위험"></div>
+        <div class="bz-row">
+          <button type="button" class="btn btn-primary btn-sm" id="bzGaBuild">🧾 총무 요청 문구 만들기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bzGaCopy">요청 문구 복사</button>
+        </div>
+        <textarea id="bzGaOut" class="bz-ta" readonly aria-label="총무 요청" style="margin-top:8px;"></textarea>
+      </div>
+    </div>
+
+    <!-- 일정 -->
+    <div class="bz-panel" id="bzMsgSchedule" role="tabpanel">
+      <div class="card bz-block">
+        <h3>📅 일정 조율 메시지 템플릿 <span class="bz-tag">회의·방문·점검</span></h3>
+        <div class="bz-grid3">
+          <div class="field"><label for="bzScWho">대상·참석자</label><input id="bzScWho" type="text" maxlength="40" placeholder="예: ○○교회 관리위원회"></div>
+          <div class="field"><label for="bzScWhen">일시</label><input id="bzScWhen" type="datetime-local"></div>
+          <div class="field"><label for="bzScWhere">장소</label><input id="bzScWhere" type="text" maxlength="40" placeholder="예: 본사 2층 회의실"></div>
+          <div class="field"><label for="bzScTopic">안건</label><input id="bzScTopic" type="text" maxlength="60" placeholder="예: 4분기 점검 일정 확정"></div>
+          <div class="field"><label for="bzScMin">소요 시간 (분)</label><input id="bzScMin" type="number" min="10" max="240" step="10" value="60" inputmode="numeric"></div>
+          <div class="field"><label for="bzScMode">방식</label><select id="bzScMode"><option>대면</option><option>온라인(화상)</option><option>전화</option></select></div>
+        </div>
+        <div class="bz-row">
+          <button type="button" class="btn btn-primary btn-sm" id="bzScBuild">📅 일정 조율 문구 만들기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bzScCopy">일정 문구 복사</button>
+        </div>
+        <textarea id="bzScOut" class="bz-ta" readonly aria-label="일정 조율 메시지" style="margin-top:8px;"></textarea>
+      </div>
+    </div>
+
+    <!-- 보고서 -->
+    <div class="bz-panel" id="bzMsgReport" role="tabpanel">
+      <div class="card bz-block">
+        <h3>📊 주간 업무 보고서 템플릿 <span class="bz-tag">실적 3줄 + 이슈 + 다음 계획</span></h3>
+        <div class="bz-grid3">
+          <div class="field"><label for="bzRpPeriod">기간</label><input id="bzRpPeriod" type="text" maxlength="30" placeholder="예: 12월 4주차"></div>
+          <div class="field"><label for="bzRpWho">작성자</label><input id="bzRpWho" type="text" maxlength="20" placeholder="예: 총무 김○○"></div>
+          <div class="field"><label for="bzRpDept">부서·현장</label><input id="bzRpDept" type="text" maxlength="30" placeholder="예: ○○아파트 관리사무소"></div>
+        </div>
+        <div class="bz-grid3" style="margin-top:10px;">
+          <div class="field"><label for="bzRpA1">핵심 실적 1</label><input id="bzRpA1" type="text" maxlength="60" placeholder="예: 순찰 28회, 이상 무"></div>
+          <div class="field"><label for="bzRpA2">핵심 실적 2</label><input id="bzRpA2" type="text" maxlength="60" placeholder="예: 주차 위반 3건 계도"></div>
+          <div class="field"><label for="bzRpA3">핵심 실적 3</label><input id="bzRpA3" type="text" maxlength="60" placeholder="예: 소화기 12대 점검"></div>
+        </div>
+        <div class="bz-grid2" style="margin-top:10px;">
+          <div class="field"><label for="bzRpIssue">이슈·요청사항</label><textarea id="bzRpIssue" rows="2" placeholder="예: 후문 CCTV 화면 깜빡임 — 수리 요청"></textarea></div>
+          <div class="field"><label for="bzRpNext">다음 주 계획</label><textarea id="bzRpNext" rows="2" placeholder="예: 연말 야간 순찰 강화, 1월 일정표 작성"></textarea></div>
+        </div>
+        <div class="bz-row">
+          <button type="button" class="btn btn-primary btn-sm" id="bzRpBuild">📊 주간 보고서 만들기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="bzRpCopy">보고서 복사</button>
+        </div>
+        <textarea id="bzRpOut" class="bz-ta" readonly aria-label="주간 업무 보고서" style="margin-top:8px;"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 MULTI-STORE HQ WORKBENCH (v2.0) ================= -->
+  <section class="section" id="hq" aria-labelledby="h-hq">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">05</span>
+      <div>
+        <p class="sec-eyebrow">MULTI-STORE HQ MINI WORKBENCH</p>
+        <h2 id="h-hq">다점포 본사용 <span class="hl">매출·문서·승인 보고</span> 미니 워크벤치</h2>
+        <p class="sec-desc">지점별 주간 매출을 넣으면 달성률·증감을 자동 계산해 본사 보고서 초안을 만들고, 지출결의·휴가·발주 승인 요청을 한 보드에서 관리합니다. 입력은 이 브라우저에만 저장됩니다.</p>
+      </div>
+    </div>
+
+    <div class="card bz-block">
+      <h3>🏬 지점별 매출 입력 <span class="bz-tag">이번 주 vs 지난주 vs 목표</span></h3>
+      <div class="bz-table-wrap"><table class="bz-table" id="bzStoreTable">
+        <thead><tr><th>지점명</th><th>이번 주 매출 (원)</th><th>지난주 매출 (원)</th><th>주간 목표 (원)</th><th>달성률</th><th>증감</th><th></th></tr></thead>
+        <tbody id="bzStoreBody"></tbody>
+      </table></div>
+      <div class="bz-row">
+        <button type="button" class="btn btn-outline btn-sm" id="bzStoreAdd">＋ 지점 추가</button>
+        <button type="button" class="btn btn-outline btn-sm" id="bzStoreSeed">예시 3지점 넣기</button>
+        <button type="button" class="btn btn-primary btn-sm" id="bzStoreBuild">📊 본사 보고서 초안 만들기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="bzStoreCopy">보고서 복사</button>
+      </div>
+      <div class="bz-kpis" id="bzStoreKpis"></div>
+      <textarea id="bzStoreOut" class="bz-ta" readonly aria-label="본사 매출 보고서" style="margin-top:8px;"></textarea>
+    </div>
+
+    <div class="card bz-block">
+      <h3>✅ 승인 보고 보드 <span class="bz-tag gold">지출결의 · 휴가 · 발주</span></h3>
+      <div class="bz-grid3">
+        <div class="field"><label for="bzApStore">지점·요청자</label><input id="bzApStore" type="text" maxlength="30" placeholder="예: 흥해점"></div>
+        <div class="field"><label for="bzApType">유형</label><select id="bzApType"><option>지출결의</option><option>휴가</option><option>발주</option><option>기타</option></select></div>
+        <div class="field"><label for="bzApAmount">금액 (원, 선택)</label><input id="bzApAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 250000"></div>
+      </div>
+      <div class="field" style="margin-top:10px;"><label for="bzApText">내용</label><input id="bzApText" type="text" maxlength="100" placeholder="예: 에어컨 필터 청소 용역비"></div>
+      <div class="bz-row">
+        <button type="button" class="btn btn-primary btn-sm" id="bzApAdd">＋ 승인 요청 등록</button>
+        <button type="button" class="btn btn-outline btn-sm" id="bzApSeed">예시 2건 넣기</button>
+      </div>
+      <ul class="bz-list" id="bzApList"></ul>
+    </div>
+  </section>
+
+  <!-- ================= 06 SALES QUOTE & FOLLOW-UP (v2.0) ================= -->
+  <section class="section" id="quote" aria-labelledby="h-quote">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">06</span>
+      <div>
+        <p class="sec-eyebrow">SALES INQUIRY → QUOTE → FOLLOW-UP</p>
+        <h2 id="h-quote">영업 문의 → <span class="hl">견적서 초안</span> → 후속 알림</h2>
+        <p class="sec-desc">문의 내용과 품목·수량·단가를 넣으면 공급가·할인·부가세를 계산해 견적서 초안을 만들고, D+1·D+3·D+7 후속 알림 문구를 함께 만들어 줍니다. 실시간 재고·가격 조회나 자동 발송은 하지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="card bz-block">
+      <h3>🧾 견적서 초안 만들기</h3>
+      <div class="bz-grid3">
+        <div class="field"><label for="bzQtName">고객명</label><input id="bzQtName" type="text" maxlength="30" placeholder="예: 박○○"></div>
+        <div class="field"><label for="bzQtChannel">문의 채널</label><select id="bzQtChannel"><option>전화</option><option>카카오톡</option><option>문자</option><option>이메일</option><option>인스타그램</option><option>방문</option></select></div>
+        <div class="field"><label for="bzQtFrom">담당자·회사</label><input id="bzQtFrom" type="text" maxlength="40" placeholder="예: ○○산업 김○○"></div>
+        <div class="field"><label for="bzQtDisc">할인율 (%)</label><input id="bzQtDisc" type="number" min="0" max="50" step="1" value="0" inputmode="numeric"></div>
+        <div class="field"><label for="bzQtVat">부가세</label><select id="bzQtVat"><option value="ex">별도 (10%)</option><option value="in">포함</option><option value="none">없음</option></select></div>
+        <div class="field"><label for="bzQtValid">견적 유효기간 (일)</label><input id="bzQtValid" type="number" min="1" max="90" step="1" value="14" inputmode="numeric"></div>
+      </div>
+      <div class="field" style="margin-top:10px;"><label for="bzQtItems">품목 — 한 줄에 하나씩 “품목명, 수량, 단가(원)”</label>
+        <textarea id="bzQtItems" rows="4" placeholder="예: LED 조명 교체, 2, 35000&#10;설치비, 1, 50000"></textarea></div>
+      <div class="field" style="margin-top:10px;"><label for="bzQtMemo">메모·조건 (선택)</label><input id="bzQtMemo" type="text" maxlength="100" placeholder="예: 방문 설치, 일정 협의 후 확정"></div>
+      <div class="bz-row">
+        <button type="button" class="btn btn-primary btn-sm" id="bzQtBuild">🧾 견적서 초안 만들기</button>
+        <button type="button" class="btn btn-outline btn-sm" id="bzQtSave">💾 견적 저장</button>
+        <button type="button" class="btn btn-outline btn-sm" id="bzQtCopy">견적서 복사</button>
+        <button type="button" class="btn btn-outline btn-sm" id="bzQtDl">TXT 내려받기</button>
+      </div>
+      <textarea id="bzQtOut" class="bz-ta" readonly aria-label="견적서 초안" style="margin-top:8px;min-height:220px;"></textarea>
+    </div>
+
+    <div class="card bz-block">
+      <h3>🔔 후속 알림 템플릿 <span class="bz-tag green">D+1 · D+3 · D+7</span></h3>
+      <p class="bz-hint">견적을 만든 뒤 또는 저장한 견적 옆 [후속 알림]을 누르면 세 차례 후속 문구를 날짜와 함께 만듭니다.</p>
+      <ul class="bz-seq" id="bzQtFollow"></ul>
+    </div>
+
+    <div class="card bz-block">
+      <h3>🗂️ 저장한 견적 <span class="bz-tag" id="bzQtCount">0건</span></h3>
+      <ul class="bz-list" id="bzQtList"></ul>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -884,7 +1143,7 @@ a{color:var(--cobalt-deep)}
     </div>
     <p class="footer-note">개인정보 수집 없음 · 로그인 없음 · 입력한 내용은 이 기기 브라우저(localStorage)에만 저장돼요. 모든 문구와 일정은 참고용 예시이며 외부 서버로 전송되지 않고, 공식 기관 링크만 새 창으로 열립니다.</p>
     <p class="footer-disclaimer">⚖️ 법률·세무 자문이 아닌 실무 준비·문구 생성·공식 기관 안내 도구입니다. 최종 신고·계약 전 반드시 공식 기관 및 전문가와 확인하세요.</p>
-    <p class="footer-copy">AI 행정데스크 (AI BizDesk) · 다모아0원 패밀리 · 100% 무료 웹앱</p>
+    <p class="footer-copy">AI 행정데스크 (AI BizDesk) v2.0 (2026-12-26 업그레이드) · 다모아0원 패밀리 · 100% 무료 웹앱</p>
   </div>
 </footer>
 
@@ -2201,7 +2460,7 @@ a{color:var(--cobalt-deep)}
     var links = $$('.secnav-link');
     var pos = window.scrollY + 160;
     var cur = null;
-    ['assistant', 'generator', 'calendar'].forEach(function (id) {
+    ['assistant', 'generator', 'calendar', 'messenger', 'hq', 'quote'].forEach(function (id) {
       var s = document.getElementById(id);
       if (s && s.offsetTop <= pos) cur = id;
     });
@@ -2416,6 +2675,437 @@ a{color:var(--cobalt-deep)}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+</script>
+<script>
+/* =========================================================
+   AI 행정데스크 v2.0 — 운영 워크벤치 추가 모듈
+   20-2 메신저 상주형 행정·운영 템플릿(경비·총무·일정·보고서)
+   30-3 다점포 본사용 매출·문서·승인 보고 미니 워크벤치
+   34-1 영업 문의→실시간 견적서 초안→후속 알림 템플릿
+   외부 요청 0 · localStorage 저장 · 실제 발송·조회 없음
+   ========================================================= */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { var d = new Date(); return ymd(new Date(d.getFullYear(), d.getMonth(), d.getDate())); }
+  function addDaysStr(s, n) { var m = String(s || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(); d.setDate(d.getDate() + n); return ymd(d); }
+  function won(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+  function num(sel) { var el = $(sel); var v = Number(String(el && el.value != null ? el.value : '').replace(/[^\d.-]/g, '')); return isFinite(v) ? v : 0; }
+  function txt(sel) { var el = $(sel); return el ? String(el.value == null ? '' : el.value).trim() : ''; }
+  function dget(k, f) { try { var raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : f; } catch (e) { return f; } }
+  function dset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function uid() { return 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+  }
+  function copyText(text, ok) {
+    if (!text) { toast('복사할 내용이 없습니다.'); return; }
+    function fb() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var okc = document.execCommand('copy'); document.body.removeChild(ta);
+        toast(okc ? (ok || '복사했습니다.') : '내용이 선택되었습니다. 직접 복사해 주세요.');
+      } catch (e) { toast('직접 복사해 주세요.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(ok || '복사했습니다.'); }, fb);
+    else fb();
+  }
+  function download(name, text) {
+    try {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob); var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 1500);
+    } catch (e) { toast('내려받기에 실패했습니다.'); }
+  }
+  function fmtWhen(v) {
+    if (!v) return '[일시]';
+    var p = String(v).split('T'); var d = p[0].split('-');
+    var t = p[1] ? p[1].slice(0, 5) : '';
+    return d.length === 3 ? d[0] + '년 ' + (+d[1]) + '월 ' + (+d[2]) + '일' + (t ? ' ' + t : '') : v;
+  }
+
+  /* ---------- 메신저 템플릿 서브탭 ---------- */
+  var BZM = { guard: 'bzMsgGuard', general: 'bzMsgGeneral', schedule: 'bzMsgSchedule', report: 'bzMsgReport' };
+  $$('#bzMsgTabs [data-bzm]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-bzm');
+      $$('#bzMsgTabs [data-bzm]').forEach(function (b) { var on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
+      Object.keys(BZM).forEach(function (k2) { var p = document.getElementById(BZM[k2]); if (p) p.classList.toggle('active', BZM[k2] === BZM[k]); });
+    });
+  });
+
+  /* =========================================================
+     04) 메신저 상주형 운영 템플릿
+     ========================================================= */
+  function buildGuard() {
+    var site = txt('#bzGdSite') || '[현장명]';
+    var d = txt('#bzGdDate') || todayStr();
+    var shift = txt('#bzGdShift');
+    var worker = txt('#bzGdWorker') || '[근무자]';
+    var note = txt('#bzGdNote'), ho = txt('#bzGdHandover');
+    return ['[경비 일일 보고]',
+      '· 현장: ' + site + ' · ' + d + ' ' + shift,
+      '· 근무자: ' + worker,
+      '· 순찰: ' + Math.max(0, num('#bzGdPatrol')) + '회 · 출입·방문 차량: ' + Math.max(0, num('#bzGdCheck')) + '대',
+      '· 특이사항: ' + (note || '이상 없음'),
+      '· 다음 조 인계: ' + (ho || '없음'),
+      '',
+      '이상 없이 근무를 마쳤습니다. — ' + worker].join('\n');
+  }
+  function buildGeneral() {
+    var who = txt('#bzGaWho') || '[요청자]';
+    var dept = txt('#bzGaDept') || '[부서·현장]';
+    var type = txt('#bzGaType');
+    var item = txt('#bzGaItem') || '[품목·내용]';
+    var qty = Math.max(1, num('#bzGaQty'));
+    var due = txt('#bzGaDue');
+    var why = txt('#bzGaWhy');
+    return ['[총무 요청]',
+      '· 요청: ' + dept + ' / ' + who,
+      '· 유형: ' + type,
+      '· 내용: ' + item + ' × ' + qty,
+      '· 희망 처리일: ' + (due || '협의'),
+      (why ? '· 사유·참고: ' + why : ''),
+      '',
+      '처리 가능 여부와 일정을 회신 부탁드립니다. 감사합니다.'].filter(Boolean).join('\n');
+  }
+  function buildSchedule() {
+    var who = txt('#bzScWho') || '[대상·참석자]';
+    var when = fmtWhen(txt('#bzScWhen'));
+    var where = txt('#bzScWhere') || '[장소]';
+    var topic = txt('#bzScTopic') || '[안건]';
+    var min = Math.max(10, num('#bzScMin'));
+    var mode = txt('#bzScMode');
+    return ['[일정 조율 안내]',
+      who + '님, 안녕하세요.',
+      '아래 일정으로 조율하고자 연락드립니다.',
+      '· 일시: ' + when,
+      '· 장소: ' + where + ' (' + mode + ')',
+      '· 안건: ' + topic,
+      '· 소요 시간: 약 ' + min + '분',
+      '',
+      '가능하신지 회신 부탁드립니다. 조정이 필요하시면 편하게 말씀해 주세요.'].join('\n');
+  }
+  function buildReport() {
+    var period = txt('#bzRpPeriod') || '[기간]';
+    var who = txt('#bzRpWho') || '[작성자]';
+    var dept = txt('#bzRpDept') || '[부서·현장]';
+    var a = [txt('#bzRpA1'), txt('#bzRpA2'), txt('#bzRpA3')].filter(Boolean);
+    var issue = txt('#bzRpIssue'), next = txt('#bzRpNext');
+    var lines = ['[주간 업무 보고] ' + period, '작성: ' + who + ' (' + dept + ')', '', '■ 이번 주 핵심 실적'];
+    if (a.length) a.forEach(function (x, i) { lines.push((i + 1) + '. ' + x); }); else lines.push('1. (실적 없음)');
+    lines.push(''); lines.push('■ 이슈·요청사항'); lines.push(issue || '해당 없음');
+    lines.push(''); lines.push('■ 다음 주 계획'); lines.push(next || '해당 없음');
+    lines.push(''); lines.push('※ 이 보고서는 입력값으로 만든 참고용 초안이며 자동 전송되지 않습니다.');
+    return lines.join('\n');
+  }
+
+  /* =========================================================
+     05) 다점포 본사 워크벤치
+     ========================================================= */
+  var STORE_KEY = 'aibizdesk.hq.stores.v1', AP_KEY = 'aibizdesk.hq.approvals.v1';
+  var stores = dget(STORE_KEY, null);
+  if (!Array.isArray(stores) || !stores.length) stores = [{ id: uid(), name: '흥해점', cur: 0, prev: 0, goal: 0 }];
+  var approvals = dget(AP_KEY, []);
+  if (!Array.isArray(approvals)) approvals = [];
+  function saveStores() { dset(STORE_KEY, stores); }
+  function saveAp() { dset(AP_KEY, approvals); }
+  function renderStores() {
+    var body = $('#bzStoreBody'); if (!body) return;
+    body.innerHTML = stores.map(function (s) {
+      var rate = s.goal > 0 ? Math.round((Number(s.cur) || 0) / s.goal * 100) : 0;
+      var delta = s.prev > 0 ? Math.round(((Number(s.cur) || 0) - s.prev) / s.prev * 100) : 0;
+      return '<tr data-bzs="' + s.id + '">' +
+        '<td><input type="text" maxlength="30" data-bzs-f="name" value="' + esc(s.name) + '" aria-label="지점명"></td>' +
+        '<td><input type="number" min="0" step="10000" data-bzs-f="cur" value="' + (Number(s.cur) || 0) + '" aria-label="이번 주 매출"></td>' +
+        '<td><input type="number" min="0" step="10000" data-bzs-f="prev" value="' + (Number(s.prev) || 0) + '" aria-label="지난주 매출"></td>' +
+        '<td><input type="number" min="0" step="10000" data-bzs-f="goal" value="' + (Number(s.goal) || 0) + '" aria-label="주간 목표"></td>' +
+        '<td class="num"><b>' + rate + '%</b><div class="bz-bar"><i style="width:' + Math.max(4, Math.min(100, rate)) + '%"></i></div></td>' +
+        '<td class="num" style="color:' + (delta >= 0 ? 'var(--green)' : 'var(--red)') + ';font-weight:800;">' + (delta > 0 ? '+' : '') + delta + '%</td>' +
+        '<td><button type="button" class="bz-mini red" data-bzs-del="' + s.id + '">✕</button></td></tr>';
+    }).join('');
+    renderStoreKpis();
+  }
+  function storeStats() {
+    var cur = 0, prev = 0, goal = 0, hit = 0;
+    stores.forEach(function (s) {
+      cur += Number(s.cur) || 0; prev += Number(s.prev) || 0; goal += Number(s.goal) || 0;
+      if ((Number(s.goal) || 0) > 0 && (Number(s.cur) || 0) >= (Number(s.goal) || 0)) hit++;
+    });
+    return { cur: cur, prev: prev, goal: goal, hit: hit, delta: prev > 0 ? Math.round((cur - prev) / prev * 100) : 0, rate: goal > 0 ? Math.round(cur / goal * 100) : 0 };
+  }
+  function renderStoreKpis() {
+    var k = $('#bzStoreKpis'); if (!k) return;
+    var st = storeStats();
+    k.innerHTML = '<div class="bz-kpi"><span>이번 주 총 매출</span><b>' + won(st.cur) + '</b></div>' +
+      '<div class="bz-kpi"><span>지난주 대비</span><b class="' + (st.delta >= 0 ? 'up' : 'down') + '">' + (st.delta > 0 ? '+' : '') + st.delta + '%</b></div>' +
+      '<div class="bz-kpi"><span>주간 목표 달성률</span><b class="' + (st.rate >= 100 ? 'up' : '') + '">' + st.rate + '%</b></div>' +
+      '<div class="bz-kpi"><span>목표 달성 지점</span><b>' + st.hit + ' / ' + stores.length + '</b></div>';
+  }
+  function buildStoreReport() {
+    var st = storeStats();
+    var lines = ['[본사 주간 매출 보고] ' + todayStr(), ''];
+    lines.push('■ 전체');
+    lines.push('· 이번 주 총 매출: ' + won(st.cur) + ' (지난주 ' + won(st.prev) + ', ' + (st.delta > 0 ? '+' : '') + st.delta + '%)');
+    lines.push('· 주간 목표 ' + won(st.goal) + ' 대비 달성률 ' + st.rate + '% · 목표 달성 ' + st.hit + '개 지점');
+    lines.push('');
+    lines.push('■ 지점별');
+    stores.forEach(function (s) {
+      var rate = s.goal > 0 ? Math.round((Number(s.cur) || 0) / s.goal * 100) : 0;
+      var d = s.prev > 0 ? Math.round(((Number(s.cur) || 0) - s.prev) / s.prev * 100) : 0;
+      lines.push('- ' + (s.name || '지점') + ': ' + won(s.cur) + ' · 목표 ' + rate + '% · 전주 대비 ' + (d > 0 ? '+' : '') + d + '%' + (rate < 80 ? ' (⚠ 목표 미달 — 원인 점검 필요)' : ''));
+    });
+    if (st.cur === 0) lines.push('※ 매출을 입력한 지점이 없습니다.');
+    lines.push('');
+    lines.push('※ 입력값으로 자동 계산한 참고용 보고서 초안입니다.');
+    return lines.join('\n');
+  }
+  function renderApprovals() {
+    var box = $('#bzApList'); if (!box) return;
+    if (!approvals.length) { box.innerHTML = '<li><span class="bz-li-sub">등록된 승인 요청이 없습니다.</span></li>'; return; }
+    box.innerHTML = approvals.map(function (a) {
+      var tag = a.status === '승인' ? 'green' : (a.status === '반려' ? 'red' : 'gold');
+      return '<li><div class="bz-li-top">' + esc(a.store) + ' · ' + esc(a.type) + ' <span class="bz-tag ' + tag + '">' + esc(a.status) + '</span>' + (a.amount ? ' · ' + won(a.amount) : '') + '</div>' +
+        '<div class="bz-li-sub">' + esc(a.text) + ' · ' + esc(a.date) + '</div>' +
+        '<div class="bz-li-acts"><button type="button" class="bz-mini green" data-bzap-ok="' + a.id + '">✓ 승인</button>' +
+        '<button type="button" class="bz-mini red" data-bzap-no="' + a.id + '">반려</button>' +
+        '<button type="button" class="bz-mini" data-bzap-del="' + a.id + '">삭제</button></div></li>';
+    }).join('');
+  }
+
+  /* =========================================================
+     06) 영업 문의 → 견적서 → 후속 알림
+     ========================================================= */
+  var QT_KEY = 'aibizdesk.quotes.v1';
+  var quotes = dget(QT_KEY, []);
+  if (!Array.isArray(quotes)) quotes = [];
+  var lastQuote = null;
+  var followMap = {};
+  function saveQuotes() { dset(QT_KEY, quotes); }
+  function parseItems(raw) {
+    var out = [];
+    String(raw || '').split(/\r?\n/).forEach(function (line) {
+      line = line.trim(); if (!line) return;
+      var p = line.split(/[,，\t]+/).map(function (x) { return x.trim(); });
+      var name = p[0] || '';
+      var qty = Number(String(p[1] || '1').replace(/[^\d.]/g, '')) || 1;
+      var price = Number(String(p[2] || '0').replace(/[^\d.]/g, '')) || 0;
+      if (name && price > 0) out.push({ name: name, qty: qty, price: price, amount: Math.round(qty * price) });
+    });
+    return out;
+  }
+  function calcQuote() {
+    var items = parseItems($('#bzQtItems') ? $('#bzQtItems').value : '');
+    var supply = items.reduce(function (s, it) { return s + it.amount; }, 0);
+    var discPct = Math.max(0, Math.min(50, num('#bzQtDisc')));
+    var disc = Math.round(supply * discPct / 100);
+    var net = supply - disc;
+    var vatMode = $('#bzQtVat') ? $('#bzQtVat').value : 'ex';
+    var vat = vatMode === 'ex' ? Math.round(net * 0.1) : 0;
+    var total = vatMode === 'in' ? net : net + vat;
+    return { items: items, supply: supply, discPct: discPct, disc: disc, net: net, vatMode: vatMode, vat: vat, total: total };
+  }
+  function quoteNo() {
+    var base = 'Q-' + todayStr().replace(/-/g, '');
+    var n = quotes.filter(function (q) { return String(q.no || '').indexOf(base) === 0; }).length + 1;
+    return base + '-' + pad2(n);
+  }
+  function buildQuoteText(q, c) {
+    var lines = ['[견적서 · 초안]'];
+    lines.push('견적번호: ' + q.no + '   작성일: ' + q.date);
+    lines.push('수신: ' + q.customer + ' (' + q.channel + ' 문의)');
+    lines.push('발신: ' + q.from);
+    lines.push('');
+    lines.push('아래와 같이 견적드립니다.');
+    lines.push('');
+    c.items.forEach(function (it, i) {
+      lines.push((i + 1) + '. ' + it.name + ' — ' + it.qty + ' × ' + won(it.price) + ' = ' + won(it.amount));
+    });
+    if (!c.items.length) lines.push('(품목을 입력하면 여기에 품목별 금액이 정리됩니다)');
+    lines.push('');
+    lines.push('공급가액: ' + won(c.supply));
+    if (c.disc > 0) lines.push('할인(' + c.discPct + '%): −' + won(c.disc));
+    lines.push('합계(할인 후): ' + won(c.net));
+    if (c.vatMode === 'ex') lines.push('부가세(10%): ' + won(c.vat));
+    else if (c.vatMode === 'in') lines.push('부가세: 포함');
+    else lines.push('부가세: 없음');
+    lines.push('총 견적 금액: ' + won(c.total));
+    lines.push('');
+    lines.push('유효기간: ' + q.validUntil + '까지');
+    if (q.memo) lines.push('조건·메모: ' + q.memo);
+    lines.push('');
+    lines.push('※ 이 견적서는 입력값으로 만든 참고용 초안이며, 실제 가격·재고는 확인 후 확정됩니다.');
+    return lines.join('\n');
+  }
+  function buildFollowups(q) {
+    var name = q.customer || '고객';
+    var from = q.from || '';
+    var d1 = addDaysStr(todayStr(), 1), d3 = addDaysStr(todayStr(), 3), d7 = addDaysStr(todayStr(), 7);
+    return [
+      { day: 'D+1', date: d1, title: '확인 연락', text: name + '님, 안녕하세요. ' + from + '입니다. 어제 보내드린 견적서(' + q.no + ', 총 ' + won(q.total) + ') 잘 확인하셨는지요? 궁금한 점이 있으시면 편하게 물어보세요.' },
+      { day: 'D+3', date: d3, title: '리마인드', text: name + '님, 견적서 관련해서 추가로 궁금하신 점 있으실까요? 수량이나 일정 조정도 가능합니다. 편하게 답장 주세요. — ' + from },
+      { day: 'D+7', date: d7, title: '마지막 안내', text: name + '님, 보내드린 견적(유효기간 ' + q.validUntil + '까지) 관련 마지막으로 안내드립니다. 진행을 원하시면 회신 주세요. 감사합니다. — ' + from }
+    ];
+  }
+  function renderFollow(fups) {
+    var box = $('#bzQtFollow'); if (!box) return;
+    if (!fups || !fups.length) { box.innerHTML = '<li><span class="bz-body" style="color:var(--muted)">견적서를 먼저 만들거나 저장한 견적 옆 [후속 알림]을 누르세요.</span></li>'; return; }
+    followMap = {};
+    box.innerHTML = fups.map(function (f, i) {
+      followMap[i] = f.text;
+      return '<li><span class="bz-day">' + f.day + '</span><div class="bz-body"><b>' + esc(f.title) + '</b> · ' + esc(f.date) + '<small style="white-space:pre-line;">' + esc(f.text) + '</small>' +
+        '<div class="bz-li-acts"><button type="button" class="bz-mini" data-bzfu-copy="' + i + '">문구 복사</button></div></div></li>';
+    }).join('');
+  }
+  function renderQuotes() {
+    var box = $('#bzQtList'); if (!box) return;
+    if ($('#bzQtCount')) $('#bzQtCount').textContent = quotes.length + '건';
+    if (!quotes.length) { box.innerHTML = '<li><span class="bz-li-sub">저장한 견적이 없습니다.</span></li>'; return; }
+    box.innerHTML = quotes.map(function (q) {
+      var tag = q.status === '수락' ? 'green' : (q.status === '거절' ? 'red' : 'gold');
+      return '<li><div class="bz-li-top">' + esc(q.no) + ' · ' + esc(q.customer) + ' <span class="bz-tag ' + tag + '">' + esc(q.status) + '</span> · ' + won(q.total) + '</div>' +
+        '<div class="bz-li-sub">' + esc(q.date) + ' · ' + esc(q.channel) + ' · 유효 ' + esc(q.validUntil) + ' · ' + esc(q.from) + '</div>' +
+        '<div class="bz-li-acts"><button type="button" class="bz-mini" data-bzq-fu="' + q.id + '">🔔 후속 알림</button>' +
+        '<button type="button" class="bz-mini" data-bzq-copy="' + q.id + '">견적서 복사</button>' +
+        '<select data-bzq-status="' + q.id + '" aria-label="견적 상태" style="padding:5px 8px;font-size:11.5px;border-radius:9px;"><option' + (q.status === '대기' ? ' selected' : '') + '>대기</option><option' + (q.status === '수락' ? ' selected' : '') + '>수락</option><option' + (q.status === '거절' ? ' selected' : '') + '>거절</option></select>' +
+        '<button type="button" class="bz-mini red" data-bzq-del="' + q.id + '">삭제</button></div></li>';
+    }).join('');
+  }
+  function makeQuoteObj() {
+    var c = calcQuote();
+    var q = {
+      id: uid(), no: quoteNo(), customer: txt('#bzQtName') || '고객', channel: txt('#bzQtChannel'), from: txt('#bzQtFrom') || '[담당자·회사]',
+      date: todayStr(), validUntil: addDaysStr(todayStr(), Math.max(1, Math.round(num('#bzQtValid')) || 14)), memo: txt('#bzQtMemo'),
+      items: c.items, supply: c.supply, discPct: c.discPct, disc: c.disc, net: c.net, vatMode: c.vatMode, vat: c.vat, total: c.total, status: '대기'
+    };
+    return { q: q, c: c };
+  }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  function bind() {
+    // 04 templates
+    $('#bzGdBuild').addEventListener('click', function () { $('#bzGdOut').value = buildGuard(); toast('경비 일일 보고를 만들었습니다.'); });
+    $('#bzGdCopy').addEventListener('click', function () { if (!$('#bzGdOut').value) $('#bzGdOut').value = buildGuard(); copyText($('#bzGdOut').value, '경비 일일 보고를 복사했습니다.'); });
+    $('#bzGaBuild').addEventListener('click', function () { $('#bzGaOut').value = buildGeneral(); toast('총무 요청 문구를 만들었습니다.'); });
+    $('#bzGaCopy').addEventListener('click', function () { if (!$('#bzGaOut').value) $('#bzGaOut').value = buildGeneral(); copyText($('#bzGaOut').value, '총무 요청 문구를 복사했습니다.'); });
+    $('#bzScBuild').addEventListener('click', function () { $('#bzScOut').value = buildSchedule(); toast('일정 조율 문구를 만들었습니다.'); });
+    $('#bzScCopy').addEventListener('click', function () { if (!$('#bzScOut').value) $('#bzScOut').value = buildSchedule(); copyText($('#bzScOut').value, '일정 조율 문구를 복사했습니다.'); });
+    $('#bzRpBuild').addEventListener('click', function () { $('#bzRpOut').value = buildReport(); toast('주간 보고서를 만들었습니다.'); });
+    $('#bzRpCopy').addEventListener('click', function () { if (!$('#bzRpOut').value) $('#bzRpOut').value = buildReport(); copyText($('#bzRpOut').value, '주간 보고서를 복사했습니다.'); });
+
+    // 05 stores
+    $('#bzStoreAdd').addEventListener('click', function () { stores.push({ id: uid(), name: '새 지점', cur: 0, prev: 0, goal: 0 }); saveStores(); renderStores(); toast('지점을 추가했습니다.'); });
+    $('#bzStoreSeed').addEventListener('click', function () {
+      stores = [
+        { id: uid(), name: '흥해점', cur: 12400000, prev: 11200000, goal: 12000000 },
+        { id: uid(), name: '포항남구점', cur: 9800000, prev: 10200000, goal: 11000000 },
+        { id: uid(), name: '경주점', cur: 8100000, prev: 7400000, goal: 9000000 }
+      ];
+      saveStores(); renderStores(); toast('예시 3지점을 넣었습니다.');
+    });
+    $('#bzStoreBody').addEventListener('input', function (ev) {
+      var tr = ev.target.closest('[data-bzs]'); if (!tr) return;
+      var f = ev.target.getAttribute('data-bzs-f'); if (!f) return;
+      var s = stores.filter(function (x) { return x.id === tr.getAttribute('data-bzs'); })[0]; if (!s) return;
+      if (f === 'name') s.name = ev.target.value;
+      else s[f] = Math.max(0, Number(String(ev.target.value).replace(/[^\d.]/g, '')) || 0);
+      saveStores(); renderStoreKpis();
+    });
+    $('#bzStoreBody').addEventListener('change', function (ev) {
+      var tr = ev.target.closest('[data-bzs]'); if (!tr) return;
+      if (ev.target.getAttribute('data-bzs-f') && ev.target.getAttribute('data-bzs-f') !== 'name') renderStores();
+    });
+    $('#bzStoreBody').addEventListener('click', function (ev) {
+      var d = ev.target.closest('[data-bzs-del]'); if (!d) return;
+      stores = stores.filter(function (x) { return x.id !== d.getAttribute('data-bzs-del'); });
+      if (!stores.length) stores = [{ id: uid(), name: '새 지점', cur: 0, prev: 0, goal: 0 }];
+      saveStores(); renderStores(); toast('지점을 삭제했습니다.');
+    });
+    $('#bzStoreBuild').addEventListener('click', function () { $('#bzStoreOut').value = buildStoreReport(); toast('본사 보고서 초안을 만들었습니다.'); });
+    $('#bzStoreCopy').addEventListener('click', function () { if (!$('#bzStoreOut').value) $('#bzStoreOut').value = buildStoreReport(); copyText($('#bzStoreOut').value, '본사 보고서를 복사했습니다.'); });
+    // approvals
+    $('#bzApAdd').addEventListener('click', function () {
+      if (!txt('#bzApText')) { toast('요청 내용을 적어 주세요.'); return; }
+      approvals.unshift({ id: uid(), store: txt('#bzApStore') || '본사', type: txt('#bzApType'), amount: Math.max(0, num('#bzApAmount')), text: txt('#bzApText'), status: '대기', date: todayStr() });
+      saveAp(); renderApprovals(); $('#bzApText').value = ''; $('#bzApAmount').value = ''; toast('승인 요청을 등록했습니다.');
+    });
+    $('#bzApSeed').addEventListener('click', function () {
+      approvals.unshift({ id: uid(), store: '흥해점', type: '지출결의', amount: 250000, text: '에어컨 필터 청소 용역비', status: '대기', date: todayStr() });
+      approvals.unshift({ id: uid(), store: '경주점', type: '휴가', amount: 0, text: '직원 연차 2일 (12/29~30)', status: '대기', date: todayStr() });
+      saveAp(); renderApprovals(); toast('예시 승인 요청 2건을 넣었습니다.');
+    });
+    $('#bzApList').addEventListener('click', function (ev) {
+      var ok = ev.target.closest('[data-bzap-ok]'); if (ok) { var a = approvals.filter(function (x) { return x.id === ok.getAttribute('data-bzap-ok'); })[0]; if (a) { a.status = '승인'; saveAp(); renderApprovals(); toast('승인으로 처리했습니다.'); } return; }
+      var no = ev.target.closest('[data-bzap-no]'); if (no) { var b = approvals.filter(function (x) { return x.id === no.getAttribute('data-bzap-no'); })[0]; if (b) { b.status = '반려'; saveAp(); renderApprovals(); toast('반려로 처리했습니다.'); } return; }
+      var del = ev.target.closest('[data-bzap-del]'); if (del) { approvals = approvals.filter(function (x) { return x.id !== del.getAttribute('data-bzap-del'); }); saveAp(); renderApprovals(); toast('요청을 삭제했습니다.'); return; }
+    });
+
+    // 06 quote
+    $('#bzQtBuild').addEventListener('click', function () {
+      var mq = makeQuoteObj(); lastQuote = mq.q;
+      $('#bzQtOut').value = buildQuoteText(mq.q, mq.c);
+      renderFollow(buildFollowups(mq.q));
+      toast('견적서 초안과 후속 알림 3단계를 만들었습니다.');
+    });
+    $('#bzQtSave').addEventListener('click', function () {
+      var mq = makeQuoteObj(); if (!mq.q.items.length) { toast('품목을 “품목명, 수량, 단가” 형식으로 넣어 주세요.'); return; }
+      lastQuote = mq.q;
+      if (!$('#bzQtOut').value) $('#bzQtOut').value = buildQuoteText(mq.q, mq.c);
+      quotes.unshift(mq.q); saveQuotes(); renderQuotes(); renderFollow(buildFollowups(mq.q));
+      toast(mq.q.no + ' 견적을 저장했습니다.');
+    });
+    $('#bzQtCopy').addEventListener('click', function () { copyText($('#bzQtOut').value, '견적서 초안을 복사했습니다.'); });
+    $('#bzQtDl').addEventListener('click', function () { if (!$('#bzQtOut').value) { var mq = makeQuoteObj(); $('#bzQtOut').value = buildQuoteText(mq.q, mq.c); } download('견적서_' + todayStr() + '.txt', $('#bzQtOut').value); toast('견적서 TXT를 내려받았습니다.'); });
+    $('#bzQtFollow').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-bzfu-copy]'); if (!b) return;
+      copyText(followMap[b.getAttribute('data-bzfu-copy')] || '', '후속 알림 문구를 복사했습니다.');
+    });
+    $('#bzQtList').addEventListener('click', function (ev) {
+      var fu = ev.target.closest('[data-bzq-fu]'); if (fu) {
+        var q = quotes.filter(function (x) { return x.id === fu.getAttribute('data-bzq-fu'); })[0]; if (!q) return;
+        renderFollow(buildFollowups(q)); toast(q.customer + ' 후속 알림 3단계를 만들었습니다.'); return;
+      }
+      var cp = ev.target.closest('[data-bzq-copy]'); if (cp) {
+        var q2 = quotes.filter(function (x) { return x.id === cp.getAttribute('data-bzq-copy'); })[0]; if (!q2) return;
+        copyText(buildQuoteText(q2, { items: q2.items || [], supply: q2.supply, discPct: q2.discPct, disc: q2.disc, net: q2.net, vatMode: q2.vatMode, vat: q2.vat, total: q2.total }), '견적서를 복사했습니다.'); return;
+      }
+      var dl = ev.target.closest('[data-bzq-del]'); if (dl) { quotes = quotes.filter(function (x) { return x.id !== dl.getAttribute('data-bzq-del'); }); saveQuotes(); renderQuotes(); toast('견적을 삭제했습니다.'); return; }
+    });
+    $('#bzQtList').addEventListener('change', function (ev) {
+      var st = ev.target.closest('[data-bzq-status]'); if (!st) return;
+      var q = quotes.filter(function (x) { return x.id === st.getAttribute('data-bzq-status'); })[0]; if (!q) return;
+      q.status = st.value; saveQuotes(); renderQuotes(); toast('견적 상태를 ‘' + st.value + '’로 바꿨습니다.');
+    });
+  }
+
+  /* ---------- Init ---------- */
+  function initOps() {
+    if (!$('#messenger')) return;
+    if ($('#bzGdDate') && !$('#bzGdDate').value) $('#bzGdDate').value = todayStr();
+    if ($('#bzScWhen') && !$('#bzScWhen').value) $('#bzScWhen').value = addDaysStr(todayStr(), 1) + 'T10:00';
+    bind(); renderStores(); renderApprovals(); renderQuotes(); renderFollow(null);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initOps);
+  else initOps();
+
+  window.__bizdeskOps = {
+    state: function () { return { stores: stores.length, approvals: approvals.length, quotes: quotes.length }; },
+    buildQuoteText: buildQuoteText, calcQuote: calcQuote
+  };
+})();
+
 </script>
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-ai-bizdesk"></script>

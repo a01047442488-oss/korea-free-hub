@@ -42,3 +42,9 @@
 ## 라이브 주소
 
 https://a01047442488-oss.github.io/korea-free-hub/customer-memory-ai/
+
+
+## v2.0 업그레이드 (2026-12-26)
+- 성장 도구 탭(STEP 7) 추가: 약속·인수인계 브리프룸(7-5), 전화·메신저 대화 기억·후속 챙김(21-2), 재방문 리텐션 캘린더(22-4), 음성 미저장 SOAP형 상담 요약(35-1), 휴면 고객 5단계 재활성화 시퀀스(41-5).
+- 저장 키: keeptone.growth.promises.v1 / keeptone.growth.talks.v1 / keeptone.growth.retention.v1 / keeptone.growth.soap.v1 / keeptone.growth.dormant.v1 (기존 keeptone.v1 호환 유지).
+- sw.js 캐시: keeptone-shell-v2.

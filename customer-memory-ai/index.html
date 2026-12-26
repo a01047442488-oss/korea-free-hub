@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>단골메모리 AI — 단골 고객 기억 카드·상담 메모 정리 (무료)</title>
+<title>단골메모리 AI v2.0 — 단골 고객 기억 카드·상담 메모 정리·성장 도구 (무료)</title>
 <meta name="description" content="별명과 코드로 단골의 취향·주의사항·이전 문의·다음 약속을 기억 카드에 정리하고, 거친 상담 메모를 5칸으로 자동 정리하며, 상황별 응대 문구를 만들어 주는 무료 오프라인 PWA. 모든 기록은 이 브라우저에만 저장됩니다.">
 <meta name="theme-color" content="#14263F">
 <meta name="color-scheme" content="light">
@@ -596,6 +596,67 @@ table.cmp .tag-self { display: inline-block; margin-left: 4px; font-size: 10px; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* =========================================================
+   단골메모리 AI v2.0 — 성장 도구(growth) 추가 모듈 스타일
+   약속·인수인계 브리프룸 · 전화·메신저 기억 · 리텐션 캘린더 · SOAP 요약 · 휴면 5단계
+   ========================================================= */
+.tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.gm-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 16px; }
+.gm-tab { border: 1px solid #DCD0BF; background: #FFFDF9; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; color: var(--espresso-2); line-height: 1.2; }
+.gm-tab:hover { border-color: var(--gold); color: var(--gold-d); }
+.gm-tab.is-active { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(20,38,63,.22); }
+.gm-panel { display: none; }
+.gm-panel.is-active { display: block; animation: fadeIn .2s ease; }
+.gm-block { border: 1px solid var(--line); background: #FFFDF9; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+.gm-block h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gm-hint { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.gm-tag { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: var(--gold-soft); color: var(--gold-d); border: 1px solid var(--gold-line); }
+.gm-tag.sage { background: var(--sage-soft); color: var(--sage-d); border-color: var(--sage-line); }
+.gm-tag.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-line); }
+.gm-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gm-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .gm-grid2, .gm-grid3 { grid-template-columns: minmax(0, 1fr); } }
+.gm-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.gm-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gm-list li { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; font-size: 13px; line-height: 1.55; display: flex; gap: 9px; align-items: flex-start; }
+.gm-list li.gm-alert { border-color: var(--rose-line); background: var(--rose-soft); }
+.gm-list li.gm-soon { border-color: var(--gold-line); background: var(--gold-soft); }
+.gm-list li.gm-done { opacity: .6; }
+.gm-list li .gm-badge { flex: none; font-size: 11px; font-weight: 800; border-radius: 8px; padding: 2px 7px; background: var(--navy-soft); color: var(--navy); border: 1px solid #C9D6E8; margin-top: 1px; white-space: nowrap; }
+.gm-list li .gm-body { flex: 1; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.gm-list li .gm-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.gm-list li .gm-acts { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.gm-verdict { margin-top: 10px; border-radius: 13px; padding: 11px 13px; font-size: 13px; font-weight: 700; background: var(--sage-soft); border: 1px solid var(--sage-line); color: var(--sage-d); line-height: 1.6; }
+.gm-verdict.warn { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-d); }
+.gm-verdict.rose { background: var(--rose-soft); border-color: var(--rose-line); color: var(--rose); }
+.gm-ta { width: 100%; min-height: 150px; border: 1px solid #DCD0BF; border-radius: 12px; padding: 10px 12px; font-size: 13px; background: #fff; line-height: 1.6; }
+.gm-month { font-size: 13.5px; font-weight: 800; color: var(--navy); margin: 14px 0 4px; display: flex; align-items: center; gap: 6px; }
+.gm-month::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.gm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gm-chip { border: 1px solid #DCD0BF; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; color: var(--espresso-2); }
+.gm-chip.is-on { background: var(--sage-soft); border-color: var(--sage-line); color: var(--sage-d); }
+.gm-soap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .gm-soap { grid-template-columns: minmax(0, 1fr); } }
+.gm-soap-box { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: #fff; }
+.gm-soap-box .gm-soap-k { font-size: 11.5px; font-weight: 800; color: var(--gold-d); margin-bottom: 4px; }
+.gm-soap-box textarea { min-height: 90px; font-size: 12.5px; }
+.gm-check { list-style: none; margin: 6px 0 0; padding: 0; }
+.gm-check li { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; font-size: 13px; border-bottom: 1px dashed var(--line); }
+.gm-check li:last-child { border-bottom: 0; }
+.gm-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sage); flex: none; }
+.gm-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; background: #fff; margin-top: 8px; }
+.gm-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
+.gm-table th, .gm-table td { padding: 8px 10px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: middle; }
+.gm-table th { background: var(--paper); font-weight: 800; color: var(--navy); white-space: nowrap; }
+.gm-table tr:last-child td { border-bottom: 0; }
+.gm-table select { padding: 6px 8px; font-size: 12px; border-radius: 9px; }
+.gm-step-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gm-step-list li { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 13px; background: #fff; padding: 10px 12px; }
+.gm-step-list .gm-day { flex: none; width: 54px; text-align: center; font-size: 11.5px; font-weight: 800; border-radius: 9px; padding: 4px 0; background: var(--navy); color: #fff; }
+.gm-step-list .gm-body { flex: 1; min-width: 0; font-size: 12.8px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 980px) { .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tab { font-size: 11px; padding: 7px 4px; } }
+
 </style>
   <script src="../shared/pwa-install.js" defer data-app="단골메모리 AI" data-adopt="1"></script>
 </head>
@@ -711,7 +772,7 @@ table.cmp .tag-self { display: inline-block; margin-left: 4px; font-size: 10px; 
       <div class="pgg-grid">
         <div class="pgg-blk">
           <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">📖</span>이 플랫폼은?</h3>
-          <p class="pgg-what">카페·펜션·공인중개사·병원 상담처럼 <b>단골과의 약속이 매출을 만드는 가게</b>를 위한 무료 <b>단골 기억 수첩</b>이에요. 별명·코드로 취향과 주의사항을 기억 카드에 쌓고, 전화·대화 메모를 5칸으로 정리하며, 상황별 응대 문구를 만들어 줍니다. 기록은 <b>이 브라우저에만</b> 저장돼요.</p>
+          <p class="pgg-what">카페·펜션·공인중개사·병원 상담처럼 <b>단골과의 약속이 매출을 만드는 가게</b>를 위한 무료 <b>단골 기억 수첩</b>이에요. 별명·코드로 취향과 주의사항을 기억 카드에 쌓고, 전화·대화 메모를 5칸으로 정리하며, 상황별 응대 문구를 만들어 줍니다. 기록은 <b>이 브라우저에만</b> 저장돼요. <b>v2.0 성장 도구</b>(STEP 7)에서는 약속·인수인계 브리프룸, 전화·메신저 대화 기억·후속 챙김, 재방문 리텐션 캘린더, 음성 미저장 SOAP형 상담 요약, 휴면 고객 5단계 재활성화 시퀀스(수신 동의 포함)를 더했습니다.</p>
         </div>
         <div class="pgg-blk">
           <h3 class="pgg-h"><span class="pgg-h-ico" aria-hidden="true">🧭</span>따라 하기 4단계</h3>
@@ -741,6 +802,7 @@ table.cmp .tag-self { display: inline-block; margin-left: 4px; font-size: 10px; 
       <button class="tab" id="tab-reply" data-tab="reply" role="tab" aria-selected="false" aria-controls="panel-reply" tabindex="-1" type="button"><span class="tab-no">4</span><span class="tab-txt">응대 문구</span></button>
       <button class="tab" id="tab-compare" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare" tabindex="-1" type="button"><span class="tab-no">5</span><span class="tab-txt">비교</span></button>
       <button class="tab" id="tab-backup" data-tab="backup" role="tab" aria-selected="false" aria-controls="panel-backup" tabindex="-1" type="button"><span class="tab-no">6</span><span class="tab-txt">백업·보안</span></button>
+      <button class="tab" id="tab-growth" data-tab="growth" role="tab" aria-selected="false" aria-controls="panel-growth" tabindex="-1" type="button"><span class="tab-no">7</span><span class="tab-txt">성장 도구</span></button>
     </nav>
 
     <!-- ========== PANEL 1 : 업종 프리셋 ========== -->
@@ -1081,13 +1143,209 @@ table.cmp .tag-self { display: inline-block; margin-left: 4px; font-size: 10px; 
         </ul>
       </div>
     </section>
+
+    <!-- ========== PANEL 7 : 성장 도구 (v2.0) ========== -->
+    <section class="panel" id="panel-growth" role="tabpanel" aria-labelledby="tab-growth" hidden>
+      <div class="panel-head">
+        <span class="step-chip">STEP 7 · v2.0</span>
+        <h2>성장 도구 — 약속·인수인계 · 대화 기억 · 리텐션 · 상담 요약 · 휴면 재활성화</h2>
+        <p>기억 카드를 <b>매출로 이어지는 행동</b>으로 바꾸는 5가지 도구입니다. 해 주기로 한 약속을 인수인계 브리프로 넘기고, 전화·메신저 대화 뒤 후속을 챙기며, 비수기·기념일에 맞춘 재방문 캘린더와 SOAP형 상담 요약, 수신 동의를 지킨 휴면 고객 5단계 시퀀스를 만듭니다. 자동 발송·외부 전송은 하지 않습니다.</p>
+      </div>
+
+      <div class="gm-nav" id="gmNav" role="tablist" aria-label="성장 도구 선택">
+        <button type="button" class="gm-tab is-active" role="tab" aria-selected="true" data-gm="promise">🤝 약속·인수인계 브리프룸</button>
+        <button type="button" class="gm-tab" role="tab" aria-selected="false" data-gm="talk">📞 전화·메신저 기억</button>
+        <button type="button" class="gm-tab" role="tab" aria-selected="false" data-gm="retention">📅 재방문 리텐션 캘린더</button>
+        <button type="button" class="gm-tab" role="tab" aria-selected="false" data-gm="soap">🎙️ 상담 요약(SOAP형)</button>
+        <button type="button" class="gm-tab" role="tab" aria-selected="false" data-gm="dormant">💤 휴면 고객 5단계</button>
+      </div>
+
+      <!-- ===== GM 1 : 약속·인수인계 브리프룸 (7-5) ===== -->
+      <div class="gm-panel is-active" id="gmPromise" role="tabpanel">
+        <div class="gm-block">
+          <h3>🤝 해 주기로 한 약속 추가 <span class="gm-tag">누락 경보</span></h3>
+          <p class="gm-hint">상담·CS·계약 사이에서 사라지는 약속을 적어 두면, 기한이 지나거나 임박할 때 <b>누락 경보</b>로 알려 줍니다. 담당자가 바뀌어도 브리프 한 장으로 넘깁니다.</p>
+          <div class="gm-grid2">
+            <div class="field"><label for="gmPrWho">손님 (별명·코드)</label><input type="text" id="gmPrWho" list="gmAliasList" maxlength="40" placeholder="예: 해바라기님 (#C-012)"></div>
+            <div class="field"><label for="gmPrOwner">담당</label><select id="gmPrOwner"><option>나</option><option>동료 A</option><option>동료 B</option><option>사장님</option></select></div>
+            <div class="field"><label for="gmPrDue">약속 기한</label><input type="date" id="gmPrDue"></div>
+            <div class="field"><label for="gmPrWhat">해 주기로 한 약속</label><input type="text" id="gmPrWhat" maxlength="120" placeholder="예: 가족 4명 주말 예약 가능 여부 문자로 보내기"></div>
+          </div>
+          <datalist id="gmAliasList"></datalist>
+          <div class="gm-row">
+            <button type="button" class="btn btn-navy btn-sm" id="gmPrAdd">＋ 약속 추가</button>
+            <button type="button" class="btn btn-outline btn-sm" id="gmPrSeed">예시 약속 넣기</button>
+          </div>
+        </div>
+        <div class="gm-block">
+          <h3>🚨 누락 경보 · 약속 보드 <span class="gm-tag" id="gmPrCountTag">0건</span></h3>
+          <div id="gmPrAlerts"></div>
+          <ul class="gm-list" id="gmPrList"></ul>
+        </div>
+        <div class="gm-block">
+          <h3>📋 인수인계 브리프룸 <span class="gm-tag sage">교대·휴무 전달</span></h3>
+          <p class="gm-hint">교대 근무자·휴무 대신에게 넘길 내용을 한 장으로 만듭니다. 미완료 약속, 주의 고객, 최근 타임라인, 후속 초안이 자동으로 들어갑니다.</p>
+          <div class="gm-grid2">
+            <div class="field"><label for="gmPrShift">인수인계 대상 · 근무 시간</label><input type="text" id="gmPrShift" maxlength="40" placeholder="예: 오후 교대 민지 · 15시~22시"></div>
+            <div class="field"><label for="gmPrMemo">전달 메모 (선택)</label><input type="text" id="gmPrMemo" maxlength="80" placeholder="예: 3시 이후 손님 많음, 포장 박스 부족"></div>
+          </div>
+          <div class="gm-row">
+            <button type="button" class="btn btn-gold btn-sm" id="gmPrBriefBtn">📋 인수인계 브리프 만들기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="gmPrBriefCopy">브리프 복사</button>
+          </div>
+          <textarea id="gmPrBrief" class="gm-ta" readonly aria-label="인수인계 브리프" style="margin-top:10px;"></textarea>
+        </div>
+        <div class="gm-block">
+          <h3>✉️ 후속 초안</h3>
+          <p class="gm-hint" id="gmPrDraftHint">약속 옆 [후속 초안]을 누르면 손님에게 보낼 문자 초안을 만듭니다.</p>
+          <textarea id="gmPrDraft" class="gm-ta" readonly aria-label="후속 초안"></textarea>
+          <div class="gm-row"><button type="button" class="btn btn-outline btn-sm" id="gmPrDraftCopy">초안 복사</button></div>
+        </div>
+      </div>
+
+      <!-- ===== GM 2 : 전화·메신저 대화 기억·후속 챙김 (21-2) ===== -->
+      <div class="gm-panel" id="gmTalk" role="tabpanel">
+        <div class="gm-block">
+          <h3>📞 전화·메신저 대화 기억 <span class="gm-tag">CRM 없는 가게용</span></h3>
+          <p class="gm-hint">CRM 없이도 통화·문자·카톡·이메일 대화를 한 줄로 남기면, 손님별로 쌓여 <b>후속 챙김</b> 목록으로 다시 나타납니다.</p>
+          <div class="gm-grid2">
+            <div class="field"><label for="gmTkWho">손님 (별명·코드)</label><input type="text" id="gmTkWho" list="gmAliasList" maxlength="40" placeholder="예: 해바라기님"></div>
+            <div class="field"><label for="gmTkChannel">채널</label><select id="gmTkChannel"><option>전화</option><option>문자</option><option>카카오톡</option><option>이메일</option><option>방문</option></select></div>
+            <div class="field"><label for="gmTkFollow">후속 챙길 날짜 (선택)</label><input type="date" id="gmTkFollow"></div>
+            <div class="field"><label for="gmTkWhat">대화 요약</label><input type="text" id="gmTkWhat" maxlength="140" placeholder="예: 토요일 가족 4명 예약 문의, 가능 여부 금요일까지 문자로 알려주기"></div>
+          </div>
+          <div class="gm-row">
+            <button type="button" class="btn btn-navy btn-sm" id="gmTkAdd">＋ 대화 기억 저장</button>
+            <button type="button" class="btn btn-outline btn-sm" id="gmTkSeed">예시 대화 넣기</button>
+          </div>
+        </div>
+        <div class="gm-block">
+          <h3>⏰ 후속 챙김 목록 <span class="gm-tag rose" id="gmTkDueTag">0건</span></h3>
+          <div id="gmTkDue"></div>
+          <p class="gm-hint" style="margin-top:8px;">후속 날짜가 지났거나 3일 안에 들어온 대화만 모아 보여 줍니다.</p>
+        </div>
+        <div class="gm-block">
+          <h3>💬 후속 문자 초안</h3>
+          <p class="gm-hint" id="gmTkDraftHint">대화 옆 [후속 문자 초안]을 누르면 채널에 맞는 문자를 만듭니다.</p>
+          <textarea id="gmTkDraft" class="gm-ta" readonly aria-label="후속 문자 초안"></textarea>
+          <div class="gm-row"><button type="button" class="btn btn-outline btn-sm" id="gmTkDraftCopy">초안 복사</button></div>
+        </div>
+        <div class="gm-block">
+          <h3>🗂️ 전체 대화 기억 <span class="gm-tag" id="gmTkCountTag">0건</span></h3>
+          <ul class="gm-list" id="gmTkList"></ul>
+        </div>
+      </div>
+
+      <!-- ===== GM 3 : 재방문 리텐션 캘린더 (22-4) ===== -->
+      <div class="gm-panel" id="gmRetention" role="tabpanel">
+        <div class="gm-block">
+          <h3>📅 비수기·기념일·재방문 공백 타이밍 <span class="gm-tag">리텐션 캘린더</span></h3>
+          <p class="gm-hint">기억 카드의 <b>다음 약속일·마지막 타임라인</b>을 읽어, 앞으로 60일 안에 연락할 타이밍을 달력처럼 정리합니다. 비수기 달과 기념일을 넣으면 그 달에 맞는 쿠폰 문구까지 만들어 드립니다.</p>
+          <div class="field">
+            <span class="field-label">비수기 달 (여러 개 선택)</span>
+            <div class="gm-chips" id="gmRtMonths"></div>
+          </div>
+          <div class="gm-grid3" style="margin-top:10px;">
+            <div class="field"><label for="gmRtDisc">쿠폰 할인율 (%)</label><input type="number" id="gmRtDisc" min="0" max="50" step="1" value="10"></div>
+            <div class="field"><label for="gmRtValid">쿠폰 유효 일수</label><input type="number" id="gmRtValid" min="1" max="90" step="1" value="14"></div>
+            <div class="field"><label for="gmRtAlias">기념일 손님 (별명)</label><input type="text" id="gmRtAlias" list="gmAliasList" maxlength="40" placeholder="예: 해바라기님"></div>
+            <div class="field"><label for="gmRtDate">기념일 (월·일)</label><input type="text" id="gmRtDate" maxlength="5" placeholder="예: 04-21"></div>
+            <div class="field"><label for="gmRtLabel">기념일 이름</label><input type="text" id="gmRtLabel" maxlength="20" placeholder="예: 생일 · 결혼기념일"></div>
+          </div>
+          <div class="gm-row">
+            <button type="button" class="btn btn-sage btn-sm" id="gmRtAddAnniv">＋ 기념일 추가</button>
+            <button type="button" class="btn btn-navy btn-sm" id="gmRtBuild">🔄 리텐션 캘린더 만들기</button>
+          </div>
+          <div id="gmRtAnnivList" style="margin-top:8px;"></div>
+        </div>
+        <div class="gm-block">
+          <h3>🗓️ 앞으로 60일 리텐션 캘린더</h3>
+          <div id="gmRtOut"></div>
+        </div>
+      </div>
+
+      <!-- ===== GM 4 : 음성 미저장 상담 요약(SOAP형)·약속 체크 (35-1) ===== -->
+      <div class="gm-panel" id="gmSoap" role="tabpanel">
+        <div class="gm-block">
+          <h3>🎙️ 음성 미저장 상담 요약 (SOAP형) <span class="gm-tag">원본 녹음 없음</span></h3>
+          <p class="gm-hint"><b>음성 원본은 저장하지 않습니다.</b> 이 앱은 녹음·전송 기능이 없고, 받아 적은 메모(텍스트)만 이 브라우저에 저장합니다. 메모를 붙여넣으면 S(손님 말) · O(확인 사실) · A(판단·요약) · P(계획·약속) 네 칸으로 나눠 드립니다.</p>
+          <div class="gm-grid2">
+            <div class="field"><label for="gmSoapWho">손님 (별명·코드)</label><input type="text" id="gmSoapWho" list="gmAliasList" maxlength="40" placeholder="예: 해바라기님"></div>
+            <div class="field"><label for="gmSoapDate">상담 날짜</label><input type="date" id="gmSoapDate"></div>
+          </div>
+          <div class="field" style="margin-top:10px;"><label for="gmSoapRaw">상담 메모 (받아 적은 내용 그대로)</label>
+            <textarea id="gmSoapRaw" rows="4" placeholder="예: 아메리카노 연하게 시럽 없이 좋아함. 견과류 알레르기 있음. 토요일 오전 가족 4명 예약 원함. 창가 자리 부탁함. 금요일까지 가능 여부 문자로 알려주기로 함. 주차 가능한지 확인 필요."></textarea></div>
+          <div class="gm-row">
+            <button type="button" class="btn btn-navy btn-sm" id="gmSoapRun">🩺 SOAP 초안 만들기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="gmSoapClear">입력 비우기</button>
+            <button type="button" class="btn btn-gold btn-sm" id="gmSoapSave">💾 요약 저장</button>
+          </div>
+          <div id="gmSoapVerdict"></div>
+        </div>
+        <div class="gm-block">
+          <h3>📝 SOAP 초안 <span class="gm-tag sage">수정 가능</span></h3>
+          <div class="gm-soap">
+            <div class="gm-soap-box"><div class="gm-soap-k">S · Subjective — 손님이 말한 내용</div><textarea id="gmSoapS" aria-label="S 손님 말"></textarea></div>
+            <div class="gm-soap-box"><div class="gm-soap-k">O · Objective — 확인된 사실·조건</div><textarea id="gmSoapO" aria-label="O 확인 사실"></textarea></div>
+            <div class="gm-soap-box"><div class="gm-soap-k">A · Assessment — 핵심 니즈·요약</div><textarea id="gmSoapA" aria-label="A 판단 요약"></textarea></div>
+            <div class="gm-soap-box"><div class="gm-soap-k">P · Plan — 약속·다음 행동</div><textarea id="gmSoapP" aria-label="P 계획 약속"></textarea></div>
+          </div>
+        </div>
+        <div class="gm-block">
+          <h3>✅ 약속 체크 <span class="gm-tag" id="gmSoapChkTag">0/0</span></h3>
+          <ul class="gm-check" id="gmSoapChecks"></ul>
+          <div class="gm-row"><button type="button" class="btn btn-outline btn-sm" id="gmSoapTplBtn">✉️ 후속 예약 템플릿 만들기</button><button type="button" class="btn btn-outline btn-sm" id="gmSoapTplCopy">템플릿 복사</button></div>
+          <textarea id="gmSoapTpl" class="gm-ta" readonly aria-label="후속 예약 템플릿" style="margin-top:8px;"></textarea>
+        </div>
+        <div class="gm-block">
+          <h3>🗂️ 저장한 상담 요약 <span class="gm-tag" id="gmSoapHistTag">0건</span></h3>
+          <ul class="gm-list" id="gmSoapHist"></ul>
+        </div>
+      </div>
+
+      <!-- ===== GM 5 : 휴면 고객 5단계 재활성화 시퀀스 (41-5) ===== -->
+      <div class="gm-panel" id="gmDormant" role="tabpanel">
+        <div class="gm-block">
+          <h3>💤 휴면 고객 5단계 재활성화 <span class="gm-tag">수신 동의 포함</span></h3>
+          <p class="gm-hint">기억 카드의 마지막 활동일로 <b>신규 · 장기 · 휴면 · 노쇼 · 기념일</b> 5개 세그먼트를 나눕니다. <b>수신 동의</b>가 있는 손님에게만 시퀀스 문구를 만들고, 미동의·철회 손님은 자동으로 제외합니다. (문자는 복사해 직접 보내세요 — 자동 발송 없음)</p>
+          <div class="gm-row">
+            <button type="button" class="btn btn-navy btn-sm" id="gmDmBuild">🔄 세그먼트 나누기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="gmDmCsv">⬇ 명단 CSV 보내기</button>
+          </div>
+          <div id="gmDmSegs" style="margin-top:10px;"></div>
+        </div>
+        <div class="gm-block">
+          <h3>📥 동의 CSV 가져오기</h3>
+          <p class="gm-hint">‘별명,동의,세그먼트,기념일’ 순서의 CSV를 붙여넣으세요. 예: <code>해바라기님,동의,휴면,04-21</code> · 동의 값은 <b>동의 / 미동의 / 철회</b>.</p>
+          <textarea id="gmDmCsvIn" class="gm-ta" style="min-height:90px;" placeholder="해바라기님,동의,휴면,04-21&#10;초코라떼 부장님,미동의,장기,"></textarea>
+          <div class="gm-row">
+            <button type="button" class="btn btn-sage btn-sm" id="gmDmCsvImport">CSV 반영하기</button>
+          </div>
+          <div id="gmDmCsvMsg"></div>
+        </div>
+        <div class="gm-block">
+          <h3>🧭 세그먼트별 5단계 시퀀스</h3>
+          <div class="gm-row" id="gmDmSegTabs"></div>
+          <div id="gmDmSeq"></div>
+        </div>
+        <div class="gm-block">
+          <h3>👥 고객 세그먼트·동의 명단</h3>
+          <div class="gm-table-wrap"><table class="gm-table" id="gmDmTable"><thead><tr><th>손님</th><th>마지막 활동</th><th>세그먼트</th><th>수신 동의</th><th>노쇼</th></tr></thead><tbody id="gmDmTbody"></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="note-box warn" style="margin-top:14px;">
+        <span class="nb-ico" aria-hidden="true">🔒</span>
+        <span><b>정직 안내</b> — 성장 도구는 이 브라우저에 저장된 기록으로 문구·일정·세그먼트를 계산하는 <b>참고 도구</b>입니다. 실제 문자·알림 발송, 결제, 고객 정보 조회는 하지 않으며 외부 서버로 전송하지 않습니다. 마케팅 문자를 보낼 때는 정보통신망법상 <b>광고성 정보 수신 동의</b>와 야간(21시~익일 8시) 발송 제한을 꼭 확인하세요.</span>
+      </div>
+    </section>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-in">
     <div class="footer-brand"><span class="fb-dot" aria-hidden="true"></span>단골메모리 AI <span style="font-weight:600;color:var(--muted)">· Dangol Memory AI · KeepTone CRM</span></div>
-    <div class="footer-note">무료 · 오프라인 PWA · 모든 기록은 이 브라우저에만 저장 · 외부 전송 0건 · 2026-12-20</div>
+    <div class="footer-note">무료 · 오프라인 PWA · 모든 기록은 이 브라우저에만 저장 · 외부 전송 0건 · v2.0.0 (2026-12-26 업그레이드)</div>
   </div>
 </footer>
 
@@ -1167,13 +1425,13 @@ table.cmp .tag-self { display: inline-block; margin-left: 4px; font-size: 10px; 
 
 <script>
 /* =========================================================
-   단골메모리 AI (Dangol Memory AI / KeepTone CRM) — v1.0.0
+   단골메모리 AI (Dangol Memory AI / KeepTone CRM) — v2.0.0
    외부 요청 0 · 모든 처리는 이 기기 브라우저 안에서만.
    ========================================================= */
 'use strict';
 
 var APP_NAME = '단골메모리 AI';
-var APP_VERSION = '1.0.0';
+var APP_VERSION = '2.0.0';
 var STORAGE_KEY = 'keeptone.v1';
 var GUIDE_KEY = 'pgg.dangol-memory.v1';
 
@@ -2572,6 +2830,712 @@ if ('serviceWorker' in navigator) {
     try { window.localStorage.setItem(GUIDE_KEY, next ? '1' : '0'); } catch (e) {}
   });
 })();
+</script>
+<script>
+/* =========================================================
+   단골메모리 AI v2.0 — 성장 도구(growth) 추가 모듈
+   7-5 약속·인수인계 브리프룸 · 21-2 전화·메신저 기억·후속 챙김
+   22-4 재방문 리텐션 캘린더 · 35-1 음성 미저장 상담 요약(SOAP형)
+   41-5 휴면 고객 5단계 재활성화 시퀀스(수신 동의 포함)
+   외부 요청 0 · localStorage 저장 · 실제 발송 없음
+   ========================================================= */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { var d = new Date(); d.setHours(0, 0, 0, 0); return ymd(d); }
+  function parseYMD(s) { var m = String(s || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (!m) return null; var d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d.getTime()) ? null : d; }
+  function addDays(s, n) { var d = parseYMD(s) || new Date(); var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return ymd(x); }
+  function diffDays(a, b) { var da = parseYMD(a), db = parseYMD(b); if (!da || !db) return null; return Math.round((db - da) / 86400000); }
+  function dget(k, f) { try { var raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : f; } catch (e) { return f; } }
+  function dset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function uid() { return 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.hidden = false; t.classList.add('is-on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('is-on'); t.hidden = true; }, 2300);
+  }
+  function copyText(text, ok) {
+    if (!text) { toast('복사할 내용이 없습니다.'); return; }
+    function fb() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var okc = document.execCommand('copy'); ta.remove(); toast(okc ? (ok || '복사했습니다.') : '내용이 선택되었습니다. 직접 복사해 주세요.');
+      } catch (e) { toast('직접 복사해 주세요.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(ok || '복사했습니다.'); }, fb);
+    else fb();
+  }
+  function download(name, text, mime) {
+    try {
+      var blob = new Blob(['\ufeff' + text], { type: mime || 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob); var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 1500);
+    } catch (e) { toast('내려받기에 실패했습니다.'); }
+  }
+
+  var K = {
+    pr: 'keeptone.growth.promises.v1', tk: 'keeptone.growth.talks.v1', rt: 'keeptone.growth.retention.v1',
+    soap: 'keeptone.growth.soap.v1', dm: 'keeptone.growth.dormant.v1', base: 'keeptone.v1'
+  };
+  function readBase() {
+    try { var s = JSON.parse(localStorage.getItem(K.base) || '{}'); return { cards: Array.isArray(s.cards) ? s.cards : [], shopName: s.shopName || '', industry: s.industry || 'cafe' }; }
+    catch (e) { return { cards: [], shopName: '', industry: 'cafe' }; }
+  }
+  function callName(alias) {
+    var s = String(alias || '').trim();
+    if (s.indexOf('·') !== -1) s = s.split('·').pop();
+    s = s.trim().replace(/님$/, '').trim();
+    return s || '고객';
+  }
+  function shopLabel() { var b = readBase(); return b.shopName || '우리 매장'; }
+  function fillAliasList() {
+    var dl = $('#gmAliasList'); if (!dl) return;
+    var b = readBase();
+    dl.innerHTML = b.cards.map(function (c) { return '<option value="' + esc(c.alias) + '"></option>'; }).join('');
+  }
+  function lastActivity(card) {
+    var dates = [];
+    if (card.timeline && card.timeline.length) card.timeline.forEach(function (t) { if (t.date) dates.push(t.date); });
+    if (card.created) dates.push(String(card.created).slice(0, 10));
+    if (!dates.length) return '';
+    dates.sort(); return dates[dates.length - 1];
+  }
+
+  /* ---------- 서브탭 ---------- */
+  var GM_IDS = { promise: 'gmPromise', talk: 'gmTalk', retention: 'gmRetention', soap: 'gmSoap', dormant: 'gmDormant' };
+  $$('#gmNav [data-gm]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-gm');
+      $$('#gmNav [data-gm]').forEach(function (b) { var on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); });
+      Object.keys(GM_IDS).forEach(function (k2) { var p = document.getElementById(GM_IDS[k2]); if (p) p.classList.toggle('is-active', GM_IDS[k2] === GM_IDS[k]); });
+    });
+  });
+  var tabBtn = document.getElementById('tab-growth');
+  if (tabBtn) tabBtn.addEventListener('click', function () { fillAliasList(); });
+
+  /* =========================================================
+     1) 약속·인수인계 브리프룸
+     ========================================================= */
+  var promises = dget(K.pr, []);
+  if (!Array.isArray(promises)) promises = [];
+  var prDraftMap = {};
+  function savePr() { dset(K.pr, promises); }
+  function prDueInfo(p) {
+    var d = p.due ? diffDays(todayStr(), p.due) : null;
+    if (d === null) return { cls: '', label: '기한 없음', urgency: 5, text: '기한 미정' };
+    if (d < 0) return { cls: 'gm-alert', label: '누락 D+' + (-d), urgency: 0, text: '기한 ' + (-d) + '일 지남' };
+    if (d === 0) return { cls: 'gm-alert', label: '오늘 기한', urgency: 0, text: '오늘까지' };
+    if (d <= 3) return { cls: 'gm-soon', label: 'D-' + d + ' 임박', urgency: 1, text: d + '일 남음' };
+    return { cls: '', label: 'D-' + d, urgency: 2, text: d + '일 남음' };
+  }
+  function renderPromises() {
+    var list = $('#gmPrList'); if (!list) return;
+    var active = promises.filter(function (p) { return !p.done; });
+    active.sort(function (a, b) { return prDueInfo(a).urgency - prDueInfo(b).urgency || String(a.due || '9999').localeCompare(String(b.due || '9999')); });
+    var done = promises.filter(function (p) { return p.done; });
+    $('#gmPrCountTag').textContent = active.length + '건 대기';
+    // 누락 경보
+    var alerts = active.filter(function (p) { var i = prDueInfo(p); return i.cls === 'gm-alert'; });
+    var soon = active.filter(function (p) { var i = prDueInfo(p); return i.cls === 'gm-soon'; });
+    var ab = $('#gmPrAlerts');
+    if (ab) {
+      if (alerts.length) ab.innerHTML = '<div class="gm-verdict rose"><b>🚨 누락 경보 ' + alerts.length + '건</b> — ' + alerts.map(function (p) { return esc(p.who || '손님') + ' · ' + esc(p.what); }).join(' / ') + '</div>';
+      else if (soon.length) ab.innerHTML = '<div class="gm-verdict warn"><b>⏰ 3일 안에 기한이 오는 약속 ' + soon.length + '건</b> — 오늘 미리 처리해 두세요.</div>';
+      else ab.innerHTML = '<div class="gm-verdict">누락된 약속이 없습니다. 지금 해야 할 약속은 ' + active.length + '건입니다.</div>';
+    }
+    if (!promises.length) { list.innerHTML = '<li><span class="gm-body">아직 약속이 없습니다. 위에서 해 주기로 한 약속을 추가해 보세요.</span></li>'; return; }
+    var html = '';
+    active.concat(done).forEach(function (p) {
+      var info = prDueInfo(p);
+      html += '<li class="' + info.cls + (p.done ? ' gm-done' : '') + '">' +
+        '<span class="gm-badge">' + esc(p.done ? '완료' : info.label) + '</span>' +
+        '<div class="gm-body"><b>' + esc(p.who || '손님') + '</b> — ' + esc(p.what) +
+        '<span class="gm-sub">기한 ' + esc(p.due || '미정') + ' · 담당 ' + esc(p.owner || '나') + (p.done ? ' · 완료' : '') + '</span>' +
+        '<div class="gm-acts">' +
+        '<button type="button" class="btn btn-soft btn-sm" data-pr-draft="' + p.id + '">후속 초안</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-pr-done="' + p.id + '">' + (p.done ? '되돌리기' : '✓ 완료') + '</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-pr-del="' + p.id + '" style="color:var(--rose);border-color:var(--rose-line);">삭제</button>' +
+        '</div></div></li>';
+    });
+    list.innerHTML = html;
+  }
+  function addPromise(who, what, due, owner) {
+    promises.unshift({ id: uid(), who: clean(who) || '손님', what: clean(what), due: due || '', owner: owner || '나', done: false, createdAt: new Date().toISOString() });
+    savePr(); renderPromises();
+  }
+  function buildPromiseDraft(p) {
+    var shop = shopLabel();
+    var nm = callName(p.who);
+    var lines = ['안녕하세요, ' + nm + '님! ' + shop + '입니다.'];
+    lines.push('약속드린 ‘' + p.what + '’ 건으로 연락드렸어요.');
+    if (p.due) {
+      var d = diffDays(todayStr(), p.due);
+      if (d !== null && d < 0) lines.push('안내가 늦어 죄송합니다. 오늘 안에 확인해서 바로 알려드리겠습니다.');
+      else if (d === 0) lines.push('오늘까지 알려드리기로 한 건이라 이렇게 문자 드립니다.');
+      else lines.push('기한(' + p.due + ') 전에 미리 다시 안내드릴게요.');
+    }
+    lines.push('궁금하신 점은 편하게 답장 주세요. 감사합니다.');
+    return lines.join('\n');
+  }
+  function buildHandoffBrief() {
+    var b = readBase();
+    var active = promises.filter(function (p) { return !p.done; });
+    active.sort(function (a, c) { return prDueInfo(a).urgency - prDueInfo(c).urgency; });
+    var lines = ['[인수인계 브리프] ' + todayStr() + ' ' + (new Date().getHours() < 12 ? '오전' : '오후')];
+    if (clean($('#gmPrShift').value)) lines.push('인수인계 대상: ' + clean($('#gmPrShift').value));
+    lines.push('');
+    lines.push('■ 미완료 약속 (' + active.length + '건)');
+    if (active.length) active.forEach(function (p, i) { var info = prDueInfo(p); lines.push((i + 1) + '. ' + p.who + ' — ' + p.what + ' (' + (p.due || '기한 미정') + ' · ' + p.owner + ' · ' + info.label + ')'); });
+    else lines.push('없음');
+    lines.push('');
+    lines.push('■ 주의가 필요한 단골');
+    var caut = b.cards.filter(function (c) { return c.caution; }).slice(0, 4);
+    if (caut.length) caut.forEach(function (c) { lines.push('- ' + c.alias + ': ' + c.caution); });
+    else lines.push('- 기억 카드에 주의사항이 적힌 단골이 없습니다.');
+    lines.push('');
+    lines.push('■ 최근 기록');
+    var tls = [];
+    b.cards.forEach(function (c) { if (c.timeline && c.timeline.length) { var t = c.timeline[0]; tls.push({ alias: c.alias, date: t.date, text: t.text }); } });
+    tls.sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); });
+    if (tls.length) tls.slice(0, 4).forEach(function (t) { lines.push('- ' + t.alias + ' · ' + t.date + ' · ' + t.text); });
+    else lines.push('- 최근 타임라인 기록이 없습니다.');
+    lines.push('');
+    lines.push('■ 전달 메모');
+    lines.push(clean($('#gmPrMemo').value) || '(없음)');
+    lines.push('');
+    lines.push('※ 이 브리프는 이 브라우저에서 만든 참고용 메모이며 자동 전송되지 않습니다.');
+    return lines.join('\n');
+  }
+
+  /* =========================================================
+     2) 전화·메신저 대화 기억 · 후속 챙김
+     ========================================================= */
+  var talks = dget(K.tk, []);
+  if (!Array.isArray(talks)) talks = [];
+  function saveTk() { dset(K.tk, talks); }
+  function tkDue(t) { if (!t.followUp || t.done) return null; var d = diffDays(todayStr(), t.followUp); return d; }
+  function renderTalks() {
+    var dueBox = $('#gmTkDue'), list = $('#gmTkList'); if (!list) return;
+    var dues = talks.filter(function (t) { var d = tkDue(t); return d !== null && d <= 3; }).sort(function (a, b) { return String(a.followUp).localeCompare(String(b.followUp)); });
+    $('#gmTkDueTag').textContent = dues.length + '건';
+    $('#gmTkCountTag').textContent = talks.length + '건';
+    function row(t) {
+      var d = tkDue(t);
+      var cls = '', badge = '대화';
+      if (t.done) { cls = ' gm-done'; badge = '완료'; }
+      else if (d !== null) { if (d < 0) { cls = ' gm-alert'; badge = '후속 D+' + (-d); } else if (d === 0) { cls = ' gm-alert'; badge = '오늘 후속'; } else if (d <= 3) { cls = ' gm-soon'; badge = '후속 D-' + d; } else { badge = '후속 D-' + d; } }
+      return '<li class="' + cls + '"><span class="gm-badge">' + esc(badge) + '</span><div class="gm-body"><b>' + esc(t.who) + '</b> · ' + esc(t.channel) + ' — ' + esc(t.summary) +
+        '<span class="gm-sub">대화일 ' + esc(t.date) + (t.followUp ? ' · 후속일 ' + esc(t.followUp) : '') + '</span>' +
+        '<div class="gm-acts"><button type="button" class="btn btn-soft btn-sm" data-tk-draft="' + t.id + '">후속 문자 초안</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-tk-done="' + t.id + '">' + (t.done ? '되돌리기' : '✓ 후속 완료') + '</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-tk-del="' + t.id + '" style="color:var(--rose);border-color:var(--rose-line);">삭제</button></div></div></li>';
+    }
+    if (!dues.length) dueBox.innerHTML = '<div class="gm-verdict">지금 챙길 후속 대화가 없습니다.</div>';
+    else dueBox.innerHTML = '<ul class="gm-list">' + dues.map(row).join('') + '</ul>';
+    list.innerHTML = talks.length ? talks.map(row).join('') : '<li><span class="gm-body">아직 저장된 대화 기억이 없습니다.</span></li>';
+  }
+  function addTalk(who, channel, summary, followUp) {
+    talks.unshift({ id: uid(), who: clean(who) || '손님', channel: channel || '전화', summary: clean(summary), followUp: followUp || '', done: false, date: todayStr() });
+    saveTk(); renderTalks();
+  }
+  function buildTalkDraft(t) {
+    var shop = shopLabel(); var nm = callName(t.who);
+    var lines = ['안녕하세요, ' + nm + '님! ' + shop + '입니다.'];
+    lines.push('지난번 ' + t.channel + '로 말씀하신 ‘' + t.summary + '’ 건으로 다시 연락드렸어요.');
+    lines.push('확인해서 정리해 두었으니 편하게 답장 주세요.');
+    lines.push('감사합니다. (' + shop + ')');
+    return lines.join('\n');
+  }
+
+  /* =========================================================
+     3) 재방문 리텐션 캘린더
+     ========================================================= */
+  var rt = dget(K.rt, null);
+  if (!rt || typeof rt !== 'object') rt = {};
+  if (!Array.isArray(rt.offMonths)) rt.offMonths = [1, 2, 11, 12];
+  if (!Array.isArray(rt.annivs)) rt.annivs = [];
+  function saveRt() { dset(K.rt, rt); }
+  var rtCouponMap = {};
+  function renderRtMonths() {
+    var box = $('#gmRtMonths'); if (!box) return;
+    var html = '';
+    for (var m = 1; m <= 12; m++) html += '<button type="button" class="gm-chip' + (rt.offMonths.indexOf(m) !== -1 ? ' is-on' : '') + '" data-rt-month="' + m + '">' + m + '월</button>';
+    box.innerHTML = html;
+  }
+  function renderRtAnnivs() {
+    var box = $('#gmRtAnnivList'); if (!box) return;
+    if (!rt.annivs.length) { box.innerHTML = '<div class="gm-hint" style="margin:0;">등록된 기념일이 없습니다.</div>'; return; }
+    box.innerHTML = '<ul class="gm-list" style="margin-top:0;">' + rt.annivs.map(function (a) {
+      return '<li><span class="gm-badge">' + esc(a.mmdd) + '</span><div class="gm-body"><b>' + esc(a.alias) + '</b> · ' + esc(a.label || '기념일') +
+        '<div class="gm-acts"><button type="button" class="btn btn-outline btn-sm" data-rt-annivdel="' + a.id + '" style="color:var(--rose);border-color:var(--rose-line);">삭제</button></div></div></li>';
+    }).join('') + '</ul>';
+  }
+  function nextOccurrence(mmdd) {
+    var m = String(mmdd || '').match(/^(\d{1,2})-(\d{1,2})$/); if (!m) return null;
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var y = now.getFullYear();
+    var d = new Date(y, +m[1] - 1, +m[2]); if (d < now) d = new Date(y + 1, +m[1] - 1, +m[2]);
+    return d;
+  }
+  function renderRetention() {
+    var out = $('#gmRtOut'); if (!out) return;
+    var b = readBase(); var cards = b.cards;
+    var today = todayStr(); var todayD = parseYMD(today);
+    var horizon = addDays(today, 60);
+    var disc = Math.max(0, Math.min(50, Number($('#gmRtDisc').value) || 0));
+    var valid = Math.max(1, Math.min(90, Number($('#gmRtValid').value) || 14));
+    var items = [];
+    cards.forEach(function (c) {
+      var nm = callName(c.alias);
+      if (c.nextDate && c.nextDate >= today && c.nextDate <= horizon) {
+        var dd = diffDays(today, c.nextDate);
+        var mm = +String(c.nextDate).slice(5, 7);
+        items.push({ date: c.nextDate, type: '약속', alias: c.alias, text: nm + '님 다음 약속 ' + c.nextDate + ' (D-' + dd + ') — 하루 전 확인 문자 보내기', off: rt.offMonths.indexOf(mm) !== -1 });
+      }
+      var last = lastActivity(c);
+      if (last) {
+        var days = diffDays(last, today);
+        if (days !== null && days >= 45) {
+          var offerDate = addDays(today, days >= 90 ? 1 : 3);
+          var mm2 = +offerDate.slice(5, 7);
+          items.push({ date: offerDate, type: days >= 90 ? '휴면 안부' : '재방문 공백', alias: c.alias, text: nm + '님 재방문 공백 ' + days + '일 — 안부 연락 + 쿠폰 제안', off: rt.offMonths.indexOf(mm2) !== -1 });
+        }
+      }
+    });
+    rt.annivs.forEach(function (a) {
+      var d = nextOccurrence(a.mmdd); if (!d) return;
+      var ds = ymd(d); if (ds < today || ds > horizon) return;
+      var dd2 = diffDays(today, ds);
+      items.push({ date: ds, type: '기념일', alias: a.alias, text: callName(a.alias) + '님 ' + (a.label || '기념일') + ' (' + a.mmdd + ') D-' + dd2 + ' — 축하 쿠폰 보내기', off: false });
+    });
+    items.sort(function (x, y) { return String(x.date).localeCompare(String(y.date)); });
+    if (!items.length) {
+      out.innerHTML = '<div class="gm-verdict">앞으로 60일 안에 예정된 리텐션 타이밍이 없습니다. 기억 카드의 ‘다음 약속일’이나 기념일을 넣어 보세요.</div>';
+      return;
+    }
+    var byMonth = {};
+    items.forEach(function (it) { var mk = it.date.slice(0, 7); (byMonth[mk] = byMonth[mk] || []).push(it); });
+    var html = '';
+    rtCouponMap = {};
+    Object.keys(byMonth).sort().forEach(function (mk) {
+      var mo = +mk.slice(5, 7);
+      html += '<div class="gm-month">' + mk.slice(0, 4) + '년 ' + mo + '월' + (rt.offMonths.indexOf(mo) !== -1 ? ' <span class="gm-tag">비수기</span>' : '') + '</div>';
+      html += '<ul class="gm-list">';
+      byMonth[mk].forEach(function (it, i) {
+        var expiry = addDays(it.date, valid);
+        var coupon = callName(it.alias) + '님, ' + mo + '월 한정 ' + disc + '% 할인 쿠폰 드려요! ' + expiry + '까지 사용 가능합니다. (수신거부: 답장으로 "수신거부")';
+        var cid = mk + '-' + i; rtCouponMap[cid] = coupon;
+        html += '<li class="' + (it.type === '기념일' ? 'gm-soon' : '') + '"><span class="gm-badge">' + esc(it.date.slice(5)) + '</span><div class="gm-body"><b>' + esc(it.type) + '</b>' + (it.off ? ' <span class="gm-tag">비수기 쿠폰</span>' : '') + ' — ' + esc(it.text) +
+          '<span class="gm-sub">쿠폰 문구: ' + esc(coupon) + '</span>' +
+          '<div class="gm-acts"><button type="button" class="btn btn-soft btn-sm" data-rt-coupon="' + cid + '">쿠폰 문구 복사</button></div></div></li>';
+      });
+      html += '</ul>';
+    });
+    out.innerHTML = html;
+  }
+
+  /* =========================================================
+     4) 음성 미저장 상담 요약 (SOAP형) · 약속 체크
+     ========================================================= */
+  var RE_P = /하기로|예약|연락|문자|보내|안내|준비|리마인드|다음\s*주|할\s*것|해야|계획|알려주|확인\s*필요|부탁|잡아|드리기/;
+  var RE_O = /날짜|시간|일시|인원|금액|가격|요금|방문|알레르기|개수|주소|번호|명(?!함)|박|시(?!작)|있음|없음/;
+  var RE_A = /원함|원하|좋아|선호|주의|불편|니즈|관심|싫어|중요|좋겠|부담|힘들|어려|조심/;
+  var soapChecks = [];
+  function splitSentences(raw) {
+    var s = String(raw || '').replace(/\r/g, '');
+    s = s.replace(/([.!?。！？])/g, '$1\n').replace(/\n{2,}/g, '\n');
+    var arr = s.split(/\n+/);
+    var out = [];
+    arr.forEach(function (line) {
+      line = clean(line);
+      if (!line) return;
+      // 너무 긴 줄은 마침표·쉼표 뒤를 잘라 문장으로
+      if (line.length > 60) line.split(/(?<=[.,])\s+/).forEach(function (x) { x = clean(x); if (x) out.push(x); });
+      else out.push(line);
+    });
+    return out;
+  }
+  function runSoap() {
+    var raw = $('#gmSoapRaw') ? $('#gmSoapRaw').value : '';
+    if (!clean(raw)) { toast('상담 메모를 먼저 적어 주세요.'); return; }
+    var sents = splitSentences(raw);
+    var S = [], O = [], A = [], P = [];
+    sents.forEach(function (t) {
+      if (RE_P.test(t)) P.push(t);
+      else if (RE_A.test(t)) A.push(t);
+      else if (RE_O.test(t)) O.push(t);
+      else S.push(t);
+    });
+    if (!S.length && sents.length) S.push('(손님이 직접 말한 내용은 아래 O·A·P에 정리됨)');
+    function bullets(arr) { return arr.length ? arr.map(function (x) { return '- ' + x; }).join('\n') : '- (해당 없음)'; }
+    if ($('#gmSoapS')) $('#gmSoapS').value = bullets(S);
+    if ($('#gmSoapO')) $('#gmSoapO').value = bullets(O);
+    if ($('#gmSoapA')) $('#gmSoapA').value = bullets(A);
+    if ($('#gmSoapP')) $('#gmSoapP').value = bullets(P);
+    // 약속 체크
+    soapChecks = P.map(function (x, i) { return { id: 'c' + i, text: x, done: false }; });
+    renderSoapChecks();
+    var v = $('#gmSoapVerdict');
+    if (v) v.innerHTML = '<div class="gm-verdict">문장 ' + sents.length + '개를 S ' + S.length + ' · O ' + O.length + ' · A ' + A.length + ' · P ' + P.length + '로 나눴습니다. 내용이 맞는지 확인하고 직접 고쳐 쓸 수 있습니다. <b>음성 원본은 저장되지 않았습니다.</b></div>';
+  }
+  function renderSoapChecks() {
+    var box = $('#gmSoapChecks'); if (!box) return;
+    if (!soapChecks.length) { box.innerHTML = '<li><span style="color:var(--muted);font-size:12.5px;">SOAP 초안을 만들면 P(계획·약속) 문장이 체크리스트로 나옵니다.</span></li>'; if ($('#gmSoapChkTag')) $('#gmSoapChkTag').textContent = '0/0'; return; }
+    box.innerHTML = soapChecks.map(function (c) {
+      return '<li><input type="checkbox" data-soap-chk="' + c.id + '"' + (c.done ? ' checked' : '') + ' id="sc-' + c.id + '"><label for="sc-' + c.id + '" style="cursor:pointer;">' + esc(c.text) + '</label></li>';
+    }).join('');
+    updateSoapChkTag();
+  }
+  function updateSoapChkTag() {
+    var n = soapChecks.filter(function (c) { return c.done; }).length;
+    if ($('#gmSoapChkTag')) $('#gmSoapChkTag').textContent = n + '/' + soapChecks.length;
+  }
+  function buildSoapTpl() {
+    var who = clean($('#gmSoapWho').value) || '손님';
+    var shop = shopLabel();
+    var pText = $('#gmSoapP') ? $('#gmSoapP').value : '';
+    var items = parseBullets(pText);
+    if (!items.length) items = soapChecks.map(function (c) { return c.text; });
+    var lines = ['안녕하세요, ' + callName(who) + '님! ' + shop + '입니다.', '오늘 상담에서 말씀하신 내용을 정리해 두었습니다.'];
+    if (items.length) items.forEach(function (t) { lines.push('· ' + t.replace(/^-\s*/, '')); });
+    else lines.push('· 상담 내용 확인 후 다음 일정을 다시 안내드리겠습니다.');
+    lines.push('약속하신 일정에 맞춰 미리 준비해 두겠습니다. 변동이 있으시면 편하게 연락 주세요.');
+    lines.push('감사합니다. — ' + shop);
+    return lines.join('\n');
+  }
+  function parseBullets(text) {
+    return String(text || '').split(/\n+/).map(function (l) { return clean(l.replace(/^-\s*/, '')); }).filter(function (l) { return l && l.indexOf('(해당 없음)') === -1; });
+  }
+  var soapHist = dget(K.soap, []);
+  if (!Array.isArray(soapHist)) soapHist = [];
+  function renderSoapHist() {
+    var box = $('#gmSoapHist'); if (!box) return;
+    if ($('#gmSoapHistTag')) $('#gmSoapHistTag').textContent = soapHist.length + '건';
+    if (!soapHist.length) { box.innerHTML = '<li><span class="gm-body">저장한 상담 요약이 없습니다.</span></li>'; return; }
+    box.innerHTML = soapHist.map(function (h) {
+      return '<li><span class="gm-badge">' + esc(h.date) + '</span><div class="gm-body"><b>' + esc(h.who) + '</b>' +
+        '<span class="gm-sub" style="white-space:pre-line;">' + esc((h.A || '').slice(0, 200)) + '</span>' +
+        '<div class="gm-acts"><button type="button" class="btn btn-soft btn-sm" data-soap-open="' + h.id + '">불러오기</button>' +
+        '<button type="button" class="btn btn-outline btn-sm" data-soap-del="' + h.id + '" style="color:var(--rose);border-color:var(--rose-line);">삭제</button></div></div></li>';
+    }).join('');
+  }
+
+  /* =========================================================
+     5) 휴면 고객 5단계 재활성화 시퀀스 (수신 동의 포함)
+     ========================================================= */
+  var dm = dget(K.dm, null);
+  if (!dm || typeof dm !== 'object') dm = {};
+  if (!dm.consent || typeof dm.consent !== 'object') dm.consent = {};
+  if (!Array.isArray(dm.noshow)) dm.noshow = [];
+  if (!dm.override || typeof dm.override !== 'object') dm.override = {};
+  var dmSeg = '휴면';
+  var SEGS = ['신규', '장기', '휴면', '노쇼', '기념일'];
+  var SEQ = {
+    '신규': [
+      { day: 'D0', title: '첫 방문 감사', text: '{name}님, 첫 방문해 주셔서 감사합니다! {shop}입니다. 오늘 좋았던 점 하나만 알려 주시면 더 잘 챙겨 드릴게요.' },
+      { day: 'D+3', title: '후기·다음 예고', text: '{name}님, 지난번 방문은 어떠셨나요? 다음에 오실 땐 새 메뉴를 준비해 둘게요.' },
+      { day: 'D+7', title: '단골 혜택 안내', text: '{name}님, 단골 혜택을 안내드려요. 다시 방문하실 때 이 문자를 보여 주시면 작은 선물을 드립니다.' },
+      { day: 'D+14', title: '재방문 제안', text: '{name}님, 이번 주에 편한 시간에 들러 주세요. 좋아하시던 자리 남겨 둘게요!' },
+      { day: 'D+30', title: '안부', text: '{name}님, 잘 지내시죠? {shop}은 늘 문을 열어 두고 있을게요. (수신거부: 답장으로 "수신거부")' }
+    ],
+    '장기': [
+      { day: 'D0', title: '감사 + 신상품', text: '{name}님, 늘 찾아 주셔서 감사합니다! {shop}에 이번 주 새 메뉴가 나왔어요. 한 번 들러 보세요.' },
+      { day: 'D+7', title: '추천 안내', text: '{name}님, 지난번에 좋아하시던 메뉴 기억하고 있어요. 이번엔 이런 조합은 어떠세요?' },
+      { day: 'D+14', title: '예약 리마인드', text: '{name}님, 주말 예약은 미리 말씀 주시면 자리와 준비를 맞춰 둘게요.' },
+      { day: 'D+21', title: '기념일·할인', text: '{name}님, 이번 달에 오시면 단골 할인을 드려요. 편한 날 알려 주세요.' },
+      { day: 'D+30', title: '감사 쿠폰', text: '{name}님, 감사의 마음으로 쿠폰을 준비했어요. 다음 방문 때 사용해 주세요. (수신거부: 답장으로 "수신거부")' }
+    ],
+    '휴면': [
+      { day: 'D0', title: '안부 + 달라진 점', text: '{name}님, 잘 지내고 계시죠? {shop}입니다. 그동안 새로 준비한 것이 있어서 안부 겸 연락드려요.' },
+      { day: 'D+3', title: '한정 쿠폰', text: '{name}님, 오랜만에 들러 주시는 분께만 드리는 한정 쿠폰을 보내드려요. 이 문자 제시 시 할인해 드립니다.' },
+      { day: 'D+7', title: '이번 달 혜택', text: '{name}님, 이번 달 안에 방문하시면 함께 혜택을 챙겨 드릴게요. 편한 날짜를 알려 주세요.' },
+      { day: 'D+14', title: '마지막 안내', text: '{name}님, 마지막으로 안내드려요. 언제든 편하실 때 들러 주시면 반갑게 맞이하겠습니다.' },
+      { day: 'D+30', title: '수신 동의 재확인', text: '{name}님, 앞으로 이런 안내가 필요 없으시면 답장으로 "수신거부"라고 알려 주세요. 소중한 연락은 동의하신 분께만 드리겠습니다.' }
+    ],
+    '노쇼': [
+      { day: 'D0', title: '부담 없는 사과', text: '{name}님, 지난번 약속에 아쉽게 만나지 못해 연락드려요. 바쁘신 일 있으셨는지 걱정됐어요.' },
+      { day: 'D+3', title: '예약금 없는 재예약', text: '{name}님, 부담 없이 다시 약속 잡아 주세요. 예약금 없이 편한 시간으로 맞춰 드릴게요.' },
+      { day: 'D+7', title: '가능 시간 안내', text: '{name}님, 이번 주 가능한 시간을 정리해 두었어요. 편하신 때 말씀만 주세요.' },
+      { day: 'D+14', title: '특별 혜택', text: '{name}님, 다시 뵙는 분께 드리는 혜택을 준비했어요. 다음 방문 때 사용해 주세요.' },
+      { day: 'D+30', title: '정리 안내', text: '{name}님, 더 이상 안내가 필요 없으시면 답장 주세요. 연락처를 정리하겠습니다. (수신거부: 답장으로 "수신거부")' }
+    ],
+    '기념일': [
+      { day: 'D-7', title: '축하 예고', text: '{name}님, 곧 기념일이 다가와 미리 인사드려요! {shop}에서 함께 축하해 드리고 싶어요.' },
+      { day: 'D-1', title: '하루 전 축하', text: '{name}님, 내일 좋은 날 잘 보내세요! 작은 선물을 준비해 두었어요.' },
+      { day: 'D0', title: '축하 + 선물', text: '{name}님, 기념일을 진심으로 축하드립니다! 오늘 방문하시면 작은 선물을 드려요.' },
+      { day: 'D+7', title: '감사', text: '{name}님, 축하해 주셔서 감사합니다. 다음에도 좋은 일 가득하시길 바라요.' },
+      { day: 'D+30', title: '다음 기념일 안내', text: '{name}님, 다음 기념일도 잊지 않고 챙겨 드리겠습니다. (수신거부: 답장으로 "수신거부")' }
+    ]
+  };
+  function saveDm() { dset(K.dm, dm); }
+  function dmRows() {
+    var b = readBase(); var today = todayStr();
+    var rows = [];
+    b.cards.forEach(function (c) {
+      var last = lastActivity(c) || today;
+      var days = diffDays(last, today) || 0;
+      var seg = '';
+      if (dm.noshow.indexOf(c.alias) !== -1) seg = '노쇼';
+      else if (dm.override[c.alias]) seg = dm.override[c.alias];
+      else {
+        var annivSoon = rt.annivs.some(function (a) { if (a.alias !== c.alias) return false; var d = nextOccurrence(a.mmdd); if (!d) return false; var dd = diffDays(today, ymd(d)); return dd !== null && dd >= 0 && dd <= 30; });
+        if (annivSoon) seg = '기념일';
+        else if (days >= 90) seg = '휴면';
+        else if ((c.timeline || []).length <= 1 && days <= 30) seg = '신규';
+        else seg = '장기';
+      }
+      var consent = dm.consent[c.alias] || '미동의';
+      rows.push({ alias: c.alias, last: last, days: days, seg: seg, consent: consent, noshow: dm.noshow.indexOf(c.alias) !== -1, card: c });
+    });
+    rows.sort(function (a, b2) { return SEGS.indexOf(a.seg) - SEGS.indexOf(b2.seg) || b2.days - a.days; });
+    return rows;
+  }
+  function renderDm() {
+    var segsBox = $('#gmDmSegs'); if (!segsBox) return;
+    var rows = dmRows();
+    var counts = {}; SEGS.forEach(function (s) { counts[s] = 0; });
+    rows.forEach(function (r) { counts[r.seg] = (counts[r.seg] || 0) + 1; });
+    var agree = rows.filter(function (r) { return r.consent === '동의'; }).length;
+    segsBox.innerHTML = '<div class="gm-verdict">전체 <b>' + rows.length + '명</b> · 수신 동의 <b>' + agree + '명</b> — ' + SEGS.map(function (s) { return esc(s) + ' ' + (counts[s] || 0) + '명'; }).join(' · ') + '</div>';
+
+    // 세그먼트 탭
+    var tabs = $('#gmDmSegTabs'); if (tabs) tabs.innerHTML = SEGS.map(function (s) { return '<button type="button" class="gm-tab' + (s === dmSeg ? ' is-active' : '') + '" data-dm-seg="' + s + '">' + s + ' ' + (counts[s] || 0) + '</button>'; }).join('');
+    var seqBox = $('#gmDmSeq'); if (seqBox) {
+      var list = rows.filter(function (r) { return r.seg === dmSeg; });
+      var okList = list.filter(function (r) { return r.consent === '동의'; });
+      var noList = list.filter(function (r) { return r.consent !== '동의'; });
+      var html = '<div class="gm-verdict ' + (okList.length ? '' : 'warn') + '">세그먼트 <b>' + esc(dmSeg) + '</b> · 대상 ' + list.length + '명 중 <b>수신 동의 ' + okList.length + '명</b>에게만 발송 가능' + (noList.length ? ' — 미동의·철회 ' + noList.length + '명 제외' : '') + '</div>';
+      html += '<ul class="gm-step-list">' + SEQ[dmSeg].map(function (st, i) {
+        var txt = st.text.replace(/\{name\}/g, okList.length ? callName(okList[0].alias) : '{손님}').replace(/\{shop\}/g, shopLabel());
+        return '<li><span class="gm-day">' + st.day + '</span><div class="gm-body"><b>' + esc(st.title) + '</b> — ' + esc(txt) +
+          '<div class="gm-acts"><button type="button" class="btn btn-soft btn-sm" data-dm-copy="' + i + '">문구 복사</button></div></div></li>';
+      }).join('') + '</ul>';
+      seqBox.innerHTML = html;
+      seqBox.setAttribute('data-ok', okList.map(function (r) { return callName(r.alias); }).join(','));
+    }
+    // 명단 테이블
+    var tbody = $('#gmDmTbody');
+    if (tbody) {
+      tbody.innerHTML = rows.map(function (r) {
+        return '<tr><td><b>' + esc(r.alias) + '</b></td><td>' + esc(r.last) + ' (' + r.days + '일 전)</td>' +
+          '<td><span class="gm-tag' + (r.seg === '휴면' ? ' rose' : (r.seg === '기념일' ? '' : ' sage')) + '">' + esc(r.seg) + '</span></td>' +
+          '<td><select data-dm-consent="' + esc(r.alias) + '" aria-label="' + esc(r.alias) + ' 수신 동의"><option' + (r.consent === '동의' ? ' selected' : '') + '>동의</option><option' + (r.consent === '미동의' ? ' selected' : '') + '>미동의</option><option' + (r.consent === '철회' ? ' selected' : '') + '>철회</option></select></td>' +
+          '<td style="text-align:center;"><input type="checkbox" data-dm-noshow="' + esc(r.alias) + '" ' + (r.noshow ? 'checked' : '') + ' aria-label="' + esc(r.alias) + ' 노쇼 이력" style="width:18px;height:18px;accent-color:var(--rose);"></td></tr>';
+      }).join('') || '<tr><td colspan="5" style="color:var(--muted);">기억 카드가 없습니다. [기억 카드] 탭에서 단골을 등록해 주세요.</td></tr>';
+    }
+  }
+  function dmCsvText() {
+    var rows = dmRows();
+    var lines = ['별명,마지막활동,세그먼트,수신동의,노쇼'];
+    rows.forEach(function (r) { lines.push([r.alias, r.last, r.seg, r.consent, r.noshow ? 'Y' : 'N'].map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(',')); });
+    return lines.join('\n');
+  }
+  function importDmCsv() {
+    var raw = $('#gmDmCsvIn') ? $('#gmDmCsvIn').value : '';
+    var msg = $('#gmDmCsvMsg');
+    if (!clean(raw)) { if (msg) msg.innerHTML = '<div class="gm-verdict warn">붙여넣은 CSV가 없습니다.</div>'; return; }
+    var lines = raw.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var added = 0, skipped = 0;
+    lines.forEach(function (line) {
+      if (/^별명\s*,/.test(line)) return; // 헤더
+      var p = line.split(',').map(function (x) { return x.replace(/^"|"$/g, '').trim(); });
+      var alias = p[0]; if (!alias) { skipped++; return; }
+      var consent = p[1] || '';
+      if (['동의', '미동의', '철회'].indexOf(consent) === -1) { skipped++; return; }
+      dm.consent[alias] = consent;
+      var seg = p[2] || '';
+      if (SEGS.indexOf(seg) !== -1) dm.override[alias] = seg;
+      var mmdd = p[3] || '';
+      if (/^\d{1,2}-\d{1,2}$/.test(mmdd)) {
+        var has = rt.annivs.some(function (a) { return a.alias === alias && a.mmdd === mmdd; });
+        if (!has) rt.annivs.push({ id: uid(), alias: alias, mmdd: mmdd, label: '기념일' });
+      }
+      added++;
+    });
+    saveDm(); saveRt(); renderRtAnnivs(); renderDm();
+    if (msg) msg.innerHTML = '<div class="gm-verdict">CSV에서 <b>' + added + '명</b>의 동의·세그먼트를 반영했습니다.' + (skipped ? ' (' + skipped + '줄 형식 오류로 건너뜀)' : '') + '</div>';
+  }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  function bind() {
+    // 1) promise
+    $('#gmPrAdd').addEventListener('click', function () {
+      if (!clean($('#gmPrWhat').value)) { toast('해 주기로 한 약속을 적어 주세요.'); return; }
+      addPromise($('#gmPrWho').value, $('#gmPrWhat').value, $('#gmPrDue').value, $('#gmPrOwner').value);
+      $('#gmPrWhat').value = ''; $('#gmPrWho').value = '';
+      toast('약속을 추가했습니다.');
+    });
+    $('#gmPrSeed').addEventListener('click', function () {
+      addPromise('해바라기님 (#C-012)', '가족 4명 주말 예약 가능 여부 문자로 보내기', addDays(todayStr(), -1), '나');
+      addPromise('초코라떼 부장님', '사무실 단체 주문 견적서 정리해 전달', addDays(todayStr(), 2), '동료 A');
+      addPromise('흥해 신혼부부님', '흥해 원룸 매물 두 곳 현장 사진 보내기', addDays(todayStr(), 5), '나');
+      renderPromises(); toast('예시 약속 3건을 넣었습니다.');
+    });
+    $('#gmPrList').addEventListener('click', function (ev) {
+      var d = ev.target.closest('[data-pr-draft]'); if (d) {
+        var p = promises.filter(function (x) { return x.id === d.getAttribute('data-pr-draft'); })[0]; if (!p) return;
+        prDraftMap[p.id] = buildPromiseDraft(p);
+        $('#gmPrDraft').value = prDraftMap[p.id];
+        $('#gmPrDraftHint').textContent = p.who + ' · ' + p.what;
+        toast('후속 초안을 만들었습니다.'); return;
+      }
+      var dn = ev.target.closest('[data-pr-done]'); if (dn) {
+        var q = promises.filter(function (x) { return x.id === dn.getAttribute('data-pr-done'); })[0]; if (!q) return;
+        q.done = !q.done; savePr(); renderPromises(); toast(q.done ? '약속을 완료로 표시했습니다.' : '완료를 되돌렸습니다.'); return;
+      }
+      var dl = ev.target.closest('[data-pr-del]'); if (dl) {
+        promises = promises.filter(function (x) { return x.id !== dl.getAttribute('data-pr-del'); }); savePr(); renderPromises(); toast('약속을 삭제했습니다.'); return;
+      }
+    });
+    $('#gmPrBriefBtn').addEventListener('click', function () { $('#gmPrBrief').value = buildHandoffBrief(); toast('인수인계 브리프를 만들었습니다.'); });
+    $('#gmPrBriefCopy').addEventListener('click', function () { copyText($('#gmPrBrief').value, '인수인계 브리프를 복사했습니다.'); });
+    $('#gmPrDraftCopy').addEventListener('click', function () { copyText($('#gmPrDraft').value, '후속 초안을 복사했습니다.'); });
+
+    // 2) talk
+    $('#gmTkAdd').addEventListener('click', function () {
+      if (!clean($('#gmTkWhat').value)) { toast('대화 요약을 적어 주세요.'); return; }
+      addTalk($('#gmTkWho').value, $('#gmTkChannel').value, $('#gmTkWhat').value, $('#gmTkFollow').value);
+      $('#gmTkWhat').value = ''; $('#gmTkWho').value = '';
+      toast('대화 기억을 저장했습니다.');
+    });
+    $('#gmTkSeed').addEventListener('click', function () {
+      addTalk('해바라기님 (#C-012)', '전화', '토요일 가족 4명 예약 문의, 가능 여부 금요일까지 문자로 알려주기', addDays(todayStr(), 1));
+      addTalk('등산회 단체님', '카카오톡', '단체 10명 주차 4대 문의, 주차 안내와 요금 정리해 보내기', addDays(todayStr(), -2));
+      renderTalks(); toast('예시 대화 2건을 넣었습니다.');
+    });
+    function tkClick(ev) {
+      var d = ev.target.closest('[data-tk-draft]'); if (d) {
+        var t = talks.filter(function (x) { return x.id === d.getAttribute('data-tk-draft'); })[0]; if (!t) return;
+        $('#gmTkDraft').value = buildTalkDraft(t); $('#gmTkDraftHint').textContent = t.who + ' · ' + t.channel; toast('후속 문자 초안을 만들었습니다.'); return;
+      }
+      var dn = ev.target.closest('[data-tk-done]'); if (dn) {
+        var q = talks.filter(function (x) { return x.id === dn.getAttribute('data-tk-done'); })[0]; if (!q) return;
+        q.done = !q.done; saveTk(); renderTalks(); toast(q.done ? '후속 챙김을 완료로 표시했습니다.' : '완료를 되돌렸습니다.'); return;
+      }
+      var dl = ev.target.closest('[data-tk-del]'); if (dl) {
+        talks = talks.filter(function (x) { return x.id !== dl.getAttribute('data-tk-del'); }); saveTk(); renderTalks(); toast('대화를 삭제했습니다.'); return;
+      }
+    }
+    $('#gmTkDue').addEventListener('click', tkClick);
+    $('#gmTkList').addEventListener('click', tkClick);
+    $('#gmTkDraftCopy').addEventListener('click', function () { copyText($('#gmTkDraft').value, '후속 문자 초안을 복사했습니다.'); });
+
+    // 3) retention
+    $('#gmRtMonths').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-rt-month]'); if (!b) return;
+      var m = +b.getAttribute('data-rt-month');
+      var i = rt.offMonths.indexOf(m); if (i === -1) rt.offMonths.push(m); else rt.offMonths.splice(i, 1);
+      saveRt(); renderRtMonths();
+    });
+    $('#gmRtAddAnniv').addEventListener('click', function () {
+      var alias = clean($('#gmRtAlias').value), mmdd = clean($('#gmRtDate').value);
+      if (!alias || !/^\d{1,2}-\d{1,2}$/.test(mmdd)) { toast('손님 별명과 기념일(예: 04-21)을 넣어 주세요.'); return; }
+      var mm = mmdd.split('-');
+      rt.annivs.push({ id: uid(), alias: alias, mmdd: (+mm[0] < 10 ? '0' : '') + (+mm[0]) + '-' + (+mm[1] < 10 ? '0' : '') + (+mm[1]), label: clean($('#gmRtLabel').value) || '기념일' });
+      saveRt(); renderRtAnnivs(); $('#gmRtAlias').value = ''; $('#gmRtDate').value = ''; $('#gmRtLabel').value = '';
+      toast('기념일을 추가했습니다.');
+    });
+    $('#gmRtAnnivList').addEventListener('click', function (ev) {
+      var d = ev.target.closest('[data-rt-annivdel]'); if (!d) return;
+      rt.annivs = rt.annivs.filter(function (a) { return a.id !== d.getAttribute('data-rt-annivdel'); });
+      saveRt(); renderRtAnnivs(); toast('기념일을 삭제했습니다.');
+    });
+    $('#gmRtBuild').addEventListener('click', function () { renderRetention(); toast('리텐션 캘린더를 만들었습니다.'); });
+    $('#gmRtOut').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-rt-coupon]'); if (!b) return;
+      copyText(rtCouponMap[b.getAttribute('data-rt-coupon')] || '', '쿠폰 문구를 복사했습니다.');
+    });
+
+    // 4) soap
+    $('#gmSoapRun').addEventListener('click', runSoap);
+    $('#gmSoapClear').addEventListener('click', function () {
+      $('#gmSoapRaw').value = ''; ['gmSoapS', 'gmSoapO', 'gmSoapA', 'gmSoapP'].forEach(function (id) { $('#' + id).value = ''; });
+      soapChecks = []; renderSoapChecks(); $('#gmSoapVerdict').innerHTML = '';
+    });
+    $('#gmSoapChecks').addEventListener('change', function (ev) {
+      var c = ev.target.closest('[data-soap-chk]'); if (!c) return;
+      var item = soapChecks.filter(function (x) { return x.id === c.getAttribute('data-soap-chk'); })[0]; if (item) { item.done = c.checked; updateSoapChkTag(); }
+    });
+    $('#gmSoapTplBtn').addEventListener('click', function () { $('#gmSoapTpl').value = buildSoapTpl(); toast('후속 예약 템플릿을 만들었습니다.'); });
+    $('#gmSoapTplCopy').addEventListener('click', function () { copyText($('#gmSoapTpl').value, '템플릿을 복사했습니다.'); });
+    $('#gmSoapSave').addEventListener('click', function () {
+      var who = clean($('#gmSoapWho').value) || '손님';
+      var rec = { id: uid(), date: clean($('#gmSoapDate').value) || todayStr(), who: who, S: $('#gmSoapS').value, O: $('#gmSoapO').value, A: $('#gmSoapA').value, P: $('#gmSoapP').value, at: new Date().toISOString() };
+      if (!clean(rec.S + rec.O + rec.A + rec.P)) { toast('먼저 SOAP 초안을 만들어 주세요.'); return; }
+      soapHist.unshift(rec); dset(K.soap, soapHist); renderSoapHist(); toast('상담 요약을 저장했습니다.');
+    });
+    $('#gmSoapHist').addEventListener('click', function (ev) {
+      var op = ev.target.closest('[data-soap-open]'); if (op) {
+        var h = soapHist.filter(function (x) { return x.id === op.getAttribute('data-soap-open'); })[0]; if (!h) return;
+        $('#gmSoapWho').value = h.who; $('#gmSoapDate').value = h.date;
+        $('#gmSoapS').value = h.S; $('#gmSoapO').value = h.O; $('#gmSoapA').value = h.A; $('#gmSoapP').value = h.P;
+        soapChecks = parseBullets(h.P).map(function (t, i) { return { id: 'c' + i, text: t, done: false }; });
+        renderSoapChecks(); toast('저장한 요약을 불러왔습니다.'); return;
+      }
+      var dl = ev.target.closest('[data-soap-del]'); if (dl) {
+        soapHist = soapHist.filter(function (x) { return x.id !== dl.getAttribute('data-soap-del'); }); dset(K.soap, soapHist); renderSoapHist(); toast('요약을 삭제했습니다.'); return;
+      }
+    });
+
+    // 5) dormant
+    $('#gmDmBuild').addEventListener('click', function () { renderDm(); toast('세그먼트를 나눴습니다.'); });
+    $('#gmDmCsv').addEventListener('click', function () { download('단골메모리_세그먼트_명단.csv', dmCsvText(), 'text/csv;charset=utf-8'); toast('CSV를 내려받았습니다.'); });
+    $('#gmDmCsvImport').addEventListener('click', importDmCsv);
+    $('#gmDmSegTabs').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-dm-seg]'); if (!b) return;
+      dmSeg = b.getAttribute('data-dm-seg'); renderDm();
+    });
+    $('#gmDmSeq').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-dm-copy]'); if (!b) return;
+      var i = +b.getAttribute('data-dm-copy');
+      var ok = ($('#gmDmSeq').getAttribute('data-ok') || '').split(',').filter(Boolean);
+      var st = SEQ[dmSeg][i]; if (!st) return;
+      var name = ok.length ? ok[0] : '{손님}';
+      var txt = st.text.replace(/\{name\}/g, name).replace(/\{shop\}/g, shopLabel());
+      if (!ok.length) txt = '[주의: 수신 동의 고객이 없어 발송 불가] ' + txt;
+      copyText(txt, '시퀀스 문구를 복사했습니다.');
+    });
+    $('#gmDmTbody').addEventListener('change', function (ev) {
+      var cs = ev.target.closest('[data-dm-consent]'); if (cs) {
+        dm.consent[cs.getAttribute('data-dm-consent')] = cs.value; saveDm(); renderDm(); return;
+      }
+      var ns = ev.target.closest('[data-dm-noshow]'); if (ns) {
+        var a = ns.getAttribute('data-dm-noshow');
+        var i = dm.noshow.indexOf(a); if (ns.checked && i === -1) dm.noshow.push(a); else if (!ns.checked && i !== -1) dm.noshow.splice(i, 1);
+        saveDm(); renderDm(); return;
+      }
+    });
+  }
+
+  /* ---------- Init ---------- */
+  function growthInit() {
+    if (!$('#panel-growth')) return;
+    fillAliasList();
+    if ($('#gmPrDue') && !$('#gmPrDue').value) $('#gmPrDue').value = addDays(todayStr(), 1);
+    if ($('#gmSoapDate') && !$('#gmSoapDate').value) $('#gmSoapDate').value = todayStr();
+    bind();
+    renderPromises(); renderTalks(); renderRtMonths(); renderRtAnnivs(); renderSoapChecks(); renderSoapHist(); renderDm();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', growthInit);
+  else growthInit();
+
+  window.__dangolGrowth = {
+    state: function () { return { promises: promises.length, talks: talks.length, annivs: rt.annivs.length, soap: soapHist.length, dm: dmRows().length }; },
+    buildBrief: buildHandoffBrief, rows: dmRows
+  };
+})();
+
 </script>
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-customer-memory-ai"></script>

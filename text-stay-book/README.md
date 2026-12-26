@@ -50,3 +50,9 @@
 - 오프라인: 서비스워커 등록·제어 후 오프라인 새로고침 렌더·추적기 동작.
 - 스크린샷: `/workspace/previews/text-stay-book/`
 - 미검증: 실기기 홈 화면 설치, 실제 문자 앱 전송, 실시간 OTA 가격(설계상 미포함).
+
+
+## v2.0 업그레이드 (2026-12-26)
+- 운영 도구 탭 추가: 결제 손익 비교(9-2), 응대 규칙 30~50개 추출·다국어 체크인 표준표(12-3), 과거 상담 기억·아침 우선순위 보드(15-5), 잔여·최저가→총액 승인→0% 직거래 결제 동선(25-2), 예약 변경·다국어 응대 워크벤치(28-3).
+- 저장 키: sookso.ops.pay.v1 / sookso.ops.rules.v1 / sookso.ops.std.v1 / sookso.ops.memory.v1 / sookso.ops.avail.v1 / sookso.ops.changes.v1 (모두 이 브라우저 localStorage).
+- sw.js 캐시: sookso-talkbang-shell-v2.

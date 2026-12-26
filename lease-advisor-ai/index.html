@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>임대차 프로 자문 (LeaseMaru AI) — 상가·오피스 임대차 포트폴리오 4인 에이전트 어드바이저</title>
-<meta name="description" content="상가·오피스 임대차 포트폴리오를 4인 에이전트 워크플로(전략가→포트폴리오 분석가→갱신 이벤트 매니저→관리비 감사관)로 점검하고, 갱신·축소·이전·해지 3년 총비용 시뮬레이션과 관리비(CAM) 증감률 감사, 의사결정 메모(HTML·TXT·CSV·인쇄)를 무료로 제공하는 브라우저 기반 도구.">
+<title>임대차 프로 자문 (LeaseMaru AI) v2.0 — 상가·오피스 임대차 포트폴리오 4인 에이전트 어드바이저·임대 운영 데스크</title>
+<meta name="description" content="상가·오피스 임대차 포트폴리오를 4인 에이전트 워크플로(전략가→포트폴리오 분석가→갱신 이벤트 매니저→관리비 감사관)로 점검하고, 갱신·축소·이전·해지 3년 총비용 시뮬레이션과 관리비(CAM) 증감률 감사, 의사결정 메모(HTML·TXT·CSV·인쇄)를 무료로 제공하는 브라우저 기반 도구. v2.0 임대 운영 데스크 — 세입자 통합 카드(수리·민원·연체·임장 노쇼), 계약서 정보 추출·공실·수납/미납 대조·점검 누락, 공실·임대 관리 운영 에이전트 패키지.">
 <meta name="theme-color" content="#0F233D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -359,6 +359,83 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
   .memo-preview{max-height:none;overflow:visible;border:1px solid #999}
   a{text-decoration:none;color:#000}
 }
+/* =========================================================
+   임대차 프로 자문 v2.0 — 임대 운영 데스크(secOps) 추가 모듈
+   세입자 통합 카드 · 계약서 추출/수납 대조 · 공실·임대 운영 에이전트
+   ========================================================= */
+.lpo-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.lpo-tab{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;color:var(--navy2);line-height:1.2}
+.lpo-tab:hover{border-color:var(--gold);color:var(--gold-deep)}
+.lpo-tab.is-on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 16px -8px rgba(15,35,61,.5)}
+.lpo-panel{display:none}
+.lpo-panel.is-on{display:block;animation:lpoFade .2s ease}
+@keyframes lpoFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lpo-sub{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:16px;margin-bottom:14px}
+.lpo-sub h3{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--navy);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lpo-hint{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.lpo-tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--gold-soft);color:var(--gold-deep);border:1px solid #E4D2A8}
+.lpo-tag.danger{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)}
+.lpo-tag.ok{background:var(--sage-soft);color:var(--sage);border-color:var(--sage-line)}
+.lpo-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lpo-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.lpo-grid2,.lpo-grid3{grid-template-columns:minmax(0,1fr)}}
+.lpo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.lpo-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:820px){.lpo-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lpo-kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.lpo-kpi span{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+.lpo-kpi b{display:block;font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin-top:2px}
+.lpo-kpi b.danger{color:var(--danger)}
+.lpo-ten{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.lpo-ten.danger{border-color:var(--danger-line)}
+.lpo-ten-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.lpo-ten-name{font-size:15px;font-weight:800;color:var(--navy)}
+.lpo-ten-name small{font-weight:700;color:var(--muted);font-size:12px;margin-left:6px}
+.lpo-badges{display:flex;flex-wrap:wrap;gap:5px}
+.lpo-badge{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--paper2);color:var(--navy2);border:1px solid var(--line)}
+.lpo-badge.danger{background:var(--danger-soft);color:var(--danger);border-color:var(--danger-line)}
+.lpo-badge.warn{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+.lpo-badge.ok{background:var(--sage-soft);color:var(--sage);border-color:var(--sage-line)}
+.lpo-ten-meta{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.lpo-issues{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lpo-issues li{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:8px 10px;font-size:12.8px;line-height:1.5}
+.lpo-issues li.done{opacity:.55}
+.lpo-issues .lpo-itype{flex:none;font-size:10.5px;font-weight:800;border-radius:7px;padding:2px 7px;background:var(--navy);color:#fff;margin-top:1px}
+.lpo-issues .lpo-itype.수리{background:#2A4E77}
+.lpo-issues .lpo-itype.민원{background:#9C6410}
+.lpo-issues .lpo-itype.연체{background:var(--danger)}
+.lpo-issues .lpo-itype.임장{background:var(--sage)}
+.lpo-issues .lpo-ibody{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.lpo-issues .lpo-ibody small{display:block;color:var(--muted);font-size:11px}
+.lpo-mini{border:1px solid var(--line2);background:#fff;border-radius:9px;padding:4px 9px;font-size:11.5px;font-weight:800;color:var(--navy2)}
+.lpo-mini:hover{border-color:var(--gold);color:var(--gold-deep)}
+.lpo-mini.danger{color:var(--danger);border-color:var(--danger-line)}
+.lpo-ta{width:100%;border:1px solid var(--line2);background:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;min-height:120px}
+.lpo-verdict{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.6;background:var(--sage-soft);border:1px solid var(--sage-line);color:var(--sage)}
+.lpo-verdict.warn{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber)}
+.lpo-verdict.danger{background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger)}
+.lpo-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:#fff;margin-top:8px}
+.lpo-table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:560px}
+.lpo-table th,.lpo-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:keep-all}
+.lpo-table th{background:var(--paper2);font-weight:800;color:var(--navy);white-space:nowrap}
+.lpo-table tr:last-child td{border-bottom:0}
+.lpo-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lpo-check{list-style:none;margin:6px 0 0;padding:0}
+.lpo-check li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line2);font-size:13px}
+.lpo-check li:last-child{border-bottom:0}
+.lpo-check input{width:18px;height:18px;margin-top:2px;accent-color:var(--sage);flex:none}
+.lpo-check .lpo-cdate{font-size:11.5px;color:var(--muted);margin-left:6px}
+.lpo-agent{border:1px solid var(--line);border-radius:16px;background:#fff;padding:15px 16px;box-shadow:var(--shadow);position:relative}
+.lpo-agent h4{margin:0 0 2px;font-size:14.5px;font-weight:800;color:var(--navy);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lpo-agent .lpo-ano{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:8px;background:var(--gold);color:#fff;font-size:12px;font-weight:800}
+.lpo-agent p{margin:0 0 8px;font-size:12.3px;color:var(--muted);line-height:1.55}
+.lpo-tier{margin-top:6px}
+.lpo-exp{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.lpo-exp li{border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.8px;line-height:1.5;background:#fff}
+.lpo-exp li .lpo-dday{font-weight:800;color:var(--navy);margin-right:6px}
+.lpo-exp li.warn{border-color:var(--amber-line);background:var(--amber-soft)}
+.lpo-exp li.danger{border-color:var(--danger-line);background:var(--danger-soft)}
+
 </style>
   <script src="../shared/pwa-install.js" defer data-app="임대차 프로 자문" data-adopt="1"></script>
 </head>
@@ -371,7 +448,7 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
       <img class="logo" src="./icons/icon-192.png" alt="" width="36" height="36">
       <div class="brand-txt">
         <h1>임대차 프로 자문<span>.</span></h1>
-        <p>LEASE PORTFOLIO ADVISOR · LEASEMARU AI</p>
+        <p>LEASE PORTFOLIO ADVISOR · LEASEMARU AI · v2.0</p>
       </div>
     </a>
     <div class="top-actions">
@@ -389,7 +466,8 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
     <a href="#secCam"><b>04</b>관리비 감사</a>
     <a href="#secExport"><b>05</b>의사결정 메모</a>
     <a href="#secBench"><b>06</b>글로벌·국내 비교</a>
-    <a href="#secDisclaimer"><b>07</b>정직한 안내</a>
+    <a href="#secOps"><b>07</b>임대 운영 데스크</a>
+    <a href="#secDisclaimer"><b>08</b>정직한 안내</a>
   </div>
 </nav>
 
@@ -784,6 +862,161 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
     <p class="hint">조사 방법: 2026-12-20 공식 홈페이지·공식 요금 페이지의 공개 내용(검색 스니펫 포함)을 확인해 요약했습니다. 일부 수치는 벤더가 아닌 제3자 디렉터리·가이드의 추정임을 본문에 명시했습니다. 어떤 업체의 기능·가격도 비방하거나 과장하지 않았습니다.</p>
   </section>
 
+  <!-- ================= 07 TENANT & VACANCY OPS DESK (v2.0) ================= -->
+  <section class="block wrap" id="secOps" aria-labelledby="opsH">
+    <div class="sec-head">
+      <div class="sec-head-l">
+        <span class="sec-no">07 · TENANT &amp; VACANCY OPS DESK (v2.0)</span>
+        <h2 id="opsH">임대 운영 데스크 — 세입자 통합 카드 · 계약서 추출·수납 대조 · 공실·임대 운영 에이전트</h2>
+        <p class="sec-sub">건물주·임대관리 실무를 한 곳에 모았습니다. 세입자별 <strong>수리·민원·연체·임장 노쇼</strong>를 카드 하나로 관리하고, 계약서에서 <strong>보증금·월세·기간</strong>을 뽑아 공실·수납/미납과 대조하며, <strong>문의·만기·수선 운영 에이전트</strong> 패키지로 오늘 할 일을 브리핑합니다. 실제 송금·문자 발송·계약 체결은 하지 않으며 입력은 이 브라우저에만 저장됩니다.</p>
+      </div>
+    </div>
+
+    <div class="lpo-nav" id="lpoNav" role="tablist" aria-label="임대 운영 데스크 선택">
+      <button type="button" class="lpo-tab is-on" role="tab" aria-selected="true" data-lpo="tenant">👤 세입자 통합 카드</button>
+      <button type="button" class="lpo-tab" role="tab" aria-selected="false" data-lpo="recon">📑 계약서 추출·수납 대조</button>
+      <button type="button" class="lpo-tab" role="tab" aria-selected="false" data-lpo="agent">🤖 공실·임대 운영 에이전트</button>
+    </div>
+
+    <!-- ===== LPO 1 : 세입자 통합 카드 (11-2) ===== -->
+    <div class="lpo-panel is-on" id="lpoTenant" role="tabpanel">
+      <div class="lpo-sub">
+        <h3>👤 세입자 추가 <span class="lpo-tag">수리·민원·연체·임장 노쇼</span></h3>
+        <p class="lpo-hint">호실별 세입자를 등록하면 월세 납부일(연체 자동 계산), 임장·방문 약속(노쇼 방지), 열린 수리·민원을 한 카드에 모아 보여 줍니다.</p>
+        <div class="lpo-grid3">
+          <label class="fld"><span>호실</span><input type="text" id="lpoTnRoom" maxlength="30" placeholder="예: 101호"></label>
+          <label class="fld"><span>상호 · 세입자</span><input type="text" id="lpoTnName" maxlength="40" placeholder="예: 보문커피"></label>
+          <label class="fld"><span>월세 (원)</span><input type="number" id="lpoTnRent" min="0" step="10000" value="1800000" inputmode="numeric"></label>
+          <label class="fld"><span>납부일 (매월 며칠)</span><input type="number" id="lpoTnDue" min="1" max="31" step="1" value="25" inputmode="numeric"></label>
+          <label class="fld"><span>임장·방문 약속일 (선택)</span><input type="date" id="lpoTnVisit"></label>
+          <label class="fld"><span>메모 (선택)</span><input type="text" id="lpoTnMemo" maxlength="80" placeholder="예: 야간 영업, 소음 민감"></label>
+        </div>
+        <div class="lpo-row">
+          <button type="button" class="btn btn-navy btn-sm" id="lpoTnAdd">＋ 세입자 저장</button>
+          <button type="button" class="btn btn-soft btn-sm" id="lpoTnSeed">예시 세입자 3명 넣기</button>
+        </div>
+      </div>
+
+      <div class="lpo-sub">
+        <h3>📌 이슈 추가 <span class="lpo-tag">수리 · 민원 · 연체 · 임장 예약</span></h3>
+        <div class="lpo-grid3">
+          <label class="fld"><span>세입자</span><select id="lpoIssTenant"></select></label>
+          <label class="fld"><span>유형</span><select id="lpoIssType"><option>수리</option><option>민원</option><option>연체</option><option>임장</option></select></label>
+          <label class="fld"><span>날짜</span><input type="date" id="lpoIssDate"></label>
+        </div>
+        <label class="fld" style="margin-top:10px;"><span>내용</span><input type="text" id="lpoIssText" maxlength="140" placeholder="예: 화장실 누수 — 2층 배관 점검 요청"></label>
+        <div class="lpo-row">
+          <button type="button" class="btn btn-gold btn-sm" id="lpoIssAdd">＋ 이슈 등록</button>
+        </div>
+      </div>
+
+      <div class="lpo-kpis" id="lpoTnKpis"></div>
+      <div id="lpoTnList"></div>
+    </div>
+
+    <!-- ===== LPO 2 : 계약서 정보 추출·공실·수납 대조·점검 누락 (18-1) ===== -->
+    <div class="lpo-panel" id="lpoRecon" role="tabpanel">
+      <div class="lpo-sub">
+        <h3>📑 계약서 정보 추출 <span class="lpo-tag">텍스트 붙여넣기</span></h3>
+        <p class="lpo-hint">계약서·중개대상물 설명서의 텍스트를 붙여넣으면 보증금·월세·관리비·계약 기간·임대인/임차인·소재지·특약을 뽑아 표로 정리합니다. 자동 판독은 규칙 기반 참고용이니 원문과 꼭 대조하세요.</p>
+        <textarea id="lpoCtText" class="lpo-ta" rows="5" placeholder="예: 소재지 서울 마포구 서교동 000-00 1층 101호. 임대인: 홍길동, 임차인: 김○○. 보증금 30,000,000원, 월세 1,800,000원, 관리비 220,000원. 계약기간 2024년 4월 1일부터 2027년 3월 31일까지. 특약: 권리금은 별도로 정한다."></textarea>
+        <div class="lpo-row">
+          <button type="button" class="btn btn-navy btn-sm" id="lpoCtExtract">🔎 정보 추출</button>
+          <button type="button" class="btn btn-soft btn-sm" id="lpoCtSample">예시 계약서 넣기</button>
+        </div>
+        <div id="lpoCtOut"></div>
+      </div>
+
+      <div class="lpo-sub">
+        <h3>💰 공실·임대료 수납/미납 대조 <span class="lpo-tag">포트폴리오 호실 기준</span></h3>
+        <p class="lpo-hint">② 포트폴리오에 등록된 호실의 <b>월세+관리비</b>를 청구액으로 잡고, 입금 내역을 한 줄에 하나씩 적으면(“101호 1800000” 또는 “101호, 2000000”) <b>완납·부분납·미납·공실</b>을 대조합니다.</p>
+        <div class="lpo-grid2">
+          <label class="fld"><span>기준 월</span><input type="month" id="lpoRcMonth"></label>
+          <label class="fld"><span>입금 내역 (호실명 일부 + 금액)</span><input type="text" id="lpoRcMemo" maxlength="80" placeholder="선택 메모"></label>
+        </div>
+        <textarea id="lpoRcDeposits" class="lpo-ta" rows="4" placeholder="예: 101호 2020000&#10;302호 1650000&#10;201호 900000"></textarea>
+        <div class="lpo-row">
+          <button type="button" class="btn btn-navy btn-sm" id="lpoRcRun">💰 수납 대조 실행</button>
+        </div>
+        <div id="lpoRcOut"></div>
+      </div>
+
+      <div class="lpo-sub">
+        <h3>✅ 점검 누락 감지 <span class="lpo-tag danger" id="lpoChkTag">0항목 누락</span></h3>
+        <p class="lpo-hint">이번 달 해야 할 임대관리 점검 6가지를 체크하세요. 체크하지 않은 항목은 ‘누락’으로 세고, 만기·통지 기한이 지난 호실도 자동으로 경고합니다.</p>
+        <ul class="lpo-check" id="lpoChkList"></ul>
+        <div id="lpoChkAuto"></div>
+      </div>
+    </div>
+
+    <!-- ===== LPO 3 : 공실·임대 관리 운영 에이전트 패키지 (42-5) ===== -->
+    <div class="lpo-panel" id="lpoAgent" role="tabpanel">
+      <div class="lpo-sub">
+        <h3>🤖 공실·임대 관리 운영 에이전트 <span class="lpo-tag">프리미엄 라인업</span></h3>
+        <p class="lpo-hint">반복 운영 업무를 세 에이전트가 나눠 맡습니다 — ① 문의 응대(답장·조건 정리) ② 만기·갱신(통지·갱신 메시지) ③ 수선·유지(우선순위·업체 호출). 이 앱 안에서는 모두 무료·오프라인이며, 외부 자동 발송·결제 연동은 없습니다.</p>
+        <div class="lpo-grid3">
+          <div class="lpo-agent">
+            <h4><span class="lpo-ano">1</span>문의 응대 에이전트</h4>
+            <p>공실·임대 문의 원문에서 조건을 뽑아 호실 정보와 함께 답장 초안을 만듭니다.</p>
+            <label class="fld"><span>문의 호실 (포트폴리오)</span><select id="lpoAgProp"></select></label>
+            <label class="fld" style="margin-top:8px;"><span>문의 원문</span><textarea id="lpoAgInq" class="lpo-ta" rows="3" style="min-height:70px;" placeholder="예: 1층 상가 보증금·월세·관리비와 입주 가능일, 주차 대수 문의드립니다."></textarea></label>
+            <div class="lpo-row">
+              <button type="button" class="btn btn-navy btn-sm" id="lpoAgReplyBtn">✉️ 답장 초안</button>
+              <button type="button" class="btn btn-soft btn-sm" id="lpoAgReplyCopy">복사</button>
+            </div>
+            <textarea id="lpoAgReply" class="lpo-ta" style="min-height:95px;margin-top:8px;" readonly aria-label="문의 답장 초안"></textarea>
+          </div>
+          <div class="lpo-agent">
+            <h4><span class="lpo-ano">2</span>만기·갱신 에이전트</h4>
+            <p>180일 안에 만기가 오는 호실을 뽑아 통지 기한·필요 조치와 갱신 안내 문자를 만듭니다.</p>
+            <div class="lpo-row" style="margin-top:0;">
+              <button type="button" class="btn btn-navy btn-sm" id="lpoAgExpBtn">📅 만기 점검</button>
+            </div>
+            <div id="lpoAgExp"></div>
+            <textarea id="lpoAgExpMsg" class="lpo-ta" style="min-height:80px;margin-top:8px;" readonly aria-label="갱신 안내 문자"></textarea>
+            <div class="lpo-row">
+              <button type="button" class="btn btn-soft btn-sm" id="lpoAgExpCopy">갱신 문자 복사</button>
+            </div>
+          </div>
+          <div class="lpo-agent">
+            <h4><span class="lpo-ano">3</span>수선·유지 에이전트</h4>
+            <p>세입자 카드의 열린 수리 이슈를 모아 우선순위와 업체 호출 문자를 만듭니다.</p>
+            <div class="lpo-row" style="margin-top:0;">
+              <button type="button" class="btn btn-navy btn-sm" id="lpoAgFixBtn">🔧 수리 목록 점검</button>
+            </div>
+            <div id="lpoAgFix"></div>
+            <textarea id="lpoAgFixMsg" class="lpo-ta" style="min-height:80px;margin-top:8px;" readonly aria-label="업체 호출 문자"></textarea>
+            <div class="lpo-row">
+              <button type="button" class="btn btn-soft btn-sm" id="lpoAgFixCopy">호출 문자 복사</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lpo-sub">
+        <h3>🌅 오늘의 운영 브리핑 <span class="lpo-tag ok">한 번에 정리</span></h3>
+        <p class="lpo-hint">만기 임박·미납/연체·열린 수리·오늘 임장 일정을 하나의 브리핑으로 묶어 드립니다.</p>
+        <div class="lpo-row" style="margin-top:0;">
+          <button type="button" class="btn btn-gold btn-sm" id="lpoAgBriefBtn">🌅 운영 브리핑 만들기</button>
+          <button type="button" class="btn btn-soft btn-sm" id="lpoAgBriefCopy">브리핑 복사</button>
+        </div>
+        <textarea id="lpoAgBrief" class="lpo-ta" style="margin-top:8px;" readonly aria-label="오늘의 운영 브리핑"></textarea>
+      </div>
+      <div class="lpo-sub">
+        <h3>💎 프리미엄 라인업 구성</h3>
+        <div class="lpo-table-wrap"><table class="lpo-table">
+          <thead><tr><th>라인업</th><th>포함 에이전트</th><th>하는 일</th><th>비용</th></tr></thead>
+          <tbody>
+            <tr><td><b>무료 (이 앱)</b></td><td>문의 응대 · 만기·갱신 · 수선·유지</td><td>답장·통지·호출 문자 초안, 만기 D-day, 수리 목록, 운영 브리핑</td><td>0원 · 설치 불필요</td></tr>
+            <tr><td><b>프리미엄 (개념)</b></td><td>+ 근태·청소·주차·보험 갱신 에이전트</td><td>호실별 반복 업무를 자동 캘린더로 묶어 위탁 운영하는 유료 라인업(설계 예시)</td><td>별도 협의 · 이 앱에서는 미연동</td></tr>
+          </tbody>
+        </table></div>
+        <p class="lpo-hint" style="margin-top:8px;">※ 프리미엄 라인업은 향후 유료 서비스 구성을 보여 주는 설계 예시이며, 현재 이 앱에서 결제·구독·자동화 연동은 제공하지 않습니다.</p>
+      </div>
+    </div>
+
+    <p class="hint">※ 임대 운영 데스크는 입력값으로 계산·문구를 만드는 참고 도구이며 법률·세무 자문이 아닙니다. 실제 통지·계약·정산은 계약서 원문과 전문가 검토로 확인하세요. 입력 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+  </section>
+
   <!-- ================= 07 DISCLAIMER ================= -->
   <section class="block wrap" id="secDisclaimer" aria-labelledby="discH">
     <div class="disc-card">
@@ -813,7 +1046,7 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
         <div class="pgg-grid">
           <section class="pgg-block">
             <h3 class="pgg-h"><span class="pgg-chip">1</span>이 플랫폼은?</h3>
-            <p class="pgg-p">임대차 프로 자문(LeaseMaru AI)은 상가·오피스·물류 <strong>임대차 포트폴리오를 4인 에이전트 워크플로</strong>(전략가 → 포트폴리오 분석가 → 갱신 이벤트 매니저 → 관리비(CAM) 감사관)로 점검하는 무료 웹 앱이에요. 갱신·축소·이전·해지 4가지 시나리오의 <strong>3년 총비용</strong>을 인라인 SVG 차트로 비교하고, 관리비 항목별 전년 대비 증감률로 이상 항목을 표시한 뒤, <strong>의사결정 메모(HTML·TXT·CSV·인쇄)</strong>로 정리합니다. 모든 계산은 이 브라우저 안에서만 처리되고 입력 내용은 서버로 전송되지 않아요.</p>
+            <p class="pgg-p">임대차 프로 자문(LeaseMaru AI)은 상가·오피스·물류 <strong>임대차 포트폴리오를 4인 에이전트 워크플로</strong>(전략가 → 포트폴리오 분석가 → 갱신 이벤트 매니저 → 관리비(CAM) 감사관)로 점검하는 무료 웹 앱이에요. 갱신·축소·이전·해지 4가지 시나리오의 <strong>3년 총비용</strong>을 인라인 SVG 차트로 비교하고, 관리비 항목별 전년 대비 증감률로 이상 항목을 표시한 뒤, <strong>의사결정 메모(HTML·TXT·CSV·인쇄)</strong>로 정리합니다. 모든 계산은 이 브라우저 안에서만 처리되고 입력 내용은 서버로 전송되지 않아요. <strong>v2.0 임대 운영 데스크</strong>에서는 세입자별 수리·민원·연체·임장 노쇼 통합 카드, 계약서 정보 추출·공실·수납/미납 대조·점검 누락 감지, 공실·임대 관리 운영 에이전트(문의·만기·수선) 패키지를 더했습니다.</p>
           </section>
           <section class="pgg-block">
             <h3 class="pgg-h"><span class="pgg-chip">2</span>따라 하기 4단계</h3>
@@ -845,7 +1078,7 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
       <img src="./icons/icon-192.png" alt="" width="28" height="28">
       <b>임대차 프로 자문 · LeaseMaru AI</b>
     </div>
-    <p class="ft-note">무료 임대차 포트폴리오 어드바이저. 모든 계산은 이 브라우저에서 처리되며 입력한 자료는 서버로 전송·저장되지 않습니다. 이 도구는 참고용이며 법률·세무·회계·감정평가 자문이 아닙니다 — 계약 판단은 공인중개사·변호사 등 전문가의 검토를 받으세요.</p>
+    <p class="ft-note">무료 임대차 포트폴리오 어드바이저. 모든 계산은 이 브라우저에서 처리되며 입력한 자료는 서버로 전송·저장되지 않습니다. 이 도구는 참고용이며 법률·세무·회계·감정평가 자문이 아닙니다 — 계약 판단은 공인중개사·변호사 등 전문가의 검토를 받으세요. v2.0(2026-12-26) 임대 운영 데스크 추가.</p>
   </div>
 </footer>
 
@@ -2282,7 +2515,7 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
   }
 
   window.__leasepro = {
-    version: '1.0.0',
+    version: '2.0.0',
     storageKey: STORAGE_KEY,
     guideKey: GUIDE_KEY,
     getState: function () { return JSON.parse(JSON.stringify(state)); },
@@ -2305,6 +2538,546 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+</script>
+<script>
+/* =========================================================
+   임대차 프로 자문 v2.0 — 임대 운영 데스크(secOps) 추가 모듈
+   11-2 세입자 통합 카드 · 18-1 계약서 추출/공실·수납 대조/점검 누락
+   42-5 공실·임대 관리 운영 에이전트(문의·만기·수선) 패키지
+   외부 요청 0 · localStorage 저장 · 실제 송금/발송 없음
+   ========================================================= */
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { var d = new Date(); return ymd(new Date(d.getFullYear(), d.getMonth(), d.getDate())); }
+  function parseYMD(s) { var m = String(s || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (!m) return null; var d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d.getTime()) ? null : d; }
+  function diffDays(a, b) { var da = parseYMD(a), db = parseYMD(b); if (!da || !db) return null; return Math.round((db - da) / 86400000); }
+  function addDays(s, n) { var d = parseYMD(s) || new Date(); var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return ymd(x); }
+  function addMonths(s, n) { var d = parseYMD(s) || new Date(); var x = new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); return ymd(x); }
+  function won(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+  function dget(k, f) { try { var raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : f; } catch (e) { return f; } }
+  function dset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function uid() { return 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2500);
+  }
+  function copyText(text, ok) {
+    if (!text) { toast('복사할 내용이 없습니다.'); return; }
+    function fb() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var okc = document.execCommand('copy'); ta.remove(); toast(okc ? (ok || '복사했습니다.') : '내용이 선택되었습니다. 직접 복사해 주세요.');
+      } catch (e) { toast('직접 복사해 주세요.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(ok || '복사했습니다.'); }, fb);
+    else fb();
+  }
+
+  /* ---------- 포트폴리오 호실 읽기 (leasepro.v1) ---------- */
+  var FALLBACK_PROPS = [
+    { id: 'p1', name: '마포 상가 1층 101호', type: '상가', region: '서울 마포구', areaM2: 42.5, deposit: 30000000, rent: 1800000, cam: 220000, expiry: '2027-03-31', renew: '갱신 1회', noticeMonths: 3 },
+    { id: 'p2', name: '분당 오피스 3층 302호', type: '오피스', region: '경기 성남시 분당구', areaM2: 68.0, deposit: 20000000, rent: 1300000, cam: 350000, expiry: '2027-08-31', renew: '갱신 1회', noticeMonths: 2 },
+    { id: 'p3', name: '해운대 상가 B동 2층 201호', type: '상가', region: '부산 해운대구', areaM2: 55.0, deposit: 25000000, rent: 1500000, cam: 300000, expiry: '2027-01-31', renew: '갱신 1회', noticeMonths: 2 },
+    { id: 'p4', name: '동성로 오피스 5층 501호', type: '오피스', region: '대구 중구', areaM2: 85.0, deposit: 50000000, rent: 3200000, cam: 600000, expiry: '2028-02-29', renew: '갱신 2회', noticeMonths: 6 }
+  ];
+  function readProps() {
+    try {
+      var st = JSON.parse(localStorage.getItem('leasepro.v1') || 'null');
+      if (st && Array.isArray(st.props) && st.props.length) return st.props;
+    } catch (e) {}
+    return FALLBACK_PROPS;
+  }
+
+  /* ---------- 서브탭 ---------- */
+  var LPO_IDS = { tenant: 'lpoTenant', recon: 'lpoRecon', agent: 'lpoAgent' };
+  $$('#lpoNav [data-lpo]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-lpo');
+      $$('#lpoNav [data-lpo]').forEach(function (b) { var on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+      Object.keys(LPO_IDS).forEach(function (k2) { var p = document.getElementById(LPO_IDS[k2]); if (p) p.classList.toggle('is-on', LPO_IDS[k2] === LPO_IDS[k]); });
+      if (LPO_IDS[k] === 'lpoAgent') fillAgentProps();
+    });
+  });
+
+  /* =========================================================
+     1) 세입자 통합 카드 (11-2)
+     ========================================================= */
+  var TN_KEY = 'leasepro.ops.tenants.v1';
+  var tenants = dget(TN_KEY, []);
+  if (!Array.isArray(tenants)) tenants = [];
+  function saveTn() { dset(TN_KEY, tenants); }
+  function tnSamples() {
+    var t = todayStr();
+    return [
+      { id: uid(), room: '101호', name: '보문커피', rent: 1800000, dueDay: 25, visitDate: addDays(t, 2), visitDone: false, noShow: 0, memo: '야간 영업, 소음 민감', paidMonth: '', issues: [
+        { id: uid(), type: '수리', text: '화장실 누수 — 2층 배관 점검 요청', date: addDays(t, -2), done: false },
+        { id: uid(), type: '민원', text: '간판 조명이 밤에 꺼져 있어요', date: addDays(t, -5), done: true }
+      ] },
+      { id: uid(), room: '302호', name: '한빛디자인', rent: 1300000, dueDay: 10, visitDate: addDays(t, -1), visitDone: false, noShow: 1, memo: '주차 1대 등록', paidMonth: '', issues: [
+        { id: uid(), type: '연체', text: '11월 월세 20만 원 부족 입금', date: addDays(t, -12), done: false }
+      ] },
+      { id: uid(), room: '201호', name: '해운대 베이커리', rent: 1500000, dueDay: 30, visitDate: '', visitDone: false, noShow: 0, memo: '', paidMonth: '', issues: [] }
+    ];
+  }
+  function dayOfMonthLast(y, m) { return new Date(y, m, 0).getDate(); }
+  function payInfo(t) {
+    var now = new Date(); var month = ymd(now).slice(0, 7);
+    if (t.paidMonth === month) return { cls: 'ok', label: '이번 달 납부 완료', overdue: 0 };
+    var dueDay = Math.max(1, Math.min(31, Number(t.dueDay) || 1));
+    var effDue = Math.min(dueDay, dayOfMonthLast(now.getFullYear(), now.getMonth() + 1));
+    if (now.getDate() > effDue) { var od = now.getDate() - effDue; return { cls: 'danger', label: '연체 ' + od + '일', overdue: od }; }
+    return { cls: 'warn', label: '납부일 D-' + (effDue - now.getDate()), overdue: 0 };
+  }
+  function visitInfo(t) {
+    if (!t.visitDate) return null;
+    if (t.visitDone) return { cls: 'ok', label: '방문 완료' };
+    var d = diffDays(todayStr(), t.visitDate);
+    if (d === null) return null;
+    if (d < 0) return { cls: 'danger', label: '노쇼 위험 D+' + (-d) };
+    if (d === 0) return { cls: 'danger', label: '오늘 임장·방문' };
+    return { cls: d <= 1 ? 'warn' : '', label: '임장 D-' + d };
+  }
+  function renderTenants() {
+    var listBox = $('#lpoTnList'); if (!listBox) return;
+    var openIss = 0, overdue = 0, visits = 0;
+    tenants.forEach(function (t) {
+      openIss += (t.issues || []).filter(function (i) { return !i.done; }).length;
+      if (payInfo(t).overdue > 0) overdue++;
+      var vi = visitInfo(t); if (vi && vi.cls !== 'ok') visits++;
+    });
+    var kp = $('#lpoTnKpis');
+    if (kp) kp.innerHTML = '<div class="lpo-kpi"><span>등록 세입자</span><b>' + tenants.length + '명</b></div>' +
+      '<div class="lpo-kpi"><span>연체 의심</span><b class="' + (overdue ? 'danger' : '') + '">' + overdue + '명</b></div>' +
+      '<div class="lpo-kpi"><span>열린 수리·민원</span><b>' + openIss + '건</b></div>' +
+      '<div class="lpo-kpi"><span>이번 주 임장·방문</span><b>' + visits + '건</b></div>';
+    // select 옵션
+    var sel = $('#lpoIssTenant');
+    if (sel) { var cur = sel.value; sel.innerHTML = tenants.map(function (t) { return '<option value="' + t.id + '">' + esc(t.room + ' · ' + t.name) + '</option>'; }).join(''); if (cur) sel.value = cur; }
+    if (!tenants.length) { listBox.innerHTML = '<div class="lpo-verdict">등록된 세입자가 없습니다. 위에서 세입자를 추가하거나 예시 3명을 넣어 보세요.</div>'; return; }
+    listBox.innerHTML = tenants.map(function (t) {
+      var pi = payInfo(t), vi = visitInfo(t);
+      var open = (t.issues || []).filter(function (i) { return !i.done; }).length;
+      var danger = pi.overdue > 0 || (vi && vi.cls === 'danger');
+      var html = '<article class="lpo-ten' + (danger ? ' danger' : '') + '" data-tn="' + t.id + '">' +
+        '<div class="lpo-ten-head"><div class="lpo-ten-name">' + esc(t.room) + ' · ' + esc(t.name) + '<small>월세 ' + won(t.rent) + ' · 납부일 매월 ' + (t.dueDay || '-') + '일</small></div>' +
+        '<div class="lpo-badges"><span class="lpo-badge ' + pi.cls + '">' + esc(pi.label) + '</span>' +
+        (vi ? '<span class="lpo-badge ' + vi.cls + '">' + esc(vi.label) + '</span>' : '') +
+        '<span class="lpo-badge">열린 이슈 ' + open + '</span>' +
+        (t.noShow ? '<span class="lpo-badge warn">노쇼 ' + t.noShow + '회</span>' : '') + '</div></div>' +
+        (t.memo ? '<p class="lpo-ten-meta">메모: ' + esc(t.memo) + '</p>' : '') +
+        '<ul class="lpo-issues">' + ((t.issues || []).length ? t.issues.map(function (i) {
+          return '<li class="' + (i.done ? 'done' : '') + '"><span class="lpo-itype ' + esc(i.type) + '">' + esc(i.type) + '</span><div class="lpo-ibody">' + esc(i.text) + '<small>' + esc(i.date) + (i.done ? ' · 처리 완료' : '') + '</small></div>' +
+            '<button type="button" class="lpo-mini" data-tn-issdone="' + i.id + '">' + (i.done ? '되돌리기' : '✓ 완료') + '</button>' +
+            '<button type="button" class="lpo-mini danger" data-tn-issdel="' + i.id + '">삭제</button></li>';
+        }).join('') : '<li><span class="lpo-ibody" style="color:var(--muted)">등록된 수리·민원·연체 이슈가 없습니다.</span></li>') + '</ul>' +
+        '<div class="lpo-row">' +
+        '<button type="button" class="btn btn-soft btn-sm" data-tn-paid="' + t.id + '">' + (t.paidMonth === ymd(new Date()).slice(0, 7) ? '↩ 납부 완료 취소' : '✓ 이번 달 납부 완료') + '</button>' +
+        (vi ? '<button type="button" class="btn btn-soft btn-sm" data-tn-confirm="' + t.id + '">✉️ 임장 확인 문자</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-tn-visited="' + t.id + '">' + (t.visitDone ? '↩ 방문 완료 취소' : '✓ 방문 완료') + '</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-tn-noshow="' + t.id + '">노쇼 +1</button>' : '') +
+        '<button type="button" class="btn btn-soft btn-sm" data-tn-del="' + t.id + '" style="color:var(--danger);border-color:var(--danger-line)">세입자 삭제</button>' +
+        '</div></article>';
+      return html;
+    }).join('');
+  }
+  function addTenant(room, name, rent, dueDay, visitDate, memo) {
+    tenants.unshift({ id: uid(), room: clean(room), name: clean(name) || '세입자', rent: Math.max(0, Number(rent) || 0), dueDay: Math.max(1, Math.min(31, Number(dueDay) || 1)), visitDate: visitDate || '', visitDone: false, noShow: 0, memo: clean(memo), paidMonth: '', issues: [] });
+    saveTn(); renderTenants();
+  }
+  function addIssue(tnId, type, text, date) {
+    var t = tenants.filter(function (x) { return x.id === tnId; })[0]; if (!t) return;
+    t.issues = t.issues || [];
+    t.issues.unshift({ id: uid(), type: type, text: clean(text), date: date || todayStr(), done: false });
+    saveTn(); renderTenants();
+  }
+  function visitConfirmMsg(t) {
+    return [t.name + '님 안녕하세요, ' + t.room + ' 임대인입니다.',
+      t.visitDate + ' 방문·임장 약속 확인차 연락드립니다.',
+      '· 시간: ___시 ___분',
+      '· 장소: ' + t.room + ' 앞',
+      '· 준비물: 신분증, 사업자등록 관련 서류(해당 시)',
+      '일정 변경이 필요하시면 미리 문자 주세요. 확인 답장 부탁드립니다.'].join('\n');
+  }
+
+  /* =========================================================
+     2) 계약서 추출 · 공실/수납 대조 · 점검 누락 (18-1)
+     ========================================================= */
+  function parseMoney(numStr, unit) {
+    var n = Number(String(numStr || '').replace(/[^\d]/g, '')) || 0;
+    if (unit && /만\s*원/.test(unit)) n = n * 10000;
+    return n;
+  }
+  function extractContract(text) {
+    var t = String(text || '').replace(/\r/g, '');
+    var out = { deposit: null, rent: null, cam: null, start: null, end: null, landlord: '', tenant: '', addr: '', specials: [] };
+    var m;
+    if ((m = t.match(/보증금[^\d]{0,10}([\d,]{3,})\s*(만\s*원|원)?/))) out.deposit = parseMoney(m[1], m[2]);
+    if ((m = t.match(/월\s*(?:세|차임|임대료)[^\d]{0,10}([\d,]{3,})\s*(만\s*원|원)?/))) out.rent = parseMoney(m[1], m[2]);
+    if ((m = t.match(/관리비[^\d]{0,10}([\d,]{2,})\s*(만\s*원|원)?/))) out.cam = parseMoney(m[1], m[2]);
+    if ((m = t.match(/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일?\s*(?:부터|~|∼|-|부터는)\s*(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일?/))) {
+      out.start = m[1] + '-' + pad2(+m[2]) + '-' + pad2(+m[3]); out.end = m[4] + '-' + pad2(+m[5]) + '-' + pad2(+m[6]);
+    } else if ((m = t.match(/(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})\s*[~∼\-부터]+\s*(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/))) {
+      out.start = m[1] + '-' + pad2(+m[2]) + '-' + pad2(+m[3]); out.end = m[4] + '-' + pad2(+m[5]) + '-' + pad2(+m[6]);
+    }
+    if ((m = t.match(/임대인\s*[:：]?\s*([^\s,，\n]{1,15})/))) out.landlord = clean(m[1]);
+    if ((m = t.match(/임차인\s*[:：]?\s*([^\s,，\n]{1,15})/))) out.tenant = clean(m[1]);
+    if ((m = t.match(/(?:소재지|주소)\s*[:：]?\s*([^\n]{2,60})/))) out.addr = clean(m[1]);
+    t.split(/\n+/).forEach(function (line) {
+      if (/특약/.test(line)) out.specials.push(clean(line).slice(0, 120));
+    });
+    return out;
+  }
+  function renderContract(o, rawLen) {
+    var box = $('#lpoCtOut'); if (!box) return;
+    var rows = '';
+    function row(k, v, hint) { rows += '<tr><th>' + k + '</th><td>' + (v === null || v === '' || typeof v === 'undefined' ? '<span class="lpo-tag danger">미확인</span>' : esc(v)) + (hint ? '<div class="lpo-hint" style="margin:2px 0 0">' + esc(hint) + '</div>' : '') + '</td></tr>'; }
+    row('보증금', o.deposit !== null ? won(o.deposit) : '');
+    row('월세', o.rent !== null ? won(o.rent) : '');
+    row('관리비', o.cam !== null ? won(o.cam) : '');
+    row('계약 기간', o.start && o.end ? o.start + ' ~ ' + o.end : '');
+    row('임대인', o.landlord); row('임차인', o.tenant); row('소재지', o.addr);
+    row('특약', o.specials.length ? o.specials.join(' / ') : '');
+    var extra = '';
+    if (o.end) {
+      var dday = diffDays(todayStr(), o.end);
+      extra += '<div class="lpo-verdict' + (dday <= 90 ? ' warn' : '') + '">만기일 <b>' + esc(o.end) + '</b> — ' + (dday === null ? '' : (dday >= 0 ? 'D-' + dday : 'D+' + (-dday) + ' (경과)')) + (o.rent !== null ? ' · 월 합계(월세+관리비) ' + won((o.rent || 0) + (o.cam || 0)) : '') + '</div>';
+    }
+    var miss = [];
+    if (o.deposit === null) miss.push('보증금'); if (o.rent === null) miss.push('월세'); if (!o.start) miss.push('계약 기간');
+    if (miss.length) extra += '<div class="lpo-verdict danger">원문에서 확인하지 못한 항목: ' + miss.join(', ') + ' — 계약서 원문으로 직접 확인하세요.</div>';
+    box.innerHTML = '<div class="lpo-table-wrap"><table class="lpo-table"><tbody>' + rows + '</tbody></table></div>' + extra +
+      '<div class="lpo-row"><button type="button" class="btn btn-soft btn-sm" id="lpoCtCopy">추출 결과 복사</button></div>';
+    var cp = $('#lpoCtCopy');
+    if (cp) cp.addEventListener('click', function () {
+      var lines = ['[계약서 정보 추출 참고]'];
+      if (o.deposit !== null) lines.push('보증금: ' + won(o.deposit));
+      if (o.rent !== null) lines.push('월세: ' + won(o.rent));
+      if (o.cam !== null) lines.push('관리비: ' + won(o.cam));
+      if (o.start) lines.push('기간: ' + o.start + ' ~ ' + o.end);
+      if (o.landlord) lines.push('임대인: ' + o.landlord);
+      if (o.tenant) lines.push('임차인: ' + o.tenant);
+      if (o.addr) lines.push('소재지: ' + o.addr);
+      if (o.specials.length) lines.push('특약: ' + o.specials.join(' / '));
+      copyText(lines.join('\n'), '추출 결과를 복사했습니다.');
+    });
+  }
+  var RC_KEY = 'leasepro.ops.recon.v1';
+  function matchDeposit(prop, deposits) {
+    var tokens = [];
+    var nm = String(prop.name || '').replace(/\s+/g, '');
+    tokens.push(nm);
+    String(prop.name || '').split(/\s+/).forEach(function (tk) { if (tk.length >= 2) tokens.push(tk); });
+    var hit = 0;
+    deposits.forEach(function (d) { var dn = d.name.replace(/\s+/g, ''); for (var i = 0; i < tokens.length; i++) { if (tokens[i] && (dn.indexOf(tokens[i]) !== -1 || tokens[i].indexOf(dn) !== -1)) { hit += d.amount; break; } } });
+    return hit;
+  }
+  function runRecon() {
+    var out = $('#lpoRcOut'); if (!out) return;
+    var props = readProps();
+    var lines = String($('#lpoRcDeposits').value || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var deposits = [];
+    var bad = 0;
+    lines.forEach(function (l) {
+      var m = l.match(/([\d,]+)\s*(만\s*원|원)?\s*$/);
+      if (!m) { bad++; return; }
+      var amt = parseMoney(m[1], m[2]);
+      var nm = l.slice(0, l.length - m[0].length).replace(/[,:：\-]/g, ' ').trim();
+      deposits.push({ name: nm, amount: amt });
+    });
+    var rows = '', totalCharge = 0, totalPaid = 0, unpaidCnt = 0, partialCnt = 0, paidCnt = 0, vacantCnt = 0;
+    props.forEach(function (p) {
+      var charge = (Number(p.rent) || 0) + (Number(p.cam) || 0);
+      var paid = matchDeposit(p, deposits);
+      var diff = paid - charge;
+      var st, cls;
+      if (paid <= 0) { st = '미납(또는 공실)'; cls = 'danger'; unpaidCnt++; vacantCnt++; }
+      else if (diff >= 0) { st = '완납'; cls = 'ok'; paidCnt++; }
+      else { st = '부분납'; cls = 'warn'; partialCnt++; }
+      totalCharge += charge; totalPaid += paid;
+      rows += '<tr><td><b>' + esc(p.name) + '</b><div class="lpo-hint" style="margin:0">' + esc(p.type || '') + (p.expiry ? ' · 만기 ' + esc(p.expiry) : '') + '</div></td>' +
+        '<td class="num">' + won(p.rent) + '</td><td class="num">' + won(p.cam) + '</td><td class="num">' + won(charge) + '</td><td class="num">' + won(paid) + '</td>' +
+        '<td class="num">' + (diff === 0 ? '0원' : (diff > 0 ? '+' : '−') + won(Math.abs(diff))) + '</td>' +
+        '<td><span class="lpo-tag ' + cls + '">' + st + '</span></td></tr>';
+    });
+    var month = $('#lpoRcMonth').value || todayStr().slice(0, 7);
+    var unmatched = deposits.length - paidCnt - partialCnt;
+    out.innerHTML = '<div class="lpo-table-wrap"><table class="lpo-table"><thead><tr><th>호실</th><th>월세</th><th>관리비</th><th>청구액</th><th>입금액</th><th>차액</th><th>상태</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="lpo-verdict' + (unpaidCnt || partialCnt ? ' warn' : '') + '"><b>' + esc(month) + ' 수납 대조</b> — 청구 ' + won(totalCharge) + ' · 입금 ' + won(totalPaid) + ' · 미수 ' + won(Math.max(0, totalCharge - totalPaid)) + ' (완납 ' + paidCnt + ' · 부분납 ' + partialCnt + ' · 미납/공실 ' + vacantCnt + ')' + '</div>' +
+      (bad ? '<div class="lpo-verdict danger">입금 내역 ' + bad + '줄은 금액을 찾지 못해 건너뛰었습니다. “호실명 금액” 형식으로 적어 주세요.</div>' : '') +
+      (unmatched > 0 ? '<div class="lpo-verdict warn">어느 호실과도 매칭되지 않은 입금 ' + unmatched + '건이 있습니다. 호실명(예: 101호)을 확인하세요.</div>' : '');
+    dset(RC_KEY, { month: month, deposits: $('#lpoRcDeposits').value, at: new Date().toISOString() });
+  }
+  var CHK_KEY = 'leasepro.ops.checks.v1';
+  var CHK_ITEMS = [
+    { id: 'c1', label: '계약서 원본·특약 확인 (보증금·월세·관리비·기간)' },
+    { id: 'c2', label: '등기사항증명서 갑구·을구 확인 (소유자·근저당)' },
+    { id: 'c3', label: '만기·통지 기한 확인 및 통지서 발송' },
+    { id: 'c4', label: '관리비 정산 명세 대조 (전월 대비 증감)' },
+    { id: 'c5', label: '보증금 반환·갱신 자금 계획 점검' },
+    { id: 'c6', label: '임차인 연락처·비상연락 갱신' }
+  ];
+  function loadChk() {
+    var s = dget(CHK_KEY, null);
+    var month = todayStr().slice(0, 7);
+    if (!s || s.month !== month) return { month: month, done: {} };
+    return s;
+  }
+  var chk = loadChk();
+  function renderChk() {
+    var list = $('#lpoChkList'); if (!list) return;
+    list.innerHTML = CHK_ITEMS.map(function (it) {
+      return '<li><input type="checkbox" data-lpo-chk="' + it.id + '" id="lpoChk-' + it.id + '"' + (chk.done[it.id] ? ' checked' : '') + '><label for="lpoChk-' + it.id + '" style="cursor:pointer;flex:1">' + esc(it.label) + '</label></li>';
+    }).join('');
+    var doneN = CHK_ITEMS.filter(function (it) { return chk.done[it.id]; }).length;
+    var miss = CHK_ITEMS.length - doneN;
+    var tag = $('#lpoChkTag'); if (tag) tag.textContent = miss + '항목 누락';
+    // 자동 경고: 만기·통지 기한
+    var props = readProps(); var today = todayStr();
+    var warnList = [];
+    props.forEach(function (p) {
+      if (!p.expiry) return;
+      var dd = diffDays(today, p.expiry); if (dd === null || dd < 0 || dd > 180) return;
+      var noticeDate = addMonths(p.expiry, -(Number(p.noticeMonths) || 0));
+      var nd = diffDays(today, noticeDate);
+      if (nd !== null && nd <= 0) warnList.push(p.name + ' — 만기 D-' + dd + ' · 통지 기한 지남(D+' + (-nd) + ')');
+      else warnList.push(p.name + ' — 만기 D-' + dd + ' · 통지 기한 D-' + nd);
+    });
+    var a = $('#lpoChkAuto');
+    if (a) a.innerHTML = warnList.length ? '<div class="lpo-verdict warn"><b>만기·통지 자동 점검</b><br>' + warnList.map(esc).join('<br>') + '</div>' : '<div class="lpo-verdict">180일 안에 만기가 오는 호실이 없습니다.</div>';
+  }
+
+  /* =========================================================
+     3) 공실·임대 관리 운영 에이전트 (42-5)
+     ========================================================= */
+  function fillAgentProps() {
+    var sel = $('#lpoAgProp'); if (!sel) return;
+    var props = readProps(); var cur = sel.value;
+    sel.innerHTML = props.map(function (p, i) { return '<option value="' + esc(p.id || ('p' + i)) + '">' + esc(p.name) + '</option>'; }).join('');
+    if (cur) sel.value = cur;
+  }
+  function propById(id) { var ps = readProps(); for (var i = 0; i < ps.length; i++) { if (String(ps[i].id) === String(id)) return ps[i]; } return ps[0] || null; }
+  function buildReply(p, inq) {
+    if (!p) return '';
+    var q = String(inq || '');
+    var nm = '문의자';
+    var lines = ['안녕하세요, ' + nm + '님. ' + p.name + ' 문의 감사합니다.'];
+    lines.push('');
+    lines.push('■ 호실 개요');
+    lines.push('· 소재지: ' + (p.region || '-'));
+    lines.push('· 유형·면적: ' + (p.type || '상가') + ' · ' + (Number(p.areaM2) || 0) + '㎡ (약 ' + ((Number(p.areaM2) || 0) / 3.3058).toFixed(1) + '평)');
+    lines.push('· 보증금: ' + won(p.deposit) + ' / 월세: ' + won(p.rent) + ' / 관리비: ' + won(p.cam));
+    lines.push('· 입주 가능일: [날짜 확인]  · 계약 만기: ' + (p.expiry || '-'));
+    lines.push('');
+    lines.push('■ 문의하신 내용');
+    var asked = [];
+    if (/보증금/.test(q)) asked.push('보증금: ' + won(p.deposit) + ' (조정 가능 여부는 임대인과 협의)');
+    if (/월세|임대료/.test(q)) asked.push('월세: ' + won(p.rent));
+    if (/관리비/.test(q)) asked.push('관리비: 월 ' + won(p.cam) + ' (포함 항목: 공용 전기·수도·청소 등 — 명세서 확인)');
+    if (/주차/.test(q)) asked.push('주차: 호실별 주차 대수 확인 필요');
+    if (/입주|가능일|언제/.test(q)) asked.push('입주 가능일: [날짜 확인] — 계약 후 즉시 입주 가능 여부를 회신드리겠습니다.');
+    if (/면적|평수|평/.test(q)) asked.push('면적: ' + (Number(p.areaM2) || 0) + '㎡ (약 ' + ((Number(p.areaM2) || 0) / 3.3058).toFixed(1) + '평)');
+    if (/권리금/.test(q)) asked.push('권리금: 해당 없음(또는 별도 협의)');
+    if (/반려|동물/.test(q)) asked.push('반려동물: 건물 규정 확인 후 회신드리겠습니다.');
+    if (!asked.length) asked.push('문의하신 내용 확인 후 정리해서 안내드리겠습니다.');
+    asked.forEach(function (a) { lines.push('· ' + a); });
+    lines.push('');
+    lines.push('현장 방문을 원하시면 편한 날짜·시간을 알려 주세요. 일정 맞춰 안내드리겠습니다.');
+    lines.push('※ 위 금액은 입력된 참고 정보이며 실제 계약 조건과 다를 수 있습니다. — ' + p.name + ' 임대인');
+    return lines.join('\n');
+  }
+  var expMsgMap = {};
+  function runExpCheck() {
+    var box = $('#lpoAgExp'); if (!box) return;
+    var props = readProps(); var today = todayStr(); var items = [];
+    props.forEach(function (p) {
+      if (!p.expiry) return;
+      var dd = diffDays(today, p.expiry); if (dd === null || dd > 180) return;
+      var noticeDate = addMonths(p.expiry, -(Number(p.noticeMonths) || 0));
+      var nd = diffDays(today, noticeDate);
+      items.push({ p: p, dd: dd, nd: nd, noticeDate: noticeDate });
+    });
+    items.sort(function (a, b) { return a.dd - b.dd; });
+    if (!items.length) { box.innerHTML = '<div class="lpo-verdict">180일 안에 만기가 오는 호실이 없습니다.</div>'; return; }
+    box.innerHTML = '<ul class="lpo-exp">' + items.map(function (it) {
+      var cls = it.dd < 0 ? 'danger' : (it.dd <= 90 || it.nd <= 0 ? 'warn' : '');
+      var action = it.dd < 0 ? '만기 경과 — 갱신/명도 협의' : (it.nd <= 0 ? '통지 기한 지남 — 즉시 통지' : '통지 기한 D-' + it.nd);
+      return '<li class="' + cls + '"><span class="lpo-dday">' + (it.dd >= 0 ? 'D-' + it.dd : 'D+' + (-it.dd)) + '</span> <b>' + esc(it.p.name) + '</b> · 만기 ' + esc(it.p.expiry) + ' · ' + esc(action) +
+        ' <button type="button" class="lpo-mini" data-lpo-expgen="' + esc(it.p.id) + '">갱신 안내 문자</button></li>';
+    }).join('') + '</ul>';
+    items.forEach(function (it) {
+      var p = it.p;
+      expMsgMap[p.id] = ['안녕하세요, ' + (p.name || '호실') + ' 임차인님. 임대인입니다.',
+        '현재 계약 만기일(' + p.expiry + ')이 다가와 갱신 의향을 여쭙습니다.',
+        '· 현재 조건: 보증금 ' + won(p.deposit) + ' / 월세 ' + won(p.rent) + ' / 관리비 ' + won(p.cam),
+        '· 갱신 요청 마감: ' + it.noticeDate,
+        '갱신·이전·명도 중 원하시는 방향을 [날짜]까지 회신해 주시면 일정을 잡겠습니다. 감사합니다.'].join('\n');
+    });
+  }
+  var fixMsgMap = {};
+  function runFixCheck() {
+    var box = $('#lpoAgFix'); if (!box) return;
+    var items = [];
+    tenants.forEach(function (t) { (t.issues || []).forEach(function (i) { if (!i.done && i.type === '수리') items.push({ t: t, i: i }); }); });
+    if (!items.length) { box.innerHTML = '<div class="lpo-verdict">열린 수리 이슈가 없습니다.</div>'; return; }
+    box.innerHTML = '<ul class="lpo-exp">' + items.map(function (it, k) {
+      var overdueDays = diffDays(it.i.date, todayStr());
+      var cls = overdueDays !== null && overdueDays >= 3 ? 'danger' : 'warn';
+      return '<li class="' + cls + '"><b>' + esc(it.t.room) + ' ' + esc(it.t.name) + '</b> — ' + esc(it.i.text) + ' <span class="lpo-hint" style="display:inline">(' + esc(it.i.date) + ' 접수' + (overdueDays !== null ? ' · ' + overdueDays + '일 경과' : '') + ')</span> <button type="button" class="lpo-mini" data-lpo-fixgen="' + k + '">업체 호출 문자</button></li>';
+    }).join('') + '</ul>';
+    fixMsgMap = {}; 
+    items.forEach(function (it, k) {
+      fixMsgMap[k] = ['안녕하세요, ' + it.t.room + ' 임대인입니다.',
+        '수리 요청: ' + it.i.text + ' (' + it.i.date + ' 접수)',
+        '방문 가능한 시간을 알려 주시면 세입자와 일정을 맞춰 입장을 안내하겠습니다.',
+        '견적서와 작업 가능일 회신 부탁드립니다. 감사합니다.'].join('\n');
+    });
+  }
+  function buildBrief() {
+    var props = readProps(); var today = todayStr();
+    var lines = ['[임대 운영 브리핑] ' + today];
+    // 만기
+    var exp = [];
+    props.forEach(function (p) { if (!p.expiry) return; var dd = diffDays(today, p.expiry); if (dd !== null && dd <= 180) exp.push(p.name + ' D-' + dd); });
+    lines.push('■ 만기 임박(' + exp.length + '): ' + (exp.length ? exp.join(', ') : '없음'));
+    // 연체
+    var od = [], iss = [];
+    tenants.forEach(function (t) {
+      var pi = payInfo(t);
+      if (pi.overdue > 0) od.push(t.room + ' ' + t.name + ' (' + pi.label + ')');
+      (t.issues || []).forEach(function (i) { if (!i.done) iss.push(t.room + ' ' + i.type + ': ' + i.text); });
+    });
+    lines.push('■ 연체 의심(' + od.length + '): ' + (od.length ? od.join(', ') : '없음'));
+    // 오늘 임장
+    var vis = [];
+    tenants.forEach(function (t) { var vi = visitInfo(t); if (vi && vi.label.indexOf('오늘') !== -1) vis.push(t.room + ' ' + t.name); });
+    lines.push('■ 오늘 임장(' + vis.length + '): ' + (vis.length ? vis.join(', ') : '없음'));
+    lines.push('■ 열린 수리·민원(' + iss.length + ')');
+    if (iss.length) iss.forEach(function (x) { lines.push('  - ' + x); }); else lines.push('  - 없음');
+    lines.push('');
+    lines.push('※ 이 브리핑은 브라우저에 저장된 입력값으로 만든 참고용 메모이며 자동 발송되지 않습니다.');
+    return lines.join('\n');
+  }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  function bind() {
+    // 1) tenants
+    $('#lpoTnAdd').addEventListener('click', function () {
+      if (!clean($('#lpoTnRoom').value) || !clean($('#lpoTnName').value)) { toast('호실과 상호·세입자 이름을 넣어 주세요.'); return; }
+      addTenant($('#lpoTnRoom').value, $('#lpoTnName').value, $('#lpoTnRent').value, $('#lpoTnDue').value, $('#lpoTnVisit').value, $('#lpoTnMemo').value);
+      $('#lpoTnRoom').value = ''; $('#lpoTnName').value = ''; $('#lpoTnMemo').value = '';
+      toast('세입자를 저장했습니다.');
+    });
+    $('#lpoTnSeed').addEventListener('click', function () {
+      tenants = tnSamples().concat(tenants); saveTn(); renderTenants(); toast('예시 세입자 3명을 넣었습니다.');
+    });
+    $('#lpoIssAdd').addEventListener('click', function () {
+      var id = $('#lpoIssTenant').value;
+      if (!id) { toast('세입자를 먼저 추가해 주세요.'); return; }
+      if (!clean($('#lpoIssText').value)) { toast('이슈 내용을 적어 주세요.'); return; }
+      addIssue(id, $('#lpoIssType').value, $('#lpoIssText').value, $('#lpoIssDate').value);
+      $('#lpoIssText').value = ''; toast('이슈를 등록했습니다.');
+    });
+    $('#lpoTnList').addEventListener('click', function (ev) {
+      var el = ev.target.closest('button'); if (!el) return;
+      var card = el.closest('[data-tn]'); var t = card ? tenants.filter(function (x) { return x.id === card.getAttribute('data-tn'); })[0] : null;
+      if (!t) return;
+      var a;
+      if ((a = el.getAttribute('data-tn-issdone'))) {
+        var it = (t.issues || []).filter(function (x) { return x.id === a; })[0]; if (it) { it.done = !it.done; saveTn(); renderTenants(); }
+        return;
+      }
+      if ((a = el.getAttribute('data-tn-issdel'))) {
+        t.issues = (t.issues || []).filter(function (x) { return x.id !== a; }); saveTn(); renderTenants(); toast('이슈를 삭제했습니다.'); return;
+      }
+      if ((a = el.getAttribute('data-tn-paid'))) {
+        var month = ymd(new Date()).slice(0, 7);
+        t.paidMonth = t.paidMonth === month ? '' : month; saveTn(); renderTenants(); toast(t.paidMonth ? '이번 달 납부 완료로 표시했습니다.' : '납부 완료를 취소했습니다.'); return;
+      }
+      if ((a = el.getAttribute('data-tn-confirm'))) {
+        copyText(visitConfirmMsg(t), '임장 확인 문자를 복사했습니다.'); return;
+      }
+      if ((a = el.getAttribute('data-tn-visited'))) {
+        t.visitDone = !t.visitDone; saveTn(); renderTenants(); toast(t.visitDone ? '방문 완료로 표시했습니다.' : '방문 완료를 되돌렸습니다.'); return;
+      }
+      if ((a = el.getAttribute('data-tn-noshow'))) {
+        t.noShow = (t.noShow || 0) + 1; t.visitDone = false; saveTn(); renderTenants(); toast('노쇼 ' + t.noShow + '회로 기록했습니다.'); return;
+      }
+      if ((a = el.getAttribute('data-tn-del'))) {
+        tenants = tenants.filter(function (x) { return x.id !== a; }); saveTn(); renderTenants(); toast('세입자를 삭제했습니다.'); return;
+      }
+    });
+
+    // 2) recon
+    $('#lpoCtExtract').addEventListener('click', function () {
+      var raw = $('#lpoCtText').value;
+      if (!clean(raw)) { toast('계약서 텍스트를 붙여넣어 주세요.'); return; }
+      renderContract(extractContract(raw), raw.length);
+      toast('계약서 정보를 추출했습니다. 원문과 대조해 확인하세요.');
+    });
+    $('#lpoCtSample').addEventListener('click', function () {
+      $('#lpoCtText').value = '소재지: 서울 마포구 서교동 000-00 1층 101호\n임대인: 홍길동   임차인: 김○○\n보증금 30,000,000원, 월세 1,800,000원, 관리비 220,000원\n계약기간: 2024년 4월 1일부터 2027년 3월 31일까지\n특약: 권리금은 별도로 정한다. 원상복구는 임차인이 부담한다.';
+      toast('예시 계약서를 넣었습니다.');
+    });
+    $('#lpoRcRun').addEventListener('click', runRecon);
+    $('#lpoChkList').addEventListener('change', function (ev) {
+      var c = ev.target.closest('[data-lpo-chk]'); if (!c) return;
+      chk.done[c.getAttribute('data-lpo-chk')] = c.checked; dset(CHK_KEY, chk); renderChk();
+    });
+
+    // 3) agent
+    $('#lpoAgReplyBtn').addEventListener('click', function () {
+      var p = propById($('#lpoAgProp').value);
+      $('#lpoAgReply').value = buildReply(p, $('#lpoAgInq').value);
+      toast('문의 답장 초안을 만들었습니다.');
+    });
+    $('#lpoAgReplyCopy').addEventListener('click', function () { copyText($('#lpoAgReply').value, '답장 초안을 복사했습니다.'); });
+    $('#lpoAgExpBtn').addEventListener('click', function () { runExpCheck(); toast('만기·갱신 점검을 실행했습니다.'); });
+    $('#lpoAgExp').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-lpo-expgen]'); if (!b) return;
+      var id = b.getAttribute('data-lpo-expgen');
+      if (expMsgMap[id]) { $('#lpoAgExpMsg').value = expMsgMap[id]; toast('갱신 안내 문자를 만들었습니다.'); }
+      else { runExpCheck(); if (expMsgMap[id]) $('#lpoAgExpMsg').value = expMsgMap[id]; }
+    });
+    $('#lpoAgExpCopy').addEventListener('click', function () { copyText($('#lpoAgExpMsg').value, '갱신 문자를 복사했습니다.'); });
+    $('#lpoAgFixBtn').addEventListener('click', function () { runFixCheck(); toast('수리 목록을 점검했습니다.'); });
+    $('#lpoAgFix').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-lpo-fixgen]'); if (!b) return;
+      var k = b.getAttribute('data-lpo-fixgen');
+      if (fixMsgMap[k]) { $('#lpoAgFixMsg').value = fixMsgMap[k]; toast('업체 호출 문자를 만들었습니다.'); }
+    });
+    $('#lpoAgFixCopy').addEventListener('click', function () { copyText($('#lpoAgFixMsg').value, '호출 문자를 복사했습니다.'); });
+    $('#lpoAgBriefBtn').addEventListener('click', function () { $('#lpoAgBrief').value = buildBrief(); toast('오늘의 운영 브리핑을 만들었습니다.'); });
+    $('#lpoAgBriefCopy').addEventListener('click', function () { copyText($('#lpoAgBrief').value, '운영 브리핑을 복사했습니다.'); });
+  }
+
+  /* ---------- Init ---------- */
+  function opsInit() {
+    if (!$('#secOps')) return;
+    if ($('#lpoIssDate') && !$('#lpoIssDate').value) $('#lpoIssDate').value = todayStr();
+    if ($('#lpoRcMonth') && !$('#lpoRcMonth').value) $('#lpoRcMonth').value = todayStr().slice(0, 7);
+    bind();
+    renderTenants(); renderChk(); fillAgentProps();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', opsInit);
+  else opsInit();
+
+  window.__leaseproOps = {
+    state: function () { return { tenants: tenants.length, openIssues: tenants.reduce(function (s, t) { return s + (t.issues || []).filter(function (i) { return !i.done; }).length; }, 0) }; },
+    extract: extractContract
+  };
 })();
 
 </script>

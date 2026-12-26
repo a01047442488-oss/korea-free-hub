@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>실손 청구 체크 · 보험·실손 청구 서류·숨은 보험금 조회 | 다모아0원 무료 플랫폼 15위</title>
+<title>실손 청구 체크 v2.0 · 보험·실손 청구 서류·숨은 보험금 조회·청구 추적 | 다모아0원 무료 플랫폼 15위</title>
 <meta name="description" content="통원 진료·약국 처방·입원·수술·특약별 실손보험 청구 서류 체크리스트와 진행률, 내보험찾아줌·생명보험협회·손해보험협회·국민건강보험공단 숨은 보험금·환급금 조회 공식 링크, 주요 보험사 고객센터, 개인 청구 기록·합계 관리까지 무료로.">
 <meta name="keywords" content="실손보험 청구, 실손 청구 서류, 보험금 청구, 숨은 보험금, 내보험찾아줌, 본인부담상한제, 건강보험 환급금, 보험사 고객센터, 실손 청구 체크, 다모아0원">
 <meta name="theme-color" content="#0B86BA">
@@ -731,6 +731,53 @@ textarea.k-text-input { min-height: 92px; resize: vertical; line-height: 1.55; }
 .sc-status.s-ready { background: #EDF2F5; border-color: rgba(19,50,69,0.15); color: #5D7684; }
 .sc-status.s-claimed { background: var(--sun-soft); border-color: rgba(242,162,0,0.45); color: #7A5600; }
 .sc-status.s-paid { background: var(--mint-soft); border-color: rgba(20,163,111,0.4); color: #0B6B49; }
+/* =========================================================
+   실손 청구 체크 v2.0 — 청구 진행 추적·사고 타임라인·청구 보고서(view-track)
+   ========================================================= */
+.tk-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.tk-panel { display: none; }
+.tk-panel.active { display: block; animation: tkFade .2s ease; }
+@keyframes tkFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.tk-block { border: 1px solid var(--line); background: #fff; border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+.tk-block h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; color: var(--ink); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tk-hint { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; }
+.tk-tag { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: var(--navy-soft); color: var(--navy); border: 1px solid var(--line-strong); }
+.tk-tag.warn { background: var(--sun-soft); color: var(--sun-strong); border-color: #f5dd9a; }
+.tk-tag.rose { background: #ffe9ee; color: var(--rose); border-color: #ffc6d1; }
+.tk-tag.mint { background: var(--mint-soft); color: var(--mint); border-color: #b6e6d3; }
+.tk-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tk-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .tk-grid2, .tk-grid3 { grid-template-columns: minmax(0, 1fr); } }
+.tk-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.tk-verdict { margin-top: 10px; border-radius: 13px; padding: 11px 13px; font-size: 13px; font-weight: 700; line-height: 1.6; background: var(--mint-soft); border: 1px solid #b6e6d3; color: #0d6b49; }
+.tk-verdict.warn { background: var(--sun-soft); border-color: #f5dd9a; color: var(--sun-strong); }
+.tk-verdict.rose { background: #ffe9ee; border-color: #ffc6d1; color: var(--rose); }
+.tk-ta { width: 100%; border: 1px solid var(--line-strong); border-radius: 13px; padding: 10px 12px; font-size: 13px; line-height: 1.6; min-height: 120px; background: #fff; color: var(--ink); }
+.tk-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tk-item { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 11px 13px; }
+.tk-item.rejected { border-color: #ffc6d1; background: #fff7f8; }
+.tk-item-top { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; }
+.tk-item-title { font-weight: 800; font-size: 14px; color: var(--ink); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tk-item-amt { font-weight: 800; color: var(--navy); white-space: nowrap; }
+.tk-item-meta { font-size: 12px; color: var(--ink-muted); margin-top: 3px; line-height: 1.5; }
+.tk-item-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.tk-item-acts select { width: auto; padding: 6px 8px; font-size: 12px; border-radius: 9px; }
+.tk-mini { border: 1px solid var(--line-strong); background: #fff; border-radius: 9px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; color: var(--navy); }
+.tk-mini:hover { background: var(--navy-soft); }
+.tk-mini.rose { color: var(--rose); border-color: #ffc6d1; }
+.tk-tl { list-style: none; margin: 8px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line-strong); display: flex; flex-direction: column; gap: 8px; }
+.tk-tl li { position: relative; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 9px 11px; font-size: 12.8px; line-height: 1.55; }
+.tk-tl li::before { content: ""; position: absolute; left: -20px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); }
+.tk-tl li.ev-사고::before { background: var(--rose); }
+.tk-tl li.ev-견적::before { background: var(--sun-strong); }
+.tk-tl li.ev-사진::before { background: var(--slate); }
+.tk-tl li.ev-진료::before { background: var(--mint); }
+.tk-tl li .tk-tl-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 800; }
+.tk-tl li .tk-tl-meta { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+.tk-tl li .tk-tl-text { margin-top: 3px; word-break: keep-all; overflow-wrap: anywhere; }
+.tk-tl li .tk-tl-acts { margin-top: 5px; }
+.tk-ev-type { font-size: 10.5px; font-weight: 800; border-radius: 7px; padding: 2px 7px; background: var(--navy-soft); color: var(--navy); }
+
 </style>
 
 <!-- PWA 설치 버튼·매니페스트·아이콘 (앱부티크 공용 기준) -->
@@ -803,12 +850,13 @@ textarea.k-text-input { min-height: 92px; resize: vertical; line-height: 1.55; }
           <path d="M14.5 18.2l2.4 2.4 4.8-5" stroke="#FF6B4A" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand-title">실손 청구 체크</span>
-        <span class="brand-pill">보험·실손 청구 체크리스트</span>
+        <span class="brand-pill">보험·실손 청구 체크리스트 · v2.0</span>
       </a>
       <nav class="desktop-nav" aria-label="데스크톱 메뉴">
         <button type="button" class="dnav-btn active" data-view="check">서류 체크</button>
         <button type="button" class="dnav-btn" data-view="lookup">숨은보험금·보험사</button>
         <button type="button" class="dnav-btn" data-view="log">청구 기록</button>
+        <button type="button" class="dnav-btn" data-view="track">청구 추적</button>
       </nav>
       <div class="top-actions">
         <a class="hub-link" href="../index.html">← 다모아0원 무료 플랫폼</a>
@@ -1071,12 +1119,115 @@ textarea.k-text-input { min-height: 92px; resize: vertical; line-height: 1.55; }
 
     <div id="scClaimList"></div>
   </section>
+
+  <!-- ============ VIEW: TRACK (v2.0) ============ -->
+  <section id="view-track" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">청구 진행 추적 · 사고 타임라인 보고서</h2>
+      <span class="section-note">이 브라우저에만 저장돼요</span>
+    </div>
+
+    <div class="tk-nav" id="tkNav" role="tablist" aria-label="청구 추적 도구 선택">
+      <button type="button" class="k-cat active" role="tab" aria-selected="true" data-tk="progress">📌 청구 진행 추적표</button>
+      <button type="button" class="k-cat" role="tab" aria-selected="false" data-tk="report">🧾 사고 타임라인·청구 보고서</button>
+    </div>
+
+    <!-- ===== TK 1 : 청구 진행 추적표 (6-3) ===== -->
+    <div class="tk-panel active" id="tkProgress" role="tabpanel">
+      <div class="k-stats" id="tkStats"></div>
+
+      <div class="tk-block">
+        <h3>📌 청구 접수·진행 기록 추가 <span class="tk-tag">접수 → 심사 → 보완 → 지급/반려</span></h3>
+        <p class="tk-hint">보험사에 접수한 청구를 단계별로 추적합니다. 반려(거절)를 받으면 사유를 고르고 <b>대응 안내·문의 스크립트</b>를 바로 만들 수 있습니다.</p>
+        <div class="tk-grid3">
+          <div class="field"><label for="tkInsurer">보험사</label><select class="k-select" id="tkInsurer"></select></div>
+          <div class="field"><label for="tkReceipt">접수번호 (선택)</label><input class="k-text-input" id="tkReceipt" type="text" maxlength="30" placeholder="예: 2026-1234567"></div>
+          <div class="field"><label for="tkDate">청구일</label><input class="k-text-input" id="tkDate" type="date"></div>
+          <div class="field"><label for="tkAmount">청구 금액 (원)</label><input class="k-text-input" id="tkAmount" type="number" inputmode="numeric" min="0" step="10" placeholder="예: 35000"></div>
+          <div class="field"><label for="tkType">진료 유형</label><select class="k-select" id="tkType"><option>통원 진료</option><option>약국 처방</option><option>입원</option><option>수술·특약</option><option>기타</option></select></div>
+          <div class="field"><label for="tkStatus">진행 상태</label><select class="k-select" id="tkStatus"><option>접수</option><option>심사중</option><option>보완요청</option><option>지급완료</option><option>반려</option></select></div>
+        </div>
+        <div class="tk-grid2" style="margin-top:10px;">
+          <div class="field"><label for="tkRejectReason">반려 사유 (상태가 ‘반려’일 때)</label>
+            <select class="k-select" id="tkRejectReason"><option value="">선택 안 함</option><option>서류 미비</option><option>진단명·질병분류 불일치</option><option>청구 기간 경과</option><option>약관상 보장 대상 아님</option><option>중복 청구</option><option>청구서 기재 오류</option><option>기타</option></select>
+          </div>
+          <div class="field"><label for="tkMemo">메모 (선택)</label><input class="k-text-input" id="tkMemo" type="text" maxlength="80" placeholder="예: 세부내역서 추가 발급 필요"></div>
+        </div>
+        <div class="tk-row">
+          <button type="button" class="btn btn-navy btn-sm" id="tkAdd">＋ 진행 기록 저장</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tkSeed">예시 2건 넣기</button>
+        </div>
+      </div>
+
+      <div class="tk-block">
+        <h3>🗂️ 진행 중·완료 청구 <span class="tk-tag" id="tkCountTag">0건</span></h3>
+        <div id="tkList"></div>
+      </div>
+
+      <div class="tk-block">
+        <h3>☎️ 보험사 문의 스크립트</h3>
+        <p class="tk-hint" id="tkScriptHint">청구 옆 [문의 스크립트]를 누르면 접수번호·상태·반려 사유를 넣은 통화 문구를 만듭니다.</p>
+        <textarea id="tkScript" class="tk-ta" readonly aria-label="보험사 문의 스크립트"></textarea>
+        <div class="tk-row"><button type="button" class="btn btn-outline btn-sm" id="tkScriptCopy">문의 스크립트 복사</button></div>
+      </div>
+    </div>
+
+    <!-- ===== TK 2 : 사고 타임라인 · 청구 보고서 (15-3) ===== -->
+    <div class="tk-panel" id="tkReport" role="tabpanel">
+      <div class="tk-block">
+        <h3>🧾 사고 개요</h3>
+        <p class="tk-hint">사고·질병으로 생긴 진료비·견적·사진·진술을 시간순으로 모아 청구 보고서 한 장으로 정리합니다. 이름·연락처는 이니셜로 적어 주세요.</p>
+        <div class="tk-grid3">
+          <div class="field"><label for="tkAccWho">청구인 (이니셜)</label><input class="k-text-input" id="tkAccWho" type="text" maxlength="20" placeholder="예: 김○자"></div>
+          <div class="field"><label for="tkAccDate">사고·발병일</label><input class="k-text-input" id="tkAccDate" type="date"></div>
+          <div class="field"><label for="tkAccType">사고 유형</label><select class="k-select" id="tkAccType"><option>교통사고</option><option>낙상·추락</option><option>골절·외상</option><option>화상</option><option>질병</option><option>기타</option></select></div>
+          <div class="field"><label for="tkAccPlace">사고 장소</label><input class="k-text-input" id="tkAccPlace" type="text" maxlength="40" placeholder="예: 집 앞 계단"></div>
+          <div class="field" style="grid-column:span 2;"><label for="tkAccDesc">사고 경위 (짧게)</label><input class="k-text-input" id="tkAccDesc" type="text" maxlength="120" placeholder="예: 비 오는 날 계단에서 미끄러져 오른쪽 손목 통증"></div>
+        </div>
+      </div>
+
+      <div class="tk-block">
+        <h3>⏱️ 타임라인 이벤트 추가 <span class="tk-tag">사진 · 견적 · 진술 · 진료</span></h3>
+        <div class="tk-grid3">
+          <div class="field"><label for="tkEvDate">날짜</label><input class="k-text-input" id="tkEvDate" type="date"></div>
+          <div class="field"><label for="tkEvTime">시간 (선택)</label><input class="k-text-input" id="tkEvTime" type="time"></div>
+          <div class="field"><label for="tkEvType">구분</label><select class="k-select" id="tkEvType"><option>사고</option><option>증상</option><option>진료</option><option>검사</option><option>견적</option><option>사진</option><option>진술</option><option>통화</option><option>기타</option></select></div>
+          <div class="field"><label for="tkEvAmount">금액 (견적 등, 선택)</label><input class="k-text-input" id="tkEvAmount" type="number" inputmode="numeric" min="0" step="10" placeholder="예: 350000"></div>
+          <div class="field" style="grid-column:span 2;"><label for="tkEvText">내용</label><input class="k-text-input" id="tkEvText" type="text" maxlength="140" placeholder="예: ○○정형외과 방문 — 손목 X-ray, 전치 4주 소견"></div>
+        </div>
+        <div class="tk-row">
+          <button type="button" class="btn btn-navy btn-sm" id="tkEvAdd">＋ 타임라인 추가</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tkEvSeed">예시 타임라인 넣기</button>
+        </div>
+      </div>
+
+      <div class="tk-block">
+        <h3>🧭 시간순 타임라인 <span class="tk-tag" id="tkEvCount">0건</span></h3>
+        <ul class="tk-tl" id="tkEvList"></ul>
+        <p class="tk-hint" id="tkEvSum" style="margin-top:8px;"></p>
+      </div>
+
+      <div class="tk-block">
+        <h3>📄 청구 보고서</h3>
+        <div class="tk-row" style="margin-top:0;">
+          <button type="button" class="btn btn-gold btn-sm" id="tkReportBuild">🧾 청구 보고서 만들기</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tkReportCopy">보고서 복사</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tkReportDl">TXT 내려받기</button>
+        </div>
+        <textarea id="tkReportText" class="tk-ta" readonly aria-label="청구 보고서" style="margin-top:8px;min-height:260px;"></textarea>
+      </div>
+
+      <div class="note-box" style="margin-bottom:10px;">
+        <b>정직 안내</b> — 청구 보고서는 입력한 메모를 정리한 <b>참고용 양식</b>입니다. 보험금 지급 여부·금액은 보험사 약관과 심사로 결정되며, 이 앱은 의학·법률·손해사정 자문이 아닙니다. 사고 사실관계·진단 내용은 진료기록과 공식 서류로 확인하세요.
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-brand">실손 청구 체크 · 보험·실손 청구 서류·숨은 보험금 조회</div>
-    <div>수수료 0원·광고비 0원, 병원비·실손 청구를 차근차근 준비하는 무료 생활 웹 앱 (독립 웹 앱 버전 · 다모아0원 무료 플랫폼 15위)</div>
+    <div>수수료 0원·광고비 0원, 병원비·실손 청구를 차근차근 준비하는 무료 생활 웹 앱 · v2.0(2026-12-26) 청구 진행 추적·사고 타임라인·청구 보고서 추가 (다모아0원 무료 플랫폼 15위)</div>
     <div class="footer-disclaimer">
       ※ 안내: 서류 체크리스트·보험사 고객센터 정보는 일반적인 <strong>참고 정보</strong>이며 보험사·상품·약관에 따라 다를 수 있습니다. 실제 청구 서류와 지급 여부는 가입한 보험사와 약관, 국민건강보험공단 공식 안내에서 확인하세요. 이 앱은 의학·법률·보험 자문이 아닙니다. 청구 기록은 사용자의 브라우저(localStorage)에만 저장됩니다.
     </div>
@@ -1100,6 +1251,9 @@ textarea.k-text-input { min-height: 92px; resize: vertical; line-height: 1.55; }
     </button>
     <button type="button" class="nav-btn" data-view="log">
       <svg class="glyph"><use href="#glyph-clipboard"></use></svg><span>청구 기록</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="track">
+      <svg class="glyph"><use href="#glyph-chart-bar"></use></svg><span>청구 추적</span>
     </button>
   </div>
 </nav>
@@ -1334,6 +1488,323 @@ document.getElementById("shareAppBtn").addEventListener("click", async () => {
 
 renderInsurerSelect();
 renderAll();
+</script>
+<script>
+/* =========================================================
+   실손 청구 체크 v2.0 — 청구 진행 추적 · 사고 타임라인 · 청구 보고서
+   6-3 실손·급여 청구 진행 추적표·반려 사유·문의 스크립트
+   15-3 사고 사진·견적·진술 타임라인 재구성·청구 보고서
+   외부 요청 0 · localStorage 저장 · 실제 청구/전송 없음
+   ========================================================= */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { var d = new Date(); return ymd(new Date(d.getFullYear(), d.getMonth(), d.getDate())); }
+  function won(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+  function num(sel) { var el = $(sel); var v = Number(String(el && el.value != null ? el.value : '').replace(/[^\d.-]/g, '')); return isFinite(v) ? v : 0; }
+  function txt(sel) { var el = $(sel); return el ? String(el.value == null ? '' : el.value).trim() : ''; }
+  function dget(k, f) { try { var raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : f; } catch (e) { return f; } }
+  function dset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function uid() { return 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+  }
+  function copyText(text, ok) {
+    if (!text) { toast('복사할 내용이 없습니다.'); return; }
+    function fb() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var okc = document.execCommand('copy'); document.body.removeChild(ta);
+        toast(okc ? (ok || '복사했습니다.') : '복사가 되지 않았어요. 길게 눌러 직접 복사해 주세요.');
+      } catch (e) { toast('복사가 되지 않았어요. 길게 눌러 직접 복사해 주세요.'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(ok || '복사했습니다.'); }, fb);
+    else fb();
+  }
+  function download(name, text) {
+    try {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob); var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(url); a.remove(); } catch (e) {} }, 1500);
+    } catch (e) { toast('내려받기에 실패했습니다.'); }
+  }
+  var FALLBACK_INSURERS = [
+    { id: 'samsung', name: '삼성화재', tel: '1588-5114' }, { id: 'hyundai', name: '현대해상', tel: '1588-5656' }, { id: 'db', name: 'DB손해보험', tel: '1588-0100' },
+    { id: 'kb', name: 'KB손해보험', tel: '1544-0114' }, { id: 'meritz', name: '메리츠화재', tel: '1566-7711' }, { id: 'hanwha', name: '한화손해보험', tel: '1566-8000' },
+    { id: 'epost', name: '우체국보험', tel: '1599-0100' }, { id: 'nhfire', name: '농협손해보험', tel: '1644-9000' }
+  ];
+  function insurerList() {
+    try { if (typeof INSURERS !== 'undefined' && INSURERS && INSURERS.length) return INSURERS; } catch (e) {}
+    return window.INSURERS && window.INSURERS.length ? window.INSURERS : FALLBACK_INSURERS;
+  }
+  var K = { claims: 'sc_track_claims_v1', tl: 'sc_track_timeline_v1', meta: 'sc_track_meta_v1' };
+  var STATUSES = ['접수', '심사중', '보완요청', '지급완료', '반려'];
+  var REJECT_GUIDE = {
+    '서류 미비': '빠진 서류(진료비 세부내역서·진단서·입퇴원 확인서 등)를 확인해 보완 접수하세요. 보완 접수 기한과 방법을 함께 물어보세요.',
+    '진단명·질병분류 불일치': '진단서의 질병명·질병분류기호(KCD)가 청구 내용과 같은지 확인하고, 다르면 진료의사에게 정정·추가 기재를 요청하세요.',
+    '청구 기간 경과': '약관의 청구 제척기간(보통 3년)과 사고일·진료일을 확인하세요. 청구일이 늦어졌다면 사유(입원·요양 등)를 소명할 자료를 준비하세요.',
+    '약관상 보장 대상 아님': '가입한 특약의 보장 범위(질병·상해·수술·입원 등)와 면책 조항을 약관으로 확인하고, 담당자에게 해당 조항을 근거로 다시 문의하세요.',
+    '중복 청구': '같은 진료를 다른 보험사·실손에 이미 청구했는지 확인하세요. 비례 보상·중복 청구 규정에 따라 조정될 수 있습니다.',
+    '청구서 기재 오류': '청구서의 계좌번호·청구인 정보·진료일·금액을 원본 서류와 대조해 고쳐 다시 제출하세요.',
+    '기타': '반려 통지서에 적힌 사유를 메모해 두고, 담당자에게 서면(문자·메일)으로 사유를 확인해 두세요.'
+  };
+  var claims = dget(K.claims, []);
+  if (!Array.isArray(claims)) claims = [];
+  var timeline = dget(K.tl, []);
+  if (!Array.isArray(timeline)) timeline = [];
+  var meta = dget(K.meta, {});
+  if (!meta || typeof meta !== 'object') meta = {};
+  function saveClaims() { dset(K.claims, claims); }
+  function saveTl() { dset(K.tl, timeline); }
+  function saveMeta() { dset(K.meta, meta); }
+
+  /* ---------- 서브탭 ---------- */
+  $$('#tkNav [data-tk]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-tk');
+      $$('#tkNav [data-tk]').forEach(function (b) { var on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
+      $('#tkProgress').classList.toggle('active', k === 'progress');
+      $('#tkReport').classList.toggle('active', k === 'report');
+    });
+  });
+
+  /* =========================================================
+     1) 청구 진행 추적표
+     ========================================================= */
+  function renderInsurerSelect() {
+    var sel = $('#tkInsurer'); if (!sel) return;
+    var cur = sel.value;
+    sel.innerHTML = insurerList().map(function (i) { return '<option value="' + esc(i.name) + '">' + esc(i.name) + '</option>'; }).join('') + '<option value="기타 보험사">기타 보험사</option>';
+    if (cur) sel.value = cur;
+  }
+  function statusTagClass(s) { return s === '지급완료' ? 'mint' : (s === '반려' ? 'rose' : (s === '보완요청' ? 'warn' : '')); }
+  function renderClaims() {
+    var stats = $('#tkStats'), host = $('#tkList');
+    if (!stats || !host) return;
+    var total = claims.length, inProg = 0, paid = 0, rej = 0, paidAmt = 0, rejAmt = 0, progAmt = 0;
+    claims.forEach(function (c) {
+      var a = Number(c.amount) || 0;
+      if (c.status === '지급완료') { paid++; paidAmt += a; }
+      else if (c.status === '반려') { rej++; rejAmt += a; }
+      else { inProg++; progAmt += a; }
+    });
+    stats.innerHTML = '<div class="k-stat"><div class="k-stat-num">' + total + '건</div><div class="k-stat-label">추적 중인 청구</div></div>' +
+      '<div class="k-stat"><div class="k-stat-num sun">' + inProg + '건</div><div class="k-stat-label">진행 중 (' + won(progAmt) + ')</div></div>' +
+      '<div class="k-stat"><div class="k-stat-num mint">' + paid + '건</div><div class="k-stat-label">지급 완료 (' + won(paidAmt) + ')</div></div>' +
+      '<div class="k-stat"><div class="k-stat-num" style="color:var(--rose)">' + rej + '건</div><div class="k-stat-label">반려 (' + won(rejAmt) + ')</div></div>';
+    if ($('#tkCountTag')) $('#tkCountTag').textContent = total + '건';
+    if (!total) { host.innerHTML = '<div class="k-empty">아직 추적 중인 청구가 없어요. 위에서 접수한 청구를 추가해 보세요.</div>'; return; }
+    var sorted = claims.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    host.innerHTML = '<ul class="tk-list">' + sorted.map(function (c) {
+      var rejRow = c.status === '반려' ? '<div class="tk-item-meta" style="margin-top:6px;"><b>반려 사유</b> — ' + esc(c.rejectReason || '사유 미입력') +
+        '<br><span style="color:var(--ink-secondary)">' + esc(REJECT_GUIDE[c.rejectReason] || '반려 통지서의 사유를 확인하고 담당자에게 문의하세요.') + '</span></div>' +
+        '<div class="tk-item-acts"><select class="k-select" data-tk-reason="' + c.id + '" aria-label="반려 사유 변경">' +
+        ['', '서류 미비', '진단명·질병분류 불일치', '청구 기간 경과', '약관상 보장 대상 아님', '중복 청구', '청구서 기재 오류', '기타'].map(function (r) { return '<option value="' + esc(r) + '"' + ((c.rejectReason || '') === r ? ' selected' : '') + '>' + (r || '반려 사유 선택') + '</option>'; }).join('') + '</select></div>' : '';
+      return '<li class="tk-item' + (c.status === '반려' ? ' rejected' : '') + '">' +
+        '<div class="tk-item-top"><div class="tk-item-title">' + esc(c.insurer) + ' <span class="tk-tag ' + statusTagClass(c.status) + '">' + esc(c.status) + '</span>' +
+        (c.receipt ? ' <span class="tk-item-meta">접수 ' + esc(c.receipt) + '</span>' : '') + '</div>' +
+        '<div class="tk-item-amt">' + won(c.amount) + '</div></div>' +
+        '<div class="tk-item-meta">청구일 ' + esc(c.date || '-') + ' · ' + esc(c.type || '') + (c.memo ? ' · ' + esc(c.memo) : '') + '</div>' +
+        rejRow +
+        '<div class="tk-item-acts"><select class="k-select" data-tk-status="' + c.id + '" aria-label="' + esc(c.insurer) + ' 진행 상태">' +
+        STATUSES.map(function (s) { return '<option value="' + s + '"' + (c.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
+        '<button type="button" class="tk-mini" data-tk-script="' + c.id + '">☎️ 문의 스크립트</button>' +
+        '<button type="button" class="tk-mini rose" data-tk-del="' + c.id + '">삭제</button></div></li>';
+    }).join('') + '</ul>';
+  }
+  function buildScript(c) {
+    var lines = ['[보험사 문의 스크립트]'];
+    lines.push('안녕하세요, ' + c.insurer + ' 고객센터입니다. 실손보험 청구 관련해서 문의드립니다.');
+    if (c.receipt) lines.push('· 접수번호: ' + c.receipt);
+    lines.push('· 청구일: ' + (c.date || '-') + ' / 진료 유형: ' + (c.type || '-') + ' / 청구 금액: ' + won(c.amount));
+    lines.push('· 현재 상태: ' + c.status + (c.status === '반려' && c.rejectReason ? ' (사유: ' + c.rejectReason + ')' : ''));
+    lines.push('');
+    lines.push('여쭤볼 내용:');
+    lines.push('1. 현재 심사 단계와 예상 지급·처리 일정을 알려 주세요.');
+    lines.push('2. 추가로 보완해야 할 서류가 있는지, 제출 방법과 기한을 알려 주세요.');
+    if (c.status === '반려') lines.push('3. 반려 사유(' + (c.rejectReason || '통지서 기재') + ')에 대해 어떤 근거·약관 조항인지 서면으로 안내해 주세요. 재심사·이의 신청 절차도 알려 주세요.');
+    else lines.push('3. 청구 금액 중 조정·공제된 부분이 있다면 기준을 알려 주세요.');
+    lines.push('4. 담당자 성함과 문의 후 처리번호를 알려 주세요.');
+    lines.push('');
+    lines.push('※ 이 스크립트는 입력한 기록으로 만든 참고용 문구입니다.');
+    return lines.join('\n');
+  }
+
+  /* =========================================================
+     2) 사고 타임라인 · 청구 보고서
+     ========================================================= */
+  function sortedTl() {
+    return timeline.slice().sort(function (a, b) {
+      var ka = String(a.date || '') + ' ' + String(a.time || ''), kb = String(b.date || '') + ' ' + String(b.time || '');
+      return ka.localeCompare(kb);
+    });
+  }
+  function renderTl() {
+    var list = $('#tkEvList'); if (!list) return;
+    var items = sortedTl();
+    if ($('#tkEvCount')) $('#tkEvCount').textContent = items.length + '건';
+    if (!items.length) { list.innerHTML = '<li style="border:0;padding-left:0;">아직 타임라인 이벤트가 없습니다. 위에서 사고·진료·견적·사진·진술을 차례로 추가해 보세요.</li>'; if ($('#tkEvSum')) $('#tkEvSum').textContent = ''; return; }
+    list.innerHTML = items.map(function (e) {
+      return '<li class="ev-' + esc(e.type) + '"><div class="tk-tl-top"><span class="tk-ev-type">' + esc(e.type) + '</span>' + esc(e.date) + (e.time ? ' ' + esc(e.time) : '') +
+        (e.amount ? ' · <span style="color:var(--navy)">' + won(e.amount) + '</span>' : '') + '</div>' +
+        '<div class="tk-tl-text">' + esc(e.text) + '</div>' +
+        '<div class="tk-tl-acts"><button type="button" class="tk-mini rose" data-tk-evdel="' + e.id + '">삭제</button></div></li>';
+    }).join('');
+    var quotes = items.filter(function (e) { return e.type === '견적'; });
+    var quoteSum = quotes.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+    var photos = items.filter(function (e) { return e.type === '사진'; }).length;
+    var visits = items.filter(function (e) { return e.type === '진료' || e.type === '검사'; }).length;
+    var stmts = items.filter(function (e) { return e.type === '진술' || e.type === '통화'; }).length;
+    if ($('#tkEvSum')) $('#tkEvSum').textContent = '요약 — 사진 ' + photos + '건 · 견적 ' + quotes.length + '건(' + won(quoteSum) + ') · 진료·검사 ' + visits + '건 · 진술·통화 ' + stmts + '건';
+  }
+  function addEvent(date, time, type, text, amount) {
+    timeline.push({ id: uid(), date: date || todayStr(), time: time || '', type: type || '기타', text: text || '', amount: Number(amount) || 0 });
+    saveTl(); renderTl();
+  }
+  function buildReport() {
+    var who = txt('#tkAccWho') || '[청구인 이니셜]';
+    var accDate = txt('#tkAccDate') || '[사고일]';
+    var accType = txt('#tkAccType') || '';
+    var accPlace = txt('#tkAccPlace') || '[장소]';
+    var accDesc = txt('#tkAccDesc') || '[경위]';
+    var items = sortedTl();
+    var quotes = items.filter(function (e) { return e.type === '견적'; });
+    var quoteSum = quotes.reduce(function (s, e) { return s + (Number(e.amount) || 0); }, 0);
+    var lines = [];
+    lines.push('[보험금 청구 보고서 · 참고용 양식]');
+    lines.push('작성일: ' + todayStr());
+    lines.push('청구인: ' + who);
+    lines.push('');
+    lines.push('1. 사고 개요');
+    lines.push('· 사고·발병일: ' + accDate);
+    lines.push('· 유형: ' + accType);
+    lines.push('· 장소: ' + accPlace);
+    lines.push('· 경위: ' + accDesc);
+    lines.push('');
+    lines.push('2. 시간순 경과 (' + items.length + '건)');
+    if (items.length) items.forEach(function (e, i) {
+      lines.push((i + 1) + '. ' + e.date + (e.time ? ' ' + e.time : '') + ' [' + e.type + '] ' + e.text + (e.amount ? ' — ' + won(e.amount) : ''));
+    }); else lines.push('(기록 없음)');
+    lines.push('');
+    lines.push('3. 증빙 자료 목록');
+    var photos = items.filter(function (e) { return e.type === '사진'; });
+    lines.push('· 사진·영상: ' + photos.length + '건' + (photos.length ? ' (' + photos.map(function (e) { return e.date; }).join(', ') + ')' : ''));
+    lines.push('· 견적서: ' + quotes.length + '건' + (quotes.length ? ' / 합계 ' + won(quoteSum) : ''));
+    var visits = items.filter(function (e) { return e.type === '진료' || e.type === '검사'; });
+    lines.push('· 진료·검사 기록: ' + visits.length + '건');
+    var stmts = items.filter(function (e) { return e.type === '진술' || e.type === '통화'; });
+    lines.push('· 진술·통화 기록: ' + stmts.length + '건');
+    lines.push('');
+    lines.push('4. 요청 사항');
+    lines.push('위 시간순 경과와 증빙 자료를 근거로 보험금 청구를 진행합니다. 추가 확인이 필요한 자료가 있으면 연락 주세요.');
+    lines.push('');
+    lines.push('※ 이 문서는 입력한 메모를 정리한 참고용 양식이며, 보험금 지급 여부·금액은 보험사 약관과 심사로 결정됩니다. 의학·법률·손해사정 자문이 아닙니다.');
+    return lines.join('\n');
+  }
+  function renderMetaInputs() {
+    ['tkAccWho', 'tkAccDate', 'tkAccType', 'tkAccPlace', 'tkAccDesc'].forEach(function (id) {
+      var el = document.getElementById(id); if (el && meta[id] != null) el.value = meta[id];
+    });
+  }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  function bind() {
+    // claims
+    $('#tkAdd').addEventListener('click', function () {
+      var amt = num('#tkAmount');
+      if (amt <= 0) { toast('청구 금액을 넣어 주세요.'); return; }
+      var st = $('#tkStatus').value;
+      claims.unshift({ id: uid(), insurer: $('#tkInsurer').value, receipt: txt('#tkReceipt'), date: $('#tkDate').value || todayStr(), amount: amt, type: $('#tkType').value, status: st, rejectReason: st === '반려' ? $('#tkRejectReason').value : '', memo: txt('#tkMemo'), createdAt: Date.now() });
+      saveClaims(); renderClaims();
+      $('#tkReceipt').value = ''; $('#tkAmount').value = ''; $('#tkMemo').value = '';
+      toast('청구 진행 기록을 저장했습니다.');
+    });
+    $('#tkSeed').addEventListener('click', function () {
+      claims.unshift({ id: uid(), insurer: '삼성화재', receipt: '2026-1234567', date: todayStr(), amount: 35000, type: '통원 진료', status: '심사중', rejectReason: '', memo: '세부내역서 첨부', createdAt: Date.now() });
+      claims.unshift({ id: uid(), insurer: '현대해상', receipt: '', date: todayStr(), amount: 420000, type: '입원', status: '반려', rejectReason: '서류 미비', memo: '진단서 보완 필요', createdAt: Date.now() });
+      saveClaims(); renderClaims(); toast('예시 청구 2건을 넣었습니다.');
+    });
+    $('#tkList').addEventListener('change', function (ev) {
+      var st = ev.target.closest('[data-tk-status]'); if (st) {
+        var c = claims.filter(function (x) { return x.id === st.getAttribute('data-tk-status'); })[0]; if (!c) return;
+        c.status = st.value; if (st.value !== '반려') c.rejectReason = c.rejectReason || '';
+        saveClaims(); renderClaims(); toast('상태를 ‘' + st.value + '’로 바꿨습니다.'); return;
+      }
+      var rs = ev.target.closest('[data-tk-reason]'); if (rs) {
+        var c2 = claims.filter(function (x) { return x.id === rs.getAttribute('data-tk-reason'); })[0]; if (!c2) return;
+        c2.rejectReason = rs.value; saveClaims(); renderClaims(); toast('반려 사유를 저장했습니다.'); return;
+      }
+    });
+    $('#tkList').addEventListener('click', function (ev) {
+      var sc = ev.target.closest('[data-tk-script]'); if (sc) {
+        var c = claims.filter(function (x) { return x.id === sc.getAttribute('data-tk-script'); })[0]; if (!c) return;
+        $('#tkScript').value = buildScript(c);
+        $('#tkScriptHint').textContent = c.insurer + ' · ' + c.status + ' · ' + won(c.amount) + ' 문의 스크립트';
+        toast('보험사 문의 스크립트를 만들었습니다.'); return;
+      }
+      var dl = ev.target.closest('[data-tk-del]'); if (dl) {
+        claims = claims.filter(function (x) { return x.id !== dl.getAttribute('data-tk-del'); });
+        saveClaims(); renderClaims(); toast('기록을 삭제했습니다.'); return;
+      }
+    });
+    $('#tkScriptCopy').addEventListener('click', function () { copyText($('#tkScript').value, '보험사 문의 스크립트를 복사했습니다.'); });
+
+    // timeline / report
+    ['tkAccWho', 'tkAccDate', 'tkAccType', 'tkAccPlace', 'tkAccDesc'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.addEventListener('change', function () { meta[id] = el.value; saveMeta(); });
+    });
+    $('#tkEvAdd').addEventListener('click', function () {
+      if (!txt('#tkEvText')) { toast('내용을 적어 주세요.'); return; }
+      addEvent($('#tkEvDate').value || todayStr(), $('#tkEvTime').value, $('#tkEvType').value, txt('#tkEvText'), num('#tkEvAmount'));
+      $('#tkEvText').value = ''; $('#tkEvAmount').value = ''; toast('타임라인에 추가했습니다.');
+    });
+    $('#tkEvSeed').addEventListener('click', function () {
+      var d = todayStr();
+      addEvent(d, '08:30', '사고', '집 앞 계단에서 미끄러져 오른쪽 손목 통증');
+      addEvent(d, '10:00', '진료', '○○정형외과 방문 — 손목 X-ray, 전치 4주 소견');
+      addEvent(d, '10:40', '사진', '부은 손목·계단 현장 사진 촬영(4장)');
+      addEvent(d, '11:20', '견적', '통원 치료 예상 비용 안내', 350000);
+      addEvent(d, '14:00', '진술', '보험사 콜센터 접수 — 사고 경위 진술');
+      toast('예시 타임라인 5건을 넣었습니다.');
+    });
+    $('#tkEvList').addEventListener('click', function (ev) {
+      var d = ev.target.closest('[data-tk-evdel]'); if (!d) return;
+      timeline = timeline.filter(function (x) { return x.id !== d.getAttribute('data-tk-evdel'); });
+      saveTl(); renderTl(); toast('이벤트를 삭제했습니다.');
+    });
+    $('#tkReportBuild').addEventListener('click', function () { $('#tkReportText').value = buildReport(); toast('청구 보고서를 만들었습니다.'); });
+    $('#tkReportCopy').addEventListener('click', function () { copyText($('#tkReportText').value, '청구 보고서를 복사했습니다.'); });
+    $('#tkReportDl').addEventListener('click', function () { if (!$('#tkReportText').value) $('#tkReportText').value = buildReport(); download('실손청구_보고서_' + todayStr() + '.txt', $('#tkReportText').value); toast('보고서 TXT를 내려받았습니다.'); });
+  }
+
+  /* ---------- Init ---------- */
+  function initTrack() {
+    if (!$('#view-track')) return;
+    if ($('#tkDate') && !$('#tkDate').value) $('#tkDate').value = todayStr();
+    if ($('#tkEvDate') && !$('#tkEvDate').value) $('#tkEvDate').value = todayStr();
+    renderInsurerSelect(); renderMetaInputs(); renderClaims(); renderTl(); bind();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTrack);
+  else initTrack();
+
+  window.__silsonTrack = {
+    state: function () { return { claims: claims.length, timeline: timeline.length }; },
+    buildReport: buildReport
+  };
+})();
+
 </script>
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-silsoncheck"></script>

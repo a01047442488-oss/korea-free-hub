@@ -1,7 +1,7 @@
 /* 실손 청구 체크 · 보험·실손 청구 서류·숨은 보험금 조회 — 오프라인 셸 캐시 서비스워커 (자체 제작 · 외부 의존 0) */
 'use strict';
 
-var CACHE_NAME = 'silsoncheck-shell-v1.0.0';
+var CACHE_NAME = 'silsoncheck-shell-v2.0.0';
 var CACHE_PREFIX = 'silsoncheck-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

@@ -1,7 +1,7 @@
 /* 임대차 프로 자문 (LeaseMaru AI) — 가벼운 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'leaseproai-shell-v1';
+var CACHE_NAME = 'leaseproai-shell-v2';
 var CACHE_PREFIX = 'leaseproai-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

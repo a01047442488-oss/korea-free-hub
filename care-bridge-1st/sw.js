@@ -1,9 +1,9 @@
 /* 돌봄안심 1번지 (CareTrust 1st) v1.0 — 오프라인 셸 캐시 서비스워커
- * 앱 고유 캐시 prefix 'care-bridge-1st-v1'으로 격리 — 다른 앱 캐시는 건드리지 않습니다.
+ * 앱 고유 캐시 prefix 'care-bridge-1st-v2'으로 격리 — 다른 앱 캐시는 건드리지 않습니다.
  */
 'use strict';
 
-var CACHE_NAME = 'care-bridge-1st-v1';
+var CACHE_NAME = 'care-bridge-1st-v2';
 var CACHE_PREFIX = 'care-bridge-1st-';
 var SHELL_FILES = [
   './',
@@ -11,6 +11,7 @@ var SHELL_FILES = [
   './styles.css',
   './data.js',
   './app.js',
+  './carelog.js',
   './manifest.webmanifest',
   './llms.txt',
   './icons/icon-192.png',
