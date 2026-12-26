@@ -1,6 +1,6 @@
-/* 카트브릿지 (CartBridge) v1.0 — 오프라인 셸 서비스워커 (network-first · 구 캐시 전부 삭제) */
+/* 카트브릿지 (CartBridge) v2.0 — 오프라인 셸 서비스워커 (network-first · 구 캐시 전부 삭제) */
 'use strict';
-var CACHE_NAME = 'cartbridge-shell-v1.0.0';
+var CACHE_NAME = 'cartbridge-shell-v2.0.0';
 var CACHE_PREFIX = 'cartbridge-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

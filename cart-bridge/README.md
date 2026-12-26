@@ -1,4 +1,4 @@
-# 카트브릿지 (CartBridge) v1.0
+# 카트브릿지 (CartBridge) v2.0
 
 전 세계 3대 오픈 에이전틱 커머스 규격(**UCP · ACP · PAP**)을 한 곳에서 **설계·검증·시뮬레이션**하는 **대화형 추천→주문→승인 결제 워크벤치 PWA**입니다. 100% 클라이언트 실행 — 서버·계정·가입 없음, 실제 결제·카드 저장·메신저 API 연동 없음. 모든 입력은 이 브라우저(`localStorage`)에만 저장됩니다.
 
@@ -23,7 +23,7 @@
 
 ## PWA · 저장
 - `manifest.webmanifest` — `name`: 카트브릿지 (CartBridge) — UCP·ACP·PAP 대화형 커머스 설계기 (무료), `short_name`: 카트브릿지, `theme_color`: `#2563EB`
-- `sw.js` — `CACHE_NAME = 'cartbridge-shell-v1.0.0'`, `install` `cache:'reload'` + `skipWaiting()`, `activate` 구 캐시 삭제 + `clients.claim()`, `fetch` network-first(`cache:'no-store'`) + 오프라인 `./index.html` 폴백
+- `sw.js` — `CACHE_NAME = 'cartbridge-shell-v2.0.0'`, `install` `cache:'reload'` + `skipWaiting()`, `activate` 구 캐시 삭제 + `clients.claim()`, `fetch` network-first(`cache:'no-store'`) + 오프라인 `./index.html` 폴백
 - 저장 키: `cartbridge.v1.data` (프로젝트별 매장·상품·쿠폰·주문·가드레일·수수료·한국형 옵션·정책·설정)
 - `offline.html` · `icons/icon-192.png` · `icons/icon-512.png` · `icons/apple-touch-icon.png`
 
@@ -38,3 +38,30 @@
 - UCP — Universal Commerce Protocol · Apache 2.0 · https://ucp.dev/latest/specification/overview/ · https://github.com/Universal-Commerce-Protocol/ucp
 - ACP — Agentic Commerce Protocol · Apache 2.0 · https://www.agenticcommerce.dev/ · https://github.com/agentic-commerce-protocol/agentic-commerce-protocol
 - PAP — Personal Agent Protocol (Poppy) v1.0 · Apache 2.0 · https://personalagentprotocol.org/docs/1.0/spec
+
+## v2.0 업그레이드 (2026-12-26 · 신사업 아이디어 12건 반영 · 탭 3개 추가)
+
+기존 10개 모듈·디자인·저장 키(`cartbridge.v1.data`)는 그대로 두고, 새 탭 3개(「AI 입점팩」·「승인 결제」·「채널·매장」)에 12개 기능을 추가했습니다. 기존 v1 데이터는 자동으로 새 기본값(`project.v2`)과 합쳐집니다.
+
+### 탭 11A · AI 입점팩
+- **23-1 AI 에이전트 입점팩** — 매장·상품 데이터로 `llms.txt` · `catalog.md` · `catalog.json` 3종 자동 생성·파일별 복사/저장 + 9항목 검증 점수 체크리스트
+- **13-5 실시간 MCP 카탈로그 변환·검증기** — 내 카탈로그 또는 붙여넣은 외부 상품 피드(JSON)를 필드 자동 매핑해 MCP 리소스·도구 스키마(`mcp-catalog.json`)로 변환·검증(SKU·가격·중복·누락)
+- **11-1 WebMCP 체크아웃 JSON·QR 승인 시나리오** — `webmcp-checkout.json` 초안(주문 초안만 만들고 고객 QR 승인 후 확정) + 승인 페이로드·6단계 시나리오·승인 시뮬레이션 기록
+- **16-4 운영 도구 통합 현황판·MCP 직결 올인원 상점 킷** — 운영 도구 12종의 사용 상태·MCP 직결 여부를 표시 → 통합 점수와 `store-kit-manifest.json`
+
+### 탭 11B · 승인 결제
+- **5-3 AI 대리 주문 동의서·한도표 빌더** — 1회·월 누적 한도, 위임 기간, 재주문 주기·트리거, 한도 초과 처리 문구가 담긴 동의서·한도표 + 금액 한도 판정 테스트
+- **25-5 카드번호 미노출 결제 링크·최종 승인 표준 동선** — 6단계 표준 동선 체크리스트, 1회용 토큰·만료 시간이 붙은 예시 결제 링크 생성, 카드번호 비요구 원칙
+- **36-2 총액 확정 견적 고정(15분)·숨은 옵션 제거 체크·승인 기록** — 상품·옵션 추가금·배송비·포장비·할인 총액 계산 → 15분 견적 고정(실시간 카운트다운)·1회용 토큰 → 승인 기록, 숨은 유료 옵션 6항목 체크
+- **34-3 AI 에이전트 대응 상품 구조화·재고/가격 정합 진단** — 상품별 8항목 구조화 점수와 부족 항목 코칭, 상품명 중복·0원 가격·쿠폰 최소주문 미충족 등 정합 문제
+
+### 탭 11C · 채널·매장
+- **7-1 메신저 채널 주문 동선·쿠폰·승인 체크리스트 템플릿** — 인사→추천→주문서→쿠폰→최종 승인→픽업 안내 6단계 문구 자동 생성(매장·상품·쿠폰 반영) + 10항목 체크리스트
+- **12-1 실재고-진열 정합 체크리스트·품절 보충 보드** — 상품별 진열대 실측 수량 입력 → 전산 재고와 차이 계산·전산에 반영, 품절·보충 보드, 정합률
+- **12-2 B2B 거래처별 단가표·정기 재주문 문구 생성기** — 거래처별 정상가·거래처 단가·결제 조건·주기 저장 → 단가표·정기 재주문 문구 복사
+- **26-2 배달앱 수수료 절감 비교기·직접 주문 안내 페이지** — 배달앱 중개 vs 건당 정액 직접주문 vs 전체 픽업의 월·연 비용 비교 + `direct-order.html` 안내 페이지 초안 생성
+
+### v2.0 정직한 한계 추가
+- 생성되는 `mcp-catalog.json`·`webmcp-checkout.json`·`cart-handoff`류·`store-kit-manifest.json`·`direct-order.html`은 모두 **설계 예시 초안**이며 실제 서버·결제사·메신저·QR 이미지 생성·자사몰 장바구니와 연결하지 않습니다.
+- 견적 고정·1회용 토큰·승인 기록·한도 판정은 이 브라우저 안의 시뮬레이션입니다.
+- 특정 민간 서비스 실명을 새로 넣지 않았습니다(메신저 채널·배달앱·결제사는 일반 명칭으로 표기).

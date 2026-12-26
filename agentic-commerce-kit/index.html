@@ -623,6 +623,8 @@ ul, ol { margin: 0; padding: 0; }
       <a href="#check">진단 20항목</a>
       <a href="#files">AI 친화 파일</a>
       <a href="#feed">상품 피드</a>
+      <a href="#geo">GEO·장바구니</a>
+      <a href="#clarity">명확도</a>
     </nav>
     <button id="installBtnTop" class="btn btn-outline install-btn" type="button" aria-label="앱 설치 안내 열기">📲 앱 설치</button>
   </div>
@@ -1003,6 +1005,181 @@ ul, ol { margin: 0; padding: 0; }
       <div class="product-list" id="productList"></div>
     </div>
   </section>
+  <!-- ───────── 5. AI 노출(GEO)·추천 진단 + 장바구니 연동 세팅 ───────── -->
+  <section class="section" id="geo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">05 · AI Visibility (GEO) &amp; Cart Link</p>
+        <h2>자사몰 AI 노출(GEO)·추천 진단 + 장바구니 연동 세팅</h2>
+        <p class="sec-lead">AI 쇼핑 에이전트가 <strong>자사몰을 추천하고 인용</strong>하려면 콘텐츠·브랜드 엔티티·기술 접근성이 함께 준비돼야 합니다. 12항목으로 진단한 뒤, <strong>AI 추천 → 자사몰 장바구니</strong>로 이어지는 딥링크 파라미터와 <strong>cart-handoff.json</strong>을 만들어 보세요.</p>
+      </div>
+
+      <div class="check-top">
+        <div class="panel" aria-live="off">
+          <div class="score-line">
+            <span class="score-value" id="geoScore">0</span>
+            <span class="score-den">/ 100</span>
+            <span class="grade-badge g-D" id="geoGrade" aria-label="GEO 등급">D</span>
+          </div>
+          <p class="grade-label" id="geoLabel">아직 평가 전 — 12항목을 선택하면 GEO 점수가 실시간으로 계산됩니다.</p>
+          <div class="score-bar" aria-hidden="true"><div class="score-bar-fill" id="geoBar"></div></div>
+          <div class="count-chips">
+            <span class="cc done">완료 <b id="geoDone">0</b></span>
+            <span class="cc partial">부분 <b id="geoPartial">0</b></span>
+            <span class="cc fail">미흡 <b id="geoFail">0</b></span>
+            <span class="cc">미평가 <b id="geoUnanswered">12</b></span>
+          </div>
+          <div class="score-foot">
+            <small>완료 2점 · 부분 1점 · 미흡 0점 · 12항목 × 2점 = 24점 → 100점 환산</small>
+            <button id="resetGeoBtn" class="btn btn-sm btn-ghost" type="button">GEO 진단만 초기화</button>
+          </div>
+        </div>
+        <div class="panel top5-card">
+          <h3>🎯 AI 추천에 먼저 잡힐 보완 TOP 3</h3>
+          <p class="top5-sub">감점이 큰 항목부터 정렬합니다. 제목을 누르면 해당 항목으로 이동합니다.</p>
+          <ol class="top5-list" id="geoTop"></ol>
+        </div>
+      </div>
+
+      <div class="area-groups" id="geoGroups"></div>
+
+      <div class="panel" id="geoCartPanel" style="margin-top:22px">
+        <div class="file-head">
+          <span class="file-no">🛒</span>
+          <h3>장바구니 연동 세팅 — AI 추천에서 자사몰 장바구니까지</h3>
+          <span class="badge ok" id="geoCartBadge">단계 0/6</span>
+        </div>
+        <p class="file-desc">AI 에이전트가 보낸 추천 링크를 눌렀을 때 <strong>상품·수량·옵션이 자사몰 장바구니에 그대로 담기도록</strong> 상품 ID·옵션 코드·URL 파라미터를 정하고, 결제는 자사몰 장바구니에서 고객이 직접 승인하게 합니다. 아래 값은 이 브라우저에만 저장됩니다.</p>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>스토어 주소 <small>(도메인만)</small></span>
+            <input id="gSite" type="text" maxlength="80" placeholder="예: badagyeol.example">
+          </label>
+          <label class="field">
+            <span>상품 URL 패턴 <small>({site}·{id} 자리표시)</small></span>
+            <input id="gPattern" type="text" maxlength="120" placeholder="예: https://{site}/product/{id}">
+          </label>
+          <label class="field">
+            <span>상품 ID 파라미터 이름</span>
+            <input id="gParamId" type="text" maxlength="24" placeholder="예: product">
+          </label>
+          <label class="field">
+            <span>수량 파라미터 이름</span>
+            <input id="gParamQty" type="text" maxlength="24" placeholder="예: qty">
+          </label>
+          <label class="field">
+            <span>옵션 파라미터 이름</span>
+            <input id="gParamOpt" type="text" maxlength="24" placeholder="예: option">
+          </label>
+          <label class="field">
+            <span>장바구니 예시에 넣을 옵션 코드 <small>(선택)</small></span>
+            <input id="gOptExample" type="text" maxlength="40" placeholder="예: COLOR-CREAM">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="geoSampleBtn" class="btn btn-ghost btn-sm" type="button">예시값 채우기</button>
+          <span class="note">입력하면 아래 딥링크·cart-handoff.json이 바로 다시 만들어집니다.</span>
+        </div>
+
+        <div class="file-card" style="margin-top:14px">
+          <div class="file-head">
+            <span class="file-no">링</span>
+            <h3>장바구니 딥링크 미리보기</h3>
+            <span class="file-file" id="geoDeepFile">cart-deeplink.txt</span>
+          </div>
+          <pre class="out" id="geoDeepLink" aria-label="장바구니 딥링크 미리보기"></pre>
+          <div class="file-actions">
+            <button id="geoCopyLinkBtn" class="btn btn-outline btn-sm" type="button">📋 딥링크 복사</button>
+          </div>
+        </div>
+
+        <div class="file-card" style="margin-top:14px">
+          <div class="file-head">
+            <span class="file-no">J</span>
+            <h3>cart-handoff.json — 장바구니 연동 설정서</h3>
+            <span class="file-file">cart-handoff.json</span>
+          </div>
+          <pre class="out" id="geoHandoff" aria-label="cart-handoff.json 미리보기"></pre>
+          <div class="file-actions">
+            <button id="geoDlHandoffBtn" class="btn btn-primary btn-sm" type="button">⬇ cart-handoff.json 저장</button>
+            <button id="geoCopyHandoffBtn" class="btn btn-outline btn-sm" type="button">📋 복사</button>
+          </div>
+        </div>
+
+        <div class="area-card" style="margin-top:16px">
+          <div class="area-head"><span class="area-emoji" aria-hidden="true">🧩</span>
+            <div><h3>장바구니 연동 6단계 체크리스트</h3><p>AI 추천에서 자사몰 장바구니로 끊기지 않고 이어지는지 점검합니다.</p></div></div>
+          <div class="area-body" id="geoStepList"></div>
+        </div>
+        <p class="file-desc" style="margin-top:12px">※ 딥링크·파라미터 이름은 <strong>예시</strong>입니다. 실제 자사몰(솔루션)의 장바구니 링크 규격에 맞게 바꾸세요. 이 앱은 자사몰 서버·장바구니에 직접 연결하지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 6. AI 상품 이해도(Clarity) 진단 ───────── -->
+  <section class="section alt" id="clarity">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">06 · Product Clarity Diagnostic</p>
+        <h2>AI 상품 이해도(Clarity) 진단 — 가격·옵션·배송·반품 명확도</h2>
+        <p class="sec-lead">AI는 고객의 <strong>“상황·분위기” 질문</strong>(예: “주말 선물로 뭐가 좋아?” “가성비 좋은 거 있어?”)에 답해야 합니다. 그러려면 상품 데이터가 <strong>가격·옵션·배송·반품</strong> 4개 영역에서 얼마나 명확한지 점검합니다. 10문항 선택 → 100점 점수와 보완 코칭, <strong>AI가 읽기 좋은 상품 설명 예시</strong>를 만듭니다.</p>
+      </div>
+
+      <div class="check-top">
+        <div class="panel" aria-live="off">
+          <div class="score-line">
+            <span class="score-value" id="clScore">0</span>
+            <span class="score-den">/ 100</span>
+            <span class="grade-badge g-D" id="clGrade" aria-label="명확도 등급">D</span>
+          </div>
+          <p class="grade-label" id="clLabel">아직 평가 전 — 10문항을 선택하면 명확도 점수가 실시간으로 계산됩니다.</p>
+          <div class="score-bar" aria-hidden="true"><div class="score-bar-fill" id="clBar"></div></div>
+          <div class="count-chips">
+            <span class="cc done">명확 <b id="clDone">0</b></span>
+            <span class="cc partial">애매 <b id="clPartial">0</b></span>
+            <span class="cc fail">없음 <b id="clFail">0</b></span>
+            <span class="cc">미평가 <b id="clUnanswered">10</b></span>
+          </div>
+          <div class="area-rows" id="clBars" aria-label="영역별 명확도"></div>
+          <div class="score-foot">
+            <small>명확 2점 · 애매 1점 · 없음 0점 · 10문항 × 2점 = 20점 → 100점 환산</small>
+            <button id="resetClBtn" class="btn btn-sm btn-ghost" type="button">명확도 진단만 초기화</button>
+          </div>
+        </div>
+        <div class="panel top5-card">
+          <h3>🎯 명확도가 낮은 영역 TOP 3</h3>
+          <p class="top5-sub">AI가 답을 못 하거나 잘못 안내할 수 있는 항목부터 고치세요.</p>
+          <ol class="top5-list" id="clTop"></ol>
+        </div>
+      </div>
+
+      <div class="area-groups" id="clGroups"></div>
+
+      <div class="panel" id="clExtra" style="margin-top:22px">
+        <div class="file-head">
+          <span class="file-no">🤖</span>
+          <h3>상황·분위기 질문 3종 — AI가 우리 상품 데이터로 답할 수 있나?</h3>
+        </div>
+        <p class="file-desc">스토어 기본 정보(섹션 03) 값을 바탕으로, 고객이 AI에게 물을 법한 질문에 대한 <strong>답변 예시</strong>를 자동으로 만듭니다. 옆의 배지는 위 Clarity 진단 결과에 따라 <strong>답할 수 있음/부분/보완 필요</strong>를 표시합니다.</p>
+        <div id="clQuestions" class="area-body" style="padding-left:0;padding-right:0"></div>
+
+        <div class="file-card" style="margin-top:16px">
+          <div class="file-head">
+            <span class="file-no">✍️</span>
+            <h3>AI가 읽기 좋은 상품 설명 예시</h3>
+            <span class="file-file">product-description-example.txt</span>
+          </div>
+          <p class="file-desc">가격·배송·반품·재고 조건을 문장 첫머리에 구조화해서 넣은 예시입니다. 실제 상품 정보로 고쳐서 상세페이지에 붙이세요.</p>
+          <pre class="out" id="clDescOut" aria-label="상품 설명 예시 미리보기"></pre>
+          <div class="file-actions">
+            <button id="clCopyDescBtn" class="btn btn-outline btn-sm" type="button">📋 복사</button>
+            <button id="clDlDescBtn" class="btn btn-primary btn-sm" type="button">⬇ 텍스트 저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -1018,7 +1195,7 @@ ul, ol { margin: 0; padding: 0; }
     </div>
     <div class="footer-bottom">
       <span>기준일 2026-12-20 · 무료 · 외부 요청 0 · 모든 계산·생성은 내 브라우저에서만</span>
-      <span>v1.0 · PWA</span>
+      <span>v2.0 · PWA</span>
     </div>
   </div>
 </footer>
@@ -1274,8 +1451,10 @@ var STATUS_LABEL = { done: '완료', partial: '부분', fail: '미흡' };
   }
 
   var state = {
-    v: 1,
+    v: 2,
     profile: clone(DEFAULT_PROFILE),
+    geo: defaultGeoState(),
+    clarity: defaultClarityState(),
     checks: {},
     products: [defaultProduct()],
     generated: false,
@@ -1315,6 +1494,8 @@ var STATUS_LABEL = { done: '완료', partial: '부분', fail: '미흡' };
         state.products = arr;
       }
       if (typeof d.generated === 'boolean') state.generated = d.generated;
+      state.geo = geoLoad(d.geo);
+      state.clarity = clarityLoad(d.clarity);
     } catch (e) { /* 저장 손상 시 기본값 사용 */ }
   }
   function saveState() {
@@ -1990,6 +2171,408 @@ var STATUS_LABEL = { done: '완료', partial: '부분', fail: '미흡' };
     });
   }
 
+
+  /* =========================================================
+     v2.0 신규 모듈 — 22-1 자사몰 AI 노출(GEO) 진단·장바구니 연동
+                     36-4 AI 상품 이해도(Clarity) 진단
+     외부 요청 0 · localStorage['agenticcomm.v1'] 안에 저장
+     ========================================================= */
+  var GEO_AREAS = [
+    { id: 'answer', emoji: '💬', name: '직접 답변 콘텐츠', en: 'Answer-first Content', desc: 'AI가 인용하기 쉬운 결론 문단·FAQ·비교표가 있는지 점검합니다.' },
+    { id: 'entity', emoji: '🏷️', name: '브랜드·상품 엔티티', en: 'Brand & Entity', desc: 'AI가 같은 브랜드·상품을 한 곳으로 모아 인식하는지 점검합니다.' },
+    { id: 'tech', emoji: '🧩', name: '기술적 접근성', en: 'Crawl & Structured Data', desc: '구조화 데이터·크롤 접근·llms.txt로 읽기 쉬운지 점검합니다.' }
+  ];
+  var GEO_ITEMS = [
+    { id: 'g01', code: 'GEO-01', area: 'answer', title: '상품·카테고리 페이지 첫 문단에 핵심 답이 2~3문장으로 있다', desc: 'AI는 페이지 앞부분의 결론 문단을 인용할 가능성이 높습니다. “무엇을, 누구에게, 얼마에”를 첫 문단에 바로 답하세요.', guide: '첫 문단에 「OO는 △△를 위한 상품입니다. 가격은 1만 2천 원, 배송은 2~3일 걸립니다.」처럼 숫자와 대상을 넣어 쓰세요.' },
+    { id: 'g02', code: 'GEO-02', area: 'answer', title: '실제 고객 질문을 그대로 쓴 FAQ가 10개 이상 있다', desc: 'AI 검색은 질문-답변 쌍을 그대로 가져갑니다. 배송·교환·환불·재고·선물 포장·사이즈 질문을 Q&A로 정리하세요.', guide: '채팅·리뷰·전화에서 가장 많이 받은 질문 10개를 골라 질문 문장 그대로 제목으로 쓰세요.' },
+    { id: 'g03', code: 'GEO-03', area: 'answer', title: '용도별 추천·비교 가이드가 표 형태로 있다', desc: '“선물용은?”, “가성비는?” 같은 상황형 질문에는 비교표·추천 가이드가 직접 답이 됩니다.', guide: '「선물용 추천 / 매일 쓰기 / 대용량」처럼 상황별로 상품을 나눈 3열 비교표를 만드세요.' },
+    { id: 'g04', code: 'GEO-04', area: 'answer', title: '가격·배송일·환불 기간 같은 수치가 목록·표로 정리돼 있다', desc: '수치가 긴 문장 속에 묻혀 있으면 AI가 잘못 추출할 수 있습니다. 표·목록으로 분리하면 오류가 줄어듭니다.', guide: '가격·배송비·배송 소요일·교환 기간을 표 한 줄씩으로 정리하고 상품마다 같은 형식으로 반복하세요.' },
+    { id: 'g05', code: 'GEO-05', area: 'entity', title: '스토어명·브랜드명·상품명 표기가 모든 채널에서 같다', desc: '표기가 조금씩 다르면 AI가 다른 브랜드·상품으로 인식해 정보가 분산됩니다.', guide: '모든 상품명에 브랜드명 + 상품명 + 핵심 속성을 같은 순서로 통일하세요.' },
+    { id: 'g06', code: 'GEO-06', area: 'entity', title: '브랜드 소개 페이지에 누가·어디서·무엇을 만드는지 적혀 있다', desc: 'AI는 브랜드 실체(지역·만드는 사람·방식)를 확인할 수 있는 페이지를 신뢰합니다.', guide: 'About 페이지에 「포항에서 3년째 직접 굽는 …」처럼 장소·기간·방식을 구체적으로 쓰세요.' },
+    { id: 'g07', code: 'GEO-07', area: 'entity', title: '외부 언급(리뷰·보도·제휴·지역 디렉터리)이 1건 이상 있다', desc: '외부에서 내 상품을 언급한 글은 AI 추천의 근거가 됩니다. 리뷰·블로그·지역 포털 등재를 늘리세요.', guide: '고객 리뷰, 지역 맛집·소상공인 디렉터리 등재, 제휴 펜션·카페의 소개 글 중 1개를 만들어 링크를 모으세요.' },
+    { id: 'g08', code: 'GEO-08', area: 'entity', title: '대표 상품마다 고유 URL과 고유 모델명이 있고 가격이 자주 바뀌지 않는다', desc: '같은 상품을 가리키는 URL·이름이 여러 개면 AI가 중복으로 보거나 오래된 가격을 인용합니다.', guide: '대표 상품 먼저 「고유 URL + 고유 이름」을 정하고, 옵션마다 URL이 제각각이지 않게 정리하세요.' },
+    { id: 'g09', code: 'GEO-09', area: 'tech', title: 'Product·FAQPage JSON-LD가 대표 페이지에 들어 있다', desc: '구조화 데이터는 AI가 가격·재고·정책을 기계적으로 읽는 기본 통로입니다.', guide: '이 앱의 03 섹션에서 만든 Product JSON-LD를 대표 상품 페이지 <head>에 붙이세요. FAQ JSON-LD도 같은 방식으로 추가합니다.' },
+    { id: 'g10', code: 'GEO-10', area: 'tech', title: 'robots.txt·사이트맵이 AI 크롤을 막지 않고 llms.txt를 둘 수 있다', desc: 'AI 크롤러를 차단하거나 사이트맵에 상품·정책 페이지가 빠지면 인용 자체가 안 됩니다.', guide: 'robots.txt에서 AI 검색·쇼핑 크롤러를 허용하고, llms.txt를 루트에 올려 상품·정책 요약을 연결하세요.' },
+    { id: 'g11', code: 'GEO-11', area: 'tech', title: '자바스크립트 없이도 핵심 텍스트가 읽히고 이미지에 alt가 있다', desc: '화면에만 그려지는(스크립트로 불러오는) 가격·설명·이미지는 AI가 놓칠 수 있습니다.', guide: '상품명·가격·설명을 서버 HTML에 직접 넣고, 상품 이미지 alt에 「브랜드 + 상품명 + 색상」을 쓰세요.' },
+    { id: 'g12', code: 'GEO-12', area: 'tech', title: '페이지 하단에 최신 업데이트 날짜와 담당자·문의 채널이 있다', desc: '언제 업데이트된 정보인지·누구에게 물어볼지가 있으면 AI가 최신·신뢰 정보로 판단합니다.', guide: '상품·정책 페이지 하단에 「최종 업데이트: 2026-12-26 · 문의: 채널/이메일」을 넣으세요.' }
+  ];
+  var GEO_AREA_SHORT = { answer: '답변 콘텐츠', entity: '브랜드 엔티티', tech: '기술 접근성' };
+  var GEO_CART_STEPS = [
+    { id: 'cs1', label: '상품마다 고유 SKU·상품 ID를 정했다' },
+    { id: 'cs2', label: '옵션(색상·사이즈 등)마다 고유 옵션 코드를 정했다' },
+    { id: 'cs3', label: '상품 URL 패턴과 장바구니 파라미터 이름을 정했다' },
+    { id: 'cs4', label: 'AI가 보낸 딥링크를 열면 수량·옵션이 그대로 장바구니에 담기는지 테스트했다' },
+    { id: 'cs5', label: '재고 0·품절 상품은 「장바구니 담기 불가」로 응답하게 했다' },
+    { id: 'cs6', label: '결제는 자사몰 장바구니에서 고객이 직접 확인·승인하도록 안내 문구를 넣었다' }
+  ];
+
+  function defaultGeoState() {
+    return { answers: {}, steps: {}, cart: { site: '', pattern: 'https://{site}/product/{id}', paramId: 'product', paramQty: 'qty', paramOpt: 'option', optExample: '' } };
+  }
+  function defaultClarityState() { return { answers: {} }; }
+
+  function geoLoad(raw) {
+    var g = defaultGeoState();
+    if (raw && typeof raw === 'object') {
+      if (raw.answers && typeof raw.answers === 'object') Object.keys(raw.answers).forEach(function (k) { if (STATUS_SCORE.hasOwnProperty(raw.answers[k])) g.answers[k] = raw.answers[k]; });
+      if (raw.steps && typeof raw.steps === 'object') Object.keys(raw.steps).forEach(function (k) { g.steps[k] = !!raw.steps[k]; });
+      if (raw.cart && typeof raw.cart === 'object') Object.keys(g.cart).forEach(function (k) { if (typeof raw.cart[k] === 'string') g.cart[k] = raw.cart[k]; });
+    }
+    return g;
+  }
+  function clarityLoad(raw) {
+    var c = defaultClarityState();
+    if (raw && typeof raw === 'object' && raw.answers && typeof raw.answers === 'object') {
+      Object.keys(raw.answers).forEach(function (k) { if (STATUS_SCORE.hasOwnProperty(raw.answers[k])) c.answers[k] = raw.answers[k]; });
+    }
+    return c;
+  }
+
+  /* ---------- 22-1 GEO 진단 ---------- */
+  function calcGeo() {
+    var done = 0, partial = 0, fail = 0, got = 0, answered = 0;
+    GEO_ITEMS.forEach(function (it) {
+      var s = state.geo.answers[it.id];
+      if (s && STATUS_SCORE.hasOwnProperty(s)) {
+        answered++; got += (s === 'done' ? 2 : s === 'partial' ? 1 : 0);
+        if (s === 'done') done++; else if (s === 'partial') partial++; else fail++;
+      }
+    });
+    var score = Math.round(got / (GEO_ITEMS.length * 2) * 100);
+    var grade = !answered ? 'D' : score >= 90 ? 'S' : score >= 80 ? 'A' : score >= 65 ? 'B' : score >= 50 ? 'C' : 'D';
+    return { done: done, partial: partial, fail: fail, answered: answered, unanswered: GEO_ITEMS.length - answered, score: score, grade: grade };
+  }
+  var GEO_LABEL = {
+    S: 'S등급 · AI 검색·쇼핑에서 추천·인용될 기본기가 완비됐습니다. 최신 상태만 유지하세요.',
+    A: 'A등급 · 거의 준비됐어요. 부족한 1~2항목만 마무리하세요.',
+    B: 'B등급 · 기본 콘텐츠는 있습니다. FAQ·비교표·구조화 데이터를 보강하세요.',
+    C: 'C등급 · AI가 우리 상품을 이해하기 어렵습니다. 답변 콘텐츠·기술 접근성부터 채우세요.',
+    D: 'D등급 · 기초 정비가 먼저입니다. GEO-01 결론 문단과 GEO-09 JSON-LD부터 시작하세요.'
+  };
+  function renderGeoItems() {
+    var html = '';
+    GEO_AREAS.forEach(function (area) {
+      var items = GEO_ITEMS.filter(function (it) { return it.area === area.id; });
+      html += '<section class="area-card" id="geo-area-' + area.id + '" data-geo-card="' + area.id + '">' +
+        '<div class="area-head"><span class="area-emoji" aria-hidden="true">' + area.emoji + '</span>' +
+        '<div><h3>' + esc(area.name) + '<span class="area-en">' + esc(area.en) + '</span></h3><p>' + esc(area.desc) + '</p></div></div>' +
+        '<div class="area-body">';
+      items.forEach(function (it) {
+        var cur = state.geo.answers[it.id] || '';
+        html += '<div class="item" id="geo-item-' + it.id + '" data-geo-item="' + it.id + '">' +
+          '<div class="item-head"><span class="item-code">' + esc(it.code) + '</span><span class="item-title">' + esc(it.title) + '</span></div>' +
+          '<p class="item-desc">' + esc(it.desc) + '</p>' +
+          '<div class="item-foot"><div class="seg" role="group" aria-label="' + esc(it.code) + ' 평가">' +
+            '<button type="button" class="seg-btn" data-geo-id="' + it.id + '" data-status="done" aria-pressed="' + (cur === 'done') + '">완료</button>' +
+            '<button type="button" class="seg-btn" data-geo-id="' + it.id + '" data-status="partial" aria-pressed="' + (cur === 'partial') + '">부분</button>' +
+            '<button type="button" class="seg-btn" data-geo-id="' + it.id + '" data-status="fail" aria-pressed="' + (cur === 'fail') + '">미흡</button>' +
+          '</div><span class="item-guide"><b>보완 가이드</b> ' + esc(it.guide) + '</span></div></div>';
+      });
+      html += '</div></section>';
+    });
+    $('geoGroups').innerHTML = html;
+  }
+  function syncGeoUI() {
+    var c = calcGeo();
+    $('geoScore').textContent = String(c.score);
+    $('geoGrade').textContent = c.grade; $('geoGrade').className = 'grade-badge g-' + c.grade;
+    $('geoLabel').textContent = c.answered ? GEO_LABEL[c.grade] : '아직 평가 전 — 12항목을 선택하면 GEO 점수가 실시간으로 계산됩니다.';
+    $('geoBar').style.width = c.score + '%';
+    $('geoDone').textContent = String(c.done); $('geoPartial').textContent = String(c.partial);
+    $('geoFail').textContent = String(c.fail); $('geoUnanswered').textContent = String(c.unanswered);
+    var btns = $('geoGroups').querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i]; b.setAttribute('aria-pressed', state.geo.answers[b.getAttribute('data-geo-id')] === b.getAttribute('data-status') ? 'true' : 'false');
+    }
+    var list = [];
+    GEO_ITEMS.forEach(function (it, idx) {
+      var s = state.geo.answers[it.id];
+      if (!s) return;
+      var loss = 2 - (s === 'done' ? 2 : s === 'partial' ? 1 : 0);
+      if (loss > 0) list.push({ it: it, loss: loss, idx: idx });
+    });
+    list.sort(function (a, b) { return (b.loss - a.loss) || (a.idx - b.idx); });
+    var top = list.slice(0, 3), th = '';
+    if (!c.answered) th = '<li class="top5-empty">아직 평가한 항목이 없습니다. 아래 12항목에서 완료·부분·미흡을 골라 주세요.</li>';
+    else if (!top.length) th = '<li class="top5-empty">부족 항목이 없습니다. GEO 준비 완료입니다 🎉</li>';
+    else top.forEach(function (t, i) {
+      th += '<li><span class="t5-rank">' + (i + 1) + '</span><div><button type="button" class="t5-title" data-geo-jump="' + t.it.id + '">' + esc(t.it.code + ' ' + t.it.title) + '</button>' +
+        '<p class="t5-guide">' + esc(t.it.guide) + '</p></div><span class="t5-loss">-' + t.loss + '점</span></li>';
+    });
+    $('geoTop').innerHTML = th;
+  }
+  function geoHandoffData() {
+    var c = state.geo.cart;
+    var site = (c.site || state.profile.site || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '').trim() || 'mystore.example';
+    var pattern = (c.pattern || 'https://{site}/product/{id}').trim();
+    var pid = (c.paramId || 'product').trim(), pqty = (c.paramQty || 'qty').trim(), popt = (c.paramOpt || 'option').trim();
+    var prod = state.products.filter(function (p) { return String(p.title || '').trim(); })[0] || null;
+    var id = (prod && String(prod.id || '').trim()) || 'SKU-DEMO-01';
+    var title = (prod && String(prod.title || '').trim()) || String(state.profile.product || '').trim() || '대표 상품';
+    var opt = (c.optExample || '').trim();
+    var url = pattern.replace(/\{site\}/g, site).replace(/\{id\}/g, encodeURIComponent(id));
+    var qs = pid + '=' + encodeURIComponent(id) + '&' + pqty + '=1' + (opt ? '&' + popt + '=' + encodeURIComponent(opt) : '');
+    url += (url.indexOf('?') >= 0 ? '&' : '?') + qs;
+    var handoff = {
+      schema: 'cart-handoff.v1',
+      generatedAt: new Date().toISOString().slice(0, 10),
+      store: { name: String(state.profile.store || '').trim() || '내 스토어', site: site },
+      productUrlTemplate: pattern,
+      addToCartParams: { productId: pid, quantity: pqty, option: popt },
+      exampleProduct: { id: id, title: title, option: opt || null },
+      deepLinkExample: url,
+      requiredCapabilities: ['상품마다 고유 ID', '옵션마다 고유 코드', '장바구니 담기 시 재고 확인', '장바구니에서 가격 재확인', '결제 전 고객 최종 승인'],
+      steps: GEO_CART_STEPS.map(function (s) { return { id: s.id, label: s.label, done: !!state.geo.steps[s.id] }; }),
+      note: '예시 초안입니다. 실제 자사몰 장바구니 링크·파라미터 이름으로 교체하세요. 이 도구는 자사몰 서버에 연결하지 않습니다.'
+    };
+    return { site: site, url: url, handoff: handoff };
+  }
+  function renderGeoCart() {
+    var c = state.geo.cart;
+    var elMap = { gSite: 'site', gPattern: 'pattern', gParamId: 'paramId', gParamQty: 'paramQty', gParamOpt: 'paramOpt', gOptExample: 'optExample' };
+    Object.keys(elMap).forEach(function (id) {
+      var el = $(id); if (el && document.activeElement !== el) el.value = c[elMap[id]] || '';
+    });
+    var d = geoHandoffData();
+    $('geoDeepLink').textContent = d.url;
+    $('geoHandoff').textContent = JSON.stringify(d.handoff, null, 2);
+    var doneSteps = GEO_CART_STEPS.filter(function (s) { return state.geo.steps[s.id]; }).length;
+    $('geoCartBadge').textContent = '단계 ' + doneSteps + '/6';
+    var sh = '';
+    GEO_CART_STEPS.forEach(function (s) {
+      var on = !!state.geo.steps[s.id];
+      sh += '<div class="item" style="padding:10px 12px"><label style="display:flex;gap:9px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-geo-step="' + s.id + '"' + (on ? ' checked' : '') + ' style="margin-top:3px"><span style="font-weight:700">' + esc(s.label) + '</span></label></div>';
+    });
+    $('geoStepList').innerHTML = sh;
+  }
+
+  /* ---------- 36-4 AI 상품 이해도(Clarity) 진단 ---------- */
+  var CL_AREAS = [
+    { id: 'price', emoji: '💰', name: '가격 명확도', en: 'Price Clarity', desc: '총액·부가세·할인 후 금액이 헷갈리지 않게 적혀 있는지 점검합니다.' },
+    { id: 'option', emoji: '🎛️', name: '옵션 명확도', en: 'Option Clarity', desc: '옵션 이름·추가금·품절 표시가 분명한지 점검합니다.' },
+    { id: 'shipping', emoji: '🚚', name: '배송 명확도', en: 'Shipping Clarity', desc: '배송비·도착 예상일·수령 방법이 구체적인지 점검합니다.' },
+    { id: 'return', emoji: '↩️', name: '반품 명확도', en: 'Return Clarity', desc: '반품 기간·비용 부담·환불 불가 예외가 적혀 있는지 점검합니다.' }
+  ];
+  var CL_ITEMS = [
+    { id: 'c01', code: 'CL-01', area: 'price', title: '총액(배송비 포함)을 한 줄로 보여준다', desc: 'AI가 “얼마예요?”에 답하려면 상품가+배송비를 합친 최종 금액이 한눈에 보여야 합니다.', guide: '「상품 12,000원 + 배송비 3,000원 = 총 15,000원」처럼 합계를 한 줄로 쓰세요.' },
+    { id: 'c02', code: 'CL-02', area: 'price', title: '부가세 포함/별도가 가격 옆에 적혀 있다', desc: '부가세 표기가 없으면 AI가 안내한 금액과 결제 금액이 달라질 수 있습니다.', guide: '가격 옆에 「부가세 포함」 또는 「부가세 별도」를 항상 붙이세요.' },
+    { id: 'c03', code: 'CL-03', area: 'price', title: '할인·쿠폰 적용 후 최종 결제 금액을 안내한다', desc: '할인 조건(최소 주문·기간·중복 불가)과 적용 후 금액이 있어야 AI가 정확히 비교해 줍니다.', guide: '「쿠폰 3,000원 적용 시 12,000원 → 최종 9,000원(2만 원 이상 구매 시)」처럼 예시를 넣으세요.' },
+    { id: 'c04', code: 'CL-04', area: 'option', title: '옵션 이름과 추가금(+금액)이 붙어 있다', desc: '“Large +500원”처럼 옵션마다 추가금이 붙어 있으면 AI가 총액을 계산할 수 있습니다.', guide: '「사이즈: Regular / Large(+500원)」 형식으로 옵션과 추가금을 붙여 쓰세요.' },
+    { id: 'c05', code: 'CL-05', area: 'option', title: '품절·선택 불가 옵션을 따로 표시한다', desc: '품절 옵션을 판매 중처럼 두면 AI가 추천했다가 결제 직전에 이탈합니다.', guide: '품절 옵션은 「(품절)」로 표시하고, 대체 옵션을 함께 안내하세요.' },
+    { id: 'c06', code: 'CL-06', area: 'shipping', title: '배송비와 무료배송 기준이 상품마다 적혀 있다', desc: '배송비는 총액을 바꾸는 핵심 정보라 상품별로 명시해야 합니다.', guide: '「배송비 3,000원 · 3만 원 이상 무료배송」을 상품마다 같은 위치에 쓰세요.' },
+    { id: 'c07', code: 'CL-07', area: 'shipping', title: '출고·도착 예상일(영업일 기준)이 적혀 있다', desc: '“언제 와요?” 질문에 답하려면 출고일과 도착 예상일이 숫자로 있어야 합니다.', guide: '「평일 오후 2시 이전 주문 시 당일 출고 · 도착까지 영업일 2~3일」처럼 쓰세요.' },
+    { id: 'c08', code: 'CL-08', area: 'shipping', title: '픽업·당일·예약 등 수령 방법이 구체적이다', desc: '픽업 시간대·주소·예약 방법이 구체적이어야 AI가 상황에 맞게 안내합니다.', guide: '「픽업: 매일 10~19시, 주문 후 15분 · 주차: 매장 앞 2대」처럼 시간·장소를 적으세요.' },
+    { id: 'c09', code: 'CL-09', area: 'return', title: '반품·교환 기간과 반품 배송비 부담 주체가 적혀 있다', desc: '기간과 비용 부담을 누가 하는지 분명해야 분쟁이 줄고 AI가 그대로 안내합니다.', guide: '「수령 후 7일 이내 · 단순 변심 반품비 3,000원 구매자 부담 · 불량은 판매자 부담」처럼 쓰세요.' },
+    { id: 'c10', code: 'CL-10', area: 'return', title: '환불 불가 예외 조건이 구체적으로 적혀 있다', desc: '개봉·주문제작·신선식품·디지털 상품 등 예외를 적어 두어야 AI가 정확히 안내합니다.', guide: '「식품은 개봉 후 환불 불가 · 각인 상품은 제작 시작 후 취소 불가」처럼 예외를 한 줄씩 쓰세요.' }
+  ];
+  var CL_AREA_SHORT = { price: '가격', option: '옵션', shipping: '배송', return: '반품' };
+  function calcClarity() {
+    var done = 0, partial = 0, fail = 0, got = 0, answered = 0;
+    CL_ITEMS.forEach(function (it) {
+      var s = state.clarity.answers[it.id];
+      if (s && STATUS_SCORE.hasOwnProperty(s)) {
+        answered++; got += (s === 'done' ? 2 : s === 'partial' ? 1 : 0);
+        if (s === 'done') done++; else if (s === 'partial') partial++; else fail++;
+      }
+    });
+    var score = Math.round(got / (CL_ITEMS.length * 2) * 100);
+    var grade = !answered ? 'D' : score >= 90 ? 'S' : score >= 80 ? 'A' : score >= 65 ? 'B' : score >= 50 ? 'C' : 'D';
+    return { done: done, partial: partial, fail: fail, answered: answered, unanswered: CL_ITEMS.length - answered, score: score, grade: grade };
+  }
+  function clarityAreaScore(areaId) {
+    var its = CL_ITEMS.filter(function (it) { return it.area === areaId; });
+    var got = 0, ans = 0;
+    its.forEach(function (it) { var s = state.clarity.answers[it.id]; if (s) { ans++; got += (s === 'done' ? 2 : s === 'partial' ? 1 : 0); } });
+    return ans ? Math.round(got / (its.length * 2) * 100) : null;
+  }
+  var CL_LABEL = {
+    S: 'S등급 · AI가 가격·옵션·배송·반품을 정확히 읽고 답할 수 있습니다.',
+    A: 'A등급 · 거의 명확합니다. 애매한 1~2항목만 다듬으세요.',
+    B: 'B등급 · 기본 정보는 있습니다. 배송·반품 조건을 숫자로 보강하세요.',
+    C: 'C등급 · AI가 답을 못 하거나 잘못 안내할 수 있습니다. 4개 영역을 빠짐없이 채우세요.',
+    D: 'D등급 · 상품 데이터가 너무 모호합니다. 가격 총액과 배송·반품 기간부터 적으세요.'
+  };
+  function renderClarityItems() {
+    var html = '';
+    CL_AREAS.forEach(function (area) {
+      var items = CL_ITEMS.filter(function (it) { return it.area === area.id; });
+      html += '<section class="area-card" id="cl-area-' + area.id + '" data-cl-card="' + area.id + '">' +
+        '<div class="area-head"><span class="area-emoji" aria-hidden="true">' + area.emoji + '</span>' +
+        '<div><h3>' + esc(area.name) + '<span class="area-en">' + esc(area.en) + '</span></h3><p>' + esc(area.desc) + '</p></div></div>' +
+        '<div class="area-body">';
+      items.forEach(function (it) {
+        var cur = state.clarity.answers[it.id] || '';
+        html += '<div class="item" id="cl-item-' + it.id + '" data-cl-item="' + it.id + '">' +
+          '<div class="item-head"><span class="item-code">' + esc(it.code) + '</span><span class="item-title">' + esc(it.title) + '</span></div>' +
+          '<p class="item-desc">' + esc(it.desc) + '</p>' +
+          '<div class="item-foot"><div class="seg" role="group" aria-label="' + esc(it.code) + ' 평가">' +
+            '<button type="button" class="seg-btn" data-cl-id="' + it.id + '" data-status="done" aria-pressed="' + (cur === 'done') + '">명확</button>' +
+            '<button type="button" class="seg-btn" data-cl-id="' + it.id + '" data-status="partial" aria-pressed="' + (cur === 'partial') + '">애매</button>' +
+            '<button type="button" class="seg-btn" data-cl-id="' + it.id + '" data-status="fail" aria-pressed="' + (cur === 'fail') + '">없음</button>' +
+          '</div><span class="item-guide"><b>보완 가이드</b> ' + esc(it.guide) + '</span></div></div>';
+      });
+      html += '</div></section>';
+    });
+    $('clGroups').innerHTML = html;
+  }
+  function clarityDescExample() {
+    var d = state.profile;
+    var store = String(d.store || '').trim() || '내 스토어';
+    var brand = String(d.brand || '').trim() || store;
+    var prod = String(d.product || '').trim() || '대표 상품';
+    var price = Number(d.price || 0) > 0 ? fmtNum(d.price) + '원' : '가격 확인 필요';
+    var shipFee = Number(d.shipFee || 0) === 0 ? '무료배송' : '배송비 ' + fmtNum(d.shipFee) + '원';
+    var shipDays = d.shipDays ? '출고 후 영업일 ' + d.shipDays + '일 이내 도착' : '도착 예정일 확인 필요';
+    var ret = '교환·환불 ' + (d.returnDays || 7) + '일 이내 (' + (d.returnShip === 'seller' ? '상품 하자·오배송은 판매자 부담' : '단순 변심 반품비 구매자 부담') + ')';
+    var stock = d.stock === 'instock' ? '판매중' : d.stock === 'preorder' ? '예약 판매' : '품절';
+    var desc = String(d.desc || '').trim();
+    var L = [];
+    L.push('[' + prod + ' — AI가 읽기 좋은 상품 설명 예시]');
+    L.push('');
+    L.push(brand + ' ' + prod + ' — ' + (desc || '한 줄 소개를 입력하세요.'));
+    L.push('');
+    L.push('· 가격: ' + price + ' (' + (Number(d.price || 0) > 0 ? '부가세 포함 여부는 결제 화면에 표시' : '가격 입력 필요') + ')');
+    L.push('· 배송: ' + shipFee + ' · ' + shipDays);
+    L.push('· 재고: ' + stock);
+    L.push('· 교환·환불: ' + ret + ' · 개봉 후·주문제작 상품은 환불 불가');
+    L.push('· 이런 분께: ' + (desc ? desc.slice(0, 60) : '누가·언제 쓰는지 한 문장으로 적어 주세요.'));
+    L.push('');
+    L.push('※ 실제 상품 정보로 고친 뒤 상세페이지 첫 문단에 붙이세요. 이 문장은 AI 검색·쇼핑 에이전트가 가격·배송·반품을 한 번에 읽는 형식입니다.');
+    return L.join('\n');
+  }
+  function renderClarity() {
+    var c = calcClarity();
+    $('clScore').textContent = String(c.score);
+    $('clGrade').textContent = c.grade; $('clGrade').className = 'grade-badge g-' + c.grade;
+    $('clLabel').textContent = c.answered ? CL_LABEL[c.grade] : '아직 평가 전 — 10문항을 선택하면 명확도 점수가 실시간으로 계산됩니다.';
+    $('clBar').style.width = c.score + '%';
+    $('clDone').textContent = String(c.done); $('clPartial').textContent = String(c.partial);
+    $('clFail').textContent = String(c.fail); $('clUnanswered').textContent = String(c.unanswered);
+    var bars = '';
+    CL_AREAS.forEach(function (area) {
+      var pct = clarityAreaScore(area.id);
+      bars += '<div class="area-row"><span class="an" title="' + esc(area.name) + '">' + esc(CL_AREA_SHORT[area.id]) + '</span>' +
+        '<span class="area-track"><span class="area-fill" style="width:' + (pct === null ? 0 : pct) + '%"></span></span>' +
+        '<span class="area-val">' + (pct === null ? '—' : pct) + '</span></div>';
+    });
+    $('clBars').innerHTML = bars;
+    var btns = $('clGroups').querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i]; b.setAttribute('aria-pressed', state.clarity.answers[b.getAttribute('data-cl-id')] === b.getAttribute('data-status') ? 'true' : 'false');
+    }
+    var list = [];
+    CL_ITEMS.forEach(function (it, idx) {
+      var s = state.clarity.answers[it.id];
+      if (!s) return;
+      var loss = 2 - (s === 'done' ? 2 : s === 'partial' ? 1 : 0);
+      if (loss > 0) list.push({ it: it, loss: loss, idx: idx });
+    });
+    list.sort(function (a, b) { return (b.loss - a.loss) || (a.idx - b.idx); });
+    var top = list.slice(0, 3), th = '';
+    if (!c.answered) th = '<li class="top5-empty">아직 평가한 항목이 없습니다. 아래 10문항에서 명확·애매·없음을 골라 주세요.</li>';
+    else if (!top.length) th = '<li class="top5-empty">부족 항목이 없습니다. AI가 우리 상품을 정확히 이해할 수 있습니다 🎉</li>';
+    else top.forEach(function (t, k) {
+      th += '<li><span class="t5-rank">' + (k + 1) + '</span><div><button type="button" class="t5-title" data-cl-jump="' + t.it.id + '">' + esc(t.it.code + ' ' + t.it.title) + '</button>' +
+        '<p class="t5-guide">' + esc(t.it.guide) + '</p></div><span class="t5-loss">-' + t.loss + '점</span></li>';
+    });
+    $('clTop').innerHTML = th;
+
+    // 상황·분위기 질문 3종
+    var d = state.profile;
+    var prod = String(d.product || '').trim() || '대표 상품';
+    var store = String(d.store || '').trim() || '내 스토어';
+    var price = Number(d.price || 0) > 0 ? fmtNum(d.price) + '원' : '가격 미입력';
+    var sf = Number(d.shipFee || 0) === 0 ? '무료배송' : '배송비 ' + fmtNum(d.shipFee) + '원';
+    var sd = d.shipDays || 3, rd = d.returnDays || 7;
+    var shScore = clarityAreaScore('shipping'), rtScore = clarityAreaScore('return'), prScore = clarityAreaScore('price'), opScore = clarityAreaScore('option');
+    function badgeOf(v) { if (v === null) return '<span class="badge">진단 전</span>'; return v >= 67 ? '<span class="badge ok">답할 수 있음</span>' : v >= 34 ? '<span class="badge" style="background:var(--amber-soft);color:var(--amber)">부분 답변</span>' : '<span class="badge" style="background:var(--red-soft);color:var(--red)">보완 필요</span>'; }
+    var qs = [
+      { q: '“주말에 선물로 보낼 만한 상품 있어?”', a: '「' + prod + '」 ' + price + '. ' + sf + '로 출고 후 영업일 ' + sd + '일 내 도착하며, 교환·환불은 ' + rd + '일 이내 가능합니다. 선물 포장 가능 여부는 상품 옵션을 확인해 주세요.', b: badgeOf(shScore !== null && rtScore !== null ? Math.min(shScore, rtScore) : (shScore !== null ? shScore : rtScore)) },
+      { q: '“가성비 좋은 거 뭐야? 총 얼마야?”', a: '「' + prod + '」 ' + price + (Number(d.shipFee || 0) > 0 ? ' + 배송비 ' + fmtNum(d.shipFee) + '원' : ' (무료배송)') + ' = 총 ' + (Number(d.price || 0) > 0 ? fmtNum(Number(d.price || 0) + Number(d.shipFee || 0)) + '원' : '가격 확인 필요') + '. 할인·쿠폰 적용 후 금액은 결제 화면에서 확인됩니다.', b: badgeOf(prScore) },
+      { q: '“어떤 분위기·느낌의 매장이야?”', a: store + ' — ' + (String(d.desc || '').trim() || '스토어 한 줄 소개를 입력하면 여기에 들어갑니다.') + ' (' + (d.category || '카테고리') + ' 분야)', b: badgeOf(opScore !== null && prScore !== null ? Math.round((opScore + prScore) / 2) : (prScore !== null ? prScore : opScore)) }
+    ];
+    var qh = '';
+    qs.forEach(function (x) {
+      qh += '<div class="item"><div class="item-head"><span class="item-code">질문</span><span class="item-title">' + esc(x.q) + '</span></div>' +
+        '<p class="item-desc">' + esc(x.a) + '</p><div class="item-foot">' + x.b + ' <span style="font-size:12px;color:var(--muted)">위 Clarity 진단 결과 기준</span></div></div>';
+    });
+    $('clQuestions').innerHTML = qh;
+    $('clDescOut').textContent = clarityDescExample();
+  }
+
+  /* ---------- 이벤트 연결 (v2.0) ---------- */
+  function bindExtraEvents() {
+    var gg = $('geoGroups');
+    if (gg) gg.addEventListener('click', function (ev) {
+      var el = ev.target;
+      while (el && el !== this && !(el.classList && el.classList.contains('seg-btn'))) el = el.parentNode;
+      if (!el || el === this) return;
+      var id = el.getAttribute('data-geo-id'), st = el.getAttribute('data-status');
+      if (!id || !STATUS_SCORE.hasOwnProperty(st)) return;
+      if (state.geo.answers[id] === st) delete state.geo.answers[id]; else state.geo.answers[id] = st;
+      saveState(); syncGeoUI();
+    });
+    var gt = $('geoTop');
+    if (gt) gt.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-geo-jump]') : null;
+      if (!b) return;
+      var node = $('geo-item-' + b.getAttribute('data-geo-jump'));
+      if (node) try { node.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    });
+    $('resetGeoBtn').addEventListener('click', function () { state.geo.answers = {}; saveState(); syncGeoUI(); toast('GEO 진단을 초기화했어요'); });
+
+    var cartMap = { gSite: 'site', gPattern: 'pattern', gParamId: 'paramId', gParamQty: 'paramQty', gParamOpt: 'paramOpt', gOptExample: 'optExample' };
+    Object.keys(cartMap).forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.addEventListener('input', function () { state.geo.cart[cartMap[id]] = el.value; saveState(); renderGeoCart(); });
+    });
+    $('geoSampleBtn').addEventListener('click', function () {
+      state.geo.cart.site = state.profile.site || 'badagyeol.example';
+      state.geo.cart.pattern = 'https://{site}/product/{id}';
+      state.geo.cart.paramId = 'product'; state.geo.cart.paramQty = 'qty'; state.geo.cart.paramOpt = 'option';
+      state.geo.cart.optExample = 'COLOR-CREAM';
+      saveState(); renderGeoCart(); toast('장바구니 연동 예시값을 채웠어요');
+    });
+    $('geoStepList').addEventListener('change', function (ev) {
+      var el = ev.target;
+      if (!el || !el.getAttribute) return;
+      var id = el.getAttribute('data-geo-step'); if (!id) return;
+      state.geo.steps[id] = !!el.checked; saveState(); renderGeoCart();
+    });
+    $('geoCopyLinkBtn').addEventListener('click', function () { copyOrFallback(geoHandoffData().url, '장바구니 딥링크를 복사했어요 ✓'); });
+    $('geoCopyHandoffBtn').addEventListener('click', function () { copyOrFallback(JSON.stringify(geoHandoffData().handoff, null, 2), 'cart-handoff.json을 복사했어요 ✓'); });
+    $('geoDlHandoffBtn').addEventListener('click', function () {
+      if (downloadText('cart-handoff.json', JSON.stringify(geoHandoffData().handoff, null, 2), 'application/json')) toast('cart-handoff.json을 내려받았어요');
+    });
+
+    var cg = $('clGroups');
+    if (cg) cg.addEventListener('click', function (ev) {
+      var el = ev.target;
+      while (el && el !== this && !(el.classList && el.classList.contains('seg-btn'))) el = el.parentNode;
+      if (!el || el === this) return;
+      var id = el.getAttribute('data-cl-id'), st = el.getAttribute('data-status');
+      if (!id || !STATUS_SCORE.hasOwnProperty(st)) return;
+      if (state.clarity.answers[id] === st) delete state.clarity.answers[id]; else state.clarity.answers[id] = st;
+      saveState(); renderClarity();
+    });
+    var ct = $('clTop');
+    if (ct) ct.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-cl-jump]') : null;
+      if (!b) return;
+      var node = $('cl-item-' + b.getAttribute('data-cl-jump'));
+      if (node) try { node.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    });
+    $('resetClBtn').addEventListener('click', function () { state.clarity.answers = {}; saveState(); renderClarity(); toast('명확도 진단을 초기화했어요'); });
+    $('clCopyDescBtn').addEventListener('click', function () { copyOrFallback(clarityDescExample(), '상품 설명 예시를 복사했어요 ✓'); });
+    $('clDlDescBtn').addEventListener('click', function () {
+      if (downloadText('product-description-example.txt', clarityDescExample(), 'text/plain')) toast('상품 설명 예시를 내려받았어요');
+    });
+    // 스토어 기본 정보를 바꾸면 명확도 질문·설명 예시도 갱신
+    ['pStore', 'pBrand', 'pProduct', 'pPrice', 'pShipFee', 'pShipDays', 'pReturnDays', 'pReturnShip', 'pDesc', 'pSite', 'pStock'].forEach(function (id) {
+      var el = $(id); if (el) el.addEventListener('input', function () { try { renderClarity(); renderGeoCart(); } catch (e) {} });
+    });
+  }
+
   /* ───────── 이벤트 연결 ───────── */
   function bindEvents() {
     // 진단 세그먼트
@@ -2185,7 +2768,10 @@ var STATUS_LABEL = { done: '완료', partial: '부분', fail: '미흡' };
       state.checks = {};
       state.products = [defaultProduct()];
       state.generated = false;
+      state.geo = defaultGeoState();
+      state.clarity = defaultClarityState();
       lastGenerated = null;
+      renderGeoItems(); renderClarityItems(); syncGeoUI(); renderGeoCart(); renderClarity();
       fillProfileForm();
       renderProducts();
       syncCheckUI();
@@ -2233,7 +2819,9 @@ var STATUS_LABEL = { done: '완료', partial: '부분', fail: '미흡' };
       var r = profileData();
       if (r.ok) renderGenerated();
     }
+    renderGeoItems(); renderClarityItems(); syncGeoUI(); renderGeoCart(); renderClarity();
     bindEvents();
+    bindExtraEvents();
     bindInstall();
     registerSW();
   }

@@ -538,6 +538,9 @@ table.cmp td b{font-weight:900}
       <button type="button" class="tab-btn active" role="tab" id="tab-dash" aria-controls="panel-dash" aria-selected="true" data-tab="dash"><span class="tab-ico" data-ico="dash"></span>대시보드</button>
       <button type="button" class="tab-btn" role="tab" id="tab-catalog" aria-controls="panel-catalog" aria-selected="false" data-tab="catalog"><span class="tab-ico" data-ico="catalog"></span>카탈로그</button>
       <button type="button" class="tab-btn" role="tab" id="tab-protocols" aria-controls="panel-protocols" aria-selected="false" data-tab="protocols"><span class="tab-ico" data-ico="plug"></span>3대 규격</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-agentpack" aria-controls="panel-agentpack" aria-selected="false" data-tab="agentpack"><span class="tab-ico" data-ico="doc"></span>AI 입점팩</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-approve" aria-controls="panel-approve" aria-selected="false" data-tab="approve"><span class="tab-ico" data-ico="finger"></span>승인 결제</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" data-tab="ops"><span class="tab-ico" data-ico="truck"></span>채널·매장</button>
       <button type="button" class="tab-btn" role="tab" id="tab-sim" aria-controls="panel-sim" aria-selected="false" data-tab="sim"><span class="tab-ico" data-ico="chat"></span>주문 시뮬</button>
       <button type="button" class="tab-btn" role="tab" id="tab-guard" aria-controls="panel-guard" aria-selected="false" data-tab="guard"><span class="tab-ico" data-ico="shield"></span>가드레일</button>
       <button type="button" class="tab-btn" role="tab" id="tab-fees" aria-controls="panel-fees" aria-selected="false" data-tab="fees"><span class="tab-ico" data-ico="chart"></span>수수료 비교</button>
@@ -957,6 +960,316 @@ table.cmp td b{font-weight:900}
 </section>
 
 <!-- ============ 10. 설정 ============ -->
+<!-- ============ 11A. AI 입점팩 (v2.0 · 23-1 · 13-5 · 11-1 · 16-4) ============ -->
+<section class="panel" id="panel-agentpack" role="tabpanel" aria-labelledby="tab-agentpack">
+
+  <div class="card" data-mod="23-1" id="mod-23-1">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="doc"></span>AI 에이전트 입점팩 — llms.txt · Markdown/JSON 카탈로그 <span class="badge blue">23-1</span></h3>
+      <p class="card-sub">매장 정보·실시간 재고·가격을 AI 에이전트가 읽는 3종 파일로 자동 생성하고, 필수 항목 누락을 검증합니다.</p></div>
+      <div class="card-actions"><span class="badge green" id="apScore">검증 전</span></div>
+    </div>
+    <div class="field">
+      <label>입점팩 미리보기 파일</label>
+      <div class="chips" id="apTabs">
+        <button type="button" class="chip on" data-ap="llms">llms.txt</button>
+        <button type="button" class="chip" data-ap="md">catalog.md</button>
+        <button type="button" class="chip" data-ap="json">catalog.json</button>
+      </div>
+    </div>
+    <div class="code-wrap mt8">
+      <div class="code-bar"><span class="code-file" id="apFileName">llms.txt</span><span class="spacer"></span>
+        <span class="chips" id="apBtns">
+          <button type="button" class="chip" data-ap-copy="llms">llms.txt 복사</button>
+          <button type="button" class="chip" data-ap-copy="md">catalog.md 복사</button>
+          <button type="button" class="chip" data-ap-copy="json">catalog.json 복사</button>
+          <button type="button" class="chip" data-ap-dl="llms">llms.txt 저장</button>
+          <button type="button" class="chip" data-ap-dl="md">catalog.md 저장</button>
+          <button type="button" class="chip" data-ap-dl="json">catalog.json 저장</button>
+        </span>
+      </div>
+      <pre class="preview-box mono mb0" id="apOut" style="background:#0F172A;color:#DCEBFF;border:0;border-radius:0;max-height:340px;overflow:auto;white-space:pre" aria-label="AI 에이전트 입점팩 미리보기"></pre>
+    </div>
+    <div class="mini-card"><div class="mini-row"><b>입점팩 검증 체크리스트</b><span class="tiny muted">게시 전에 모든 항목을 채우면 100점</span></div><div class="chk-list mt8" id="apChk"></div></div>
+    <div class="notice mt12"><span class="n-ico" data-ico="info"></span><span>생성 파일은 <code>llms.txt</code>·<code>catalog.md</code>·<code>catalog.json</code> 이름으로 매장 도메인 루트에 올리는 <strong>초안</strong>입니다. llms.txt는 아직 사실상 관례이며 공식 표준이 아닙니다. 실제 주소·가격·재고와 맞는지 게시 전에 사람이 확인하세요.</span></div>
+  </div>
+
+  <div class="card mt16" data-mod="13-5" id="mod-13-5">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="plug"></span>실시간 MCP 카탈로그 스키마 변환·검증기 <span class="badge blue">13-5</span></h3>
+      <p class="card-sub">피드 업로드 없이 실시간 카탈로그·재고·장바구니를 MCP 리소스·도구 스키마로 변환하고 검증합니다. 붙여넣은 외부 피드(JSON)도 필드 자동 매핑합니다.</p></div>
+      <div class="card-actions"><span class="badge slate" id="mcpBadge">변환 전</span></div>
+    </div>
+    <div class="field"><label for="mcpFeed">외부 상품 피드 붙여넣기 (선택 · 비우면 「내 카탈로그」 사용)</label>
+      <textarea class="inp" id="mcpFeed" placeholder='예: [{"sku":"A-01","title":"아메리카노 원두 500g","price":"18000","stock":12,"category":"원두"}, …] 또는 {"products":[…]}'></textarea>
+      <span class="hint">인식 필드: sku/id/productId/code · name/title/productName · price(객체면 price.amount) · stock/inventory/quantity · category · description/desc · options</span>
+    </div>
+    <div class="row mt8">
+      <button type="button" class="btn teal sm" id="btnMcpConvert"><span data-ico="sparkle"></span>변환·검증</button>
+      <button type="button" class="btn sm" id="btnMcpCopy"><span data-ico="copy"></span>JSON 복사</button>
+      <button type="button" class="btn sm" id="btnMcpDl"><span data-ico="download"></span>mcp-catalog.json 저장</button>
+      <button type="button" class="btn ghost sm" id="btnMcpClear"><span data-ico="reset"></span>붙여넣기 비우기</button>
+    </div>
+    <div class="chk-list mt12" id="mcpChk"></div>
+    <div class="code-wrap mt12">
+      <div class="code-bar"><span class="code-file">mcp-catalog.json</span></div>
+      <pre class="preview-box mono mb0" id="mcpOut" style="background:#0F172A;color:#DCEBFF;border:0;border-radius:0;max-height:340px;overflow:auto;white-space:pre" aria-label="MCP 카탈로그 JSON 미리보기"></pre>
+    </div>
+  </div>
+
+  <div class="card mt16" data-mod="11-1" id="mod-11-1">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="link"></span>WebMCP 체크아웃 JSON 생성기 · QR 승인 시나리오 <span class="badge blue">11-1</span></h3>
+      <p class="card-sub">웹페이지가 AI 에이전트에 「주문 초안만 만들고, 고객이 QR로 확인·승인한 뒤에만 확정」하는 도구를 안내하는 WebMCP 초안 JSON과 승인 시나리오를 만듭니다.</p></div>
+    </div>
+    <div class="grid g2">
+      <div>
+        <div class="field"><label for="wmAmt">승인 금액</label><div class="inp-group"><input class="inp" id="wmAmt" type="number" min="0" step="1000" data-v2="webmcp.amount" data-type="num"><span class="inp-suffix">원</span></div></div>
+        <div class="field mt12"><label>QR 승인 페이로드 문자열 (예시)</label>
+          <div class="preview-box mono" id="wmPayload" style="min-height:64px;font-size:.78rem"></div>
+          <div class="row mt8">
+            <button type="button" class="btn sm" id="btnWmCopyPayload"><span data-ico="copy"></span>페이로드 복사</button>
+            <button type="button" class="btn teal sm" id="btnWmApprove"><span data-ico="finger"></span>QR 승인 시뮬레이션 실행</button>
+          </div>
+        </div>
+        <div class="mini-card"><div class="mini-row"><b>승인 시나리오 기록</b><button type="button" class="btn ghost sm" id="btnWmClear">기록 비우기</button></div>
+          <div id="wmLog"></div>
+        </div>
+        <div class="tiny muted mt8" id="wmSupport"></div>
+      </div>
+      <div>
+        <div class="code-wrap">
+          <div class="code-bar"><span class="code-file">webmcp-checkout.json</span><span class="spacer"></span>
+            <button type="button" class="chip" id="btnWmCopyJson">복사</button>
+            <button type="button" class="chip" id="btnWmDlJson">저장</button>
+          </div>
+          <pre class="preview-box mono mb0" id="wmOut" style="background:#0F172A;color:#DCEBFF;border:0;border-radius:0;max-height:400px;overflow:auto;white-space:pre" aria-label="WebMCP 체크아웃 JSON"></pre>
+        </div>
+      </div>
+    </div>
+    <div class="mini-card"><div class="mini-row"><b>QR 승인 시나리오 6단계</b></div>
+      <div class="small" style="white-space:pre-wrap">① 고객이 AI에게 “장바구니에 담아줘” 요청 → ② 매장 페이지가 checkout.prepare 도구(위 JSON)를 제공 → ③ AI는 주문 초안·금액·만료 시각만 받고 결제는 하지 않음 → ④ 화면에 QR(위 페이로드)을 표시 → ⑤ 고객이 휴대폰으로 스캔해 금액·상품을 확인하고 승인 → ⑥ 매장은 1회용 토큰을 확인한 뒤 주문 확정·영수증 발급.</div>
+    </div>
+    <div class="notice warn mt12"><span class="n-ico" data-ico="alert"></span><span><strong>정직한 한계:</strong> WebMCP는 아직 초안 단계의 브라우저 제안 기술이라 이 앱은 실제 브라우저 에이전트 연동·QR 이미지 생성·결제를 하지 않습니다. 위 JSON과 페이로드는 설계 예시이며, QR 이미지는 별도 QR 도구에 페이로드를 넣어 만드세요.</span></div>
+  </div>
+
+  <div class="card mt16" data-mod="16-4" id="mod-16-4">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="grid"></span>운영 도구 통합 현황판 · MCP 직결 올인원 상점 킷 <span class="badge blue">16-4</span></h3>
+      <p class="card-sub">흩어진 쇼핑몰 운영 도구 12가지를 한 판에 놓고 사용 상태와 MCP 직결 여부를 표시하면, 통합 점수와 올인원 상점 킷 매니페스트(JSON)를 만들어 줍니다.</p></div>
+      <div class="card-actions"><span class="badge slate" id="opsScore">통합 0점</span></div>
+    </div>
+    <div class="grid g2" id="opsBoard"></div>
+    <div class="code-wrap mt12">
+      <div class="code-bar"><span class="code-file">store-kit-manifest.json</span><span class="spacer"></span>
+        <button type="button" class="chip" id="btnOpsCopy">복사</button>
+        <button type="button" class="chip" id="btnOpsDl">저장</button>
+      </div>
+      <pre class="preview-box mono mb0" id="opsOut" style="background:#0F172A;color:#DCEBFF;border:0;border-radius:0;max-height:300px;overflow:auto;white-space:pre" aria-label="올인원 상점 킷 매니페스트"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11B. 승인 결제 (v2.0 · 5-3 · 25-5 · 36-2 · 34-3) ============ -->
+<section class="panel" id="panel-approve" role="tabpanel" aria-labelledby="tab-approve">
+
+  <div class="card" data-mod="5-3" id="mod-5-3">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="finger"></span>AI 대리 주문 동의서 · 금액/기간 한도표 빌더 <span class="badge blue">5-3</span></h3>
+      <p class="card-sub">사전 승인 한도 안에서 AI 비서가 재입고·정기 주문을 대신하도록, 금액·유효기간·재주문 트리거를 담은 동의서와 한도표를 만듭니다.</p></div>
+    </div>
+    <div class="grid g3">
+      <div class="field"><label for="mndClient">위임자(고객) 이름</label><input class="inp" id="mndClient" data-v2="mandate.clientName" maxlength="40" placeholder="예: 박* 님"></div>
+      <div class="field"><label for="mndAsst">대리 AI 이름</label><input class="inp" id="mndAsst" data-v2="mandate.assistantName" maxlength="40" placeholder="예: AI 비서"></div>
+      <div class="field"><label for="mndCycle">재주문 주기</label><select class="inp" id="mndCycle" data-v2="mandate.cycle"><option value="weekly">매주 1회</option><option value="biweekly">격주 1회</option><option value="monthly">매월 1회</option></select></div>
+      <div class="field"><label for="mndPer">1회 주문 한도</label><div class="inp-group"><input class="inp" id="mndPer" type="number" min="0" step="1000" data-v2="mandate.perOrder" data-type="num"><span class="inp-suffix">원</span></div></div>
+      <div class="field"><label for="mndMonth">월 누적 한도</label><div class="inp-group"><input class="inp" id="mndMonth" type="number" min="0" step="1000" data-v2="mandate.monthly" data-type="num"><span class="inp-suffix">원</span></div></div>
+      <div class="field"><label for="mndCats">허용 품목·카테고리</label><input class="inp" id="mndCats" data-v2="mandate.categories" placeholder="비우면 매장 전체 (예외 제외)"></div>
+      <div class="field"><label for="mndStart">위임 시작일</label><input class="inp" id="mndStart" type="date" data-v2="mandate.startDate"></div>
+      <div class="field"><label for="mndEnd">위임 종료일</label><input class="inp" id="mndEnd" type="date" data-v2="mandate.endDate"></div>
+      <div class="field"><label for="mndTrigger">재주문 트리거 문구</label><input class="inp" id="mndTrigger" data-v2="mandate.trigger" maxlength="60" placeholder="예: 재고가 2개 이하일 때"></div>
+      <div class="field" style="grid-column:1/-1"><label for="mndEsc">한도 초과 시 처리</label><input class="inp" id="mndEsc" data-v2="mandate.escalation" maxlength="60" placeholder="예: 본인 승인 요청 후 대기"></div>
+    </div>
+    <div class="mini-card"><div class="mini-row"><b>한도 판정 테스트</b><span class="tiny muted">지금 위임 규칙으로 이 금액이 자동 진행되는지 확인</span></div>
+      <div class="row mt8"><div class="inp-group" style="max-width:240px"><input class="inp" id="mndTestAmt" type="number" min="0" step="1000" value="20000" aria-label="한도 판정 테스트 금액"><span class="inp-suffix">원</span></div></div>
+      <div class="notice mt8" id="mndTestRes">금액을 입력해 주세요.</div>
+    </div>
+    <div class="row mt12">
+      <button type="button" class="btn teal sm" id="btnMndCopy"><span data-ico="copy"></span>동의서·한도표 복사</button>
+      <button type="button" class="btn sm" id="btnMndDl"><span data-ico="download"></span>ai-order-mandate.txt 저장</button>
+    </div>
+    <div class="preview-box mono mt12" id="mndOut" style="white-space:pre-wrap;min-height:200px" aria-label="AI 대리 주문 동의서 미리보기"></div>
+    <div class="notice warn mt12"><span class="n-ico" data-ico="alert"></span><span>동의서는 초안입니다. 실제 위임 결제에는 카드 정보 저장 금지·철회 절차·분쟁 처리 조항을 법률 검토 후 확정하세요.</span></div>
+  </div>
+
+  <div class="card mt16" data-mod="25-5" id="mod-25-5">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="lock"></span>카드번호 미노출 결제 링크 · 최종 승인 표준 동선 가이드 <span class="badge blue">25-5</span></h3>
+      <p class="card-sub">AI가 카드번호를 보지 않도록 「주문 요약 → 1회용 결제 링크 → 결제사 화면 카드 입력 → 콜백 확인 → 최종 승인 → 영수증」 6단계 표준 동선과 예시 링크를 만듭니다.</p></div>
+      <div class="card-actions"><span class="badge slate" id="payScore">동선 0/6</span></div>
+    </div>
+    <div class="grid g2">
+      <div>
+        <div class="field"><label>표준 동선 체크리스트</label><div class="grid" id="paySteps" style="gap:6px"></div></div>
+        <div class="row mt8"><button type="button" class="btn ghost sm" id="btnPayCopyFlow"><span data-ico="copy"></span>표준 동선 가이드 복사</button></div>
+      </div>
+      <div>
+        <div class="grid g2">
+          <div class="field"><label for="payAmt">결제 금액</label><div class="inp-group"><input class="inp" id="payAmt" type="number" min="0" step="1000" data-v2="pay25.amount" data-type="num"><span class="inp-suffix">원</span></div></div>
+          <div class="field"><label for="payTtl">링크 유효 시간</label><div class="inp-group"><input class="inp" id="payTtl" type="number" min="1" max="60" step="1" data-v2="pay25.ttl" data-type="num"><span class="inp-suffix">분</span></div></div>
+        </div>
+        <div class="row mt8">
+          <button type="button" class="btn teal sm" id="btnPayLink"><span data-ico="link"></span>1회용 결제 링크 생성</button>
+          <button type="button" class="btn sm" id="btnPayLinkCopy"><span data-ico="copy"></span>링크 복사</button>
+        </div>
+        <div class="preview-box mono mt8" id="payLinkOut" style="min-height:56px;font-size:.78rem;white-space:pre-wrap"></div>
+        <div class="tiny muted mt8" id="payLinkMeta"></div>
+        <div class="mini-card"><div class="mini-row"><b>절대 하지 않는 것</b></div>
+          <div class="chk-list mt8">
+            <div class="chk-item no"><span class="ci">✕</span><span>채팅·메신저·이메일로 카드번호·CVC·비밀번호·신분증·OTP 받기</span></div>
+            <div class="chk-item no"><span class="ci">✕</span><span>AI 대화 기록·메모에 카드 정보 저장하기</span></div>
+            <div class="chk-item no"><span class="ci">✕</span><span>금액을 확인하지 않은 자동 결제·타인 카드 대리 결제</span></div>
+            <div class="chk-item ok"><span class="ci">✓</span><span>결제 링크는 1회용 토큰 + 만료 시간, 승인 기록은 금액·시각만 보관</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt16" data-mod="36-2" id="mod-36-2">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="clock"></span>총액 확정 견적 고정(15분 유효) · 숨은 옵션 제거 체크 · 승인 기록 <span class="badge blue">36-2</span></h3>
+      <p class="card-sub">총액을 15분간 고정하고 1회용 토큰으로 승인 기록을 남깁니다. 결제 전에 숨은 유료 옵션(배송비·포장비·부가세·수수료)을 하나씩 확인합니다.</p></div>
+      <div class="card-actions"><span class="badge slate" id="qTimer">고정된 견적 없음</span></div>
+    </div>
+    <div class="grid g2">
+      <div>
+        <div class="field"><label for="qProduct">상품</label><select class="inp" id="qProduct" data-v2="quote.productId"></select></div>
+        <div class="grid g3">
+          <div class="field"><label for="qQty">수량</label><div class="inp-group"><input class="inp" id="qQty" type="number" min="1" step="1" data-v2="quote.qty" data-type="num"><span class="inp-suffix">개</span></div></div>
+          <div class="field"><label for="qOptFee">옵션 추가금</label><div class="inp-group"><input class="inp" id="qOptFee" type="number" min="0" step="500" data-v2="quote.optionFee" data-type="num"><span class="inp-suffix">원</span></div></div>
+          <div class="field"><label for="qDel">배송비</label><div class="inp-group"><input class="inp" id="qDel" type="number" min="0" step="500" data-v2="quote.deliveryFee" data-type="num"><span class="inp-suffix">원</span></div></div>
+          <div class="field"><label for="qPack">포장비</label><div class="inp-group"><input class="inp" id="qPack" type="number" min="0" step="500" data-v2="quote.packingFee" data-type="num"><span class="inp-suffix">원</span></div></div>
+          <div class="field"><label for="qDisc">할인</label><div class="inp-group"><input class="inp" id="qDisc" type="number" min="0" step="500" data-v2="quote.discount" data-type="num"><span class="inp-suffix">원</span></div></div>
+          <div class="field"><label>부가세</label><label class="check" id="qTaxWrap"><input type="checkbox" data-v2="quote.taxIncl"><span>총액에 부가세 포함</span></label></div>
+        </div>
+        <div class="mini-card" id="qBreak"></div>
+        <div class="row mt8">
+          <button type="button" class="btn teal sm" id="btnQuoteFix"><span data-ico="clock"></span>견적 고정 (15분)</button>
+          <button type="button" class="btn sm" id="btnQuoteApprove"><span data-ico="check"></span>승인으로 기록</button>
+          <button type="button" class="btn ghost sm" id="btnQuoteUnfix"><span data-ico="reset"></span>고정 해제</button>
+        </div>
+        <div class="tiny muted mt8" id="qFixInfo"></div>
+      </div>
+      <div>
+        <div class="field"><label>숨은 유료 옵션 제거 체크 <span class="badge amber" id="qHideBadge" style="margin-left:4px">확인 필요</span></label><div class="grid" id="qHides" style="gap:6px"></div></div>
+        <div class="mini-card"><div class="mini-row"><b>승인 기록 (1회용 토큰)</b></div><div id="qLog"></div></div>
+      </div>
+    </div>
+    <div class="notice warn mt12"><span class="n-ico" data-ico="alert"></span><span>견적 고정·토큰·승인 기록은 이 브라우저 안의 <strong>시뮬레이션</strong>입니다. 실제 견적 고정·결제 토큰 발급은 결제사·주문 서버에서 구현해야 합니다.</span></div>
+  </div>
+
+  <div class="card mt16" data-mod="34-3" id="mod-34-3">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="gauge"></span>AI 에이전트 선택·결제 대응 상품 구조화 · 재고/가격 정합 진단 <span class="badge blue">34-3</span></h3>
+      <p class="card-sub">AI 에이전트가 상품을 고르고 결제까지 이어갈 수 있게, 상품마다 이름·카테고리·가격·재고·옵션 추가금·설명·수령·환불 정보가 구조화됐는지 8항목으로 진단하고 가격·재고·쿠폰 정합 문제를 찾습니다.</p></div>
+      <div class="card-actions"><button type="button" class="btn teal sm" id="btnDiagRun"><span data-ico="sparkle"></span>진단 실행</button><span class="badge slate" id="diagScore">진단 전</span></div>
+    </div>
+    <div id="diagResult"></div>
+  </div>
+</section>
+
+<!-- ============ 11C. 채널·매장 운영 (v2.0 · 7-1 · 12-1 · 12-2 · 26-2) ============ -->
+<section class="panel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops">
+
+  <div class="card" data-mod="7-1" id="mod-7-1">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="chat"></span>메신저 채널 주문 동선 · 쿠폰 · 승인 체크리스트 템플릿 <span class="badge blue">7-1</span></h3>
+      <p class="card-sub">메신저 채팅방에서 「인사 → 추천 → 주문서 → 쿠폰 → 최종 승인 → 픽업 안내」 6단계로 주문받는 문구 템플릿과 체크리스트를 매장 정보로 자동 채웁니다.</p></div>
+      <div class="card-actions"><span class="badge slate" id="chScore">체크 0/10</span></div>
+    </div>
+    <div class="grid g2">
+      <div><div class="field"><label>주문 동선 체크리스트</label><div class="grid" id="chChecks" style="gap:6px"></div></div></div>
+      <div>
+        <div class="row mb0"><b class="small">6단계 응답 템플릿</b><span class="spacer"></span><button type="button" class="btn teal sm" id="btnChCopyAll"><span data-ico="copy"></span>전체 복사</button></div>
+        <div id="chFlow" class="mt8"></div>
+      </div>
+    </div>
+    <div class="notice mt12"><span class="n-ico" data-ico="info"></span><span>특정 메신저 서비스의 공식 API 연동이 아니라, 채팅 응대에 바로 붙여넣는 <strong>문구·체크리스트 템플릿</strong>입니다. 채팅으로 카드번호를 받지 않고 결제 링크로 넘기는 것을 기본으로 합니다.</span></div>
+  </div>
+
+  <div class="card mt16" data-mod="12-1" id="mod-12-1">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="box"></span>실재고-진열 정합 체크리스트 · 품절 보충 보드 <span class="badge blue">12-1</span></h3>
+      <p class="card-sub">전산 재고와 매장 진열대 실측 수량을 나란히 놓고 차이를 찾아냅니다. 차이가 나면 전산에 바로 반영하고, 품절·보충이 필요한 상품을 보드로 모읍니다.</p></div>
+      <div class="card-actions"><button type="button" class="btn teal sm" id="btnShelfApplyAll"><span data-ico="check"></span>차이 일괄 반영</button><span class="badge slate" id="shelfScore">정합률 —</span></div>
+    </div>
+    <div class="grid g2">
+      <div id="shelfRows" class="grid" style="gap:8px"></div>
+      <div>
+        <div class="mini-card"><div class="mini-row"><b>품절 · 보충 보드</b><span class="tiny muted">품절·진열대 0·차이 상품</span></div><div id="shelfBoard" class="mt8" style="display:grid;gap:6px"></div></div>
+        <div class="mini-card"><div class="mini-row"><b>진열대 점검 체크리스트</b></div><div class="grid mt8" id="shelfChecks" style="gap:6px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt16" data-mod="12-2" id="mod-12-2">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="truck"></span>B2B 거래처별 단가표 · 정기 재주문 문구 생성기 <span class="badge blue">12-2</span></h3>
+      <p class="card-sub">거래처마다 다른 단가·결제 조건·주기를 저장하고, 「지난번과 같은」 정기 재주문 요청 문구와 단가표를 만들어 복사합니다.</p></div>
+      <div class="card-actions"><span class="badge slate" id="b2bSum">거래처 0곳</span></div>
+    </div>
+    <div class="grid g4">
+      <div class="field"><label for="b2bName">거래처명</label><input class="inp" id="b2bName" maxlength="40" placeholder="예: 동해식자재"></div>
+      <div class="field"><label for="b2bManager">담당자</label><input class="inp" id="b2bManager" maxlength="30" placeholder="예: 김 담당"></div>
+      <div class="field"><label for="b2bItem">품목</label><input class="inp" id="b2bItem" maxlength="50" placeholder="예: 시그니처 원두 500g"></div>
+      <div class="field"><label for="b2bQty">주문 수량</label><div class="inp-group"><input class="inp" id="b2bQty" type="number" min="1" value="20"><span class="inp-suffix">개</span></div></div>
+      <div class="field"><label for="b2bBase">정상가(1개)</label><div class="inp-group"><input class="inp" id="b2bBase" type="number" min="0" step="100" value="18000"><span class="inp-suffix">원</span></div></div>
+      <div class="field"><label for="b2bUnit">거래처 단가(1개)</label><div class="inp-group"><input class="inp" id="b2bUnit" type="number" min="0" step="100" value="15300"><span class="inp-suffix">원</span></div></div>
+      <div class="field"><label for="b2bTerms">결제 조건</label><select class="inp" id="b2bTerms"><option value="prepay">선불</option><option value="eom" selected>월말 결제</option><option value="net30">30일 결제</option></select></div>
+      <div class="field"><label for="b2bCycle">주기</label><select class="inp" id="b2bCycle"><option value="weekly">매주</option><option value="biweekly">격주</option><option value="monthly" selected>매월</option></select></div>
+    </div>
+    <div class="row mt8">
+      <button type="button" class="btn teal sm" id="btnB2bAdd"><span data-ico="plus"></span>거래처 추가</button>
+      <button type="button" class="btn ghost sm" id="btnB2bSample"><span data-ico="sparkle"></span>예시 거래처 추가</button>
+    </div>
+    <div id="b2bList" class="grid g2 mt12" style="gap:8px"></div>
+  </div>
+
+  <div class="card mt16" data-mod="26-2" id="mod-26-2">
+    <div class="card-head">
+      <div><h3 class="card-title"><span class="ct-ico" data-ico="refund"></span>배달앱 수수료 절감 비교기 · 직접 주문 안내 페이지 생성기 <span class="badge blue">26-2</span></h3>
+      <p class="card-sub">배달앱 중개(수수료%+배달비)와 건당 정액 직접주문·자체 픽업의 월 비용을 비교하고, 손님이 볼 「직접 주문 안내」 페이지 HTML 초안을 만들어 줍니다.</p></div>
+    </div>
+    <div class="grid g4">
+      <div class="field"><label for="dOrders">월 주문 건수</label><div class="inp-group"><input class="inp" id="dOrders" type="number" min="0" step="10" data-v2="direct.monthlyOrders" data-type="num"><span class="inp-suffix">건</span></div></div>
+      <div class="field"><label for="dAvg">객단가</label><div class="inp-group"><input class="inp" id="dAvg" type="number" min="0" step="1000" data-v2="direct.avgOrder" data-type="num"><span class="inp-suffix">원</span></div></div>
+      <div class="field"><label for="dComm">배달앱 중개 수수료율</label><div class="inp-group"><input class="inp" id="dComm" type="number" min="0" max="40" step="0.1" data-v2="direct.appComm" data-type="num"><span class="inp-suffix">%</span></div></div>
+      <div class="field"><label for="dShare">배달앱 이용 비중</label><div class="inp-group"><input class="inp" id="dShare" type="number" min="0" max="100" step="5" data-v2="direct.appShare" data-type="num"><span class="inp-suffix">%</span></div></div>
+      <div class="field"><label for="dDel">건당 배달비(매장 부담)</label><div class="inp-group"><input class="inp" id="dDel" type="number" min="0" step="100" data-v2="direct.appDelivery" data-type="num"><span class="inp-suffix">원</span></div></div>
+      <div class="field"><label for="dFlat">건당 정액 직접주문 요금</label><div class="inp-group"><input class="inp" id="dFlat" type="number" min="0" step="100" data-v2="direct.flatFee" data-type="num"><span class="inp-suffix">원</span></div></div>
+      <div class="field"><label for="dPg">자체 결제수수료율</label><div class="inp-group"><input class="inp" id="dPg" type="number" min="0" max="10" step="0.1" data-v2="direct.ownPg" data-type="num"><span class="inp-suffix">%</span></div></div>
+      <div class="field"><label for="dMsg">주문 받는 방법 안내</label><input class="inp" id="dMsg" data-v2="direct.channelMsg" maxlength="80" placeholder="예: 전화 또는 메신저로 이름·수량·픽업 시간을 알려주세요."></div>
+    </div>
+    <div class="result-cards mt16">
+      <div class="res"><div class="r-lbl">배달앱 중개 — 월 비용</div><div class="r-val" id="dirApp">0원</div><div class="r-sub" id="dirAppSub"></div></div>
+      <div class="res hi"><div class="r-lbl">건당 정액 직접주문 — 월 비용</div><div class="r-val" id="dirFlat">0원</div><div class="r-sub" id="dirFlatSub"></div></div>
+      <div class="res"><div class="r-lbl">절감액 (월 / 연)</div><div class="r-val" id="dirSave">0원</div><div class="r-sub" id="dirSaveSub"></div></div>
+    </div>
+    <div class="mt12" id="dirTable"></div>
+    <div class="row mt12">
+      <button type="button" class="btn teal sm" id="btnDirCopyPage"><span data-ico="copy"></span>직접 주문 안내 HTML 복사</button>
+      <button type="button" class="btn sm" id="btnDirDlPage"><span data-ico="download"></span>direct-order.html 저장</button>
+    </div>
+    <div class="code-wrap mt12">
+      <div class="code-bar"><span class="code-file">direct-order.html (초안 미리보기)</span></div>
+      <pre class="preview-box mono mb0" id="directOut" style="background:#0F172A;color:#DCEBFF;border:0;border-radius:0;max-height:280px;overflow:auto;white-space:pre" aria-label="직접 주문 안내 페이지 HTML"></pre>
+    </div>
+    <div class="notice warn mt12"><span class="n-ico" data-ico="alert"></span><span>요금·배달비는 예시 값이며 실제 계약·정산과 다를 수 있습니다. 직접 주문 페이지는 정적 HTML 초안이라 실제 주문·결제 접수 기능은 없습니다.</span></div>
+  </div>
+</section>
+
+
 <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings">
   <div class="split-even">
     <div class="card">
@@ -1028,7 +1341,7 @@ table.cmp td b{font-weight:900}
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span class="foot-brand"><span id="footLogo"></span>카트브릿지 (CartBridge) v1.0</span>
+    <span class="foot-brand"><span id="footLogo"></span>카트브릿지 (CartBridge) v2.0</span>
     <p><strong>정직한 안내:</strong> 이 앱은 정적 웹앱(localStorage 기반) 설계·시뮬레이터이며 실제 카드 결제·계좌 연동·메신저 API 자동 연결을 하지 않습니다. UCP·ACP·PAP·MCP는 공개 기술 규격명이며, 생성되는 파일은 공개 문서를 참고한 예시 초안입니다. 수수료·절감액은 예시 요율 기반 참고치입니다. 「카트브릿지(CartBridge)」 정식 상표 출원 전에는 KIPRIS에서 유사 상표를 확인하세요.</p>
   </div>
 </footer>
@@ -1048,7 +1361,7 @@ const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
 const STORE_KEY = 'cartbridge.v1.data';
 const APP_NAME = '카트브릿지 (CartBridge)';
-const APP_VER = '1.0.0';
+const APP_VER = '2.0.0';
 
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function uid(prefix){ return (prefix || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -1307,7 +1620,8 @@ function emptyProject(name){
     store: { name: '', industry: 'cafe', domain: 'mystore.example', url: 'https://mystore.example', tagline: '', hours: '', pickupNote: '', parkingNote: '' },
     products: [], coupons: [], orders: [],
     points: { enabled: true, rate: 2, unit: '브릿지 포인트' },
-    safety: defaultSafety(), fee: defaultFee(), korean: defaultKorean(), policies: defaultPolicies()
+    safety: defaultSafety(), fee: defaultFee(), korean: defaultKorean(), policies: defaultPolicies(),
+    v2: defaultV2()
   };
 }
 function product(name, category, price, stock, fulfill, options, desc, refund, image){
@@ -1459,6 +1773,7 @@ function normalizeState(raw){
     p.korean.slots = Array.isArray(p.korean.slots) ? p.korean.slots : [];
     p.korean.clauses = Object.assign({}, base.korean.clauses, p.korean.clauses || {});
     p.policies = Object.assign({}, base.policies, p.policies || {});
+    p.v2 = normalizeV2(p.v2);
   });
   raw.settings = Object.assign({ font: 0 }, raw.settings || {});
   if (!raw.projects.some(p => p.id === raw.activeId)) raw.activeId = raw.projects[0].id;
@@ -2338,6 +2653,818 @@ function renderScripts(){
   injectIcons($('#scriptGrid'));
 }
 
+
+/* ==========================================================================
+   v2.0 신규 모듈 (12건 업그레이드) — AI 입점팩 · 승인 결제 · 채널·매장 운영
+   전부 브라우저 안에서만 동작 · 외부 요청 0건 · 실제 결제 없음
+   ========================================================================== */
+function defaultV2(){
+  const d = new Date(); const z = n => (n < 10 ? '0' : '') + n;
+  const end = new Date(d.getTime() + 30 * 86400000);
+  return {
+    mandate: { clientName:'', assistantName:'AI 비서', perOrder:30000, monthly:100000, startDate: todayStr(), endDate: end.getFullYear() + '-' + z(end.getMonth() + 1) + '-' + z(end.getDate()), categories:'', trigger:'재고가 2개 이하일 때', cycle:'monthly', escalation:'본인 승인 요청 후 대기', note:'' },
+    pay25: { amount: 25000, ttl: 15, link: null, flow: { s1:true, s2:false, s3:false, s4:false, s5:false, s6:false } },
+    quote: { productId:'', qty:1, optionFee:0, deliveryFee:0, packingFee:0, discount:0, taxIncl:true, hide: { ship:false, pack:false, vat:false, opt:false, fee:false, min:false }, fixed:null, log: [] },
+    channel: { checks: {} },
+    shelf: {},
+    shelfChecks: {},
+    b2b: { clients: [] },
+    direct: { monthlyOrders:300, avgOrder:18000, appComm:9.8, appShare:60, appDelivery:3000, flatFee:500, ownPg:1.5, channelMsg:'전화 또는 메신저로 이름·수량·픽업 시간을 알려주세요.' },
+    opskit: {},
+    approvals: [],
+    webmcp: { amount: 25000 }
+  };
+}
+function normalizeV2(v){
+  const b = defaultV2(); if (!v || typeof v !== 'object') return b;
+  const out = Object.assign({}, b, v);
+  out.mandate = Object.assign({}, b.mandate, v.mandate || {});
+  out.pay25 = Object.assign({}, b.pay25, v.pay25 || {});
+  out.pay25.flow = Object.assign({}, b.pay25.flow, (v.pay25 && v.pay25.flow) || {});
+  out.quote = Object.assign({}, b.quote, v.quote || {});
+  out.quote.hide = Object.assign({}, b.quote.hide, (v.quote && v.quote.hide) || {});
+  out.quote.log = Array.isArray(v.quote && v.quote.log) ? v.quote.log : [];
+  out.channel = Object.assign({}, b.channel, v.channel || {});
+  out.channel.checks = Object.assign({}, (v.channel && v.channel.checks) || {});
+  out.shelf = (v.shelf && typeof v.shelf === 'object') ? v.shelf : {};
+  out.shelfChecks = (v.shelfChecks && typeof v.shelfChecks === 'object') ? v.shelfChecks : {};
+  out.b2b = Object.assign({}, b.b2b, v.b2b || {});
+  out.b2b.clients = Array.isArray(v.b2b && v.b2b.clients) ? v.b2b.clients : [];
+  out.direct = Object.assign({}, b.direct, v.direct || {});
+  out.opskit = (v.opskit && typeof v.opskit === 'object') ? v.opskit : {};
+  out.approvals = Array.isArray(v.approvals) ? v.approvals : [];
+  out.webmcp = Object.assign({}, b.webmcp, v.webmcp || {});
+  return out;
+}
+function v2(p){ if (!p.v2) p.v2 = defaultV2(); return p.v2; }
+
+let v2ui = { apTab: 'llms', mcpFeed: '', mcpOut: null, mcpChk: null, quoteTimer: null, mndTest: 20000 };
+const V2_OPS_TOOLS = [
+  { key:'catalog', name:'상품·카탈로그', desc:'상품 등록·옵션·이미지·카테고리' },
+  { key:'inventory', name:'재고·진열', desc:'전산 재고와 매장 진열 수량' },
+  { key:'orders', name:'주문·결제', desc:'주문 접수·승인·영수증' },
+  { key:'shipping', name:'배송·픽업', desc:'배송지·픽업 슬롯·운송장' },
+  { key:'promo', name:'프로모션·쿠폰', desc:'할인·쿠폰·적립금' },
+  { key:'banner', name:'배너·기획전', desc:'메인 배너·이벤트 페이지' },
+  { key:'crm', name:'고객·CRM', desc:'회원 등급·단골 메모·문자' },
+  { key:'review', name:'리뷰·평점', desc:'리뷰 수집·답변' },
+  { key:'settle', name:'정산·세무', desc:'매출 정산·현금영수증·세금계산서' },
+  { key:'analytics', name:'분석·리포트', desc:'매출·전환·상품별 성과' },
+  { key:'alarm', name:'알림·재주문', desc:'품절·한도·재주문 알림' },
+  { key:'ai', name:'AI 에이전트 연동', desc:'MCP·UCP·ACP·llms.txt 공개' }
+];
+const V2_OPS_STATUS = { own:'자체 도구 사용', ext:'외부 도구 사용', retire:'통합·대체 예정', none:'미사용' };
+const V2_PAY_STEPS = [
+  { key:'s1', title:'① 주문 요약 확정', desc:'상품·수량·옵션·픽업 시간을 고객에게 한 화면으로 보여줍니다.' },
+  { key:'s2', title:'② 결제 링크 생성 (카드번호 미노출)', desc:'금액과 1회용 토큰만 담은 결제 링크를 생성해 보냅니다. 카드번호는 링크에 넣지 않습니다.' },
+  { key:'s3', title:'③ 고객이 결제사 페이지에서 카드 입력', desc:'카드 입력은 결제사(또는 매장 POS) 화면에서만 이루어집니다.' },
+  { key:'s4', title:'④ 결과 콜백 확인', desc:'승인·실패·취소 결과를 토큰 1회용으로 대조합니다.' },
+  { key:'s5', title:'⑤ 최종 승인 (본인 확인)', desc:'금액·상품·환불 조건을 고객이 마지막으로 확인하고 승인합니다.' },
+  { key:'s6', title:'⑥ 영수증·주문 확정', desc:'승인 기록을 남기고 영수증을 발급합니다.' }
+];
+const V2_CH_NOTES = [
+  { key:'greet', label:'채널 프로필·첫 인사 자동 응답에 영업시간·주차 안내 고정' },
+  { key:'menu', label:'대표 메뉴·가격·품절 여부를 채널 카드 또는 고정 메시지에 게시' },
+  { key:'order', label:'주문서 양식(상품·수량·픽업 시간·요청사항) 준비' },
+  { key:'coupon', label:'쿠폰 코드·최소 주문·중복 사용 불가 조건 명시' },
+  { key:'approve', label:'결제 전 금액·주문 내역을 고객이 직접 확인하는 승인 문구 사용' },
+  { key:'nocard', label:'카드번호·비밀번호·신분증은 채팅으로 받지 않는다고 안내' },
+  { key:'link', label:'결제 링크는 1회용·만료 시간(예: 15분)이 있다고 안내' },
+  { key:'pickup', label:'픽업·배달 시간과 도착 안내 메시지 준비' },
+  { key:'refund', label:'취소·환불 규정을 주문 전에 고지' },
+  { key:'after', label:'주문 완료 후 영수증·리뷰·스탬프 안내' }
+];
+const V2_SHELF_CHECKS = [
+  { key:'sign', label:'품절 상품 진열대에 「품절」 표시' },
+  { key:'notice', label:'카운터·채널에 품절 안내 문구 게시' },
+  { key:'sync', label:'전산 재고 수량을 실측값으로 즉시 수정' },
+  { key:'alt', label:'고객에게 품절 대체 상품을 추천할 준비' }
+];
+const V2_HIDE_OPTS = [
+  { key:'ship', label:'배송비 포함 여부를 총액에 명시', tip:'총액에 배송비를 더했는지 문장으로 확인' },
+  { key:'pack', label:'포장비·선물 포장 추가금 표기', tip:'선택 옵션의 추가금은 옵션 이름 옆에 「+금액」으로' },
+  { key:'vat', label:'부가세 포함/별도 표기', tip:'「부가세 포함」인지 「별도」인지 총액 옆에 표시' },
+  { key:'opt', label:'모든 옵션 추가금 합계 반영', tip:'옵션 추가금을 총액 계산에 포함' },
+  { key:'fee', label:'결제·플랫폼 수수료 고객 부담 여부 확인', tip:'고객 결제 금액에 숨은 수수료가 붙지 않게' },
+  { key:'min', label:'최소 주문·지역 제한·픽업 시간 제한 확인', tip:'조건 미달 시 주문이 취소되지 않게 먼저 안내' }
+];
+const V2_B2B_TERMS = { prepay:'선불', eom:'월말 결제', net30:'30일 결제' };
+const V2_B2B_CYCLE = { weekly:'매주', biweekly:'격주', monthly:'매월' };
+
+/* ---------- 23-1 AI 에이전트 입점팩 ---------- */
+function agentPackFiles(p){
+  const base = baseUrlOf(p); const dom = domainOf(p); const updated = todayStr();
+  const prods = p.products.map((x, i) => {
+    const opts = parseOptions(x.options);
+    const sku = String(x.id || ('P' + (i + 1))).toUpperCase();
+    return {
+      sku: sku, name: x.name || '상품명 없음', category: x.category || '기타',
+      price: Number(x.price) || 0, currency: 'KRW', stock: Number(x.stock) || 0,
+      availability: Number(x.stock) > 0 ? 'in_stock' : 'out_of_stock',
+      options: opts.map(o => ({ name: o.name, values: o.values })),
+      fulfillment: x.fulfill || 'pickup',
+      url: base + '/products/' + encodeURIComponent(sku),
+      description: x.desc || '', refundPolicy: x.refund || p.policies.refund || ''
+    };
+  });
+  const storeName = (p.store.name || p.name || '내 매장').trim();
+  const lines = [];
+  lines.push('# ' + storeName + ' (' + dom + ')');
+  lines.push('');
+  lines.push('> ' + ((p.store.tagline || '').trim() || 'AI 에이전트가 읽을 수 있도록 정리한 매장·상품 안내 파일입니다.'));
+  lines.push('');
+  lines.push('## 운영 정보');
+  lines.push('- 영업시간: ' + ((p.store.hours || '').trim() || '미입력'));
+  lines.push('- 픽업·배송: ' + ((p.store.pickupNote || '').trim() || '미입력'));
+  lines.push('- 주차·도착 안내: ' + ((p.store.parkingNote || '').trim() || '미입력'));
+  if (p.korean.slots.length) lines.push('- 픽업 시간대: ' + p.korean.slots.slice().sort().join(', '));
+  lines.push('');
+  lines.push('## 상품 (' + prods.length + '종 · 가격·재고는 catalog.json이 최신)');
+  if (!prods.length) lines.push('- 등록된 상품이 없습니다.');
+  prods.forEach(x => {
+    const op = x.options.length ? ' · 옵션: ' + x.options.map(o => o.name + '(' + o.values.join('/') + ')').join(', ') : '';
+    lines.push('- ' + x.name + ' — ' + fmtWon(x.price) + ' · ' + (x.availability === 'in_stock' ? '판매중(재고 ' + x.stock + ')' : '품절') + ' · ' + x.category + op);
+  });
+  lines.push('');
+  lines.push('## 주문·환불 정책');
+  lines.push('- 환불: ' + ((p.policies.refund || '').trim() || '미입력'));
+  lines.push('- 주문 확정: ' + ((p.policies.terms || '').trim() || '고객 본인 승인 후 확정'));
+  lines.push('- 개인정보: ' + ((p.policies.privacy || '').trim() || '카드번호·비밀번호·신분증은 요구하지 않습니다.'));
+  lines.push('');
+  lines.push('## 기계가 읽을 파일');
+  lines.push('- 상품 카탈로그 JSON: ' + base + '/catalog.json');
+  lines.push('- 상품 카탈로그 Markdown: ' + base + '/catalog.md');
+  lines.push('- UCP 프로파일(예시): ' + base + '/.well-known/ucp');
+  lines.push('');
+  lines.push('## 문의');
+  lines.push('- ' + ((p.policies.contact || '').trim() || '매장 카운터로 문의해 주세요.'));
+  lines.push('');
+  lines.push('_최종 갱신: ' + updated + ' · 이 파일은 카트브릿지가 만든 초안입니다. 게시 전 실제 정보와 확인하세요._');
+  const llms = lines.join('\n');
+  const md = ['# ' + storeName + ' 상품 카탈로그', '', '| SKU | 상품명 | 카테고리 | 가격(원) | 재고 | 상태 | 수령 | 옵션 |', '|---|---|---|---:|---:|---|---|---|']
+    .concat(prods.map(x => '| ' + x.sku + ' | ' + x.name.replace(/\|/g, '/') + ' | ' + x.category + ' | ' + fmtNum(x.price) + ' | ' + x.stock + ' | ' + (x.availability === 'in_stock' ? '판매중' : '품절') + ' | ' + fulfillLabel(x.fulfillment) + ' | ' + (x.options.length ? x.options.map(o => o.name + ':' + o.values.join('/')).join(', ') : '-') + ' |'))
+    .concat(['', '> 최종 갱신: ' + updated + ' · 통화: KRW · 실제 게시 전 가격·재고를 확인하세요.']).join('\n');
+  const json = JSON.stringify({
+    schema: 'catalog.v1', store: { name: storeName, domain: dom, url: base },
+    updatedAt: updated, currency: 'KRW', policies: p.policies, products: prods
+  }, null, 2);
+  return { llms: llms, md: md, json: json, count: prods.length };
+}
+function agentPackCheck(p){
+  const list = []; const add = (ok, label) => list.push({ ok: !!ok, label: label });
+  add((p.store.name || '').trim(), '매장명 입력');
+  add(domainOf(p).indexOf('.example') < 0, '실제 도메인 입력(.example 자리표시 제거)');
+  add(p.products.length > 0, '상품 1종 이상 등록');
+  add(p.products.some(x => Number(x.price) > 0), '가격이 0원보다 큰 상품');
+  add(p.products.some(x => (x.desc || '').trim().length >= 10), '상품 설명 10자 이상');
+  add((p.policies.refund || '').trim().length >= 10, '환불 정책 문구');
+  add((p.store.hours || '').trim().length >= 5, '영업시간 안내');
+  add(p.products.every(x => Number(x.price) >= 0 && Number(x.stock) >= 0), '가격·재고 음수 없음');
+  add((p.policies.contact || '').trim().length >= 5, '문의 창구 안내');
+  const score = Math.round(list.filter(x => x.ok).length / list.length * 100);
+  return { list: list, score: score };
+}
+function renderAgentPack(){
+  const p = curProj(); const files = agentPackFiles(p); const chk = agentPackCheck(p);
+  const box = $('#apOut'); if (!box) return;
+  $$('#apTabs .chip').forEach(b => b.classList.toggle('on', b.getAttribute('data-ap') === v2ui.apTab));
+  box.textContent = files[v2ui.apTab];
+  $('#apFileName').textContent = v2ui.apTab === 'llms' ? 'llms.txt' : v2ui.apTab === 'md' ? 'catalog.md' : 'catalog.json';
+  const badge = $('#apScore');
+  badge.textContent = '검증 ' + chk.score + '점 · ' + chk.list.filter(x => x.ok).length + '/' + chk.list.length;
+  badge.className = 'badge ' + (chk.score >= 85 ? 'green' : chk.score >= 60 ? 'amber' : 'rose');
+  $('#apChk').innerHTML = chk.list.map(it => '<div class="chk-item ' + (it.ok ? 'ok' : 'no') + '"><span class="ci">' + (it.ok ? '✓' : '!') + '</span><span>' + esc(it.label) + '</span></div>').join('');
+}
+
+/* ---------- 13-5 실시간 MCP 카탈로그 변환·검증기 ---------- */
+function mcpRowsFromProject(p){
+  return p.products.map((x, i) => ({
+    sku: String(x.id || ('P' + (i + 1))).toUpperCase(), name: x.name || '',
+    category: x.category || '', price: Number(x.price) || 0, stock: Number(x.stock),
+    options: parseOptions(x.options), desc: x.desc || ''
+  }));
+}
+function mcpConvertFeed(text){
+  let raw;
+  try { raw = JSON.parse(text); } catch (e) { return { err: 'JSON을 읽지 못했습니다. 배열 또는 {"products":[…]} 형식으로 붙여넣어 주세요.' }; }
+  const arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.products) ? raw.products : (raw && Array.isArray(raw.items) ? raw.items : null));
+  if (!arr) return { err: '상품 배열(products/items)을 찾지 못했습니다.' };
+  return {
+    rows: arr.map((r, i) => {
+      if (!r || typeof r !== 'object') return { sku: '', name: '', price: 0, stock: 0, category: '', options: [], desc: '' };
+      const priceRaw = (r.price && typeof r.price === 'object') ? r.price.amount : r.price;
+      const priceNum = Number(String(priceRaw == null ? '' : priceRaw).replace(/[^0-9.\-]/g, ''));
+      const stockRaw = r.stock != null ? r.stock : (r.inventory != null ? r.inventory : (r.quantity != null ? r.quantity : r.available));
+      const stockNum = Number(String(stockRaw == null ? '' : stockRaw).replace(/[^0-9.\-]/g, ''));
+      return {
+        sku: String(r.sku || r.id || r.productId || r.code || '').toUpperCase(),
+        name: String(r.name || r.title || r.productName || ''),
+        category: String(r.category || r.categoryName || ''),
+        price: isFinite(priceNum) ? priceNum : 0,
+        stock: isFinite(stockNum) ? stockNum : (r.availability === 'in_stock' || r.in_stock === true ? 1 : 0),
+        options: Array.isArray(r.options) ? r.options.map(o => typeof o === 'string' ? { name: o, values: [] } : { name: o.name || '', values: Array.isArray(o.values) ? o.values : [] }) : parseOptions(r.options),
+        desc: String(r.description || r.desc || '')
+      };
+    })
+  };
+}
+function mcpValidate(rows){
+  const issues = []; const seen = {};
+  if (!rows.length) issues.push('상품이 0개입니다.');
+  rows.forEach((r, i) => {
+    const n = i + 1;
+    if (!r.sku) issues.push(n + '번 상품: SKU/ID 없음 → 자동 키 부여 필요');
+    if (!r.name) issues.push(n + '번 상품: 상품명 없음');
+    if (!(Number(r.price) > 0)) issues.push((r.sku || n + '번') + ': 가격이 0원 이하');
+    if (r.sku) { seen[r.sku] = (seen[r.sku] || 0) + 1; }
+  });
+  Object.keys(seen).forEach(k => { if (seen[k] > 1) issues.push('SKU 중복: ' + k + ' (' + seen[k] + '개)'); });
+  rows.forEach(r => { if (!r.sku) { let k = 'SKU-AUTO-' + (rows.indexOf(r) + 1); while (seen[k]) k += 'X'; r.sku = k; seen[k] = 1; } });
+  const passed = rows.filter(r => (r.name || '').trim() && Number(r.price) > 0).length;
+  const score = rows.length ? Math.round(passed / rows.length * 100) : 0;
+  return { issues: issues, score: score, passed: passed };
+}
+function mcpBuildCatalog(rows, p){
+  const dom = domainOf(p); const now = new Date().toISOString();
+  return {
+    schema: 'mcp.catalog.v1',
+    generatedAt: now,
+    store: { name: (p.store.name || p.name || '').trim(), domain: dom, baseUrl: baseUrlOf(p) },
+    transport: { type: 'streamable-http', note: '예시 초안 — 실제 서버 엔드포인트는 매장 시스템에 맞게 교체하세요.' },
+    resources: [
+      { uri: 'catalog://' + dom + '/products.json', name: 'products', mimeType: 'application/json', description: '실시간 상품·가격·재고 카탈로그 (피드 업로드 없이 조회)' },
+      { uri: 'catalog://' + dom + '/policies', name: 'policies', mimeType: 'application/json', description: '환불·배송·개인정보 정책' }
+    ],
+    tools: [
+      { name: 'catalog.search', description: '키워드·카테고리로 상품을 검색합니다.', inputSchema: { type: 'object', properties: { query: { type: 'string' }, category: { type: 'string' }, inStockOnly: { type: 'boolean' } } } },
+      { name: 'catalog.get_product', description: 'SKU로 상품 하나를 조회합니다.', inputSchema: { type: 'object', properties: { sku: { type: 'string' } }, required: ['sku'] } },
+      { name: 'cart.add_item', description: '장바구니에 상품을 추가합니다(승인 전 초안).', inputSchema: { type: 'object', properties: { sku: { type: 'string' }, qty: { type: 'integer', minimum: 1 } }, required: ['sku', 'qty'] } },
+      { name: 'cart.get', description: '현재 장바구니 요약을 조회합니다.', inputSchema: { type: 'object', properties: { cartId: { type: 'string' } } } }
+    ],
+    products: rows.map(r => ({
+      sku: r.sku, name: r.name, category: r.category, description: r.desc,
+      price: { amount: Number(r.price) || 0, currency: 'KRW' },
+      stock: Number(r.stock) || 0, availability: (Number(r.stock) > 0 ? 'in_stock' : 'out_of_stock'),
+      options: (r.options || []).map(o => ({ name: o.name, values: o.values })),
+      url: baseUrlOf(p) + '/products/' + encodeURIComponent(r.sku),
+      updatedAt: now
+    }))
+  };
+}
+function runMcpConvert(){
+  const p = curProj(); const pasted = (v2ui.mcpFeed || '').trim();
+  let rows, src;
+  if (pasted) {
+    const r = mcpConvertFeed(pasted);
+    if (r.err) { toast(r.err); return; }
+    rows = r.rows; src = '붙여넣은 피드';
+  } else { rows = mcpRowsFromProject(p); src = '내 카탈로그'; }
+  const val = mcpValidate(rows);
+  v2ui.mcpOut = mcpBuildCatalog(rows, p); v2ui.mcpChk = { val: val, src: src, count: rows.length };
+  renderMcp();
+  toast('MCP 카탈로그로 변환했습니다 · ' + src + ' ' + rows.length + '종 · 검증 ' + val.score + '점');
+}
+function renderMcp(){
+  const p = curProj();
+  const box = $('#mcpOut'); if (!box) return;
+  if (!v2ui.mcpOut) { v2ui.mcpOut = mcpBuildCatalog(mcpRowsFromProject(p), p); v2ui.mcpChk = { val: mcpValidate(mcpRowsFromProject(p).map(r => Object.assign({}, r))), src: '내 카탈로그', count: p.products.length }; }
+  box.textContent = JSON.stringify(v2ui.mcpOut, null, 2);
+  const v = v2ui.mcpChk.val;
+  $('#mcpBadge').textContent = v2ui.mcpChk.src + ' ' + v2ui.mcpChk.count + '종 · 검증 ' + v.score + '점';
+  $('#mcpBadge').className = 'badge ' + (v.score >= 100 && !v.issues.length ? 'green' : v.score >= 60 ? 'amber' : 'rose');
+  $('#mcpChk').innerHTML = (v.issues.length ? v.issues.map(s => '<div class="chk-item no"><span class="ci">!</span><span>' + esc(s) + '</span></div>').join('') : '<div class="chk-item ok"><span class="ci">✓</span><span>스키마 검증 통과 — 필수(SKU·상품명·가격) 누락과 SKU 중복이 없습니다.</span></div>') +
+    '<div class="tiny muted" style="margin-top:4px">검증 항목: SKU(SKU/ID/code) · 상품명(name/title) · 가격(price.amount 포함) · 재고(stock/inventory/quantity) · SKU 중복 · 누락 SKU 자동 보정</div>';
+}
+
+/* ---------- 11-1 WebMCP 체크아웃 JSON · QR 승인 시나리오 ---------- */
+function buildWebMcpCheckout(p, amount){
+  const dom = domainOf(p); const base = baseUrlOf(p);
+  return {
+    webmcp: 'draft-0.1',
+    name: 'store.checkout',
+    title: ((p.store.name || p.name || '내 매장').trim()) + ' 주문 초안 · QR 승인 체크아웃',
+    description: 'AI 에이전트는 주문 초안(장바구니·픽업 시간)만 만들고, 고객이 QR 승인 화면에서 금액을 확인하고 승인한 뒤에만 주문이 확정됩니다.',
+    page: base + '/checkout',
+    tool: {
+      name: 'checkout.prepare',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          items: { type: 'array', items: { type: 'object', properties: { sku: { type: 'string' }, qty: { type: 'integer', minimum: 1 } }, required: ['sku', 'qty'] } },
+          pickupSlot: { type: 'string' }, couponCode: { type: 'string' }, note: { type: 'string' }
+        },
+        required: ['items']
+      },
+      outputSchema: {
+        type: 'object',
+        properties: {
+          quoteId: { type: 'string' }, amount: { type: 'integer' }, currency: { type: 'string' }, expiresAt: { type: 'string' },
+          approvalPayload: { type: 'string' }, approvalRequired: { type: 'boolean' }
+        }
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, requiresUserConfirmation: true }
+    },
+    approval: { channel: 'qr-to-mobile', expiresInMinutes: 10, payloadTemplate: 'webmcp://' + dom + '/approve?quote={quoteId}&amount={amount}&token={oneTimeToken}' },
+    payment: { cardDataVisibleToAgent: false, tokenSingleUse: true, finalApprovalBy: 'customer' }
+  };
+}
+function webmcpPayload(p, amount){
+  const dom = domainOf(p);
+  const qid = 'Q' + Date.now().toString(36).toUpperCase();
+  const tok = 'OT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  return { quoteId: qid, token: tok, payload: 'webmcp://' + dom + '/approve?quote=' + qid + '&amount=' + Math.round(amount) + '&token=' + tok, amount: Math.round(amount) };
+}
+function renderWebmcp(){
+  const p = curProj(); const box = $('#wmOut'); if (!box) return;
+  const amount = Number(v2(p).webmcp.amount) || 0;
+  box.textContent = JSON.stringify(buildWebMcpCheckout(p, amount), null, 2);
+  const pl = webmcpPayload(p, amount);
+  $('#wmPayload').textContent = pl.payload;
+  const saved = p.v2.approvals;
+  $('#wmLog').innerHTML = saved.length ? saved.map(a => '<div class="mini-row"><span>' + esc(a.at) + ' · ' + fmtWon(a.amount) + ' · ' + esc(a.method) + '</span><span class="badge green">' + esc(a.status) + '</span></div>').join('')
+    : '<span class="tiny muted">아직 승인 시뮬레이션 기록이 없습니다.</span>';
+  const sup = (typeof navigator !== 'undefined' && navigator.modelContext) ? '지원(이 브라우저에 모델 컨텍스트 감지됨)' : '미지원(일반 브라우저 — 데모용 JSON·시나리오입니다)';
+  const el = $('#wmSupport'); if (el) el.textContent = 'navigator.modelContext: ' + sup;
+}
+
+/* ---------- 16-4 운영 도구 통합 현황판 · MCP 직결 올인원 상점 킷 ---------- */
+function opsToolState(p, key){ const o = v2(p).opskit; if (!o[key]) o[key] = { status: 'none', mcp: false }; return o[key]; }
+function opsSummary(p){
+  const tools = V2_OPS_TOOLS.map(t => { const s = opsToolState(p, t.key); return { key: t.key, name: t.name, desc: t.desc, status: s.status, mcp: !!s.mcp }; });
+  const active = tools.filter(t => t.status === 'own' || t.status === 'ext').length;
+  const connected = tools.filter(t => t.mcp).length;
+  const score = Math.round(((active / tools.length) * 60) + ((connected / tools.length) * 40));
+  return { tools: tools, active: active, connected: connected, score: score };
+}
+function buildOpsManifest(p){
+  const s = opsSummary(p);
+  return {
+    kit: 'all-in-one-store-kit', generatedAt: new Date().toISOString(),
+    store: { name: (p.store.name || p.name || '').trim(), domain: domainOf(p) },
+    score: s.score, activeTools: s.active, mcpConnected: s.connected,
+    tools: s.tools.filter(t => t.status !== 'none').map(t => ({
+      key: t.key, name: t.name, mode: t.status === 'own' ? 'in-house' : (t.status === 'ext' ? 'external' : 'to-consolidate'),
+      mcpConnected: t.mcp, mcpTool: 'ops.' + t.key
+    })),
+    endpoints: { catalog: 'mcp://' + domainOf(p) + '/tools/catalog', checkout: 'mcp://' + domainOf(p) + '/tools/checkout', orders: 'mcp://' + domainOf(p) + '/tools/orders' }
+  };
+}
+function renderOpsKit(){
+  const p = curProj(); const board = $('#opsBoard'); if (!board) return;
+  const s = opsSummary(p);
+  board.innerHTML = s.tools.map(t => {
+    const cur = opsToolState(p, t.key);
+    return '<div class="mini-card"><div class="mini-row"><span><b>' + esc(t.name) + '</b> <span class="tiny muted">' + esc(t.desc) + '</span></span>' +
+      '<span class="badge ' + (t.status === 'own' || t.status === 'ext' ? 'green' : t.status === 'retire' ? 'amber' : 'slate') + '">' + esc(V2_OPS_STATUS[t.status] || '미사용') + '</span></div>' +
+      '<div class="mini-row"><select class="inp" style="min-height:38px;max-width:220px" data-ops-status="' + t.key + '" aria-label="' + esc(t.name) + ' 사용 상태">' +
+      Object.keys(V2_OPS_STATUS).map(k => '<option value="' + k + '"' + (cur.status === k ? ' selected' : '') + '>' + V2_OPS_STATUS[k] + '</option>').join('') + '</select>' +
+      '<label class="check' + (cur.mcp ? ' checked' : '') + '" style="margin:0"><input type="checkbox" data-ops-mcp="' + t.key + '"' + (cur.mcp ? ' checked' : '') + '><span>MCP 직결</span></label></div></div>';
+  }).join('');
+  $('#opsScore').textContent = '통합 ' + s.score + '점 · 사용 ' + s.active + '/12 · MCP ' + s.connected + '/12';
+  $('#opsScore').className = 'badge ' + (s.score >= 80 ? 'green' : s.score >= 50 ? 'amber' : 'rose');
+  $('#opsOut').textContent = JSON.stringify(buildOpsManifest(p), null, 2);
+}
+
+/* ---------- 5-3 AI 대리 주문 동의서 · 한도표 빌더 ---------- */
+function buildMandateText(p){
+  const m = v2(p).mandate;
+  const store = (p.store.name || p.name || '내 매장').trim();
+  const L = [];
+  L.push('[AI 대리 주문 위임 동의서 (초안)]');
+  L.push('매장: ' + store);
+  L.push('위임자(고객): ' + ((m.clientName || '').trim() || '________________'));
+  L.push('대리 AI: ' + ((m.assistantName || '').trim() || 'AI 비서'));
+  L.push('');
+  L.push('1. 위임 범위');
+  L.push(' · 위임자는 대리 AI가 아래 한도표 안에서 ' + store + '의 상품을 다시 주문(재입고·정기 주문)하는 것을 사전 승인합니다.');
+  L.push(' · 허용 품목·카테고리: ' + ((m.categories || '').trim() || '매장 전체 (단, 아래 금지 항목 제외)'));
+  L.push('');
+  L.push('2. 금액·기간 한도표');
+  L.push('| 구분 | 한도 | 한도 초과·도달 시 처리 |');
+  L.push('|---|---|---|');
+  L.push('| 1회 주문 | ' + fmtWon(m.perOrder) + ' | 결제하지 않고 본인 승인을 요청(' + ((m.escalation || '').trim() || '본인 승인 요청 후 대기') + ') |');
+  L.push('| 월 누적 | ' + fmtWon(m.monthly) + ' | 그 달의 자동 주문 중단, 다음 달 1일 재개 |');
+  L.push('| 재주문 주기 | ' + (V2_B2B_CYCLE[m.cycle] || '매월') + ' 1회 | 주기 전에는 재주문하지 않음 |');
+  L.push('| 위임 유효기간 | ' + (m.startDate || todayStr()) + ' ~ ' + (m.endDate || '-') + ' | 만료 시 자동 해지, 연장은 본인 재동의 |');
+  L.push('');
+  L.push('3. 자동 주문 트리거');
+  L.push(' · ' + ((m.trigger || '').trim() || '재고가 2개 이하일 때'));
+  L.push('');
+  L.push('4. 항상 본인이 직접 승인해야 하는 경우');
+  L.push(' · 1회 한도 또는 월 누적 한도 초과, 결제 수단·배송지 변경, 신규 상품 첫 주문, 정기구독·자동결제, 환불 불가 상품, 상품권·기프트카드, 7일 이상 장기 예약.');
+  L.push('');
+  L.push('5. 대리 AI가 하지 않는 일');
+  L.push(' · 카드번호·비밀번호·CVC·신분증·OTP 요구 또는 저장, 위임자 대신 타인 결제, 한도 외 주문.');
+  L.push('');
+  L.push('6. 철회·해지');
+  L.push(' · 위임자는 언제든 한 문장으로 위임을 철회할 수 있으며, 철회 즉시 대리 AI는 새 주문을 만들지 않습니다.');
+  if ((m.note || '').trim()) { L.push(''); L.push('7. 추가 약정: ' + m.note.trim()); }
+  L.push('');
+  L.push('※ 이 동의서는 카트브릿지가 만든 초안입니다. 실제 서비스 이용 전에는 매장·플랫폼의 약관과 법률 검토를 거치세요.');
+  return L.join('\n');
+}
+function mandateVerdict(p, amt){
+  const m = v2(p).mandate; const n = Number(amt) || 0;
+  const today = todayStr();
+  if (m.endDate && today > m.endDate) return { cls: 'rose', msg: '위임 기간이 만료됐어요 (' + m.endDate + '). 본인 재동의가 필요합니다.' };
+  if (m.startDate && today < m.startDate) return { cls: 'amber', msg: '위임 시작일(' + m.startDate + ') 전입니다.' };
+  if (n <= 0) return { cls: 'slate', msg: '금액을 입력해 주세요.' };
+  if (n > (Number(m.perOrder) || 0)) return { cls: 'rose', msg: '1회 한도 초과 → 자동 결제하지 않고 본인 승인을 요청합니다.' };
+  if (n > (Number(m.monthly) || 0)) return { cls: 'rose', msg: '월 누적 한도 초과 → 이번 달 자동 주문을 중단합니다.' };
+  return { cls: 'green', msg: '1회 한도 내 — 사전 승인 범위 안입니다. (월 누적 한도·유효기간 안에서만)' };
+}
+function renderMandate(){
+  const p = curProj(); const out = $('#mndOut'); if (!out) return;
+  out.textContent = buildMandateText(p);
+  const v = mandateVerdict(p, v2ui.mndTest);
+  const el = $('#mndTestRes'); if (el) { el.textContent = fmtWon(v2ui.mndTest) + ' → ' + v.msg; el.className = 'notice ' + (v.cls === 'green' ? '' : v.cls === 'rose' ? 'warn' : ''); }
+}
+
+/* ---------- 25-5 카드번호 미노출 결제 링크 · 최종 승인 표준 동선 ---------- */
+function buildPayLink(p){
+  const d = v2(p).pay25; const dom = domainOf(p);
+  const tok = 'OT-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+  const amt = Math.max(0, Math.round(Number(d.amount) || 0));
+  const ttl = Math.max(1, Math.round(Number(d.ttl) || 15));
+  return { token: tok, amount: amt, ttl: ttl, url: 'https://' + dom + '/pay/checkout?token=' + tok + '&amount=' + amt + '&expires=' + ttl + 'm', at: new Date().toLocaleTimeString('ko-KR') };
+}
+function renderPay25(){
+  const p = curProj(); const d = v2(p).pay25; const box = $('#paySteps'); if (!box) return;
+  const done = V2_PAY_STEPS.filter(s => d.flow[s.key]).length;
+  box.innerHTML = V2_PAY_STEPS.map(s => '<label class="check' + (d.flow[s.key] ? ' checked' : '') + '"><input type="checkbox" data-v2="pay25.flow.' + s.key + '"' + (d.flow[s.key] ? ' checked' : '') + '><span><b>' + esc(s.title) + '</b><span class="ck-sub">' + esc(s.desc) + '</span></span></label>').join('');
+  $('#payScore').textContent = '동선 ' + done + '/' + V2_PAY_STEPS.length + ' · ' + Math.round(done / V2_PAY_STEPS.length * 100) + '점';
+  $('#payScore').className = 'badge ' + (done === V2_PAY_STEPS.length ? 'green' : done >= 3 ? 'amber' : 'slate');
+  if (d.link) {
+    $('#payLinkOut').textContent = d.link.url;
+    $('#payLinkMeta').textContent = '금액 ' + fmtWon(d.link.amount) + ' · 유효 ' + d.link.ttl + '분 · 1회용 토큰 · 생성 ' + d.link.at + ' (예시 링크 — 실제 결제사 아님)';
+  } else { $('#payLinkOut').textContent = '아직 만든 결제 링크가 없습니다. 금액과 유효 시간을 정하고 「결제 링크 생성」을 눌러 보세요.'; $('#payLinkMeta').textContent = ''; }
+}
+
+/* ---------- 36-2 총액 확정 견적 고정(15분) · 숨은 옵션 제거 · 승인 기록 ---------- */
+function quoteCalc(p){
+  const q = v2(p).quote;
+  const pr = p.products.find(x => x.id === q.productId) || p.products[0] || null;
+  const qty = Math.max(1, Math.round(Number(q.qty) || 1));
+  const base = pr ? (Number(pr.price) || 0) * qty : 0;
+  const opt = Number(q.optionFee) || 0, del = Number(q.deliveryFee) || 0, pack = Number(q.packingFee) || 0, disc = Number(q.discount) || 0;
+  const total = Math.max(0, base + opt + del + pack - disc);
+  const fixed = q.fixed;
+  const remainMs = fixed ? fixed.exp - Date.now() : -1;
+  const expired = fixed ? remainMs <= 0 : true;
+  return { pr: pr, qty: qty, base: base, opt: opt, del: del, pack: pack, disc: disc, total: total, remainMs: remainMs, expired: expired };
+}
+function renderQuote(){
+  const p = curProj(); const q = v2(p).quote; const sel = $('#qProduct'); if (!sel) return;
+  const c = quoteCalc(p);
+  const curId = q.productId || (p.products[0] && p.products[0].id) || '';
+  if (!p.products.length) sel.innerHTML = '<option value="">등록 상품 없음 — 카탈로그에서 먼저 등록하세요</option>';
+  else sel.innerHTML = p.products.map(x => '<option value="' + esc(x.id) + '"' + (x.id === curId ? ' selected' : '') + '>' + esc(x.name) + ' · ' + fmtWon(x.price) + ' (재고 ' + x.stock + ')</option>').join('');
+  $('#qBreak').innerHTML = '<div class="mini-row"><span>상품' + (c.pr ? ' · ' + esc(c.pr.name) + ' × ' + c.qty : '') + '</span><b>' + fmtWon(c.base) + '</b></div>' +
+    '<div class="mini-row"><span>옵션 추가금</span><b>' + fmtWon(c.opt) + '</b></div>' +
+    '<div class="mini-row"><span>배송비</span><b>' + fmtWon(c.del) + '</b></div>' +
+    '<div class="mini-row"><span>포장비</span><b>' + fmtWon(c.pack) + '</b></div>' +
+    '<div class="mini-row"><span>할인</span><b>-' + fmtWon(c.disc) + '</b></div>' +
+    '<div class="mini-row" style="border-top:1px solid var(--line);padding-top:6px"><span><b>총액 확정</b> ' + (q.taxIncl ? '· 부가세 포함' : '· 부가세 별도') + '</span><b style="font-size:1.05rem">' + fmtWon(c.total) + '</b></div>';
+  $('#qHides').innerHTML = V2_HIDE_OPTS.map(o => '<label class="check' + (q.hide[o.key] ? ' checked' : '') + '"><input type="checkbox" data-v2="quote.hide.' + o.key + '"' + (q.hide[o.key] ? ' checked' : '') + '><span>' + esc(o.label) + '<span class="ck-sub">' + esc(o.tip) + '</span></span></label>').join('');
+  const hiddenLeft = V2_HIDE_OPTS.filter(o => !q.hide[o.key]).length;
+  $('#qHideBadge').textContent = hiddenLeft === 0 ? '숨은 옵션 점검 완료' : '확인 필요 ' + hiddenLeft + '항목';
+  $('#qHideBadge').className = 'badge ' + (hiddenLeft === 0 ? 'green' : 'amber');
+  const qtw = $('#qTaxWrap'); if (qtw) qtw.classList.toggle('checked', !!q.taxIncl);
+  const f = q.fixed;
+  const badge = $('#qTimer'), info = $('#qFixInfo');
+  if (!f) { badge.textContent = '고정된 견적 없음'; badge.className = 'badge slate'; info.textContent = '「견적 고정 (15분)」을 누르면 총액·1회용 토큰이 15분간 고정됩니다.'; $('#btnQuoteApprove').disabled = true; }
+  else {
+    const mm = Math.max(0, Math.floor(c.remainMs / 1000)); const m = Math.floor(mm / 60), s = mm % 60;
+    if (c.expired) { badge.textContent = '견적 만료 — 다시 고정 필요'; badge.className = 'badge rose'; $('#btnQuoteApprove').disabled = true; }
+    else if (f.used) { badge.textContent = '승인 완료 · 토큰 사용됨'; badge.className = 'badge blue'; $('#btnQuoteApprove').disabled = true; }
+    else { badge.textContent = '유효 ' + m + ':' + (s < 10 ? '0' : '') + s + ' 남음'; badge.className = 'badge green'; $('#btnQuoteApprove').disabled = false; }
+    info.textContent = '견적 ' + f.id + ' · 총액 ' + fmtWon(f.total) + ' · 1회용 토큰 ' + f.token + (f.used ? ' (사용됨)' : c.expired ? ' (만료)' : ' (유효)');
+  }
+  const log = q.log;
+  $('#qLog').innerHTML = log.length ? log.map(r => '<div class="order-row"><b>' + esc(r.id) + '</b><span>' + esc(r.at) + ' · ' + fmtWon(r.total) + ' · ' + esc(r.token) + '</span><span class="badge green">' + esc(r.status) + '</span></div>').join('') : '<div class="empty">아직 승인 기록이 없어요. 견적을 고정하고 「승인으로 기록」을 눌러 보세요.</div>';
+}
+function tickQuoteTimer(){
+  const p = curProj(); const f = v2(p).quote.fixed; if (!f) return;
+  const badge = $('#qTimer'); if (!badge) return;
+  const remain = f.exp - Date.now();
+  if (remain <= 0) { if (!f._expShown) { f._expShown = true; renderQuote(); } return; }
+  const mm = Math.floor(remain / 1000); const m = Math.floor(mm / 60), s = mm % 60;
+  if (!f.used) badge.textContent = '유효 ' + m + ':' + (s < 10 ? '0' : '') + s + ' 남음';
+}
+
+/* ---------- 34-3 AI 에이전트 대응 상품 구조화·재고/가격 정합 진단 ---------- */
+function productStructure(p, pr){
+  const opts = parseOptions(pr.options);
+  const checks = [
+    { ok: (pr.name || '').trim().length >= 4, label: '상품명 4자 이상', tip: '브랜드+상품명+핵심 속성 순으로' },
+    { ok: !!(pr.category || '').trim(), label: '카테고리 지정', tip: 'AI가 비교·추천하는 기본 키' },
+    { ok: Number(pr.price) > 0, label: '가격 1원 이상', tip: '0원·미입력 상품은 추천에서 빠질 수 있음' },
+    { ok: pr.stock !== '' && pr.stock != null && Number(pr.stock) >= 0, label: '재고 수량 숫자', tip: '판매중·품절 상태가 일치해야 함' },
+    { ok: !((pr.options || '').trim()) || /[+₩원0-9]/.test((pr.options || '')), label: '옵션 추가금 표기', tip: '옵션:값(+0원) 형식 — 추가금이 있으면 +금액으로' },
+    { ok: (pr.desc || '').trim().length >= 20, label: '상품 설명 20자 이상', tip: '누가·언제·무엇에 쓰는지 한 문단' },
+    { ok: !!pr.fulfill, label: '수령 방식(픽업/배달)', tip: 'fulfillment 정보를 비우지 않기' },
+    { ok: (pr.refund || '').trim().length >= 5, label: '환불 문구 5자 이상', tip: '상품별 환불 조건을 한 줄로' }
+  ];
+  const score = Math.round(checks.filter(c => c.ok).length / checks.length * 100);
+  return { score: score, checks: checks, opts: opts };
+}
+function renderDiag(){
+  const p = curProj(); const box = $('#diagResult'); if (!box) return;
+  if (!p.products.length) { box.innerHTML = '<div class="empty">등록 상품이 없습니다. 카탈로그에서 상품을 먼저 등록하세요.</div>'; $('#diagScore').textContent = '진단할 상품 없음'; return; }
+  const rows = p.products.map(pr => { const s = productStructure(p, pr); return { pr: pr, score: s.score, checks: s.checks }; });
+  const avg = Math.round(rows.reduce((a, r) => a + r.score, 0) / rows.length);
+  $('#diagScore').textContent = '평균 구조화 ' + avg + '점 · 상품 ' + rows.length + '종';
+  $('#diagScore').className = 'badge ' + (avg >= 85 ? 'green' : avg >= 60 ? 'amber' : 'rose');
+  const issues = [];
+  const names = {}; p.products.forEach(pr => { const k = (pr.name || '').trim(); if (k) names[k] = (names[k] || 0) + 1; });
+  Object.keys(names).forEach(k => { if (names[k] > 1) issues.push('상품명 중복: 「' + k + '」 — AI가 같은 상품으로 합쳐 볼 수 있음'); });
+  p.products.forEach(pr => { if (Number(pr.price) <= 0) issues.push('가격 미입력: 「' + (pr.name || '이름 없음') + '」'); });
+  const outCount = p.products.filter(x => Number(x.stock) <= 0).length;
+  if (outCount === p.products.length) issues.push('전 상품 품절 — AI 추천 카드에 대체 상품이 없습니다.');
+  p.coupons.filter(c => c.active !== false).forEach(c => {
+    if (Number(c.minOrder) > 0 && !p.products.some(x => Number(x.price) >= Number(c.minOrder))) issues.push('쿠폰 ' + c.code + ' 최소주문 ' + fmtWon(c.minOrder) + ' 충족 상품 없음 — AI가 할인가를 안내할 수 없음');
+  });
+  box.innerHTML = '<div class="table-scroll"><table class="cmp"><thead><tr><th>상품</th><th>구조화 점수</th><th>부족 항목</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td><b>' + esc(r.pr.name || '이름 없음') + '</b><br><span class="tiny muted">' + fmtWon(r.pr.price) + ' · 재고 ' + (Number(r.pr.stock) || 0) + '</span></td>' +
+      '<td><span class="badge ' + (r.score >= 85 ? 'green' : r.score >= 60 ? 'amber' : 'rose') + '">' + r.score + '점</span></td>' +
+      '<td>' + (r.checks.filter(c => !c.ok).length ? r.checks.filter(c => !c.ok).map(c => '<div class="tiny"><b>' + esc(c.label) + '</b> — ' + esc(c.tip) + '</div>').join('') : '<span class="tiny">모두 충족</span>') + '</td></tr>').join('') +
+    '</tbody></table></div>' +
+    '<div class="mt12"><b class="small">가격·재고 정합 점검</b>' + (issues.length ? issues.map(s => '<div class="chk-item no mt8"><span class="ci">!</span><span>' + esc(s) + '</span></div>').join('') : '<div class="chk-item ok mt8"><span class="ci">✓</span><span>가격·재고·쿠폰 최소주문 정합 문제가 없습니다.</span></div>') + '</div>';
+}
+
+/* ---------- 7-1 메신저 채널 주문 동선 · 쿠폰 · 승인 체크리스트 ---------- */
+function channelFlow(p){
+  const store = (p.store.name || p.name || '매장').trim();
+  const first = p.products.filter(x => Number(x.stock) > 0)[0] || p.products[0];
+  const coupon = p.coupons.filter(x => x.active !== false)[0];
+  const slots = p.korean.slots.slice().sort();
+  const rec = first ? '「' + first.name + '」 ' + fmtWon(first.price) + (first.desc ? ' — ' + first.desc : '') : '대표 상품';
+  return [
+    { step: '1단계 · 인사', text: '[인사] 안녕하세요! ' + store + '입니다.' + (p.store.hours ? ' 영업시간은 ' + p.store.hours + '입니다.' : '') + ' 주문·예약을 도와드릴게요.' },
+    { step: '2단계 · 추천', text: '[추천] 오늘의 추천은 ' + rec + '입니다. ' + (first && first.options ? '옵션: ' + first.options : '') },
+    { step: '3단계 · 주문서', text: '[주문서] ① 상품 ② 수량 ③ ' + (slots.length ? '픽업 시간(' + slots.join(' / ') + ')' : '수령 방법') + ' ④ 요청사항 — 네 가지만 보내주시면 주문서를 만들어 드립니다.' },
+    { step: '4단계 · 쿠폰', text: coupon ? '[쿠폰] 사용 가능 쿠폰: ' + coupon.code + ' (' + (coupon.type === 'percent' ? coupon.value + '% 할인' : fmtWon(coupon.value) + ' 할인') + (Number(coupon.minOrder) > 0 ? ', 최소주문 ' + fmtWon(coupon.minOrder) : '') + ', 다른 쿠폰·적립금과 중복 불가). 사용하시려면 「쿠폰 사용」이라고 보내주세요.' : '[쿠폰] 현재 등록된 쿠폰이 없습니다. 쿠폰을 만들면 이 자리에서 자동 안내됩니다.' },
+    { step: '5단계 · 최종 승인', text: '[최종 확인] 주문 내역과 총액 {금액}원을 확인해 주세요. 「승인」이라고 보내주시면 1회용 결제 링크(15분 유효)를 보내드립니다. 카드번호·비밀번호는 채팅으로 절대 요구하지 않습니다.' },
+    { step: '6단계 · 픽업 안내', text: '[픽업 안내] ' + ((p.korean.parkingMsg || '').trim() || '도착 전에 메시지를 보내주시면 바로 준비해 드립니다.') }
+  ];
+}
+function renderChannel(){
+  const p = curProj(); const box = $('#chFlow'); if (!box) return;
+  const c = v2(p).channel.checks;
+  const done = V2_CH_NOTES.filter(x => c[x.key]).length;
+  $('#chChecks').innerHTML = V2_CH_NOTES.map(x => '<label class="check' + (c[x.key] ? ' checked' : '') + '"><input type="checkbox" data-v2="channel.checks.' + x.key + '"' + (c[x.key] ? ' checked' : '') + '><span>' + esc(x.label) + '</span></label>').join('');
+  $('#chScore').textContent = '체크 ' + done + '/' + V2_CH_NOTES.length + ' · ' + Math.round(done / V2_CH_NOTES.length * 100) + '점';
+  $('#chScore').className = 'badge ' + (done === V2_CH_NOTES.length ? 'green' : done >= 5 ? 'amber' : 'slate');
+  box.innerHTML = channelFlow(p).map((f, i) => '<div class="mini-card"><div class="mini-row"><b>' + esc(f.step) + '</b><button type="button" class="btn ghost sm" data-ch-copy="' + i + '"><span data-ico="copy"></span>복사</button></div><div class="small" style="white-space:pre-wrap">' + esc(f.text) + '</div></div>').join('');
+}
+
+/* ---------- 12-1 실재고-진열 정합 체크리스트 · 품절 보충 보드 ---------- */
+function shelfRows(p){
+  return p.products.map(pr => {
+    const rec = v2(p).shelf[pr.id] || null;
+    const has = rec && rec.qty !== '' && rec.qty != null && !isNaN(Number(rec.qty));
+    const shelfQty = has ? Number(rec.qty) : null;
+    const sys = Number(pr.stock) || 0;
+    return { pr: pr, sys: sys, shelf: shelfQty, diff: has ? shelfQty - sys : null };
+  });
+}
+function renderShelf(){
+  const p = curProj(); const box = $('#shelfRows'); if (!box) return;
+  const rows = shelfRows(p);
+  const entered = rows.filter(r => r.diff !== null);
+  const matched = entered.filter(r => r.diff === 0).length;
+  const rate = entered.length ? Math.round(matched / entered.length * 100) : null;
+  $('#shelfScore').textContent = rate === null ? '실측 입력 0/' + rows.length + '종' : '정합률 ' + rate + '% · 실측 ' + entered.length + '/' + rows.length + '종';
+  $('#shelfScore').className = 'badge ' + (rate === null ? 'slate' : rate === 100 ? 'green' : rate >= 60 ? 'amber' : 'rose');
+  box.innerHTML = rows.length ? rows.map(r => {
+    const b = r.diff === null ? '<span class="badge slate">미입력</span>' : r.diff === 0 ? '<span class="badge green">일치</span>' : '<span class="badge rose">차이 ' + (r.diff > 0 ? '+' : '') + r.diff + '</span>';
+    return '<div class="mini-card"><div class="mini-row"><span><b>' + esc(r.pr.name || '이름 없음') + '</b> <span class="tiny muted">전산 재고 ' + r.sys + '개</span></span>' + b + '</div>' +
+      '<div class="mini-row"><span class="tiny">진열대 실측</span><span class="row"><input class="inp" style="max-width:110px;min-height:38px" type="number" min="0" step="1" placeholder="수량" data-shelf-qty="' + esc(r.pr.id) + '" value="' + (r.shelf === null ? '' : r.shelf) + '" aria-label="' + esc(r.pr.name || '상품') + ' 진열대 실측 수량"><button type="button" class="btn teal sm" data-shelf-apply="' + esc(r.pr.id) + '">전산에 반영</button></span></div>' +
+      (r.diff !== null && r.diff !== 0 ? '<div class="tiny" style="color:var(--rose)">실측이 전산보다 ' + Math.abs(r.diff) + '개 ' + (r.diff < 0 ? '적음 — 전산 재고를 줄이거나 품절 처리하세요' : '많음 — 전산 재고를 늘리세요') + '</div>' : '') + '</div>';
+  }).join('') : '<div class="empty">등록 상품이 없습니다.</div>';
+  const sc = v2(p).shelfChecks;
+  $('#shelfChecks').innerHTML = V2_SHELF_CHECKS.map(x => '<label class="check' + (sc[x.key] ? ' checked' : '') + '"><input type="checkbox" data-v2="shelfChecks.' + x.key + '"' + (sc[x.key] ? ' checked' : '') + '><span>' + esc(x.label) + '</span></label>').join('');
+  const board = rows.filter(r => r.sys <= 0 || (r.shelf !== null && (r.shelf <= 1 || r.diff !== 0))).sort((a, b) => (a.sys - b.sys) || ((a.shelf === null ? 99 : a.shelf) - (b.shelf === null ? 99 : b.shelf)));
+  $('#shelfBoard').innerHTML = board.length ? board.map(r => {
+    const urgent = r.sys <= 0 || r.shelf === 0;
+    return '<div class="mini-row"><span>' + (urgent ? '🔴' : '🟡') + ' <b>' + esc(r.pr.name || '이름 없음') + '</b> · 전산 ' + r.sys + (r.shelf !== null ? ' / 실측 ' + r.shelf : '') + '</span><span class="badge ' + (urgent ? 'rose' : 'amber') + '">' + (r.sys <= 0 ? '품절' : r.shelf === 0 ? '진열대 품절' : r.shelf <= 1 ? '보충 임박' : '수량 차이') + '</span></div>';
+  }).join('') : '<span class="tiny muted">보충이 필요한 상품이 없습니다. 👍</span>';
+}
+
+/* ---------- 12-2 B2B 거래처별 단가표 · 정기 재주문 문구 ---------- */
+function b2bPriceTable(p, c){
+  const store = (p.store.name || p.name || '매장').trim();
+  const disc = Number(c.base) > 0 ? Math.round((1 - (Number(c.unit) / Number(c.base))) * 1000) / 10 : 0;
+  return ['[' + store + ' B2B 단가표]',
+    '거래처: ' + c.name + (c.manager ? ' · 담당 ' + c.manager : ''),
+    '품목: ' + c.item,
+    '| 구분 | 단가(원) |',
+    '|---|---:|',
+    '| 정상가 | ' + fmtNum(c.base) + ' |',
+    '| 거래처 단가 | ' + fmtNum(c.unit) + ' |',
+    '| 할인율 | ' + disc + '% |',
+    '| 주문 수량 | ' + c.qty + '개 |',
+    '| 1회 주문 합계 | ' + fmtNum(Number(c.unit) * Number(c.qty)) + ' |',
+    '결제 조건: ' + (V2_B2B_TERMS[c.terms] || c.terms),
+    '주기: ' + (V2_B2B_CYCLE[c.cycle] || c.cycle) + ' 정기 재주문',
+    '※ 단가는 세전 기준이며 실제 계약·세금계산서 발행 조건에 따라 달라질 수 있습니다.'].join('\n');
+}
+function b2bMessage(p, c){
+  const store = (p.store.name || p.name || '매장').trim();
+  return '[정기 재주문 요청] ' + c.name + (c.manager ? ' ' + c.manager + ' 담당님' : '') + ', 안녕하세요. ' + store + '입니다.\n' +
+    '지난번과 동일하게 「' + c.item + '」 ' + c.qty + '개를 거래처 단가 ' + fmtNum(c.unit) + '원(합계 ' + fmtNum(Number(c.unit) * Number(c.qty)) + '원, 결제 조건 ' + (V2_B2B_TERMS[c.terms] || c.terms) + ')으로 주문드립니다.\n' +
+    '이번 주 ' + (V2_B2B_CYCLE[c.cycle] || c.cycle) + ' 정기분이며, 단가·수량 변경이 필요하면 회신 부탁드립니다.\n감사합니다.';
+}
+function renderB2B(){
+  const p = curProj(); const box = $('#b2bList'); if (!box) return;
+  const cs = v2(p).b2b.clients;
+  box.innerHTML = cs.length ? cs.map(c => '<div class="mini-card"><div class="mini-row"><span><b>' + esc(c.name) + '</b>' + (c.manager ? ' <span class="tiny muted">' + esc(c.manager) + '</span>' : '') + '</span><span class="badge blue">' + fmtNum(c.unit) + '원 × ' + esc(String(c.qty)) + '</span></div>' +
+    '<div class="mini-row"><span class="tiny">' + esc(c.item) + ' · 정상가 ' + fmtNum(c.base) + '원 · ' + esc(V2_B2B_TERMS[c.terms] || c.terms) + ' · ' + esc(V2_B2B_CYCLE[c.cycle] || c.cycle) + '</span>' +
+    '<span class="row"><button type="button" class="btn ghost sm" data-b2b-price="' + esc(c.id) + '"><span data-ico="copy"></span>단가표</button><button type="button" class="btn teal sm" data-b2b-msg="' + esc(c.id) + '"><span data-ico="copy"></span>재주문 문구</button><button type="button" class="btn ghost sm" data-b2b-del="' + esc(c.id) + '">삭제</button></span></div></div>').join('') : '<div class="empty">아직 등록한 거래처가 없어요. 위에서 거래처를 추가해 보세요.</div>';
+  const total = cs.reduce((a, c) => a + (Number(c.unit) || 0) * (Number(c.qty) || 0), 0);
+  $('#b2bSum').textContent = '거래처 ' + cs.length + '곳 · 1회 주문 합계 ' + fmtWon(total);
+}
+
+/* ---------- 26-2 배달앱 수수료 절감 비교기 · 직접 주문 안내 페이지 ---------- */
+function directCalc(p){
+  const d = v2(p).direct;
+  const n = Math.max(0, Number(d.monthlyOrders) || 0), avg = Math.max(0, Number(d.avgOrder) || 0);
+  const share = Math.min(100, Math.max(0, Number(d.appShare) || 0)) / 100;
+  const appOrders = n * share;
+  const perApp = avg * (Number(d.appComm) || 0) / 100 + (Number(d.appDelivery) || 0);
+  const perFlat = (Number(d.flatFee) || 0) + avg * (Number(d.ownPg) || 0) / 100;
+  const appCost = appOrders * perApp;
+  const flatCost = appOrders * perFlat;
+  const ownOnly = n * avg * (Number(d.ownPg) || 0) / 100;
+  return { n: n, avg: avg, appOrders: appOrders, perApp: perApp, perFlat: perFlat, appCost: appCost, flatCost: flatCost, ownOnly: ownOnly, saveM: appCost - flatCost, saveY: (appCost - flatCost) * 12, sales: n * avg };
+}
+function buildDirectPage(p){
+  const d = v2(p).direct; const store = (p.store.name || p.name || '내 매장').trim();
+  const rows = p.products.map(x => '<li><b>' + esc(x.name) + '</b> — ' + fmtWon(x.price) + (Number(x.stock) > 0 ? '' : ' <em>(품절)</em>') + '</li>').join('');
+  return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>' + esc(store) + ' 직접 주문 안내</title>' +
+    '<style>body{font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#F4F8FF;color:#0F172A;margin:0;padding:24px;line-height:1.7}.box{max-width:640px;margin:0 auto;background:#fff;border-radius:24px;padding:28px;box-shadow:0 12px 30px rgba(21,45,110,.12)}h1{font-size:22px;margin:0 0 6px}.tag{display:inline-block;background:#DCFCE7;color:#047857;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px}ul{padding-left:20px}.note{font-size:12px;color:#5B6B82;margin-top:18px}button{background:#2563EB;color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:800;font-size:15px}</style></head><body><div class="box">' +
+    '<span class="tag">수수료 0원 직접 주문</span><h1>' + esc(store) + '</h1>' +
+    '<p>' + ((p.store.tagline || '').trim() || '배달앱을 거치지 않고 매장에 직접 주문해 주세요.') + '</p>' +
+    '<h2 style="font-size:17px">메뉴</h2><ul>' + (rows || '<li>메뉴 준비 중입니다.</li>') + '</ul>' +
+    '<h2 style="font-size:17px">주문 방법</h2><p>' + esc((d.channelMsg || '').trim() || '전화 또는 메신저로 주문해 주세요.') + '</p>' +
+    (p.store.hours ? '<p><b>영업시간</b> ' + esc(p.store.hours) + '</p>' : '') +
+    (p.store.pickupNote ? '<p><b>픽업·배송</b> ' + esc(p.store.pickupNote) + '</p>' : '') +
+    (p.korean.slots.length ? '<p><b>픽업 시간대</b> ' + esc(p.korean.slots.slice().sort().join(', ')) + '</p>' : '') +
+    '<p><b>환불·취소</b> ' + esc(p.policies.refund || '') + '</p>' +
+    '<p class="note">※ 이 페이지는 배달앱 수수료 절감을 위한 직접 주문 안내 초안이며, 실제 주문·결제 연동은 포함하지 않습니다. 결제는 매장 POS·현금영수증·계좌이체 등 매장이 정한 방법으로 안내하세요.</p>' +
+    '</div></body></html>';
+}
+function renderDirect(){
+  const p = curProj(); const box = $('#directOut'); if (!box) return;
+  const c = directCalc(p);
+  $('#dirApp').textContent = fmtWon(c.appCost);
+  $('#dirAppSub').textContent = '배달앱 ' + Math.round(c.appOrders) + '건/월 · 건당 ' + fmtWon(c.perApp) + ' (수수료+배달비)';
+  $('#dirFlat').textContent = fmtWon(c.flatCost);
+  $('#dirFlatSub').textContent = '건당 정액 직접주문 · 건당 ' + fmtWon(c.perFlat);
+  $('#dirSave').textContent = fmtWon(c.saveM);
+  $('#dirSaveSub').textContent = '연 ' + fmtWon(c.saveY) + ' · 매출 대비 ' + (c.sales > 0 ? (c.saveM / c.sales * 100).toFixed(1) : '0.0') + '%';
+  $('#dirTable').innerHTML = '<div class="table-scroll"><table class="cmp"><thead><tr><th>구분</th><th>건당 비용</th><th>월 비용</th><th>비고</th></tr></thead><tbody>' +
+    '<tr><td>일반 배달앱 중개 (' + (v2(p).direct.appComm) + '%)</td><td>' + fmtWon(c.perApp) + '</td><td>' + fmtWon(c.appCost) + '</td><td>수수료 ' + (v2(p).direct.appComm) + '% + 배달비 부담 ' + fmtWon(v2(p).direct.appDelivery) + '</td></tr>' +
+    '<tr><td class="own">건당 정액 직접주문</td><td>' + fmtWon(c.perFlat) + '</td><td>' + fmtWon(c.flatCost) + '</td><td>정액 ' + fmtWon(v2(p).direct.flatFee) + ' + 자체 결제 ' + (v2(p).direct.ownPg) + '%</td></tr>' +
+    '<tr><td>전체 자체 픽업(결제수수료만)</td><td>' + fmtWon(c.avg * (Number(v2(p).direct.ownPg) || 0) / 100) + '</td><td>' + fmtWon(c.ownOnly) + '</td><td>배달 없이 픽업만 운영할 때 참고</td></tr>' +
+    '</tbody></table></div>';
+  $('#directOut').textContent = buildDirectPage(p);
+}
+
+/* ---------- v2 전체 렌더 · 이벤트 ---------- */
+function syncV2Inputs(){
+  const v = v2(curProj());
+  $$('[data-v2]').forEach(el => {
+    const path = el.getAttribute('data-v2'); const val = getPath(v, path);
+    if (el.type === 'checkbox') el.checked = !!val;
+    else if (document.activeElement !== el) el.value = (val == null ? '' : val);
+  });
+}
+function renderV2(){
+  syncV2Inputs();
+  renderAgentPack(); renderMcp(); renderWebmcp(); renderOpsKit(); renderMandate(); renderPay25();
+  renderQuote(); renderDiag(); renderChannel(); renderShelf(); renderB2B(); renderDirect();
+  injectIcons();
+}
+function setV2Path(path, val){ setPath(v2(curProj()), path, val); }
+function bindV2(){
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el && el.id === 'mndTestAmt') { v2ui.mndTest = Number(el.value) || 0; renderMandate(); return; }
+    if (!el || !el.hasAttribute || !el.hasAttribute('data-v2')) return;
+    const path = el.getAttribute('data-v2');
+    let val = el.type === 'checkbox' ? el.checked : el.getAttribute('data-type') === 'num' ? (Number(el.value) || 0) : el.value;
+    setV2Path(path, val); saveState(); renderV2();
+  });
+  document.addEventListener('change', (e) => {
+    const el = e.target;
+    if (!el || !el.hasAttribute) return;
+    if (el.hasAttribute('data-v2')) {
+      const path = el.getAttribute('data-v2');
+      let val = el.type === 'checkbox' ? el.checked : el.getAttribute('data-type') === 'num' ? (Number(el.value) || 0) : el.value;
+      setV2Path(path, val); saveNow(); renderV2();
+    }
+    if (el.hasAttribute('data-ops-status')) { const t = opsToolState(curProj(), el.getAttribute('data-ops-status')); t.status = el.value; saveNow(); renderOpsKit(); }
+    if (el.hasAttribute('data-ops-mcp')) { const t = opsToolState(curProj(), el.getAttribute('data-ops-mcp')); t.mcp = el.checked; saveNow(); renderOpsKit(); }
+    if (el.hasAttribute('data-shelf-qty')) {
+      const id = el.getAttribute('data-shelf-qty'); const p = curProj();
+      if (!p.v2.shelf[id]) p.v2.shelf[id] = { qty: '' };
+      p.v2.shelf[id].qty = el.value === '' ? '' : Number(el.value); saveNow(); renderShelf();
+    }
+    if (el.id === 'mndTestAmt') { v2ui.mndTest = Number(el.value) || 0; renderMandate(); }
+  });
+  const tabs = $('#apTabs');
+  if (tabs) tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-ap]'); if (!b) return; v2ui.apTab = b.getAttribute('data-ap'); renderAgentPack(); });
+  const apBtns = $('#apBtns');
+  if (apBtns) apBtns.addEventListener('click', (e) => {
+    const cp = e.target.closest('[data-ap-copy]'); const dl = e.target.closest('[data-ap-dl]');
+    const files = agentPackFiles(curProj());
+    if (cp) { if (copyText(files[cp.getAttribute('data-ap-copy')])) toast('입점팩 파일을 복사했어요!'); else toast('복사가 안 됐어요. 직접 선택해 복사해 주세요.'); }
+    if (dl) {
+      const k = dl.getAttribute('data-ap-dl'); const name = k === 'llms' ? 'llms.txt' : k === 'md' ? 'catalog.md' : 'catalog.json';
+      const mime = k === 'json' ? 'application/json' : 'text/plain';
+      toast(downloadFile(name, files[k], mime) ? name + ' 다운로드를 시작했어요.' : '다운로드를 시작하지 못했어요.');
+    }
+  });
+  const mcpPanel = $('#panel-agentpack');
+  if (mcpPanel) mcpPanel.addEventListener('input', (e) => { if (e.target && e.target.id === 'mcpFeed') v2ui.mcpFeed = e.target.value; });
+  if (mcpPanel) mcpPanel.addEventListener('click', (e) => {
+    if (e.target.closest('#btnMcpConvert')) runMcpConvert();
+    if (e.target.closest('#btnMcpCopy')) { if (copyText(JSON.stringify(v2ui.mcpOut || {}, null, 2))) toast('MCP 카탈로그 JSON을 복사했어요!'); }
+    if (e.target.closest('#btnMcpDl')) toast(downloadFile('mcp-catalog.json', JSON.stringify(v2ui.mcpOut || {}, null, 2), 'application/json') ? 'mcp-catalog.json 다운로드를 시작했어요.' : '다운로드를 시작하지 못했어요.');
+    if (e.target.closest('#btnMcpClear')) { v2ui.mcpFeed = ''; const ta = $('#mcpFeed'); if (ta) ta.value = ''; v2ui.mcpOut = null; renderMcp(); toast('붙여넣은 피드를 비웠어요. 내 카탈로그 기준으로 다시 변환합니다.'); }
+  });
+  document.body.addEventListener('click', (e) => {
+    if (!e.target.closest) return;
+    if (!e.target.closest('#panel-agentpack, #panel-approve, #panel-ops')) return;
+    const p = curProj(); const v = v2(p);
+    if (e.target.closest('#btnWmCopyJson')) { if (copyText($('#wmOut').textContent)) toast('WebMCP 체크아웃 JSON을 복사했어요!'); }
+    if (e.target.closest('#btnWmDlJson')) toast(downloadFile('webmcp-checkout.json', JSON.stringify(buildWebMcpCheckout(p, Number(v.webmcp.amount) || 0), null, 2), 'application/json') ? 'webmcp-checkout.json 다운로드를 시작했어요.' : '다운로드를 시작하지 못했어요.');
+    if (e.target.closest('#btnWmCopyPayload')) { const pl = webmcpPayload(p, Number(v.webmcp.amount) || 0); if (copyText(pl.payload)) toast('QR 승인 페이로드를 복사했어요!'); }
+    if (e.target.closest('#btnWmApprove')) {
+      const pl = webmcpPayload(p, Number(v.webmcp.amount) || 0);
+      v.approvals.unshift({ id: pl.quoteId, at: new Date().toLocaleTimeString('ko-KR'), amount: pl.amount, method: 'QR 승인', token: pl.token, status: '승인 완료' });
+      saveNow(); renderWebmcp(); toast('QR 스캔 → 금액 확인 → 승인 시나리오를 기록했어요. (시뮬레이션)');
+    }
+    if (e.target.closest('#btnWmClear')) { v.approvals = []; saveNow(); renderWebmcp(); toast('승인 시뮬레이션 기록을 비웠어요.'); }
+    if (e.target.closest('#btnOpsCopy')) { if (copyText($('#opsOut').textContent)) toast('올인원 상점 킷 매니페스트를 복사했어요!'); }
+    if (e.target.closest('#btnOpsDl')) toast(downloadFile('store-kit-manifest.json', JSON.stringify(buildOpsManifest(p), null, 2), 'application/json') ? 'store-kit-manifest.json 다운로드를 시작했어요.' : '다운로드를 시작하지 못했어요.');
+    if (e.target.closest('#btnMndCopy')) { if (copyText(buildMandateText(p))) toast('위임 동의서·한도표를 복사했어요!'); }
+    if (e.target.closest('#btnMndDl')) toast(downloadFile('ai-order-mandate.txt', buildMandateText(p), 'text/plain') ? 'ai-order-mandate.txt 다운로드를 시작했어요.' : '다운로드를 시작하지 못했어요.');
+    if (e.target.closest('#btnPayCopyFlow')) { const txt = V2_PAY_STEPS.map((s, i) => (i + 1) + '. ' + s.title + ' — ' + s.desc).join('\n') + '\n\n[금지] 카드번호·CVC·비밀번호·신분증·OTP는 채팅·메신저·이메일로 받지 않습니다.'; if (copyText(txt)) toast('표준 동선 가이드를 복사했어요!'); }
+    if (e.target.closest('#btnPayLink')) { v.pay25.link = buildPayLink(p); saveNow(); renderPay25(); toast('1회용 결제 링크(예시)를 만들었어요. 카드번호는 링크에 담기지 않습니다.'); }
+    if (e.target.closest('#btnPayLinkCopy')) { if (v.pay25.link && copyText(v.pay25.link.url)) toast('결제 링크를 복사했어요!'); else toast('먼저 「결제 링크 생성」을 눌러 주세요.'); }
+    if (e.target.closest('#btnQuoteFix')) {
+      const c = quoteCalc(p); if (!c.pr) { toast('먼저 카탈로그에 상품을 등록해 주세요.'); return; }
+      const qid = 'QT-' + Date.now().toString(36).toUpperCase(); const tok = 'OT-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const now = Date.now();
+      v.quote.fixed = { id: qid, token: tok, total: c.total, at: now, exp: now + 15 * 60 * 1000, used: false, productName: c.pr.name, qty: c.qty };
+      saveNow(); renderQuote(); toast('총액 ' + fmtWon(c.total) + '을 15분간 고정했어요. (1회용 토큰 발급)');
+    }
+    if (e.target.closest('#btnQuoteApprove')) {
+      const c = quoteCalc(p); const f = v.quote.fixed;
+      if (!f) { toast('먼저 견적을 고정해 주세요.'); return; }
+      if (f.used) { toast('이미 사용한 1회용 토큰입니다.'); return; }
+      if (c.expired) { toast('15분이 지나 견적이 만료됐어요. 견적을 새로 고정해 주세요.'); return; }
+      f.used = true;
+      v.quote.log.unshift({ id: f.id, at: new Date().toLocaleTimeString('ko-KR'), total: f.total, token: f.token, status: '승인 완료' });
+      saveNow(); renderQuote(); toast('승인 기록을 남겼어요. 토큰은 1회용으로 폐기됐습니다. (시뮬레이션)');
+    }
+    if (e.target.closest('#btnQuoteUnfix')) { v.quote.fixed = null; saveNow(); renderQuote(); toast('고정을 해제했어요.'); }
+    if (e.target.closest('#btnDiagRun')) { renderDiag(); toast('상품 구조화·재고/가격 정합을 다시 진단했어요.'); }
+    if (e.target.closest('#btnChCopyAll')) { const txt = channelFlow(p).map(f => '[' + f.step + ']\n' + f.text).join('\n\n'); if (copyText(txt)) toast('메신저 채널 동선 템플릿 전체를 복사했어요!'); }
+    const chc = e.target.closest('[data-ch-copy]');
+    if (chc) { const f = channelFlow(p)[Number(chc.getAttribute('data-ch-copy'))]; if (f && copyText(f.text)) toast(f.step + ' 문구를 복사했어요!'); }
+    if (e.target.closest('#btnShelfApplyAll')) {
+      let n = 0; shelfRows(p).forEach(r => { if (r.shelf !== null && r.shelf !== r.sys) { r.pr.stock = r.shelf; n++; } });
+      saveNow(); renderV2(); toast(n ? n + '개 상품의 전산 재고를 실측값으로 맞췄어요.' : '반영할 차이가 없어요.');
+    }
+    const sa = e.target.closest('[data-shelf-apply]');
+    if (sa) { const id = sa.getAttribute('data-shelf-apply'); const r = shelfRows(p).find(x => x.pr.id === id); if (r && r.shelf !== null) { r.pr.stock = r.shelf; saveNow(); renderV2(); toast('「' + (r.pr.name || '상품') + '」 전산 재고를 ' + r.shelf + '개로 맞췄어요.'); } else toast('진열대 실측 수량을 먼저 입력해 주세요.'); }
+    if (e.target.closest('#btnB2bAdd')) {
+      const name = ($('#b2bName').value || '').trim(), item = ($('#b2bItem').value || '').trim();
+      if (!name || !item) { toast('거래처명과 품목을 입력해 주세요.'); return; }
+      const base = Number($('#b2bBase').value) || 0, unit = Number($('#b2bUnit').value) || base;
+      v.b2b.clients.push({ id: uid('cl'), name: name, manager: ($('#b2bManager').value || '').trim(), item: item, base: base, unit: unit, terms: $('#b2bTerms').value, cycle: $('#b2bCycle').value, qty: Math.max(1, Number($('#b2bQty').value) || 1) });
+      ['b2bName', 'b2bManager', 'b2bItem'].forEach(id => { $('#' + id).value = ''; });
+      saveNow(); renderB2B(); toast('거래처 「' + name + '」를 추가했어요.');
+    }
+    if (e.target.closest('#btnB2bSample')) {
+      const it = p.products[0];
+      v.b2b.clients.push({ id: uid('cl'), name: '동해식자재', manager: '김 담당', item: it ? it.name : '대표 상품', base: it ? Number(it.price) : 20000, unit: it ? Math.round(Number(it.price) * 0.85) : 17000, terms: 'eom', cycle: 'monthly', qty: 20 });
+      saveNow(); renderB2B(); toast('예시 거래처를 추가했어요. 단가·문구를 내 거래처에 맞게 고치세요.');
+    }
+    const bm = e.target.closest('[data-b2b-msg]'); const bp = e.target.closest('[data-b2b-price]'); const bd = e.target.closest('[data-b2b-del]');
+    if (bm) { const c = v.b2b.clients.find(x => x.id === bm.getAttribute('data-b2b-msg')); if (c && copyText(b2bMessage(p, c))) toast(c.name + ' 정기 재주문 문구를 복사했어요!'); }
+    if (bp) { const c = v.b2b.clients.find(x => x.id === bp.getAttribute('data-b2b-price')); if (c && copyText(b2bPriceTable(p, c))) toast(c.name + ' 단가표를 복사했어요!'); }
+    if (bd) { const id = bd.getAttribute('data-b2b-del'); v.b2b.clients = v.b2b.clients.filter(x => x.id !== id); saveNow(); renderB2B(); toast('거래처를 삭제했어요.'); }
+    if (e.target.closest('#btnDirCopyPage')) { if (copyText(buildDirectPage(p))) toast('직접 주문 안내 페이지 HTML을 복사했어요!'); }
+    if (e.target.closest('#btnDirDlPage')) toast(downloadFile('direct-order.html', buildDirectPage(p), 'text/html') ? 'direct-order.html 다운로드를 시작했어요.' : '다운로드를 시작하지 못했어요.');
+  });
+  if (!v2ui.quoteTimer) v2ui.quoteTimer = setInterval(tickQuoteTimer, 1000);
+}
+
 /* ---------- 설정 ---------- */
 function renderSettings(){
   const p = curProj();
@@ -2349,17 +3476,17 @@ function renderSettings(){
   $('#bigLbl').textContent = f === 0 ? '가' : f === 1 ? '가+' : '가++';
 }
 function renderAll(){
-  syncBound(); renderDash(); renderCatalog(); renderProto(); renderFees(); renderGuard(); renderKR(); renderSimSide(); renderScripts(); renderSettings();
+  syncBound(); renderDash(); renderCatalog(); renderProto(); renderFees(); renderGuard(); renderKR(); renderSimSide(); renderScripts(); renderSettings(); renderV2();
   injectIcons();
 }
 const renderAfterChange = debounce(function(){
-  syncBound(); renderDash(); renderCatalog(); renderProto(); renderFees(); renderGuard(); renderKR(); renderSimSide(); renderScripts(); renderSettings();
+  syncBound(); renderDash(); renderCatalog(); renderProto(); renderFees(); renderGuard(); renderKR(); renderSimSide(); renderScripts(); renderSettings(); renderV2();
 }, 100);
 
 /* ==========================================================================
    탭 · 헤더 · 이벤트
    ========================================================================== */
-const TABS = ['dash', 'catalog', 'protocols', 'sim', 'guard', 'fees', 'kr', 'scripts', 'compare', 'settings'];
+const TABS = ['dash', 'catalog', 'protocols', 'agentpack', 'approve', 'ops', 'sim', 'guard', 'fees', 'kr', 'scripts', 'compare', 'settings'];
 let activeTab = 'dash';
 function switchTab(t, noScroll){
   if (TABS.indexOf(t) < 0) t = 'dash';
@@ -2690,7 +3817,7 @@ function init(){
   $('#shareAppIco').innerHTML = ICONS.share; $('#installIco').innerHTML = ICONS.install;
   loadState();
   injectIcons();
-  bindHeader(); bindForms();
+  bindHeader(); bindForms(); bindV2();
   renderAll();
   switchTab((location.hash || '#dash').replace('#', ''), true);
   simReset(true);
