@@ -1,7 +1,7 @@
-/* 공공수요 1번지 (Public Demand 1st) v1.1 — 오프라인 셸 캐시 서비스워커 */
+/* 공공수요 1번지 (Public Demand 1st) v1.2 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'public-demand-1st-v1.1.0';
+var CACHE_NAME = 'public-demand-1st-v1.2.0';
 var SHELL_FILES = [
   './',
   './index.html',
