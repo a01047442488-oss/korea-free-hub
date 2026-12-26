@@ -1,9 +1,9 @@
-/* 중개홍보 1번지 (Broker Promo 1st) v1.1 — 오프라인 셸 캐시 서비스워커
+/* 중개홍보 1번지 (Broker Promo 1st) v1.2 — 오프라인 셸 캐시 서비스워커
  * 앱 고유 캐시 prefix 'broker-assist-1st-'로 격리 — 다른 앱 캐시는 건드리지 않습니다.
  */
 'use strict';
 
-var CACHE_NAME = 'broker-assist-1st-v1.1';
+var CACHE_NAME = 'broker-assist-1st-v1.2';
 var CACHE_PREFIX = 'broker-assist-1st-';
 var SHELL_FILES = [
   './',

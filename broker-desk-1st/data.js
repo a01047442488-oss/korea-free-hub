@@ -1,4 +1,4 @@
-/* 중개데스크 1번지 (Broker Desk 1st) v1.0 — 정적 데이터 (벤치마크·템플릿·요율·검증노트)
+/* 중개데스크 1번지 (Broker Desk 1st) v1.1 — 정적 데이터 (벤치마크·템플릿·요율·검증노트)
  * 자체 제작 · 외부 자산 0건 · 타 민간 브랜드 실명 미노출(유형명만 사용)
  */
 (function () {
@@ -9,7 +9,7 @@
   BD.APP = {
     name: '중개데스크 1번지',
     en: 'Broker Desk 1st',
-    version: '1.0',
+    version: '1.1',
     url: 'https://a01047442488-oss.github.io/korea-free-hub/broker-desk-1st/',
     tagline: '공인중개사 사무실의 상담·서류 초안·고객 알림을 한 책상에',
     pitch: '누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구'

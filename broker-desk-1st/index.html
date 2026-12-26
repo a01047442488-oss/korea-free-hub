@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>중개데스크 1번지 (Broker Desk 1st) — 공인중개사 사무실 상담·서류 초안·고객 알림 무료 도구</title>
-<meta name="description" content="중개데스크 1번지 (Broker Desk 1st) v1.0 — 공인중개사 사무실의 상담 기록 CRM, 임대차 계약서·중개대상물 확인·설명서 체크 초안, 중개보수 법정 상한 참고 계산, 상황별 고객 알림 문구 12종, JSON 백업과 사무실 수익 시뮬레이터를 담은 100% 무료 로컬 저장형 PWA. 누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구.">
+<title>중개데스크 1번지 (Broker Desk 1st) v1.1 — 공인중개사 사무실 상담·서류 초안·고객 알림·수임 점수 무료 도구</title>
+<meta name="description" content="중개데스크 1번지 (Broker Desk 1st) v1.1 — 공인중개사 사무실의 상담 기록 CRM, 임대차 계약서·중개대상물 확인·설명서 체크 초안, 중개보수 법정 상한 참고 계산, 상황별 고객 알림 문구 12종, JSON 백업과 사무실 수익 시뮬레이터를 담은 100% 무료 로컬 저장형 PWA. v1.1에는 구매 신호 점수(0~100)·우선순위·맞춤 메시지, 문의→수임 점수화→견적·특약 초안→정산 알림 워크벤치, 통화·메신저 상담 기록 CRM·약속 누락 방지, 음성 지시→상담 메모·일정·문자 초안 정리, 물건별·고객별 서류·기한 보드를 추가했습니다. 누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구.">
 <meta name="theme-color" content="#4f46e5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="중개데스크 1번지">
@@ -235,8 +235,14 @@
     <button class="tab" type="button" role="tab" id="tabbtn-alerts" data-tab="alerts" aria-controls="tab-alerts" aria-selected="false" tabindex="-1">
       <svg class="ico" aria-hidden="true"><use href="#ic-bell"></use></svg><span class="tab-label">알림 문구</span><span class="tab-num">4</span>
     </button>
+    <button class="tab" type="button" role="tab" id="tabbtn-score" data-tab="score" aria-controls="tab-score" aria-selected="false" tabindex="-1">
+      <svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg><span class="tab-label">수임 점수</span>
+    </button>
     <button class="tab" type="button" role="tab" id="tabbtn-tools" data-tab="tools" aria-controls="tab-tools" aria-selected="false" tabindex="-1">
-      <svg class="ico" aria-hidden="true"><use href="#ic-tools"></use></svg><span class="tab-label">사무실 도구</span><span class="tab-num">5</span>
+      <svg class="ico" aria-hidden="true"><use href="#ic-tools"></use></svg><span class="tab-label">사무실 도구</span><span class="tab-num">6</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tabbtn-notes" data-tab="notes" aria-controls="tab-notes" aria-selected="false" tabindex="-1">
+      <svg class="ico" aria-hidden="true"><use href="#ic-edit"></use></svg><span class="tab-label">상담·서류 보드</span>
     </button>
     <button class="tab" type="button" role="tab" id="tabbtn-about" data-tab="about" aria-controls="tab-about" aria-selected="false" tabindex="-1">
       <svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg><span class="tab-label">벤치마크·안내</span><span class="tab-num">6</span>
@@ -770,6 +776,225 @@
     </div>
   </section>
 
+  <!-- ================= 5-B. 수임 점수 · 견적 워크벤치 (v1.1) ================= -->
+  <section class="tab-panel" id="tab-score" data-panel="score" role="tabpanel" aria-labelledby="tabbtn-score">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">수임 <span class="accent">점수 · 견적 워크벤치</span></h2>
+        <p class="panel-desc">고객 카드의 구매 신호를 <b>0~100점</b>으로 점수화해 우선순위를 정렬하고, 문의 → 수임 판단 → 견적·특약 초안 → 정산 알림까지 한 화면에서 정리합니다. 점수는 규칙 계산이며 최종 판단은 사람이 합니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <span class="chip chip-violet"><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg>v1.1 신규 · 구매 신호 점수</span>
+    </div>
+    <div class="bx-subtabs" id="bxScoreSubtabs">
+      <button type="button" class="bx-subtab is-on" data-bxsub="signal" data-bxgroup="score">① 구매 신호 점수·우선순위</button>
+      <button type="button" class="bx-subtab" data-bxsub="work" data-bxgroup="score">② 수임 판단·견적·특약·정산</button>
+    </div>
+
+    <!-- 7-4 -->
+    <div class="bx-panel is-on" data-bxgroup="score" data-bxsub="signal">
+      <div class="grid g-2">
+        <div class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="#ic-chart"></use></svg> 고객 우선순위 (구매 신호 점수순)</h3>
+          <div class="bx-list" id="bxRankList"></div>
+        </div>
+        <div class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg> 선택 고객 신호 · 맞춤 메시지</h3>
+          <div id="bxCustDetail"><p class="small muted" style="margin:0">왼쪽에서 고객을 선택하면 신호 체크와 맞춤 메시지 초안이 여기에 나옵니다.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14-5 -->
+    <div class="bx-panel" data-bxgroup="score" data-bxsub="work">
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-coin"></use></svg> 문의 → 수임 점수 → 견적 · 특약 초안</h3>
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="bxDlCust">문의 고객 (CRM)</label>
+            <select id="bxDlCust"></select>
+          </div>
+          <div class="field">
+            <label for="bxDlKind">중개대상물</label>
+            <select id="bxDlKind"><option value="housing">주택</option><option value="officetel">오피스텔</option><option value="other">상가·토지 등</option></select>
+          </div>
+          <div class="field">
+            <label for="bxDlDeal">거래 형태</label>
+            <select id="bxDlDeal"><option value="lease">임대차(전세·월세)</option><option value="sale">매매·교환</option></select>
+          </div>
+          <div class="field"><label for="bxDlDeposit">보증금(만원)</label><input type="number" id="bxDlDeposit" min="0" placeholder="예: 20000"></div>
+          <div class="field"><label for="bxDlRent">월세(만원)</label><input type="number" id="bxDlRent" min="0" placeholder="전세면 0"></div>
+          <div class="field"><label for="bxDlPrice">매매가(만원)</label><input type="number" id="bxDlPrice" min="0" placeholder="매매일 때"></div>
+          <div class="field"><label for="bxDlFeeRate">실제 보수율(%) — 선택</label><input type="number" id="bxDlFeeRate" step="0.05" min="0" placeholder="비우면 상한요율"></div>
+        </div>
+        <div class="toolbar" style="margin-top:12px">
+          <button class="btn btn-primary" type="button" id="bxDlEval"><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg>수임 점수·견적 계산</button>
+          <button class="btn btn-sm" type="button" id="bxDlQuoteCopy">견적 복사</button>
+          <button class="btn btn-sm" type="button" id="bxDlSpecCopy">특약 초안 복사</button>
+          <button class="btn btn-teal" type="button" id="bxDlSave"><svg class="ico" aria-hidden="true"><use href="#ic-save"></use></svg>수임 건으로 저장</button>
+        </div>
+        <div id="bxDlResult" style="margin-top:8px"></div>
+        <div style="margin-top:12px">
+          <h4 style="margin-bottom:6px">특약 초안에 넣을 항목 (거래 유형별 자동 필터)</h4>
+          <div class="bx-checks" id="bxDlSpecials"></div>
+        </div>
+        <div class="note small" style="margin-top:10px">견적은 <b>공인중개사법 시행규칙 별표 요율 상한 참고</b> 계산입니다. 최종 중개보수는 계약 전 서면으로 합의하고, 법무사·등기·대출 대행 비용은 별도입니다. 미등록 법률 자문이 아닙니다.</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-clock"></use></svg> 수임 건 · 정산 알림</h3>
+        <div class="bx-list" id="bxDlJobs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. 상담 · 서류 보드 (v1.1) ================= -->
+  <section class="tab-panel" id="tab-notes" data-panel="notes" role="tabpanel" aria-labelledby="tabbtn-notes">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">상담 기록 · <span class="accent">음성 메모 · 서류 보드</span></h2>
+        <p class="panel-desc">통화·메신저 상담 기록을 원문째 남기고 계약·갱신·약속 누락을 점검합니다 · 음성 지시·메모를 상담 메모·일정·문자 초안으로 정리합니다 · 물건별·고객별 주고받을 서류와 기한을 한 보드에 모읍니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <span class="chip chip-sky"><svg class="ico" aria-hidden="true"><use href="#ic-link"></use></svg>v1.1 신규 · 원문 연결</span>
+    </div>
+    <div class="bx-subtabs" id="bxNotesSubtabs">
+      <button type="button" class="bx-subtab is-on" data-bxsub="log" data-bxgroup="notes">① 상담 기록·누락 방지</button>
+      <button type="button" class="bx-subtab" data-bxsub="voice" data-bxgroup="notes">② 음성 지시·메모 정리</button>
+      <button type="button" class="bx-subtab" data-bxsub="docs" data-bxgroup="notes">③ 서류·기한 보드</button>
+    </div>
+
+    <!-- 20-1 -->
+    <div class="bx-panel is-on" data-bxgroup="notes" data-bxsub="log">
+      <div class="grid g-2">
+        <div class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="#ic-edit"></use></svg> 상담 기록 추가 (통화·메신저·대면)</h3>
+          <div class="form-grid col-2">
+            <div class="field">
+              <label for="bxLogCust">고객</label>
+              <select id="bxLogCust"></select>
+            </div>
+            <div class="field">
+              <label for="bxLogChannel">채널</label>
+              <select id="bxLogChannel"><option>통화</option><option>메신저</option><option>문자</option><option>대면</option></select>
+            </div>
+            <div class="field">
+              <label for="bxLogAt">일시</label>
+              <input type="datetime-local" id="bxLogAt">
+            </div>
+            <div class="field">
+              <label for="bxLogNextDate">다음 약속일</label>
+              <input type="date" id="bxLogNextDate">
+            </div>
+            <div class="field span-full">
+              <label for="bxLogNext">다음 할 일</label>
+              <input type="text" id="bxLogNext" maxlength="80" placeholder="예: 흥해 우정아파트 801호 사진 문자 발송">
+            </div>
+            <div class="field span-full">
+              <label for="bxLogRaw">상담 원문 (통화 메모·메신저 내용 그대로)</label>
+              <textarea id="bxLogRaw" rows="4" placeholder="예: 전화 옴. 보증금 2천에 월세 70까지 생각 중, 3월 초 입주 희망. 다음 주 화요일 저녁에 임장 가능하다고 함."></textarea>
+            </div>
+          </div>
+          <div class="toolbar" style="margin-top:10px">
+            <button class="btn btn-primary" type="button" id="bxLogSave"><svg class="ico" aria-hidden="true"><use href="#ic-save"></use></svg>기록 저장 · 원문 연결</button>
+            <button class="btn btn-sm" type="button" id="bxLogSample">예시 문장</button>
+          </div>
+          <div class="note small" style="margin-top:6px">상담 원문은 이 기기(localStorage)에만 저장됩니다. 주민등록번호·계좌번호 등 민감정보는 적지 마세요.</div>
+        </div>
+        <div class="card">
+          <h3><svg class="ico" aria-hidden="true"><use href="#ic-alert"></use></svg> 누락 방지 점검 <span class="chip chip-coral" id="bxMissCount">0</span></h3>
+          <div class="bx-list" id="bxMissList"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-clock"></use></svg> 상담 타임라인 (원문 연결)</h3>
+        <div class="bx-list" id="bxLogList"></div>
+      </div>
+    </div>
+
+    <!-- 33-5 -->
+    <div class="bx-panel" data-bxgroup="notes" data-bxsub="voice">
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg> 음성 지시·메모 → 상담 메모 · 일정 · 문자 초안</h3>
+        <div class="field">
+          <label for="bxVoiceText">음성으로 말한 지시·메모를 붙여넣거나 입력하세요</label>
+          <textarea id="bxVoiceText" rows="4" placeholder="예: 김고객님 내일 오후 3시에 흥해 우정아파트 임장 약속 잡아줘. 문자로 안내 보내고 계약금 준비물도 알려줘."></textarea>
+        </div>
+        <div class="toolbar" style="margin-top:10px">
+          <button class="btn btn-primary" type="button" id="bxVoiceGo"><svg class="ico" aria-hidden="true"><use href="#ic-spark"></use></svg>지시 정리</button>
+          <button class="btn btn-sm" type="button" id="bxVoiceSample">예시 불러오기</button>
+          <button class="btn btn-sm" type="button" id="bxVoiceClear">비우기</button>
+        </div>
+        <div class="grid g-3" style="margin-top:10px">
+          <div class="card card-tight">
+            <h4>① 상담 메모 정리</h4>
+            <div class="bx-out" id="bxVoiceMemo">—</div>
+            <div class="toolbar" style="margin-top:8px"><button class="btn btn-sm" type="button" id="bxVoiceMemoCopy">메모 복사</button></div>
+          </div>
+          <div class="card card-tight">
+            <h4>② 일정 추출</h4>
+            <div class="bx-out" id="bxVoiceSchedule">—</div>
+            <div class="toolbar" style="margin-top:8px">
+              <button class="btn btn-sm btn-teal" type="button" id="bxVoiceEventAdd">일정에 저장</button>
+              <button class="btn btn-sm" type="button" id="bxVoiceIcs">.ics 내려받기</button>
+            </div>
+          </div>
+          <div class="card card-tight">
+            <h4>③ 문자 초안</h4>
+            <div class="bx-out" id="bxVoiceSms">—</div>
+            <div class="toolbar" style="margin-top:8px"><button class="btn btn-sm" type="button" id="bxVoiceSmsCopy">문자 복사</button></div>
+          </div>
+        </div>
+        <div class="note small" style="margin-top:10px">자동으로 문자·캘린더에 등록하지 않습니다 — 초안을 복사해 직접 발송·등록하세요.</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-calendar"></use></svg> 저장한 일정</h3>
+        <div class="bx-list" id="bxVoiceEvents"></div>
+      </div>
+    </div>
+
+    <!-- 39-1 -->
+    <div class="bx-panel" data-bxgroup="notes" data-bxsub="docs">
+      <div class="card">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-doc"></use></svg> 주고받을 서류 · 기한 추가</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bxDocCust">고객 (선택)</label>
+            <select id="bxDocCust"></select>
+          </div>
+          <div class="field">
+            <label for="bxDocTarget">물건·사건명 (직접 입력)</label>
+            <input type="text" id="bxDocTarget" maxlength="50" placeholder="예: 우정아파트 102동 801호 전세">
+          </div>
+          <div class="field">
+            <label for="bxDocName">서류</label>
+            <select id="bxDocName"></select>
+          </div>
+          <div class="field">
+            <label for="bxDocDir">방향</label>
+            <select id="bxDocDir"><option>받을 서류</option><option>보낼 서류</option></select>
+          </div>
+          <div class="field">
+            <label for="bxDocDue">기한</label>
+            <input type="date" id="bxDocDue">
+          </div>
+          <div class="field">
+            <label for="bxDocMemo">메모</label>
+            <input type="text" id="bxDocMemo" maxlength="60" placeholder="예: 계약 전날까지">
+          </div>
+        </div>
+        <div class="toolbar" style="margin-top:10px">
+          <button class="btn btn-primary" type="button" id="bxDocAdd"><svg class="ico" aria-hidden="true"><use href="#ic-user-plus"></use></svg>서류·기한 추가</button>
+          <button class="btn btn-sm" type="button" id="bxDocPreset">기본 서류 세트 넣기</button>
+        </div>
+        <div class="tiny dim" id="bxDocStats" style="margin-top:6px"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><svg class="ico" aria-hidden="true"><use href="#ic-check"></use></svg> 서류·기한 보드</h3>
+        <div class="bx-list" id="bxDocBoard"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 6. 벤치마크 · 안내 ================= -->
   <section class="tab-panel" id="tab-about" data-panel="about" role="tabpanel" aria-labelledby="tabbtn-about">
     <div class="panel-head">
@@ -842,7 +1067,7 @@
 <footer class="site">
   <div class="wrap foot-grid">
     <div style="max-width:56ch">
-      <b>중개데스크 1번지 (Broker Desk 1st) v1.0</b> — 공인중개사 사무실의 상담·서류 초안·고객 알림을 한 책상에.<br>
+      <b>중개데스크 1번지 (Broker Desk 1st) v1.1</b> — 공인중개사 사무실의 상담·서류 초안·고객 알림을 한 책상에.<br>
       누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구 · 모든 데이터는 내 기기에만 저장 · 서버 전송 없음 · 회원가입 없음.
     </div>
     <div class="tiny dim" style="max-width:60ch">

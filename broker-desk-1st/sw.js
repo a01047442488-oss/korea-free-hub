@@ -1,9 +1,9 @@
-/* 중개데스크 1번지 (Broker Desk 1st) v1.0 — 오프라인 셸 캐시 서비스워커
+/* 중개데스크 1번지 (Broker Desk 1st) v1.1 — 오프라인 셸 캐시 서비스워커
  * 앱 고유 캐시 prefix 'broker-desk-1st-'로 격리 — 다른 앱 캐시는 건드리지 않습니다.
  */
 'use strict';
 
-var CACHE_NAME = 'broker-desk-1st-v1';
+var CACHE_NAME = 'broker-desk-1st-v1.1';
 var CACHE_PREFIX = 'broker-desk-1st-';
 var SHELL_FILES = [
   './',

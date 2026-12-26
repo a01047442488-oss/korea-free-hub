@@ -1,5 +1,5 @@
 /* ============================================================
-   중개홍보 1번지 (Broker Promo 1st) v1.1 — app.js
+   중개홍보 1번지 (Broker Promo 1st) v1.2 — app.js
    16개 채널 · 자유 홍보 메모 자동 변환 · SNS 홍보 영상 스튜디오
    로컬 저장 · 외부 의존 0 · 자동 전송/로그인 대행 없음
    ============================================================ */
@@ -9,7 +9,7 @@
   if (!BA) return;
 
   var STORE = 'broker-assist-1st-v1';
-  var TABS = ['home', 'listing', 'ads', 'video', 'shield', 'calc', 'brief', 'board', 'about'];
+  var TABS = ['home', 'listing', 'ads', 'video', 'shield', 'calc', 'brief', 'board', 'miniweb', 'roi', 'stage', 'about'];
   var state = null;
   var editingId = null;
   var adsChannel = 'portal';
@@ -119,7 +119,8 @@
       memo: '',
       tone: 'trust',
       video: { ratio: '9:16', dur: 15, theme: 'blue', captions: true, specs: true, legal: true, contact: true, bgm: true, source: 'listing' },
-      tpl: { id: 't-reject-1', name: '', money: '', date: '' }
+      tpl: { id: 't-reject-1', name: '', money: '', date: '' },
+      v12: bsDefaultV12()
     };
   }
   function loadState() {
@@ -157,6 +158,9 @@
     if (name === 'shield') renderShield(true);
     if (name === 'brief') { renderBrief(); renderTpl(); }
     if (name === 'board') renderBoard();
+    if (name === 'miniweb') renderMiniweb();
+    if (name === 'roi') renderRoi();
+    if (name === 'stage') renderStage();
     if (!opts || !opts.noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -2339,6 +2343,752 @@
     };
     reader.readAsText(file);
   }
+  /* ====================================================================== */
+  /*   v1.2 신규 3탭 — 매물 미니웹·QR·문자 Q&A(33-3) / 재광고·ROI·공적장부 대조(40-4) */
+  /*   / 가상 스테이징·영상 스토리보드·CMA·브리핑 시트(41-3)                    */
+  /*   100% 로컬 저장 · 외부 자산 0건 · 자동 업로드/발송 0건                     */
+  /* ====================================================================== */
+  var BS_TONES = {
+    white: { name: '밝은 화이트', wall: '#F7F5F0', floor: '#E6D8C3', sofa: '#FFFFFF', accent: '#7C9A92', rug: '#DDE6E2', cushion: '#F0B9A2', plant: '#5FA37A', wood: '#C9A97E', text: '#2B2F36' },
+    wood: { name: '우드 내추럴', wall: '#F3EBDD', floor: '#C89A6B', sofa: '#DDD2BF', accent: '#7B5E3B', rug: '#D8C4A8', cushion: '#B46A4E', plant: '#4F8F63', wood: '#A97944', text: '#3B2A1E' },
+    gray: { name: '모던 그레이', wall: '#E9EBEF', floor: '#B7BBC3', sofa: '#5B6472', accent: '#2F3A4A', rug: '#D2D6DD', cushion: '#E8B04B', plant: '#5E8C6A', wood: '#6C5B4A', text: '#1F2630' },
+    beige: { name: '포근한 베이지', wall: '#F6EDE2', floor: '#D9BFA1', sofa: '#EFE3D2', accent: '#9C7A5B', rug: '#E9D8C4', cushion: '#C97B63', plant: '#6A9A72', wood: '#B08B62', text: '#3A2E25' }
+  };
+  var BS_ST_CHECKS = [
+    { id: 'light', label: '큰 창·채광 좋음' }, { id: 'dark', label: '전등이 어둡다' }, { id: 'narrow', label: '폭이 좁다' },
+    { id: 'old', label: '오래된 몰딩·벽지' }, { id: 'floor', label: '바닥 변색·긁힘' }, { id: 'storage', label: '수납 부족' },
+    { id: 'clutter', label: '짐·가구를 덜어내야 함' }, { id: 'plant', label: '화분·소품 있음' }
+  ];
+  var BS_QA_DEFAULT = '';
+
+  function bsEscAttr(s) { return esc(String(s == null ? '' : s)); }
+  function bsNowLocal() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function bsDefaultV12() {
+    return {
+      mw: { listingId: '', url: '', html: '', built: false, qaSel: '' },
+      qa: {},
+      roi: { listingId: '', spend: [] },
+      pub: { listingId: '', entries: {}, result: null },
+      st: { listingId: '', room: '거실', tone: 'white', checks: {}, plan: '', svg: '' },
+      vd: { dur: '15', out: '' },
+      cma: { cases: [{ name: '', area: '', price: '', date: '', deal: '매매' }, { name: '', area: '', price: '', date: '', deal: '매매' }, { name: '', area: '', price: '', date: '', deal: '매매' }], out: '', summary: null },
+      brief: { html: '', text: '' }
+    };
+  }
+  function ensureV12() {
+    if (!state.v12 || typeof state.v12 !== 'object') state.v12 = bsDefaultV12();
+    var d = bsDefaultV12(); var v = state.v12;
+    ['mw', 'roi', 'pub', 'st', 'vd', 'cma', 'brief'].forEach(function (k) { if (!v[k]) v[k] = d[k]; });
+    if (!v.qa) v.qa = {};
+    if (!v.roi.spend) v.roi.spend = [];
+    if (!v.cma.cases) v.cma.cases = d.cma.cases;
+    return v;
+  }
+
+  /* ====================================================================== */
+  /*  QR 코드 생성기 (자체 구현 · byte 모드 · ECC L · 버전 1~9 · 마스크 0)      */
+  /* ====================================================================== */
+  var BS_QR_V = [null,
+    { size: 21, data: 19, ec: 7, blocks: [[1, 19]], align: [] },
+    { size: 25, data: 34, ec: 10, blocks: [[1, 34]], align: [6, 18] },
+    { size: 29, data: 55, ec: 15, blocks: [[1, 55]], align: [6, 22] },
+    { size: 33, data: 80, ec: 20, blocks: [[1, 80]], align: [6, 26] },
+    { size: 37, data: 108, ec: 26, blocks: [[1, 108]], align: [6, 30] },
+    { size: 41, data: 136, ec: 36, blocks: [[2, 68]], align: [6, 34] },
+    { size: 45, data: 156, ec: 40, blocks: [[2, 78]], align: [6, 22, 38] },
+    { size: 49, data: 194, ec: 48, blocks: [[2, 97]], align: [6, 24, 42] },
+    { size: 53, data: 232, ec: 60, blocks: [[2, 116]], align: [6, 26, 46] }
+  ];
+  function bsGfMul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; }
+  function bsRsDivisor(degree) {
+    var result = []; for (var i = 0; i < degree; i++) result.push(0);
+    result[degree - 1] = 1;
+    var root = 1;
+    for (var i = 0; i < degree; i++) {
+      for (var j = 0; j < degree; j++) {
+        result[j] = bsGfMul(result[j], root);
+        if (j + 1 < degree) result[j] ^= result[j + 1];
+      }
+      root = bsGfMul(root, 2);
+    }
+    return result;
+  }
+  function bsRsRemainder(data, divisor) {
+    var result = []; for (var i = 0; i < divisor.length; i++) result.push(0);
+    for (var k = 0; k < data.length; k++) {
+      var factor = data[k] ^ result.shift(); result.push(0);
+      for (var i = 0; i < divisor.length; i++) result[i] ^= bsGfMul(divisor[i], factor);
+    }
+    return result;
+  }
+  function bsQrFormat(ecBits, mask) {
+    var data = (ecBits << 3) | mask; var rem = data;
+    for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+  function bsQrVersionBits(ver) {
+    var rem = ver;
+    for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+    return (ver << 12) | rem;
+  }
+  function bsQrMake(text) {
+    var s = unescape(encodeURIComponent(String(text)));
+    var bytes = []; for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i));
+    var ver = 0;
+    for (var v = 1; v <= 9; v++) { if (bytes.length <= BS_QR_V[v].data - 2) { ver = v; break; } }
+    if (!ver) return null;
+    var info = BS_QR_V[ver];
+    var bits = [];
+    function push(val, len) { for (var i2 = len - 1; i2 >= 0; i2--) bits.push((val >>> i2) & 1); }
+    push(4, 4); push(bytes.length, 8);
+    for (var b = 0; b < bytes.length; b++) push(bytes[b], 8);
+    var maxBits = info.data * 8;
+    for (var t = 0; t < 4 && bits.length < maxBits; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var cw = [];
+    for (var bi2 = 0; bi2 < bits.length; bi2 += 8) { var x2 = 0; for (var j2 = 0; j2 < 8; j2++) x2 = (x2 << 1) | bits[bi2 + j2]; cw.push(x2); }
+    var padBytes = [0xEC, 0x11]; var pi = 0;
+    while (cw.length < info.data) { cw.push(padBytes[pi % 2]); pi++; }
+    var blocks = []; var pos = 0;
+    info.blocks.forEach(function (bk) { for (var n = 0; n < bk[0]; n++) { blocks.push(cw.slice(pos, pos + bk[1])); pos += bk[1]; } });
+    var ecLen = info.ec / blocks.length;
+    var divisor = bsRsDivisor(ecLen);
+    var ecBlocks = blocks.map(function (bl) { return bsRsRemainder(bl, divisor); });
+    var maxLen = 0; blocks.forEach(function (bl) { if (bl.length > maxLen) maxLen = bl.length; });
+    var all = [];
+    for (var i3 = 0; i3 < maxLen; i3++) blocks.forEach(function (bl) { if (i3 < bl.length) all.push(bl[i3]); });
+    for (var i4 = 0; i4 < ecLen; i4++) ecBlocks.forEach(function (bl) { all.push(bl[i4]); });
+    var size = info.size;
+    var m = []; var fn = [];
+    for (var r = 0; r < size; r++) { m.push([]); fn.push([]); for (var c = 0; c < size; c++) { m[r].push(0); fn[r].push(false); } }
+    function setF(rr, cc, val) { if (rr < 0 || cc < 0 || rr >= size || cc >= size) return; m[rr][cc] = val ? 1 : 0; fn[rr][cc] = true; }
+    function finder(cr, cc) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy));
+        setF(cr + dy, cc + dx, d !== 2 && d !== 4);
+      }
+    }
+    finder(3, 3); finder(3, size - 4); finder(size - 4, 3);
+    for (var i5 = 8; i5 < size - 8; i5++) { if (!fn[6][i5]) setF(6, i5, i5 % 2 === 0); if (!fn[i5][6]) setF(i5, 6, i5 % 2 === 0); }
+    var al = info.align;
+    for (var ai = 0; ai < al.length; ai++) for (var aj = 0; aj < al.length; aj++) {
+      if ((ai === 0 && aj === 0) || (ai === 0 && aj === al.length - 1) || (ai === al.length - 1 && aj === 0)) continue;
+      var cr = al[ai], cc2 = al[aj];
+      for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++) setF(cr + dy2, cc2 + dx2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+    }
+    var fbits = bsQrFormat(1, 0);
+    for (var i6 = 0; i6 <= 5; i6++) setF(i6, 8, (fbits >>> i6) & 1);
+    setF(7, 8, (fbits >>> 6) & 1); setF(8, 8, (fbits >>> 7) & 1); setF(8, 7, (fbits >>> 8) & 1);
+    for (var i7 = 9; i7 < 15; i7++) setF(8, 14 - i7, (fbits >>> i7) & 1);
+    for (var i8 = 0; i8 < 8; i8++) setF(8, size - 1 - i8, (fbits >>> i8) & 1);
+    for (var i9 = 8; i9 < 15; i9++) setF(size - 15 + i9, 8, (fbits >>> i9) & 1);
+    setF(size - 8, 8, 1);
+    if (ver >= 7) {
+      var vbits = bsQrVersionBits(ver);
+      for (var i10 = 0; i10 < 18; i10++) {
+        var a = size - 11 + (i10 % 3); var bb = Math.floor(i10 / 3);
+        setF(bb, a, (vbits >>> i10) & 1); setF(a, bb, (vbits >>> i10) & 1);
+      }
+    }
+    var dbi = 0; var totalBits = all.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var jj = 0; jj < 2; jj++) {
+          var xx = right - jj;
+          var upward = ((right + 1) & 2) === 0;
+          var yy = upward ? size - 1 - vert : vert;
+          if (!fn[yy][xx] && dbi < totalBits) {
+            m[yy][xx] = (all[dbi >>> 3] >>> (7 - (dbi & 7))) & 1;
+            dbi++;
+          }
+        }
+      }
+    }
+    for (var r2 = 0; r2 < size; r2++) for (var c2 = 0; c2 < size; c2++) if (!fn[r2][c2] && ((r2 + c2) % 2 === 0)) m[r2][c2] ^= 1;
+    return { size: size, m: m, version: ver, bytes: bytes.length };
+  }
+  function bsQrSvg(qr, px) {
+    if (!qr) return '';
+    var n = qr.size; var q = 4; var total = n + q * 2; var path = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.m[r][c]) path += 'M' + (c + q) + ' ' + (r + q) + 'h1v1h-1z';
+    var w = px || 220;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + w + '" height="' + w + '" role="img" aria-label="QR 코드" shape-rendering="crispEdges"><rect width="' + total + '" height="' + total + '" fill="#ffffff"/><path d="' + path + '" fill="#0b1220"/></svg>';
+  }
+
+  /* ====================================================================== */
+  /*  33-3 매물별 전용 미니웹 · QR · 문자 Q&A                                  */
+  /* ====================================================================== */
+  function bsQaFor(l) {
+    var price = priceText(l);
+    return [
+      { id: 'price', q: '가격은 얼마인가요?', a: price + '입니다. 조건 협의 가능 여부는 임대인·매도인과 확인 후 안내드리겠습니다.' },
+      { id: 'mgmt', q: '관리비는 얼마인가요?', a: (mgmtText(l) && mgmtText(l) !== '—' ? mgmtText(l) + '입니다.' : '관리비 정보는 중개사무소에 문의해 주세요.') },
+      { id: 'movein', q: '입주는 언제 가능한가요?', a: (l.moveIn || '입주 시기는 일정 협의 후 확정됩니다.') },
+      { id: 'parking', q: '주차는 되나요?', a: (l.parking ? '주차: ' + l.parking + '입니다.' : '주차 여부는 중개사무소에 확인해 주세요.') },
+      { id: 'area', q: '면적은 얼마인가요?', a: areaText(l) + '입니다.' },
+      { id: 'loan', q: '대출이나 보증보험은 가능한가요?', a: '전세자금대출·보증보험은 금융기관 심사에 따라 달라집니다. 임대인 협조 후 신청하실 수 있습니다.' },
+      { id: 'pet', q: '반려동물을 키울 수 있나요?', a: '반려동물 사육은 임대인의 동의 사항이라 확인 후 안내드리겠습니다.' },
+      { id: 'visit', q: '언제 직접 보러 갈 수 있나요?', a: '희망하시는 날짜와 시간을 문자로 알려주시면 임장 일정을 잡아드립니다.' }
+    ];
+  }
+  function bsQaForListing(l) {
+    var v = ensureV12();
+    var base = bsQaFor(l); var saved = v.qa[l.id] || {};
+    return base.map(function (q) { return { id: q.id, q: q.q, a: (saved[q.id] != null && String(saved[q.id]).trim()) ? saved[q.id] : q.a }; });
+  }
+  function bsQaText(l) {
+    var qa = bsQaForListing(l);
+    return '[매물 Q&A · ' + l.title + ']\n' + qa.map(function (x, i) { return (i + 1) + '. Q. ' + x.q + '\n   A. ' + x.a; }).join('\n');
+  }
+  function bsBuildMiniWeb(l, office, url) {
+    var o = office || {};
+    var qa = bsQaForListing(l);
+    var qr = url ? bsQrSvg(bsQrMake(url), 180) : '';
+    var feats = featuresOf(l).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+    var rows = [
+      ['거래 형태', esc(l.deal || '—')], ['가격', esc(priceText(l))], ['면적', esc(areaText(l))],
+      ['층수', esc((l.floor || '—') + (l.totalFloor ? ' / 총 ' + l.totalFloor : ''))], ['방향', esc(l.direction || '—')],
+      ['방·욕실', esc((l.rooms || '—') + '방 · 욕실 ' + (l.baths || '—'))], ['주차', esc(l.parking || '—')],
+      ['입주 가능', esc(l.moveIn || '—')], ['사용승인일', esc(l.approval || '—')], ['용도', esc(l.use || '—')],
+      ['관리비', esc(mgmtText(l))], ['위반건축물', esc(l.violation || '미확인')]
+    ].map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('');
+    var qaHtml = qa.map(function (x) { return '<details><summary>' + esc(x.q) + '</summary><p>' + esc(x.a) + '</p></details>'; }).join('');
+    var css = 'body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:#f4f6fc;color:#141c36;line-height:1.6}' +
+      '.w{max-width:760px;margin:0 auto;padding:18px 14px 40px}.hd{background:linear-gradient(135deg,#312e81,#0d9488);color:#fff;border-radius:20px;padding:20px 18px}' +
+      '.hd small{opacity:.85;font-weight:700}.hd h1{margin:6px 0 4px;font-size:1.35rem;line-height:1.3}.hd .p{font-size:1.15rem;font-weight:900;color:#ffe9b8}' +
+      '.c{background:#fff;border-radius:18px;padding:16px 16px;margin-top:14px;box-shadow:0 8px 22px rgba(20,30,80,.08)}' +
+      'h2{margin:0 0 10px;font-size:1.02rem}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid #e6eaf6;padding:7px 6px;text-align:left;vertical-align:top}th{width:32%;color:#4b5675;font-weight:800}' +
+      'ul{margin:0;padding-left:18px}details{border:1px solid #e2e7f5;border-radius:12px;padding:9px 12px;margin-top:7px;background:#fafbff}summary{font-weight:800;cursor:pointer}details p{margin:6px 0 0;color:#39425e}' +
+      '.of{font-size:.86rem;color:#39425e}.ft{font-size:.72rem;color:#66708c;margin-top:16px;line-height:1.55}.qr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.qr svg{border:1px solid #dfe4f2;border-radius:12px}' +
+      '.tag{display:inline-block;background:#e6fbf7;color:#0f766e;font-weight:800;border-radius:999px;padding:2px 9px;font-size:.72rem;margin:0 4px 4px 0}';
+    return '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(l.title) + ' — 매물 안내</title>\n<meta name="description" content="' + esc(l.title + ' ' + priceText(l) + ' ' + addrShort(l)) + '">\n<style>' + css + '</style>\n</head>\n<body>\n<div class="w">' +
+      '<div class="hd"><small>' + esc(o.name || '공인중개사사무소') + ' · 매물 안내</small><h1>' + esc(l.title) + '</h1><div class="p">' + esc(priceText(l)) + '</div><div>' + esc(addrShort(l)) + '</div></div>' +
+      '<div class="c"><h2>매물 정보</h2><table>' + rows + '</table></div>' +
+      '<div class="c"><h2>특징</h2>' + (feats ? '<ul>' + feats + '</ul>' : '<p class="of">특징 정보는 중개사무소에 문의해 주세요.</p>') + '</div>' +
+      '<div class="c"><h2>자주 묻는 질문 (문자 Q&amp;A)</h2>' + qaHtml + '</div>' +
+      (qr ? '<div class="c"><h2>QR로 보기</h2><div class="qr">' + qr + '<div class="of">휴대폰 카메라로 QR을 찍으면 이 매물 안내로 연결됩니다.</div></div></div>' : '') +
+      '<div class="c of"><h2>중개사무소</h2><p>명칭: ' + esc(o.name || '—') + '<br>대표(개업공인중개사): ' + esc(o.rep || '—') + '<br>소재지: ' + esc(o.addr || '—') + '<br>연락처: ' + esc(o.tel || '—') + '<br>등록번호: ' + esc(o.regNo || '—') + '</p></div>' +
+      '<p class="ft">공인중개사법 제18조의2 및 국토교통부고시 표시·광고 기준에 따라 표시한 매물 안내입니다. 매물 상태·가격·관리비는 변동될 수 있으며, 계약 전 등기사항증명서·건축물대장 등 공부 열람과 현장 확인이 필요합니다. 이 페이지는 중개홍보 1번지 v1.2에서 만든 정적 안내문이며 외부 자산·추적 스크립트를 포함하지 않습니다.</p>' +
+      '</div>\n</body>\n</html>';
+  }
+
+  function renderMiniweb() {
+    var v = ensureV12(); var mw = v.mw;
+    var sel = $('bsMwListing');
+    if (sel) {
+      var opts = state.listings.length ? state.listings.map(function (l) { return '<option value="' + bsEscAttr(l.id) + '">' + esc(l.title + ' — ' + priceText(l)) + '</option>'; }).join('') : '<option value="">매물 없음</option>';
+      sel.innerHTML = opts;
+      if (!listingById(mw.listingId) && state.listings.length) mw.listingId = state.listings[0].id;
+      sel.value = mw.listingId || '';
+    }
+    var url = $('bsMwUrl'); if (url && document.activeElement !== url) url.value = mw.url || '';
+    var l = mw.listingId ? listingById(mw.listingId) : state.listings[0];
+    if (l) {
+      var qa = bsQaForListing(l);
+      var qab = $('bsMwQa');
+      if (qab) qab.innerHTML = qa.map(function (x) { return '<div class="bs-item"><label style="font-weight:900;font-size:.8rem" for="bsQa_' + x.id + '">Q. ' + esc(x.q) + '</label><textarea id="bsQa_' + x.id + '" data-bs-qa="' + x.id + '" rows="2" style="width:100%;margin-top:5px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:.82rem">' + esc(x.a) + '</textarea></div>'; }).join('');
+      var qs = $('bsMwQaSel');
+      if (qs) { qs.innerHTML = qa.map(function (x) { return '<option value="' + x.id + '">' + esc(x.q) + '</option>'; }).join(''); if (mw.qaSel) qs.value = mw.qaSel; }
+      bsMwSmsRender(l);
+    } else if ($('bsMwQa')) $('bsMwQa').innerHTML = '<p class="tiny dim" style="margin:0">매물을 먼저 등록하세요.</p>';
+    var box = $('bsMwQrBox');
+    if (box && mw.url && mw.qr !== false && box.getAttribute('data-built') !== '1') {
+      // keep existing rendered QR if same url
+    }
+    var frame = $('bsMwFrame');
+    if (frame && mw.html) frame.srcdoc = mw.html;
+  }
+  function bsMwSmsRender(l) {
+    var v = ensureV12(); var qa = bsQaForListing(l);
+    var sel = $('bsMwQaSel'); var qid = sel ? sel.value : (v.mw.qaSel || qa[0].id);
+    var item = qa.filter(function (x) { return x.id === qid; })[0] || qa[0];
+    var o = state.office || {};
+    var txt = '[매물 문의 답변]\nQ. ' + item.q + '\nA. ' + item.a + '\n\n· 매물: ' + l.title + ' (' + priceText(l) + ')\n· 문의: ' + (o.name || '공인중개사사무소') + ' ' + (o.tel || '') + '\n※ 자세한 사항은 현장 확인 후 안내드리겠습니다.';
+    var out = $('bsMwSmsOut'); if (out) out.textContent = txt;
+    return txt;
+  }
+
+  /* ====================================================================== */
+  /*  40-4 재광고 타이밍 · 공적장부 불일치 · 광고비 ROI                          */
+  /* ====================================================================== */
+  function bsRetargetRecs(l) {
+    var recs = []; var urgent = false;
+    var now = new Date();
+    var n = diffDays(l.expireDate);
+    if (n !== null) {
+      if (n < 0) { urgent = true; recs.push('광고 기간이 종료되었습니다(D+' + (-n) + ') — 같은 조건으로 즉시 재광고(재등록)하세요.'); }
+      else if (n === 0) { urgent = true; recs.push('광고 종료일이 오늘입니다 — 지금 재광고 버튼을 누르세요.'); }
+      else if (n <= 7) { urgent = true; recs.push('광고 종료 D-' + n + ' — 종료 전에 재광고(재등록)를 준비하거나 연장을 결정하세요.'); }
+      else recs.push('광고 종료 D-' + n + ' — 남은 기간 동안 가격·사진·제목을 점검하세요.');
+    } else recs.push('광고 종료일이 비어 있습니다 — 재광고 타이밍을 잡으려면 종료일을 입력하세요.');
+    var upd = l.updatedAt ? Math.floor((Date.now() - l.updatedAt) / 86400000) : null;
+    if (upd !== null && upd >= 14) { recs.push('마지막 수정 후 ' + upd + '일 경과 — 제목·가격·사진을 새로 고친 뒤 재광고하세요.'); }
+    else if (upd !== null && upd >= 7) recs.push('마지막 수정 후 ' + upd + '일 — 재광고 전에 문구를 한 번 더 다듬어 보세요.');
+    var created = l.createdAt ? Math.floor((Date.now() - l.createdAt) / 86400000) : null;
+    if (created !== null && created <= 2) { urgent = true; recs.push('등록 D+' + created + ' — 첫 7일이 노출 집중 구간입니다. 하루 1번은 문구를 다듬어 재게시하세요.'); }
+    if (num(l.photos) && num(l.photos) < 5) recs.push('사진 ' + l.photos + '장 — 10장 이상으로 보강한 뒤 재광고하는 것이 좋습니다.');
+    if (l.status === '등록중') recs.push('상태가 [등록중]입니다 — 광고를 시작하면 [광고중]으로 바꾸고 첫 7일을 집중 운영하세요.');
+    var m = now.getMonth() + 1;
+    if (m === 2 || m === 3 || m === 8 || m === 9) recs.push('이사 성수기(' + m + '월) — 재광고 우선순위를 한 단계 올리세요.');
+    var dn = diffDays(l.leaseEnd);
+    if (dn !== null && dn >= 0 && dn <= 60) { urgent = true; recs.push('계약 만기 D-' + dn + ' — 갱신 의사를 확인하고, 이사 나가면 재광고 시점입니다.'); }
+    if (l.status === '광고중' && (n === null || n > 14) && (upd === null || upd < 7)) recs.push('광고 중이고 최근 수정했습니다 — 지금은 노출을 유지할 시점입니다.');
+    var grade = urgent ? '지금 재광고' : (recs.some(function (r) { return r.indexOf('경과') >= 0 || r.indexOf('성수기') >= 0; }) ? '재광고 준비' : '유지·점검');
+    return { grade: grade, recs: recs };
+  }
+  function bsPubCompare(l, e) {
+    var out = [];
+    function cmp(field, a, b, tol) {
+      a = String(a == null ? '' : a).trim(); b = String(b == null ? '' : b).trim();
+      if (!b) { out.push({ field: field, status: 'skip', detail: '공적장부 값 미입력 — 직접 열람해 확인하세요.' }); return; }
+      if (!a) { out.push({ field: field, status: 'warn', detail: '매물에 ' + field + ' 값이 없습니다(공적장부: ' + b + ').' }); return; }
+      if (tol) {
+        var na = Number(String(a).replace(/[^0-9.]/g, '')); var nb = Number(String(b).replace(/[^0-9.]/g, ''));
+        if (isFinite(na) && isFinite(nb) && Math.abs(na - nb) <= tol) { out.push({ field: field, status: 'ok', detail: '일치 (매물 ' + a + ' / 대장 ' + b + ')' }); return; }
+        out.push({ field: field, status: 'bad', detail: '불일치 — 매물 ' + a + ' / 대장 ' + b + (isFinite(na) && isFinite(nb) ? ' (차이 ' + (Math.round(Math.abs(na - nb) * 100) / 100) + ')' : '') + ' → 광고 전 수정 필요' });
+        return;
+      }
+      var sa = a.replace(/\s+/g, '').toLowerCase(); var sb = b.replace(/\s+/g, '').toLowerCase();
+      if (sa === sb || (sa.indexOf(sb) >= 0) || (sb.indexOf(sa) >= 0)) out.push({ field: field, status: 'ok', detail: '일치 (매물 ' + a + ' / 대장 ' + b + ')' });
+      else out.push({ field: field, status: 'bad', detail: '불일치 — 매물 “' + a + '” / 대장 “' + b + '” → 광고 전 수정 필요' });
+    }
+    cmp('전용면적(㎡)', l.area, e.area, 0.5);
+    cmp('층', l.floor, e.floor, 0);
+    cmp('사용승인일', l.approval, e.approval, 0);
+    cmp('용도', l.use, e.use, 0);
+    cmp('위반건축물', l.violation, e.violation, 0);
+    cmp('소재지', l.addr, e.addr, 0);
+    if (e.owner) out.push({ field: '소유자', status: 'ok', detail: '등기부 소유자 입력됨 (대조 참고): ' + e.owner });
+    var must = [['사용승인일', l.approval], ['용도', l.use], ['위반건축물 여부', l.violation], ['방향', l.direction], ['주차', l.parking], ['관리비', l.mgmtTotal || (l.mgmt && l.mgmtType) || l.mgmtType], ['입주 가능일', l.moveIn], ['면적', l.area], ['사진', l.photos]];
+    var missing = must.filter(function (x) { return !(x[1] && String(x[1]).trim() && String(x[1]) !== '0'); }).map(function (x) { return x[0]; });
+    var bad = out.filter(function (x) { return x.status === 'bad'; }).length;
+    return { rows: out, missing: missing, bad: bad, grade: bad ? '불일치 ' + bad + '건 — 광고 전 수정' : (missing.length ? '필수 표시 누락 ' + missing.length + '건' : '대조 통과') };
+  }
+  function bsRoiCalc(spend, listings) {
+    var ls = listings || state.listings;
+    function nm(id) { var l = listingById(id); return l ? l.title : '매물 미상'; }
+    var rows = spend.map(function (s) {
+      var cost = Number(s.cost) || 0; var rev = (Number(s.deals) || 0) * (Number(s.fee) || 0) * 10000;
+      return {
+        id: s.id, listing: nm(s.listingId), channel: s.channel, cost: cost, start: s.start, end: s.end,
+        inq: Number(s.inquiries) || 0, visit: Number(s.visits) || 0, deals: Number(s.deals) || 0, fee: Number(s.fee) || 0,
+        rev: rev, roi: cost > 0 ? Math.round((rev - cost) / cost * 1000) / 10 : null,
+        cpl: (Number(s.inquiries) || 0) > 0 ? Math.round(cost / s.inquiries) : null,
+        cpa: (Number(s.deals) || 0) > 0 ? Math.round(cost / s.deals) : null, memo: s.memo || ''
+      };
+    });
+    var totalCost = rows.reduce(function (a, r) { return a + r.cost; }, 0);
+    var totalRev = rows.reduce(function (a, r) { return a + r.rev; }, 0);
+    var totalInq = rows.reduce(function (a, r) { return a + r.inq; }, 0);
+    var totalDeals = rows.reduce(function (a, r) { return a + r.deals; }, 0);
+    return {
+      rows: rows, totalCost: totalCost, totalRev: totalRev, totalInq: totalInq, totalDeals: totalDeals,
+      roi: totalCost > 0 ? Math.round((totalRev - totalCost) / totalCost * 1000) / 10 : null,
+      cpl: totalInq > 0 ? Math.round(totalCost / totalInq) : null,
+      cpa: totalDeals > 0 ? Math.round(totalCost / totalDeals) : null
+    };
+  }
+  function bsRoiSummaryText(R) {
+    var L = ['[광고비 ROI 요약 · ' + todayStr() + ']'];
+    L.push('· 총 광고비: ' + R.totalCost.toLocaleString('ko-KR') + '원 / 추정 중개보수 수익: ' + R.totalRev.toLocaleString('ko-KR') + '원 / ROI: ' + (R.roi === null ? '—' : R.roi + '%'));
+    L.push('· 문의 ' + R.totalInq + '건 · 계약 ' + R.totalDeals + '건 · 문의당 비용 ' + (R.cpl === null ? '—' : R.cpl.toLocaleString('ko-KR') + '원') + ' · 계약당 비용 ' + (R.cpa === null ? '—' : R.cpa.toLocaleString('ko-KR') + '원'));
+    R.rows.forEach(function (r) { L.push('- ' + r.listing + ' / ' + r.channel + ': 비용 ' + r.cost.toLocaleString('ko-KR') + '원, 문의 ' + r.inq + ', 계약 ' + r.deals + ', ROI ' + (r.roi === null ? '—' : r.roi + '%')); });
+    L.push('※ 참고 추정이며 실제 손익은 계약 체결·정산 기준으로 확인하세요.');
+    return L.join('\n');
+  }
+
+  function renderRoi() {
+    var v = ensureV12();
+    var optHtml = state.listings.length ? state.listings.map(function (l) { return '<option value="' + bsEscAttr(l.id) + '">' + esc(l.title + ' — ' + priceText(l)) + '</option>'; }).join('') : '<option value="">매물 없음</option>';
+    var ro = $('bsRoListing');
+    if (ro) { ro.innerHTML = optHtml; if (!listingById(v.pub.listingId) && state.listings.length) v.pub.listingId = state.listings[0].id; ro.value = v.pub.listingId || ''; }
+    var rl = $('bsRoiListing');
+    if (rl) { rl.innerHTML = optHtml; if (!listingById(v.roi.listingId) && state.listings.length) v.roi.listingId = state.listings[0].id; rl.value = v.roi.listingId || ''; }
+    var ch = $('bsRoiChannel');
+    if (ch && !ch.options.length) ch.innerHTML = BA.CHANNELS.map(function (c) { return '<option value="' + bsEscAttr(c.name) + '">' + esc(c.name) + '</option>'; }).join('') + '<option>기타</option>';
+    // timing
+    var l = v.pub.listingId ? listingById(v.pub.listingId) : state.listings[0];
+    var tb = $('bsRoTiming');
+    if (tb && l) {
+      var r = bsRetargetRecs(l);
+      tb.innerHTML = '<div class="bs-item ' + (r.grade === '지금 재광고' ? 'is-warn' : 'is-ok') + '"><div class="row" style="flex-wrap:wrap"><span class="bs-tag ' + (r.grade === '지금 재광고' ? 'bad' : 'ok') + '">' + esc(r.grade) + '</span><b>' + esc(l.title) + '</b></div><ul class="small" style="margin:8px 0 0;padding-left:18px">' + r.recs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    } else if (tb) tb.innerHTML = '<p class="tiny dim" style="margin:0">매물을 먼저 등록하세요.</p>';
+    // pub entries prefill
+    var e = v.pub.entries || {};
+    if (l && !e._filled) { /* keep blank for user input */ }
+    var map = { bsPubArea: 'area', bsPubFloor: 'floor', bsPubApproval: 'approval', bsPubUse: 'use', bsPubViolation: 'violation', bsPubOwner: 'owner', bsPubAddr: 'addr' };
+    Object.keys(map).forEach(function (id) { var el = $(id); if (el && document.activeElement !== el) el.value = e[map[id]] == null ? '' : e[map[id]]; });
+    var pr = $('bsPubResult');
+    if (pr) {
+      if (!v.pub.result) pr.innerHTML = '<p class="tiny dim" style="margin:0">공적장부 값을 입력하고 [대조 점검]을 누르면 불일치·누락 항목이 여기에 표시됩니다.</p>';
+      else {
+        var R = v.pub.result;
+        var h = '<div class="bs-item ' + (R.bad ? 'is-bad' : (R.missing.length ? 'is-warn' : 'is-ok')) + '"><div class="row" style="flex-wrap:wrap"><span class="bs-tag ' + (R.bad ? 'bad' : (R.missing.length ? 'warn' : 'ok')) + '">' + esc(R.grade) + '</span><span class="small dim">대조 ' + R.rows.length + '항목 · 불일치 ' + R.bad + '건 · 필수 표시 누락 ' + R.missing.length + '건</span></div>';
+        h += R.rows.map(function (x) {
+          var cls = x.status === 'bad' ? 'bs-tag bad' : (x.status === 'ok' ? 'bs-tag ok' : (x.status === 'warn' ? 'bs-tag warn' : 'bs-tag'));
+          var lbl = x.status === 'bad' ? '불일치' : (x.status === 'ok' ? '일치' : (x.status === 'warn' ? '누락' : '미입력'));
+          return '<div style="margin-top:6px"><span class="' + cls + '">' + esc(x.field) + ' · ' + lbl + '</span> <span class="small">' + esc(x.detail) + '</span></div>';
+        }).join('');
+        if (R.missing.length) h += '<div style="margin-top:8px"><span class="bs-tag warn">광고 전 필수 표시 누락</span> <span class="small">' + esc(R.missing.join(', ')) + ' — 매물 정보에 입력한 뒤 다시 광고하세요.</span></div>';
+        h += '</div>';
+        pr.innerHTML = h;
+      }
+    }
+    // ROI
+    var R2 = bsRoiCalc(v.roi.spend);
+    var kp = $('bsRoiKpis');
+    if (kp) {
+      kp.innerHTML = '<div class="bs-kpi"><span>총 광고비</span><b>' + R2.totalCost.toLocaleString('ko-KR') + '원</b></div>' +
+        '<div class="bs-kpi"><span>추정 중개보수 수익</span><b>' + R2.totalRev.toLocaleString('ko-KR') + '원</b></div>' +
+        '<div class="bs-kpi"><span>전체 ROI</span><b>' + (R2.roi === null ? '—' : R2.roi + '%') + '</b></div>' +
+        '<div class="bs-kpi"><span>문의당 비용 · 계약당 비용</span><b>' + (R2.cpl === null ? '—' : R2.cpl.toLocaleString('ko-KR') + '원') + ' / ' + (R2.cpa === null ? '—' : R2.cpa.toLocaleString('ko-KR') + '원') + '</b></div>';
+    }
+    var tbl = $('bsRoiTable');
+    if (tbl) {
+      if (!R2.rows.length) tbl.innerHTML = '<p class="tiny dim" style="margin:0">지출 기록을 추가하면 매물·채널별 ROI 표가 나옵니다.</p>';
+      else {
+        var sorted = R2.rows.slice().sort(function (a, b) { return (b.roi === null ? -1e9 : b.roi) - (a.roi === null ? -1e9 : a.roi); });
+        tbl.innerHTML = '<table class="bs-tbl"><thead><tr><th>매물</th><th>채널</th><th>기간</th><th>비용</th><th>문의</th><th>임장</th><th>계약</th><th>추정 수익</th><th>ROI</th><th>문의당</th><th>계약당</th></tr></thead><tbody>' +
+          sorted.map(function (r) {
+            return '<tr><td>' + esc(r.listing) + '</td><td>' + esc(r.channel) + '</td><td>' + esc((r.start || '') + ' ~ ' + (r.end || '')) + '</td><td>' + r.cost.toLocaleString('ko-KR') + '원</td><td>' + r.inq + '</td><td>' + r.visit + '</td><td>' + r.deals + '</td><td>' + r.rev.toLocaleString('ko-KR') + '원</td><td><b>' + (r.roi === null ? '—' : r.roi + '%') + '</b></td><td>' + (r.cpl === null ? '—' : r.cpl.toLocaleString('ko-KR')) + '</td><td>' + (r.cpa === null ? '—' : r.cpa.toLocaleString('ko-KR')) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+    }
+    var list = $('bsRoiList');
+    if (list) list.innerHTML = R2.rows.length ? R2.rows.map(function (r) {
+      return '<div class="bs-item"><div class="row" style="flex-wrap:wrap"><span class="bs-tag">' + esc(r.channel) + '</span><b>' + esc(r.listing) + '</b><span class="small dim">' + esc((r.start || '') + ' ~ ' + (r.end || '')) + (r.memo ? ' · ' + esc(r.memo) : '') + '</span><span style="flex:1"></span><button class="btn btn-sm" type="button" data-bs-roidel="' + bsEscAttr(r.id) + '">삭제</button></div></div>';
+    }).join('') : '';
+  }
+
+  /* ====================================================================== */
+  /*  41-3 가상 스테이징 · 영상 스토리보드 · CMA · 브리핑 시트                   */
+  /* ====================================================================== */
+  function bsStagePlan(l, room, toneKey, checks) {
+    var T = BS_TONES[toneKey] || BS_TONES.white;
+    var c = checks || {};
+    var L = ['[가상 스테이징 연출 기획]'];
+    L.push('· 공간: ' + room + ' / 톤: ' + T.name);
+    L.push('· 색상 팔레트: 벽 ' + T.wall + ' · 바닥 ' + T.floor + ' · 소파·침구 ' + T.sofa + ' · 포인트 ' + T.accent + ' · 러그 ' + T.rug + ' · 쿠션 ' + T.cushion + ' · 식물 ' + T.plant + ' · 우드 ' + T.wood);
+    L.push('');
+    L.push('① 가구 배치');
+    if (room === '침실') {
+      L.push('  - 침대는 벽 중앙(머리 방향 벽)에 두고, 좌우에 협탁 1개씩. 침구는 ' + T.sofa + ' 톤 단색 + ' + T.cushion + ' 쿠션 2개.');
+      L.push('  - 창가에는 커튼(쉬폰)을 걷어 빛을 최대한 들이고, 작은 러그(' + T.rug + ')로 바닥을 정리.');
+    } else if (room === '주방') {
+      L.push('  - 조리대 위 물건을 모두 치우고, 중앙에 도마·그릇·과일만 2~3개 남긴다.');
+      L.push('  - 싱크대 앞에 작은 매트(' + T.rug + '), 창가 허브 화분(' + T.plant + ') 1개.');
+    } else if (room === '욕실') {
+      L.push('  - 욕실용품을 모두 치워 칫솔·수건 2개만 띄엄띄엄 두고, 수건은 ' + T.sofa + ' 톤으로 통일.');
+      L.push('  - 바닥 물기 제거, 조명은 주광색으로 교체해 밝게.');
+    } else if (room === '베란다') {
+      L.push('  - 빨래·건조대·잡화를 치우고 의자 1개 + 작은 테이블 + 화분 2개(' + T.plant + ').');
+      L.push('  - 창 밖 조망을 살리도록 안쪽에만 소품 배치.');
+    } else if (room === '원룸') {
+      L.push('  - 침대·책상·수납을 벽으로 붙여 가운데 동선을 확보하고, 접이식 테이블엔 노트북·컵만.');
+      L.push('  - 벽면 상단 20%는 비워 두고, 바닥엔 러그(' + T.rug + ') 1장으로 구역 분리.');
+    } else {
+      L.push('  - 소파는 벽면 중앙에 두고 창을 등지지 않게 배치. 러그(' + T.rug + ') 위에 원목 테이블 1개.');
+      L.push('  - 쿠션 2~3개(' + T.cushion + '), 화분 1개(' + T.plant + '), 화병·트레이 등 소품은 3개 이내.');
+      L.push('  - TV·잡화는 숨기고, 벽면에 작은 액자 1~2개로 시선 분산.');
+    }
+    L.push('');
+    L.push('② 조건별 보완');
+    if (c.dark) L.push('  - 어두움: 전등을 주광색(4000K 이상) 3구로 교체 + 촬영 시 3~4시 자연광과 보조등(스탠드) 함께 켜기.');
+    if (c.light) L.push('  - 채광 좋음: 창을 다 열고 커튼을 완전히 걷은 시간대(오전 10~12시·오후 2~4시)에 촬영.');
+    if (c.narrow) L.push('  - 좁은 폭: 광각(0.5x)보다 1x로 벽에 붙어 촬영해 왜곡을 줄이고, 가구 폭을 줄여 통로를 확보.');
+    if (c.old) L.push('  - 오래된 몰딩·벽지: 같은 계열 무광 페인트나 가리개(커튼·러그)로 시선 분산. 큰 공사는 표시·광고에 사실대로 기재.');
+    if (c.floor) L.push('  - 바닥 변색: 러그·매트로 가리고, 촬영 앞으로 1~2m만 먼저 청소.');
+    if (c.storage) L.push('  - 수납 부족: 오픈 수납장·바구니(같은 색) 2~3개로 통일감을 주고 빈 공간을 오히려 살린다.');
+    if (c.clutter) L.push('  - 짐 정리: 바닥의 8할을 비우고, 개인 물건·약병·충전선은 모두 치운다.');
+    if (c.plant) L.push('  - 기존 화분은 잎을 닦아 주고 군집 배치(2~3개 묶음)로 정리.');
+    L.push('');
+    L.push('③ 촬영 앵글 3컷');
+    L.push('  - 1컷(대표): 문에서 정면으로 들어가 약 1.5m 높이, 수평 유지. (광각 왜곡 주의)');
+    L.push('  - 2컷(동선): 창가 쪽에서 문 쪽을 바라보며 공간 깊이감을 담기.');
+    L.push('  - 3컷(포인트): 소품·조명이 놓인 구석을 클로즈업(디테일 컷).');
+    L.push('');
+    L.push('④ 가상 스테이징 이미지 프롬프트(외부 이미지 도구에 입력용)');
+    L.push('  "' + room + ', ' + T.name + ' 톤 인테리어, ' + (c.light ? '큰 창과 자연광' : (c.dark ? '밝은 간접조명' : '밝은 실내 조명')) + ', ' + (room === '침실' ? '중심에 정돈된 침대와 협탁, 중성 톤 침구' : (room === '주방' ? '정돈된 조리대와 도마·그릇, 허브 화분' : '중심에 소파와 원목 테이블, 러그와 화분')) + ', 색상은 ' + T.wall + ' 벽 · ' + T.floor + ' 바닥 · ' + T.accent + ' 포인트, 깔끔한 부동산 매물 사진, 와이드 앵글, 자연광"');
+    L.push('');
+    L.push('※ 이 도구는 빈방 사진을 자동 편집·합성하지 않습니다. 연출 기획·프롬프트만 제공하며, 가상 연출 이미지는 표시·광고에 그대로 쓰지 말고 참고용으로만 사용하세요.');
+    return L.join('\n');
+  }
+  function bsStageSvg(toneKey, room) {
+    var T = BS_TONES[toneKey] || BS_TONES.white;
+    return '<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="연출 시안" style="max-width:420px;border:1px solid var(--line);border-radius:14px;background:#fff">' +
+      '<rect x="0" y="0" width="360" height="140" fill="' + T.wall + '"/><rect x="0" y="140" width="360" height="70" fill="' + T.floor + '"/>' +
+      '<rect x="18" y="20" width="86" height="86" rx="6" fill="#dff1ff" stroke="' + T.wood + '" stroke-width="4"/><path d="M61 20v86M18 63h86" stroke="' + T.wood + '" stroke-width="3"/>' +
+      '<rect x="46" y="160" width="210" height="26" rx="10" fill="' + T.rug + '"/>' +
+      '<rect x="70" y="96" width="150" height="56" rx="14" fill="' + T.sofa + '" stroke="' + T.accent + '" stroke-width="2.5"/>' +
+      '<rect x="84" y="88" width="42" height="18" rx="8" fill="' + T.cushion + '"/><rect x="132" y="90" width="34" height="14" rx="7" fill="' + T.accent + '" opacity=".55"/>' +
+      '<rect x="232" y="120" width="56" height="34" rx="6" fill="' + T.wood + '"/><rect x="244" y="112" width="30" height="8" rx="4" fill="' + T.sofa + '"/>' +
+      '<rect x="300" y="128" width="18" height="26" rx="4" fill="#c96f4d"/><circle cx="309" cy="112" r="18" fill="' + T.plant + '"/><circle cx="297" cy="100" r="11" fill="' + T.plant + '" opacity=".85"/>' +
+      '<rect x="150" y="12" width="46" height="8" rx="4" fill="' + T.accent + '"/><path d="M173 20v30" stroke="' + T.accent + '" stroke-width="2"/><circle cx="173" cy="56" r="7" fill="#ffe9b8" stroke="' + T.accent + '" stroke-width="2"/>' +
+      '<text x="12" y="202" font-size="11" fill="' + T.text + '" font-family="sans-serif">' + esc(T.name) + ' · ' + esc(room || '거실') + ' 연출 시안(참고용)</text></svg>';
+  }
+  function bsVideoStory(l, dur) {
+    var isLong = String(dur) === '30';
+    var f = featuresOf(l);
+    var feats = f.length ? f.slice(0, 3).join(', ') : (l.features || '매물 특징');
+    var L = ['[홍보 영상 스토리보드 · ' + (isLong ? '30초 상세' : '15초 숏폼') + ' · 세로 9:16]', '매물: ' + l.title + ' · ' + priceText(l)];
+    var scenes = isLong ? [
+      ['0~3초', '훅', '"' + esc(addrShort(l)).split(' ').slice(-1)[0] + ' 이 조건, 아직 있나요?"', '빠른 3컷 몽타주(현관→거실→창가)', '큰 자막: ' + priceText(l)],
+      ['3~9초', '외관·동선', '단지/건물 입구부터 현관까지', '핸드헬드 전진 무빙', '자막: 위치·교통·학군 한 줄'],
+      ['9~18초', '공간 소개', feats, '거실→주방→방 순서, 슬로우 팬', '자막: 면적 ' + areaText(l) + ' / 층 ' + (l.floor || '—')],
+      ['18~24초', '포인트', '채광·수납·주차 등 강점 1가지', '창가 역광 실루엣 컷', '자막: ' + (l.parking ? '주차 ' + l.parking : '관리비 ' + mgmtText(l))],
+      ['24~30초', 'CTA', '지금 문의 주시면 임장 일정을 잡아드립니다', '정면 미디엄샷, 텍스트 카드', '자막: ' + ((state.office && state.office.tel) || '연락처') + ' / 중개사무소명']
+    ] : [
+      ['0~2초', '훅', '이 가격에 이 조건?', '1컷 드론/외관', '자막: ' + priceText(l)],
+      ['2~6초', '공간', feats, '거실 슬로우 팬 1컷', '자막: ' + areaText(l)],
+      ['6~10초', '포인트', '채광·주차·입주일 중 가장 강한 1가지', '창가 컷', '자막: 입주 ' + (l.moveIn || '협의')],
+      ['10~15초', 'CTA', '문의는 프로필·문자로', '정면 클로즈업', '자막: ' + ((state.office && state.office.name) || '중개사무소') + ' ' + ((state.office && state.office.tel) || '')]
+    ];
+    scenes.forEach(function (s) {
+      L.push('');
+      L.push('[' + s[0] + '] ' + s[1]);
+      L.push('  · 내레이션: ' + s[2]);
+      L.push('  · 화면/무빙: ' + s[3]);
+      L.push('  · 자막: ' + s[4]);
+    });
+    L.push('');
+    L.push('※ 표시·광고 필수 사항(중개사무소 명칭·소재지·연락처·등록번호·개업공인중개사 성명)을 영상 끝에 넣고, 과장·허위 표현은 [과태료 방어] 탭에서 먼저 점검하세요.');
+    return L.join('\n');
+  }
+  function bsCmaCalc(cases, listing, askMan) {
+    var valid = (cases || []).filter(function (c) { return num(c.price) > 0 && num(c.area) > 0; }).map(function (c) {
+      return { name: String(c.name || '비교 사례').trim(), area: num(c.area), price: num(c.price), perM2: Math.round(num(c.price) / num(c.area) * 10) / 10, date: c.date || '', deal: c.deal || '매매' };
+    });
+    if (!valid.length) return null;
+    var avg = valid.reduce(function (a, c) { return a + c.price; }, 0) / valid.length;
+    var avgPer = valid.reduce(function (a, c) { return a + c.perM2; }, 0) / valid.length;
+    var area = listing ? num(listing.area) : 0;
+    var est = area ? Math.round(avgPer * area) : Math.round(avg);
+    var low = Math.round(est * 0.95); var high = Math.round(est * 1.05);
+    var ask = num(askMan) || (listing ? (listing.deal === '매매' ? num(listing.price) : num(listing.deposit)) : 0);
+    var pos = '';
+    if (ask > 0) pos = ask > high ? ('희망가 ' + manText(ask) + '은 적정 범위 상단보다 ' + manText(ask - high) + ' 높습니다 — 조정 여지를 열어 두세요.') : (ask < low ? ('희망가 ' + manText(ask) + '은 적정 범위 하단보다 ' + manText(low - ask) + ' 낮습니다 — 빠른 거래를 기대할 수 있습니다.') : ('희망가 ' + manText(ask) + '은 적정 범위(' + manText(low) + '~' + manText(high) + ') 안에 있습니다.'));
+    return { valid: valid, avg: Math.round(avg), avgPer: Math.round(avgPer * 10) / 10, est: est, low: low, high: high, ask: ask, pos: pos, area: area };
+  }
+  function bsCmaText(l, S) {
+    if (!S) return '비교 사례를 1건 이상 입력하세요(면적·거래가).';
+    var L = ['[CMA 요약 · ' + todayStr() + ']'];
+    L.push('· 대상: ' + (l ? l.title + ' (' + areaText(l) + ')' : '매물 미선택'));
+    L.push('· 비교 사례 ' + S.valid.length + '건');
+    S.valid.forEach(function (c) { L.push('  - ' + c.name + ': ' + c.area + '㎡ / ' + manText(c.price) + ' (㎡당 ' + c.perM2 + '만원) · ' + c.deal + ' · ' + (c.date || '일자 미상')); });
+    L.push('· 평균 거래가: ' + manText(S.avg) + ' / 평균 ㎡당: ' + S.avgPer + '만원');
+    if (S.area) L.push('· 대상 면적 환산 적정가: ' + manText(S.est) + ' (범위 ' + manText(S.low) + ' ~ ' + manText(S.high) + ', ±5%)');
+    if (S.pos) L.push('· ' + S.pos);
+    L.push('※ 입력한 공개 사례 기준 참고 추정이며, 실제 시세는 현장·권리관계·거래 조건에 따라 달라집니다.');
+    return L.join('\n');
+  }
+
+  function renderStage() {
+    var v = ensureV12();
+    var sel = $('bsStListing');
+    var opts = state.listings.length ? state.listings.map(function (l) { return '<option value="' + bsEscAttr(l.id) + '">' + esc(l.title + ' — ' + priceText(l)) + '</option>'; }).join('') : '<option value="">매물 없음</option>';
+    if (sel) { sel.innerHTML = opts; if (!listingById(v.st.listingId) && state.listings.length) v.st.listingId = state.listings[0].id; sel.value = v.st.listingId || ''; }
+    var room = $('bsStRoom'); if (room) room.value = v.st.room || '거실';
+    var tone = $('bsStTone'); if (tone) tone.value = v.st.tone || 'white';
+    var ck = $('bsStChecks');
+    if (ck) ck.innerHTML = BS_ST_CHECKS.map(function (c) { return '<label class="bs-chk"><input type="checkbox" data-bs-stcheck="' + c.id + '"' + (v.st.checks[c.id] ? ' checked' : '') + '><span>' + esc(c.label) + '</span></label>'; }).join('');
+    var plan = $('bsStPlan'); if (plan) plan.textContent = v.st.plan || '공간과 톤을 고르고 [연출 기획 만들기]를 누르면 가구 배치·소품·조명·촬영 앵글·가상 스테이징 프롬프트가 여기에 나옵니다.';
+    var svg = $('bsStSvg'); if (svg) svg.innerHTML = v.st.svg || '';
+    var dur = $('bsVdDur'); if (dur) dur.value = v.vd.dur || '15';
+    var vdOut = $('bsVdOut'); if (vdOut) vdOut.textContent = v.vd.out || '[스토리보드 만들기]를 누르면 장면별 대사·자막·카메라 무빙이 여기에 나옵니다.';
+    var rows = $('bsCmaRows');
+    if (rows) {
+      rows.innerHTML = v.cma.cases.map(function (c, i) {
+        return '<tr><td>' + (i + 1) + '</td>' +
+          '<td><input type="text" id="bsCmaName' + i + '" data-bs-cma="' + i + '|name" value="' + bsEscAttr(c.name || '') + '" placeholder="예: 우정아파트 102동" style="width:100%;min-width:110px"></td>' +
+          '<td><input type="text" id="bsCmaArea' + i + '" data-bs-cma="' + i + '|area" value="' + bsEscAttr(c.area || '') + '" inputmode="decimal" placeholder="74.2" style="width:70px"></td>' +
+          '<td><input type="text" id="bsCmaPrice' + i + '" data-bs-cma="' + i + '|price" value="' + bsEscAttr(c.price || '') + '" inputmode="numeric" placeholder="28500" style="width:86px"></td>' +
+          '<td><input type="date" id="bsCmaDate' + i + '" data-bs-cma="' + i + '|date" value="' + bsEscAttr(c.date || '') + '" style="width:auto"></td>' +
+          '<td><select data-bs-cma="' + i + '|deal">' + ['매매', '전세', '월세'].map(function (d) { return '<option' + ((c.deal || '매매') === d ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></td></tr>';
+      }).join('');
+    }
+    var co = $('bsCmaOut'); if (co) co.textContent = v.cma.out || '비교 사례를 입력하고 [CMA 요약 만들기]를 누르면 평균·㎡당 가격·적정가 범위와 희망가 위치가 나옵니다.';
+    var sh = $('cmaSheet'); if (sh && v.brief.html) sh.innerHTML = v.brief.html;
+  }
+
+  function renderV12() {
+    ensureV12();
+    renderMiniweb();
+    renderRoi();
+    renderStage();
+  }
+
+  function bindV12() {
+    document.addEventListener('click', function (e) {
+      var sub = e.target.closest('.bs-subtab');
+      if (sub) {
+        var g = sub.getAttribute('data-bsgroup'); var s = sub.getAttribute('data-bssub');
+        qsa('.bs-subtab[data-bsgroup="' + g + '"]').forEach(function (b) { b.classList.toggle('is-on', b === sub); });
+        qsa('.bs-panel[data-bsgroup="' + g + '"]').forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-bssub') === s); });
+        return;
+      }
+      var t = e.target.closest('button'); if (!t) return;
+      var v = ensureV12();
+      var l = v.mw.listingId ? listingById(v.mw.listingId) : state.listings[0];
+      if (t.id === 'bsMwBuild') {
+        if (!l) { toast('매물을 먼저 등록하세요'); return; }
+        v.mw.html = bsBuildMiniWeb(l, state.office, v.mw.url || '');
+        v.mw.built = true;
+        var frame = $('bsMwFrame'); if (frame) frame.srcdoc = v.mw.html;
+        saveState(); toast('매물 미니웹 미리보기를 만들었습니다');
+        return;
+      }
+      if (t.id === 'bsMwDownload') {
+        if (!l) { toast('매물을 먼저 등록하세요'); return; }
+        if (!v.mw.html) { v.mw.html = bsBuildMiniWeb(l, state.office, v.mw.url || ''); }
+        download('miniweb-' + (l.id || 'listing') + '.html', v.mw.html, 'text/html;charset=utf-8');
+        toast('미니웹 HTML을 내려받았습니다'); return;
+      }
+      if (t.id === 'bsMwQr') {
+        var val = ($('bsMwUrl') && $('bsMwUrl').value || '').trim();
+        if (!val) { toast('QR에 담을 링크나 연락처를 입력하세요'); return; }
+        v.mw.url = val;
+        var qr = bsQrMake(val);
+        var box = $('bsMwQrBox');
+        if (!qr) { box.innerHTML = '<div class="bs-out" style="flex:1">내용이 너무 깁니다 — 100자 이내 링크로 줄여 주세요.</div>'; return; }
+        box.innerHTML = bsQrSvg(qr, 220) + '<div class="small dim" style="flex:1;min-width:140px">담은 내용: <b>' + esc(val) + '</b><br>버전 ' + qr.version + ' · ' + qr.bytes + '바이트<br><button type="button" class="btn btn-sm" id="bsMwQrDl" style="margin-top:6px">QR SVG 내려받기</button></div>';
+        v.mw.qrSvg = bsQrSvg(qr, 220); saveState(); toast('QR 코드를 생성했습니다'); return;
+      }
+      if (t.id === 'bsMwQrDl') { if (v.mw.qrSvg) { download('listing-qr.svg', v.mw.qrSvg, 'image/svg+xml;charset=utf-8'); toast('QR SVG를 내려받았습니다'); } return; }
+      if (t.id === 'bsMwQaSave') {
+        if (!l) return;
+        var o = v.qa[l.id] = v.qa[l.id] || {};
+        qsa('#bsMwQa textarea').forEach(function (ta) { o[ta.getAttribute('data-bs-qa')] = ta.value; });
+        saveState(); renderMiniweb(); toast('Q&A 답변을 저장했습니다 — 다음 미니웹·문자 답변에 재사용됩니다'); return;
+      }
+      if (t.id === 'bsMwQaReset') { if (l) { v.qa[l.id] = {}; saveState(); renderMiniweb(); toast('기본 답변으로 되돌렸습니다'); } return; }
+      if (t.id === 'bsMwQaCopy') { if (!l) return; copyText(bsQaText(l), 'Q&A 문구를 복사했습니다'); return; }
+      if (t.id === 'bsMwSmsCopy') { if (!l) return; var txt = bsMwSmsRender(l); copyText(txt, '문자 답변 문구를 복사했습니다'); return; }
+      if (t.id === 'bsRoTimingBtn') {
+        if (!l) { toast('매물을 먼저 등록하세요'); return; }
+        renderRoi(); toast('재광고 타이밍을 계산했습니다'); return;
+      }
+      if (t.id === 'bsPubCheck') {
+        if (!l) { toast('매물을 먼저 등록하세요'); return; }
+        var e2 = v.pub.entries || {};
+        v.pub.result = bsPubCompare(l, e2); saveState(); renderRoi();
+        toast('공적장부 대조 결과: ' + v.pub.result.grade); return;
+      }
+      if (t.id === 'bsPubCopy') {
+        if (!v.pub.result) { toast('먼저 [대조 점검]을 누르세요'); return; }
+        var R = v.pub.result;
+        var lines = ['[공적장부 불일치 사전 점검 · ' + todayStr() + ']', '결과: ' + R.grade];
+        R.rows.forEach(function (x) { lines.push('- ' + x.field + ': ' + x.detail); });
+        if (R.missing.length) lines.push('· 광고 전 필수 표시 누락: ' + R.missing.join(', '));
+        lines.push('※ 직접 열람한 공적장부 값과 매물 입력값의 대조 참고이며 최종 확인은 공부 열람으로 하세요.');
+        copyText(lines.join('\n'), '점검 결과를 복사했습니다'); return;
+      }
+      if (t.id === 'bsRoiAdd') {
+        var lid = $('bsRoiListing') ? $('bsRoiListing').value : '';
+        var cost = Number($('bsRoiCost') && $('bsRoiCost').value || 0);
+        if (!(cost > 0)) { toast('지출 비용을 입력하세요'); return; }
+        v.roi.spend.unshift({
+          id: uid('S'), listingId: lid, channel: $('bsRoiChannel') ? $('bsRoiChannel').value : '기타', cost: cost,
+          start: $('bsRoiStart') ? $('bsRoiStart').value : '', end: $('bsRoiEnd') ? $('bsRoiEnd').value : '',
+          inquiries: Number($('bsRoiInq') && $('bsRoiInq').value || 0), visits: Number($('bsRoiVisit') && $('bsRoiVisit').value || 0),
+          deals: Number($('bsRoiDeals') && $('bsRoiDeals').value || 0), fee: Number($('bsRoiFee') && $('bsRoiFee').value || 0),
+          memo: ($('bsRoiMemo') && $('bsRoiMemo').value || '').trim(), createdAt: Date.now()
+        });
+        ['bsRoiCost', 'bsRoiInq', 'bsRoiVisit', 'bsRoiDeals', 'bsRoiFee', 'bsRoiMemo'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+        saveState(); renderRoi(); toast('광고비 지출을 기록했습니다'); return;
+      }
+      if (t.id === 'bsRoiCopy') { copyText(bsRoiSummaryText(bsRoiCalc(v.roi.spend)), 'ROI 요약을 복사했습니다'); return; }
+      var rd = t.getAttribute('data-bs-roidel');
+      if (rd) { v.roi.spend = v.roi.spend.filter(function (x) { return x.id !== rd; }); saveState(); renderRoi(); return; }
+      if (t.id === 'bsStBuild') {
+        if (!l) { toast('매물을 먼저 등록하세요'); return; }
+        v.st.plan = bsStagePlan(l, v.st.room || '거실', v.st.tone || 'white', v.st.checks || {});
+        v.st.svg = bsStageSvg(v.st.tone || 'white', v.st.room || '거실');
+        saveState(); renderStage(); toast('가상 스테이징 연출 기획을 만들었습니다'); return;
+      }
+      if (t.id === 'bsStCopy') { if (v.st.plan) copyText(v.st.plan, '연출 기획을 복사했습니다'); else toast('먼저 [연출 기획 만들기]를 누르세요'); return; }
+      if (t.id === 'bsVdBuild') {
+        if (!l) { toast('매물을 먼저 등록하세요'); return; }
+        v.vd.out = bsVideoStory(l, v.vd.dur || '15'); saveState(); renderStage(); toast('홍보 영상 스토리보드를 만들었습니다'); return;
+      }
+      if (t.id === 'bsVdCopy') { if (v.vd.out) copyText(v.vd.out, '스토리보드를 복사했습니다'); else toast('먼저 [스토리보드 만들기]를 누르세요'); return; }
+      if (t.id === 'bsVdGo') { if (l) { state.ui.adsId = l.id; state.video = state.video || {}; state.video.source = 'listing'; } saveState(); switchTab('video'); return; }
+      if (t.id === 'bsCmaBuild') {
+        var ask = $('bsCmaAsk') ? $('bsCmaAsk').value : '';
+        v.cma.summary = bsCmaCalc(v.cma.cases, l, ask);
+        v.cma.out = bsCmaText(l, v.cma.summary); saveState(); renderStage();
+        toast(v.cma.summary ? 'CMA 요약을 만들었습니다' : '비교 사례를 1건 이상 입력하세요'); return;
+      }
+      if (t.id === 'bsCmaCopy') { if (v.cma.out) copyText(v.cma.out, 'CMA 요약을 복사했습니다'); else toast('먼저 [CMA 요약 만들기]를 누르세요'); return; }
+      if (t.id === 'bsBriefBuild') {
+        if (!l) { toast('매물을 먼저 등록하세요'); return; }
+        if (!v.st.plan) { v.st.plan = bsStagePlan(l, v.st.room || '거실', v.st.tone || 'white', v.st.checks || {}); v.st.svg = bsStageSvg(v.st.tone || 'white', v.st.room || '거실'); }
+        if (!v.vd.out) v.vd.out = bsVideoStory(l, v.vd.dur || '15');
+        if (!v.cma.out) { v.cma.summary = bsCmaCalc(v.cma.cases, l, $('bsCmaAsk') ? $('bsCmaAsk').value : ''); v.cma.out = bsCmaText(l, v.cma.summary); }
+        var o2 = state.office || {};
+        var html = '<div style="font-size:.82rem;line-height:1.6">' +
+          '<h2>' + esc(l.title) + ' — 매물 브리핑 시트</h2>' +
+          '<p class="tiny dim" style="margin:0 0 8px">' + esc(todayStr()) + ' · ' + esc(o2.name || '공인중개사사무소') + ' · ' + esc(o2.rep || '') + ' · ' + esc(o2.tel || '') + ' · 등록번호 ' + esc(o2.regNo || '—') + '</p>' +
+          '<h3>1. 매물 요약</h3><table><tr><th>가격</th><td>' + esc(priceText(l)) + '</td></tr><tr><th>소재지</th><td>' + esc(addrShort(l)) + '</td></tr><tr><th>면적</th><td>' + esc(areaText(l)) + '</td></tr><tr><th>층·방향</th><td>' + esc((l.floor || '—') + ' / ' + (l.direction || '—')) + '</td></tr><tr><th>관리비</th><td>' + esc(mgmtText(l)) + '</td></tr><tr><th>입주</th><td>' + esc(l.moveIn || '—') + '</td></tr><tr><th>특징</th><td>' + esc(featuresLine(l)) + '</td></tr></table>' +
+          '<h3>2. 가상 스테이징 연출 기획</h3><div style="white-space:pre-wrap">' + esc(v.st.plan) + '</div>' +
+          '<h3>3. 홍보 영상 스토리보드</h3><div style="white-space:pre-wrap">' + esc(v.vd.out) + '</div>' +
+          '<h3>4. CMA 요약</h3><div style="white-space:pre-wrap">' + esc(v.cma.out) + '</div>' +
+          '<p class="tiny dim" style="margin-top:10px">※ 참고용 브리핑 자료이며 계약 전 공적장부·현장 확인이 필요합니다. 단지·브랜드 실명은 외부 피해 방지를 위해 기재를 최소화하세요.</p></div>';
+        v.brief.html = html;
+        v.brief.text = ['[매물 브리핑 시트 · ' + todayStr() + ']', l.title + ' · ' + priceText(l) + ' · ' + areaText(l), '· 소재지: ' + addrShort(l), '· 관리비: ' + mgmtText(l), '· 입주: ' + (l.moveIn || '—'), '· 특징: ' + featuresLine(l), '', v.st.plan, '', v.vd.out, '', v.cma.out].join('\n');
+        saveState();
+        var sh = $('cmaSheet'); if (sh) sh.innerHTML = html;
+        toast('브리핑 시트를 만들었습니다 — A4 인쇄/PDF로 저장하세요'); return;
+      }
+      if (t.id === 'bsBriefPrint') {
+        if (!v.brief.html) { toast('먼저 [브리핑 시트 만들기]를 누르세요'); return; }
+        document.body.classList.add('printing-cma');
+        setTimeout(function () { try { window.print(); } catch (e) {} }, 60);
+        setTimeout(function () { document.body.classList.remove('printing-cma'); }, 800);
+        return;
+      }
+      if (t.id === 'bsBriefCopy') { if (v.brief.text) copyText(v.brief.text, '브리핑 문구를 복사했습니다'); else toast('먼저 [브리핑 시트 만들기]를 누르세요'); return; }
+    });
+
+    document.addEventListener('change', function (e) {
+      var v = ensureV12(); var el = e.target;
+      if (el.id === 'bsMwListing') { v.mw.listingId = el.value; saveState(); renderMiniweb(); return; }
+      if (el.id === 'bsMwQaSel') { v.mw.qaSel = el.value; saveState(); var l = v.mw.listingId ? listingById(v.mw.listingId) : state.listings[0]; if (l) bsMwSmsRender(l); return; }
+      if (el.id === 'bsRoListing') { v.pub.listingId = el.value; v.pub.result = null; saveState(); renderRoi(); return; }
+      var pubbind = { bsPubArea: 'area', bsPubFloor: 'floor', bsPubApproval: 'approval', bsPubUse: 'use', bsPubViolation: 'violation', bsPubOwner: 'owner', bsPubAddr: 'addr' };
+      if (pubbind[el.id]) { v.pub.entries[pubbind[el.id]] = el.value; saveState(); return; }
+      if (el.id === 'bsRoiListing') { v.roi.listingId = el.value; saveState(); return; }
+      if (el.id === 'bsStListing') {
+        v.st.listingId = el.value; v.mw.listingId = el.value; v.pub.listingId = el.value; v.roi.listingId = el.value;
+        saveState();
+        if (el.value) { var l2 = listingById(el.value); var askEl = $('bsCmaAsk'); if (askEl && l2 && !askEl.value) askEl.placeholder = '매물 가격 ' + manText(l2.deal === '매매' ? l2.price : l2.deposit) + ' 사용'; }
+        return;
+      }
+      if (el.id === 'bsStRoom') { v.st.room = el.value; saveState(); return; }
+      if (el.id === 'bsStTone') { v.st.tone = el.value; v.st.svg = bsStageSvg(v.st.tone, v.st.room || '거실'); saveState(); renderStage(); return; }
+      if (el.id === 'bsVdDur') { v.vd.dur = el.value; saveState(); return; }
+      var stc = el.getAttribute && el.getAttribute('data-bs-stcheck');
+      if (stc) { v.st.checks[stc] = el.checked; saveState(); return; }
+      var cma = el.getAttribute && el.getAttribute('data-bs-cma');
+      if (cma) {
+        var parts = cma.split('|'); var i = Number(parts[0]); var k = parts[1];
+        if (v.cma.cases[i]) { v.cma.cases[i][k] = el.value; saveState(); }
+        return;
+      }
+    });
+    document.addEventListener('input', function (e) {
+      var v = ensureV12(); var el = e.target;
+      if (el.id === 'bsMwUrl') { v.mw.url = el.value; saveState(); }
+      var cma = el.getAttribute && el.getAttribute('data-bs-cma');
+      if (cma && el.tagName === 'INPUT') { var parts = cma.split('|'); var i = Number(parts[0]); if (v.cma.cases[i]) v.cma.cases[i][parts[1]] = el.value; }
+      var pubbind = { bsPubArea: 'area', bsPubFloor: 'floor', bsPubApproval: 'approval', bsPubUse: 'use', bsPubOwner: 'owner', bsPubAddr: 'addr' };
+      if (pubbind[el.id]) { v.pub.entries[pubbind[el.id]] = el.value; }
+    });
+  }
+
   function renderAll() {
     refreshSelects();
     renderHome();
@@ -2351,6 +3101,7 @@
     renderChecklists();
     renderBoard();
     renderToneToggles(); renderBrandKit('brandKitAds'); renderMemoPanel();
+    renderV12();
   }
 
   function bindEvents() {
@@ -2555,6 +3306,8 @@
 
   function init() {
     state = loadState();
+    ensureV12();
+    bindV12();
     try { window.__baVideo = vstate; } catch (e) {}
     // 폼 옵션
     fillSelectOptions($('lKind'), BA.KINDS); fillSelectOptions($('lDeal'), BA.DEALS); fillSelectOptions($('lStatus'), BA.STATUS);
