@@ -1,4 +1,4 @@
-# 로컬배송 AI 데스크 — LocalFlow Desk
+# 로컬배송 AI 데스크 — LocalFlow Desk (v1.1 · 2026-12-26)
 
 전 세계 물류·배송 예외 처리 AI 에이전트(올리브랩스 '올리브'·Zoomlogi·Augment·HappyRobot·project44·FourKites) 조사를 바탕으로 만든 무료 한국형 로컬 사업자 배송 예외 실무 데스크 PWA. `index.html` 단일 파일 + `manifest.webmanifest` + `sw.js` + `icons/`(3종). 외부 CDN·폰트·이미지·API 요청 0.
 
@@ -12,5 +12,6 @@
 - 저장: 브라우저 `localStorage['localflow.v1']` (서버 전송 없음)
 - 금지 API 미사용: `alert/confirm/prompt`·`navigator.clipboard`·`window.open`·외부 요청 0
 - 정직 표기: 이 앱은 문구 생성과 기록 정리를 돕는 무료 정적 도구이며, 실제 문자·이메일 자동 발송, 전화 걸기, 택배사·공급사 시스템 연동, 실시간 배송 추적은 하지 않는다. 절감 수치는 입력한 가정으로 계산한 참고 추정치다.
-- 서비스워커 캐시: `localflow-shell-v1`
+- **⑥ 🤝 직거래 배차 (v1.1 · 30-1)**: 화물 등록(상차지·하차지·화물·차량·희망 시간·예산) + 용달·운송사 차량 등록 → 차량(35)·지역(25)·시간(20)·운임(20) 100점 채점 후보 순위 · 50점 미만 예외 표시 · 배차 상태 4단계 · 배차 요청 문구 복사 · **발주처 0원·성사 수수료 시뮬레이터** · **배차 31개 공정 자동화 맵(자동 25·AI 정리 3·사람 3)**. 저장: `localStorage['localflow.v11.direct']`
+- 서비스워커 캐시: `localflow-shell-v3`
 - 저작권·외부 자산: 100% 자체 작성 HTML/CSS/JS + Pillow 직접 생성 아이콘. 외부 이미지·로고·폰트·문구 복제 0건. 타사 서비스명은 공개 사실 비교 표에만 언급.

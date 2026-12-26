@@ -1,7 +1,7 @@
 /* 콜패스포트 (Call Passport) — 오프라인 셸 캐시 서비스워커 v1 */
 'use strict';
 
-var CACHE_NAME = 'callpassport-shell-v1';
+var CACHE_NAME = 'callpassport-shell-v2';
 var CACHE_PREFIX = 'callpassport-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

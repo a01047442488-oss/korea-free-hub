@@ -2,7 +2,7 @@
 
 - 라이브: https://a01047442488-oss.github.io/korea-free-hub/ai-call-ready/
 - 폴더: `ai-call-ready/` (단일 `index.html` + PWA `manifest.webmanifest` · `sw.js` · 아이콘 3종)
-- 버전: v1.0.0 · 2026-12-21
+- 버전: v1.1.0 · 2026-12-26 (v1.0.0 · 2026-12-21 → v1.1.0에서 매장정비·URL 구조화 탭 추가)
 
 ## 무엇인가
 
@@ -35,3 +35,9 @@
 - 연합뉴스(2026-12-14) — SKT 에이닷올·KT·카카오 '모두의 AI'
 - Callva AI 비교(2026-12-04 업데이트) · KTbizONE AI 통화비서·AI 전화 요금 · Retell AI 비교(2026-12-07 검토) · vox.ai · 콜브릿지 · 에이전트원 · SkipCalls · Vicem · Omago
 - Google Search Central — LocalBusiness 구조화 데이터 · llms.txt 공개 제안
+
+## v1.1.0 신규 모듈 (2026-12-26 · 신사업 아이디어 2건)
+
+- **7 매장정비 (12-5)**: 지도·플레이스(9) · 예약(6) · 쿠폰·재방문(7) · 새벽 상담·AI 연결(8) = 30항목 체크리스트 + 진행률, 표준표 값에서 만드는 **매장 정보 한 장 요약**, **쿠폰 문구 빌더**(공지용·손님 안내 문자·단골 재방문 문자), **새벽 자동 답장 문구 빌더**.
+- **8 URL 구조화 (27-3)**: 홈페이지 URL·상호·전화·영업시간·휴무·가격·예약·주차·주소·취소 규정 입력(표준표 값 불러오기) → **영업시간 구조화(openingHours 초안) · FAQ · 예약 블록 · JSON-LD(LocalBusiness + FAQPage) · llms.txt** 생성, 5분 세팅 순서 5단계, 홈페이지 URL 자가 점검 8항목, 전체 복사·txt 내려받기.
+- 저장: `localStorage['cpk.v11.kit']` (기존 `callpassport.v1` 데이터 보존). 오프라인 도구라 홈페이지 URL에 실제로 접속하지 않으며 입력값 기준으로 구조화합니다.

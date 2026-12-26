@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>콜패스포트 — AI 수신 준비 100점 진단·세팅 (Call Passport · 무료 PWA)</title>
-<meta name="description" content="개인 AI 에이전트(Google Ask for Me, Meta Muse 등)가 가게에 전화를 걸어올 때를 대비해 AI 수신 준비를 30개 항목 100점으로 진단하는 무료 오프라인 PWA. 6각 레이더·등급(S~D)·탈락 위험 TOP 3, 업종별(카페·펜션·공인중개사·미용·공방) 표준 응대표와 Schema.org JSON-LD(LocalBusiness·FAQPage)·llms.txt 자동 생성, 8가지 가상 AI 봇 통화 스트레스 테스트, AI 통화 보안·에티켓 가드레일, 글로벌·국내 비교표, HTML/TXT/JSON/CSV 내보내기와 A4 카운터 카드 인쇄까지 로그인·설치·서버 전송 없이 이 브라우저에서만 제공합니다.">
+<title>콜패스포트 v1.1 — AI 수신 준비 100점 진단·매장 정보 정비·URL 구조화 (Call Passport · 무료 PWA)</title>
+<meta name="description" content="개인 AI 에이전트(Google Ask for Me, Meta Muse 등)가 가게에 전화를 걸어올 때를 대비해 AI 수신 준비를 30개 항목 100점으로 진단하는 무료 오프라인 PWA. 6각 레이더·등급(S~D)·탈락 위험 TOP 3, 업종별(카페·펜션·공인중개사·미용·공방) 표준 응대표와 Schema.org JSON-LD(LocalBusiness·FAQPage)·llms.txt 자동 생성, 8가지 가상 AI 봇 통화 스트레스 테스트, AI 통화 보안·에티켓 가드레일, 글로벌·국내 비교표, HTML/TXT/JSON/CSV 내보내기와 A4 카운터 카드 인쇄까지 로그인·설치·서버 전송 없이 이 브라우저에서만 제공합니다. v1.1 신규: 지도·예약·쿠폰·새벽 상담 매장 정보 정비 체크리스트 30항목과 매장 정보 한 장 요약·쿠폰 문구·새벽 자동 답장 빌더, 홈페이지 URL·기본 정보를 FAQ·예약·영업시간·JSON-LD·llms.txt로 만드는 5분 URL 구조화 킷.">
 <meta name="keywords" content="AI 수신 준비, AI 전화 응대, 콜패스포트, Call Passport, AI 에이전트, Google Ask for Me, Meta Muse, llms.txt, JSON-LD, LocalBusiness, FAQPage, 소상공인, 카페, 펜션, 공인중개사, 무료 PWA">
 <meta name="author" content="콜패스포트 (Call Passport)">
 <meta name="theme-color" content="#3644F0">
@@ -581,6 +581,59 @@ ul, ol { margin: 0; padding: 0; }
   .pc-table td:first-child { width: 31%; font-weight: 800; color: #111A46; }
 }
 
+
+/* =====================================================================
+   콜패스포트 v1.1 신규 모듈 — 12-5 매장 정보 정비 체크리스트 · 27-3 URL 구조화 킷
+   자체 제작 CSS · 외부 자산 0건
+   ===================================================================== */
+.cpk-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; align-items: start; }
+.cpk-card { min-width: 0; padding: 18px 20px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.cpk-card + .cpk-card { margin-top: 14px; }
+.cpk-card > h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; font-size: 0.98rem; font-weight: 900; color: var(--ink); }
+.cpk-card > h3 small { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.cpk-rows { display: grid; gap: 10px; margin-top: 12px; }
+.cpk-sub { margin: 0 0 8px; font-size: 0.8rem; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.cpk-chk { display: flex; gap: 9px; align-items: flex-start; padding: 8px 6px; border-top: 1px solid var(--line-2, var(--line)); font-size: 0.82rem; line-height: 1.5; cursor: pointer; }
+.cpk-chk:first-of-type { border-top: 0; }
+.cpk-chk input { width: 17px; height: 17px; flex: 0 0 17px; margin-top: 2px; accent-color: var(--indigo); }
+.cpk-chk b { display: block; color: var(--ink); font-weight: 800; }
+.cpk-chk small { display: block; color: var(--muted); font-size: 0.72rem; line-height: 1.45; }
+.cpk-chk.is-on b { color: var(--indigo-d); }
+.cpk-prog { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.cpk-prog .bar { flex: 1 1 200px; height: 10px; border-radius: 999px; background: var(--ice-2, #E9EDFF); overflow: hidden; min-width: 120px; }
+.cpk-prog .bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #3644F0, #6A4DFF 55%, #B44BE0); transition: width .25s ease; }
+.cpk-prog b { font-size: 0.9rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cpk-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.cpk-fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.cpk-fgrid .field > span { font-size: 0.78rem; font-weight: 800; color: var(--ink); }
+.cpk-wide { grid-column: 1 / -1; }
+.cpk-txt { margin: 0; font-size: 0.82rem; line-height: 1.62; color: var(--muted); word-break: keep-all; }
+.cpk-quote { margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: #F5F7FF; border: 1px dashed #C9D0F2; font-size: 0.81rem; line-height: 1.62; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cpk-li { display: flex; gap: 9px; align-items: flex-start; padding: 9px 11px; border-radius: 12px; background: #FBFCFE; border: 1px solid var(--line); font-size: 0.81rem; line-height: 1.55; min-width: 0; }
+.cpk-li .q { flex: none; font-size: 0.66rem; font-weight: 900; color: var(--indigo-d); background: var(--indigo-soft); border-radius: 6px; padding: 2px 6px; margin-top: 1px; }
+.cpk-li > div { min-width: 0; }
+.cpk-li b { display: block; color: var(--ink); font-weight: 800; }
+.cpk-li span { display: block; color: var(--muted); font-size: 0.77rem; line-height: 1.5; overflow-wrap: anywhere; }
+.cpk-out { display: grid; gap: 12px; }
+.cpk-block { border: 1px solid var(--line); border-radius: 14px; background: #FBFCFE; padding: 12px 13px; min-width: 0; }
+.cpk-block h4 { margin: 0 0 8px; font-size: 0.84rem; font-weight: 900; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cpk-code { margin: 0; padding: 10px 12px; border-radius: 10px; background: #0F1638; color: #DCE3FF; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; }
+.cpk-hint { margin: 8px 0 0; font-size: 0.75rem; color: var(--muted); line-height: 1.55; }
+.cpk-steps { display: flex; flex-direction: column; gap: 6px; }
+.cpk-step { display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border-radius: 12px; background: #FBFCFE; border: 1px solid var(--line); font-size: 0.81rem; line-height: 1.5; cursor: pointer; }
+.cpk-step input { width: 17px; height: 17px; flex: 0 0 17px; margin-top: 2px; accent-color: var(--indigo); }
+.cpk-step b { display: block; color: var(--ink); font-weight: 800; }
+.cpk-step small { display: block; color: var(--muted); font-size: 0.72rem; }
+.cpk-step.is-on { background: #F3F6FF; border-color: #C6CEF5; }
+.cpk-sticky { position: sticky; top: 86px; }
+@media (max-width: 920px) {
+  .cpk-grid2 { grid-template-columns: minmax(0, 1fr); }
+  .cpk-sticky { position: static; }
+}
+@media (max-width: 640px) {
+  .cpk-fgrid { grid-template-columns: minmax(0, 1fr); }
+  .cpk-card { padding: 15px 14px; }
+}
 </style>
   <script src="../shared/pwa-install.js" defer data-app="콜패스포트" data-adopt="1"></script>
 </head>
@@ -737,7 +790,7 @@ ul, ol { margin: 0; padding: 0; }
           <div class="pgg-grid">
             <div class="pgg-blk">
               <div class="pgg-h"><span class="ico ico-22" data-ico="globe"></span>이 플랫폼은?</div>
-              <p class="pgg-what"><b>콜패스포트</b>는 개인 AI 에이전트(Google Ask for Me, Meta Muse 등)가 우리 가게에 전화를 걸어올 때 가격·영업시간·가능 여부가 정확히 전달되도록, <b>AI 수신 준비 상태를 점검하고 표준표를 만들어 주는 무료 오프라인 도구</b>입니다. ① 30개 항목 100점 진단 ② AI가 읽는 표준 응대표·JSON-LD·llms.txt 생성 ③ 8가지 가상 AI 봇 통화 스트레스 테스트를 한 화면에서 합니다.</p>
+              <p class="pgg-what"><b>콜패스포트</b>는 개인 AI 에이전트(Google Ask for Me, Meta Muse 등)가 우리 가게에 전화를 걸어올 때 가격·영업시간·가능 여부가 정확히 전달되도록, <b>AI 수신 준비 상태를 점검하고 표준표를 만들어 주는 무료 오프라인 도구</b>입니다. ① 30개 항목 100점 진단 ② AI가 읽는 표준 응대표·JSON-LD·llms.txt 생성 ③ 8가지 가상 AI 봇 통화 스트레스 테스트를 한 화면에서 합니다. <b>v1.1 신규(2026-12-26)</b> — <b>7 매장정비</b>: 지도·예약·쿠폰·새벽 상담 매장 정보 정비 체크리스트 30항목 + 매장 정보 한 장 요약 + 쿠폰 문구 + 새벽 자동 답장. <b>8 URL 구조화</b>: 홈페이지 URL·기본 정보를 5분 만에 영업시간·FAQ·예약·JSON-LD·llms.txt 구조화 킷으로 만듭니다(홈페이지를 실제로 불러오지 않고 입력값 기준으로 생성).</p>
             </div>
             <div class="pgg-blk">
               <div class="pgg-h"><span class="ico ico-22" data-ico="list"></span>사용 방법</div>
@@ -767,6 +820,8 @@ ul, ol { margin: 0; padding: 0; }
     <button class="tab" id="tab-guard" data-tab="guard" role="tab" aria-selected="false" aria-controls="panel-guard"><span class="ico tab-ico" data-ico="shield"></span><span class="tab-no">4</span>가드레일</button>
     <button class="tab" id="tab-compare" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare"><span class="ico tab-ico" data-ico="globe"></span><span class="tab-no">5</span>비교표</button>
     <button class="tab" id="tab-export" data-tab="export" role="tab" aria-selected="false" aria-controls="panel-export"><span class="ico tab-ico" data-ico="download"></span><span class="tab-no">6</span>내보내기</button>
+    <button class="tab" id="tab-listing" data-tab="listing" role="tab" aria-selected="false" aria-controls="panel-listing"><span class="ico tab-ico" data-ico="doc"></span><span class="tab-no">7</span>매장정비</button>
+    <button class="tab" id="tab-urlkit" data-tab="urlkit" role="tab" aria-selected="false" aria-controls="panel-urlkit"><span class="ico tab-ico" data-ico="globe"></span><span class="tab-no">8</span>URL 구조화</button>
   </div>
 
   <!-- ============ 1. 진단 ============ -->
@@ -960,13 +1015,127 @@ ul, ol { margin: 0; padding: 0; }
       </div>
     </div>
   </section>
+
+  <!-- ============ 7. 매장 정보 정비 체크리스트 (v1.1 · 12-5) ============ -->
+  <section class="panel" id="panel-listing" role="tabpanel" aria-labelledby="tab-listing" hidden>
+    <div class="panel-head">
+      <div class="panel-kicker">STORE INFO CHECKUP · MAP · BOOKING · COUPON · DAWN</div>
+      <h2>매장 정보 정비 체크리스트 — 지도·예약·쿠폰·새벽 상담</h2>
+      <p>AI 봇과 손님이 <b>같은 정보를 보게</b> 지도·예약·쿠폰·새벽 상담 정보를 30개 항목으로 점검해요. 항목을 누르면 진행률이 저장되고, 아래에서 <b>매장 정보 한 장 요약·쿠폰 문구·새벽 자동 답장</b>을 바로 만들어 복사할 수 있어요. 실제 지도·예약 서비스에 자동으로 반영되지는 않아요.</p>
+    </div>
+
+    <div class="cpk-card">
+      <div class="cpk-prog">
+        <b id="cpkListCount">0 / 30 점검</b>
+        <div class="bar" role="progressbar" aria-label="매장 정보 정비 진행률" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="cpkListBarWrap"><i id="cpkListBar"></i></div>
+        <button class="btn btn-sm btn-ghost" id="cpkListReset" type="button"><span class="ico ico-18" data-ico="refresh"></span>모두 해제</button>
+      </div>
+      <p class="cpk-hint" id="cpkListVerdict">점검을 시작해 보세요. 4개 묶음 30항목이에요.</p>
+    </div>
+
+    <div class="cpk-grid2" style="margin-top:14px">
+      <div class="cpk-card"><h3>📍 지도·플레이스 정비 <small id="cpkG1Count">0 / 9</small></h3><div id="cpkG1"></div></div>
+      <div class="cpk-card"><h3>📅 예약 정보 정비 <small id="cpkG2Count">0 / 6</small></h3><div id="cpkG2"></div></div>
+      <div class="cpk-card"><h3>🎟️ 쿠폰·재방문 정비 <small id="cpkG3Count">0 / 7</small></h3><div id="cpkG3"></div></div>
+      <div class="cpk-card"><h3>🌙 새벽 상담·AI 연결 정비 <small id="cpkG4Count">0 / 8</small></h3><div id="cpkG4"></div></div>
+    </div>
+
+    <div class="cpk-grid2" style="margin-top:14px">
+      <div class="cpk-card">
+        <h3>📋 매장 정보 한 장 요약 <small>표준표 값에서 만들어요</small></h3>
+        <p class="cpk-txt">지도 소개글·예약 페이지 설명·문자 서명에 그대로 붙여 넣을 수 있는 매장 정보 요약이에요. <b>표준표</b> 탭에서 값을 고친 뒤 [표준표에서 새로고침]을 누르세요.</p>
+        <div class="cpk-row">
+          <button class="btn btn-sm btn-soft" id="cpkSumRefresh" type="button">표준표에서 새로고침</button>
+          <button class="btn btn-sm btn-ghost" id="cpkSumCopy" type="button">📋 요약 복사</button>
+        </div>
+        <div class="cpk-quote" id="cpkSumOut">—</div>
+      </div>
+      <div class="cpk-card">
+        <h3>🎟️ 쿠폰 문구 빌더 <small>지도 공지·문자용</small></h3>
+        <div class="cpk-fgrid">
+          <label class="field"><span>쿠폰 이름</span><input id="cpkCouponName" type="text" maxlength="24" value="재방문 웰컴 쿠폰"></label>
+          <label class="field"><span>혜택 (한 줄)</span><input id="cpkCouponBenefit" type="text" maxlength="40" value="대표 음료 1잔 10% 할인"></label>
+          <label class="field cpk-wide"><span>사용 조건</span><input id="cpkCouponCond" type="text" maxlength="50" value="최소 10,000원 이상 · 월~금 · 1인 1회"></label>
+          <label class="field cpk-wide"><span>유효기간</span><input id="cpkCouponPeriod" type="text" maxlength="30" value="2026-12-31까지"></label>
+        </div>
+        <div class="cpk-row">
+          <button class="btn btn-sm btn-primary" id="cpkCouponBtn" type="button">🎟️ 쿠폰 문구 만들기</button>
+          <button class="btn btn-sm btn-ghost" id="cpkCouponCopy" type="button">📋 복사</button>
+        </div>
+        <div id="cpkCouponOut"></div>
+      </div>
+    </div>
+
+    <div class="cpk-card" style="margin-top:14px">
+      <h3>🌙 새벽 상담 자동 답장 문구 <small>영업시간 외 문의 응대</small></h3>
+      <div class="cpk-fgrid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))">
+        <label class="field"><span>영업 종료 시각</span><input id="cpkNightStart" type="text" maxlength="8" value="21:00"></label>
+        <label class="field"><span>다음 날 시작 시각</span><input id="cpkNightEnd" type="text" maxlength="8" value="09:00"></label>
+        <label class="field"><span>긴급 키워드</span><input id="cpkNightUrg" type="text" maxlength="40" value="당일 예약·환불·사고"></label>
+      </div>
+      <div class="cpk-row">
+        <button class="btn btn-sm btn-primary" id="cpkNightBtn" type="button">🌙 자동 답장 만들기</button>
+        <button class="btn btn-sm btn-ghost" id="cpkNightCopy" type="button">📋 복사</button>
+      </div>
+      <div id="cpkNightOut"></div>
+    </div>
+  </section>
+
+  <!-- ============ 8. URL·기본 정보 → 구조화 킷 (v1.1 · 27-3) ============ -->
+  <section class="panel" id="panel-urlkit" role="tabpanel" aria-labelledby="tab-urlkit" hidden>
+    <div class="panel-head">
+      <div class="panel-kicker">URL → STRUCTURED KIT IN 5 MINUTES</div>
+      <h2>홈페이지 URL·기본 정보 → FAQ·예약·영업시간 자동 구조화 킷</h2>
+      <p>홈페이지 주소와 기본 정보를 넣으면 AI 봇·검색이 읽기 좋은 <b>영업시간 구조화 · FAQ 7 · 예약 블록 · JSON-LD · llms.txt</b>를 한 번에 만들어요. 이 앱은 오프라인 도구라 <b>홈페이지를 실제로 불러오지 않고</b>, 아래 적은 정보를 구조화합니다.</p>
+    </div>
+
+    <div class="cpk-grid2">
+      <div class="cpk-card">
+        <h3>🔗 ① URL·기본 정보 입력 <small>5분 세팅</small></h3>
+        <div class="cpk-fgrid">
+          <label class="field cpk-wide"><span>홈페이지 URL</span><input id="cpkUrlUrl" type="text" maxlength="120" placeholder="https://example.com/solbit-cafe"></label>
+          <label class="field"><span>상호</span><input id="cpkUrlName" type="text" maxlength="30" placeholder="예: 솔빛카페"></label>
+          <label class="field"><span>대표 전화</span><input id="cpkUrlPhone" type="text" maxlength="24" placeholder="예: 054-000-0000"></label>
+          <label class="field cpk-wide"><span>한 줄 소개</span><input id="cpkUrlTag" type="text" maxlength="60" placeholder="예: 포항 흥해읍 오션뷰 카페·수제 디저트"></label>
+          <label class="field cpk-wide"><span>영업시간</span><input id="cpkUrlHours" type="text" maxlength="80" placeholder="예: 매일 10:00–21:00 (라스트오더 20:30)"></label>
+          <label class="field cpk-wide"><span>정기휴무·공휴일</span><input id="cpkUrlClosed" type="text" maxlength="80" placeholder="예: 매주 화요일 휴무, 공휴일 정상 영업"></label>
+          <label class="field cpk-wide"><span>대표 가격</span><input id="cpkUrlPrice" type="text" maxlength="90" placeholder="예: 아메리카노 4,500원, 디저트 6,000원~"></label>
+          <label class="field cpk-wide"><span>예약 방법</span><input id="cpkUrlBook" type="text" maxlength="90" placeholder="예: 전화 예약, 접수 후 30분 내 문자 확정"></label>
+          <label class="field"><span>주차</span><input id="cpkUrlParking" type="text" maxlength="70" placeholder="예: 매장 앞 3대 무료"></label>
+          <label class="field"><span>주소</span><input id="cpkUrlAddr" type="text" maxlength="70" placeholder="예: 경북 포항시 북구 흥해읍 …"></label>
+          <label class="field cpk-wide"><span>취소·변경 규정</span><input id="cpkUrlCancel" type="text" maxlength="90" placeholder="예: 이용 1일 전 18시까지 무료 취소"></label>
+        </div>
+        <div class="cpk-row">
+          <button class="btn btn-sm btn-soft" id="cpkUrlPull" type="button">표준표 값 불러오기</button>
+          <button class="btn btn-sm btn-primary" id="cpkUrlBuild" type="button">🧩 구조화 킷 만들기</button>
+        </div>
+        <p class="cpk-hint" id="cpkUrlMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="cpk-card cpk-sticky">
+        <h3>⏱ ② 5분 세팅 순서 <small id="cpkUrlStepCount">0 / 5</small></h3>
+        <div class="cpk-steps" id="cpkUrlSteps"></div>
+        <h3 style="margin-top:14px">🔍 ③ 홈페이지 URL 자가 점검 <small id="cpkUrlAuditCount">0 / 8</small></h3>
+        <div id="cpkUrlAudit"></div>
+        <p class="cpk-hint">※ 홈페이지를 직접 열어 확인하는 자가 점검표예요. 이 앱이 URL에 접속해 검사하지는 않아요.</p>
+      </div>
+    </div>
+
+    <div class="cpk-card" style="margin-top:14px">
+      <h3>🧩 ④ 구조화 결과 <small id="cpkUrlOutMeta">입력 후 [구조화 킷 만들기]를 누르세요</small>
+        <button class="btn btn-sm btn-ghost" id="cpkUrlCopyAll" type="button" style="margin-left:auto">📋 전체 복사</button>
+      </h3>
+      <div class="cpk-out" id="cpkUrlOut"></div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div>
-      <div class="foot-brand"><span class="ico ico-34" data-ico="heroBadge"></span>콜패스포트 (Call Passport) <span class="chip chip-indigo">v1.0.0 · 2026-12-21</span></div>
-      <p>AI 봇 전화 시대의 가게 응대 여권 — AI 수신 준비 100점 진단, 표준 응대표·Schema.org JSON-LD·llms.txt 생성, 8가지 AI 봇 통화 스트레스 테스트, 보안·에티켓 가드레일, A4 카운터 카드 인쇄. 로그인·설치·서버 전송 없이 이 브라우저에서만 동작하는 무료 PWA입니다.</p>
+      <div class="foot-brand"><span class="ico ico-34" data-ico="heroBadge"></span>콜패스포트 (Call Passport) <span class="chip chip-indigo">v1.1.0 · 2026-12-26</span></div>
+      <p>AI 봇 전화 시대의 가게 응대 여권 — AI 수신 준비 100점 진단, 표준 응대표·Schema.org JSON-LD·llms.txt 생성, 8가지 AI 봇 통화 스트레스 테스트, 보안·에티켓 가드레일, A4 카운터 카드 인쇄. 로그인·설치·서버 전송 없이 이 브라우저에서만 동작하는 무료 PWA입니다. <b>v1.1 신규(2026-12-26):</b> 지도·예약·쿠폰·새벽 상담 매장 정보 정비 체크리스트 30항목, 매장 정보 한 장 요약·쿠폰 문구·새벽 자동 답장 빌더, 홈페이지 URL·기본 정보 → 영업시간·FAQ·예약·JSON-LD·llms.txt 구조화 킷(오프라인 · URL 자동 접속 없음).</p>
       <p style="margin-top:6px">이름·디자인·문구·3D 아이콘·코드는 모두 자체 제작(외부 자산·CDN·폰트·이미지 0건). 비교표의 서비스 이름은 사실 언급으로만 사용하며 제휴·후원 관계가 없습니다. 진단·시뮬레이터는 참고용 도구이며 법률·세무·의료 자문이 아닙니다.</p>
     </div>
     <div>
@@ -989,8 +1158,8 @@ var PRODUCT = {
   name: '콜패스포트',
   en: 'Call Passport',
   full: '콜패스포트 — AI 수신 준비 100점 진단·세팅',
-  version: '1.0.0',
-  updated: '2026-12-21',
+  version: '1.1.0',
+  updated: '2026-12-26',
   tagline: 'AI 봇이 전화해도, 우리 가게가 통과하는 응대 여권'
 };
 
@@ -1618,7 +1787,7 @@ var STATS = [
 
   /* ================= 상태 ================= */
   var LS_KEY = 'callpassport.v1';
-  var TABS = ['audit', 'sheet', 'sim', 'guard', 'compare', 'export'];
+  var TABS = ['audit', 'sheet', 'sim', 'guard', 'compare', 'export', 'listing', 'urlkit'];
   var VIEWS = ['qa', 'jsonld', 'llms', 'script'];
   var TEXTAREAS = ['bizType', 'hours', 'closed', 'price', 'priceNote', 'availability', 'payment', 'booking', 'cancel', 'parking', 'access', 'amenities', 'policy', 'notice', 'security', 'registration', 'rating'];
 
@@ -2651,6 +2820,7 @@ var STATS = [
     if (tab === 'export') renderExport();
     if (tab === 'sim') renderSim();
     if (tab === 'compare') renderCompare();
+    if (window.CPK && window.CPK.onTab) window.CPK.onTab(tab);
     saveSoon();
     if (!opts || !opts.noScroll) {
       var w = $('work');
@@ -2928,6 +3098,457 @@ var STATS = [
 })();
 
 </script>
+
+<script>
+/* =========================================================
+   콜패스포트 v1.1 신규 모듈 (2026-12-26)
+   12-5 지도·예약·쿠폰·새벽 상담 매장 정보 정비 체크리스트
+   27-3 홈페이지 URL·기본 정보 → FAQ·예약·영업시간 자동 구조화 킷
+   규칙 기반 · 외부 요청 0 · 이 브라우저(localStorage)에만 저장
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var KEY = 'cpk.v11.kit';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2400);
+  }
+  function copy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '📋 클립보드에 복사했습니다.' : '복사가 막혔어요. 내용을 길게 눌러 선택해 주세요.');
+    return ok;
+  }
+  function download(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 900);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 기존 표준표 읽기 ---------- */
+  function readSheet() {
+    function v(id) { var el = document.getElementById('f_' + id); return el ? String(el.value || '').trim() : ''; }
+    var d = null; try { d = JSON.parse(localStorage.getItem('callpassport.v1') || 'null'); } catch (e) { d = null; }
+    var ind = null;
+    try { if (window.IND && d && window.IND[d.industry]) ind = window.IND[d.industry]; } catch (e) {}
+    return {
+      bizName: v('bizName'), tag: v('bizType'), phone: v('phone'), url: v('bookingUrl'), address: v('address'),
+      hours: v('hours'), closed: v('closed'), price: v('price'), book: v('booking'), cancel: v('cancel'),
+      parking: v('parking'), payment: v('payment'), indName: ind ? ind.name : '', schema: ind ? ind.schemaType : 'LocalBusiness'
+    };
+  }
+
+  /* ---------- 상태 ---------- */
+  function defaultState() {
+    return {
+      listing: {},
+      coupon: { name: '재방문 웰컴 쿠폰', benefit: '대표 음료 1잔 10% 할인', cond: '최소 10,000원 이상 · 월~금 · 1인 1회', period: '2026-12-31까지' },
+      night: { start: '21:00', end: '09:00', urg: '당일 예약·환불·사고' },
+      urlkit: { url: '', name: '', phone: '', tag: '', hours: '', closed: '', price: '', book: '', parking: '', addr: '', cancel: '' },
+      urlSteps: {},
+      urlAudit: {}
+    };
+  }
+  var S = defaultState();
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY); if (!raw) return false;
+      var d = JSON.parse(raw); if (!d || typeof d !== 'object') return false;
+      var base = defaultState();
+      if (d.listing && typeof d.listing === 'object') base.listing = d.listing;
+      ['coupon', 'night', 'urlkit'].forEach(function (g) {
+        if (d[g] && typeof d[g] === 'object') Object.keys(base[g]).forEach(function (k) { if (typeof d[g][k] === 'string') base[g][k] = d[g][k]; });
+      });
+      if (d.urlSteps && typeof d.urlSteps === 'object') base.urlSteps = d.urlSteps;
+      if (d.urlAudit && typeof d.urlAudit === 'object') base.urlAudit = d.urlAudit;
+      S = base; return true;
+    } catch (e) { return false; }
+  }
+  var saveTimer = null;
+  function save() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 120);
+  }
+
+  /* =========================================================
+     ① 매장 정보 정비 체크리스트 30 (12-5)
+     ========================================================= */
+  var GROUPS = [
+    { id: 'g1', name: '지도·플레이스 정비', items: [
+      ['l01', '상호가 간판과 똑같이 적혀 있다', '검색·길찾기에서 헷갈리지 않게 띄어쓰기까지 맞추기'],
+      ['l02', '업종·카테고리가 실제와 맞다', '대표 카테고리 1개 + 보조 1개'],
+      ['l03', '도로명 주소 + 층·건물명까지 적혀 있다', '같은 상호가 여러 곳일 때 도착 오류를 줄여요'],
+      ['l04', '대표 전화가 지금 받는 번호다', 'AI 응대 번호를 쓰면 그 번호로'],
+      ['l05', '영업시간·휴무·공휴일 영업이 최신이다', '표준표의 영업시간과 같은지 대조'],
+      ['l06', '대표 사진 5장 이상 (외관·내부·대표 메뉴)', '첫 사진은 외관 또는 대표 메뉴'],
+      ['l07', '메뉴·가격이 실제와 같다', '가격이 바뀌면 지도·홈페이지를 같이 고치기'],
+      ['l08', '주차·편의 정보가 적혀 있다', '주차 대수·무료 시간·만차 시 대안'],
+      ['l09', '첫 소개 문구에 예약·AI 전화 안내가 있다', '“전화 예약·AI 접수 가능” 한 줄이면 충분']
+    ] },
+    { id: 'g2', name: '예약 정보 정비', items: [
+      ['l10', '예약 가능한 채널이 적혀 있다', '전화·온라인 예약 주소'],
+      ['l11', '예약 가능 시간대·마감 시간이 적혀 있다', '예: 1일 전 18시까지'],
+      ['l12', '인원·수량 한도가 적혀 있다', '최대 인원·단체 기준'],
+      ['l13', '취소·변경·노쇼 규칙이 적혀 있다', '무료 취소 시간과 당일 취소 여부'],
+      ['l14', '예약금·선결제 여부가 적혀 있다', '금액·환불 여부는 사람 확인 후 안내'],
+      ['l15', '예약 후 확정 방법이 적혀 있다', '접수는 확정이 아니고 담당자 확인 후 문자']
+    ] },
+    { id: 'g3', name: '쿠폰·재방문 정비', items: [
+      ['l16', '쿠폰 이름과 혜택이 한 줄로 적혀 있다', '아래 쿠폰 문구 빌더로 만들 수 있어요'],
+      ['l17', '사용 조건(최소 금액·요일·시간)이 적혀 있다', '조건이 없으면 현장에서 다툼이 생겨요'],
+      ['l18', '사용 방법(말로 보여 주기·코드)이 적혀 있다', '계산할 때 화면을 보여 주세요'],
+      ['l19', '1인 1회·중복 사용 불가가 적혀 있다', '다른 할인·쿠폰과 중복 불가'],
+      ['l20', '유효기간이 적혀 있다', '기간이 지나면 새 쿠폰으로 교체'],
+      ['l21', '단골 기준(예: 3회 방문)이 정해져 있다', '기준이 있어야 재방문 문구를 일관되게'],
+      ['l22', '재방문 감사 문자 문구가 준비돼 있다', '아래 쿠폰 빌더의 재방문 문구 사용']
+    ] },
+    { id: 'g4', name: '새벽 상담·AI 연결 정비', items: [
+      ['l23', '야간·새벽 문의를 받는 채널이 있다', '문자·예약 페이지·메신저 중 하나'],
+      ['l24', '새벽 자동 답장 문구가 준비돼 있다', '아래 새벽 자동 답장 빌더 사용'],
+      ['l25', '긴급 키워드는 사장님에게 연결된다', '당일 예약·환불·사고 등'],
+      ['l26', '야간에는 확정 약속·금액 안내를 하지 않는다', '다음 날 확인 후 안내'],
+      ['l27', '답장 가능한 시간을 안내한다', '예: 오전 9시부터 순서대로'],
+      ['l28', '아침 확인 순서가 정해져 있다', '긴급 → 문의 → 콜백 → 예약 확정'],
+      ['l29', '개인정보는 이름·연락처 최소만 받는다', '카드번호·주민번호는 받지 않아요'],
+      ['l30', 'AI 응대 사실과 녹음 고지를 안내한다', '표준표의 녹음·AI 고지 문구 사용']
+    ] }
+  ];
+  var ALL_IDS = [];
+  GROUPS.forEach(function (g) { g.items.forEach(function (it) { ALL_IDS.push(it[0]); }); });
+
+  function renderCheckGroup(g, target) {
+    var el = $(target); if (!el) return;
+    el.innerHTML = g.items.map(function (it) {
+      var on = !!S.listing[it[0]];
+      return '<label class="cpk-chk' + (on ? ' is-on' : '') + '"><input type="checkbox" data-cpk-list="' + it[0] + '"' + (on ? ' checked' : '') + '><span><b>' + esc(it[1]) + '</b><small>' + esc(it[2]) + '</small></span></label>';
+    }).join('');
+  }
+  function renderListing() {
+    renderCheckGroup(GROUPS[0], '#cpkG1'); renderCheckGroup(GROUPS[1], '#cpkG2');
+    renderCheckGroup(GROUPS[2], '#cpkG3'); renderCheckGroup(GROUPS[3], '#cpkG4');
+    var done = 0; ALL_IDS.forEach(function (id) { if (S.listing[id]) done++; });
+    var c = $('#cpkListCount'); if (c) c.textContent = done + ' / ' + ALL_IDS.length + ' 점검';
+    var bar = $('#cpkListBar'); if (bar) bar.style.width = Math.round(done / ALL_IDS.length * 100) + '%';
+    var wrap = $('#cpkListBarWrap'); if (wrap) wrap.setAttribute('aria-valuenow', String(done));
+    GROUPS.forEach(function (g, i) {
+      var d = g.items.filter(function (it) { return S.listing[it[0]]; }).length;
+      var t = $('#cpkG' + (i + 1) + 'Count'); if (t) t.textContent = d + ' / ' + g.items.length;
+    });
+    var v = $('#cpkListVerdict');
+    if (v) {
+      if (done === ALL_IDS.length) v.textContent = '✅ 30항목 모두 점검 완료 — 지도·예약·쿠폰·새벽 상담 정보가 한 벌로 맞춰졌어요.';
+      else if (done >= 20) v.textContent = '잘하고 있어요! 남은 ' + (ALL_IDS.length - done) + '항목만 채우면 완료예요.';
+      else v.textContent = '점검 ' + done + '항목 완료 — 아래 요약·쿠폰·새벽 답장 문구도 함께 채워 보세요.';
+    }
+  }
+
+  /* ---------- 매장 정보 한 장 요약 ---------- */
+  function summaryText() {
+    var s = readSheet();
+    var L = [];
+    L.push('■ ' + (s.bizName || '매장') + ' — 매장 정보 한 장 요약');
+    if (s.tag) L.push('· 한 줄 소개: ' + s.tag);
+    if (s.phone) L.push('· 전화: ' + s.phone);
+    if (s.address) L.push('· 주소: ' + s.address);
+    if (s.hours) L.push('· 영업시간: ' + s.hours);
+    if (s.closed) L.push('· 휴무: ' + s.closed);
+    if (s.price) L.push('· 대표 가격: ' + s.price);
+    if (s.book) L.push('· 예약: ' + s.book);
+    if (s.url) L.push('· 예약·홈페이지: ' + s.url);
+    if (s.cancel) L.push('· 취소·변경: ' + s.cancel);
+    if (s.parking) L.push('· 주차: ' + s.parking);
+    if (s.payment) L.push('· 결제: ' + s.payment);
+    L.push('※ AI가 전화로 안내할 때도 위 내용만 안내하고, 확정·금액은 담당자 확인 후 문자로 안내합니다.');
+    return L.join('\n');
+  }
+  function renderSummary() {
+    var out = $('#cpkSumOut'); if (!out) return;
+    var t = summaryText();
+    out.textContent = t;
+    S._sum = t;
+  }
+
+  /* ---------- 쿠폰 문구 ---------- */
+  function couponText() {
+    var c = S.coupon; var biz = readSheet().bizName || '매장';
+    return '🎟 [' + biz + '] ' + c.name + '\n· 혜택: ' + c.benefit + '\n· 조건: ' + c.cond + '\n· 기간: ' + c.period + '\n· 사용 방법: 계산할 때 이 화면을 보여 주세요. 1인 1회, 다른 할인·쿠폰과 중복 사용 불가.';
+  }
+  function couponSms() {
+    var c = S.coupon; var biz = readSheet().bizName || '매장';
+    return '[' + biz + '] ' + c.name + ' 안내드려요. ' + c.benefit + ' / 조건: ' + c.cond + ' / 기간: ' + c.period + ' / 계산할 때 이 문자를 보여 주세요. 1인 1회, 중복 사용 불가.';
+  }
+  function couponReturn() {
+    var c = S.coupon; var biz = readSheet().bizName || '매장';
+    return '[' + biz + '] 사장입니다. 지난번에 찾아 주셔서 감사해요. 다시 오시면 ' + c.name + '으로 ' + c.benefit + ' 받아 가세요. (' + c.cond + ', ' + c.period + ') 예약·문의는 이 번호로 답장 주세요.';
+  }
+  function renderCoupon() {
+    var out = $('#cpkCouponOut'); if (!out) return;
+    var a = couponText(), b = couponSms(), r = couponReturn();
+    out.innerHTML = '<div class="cpk-block" style="margin-top:8px"><h4>매장 공지·출력용 <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="coupon1">📋 복사</button></h4><div class="cpk-quote">' + esc(a) + '</div></div>' +
+      '<div class="cpk-block"><h4>손님 안내 문자 <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="coupon2">📋 복사</button></h4><div class="cpk-quote">' + esc(b) + '</div></div>' +
+      '<div class="cpk-block"><h4>단골 재방문 문자 <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="coupon3">📋 복사</button></h4><div class="cpk-quote">' + esc(r) + '</div></div>';
+    BUF.coupon1 = a; BUF.coupon2 = b; BUF.coupon3 = r;
+  }
+
+  /* ---------- 새벽 자동 답장 ---------- */
+  function nightText() {
+    var n = S.night; var biz = readSheet().bizName || '매장';
+    return '[' + biz + '] 영업시간 외 자동 답장입니다.\n지금은 ' + n.start + '~' + n.end + ' 운영 시간이 아니에요.\n남겨 주신 문의는 ' + n.end + '부터 순서대로 확인해 문자로 답드릴게요.\n' + (n.urg ? '“' + n.urg + '”처럼 급한 문의는 [긴급]을 붙여 보내 주세요 — 사장님께 바로 전달돼요.\n' : '') + '확정·금액 안내는 운영 시간에 담당자가 확인한 뒤 드립니다.';
+  }
+  function renderNight() {
+    var out = $('#cpkNightOut'); if (!out) return;
+    var t = nightText();
+    out.innerHTML = '<div class="cpk-quote">' + esc(t) + '</div>' +
+      '<div class="cpk-li" style="margin-top:8px"><span class="q">아침</span><div><b>아침 확인 순서 3</b><span>① 밤사이 문의 목록 확인 → ② 긴급 키워드 먼저 콜백 → ③ 일반 문의 답장·예약 확정 문자</span></div></div>';
+    BUF.night = t;
+  }
+
+  /* =========================================================
+     ② URL 구조화 킷 (27-3)
+     ========================================================= */
+  var URL_STEPS = [
+    ['u1', '0~1분', 'URL·상호·전화 확인', '홈페이지 주소와 상호, 대표 전화를 그대로 적습니다.'],
+    ['u2', '1~2분', '영업시간을 요일별로 적기', '“매일 10:00–21:00”처럼 요일과 시각을 한 줄로 적습니다.'],
+    ['u3', '2~3분', 'FAQ 7개 만들기', '손님이 자주 묻는 질문에 대한 짧은 답을 확인합니다.'],
+    ['u4', '3~4분', '예약 블록·예약 링크 확인', '예약 방법과 예약 페이지 주소가 맞는지 봅니다.'],
+    ['u5', '4~5분', 'JSON-LD·llms.txt 홈페이지에 붙이기', '홈페이지 <head>와 루트에 붙이고 모바일에서 확인합니다.']
+  ];
+  var URL_AUDIT = [
+    ['a1', '브라우저 탭 제목(title)에 상호가 들어 있다'],
+    ['a2', '검색 설명(meta description)에 한 줄 소개가 있다'],
+    ['a3', '첫 화면에 전화·영업시간·주소가 보인다'],
+    ['a4', '전화번호가 눌러서 걸리는 링크(tel:)다'],
+    ['a5', '예약 링크가 첫 화면 상단에 있다'],
+    ['a6', 'FAQ 섹션이 있거나 구조화 킷의 FAQ를 붙였다'],
+    ['a7', '오시는 길·약도가 있다'],
+    ['a8', '휴대폰 화면에서 글자가 잘리지 않는다']
+  ];
+
+  function fillUrlInputs() {
+    var u = S.urlkit;
+    var map = [['cpkUrlUrl', 'url'], ['cpkUrlName', 'name'], ['cpkUrlPhone', 'phone'], ['cpkUrlTag', 'tag'], ['cpkUrlHours', 'hours'], ['cpkUrlClosed', 'closed'], ['cpkUrlPrice', 'price'], ['cpkUrlBook', 'book'], ['cpkUrlParking', 'parking'], ['cpkUrlAddr', 'addr'], ['cpkUrlCancel', 'cancel']];
+    map.forEach(function (p) { var el = $('#' + p[0]); if (el) el.value = u[p[1]] || ''; });
+  }
+  function syncUrlFromInputs() {
+    var u = S.urlkit;
+    var map = [['cpkUrlUrl', 'url'], ['cpkUrlName', 'name'], ['cpkUrlPhone', 'phone'], ['cpkUrlTag', 'tag'], ['cpkUrlHours', 'hours'], ['cpkUrlClosed', 'closed'], ['cpkUrlPrice', 'price'], ['cpkUrlBook', 'book'], ['cpkUrlParking', 'parking'], ['cpkUrlAddr', 'addr'], ['cpkUrlCancel', 'cancel']];
+    map.forEach(function (p) { var el = $('#' + p[0]); if (el) u[p[1]] = el.value.trim(); });
+    save();
+  }
+  function pullFromSheet() {
+    var s = readSheet();
+    S.urlkit = { url: s.url || '', name: s.bizName || '', phone: s.phone || '', tag: s.tag || '', hours: s.hours || '', closed: s.closed || '', price: s.price || '', book: s.book || '', parking: s.parking || '', addr: s.address || '', cancel: s.cancel || '' };
+    fillUrlInputs(); save(); renderUrlOut(); toast('표준표 값을 불러왔어요.');
+  }
+
+  function normalizeUrl(u) {
+    u = String(u || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    return u;
+  }
+  function guessSpec(hours, closed) {
+    var m = String(hours || '').match(/(\d{1,2}:\d{2})\s*[–\-~]\s*(\d{1,2}:\d{2})/);
+    var days = 'Mo-Su';
+    if (/평일/.test(hours) && !/주말|토/.test(hours)) days = 'Mo-Fr';
+    else if (/주말/.test(hours) && !/매일|평일/.test(hours)) days = 'Sa-Su';
+    var out = [];
+    if (m) out.push(days + ' ' + pad2(m[1].split(':')[0]) + ':' + m[1].split(':')[1] + '-' + pad2(m[2].split(':')[0]) + ':' + m[2].split(':')[1]);
+    return { spec: out, days: days };
+  }
+  function buildFaq(u) {
+    var faq = [];
+    faq.push(['영업시간이 어떻게 되나요?', [u.hours, u.closed].filter(Boolean).join(' ')]);
+    faq.push(['오늘 영업하나요? 공휴일에도 하나요?', [u.closed, u.hours].filter(Boolean).join(' ')]);
+    faq.push(['가격은 얼마예요?', u.price]);
+    faq.push(['예약은 어떻게 하나요?', [u.book, u.url].filter(Boolean).join(' ')]);
+    faq.push(['주차는 되나요?', u.parking]);
+    faq.push(['주소가 어디예요?', u.addr]);
+    faq.push(['예약을 취소하거나 변경하면 어떻게 되나요?', u.cancel]);
+    return faq.filter(function (x) { return x[1] && String(x[1]).trim(); });
+  }
+  function jsonLd(u, faq, spec) {
+    var url = normalizeUrl(u.url);
+    var lb = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: u.name || '매장', description: u.tag || undefined, telephone: u.phone || undefined, address: u.addr || undefined, url: url || undefined, openingHours: spec.length ? spec : undefined };
+    var page = null;
+    if (faq.length) {
+      page = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(function (q) { return { '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } }; }) };
+    }
+    return { lb: JSON.stringify(lb, null, 2), faq: page ? JSON.stringify(page, null, 2) : '' };
+  }
+  function llmsTxt(u, faq) {
+    var L = ['# ' + (u.name || '매장'), u.tag ? '> ' + u.tag : '> (한 줄 소개를 적어 주세요)', '', '## 기본 정보'];
+    if (u.phone) L.push('- 전화: ' + u.phone);
+    if (u.addr) L.push('- 주소: ' + u.addr);
+    if (u.hours) L.push('- 영업시간: ' + u.hours);
+    if (u.closed) L.push('- 휴무: ' + u.closed);
+    if (u.price) L.push('- 대표 가격: ' + u.price);
+    if (u.book) L.push('- 예약: ' + u.book);
+    if (normalizeUrl(u.url)) L.push('- 홈페이지: ' + normalizeUrl(u.url));
+    if (faq.length) {
+      L.push('', '## 자주 묻는 질문');
+      faq.forEach(function (q) { L.push('- Q: ' + q[0] + ' / A: ' + q[1]); });
+    }
+    L.push('', '## 안내', '- 확정·할인·결제·환불은 담당자 확인 후 안내합니다. AI 접수는 확정이 아닙니다.');
+    return L.join('\n');
+  }
+
+  var BUF = {};
+  function renderUrlOut() {
+    var out = $('#cpkUrlOut'); if (!out) return;
+    var u = S.urlkit;
+    var hasAny = Object.keys(u).some(function (k) { return String(u[k] || '').trim(); });
+    var meta = $('#cpkUrlOutMeta');
+    if (!hasAny) { out.innerHTML = '<p class="cpk-hint">위 ①에서 URL·기본 정보를 적고 [구조화 킷 만들기]를 누르면 여기에 결과가 나와요. [표준표 값 불러오기]를 누르면 바로 채워집니다.</p>'; if (meta) meta.textContent = '입력 후 [구조화 킷 만들기]를 누르세요'; return; }
+    var spec = guessSpec(u.hours, u.closed).spec;
+    var faq = buildFaq(u);
+    var jd = jsonLd(u, faq, spec);
+    var llms = llmsTxt(u, faq);
+    var url = normalizeUrl(u.url);
+    var host = ''; try { host = url ? new URL(url).host : ''; } catch (e) { host = ''; }
+
+    var openBlock = '🕒 영업시간 구조화\n· 영업시간: ' + (u.hours || '(미입력)') + '\n· 휴무: ' + (u.closed || '(미입력)') + '\n· 기계용(JSON-LD openingHours): ' + (spec.length ? spec.join(', ') : '(시:분–시:분 형식이 없어 자동 생성 생략)') + '\n※ 기계용 값은 입력 문구를 단순 해석한 초안이에요 — 요일별로 실제와 맞는지 꼭 확인하세요.';
+    var faqBlock = faq.map(function (q, i) { return 'Q' + (i + 1) + '. ' + q[0] + '\nA. ' + q[1]; }).join('\n\n');
+    var bookBlock = '📅 예약 블록\n· 예약 방법: ' + (u.book || '(미입력)') + '\n· 예약 페이지: ' + (url || '(URL 미입력)') + '\n· 확정 안내: 접수 후 담당자 확인 → 문자로 확정 (AI 접수 = 확정 아님)\n· 취소·변경: ' + (u.cancel || '(미입력)');
+    var full = '[구조화 킷 — ' + (u.name || '매장') + ']\nURL: ' + (url || '(미입력)') + (host ? ' (' + host + ')' : '') + '\n\n' + openBlock + '\n\n[FAQ]\n' + (faqBlock || '(FAQ 답이 비어 있어요)') + '\n\n' + bookBlock + '\n\n[JSON-LD · LocalBusiness]\n' + jd.lb + (jd.faq ? '\n\n[JSON-LD · FAQPage]\n' + jd.faq : '') + '\n\n[llms.txt]\n' + llms;
+
+    out.innerHTML =
+      '<div class="cpk-block"><h4>🕒 영업시간 구조화 <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="uOpen">📋 복사</button></h4><div class="cpk-quote">' + esc(openBlock) + '</div></div>' +
+      '<div class="cpk-block"><h4>❓ FAQ ' + faq.length + '개 <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="uFaq">📋 복사</button></h4>' + (faq.length ? faq.map(function (q, i) { return '<div class="cpk-li"><span class="q">Q' + (i + 1) + '</span><div><b>' + esc(q[0]) + '</b><span>' + esc(q[1]) + '</span></div></div>'; }).join('') : '<p class="cpk-hint">답이 비어 있어요.</p>') + '</div>' +
+      '<div class="cpk-block"><h4>📅 예약 블록 <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="uBook">📋 복사</button></h4><div class="cpk-quote">' + esc(bookBlock) + '</div></div>' +
+      '<div class="cpk-block"><h4>🧩 JSON-LD — LocalBusiness <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="uLb">📋 복사</button></h4><pre class="cpk-code">' + esc(jd.lb) + '</pre></div>' +
+      (jd.faq ? '<div class="cpk-block"><h4>🧩 JSON-LD — FAQPage <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="uFaqJ">📋 복사</button></h4><pre class="cpk-code">' + esc(jd.faq) + '</pre></div>' : '') +
+      '<div class="cpk-block"><h4>🤖 llms.txt <button type="button" class="btn btn-sm btn-ghost" data-cpk-copy="uLlms">📋 복사</button></h4><pre class="cpk-code">' + esc(llms) + '</pre></div>' +
+      '<div class="cpk-row"><button type="button" class="btn btn-sm btn-soft" id="cpkUrlDl">⬇ 구조화 킷 내려받기 (txt)</button></div>';
+
+    BUF.uOpen = openBlock; BUF.uFaq = faqBlock; BUF.uBook = bookBlock; BUF.uLb = jd.lb; BUF.uFaqJ = jd.faq; BUF.uLlms = llms; BUF.uAll = full;
+    if (meta) meta.textContent = (u.name || '매장') + ' · FAQ ' + faq.length + '개 · ' + (host || 'URL 미입력');
+  }
+
+  function renderUrlSteps() {
+    var el = $('#cpkUrlSteps'); if (!el) return;
+    el.innerHTML = URL_STEPS.map(function (s) {
+      var on = !!S.urlSteps[s[0]];
+      return '<label class="cpk-step' + (on ? ' is-on' : '') + '"><input type="checkbox" data-cpk-step="' + s[0] + '"' + (on ? ' checked' : '') + '><span><b>' + esc(s[2]) + ' <span class="chip chip-indigo">' + esc(s[1]) + '</span></b><small>' + esc(s[3]) + '</small></span></label>';
+    }).join('');
+    var d = URL_STEPS.filter(function (s) { return S.urlSteps[s[0]]; }).length;
+    var c = $('#cpkUrlStepCount'); if (c) c.textContent = d + ' / 5';
+    var ae = $('#cpkUrlAudit'); if (!ae) return;
+    ae.innerHTML = URL_AUDIT.map(function (a) {
+      var on = !!S.urlAudit[a[0]];
+      return '<label class="cpk-chk' + (on ? ' is-on' : '') + '"><input type="checkbox" data-cpk-audit="' + a[0] + '"' + (on ? ' checked' : '') + '><span><b>' + esc(a[1]) + '</b></span></label>';
+    }).join('');
+    var ad = URL_AUDIT.filter(function (a) { return S.urlAudit[a[0]]; }).length;
+    var ac = $('#cpkUrlAuditCount'); if (ac) ac.textContent = ad + ' / 8';
+  }
+
+  /* =========================================================
+     이벤트 · 초기화
+     ========================================================= */
+  function bind() {
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (!t || !t.getAttribute) return;
+      var id = t.getAttribute('data-cpk-list');
+      if (id) { S.listing[id] = !!t.checked; save(); renderListing(); return; }
+      var sid = t.getAttribute('data-cpk-step');
+      if (sid) { S.urlSteps[sid] = !!t.checked; save(); renderUrlSteps(); return; }
+      var aid = t.getAttribute('data-cpk-audit');
+      if (aid) { S.urlAudit[aid] = !!t.checked; save(); renderUrlSteps(); return; }
+    });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-cpk-copy]') : null;
+      if (!b) return;
+      var k = b.getAttribute('data-cpk-copy');
+      if (BUF[k]) copy(BUF[k]);
+    });
+
+    if ($('#cpkListReset')) $('#cpkListReset').addEventListener('click', function () { S.listing = {}; save(); renderListing(); });
+    if ($('#cpkSumRefresh')) $('#cpkSumRefresh').addEventListener('click', function () { renderSummary(); toast('표준표 값으로 요약을 새로 만들었어요.'); });
+    if ($('#cpkSumCopy')) $('#cpkSumCopy').addEventListener('click', function () { renderSummary(); copy(S._sum || summaryText()); });
+
+    [['cpkCouponName', 'name'], ['cpkCouponBenefit', 'benefit'], ['cpkCouponCond', 'cond'], ['cpkCouponPeriod', 'period']].forEach(function (p) {
+      var el = $('#' + p[0]); if (el) el.addEventListener('input', function () { S.coupon[p[1]] = el.value; save(); renderCoupon(); });
+    });
+    if ($('#cpkCouponBtn')) $('#cpkCouponBtn').addEventListener('click', function () { renderCoupon(); toast('쿠폰 문구 3종을 만들었어요.'); });
+    if ($('#cpkCouponCopy')) $('#cpkCouponCopy').addEventListener('click', function () { renderCoupon(); copy(BUF.coupon1 || ''); });
+
+    [['cpkNightStart', 'start'], ['cpkNightEnd', 'end'], ['cpkNightUrg', 'urg']].forEach(function (p) {
+      var el = $('#' + p[0]); if (el) el.addEventListener('input', function () { S.night[p[1]] = el.value; save(); renderNight(); });
+    });
+    if ($('#cpkNightBtn')) $('#cpkNightBtn').addEventListener('click', function () { renderNight(); toast('새벽 자동 답장 문구를 만들었어요.'); });
+    if ($('#cpkNightCopy')) $('#cpkNightCopy').addEventListener('click', function () { renderNight(); copy(BUF.night || ''); });
+
+    ['cpkUrlUrl', 'cpkUrlName', 'cpkUrlPhone', 'cpkUrlTag', 'cpkUrlHours', 'cpkUrlClosed', 'cpkUrlPrice', 'cpkUrlBook', 'cpkUrlParking', 'cpkUrlAddr', 'cpkUrlCancel'].forEach(function (id) {
+      var el = $('#' + id); if (el) el.addEventListener('input', function () { syncUrlFromInputs(); renderUrlOut(); });
+    });
+    if ($('#cpkUrlPull')) $('#cpkUrlPull').addEventListener('click', pullFromSheet);
+    if ($('#cpkUrlBuild')) $('#cpkUrlBuild').addEventListener('click', function () {
+      syncUrlFromInputs(); renderUrlOut();
+      var m = $('#cpkUrlMsg'); if (m) m.textContent = '구조화 킷을 만들었어요. 아래 ④ 결과에서 복사해 홈페이지에 붙이세요.';
+    });
+    if ($('#cpkUrlCopyAll')) $('#cpkUrlCopyAll').addEventListener('click', function () { if (BUF.uAll) copy(BUF.uAll); else toast('먼저 [구조화 킷 만들기]를 눌러 주세요.'); });
+    if ($('#cpkUrlOut')) $('#cpkUrlOut').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('#cpkUrlDl') : null; if (!b) return;
+      if (!BUF.uAll) return;
+      var ok = download('callpassport-structured-kit.txt', BUF.uAll, 'text/plain');
+      toast(ok ? '⬇ 구조화 킷을 내려받았어요.' : '다운로드를 지원하지 않는 환경이에요.');
+    });
+  }
+
+  function initAll() {
+    if (!$('#panel-listing')) return;
+    var had = load();
+    if (!had) {
+      // 첫 방문: 표준표 값으로 URL 킷을 미리 채워 둔다
+      var s = readSheet();
+      S.urlkit = { url: s.url || '', name: s.bizName || '', phone: s.phone || '', tag: s.tag || '', hours: s.hours || '', closed: s.closed || '', price: s.price || '', book: s.book || '', parking: s.parking || '', addr: s.address || '', cancel: s.cancel || '' };
+    }
+    // 쿠폰·야간 입력값 반영
+    if ($('#cpkCouponName')) $('#cpkCouponName').value = S.coupon.name;
+    if ($('#cpkCouponBenefit')) $('#cpkCouponBenefit').value = S.coupon.benefit;
+    if ($('#cpkCouponCond')) $('#cpkCouponCond').value = S.coupon.cond;
+    if ($('#cpkCouponPeriod')) $('#cpkCouponPeriod').value = S.coupon.period;
+    if ($('#cpkNightStart')) $('#cpkNightStart').value = S.night.start;
+    if ($('#cpkNightEnd')) $('#cpkNightEnd').value = S.night.end;
+    if ($('#cpkNightUrg')) $('#cpkNightUrg').value = S.night.urg;
+    fillUrlInputs();
+    bind();
+    renderListing(); renderSummary(); renderCoupon(); renderNight();
+    renderUrlSteps(); renderUrlOut();
+  }
+
+  window.CPK = {
+    onTab: function (tab) {
+      if (tab === 'listing') { renderListing(); renderSummary(); renderCoupon(); renderNight(); }
+      if (tab === 'urlkit') { renderUrlSteps(); renderUrlOut(); }
+    },
+    refresh: function () { if ($('#panel-listing')) { renderListing(); renderSummary(); renderCoupon(); renderNight(); renderUrlSteps(); renderUrlOut(); } }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+  else initAll();
+})();
+</script>
+
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-ai-call-ready"></script>
 </body>
