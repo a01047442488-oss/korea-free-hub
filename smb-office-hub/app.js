@@ -1,4 +1,4 @@
-/* 소기업총무실 (SMB Office Hub) v1.0 — 앱 로직
+/* 소기업총무실 (SMB Office Hub) v2.0 — 앱 로직 (v1.0 코어 + v2.0 업그레이드 모듈은 upgrade.js)
    모든 데이터는 브라우저 localStorage에만 저장되며 외부로 전송하지 않습니다.
    외부 CDN·웹폰트·외부 이미지·외부 API 요청 0건. */
 (function () {
@@ -143,7 +143,8 @@
       payroll: {},
       taxChecks: {},
       checklist: {},
-      docFields: {}
+      docFields: {},
+      v2: null /* v2.0 업그레이드 모듈(upgrade.js)이 state.v2 아래에 25개 모듈 데이터를 저장 */
     };
   }
   function blankState() {
@@ -164,6 +165,7 @@
       st.rates = Object.assign({}, d.rates, st.rates || {});
       st.settings = Object.assign({}, d.settings, st.settings || {});
       st.payroll = st.payroll || {}; st.taxChecks = st.taxChecks || {}; st.checklist = st.checklist || {}; st.docFields = st.docFields || {};
+      if (st.v2 && typeof st.v2 !== 'object') st.v2 = null;
       return st;
     } catch (e) { return defaultState(); }
   }
@@ -481,6 +483,12 @@
     { id: 'expenses', label: '법인카드 분류', icon: 'card' },
     { id: 'taxcal', label: '세무 캘린더', icon: 'calendar' },
     { id: 'docs', label: '문서 양식', icon: 'doc' },
+    { id: 'taxaudit', label: '세무점검·결산', icon: 'search' },
+    { id: 'cashflow', label: '자금·미수·송금', icon: 'coins' },
+    { id: 'hrplus', label: '근태·채용·홍보', icon: 'userPlus' },
+    { id: 'corpadmin', label: '법인행정·현장', icon: 'building2' },
+    { id: 'receipts', label: '영수증·경리마감', icon: 'receipt' },
+    { id: 'outsource', label: '외주·MCP·승인', icon: 'send' },
     { id: 'assistant', label: 'AI 총무 비서', icon: 'robot' },
     { id: 'compare', label: '비교·공식포털', icon: 'scales' },
     { id: 'settings', label: '설정·백업', icon: 'gear' }
@@ -581,6 +589,12 @@
       ['taxcal', 'calendar', '세무 캘린더', '연간 일정·완료 체크·.ics 내려받기'],
       ['docs', 'doc', '문서 양식 10종', '자동 채움 A4 양식·인쇄·HTML·복사'],
       ['assistant', 'robot', 'AI 총무 체크 비서', '규칙 기반 오프라인 도우미'],
+      ['taxaudit', 'search', '세무점검 · 결산', '전표 초안·결산 22항목·3자 대조·세무사 자료 추적·신고 준비 키트'],
+      ['cashflow', 'coins', '자금 · 미수 · 송금', '단가·정산오차·현금 부족 D-Day·정기 송금 승인·자금 예보·Undo 로그'],
+      ['hrplus', 'userPlus', '근태 · 채용 · 홍보', '주휴수당·채용공고 코칭·지원서 요약·QR 출퇴근·홍보 템플릿'],
+      ['corpadmin', 'building2', '법인행정 · 현장', '법인 행정 캘린더·경비원 교대·결원 대체·현장 점검일지·안전 승인'],
+      ['receipts', 'receipt', '영수증 · 경리마감', '영수증 분류·세금계산서 대조·다통화·경리 21개 마감·대표 승인'],
+      ['outsource', 'send', '외주 · MCP · 승인', '권한별 청구서·대행 플랜·AI 전달 패키지·MCP 전자결재·모바일 승인'],
       ['compare', 'scales', '비교 · 공식 포털', '카테고리 비교표·공식 기관 13곳 직링크'],
       ['settings', 'gear', '설정 · 백업', '회사 프로필·요율·백업/복원·큰 글씨']
     ];
@@ -1182,7 +1196,7 @@
   function buildICS(year) {
     var items = generateTaxItems(year);
     var stamp = todayYMD().replace(/-/g, '') + 'T000000Z';
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SMB Office Hub//v1.0//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:소기업총무실 세무 캘린더 ' + year];
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SMB Office Hub//v2.0//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:소기업총무실 세무 캘린더 ' + year];
     items.forEach(function (it) {
       var d = it.date.replace(/-/g, '');
       var next = addDays(it.date, 1).replace(/-/g, '');
@@ -1366,7 +1380,7 @@
       '<div class="meta">' + esc(p.address || '') + (p.phone ? '<br>전화 ' + esc(p.phone) : '') + '</div></div>';
   }
   function a4FooterNote() {
-    return '<div class="a4-note">참고용 초안 — 실제 법률 효력·최종 제출 전 노무사/세무사 및 공식 서식(홈택스·4대보험·경찰민원24 등)을 확인하세요. · 소기업총무실 (SMB Office Hub) v1.0 · ' + esc(state.profile.company || '') + '</div>';
+    return '<div class="a4-note">참고용 초안 — 실제 법률 효력·최종 제출 전 노무사/세무사 및 공식 서식(홈택스·4대보험·경찰민원24 등)을 확인하세요. · 소기업총무실 (SMB Office Hub) v2.0 · ' + esc(state.profile.company || '') + '</div>';
   }
   function a4Row(th, tdHtml) {
     return '<tr><th style="width:26%">' + esc(th) + '</th><td>' + tdHtml + '</td></tr>';
@@ -2068,7 +2082,7 @@
   }
   function doShare() {
     var url = location.href.split('#')[0];
-    var data = { title: '소기업총무실 (SMB Office Hub)', text: '인사·급여·세무·경비업 행정을 한 화면에서 — 소기업총무실 v1.0 (무료 오프라인 PWA)', url: url };
+    var data = { title: '소기업총무실 (SMB Office Hub)', text: '인사·급여·세무·경비업 행정을 한 화면에서 — 소기업총무실 v2.0 (무료 오프라인 PWA)', url: url };
     if (navigator.share) {
       navigator.share(data).then(function () { toast('공유했습니다'); }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
@@ -2332,6 +2346,7 @@
   }
   function renderAll() {
     renderDashboard(); renderStaff(); renderPayroll(); renderSecurity(); renderExpenses(); renderTaxcal(); renderDocs(); renderAssistant(); renderCompare(); renderSettings();
+    if (window.SMBU && window.SMBU.renderAll) { try { window.SMBU.renderAll(); } catch (e) {} }
     injectIcons(document);
     applyFs(state.settings.fs || 0, true);
   }
@@ -2363,6 +2378,8 @@
 
   window.__SMBHUB__ = {
     getState: function () { return state; },
+    save: save,
+    renderAll: renderAll,
     switchTab: switchTab,
     classify: classify,
     accountOf: accountOf,
@@ -2376,7 +2393,14 @@
     importTransactionsFromText: importTransactionsFromText,
     getDeadlines: getDeadlines,
     buildICS: buildICS,
-    version: META.version
+    /* v2.0 업그레이드 모듈(upgrade.js)용 공용 헬퍼 */
+    ic: ic, esc: esc, toast: toast, num: num, fmtN: fmtN, fmtW: fmtW,
+    todayYMD: todayYMD, toYMD: toYMD, addDays: addDays, diffDays: diffDays, weekdayKR: weekdayKR, parseYMD: parseYMD,
+    uid: uid, clone: clone, downloadFile: downloadFile, copyText: copyText, toCSVBOM: toCSVBOM, printDoc: printDoc,
+    ddayInfo: ddayInfo, nextMonthlyDay: nextMonthlyDay, nextBusinessDay: nextBusinessDay,
+    empById: empById, getActiveEmployees: getActiveEmployees, getGuards: getGuards, roleInfo: roleInfo,
+    payrollMonthTotals: payrollMonthTotals, renderExpenses: renderExpenses, renderDashboard: renderDashboard, renderStaff: renderStaff,
+    injectIcons: injectIcons, version: META.version
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

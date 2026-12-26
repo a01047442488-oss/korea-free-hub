@@ -1,4 +1,4 @@
-/* 소기업총무실 (SMB Office Hub) v1.0 — 정적 데이터·가상 샘플·3D 인라인 SVG 아이콘 정의
+/* 소기업총무실 (SMB Office Hub) v2.0 — 정적 데이터·가상 샘플·3D 인라인 SVG 아이콘 정의
    모든 샘플은 가상의 회사·가상 인물이며, 실제 회사·개인 정보는 포함하지 않습니다. 외부 자산 0건. */
 (function () {
   'use strict';
@@ -6,8 +6,8 @@
   var META = {
     name: '소기업총무실',
     nameEn: 'SMB Office Hub',
-    version: '1.0.0',
-    cache: 'smbofficehub-shell-v1.0.0',
+    version: '2.0.0',
+    cache: 'smbofficehub-shell-v2.0.0',
     url: 'https://a01047442488-oss.github.io/korea-free-hub/smb-office-hub/',
     storageKey: 'smbOfficeHub.v1'
   };
@@ -314,6 +314,7 @@
     eye: '<path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z" fill="url(#sg-sky)"/><circle cx="24" cy="24" r="8" fill="url(#sg-blue)"/><circle cx="24" cy="24" r="3.6" fill="#fff"/><circle cx="27" cy="21" r="1.6" fill="#fff" opacity=".85"/>',
     key: '<circle cx="16" cy="23" r="10" fill="url(#sg-gold)"/><circle cx="16" cy="23" r="4.5" fill="url(#sg-navy)"/><path d="M23 26l16 16M33 36l4-4M28 31l3.5-3.5" stroke="url(#sg-gold)" stroke-width="4.4" stroke-linecap="round"/>',
     menu: '<rect x="8" y="11" width="32" height="5" rx="2.5" fill="url(#sg-blue)"/><rect x="8" y="21.5" width="24" height="5" rx="2.5" fill="url(#sg-sky)"/><rect x="8" y="32" width="28" height="5" rx="2.5" fill="url(#sg-blue)"/>',
+    mic: '<rect x="19" y="4" width="10" height="23" rx="5" fill="url(#sg-blue)"/><ellipse cx="22" cy="11" rx="2.2" ry="3.4" fill="#fff" opacity=".4"/><path d="M13.5 23a10.5 10.5 0 0 0 21 0" stroke="url(#sg-navy)" stroke-width="3.6" fill="none" stroke-linecap="round"/><rect x="22.2" y="31.5" width="3.6" height="8" rx="1.8" fill="url(#sg-navy)"/><rect x="15.5" y="39" width="17" height="4.4" rx="2.2" fill="url(#sg-gold)"/><path d="M20 8.5v6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>',
     doc: '<path d="M11 5h18l9 9v27a3.5 3.5 0 0 1-3.5 3.5h-23A3.5 3.5 0 0 1 8 41V8.5A3.5 3.5 0 0 1 11.5 5z" fill="url(#sg-blue)"/><path d="M29 5l9 9h-9z" fill="url(#sg-sky)"/><rect x="14" y="20" width="20" height="3.2" rx="1.6" fill="#fff" opacity=".9"/><rect x="14" y="27" width="15" height="3" rx="1.5" fill="#fff" opacity=".7"/><rect x="14" y="33.5" width="18" height="3" rx="1.5" fill="#fff" opacity=".7"/>',
     docs: '<path d="M8 10h16l6 6v20a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" fill="url(#sg-gold)"/><path d="M21 10l9 9h-9z" fill="#fff" opacity=".5"/><path d="M18 22h17l6 6v20a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V25a3 3 0 0 1 3-3z" fill="url(#sg-blue)"/><rect x="20" y="31" width="14" height="2.8" rx="1.4" fill="#fff" opacity=".9"/><rect x="20" y="37" width="10" height="2.8" rx="1.4" fill="#fff" opacity=".7"/>',
     robot: '<rect x="9" y="12" width="30" height="24" rx="8" fill="url(#sg-sky)"/><rect x="12" y="14" width="22" height="8" rx="4" fill="#fff" opacity=".35"/><circle cx="18" cy="24" r="3.4" fill="url(#sg-navy)"/><circle cx="30" cy="24" r="3.4" fill="url(#sg-navy)"/><circle cx="19" cy="23" r="1.2" fill="#fff"/><circle cx="31" cy="23" r="1.2" fill="#fff"/><rect x="19" y="30" width="10" height="2.8" rx="1.4" fill="url(#sg-navy)" opacity=".7"/><path d="M24 12V7" stroke="url(#sg-navy)" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="6" r="3" fill="url(#sg-coral)"/><rect x="3" y="20" width="5" height="9" rx="2.5" fill="url(#sg-blue)"/><rect x="40" y="20" width="5" height="9" rx="2.5" fill="url(#sg-blue)"/>',

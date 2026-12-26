@@ -1,7 +1,7 @@
-/* 소기업총무실 (SMB Office Hub) v1.0 — 오프라인 셸 캐시 서비스워커 */
+/* 소기업총무실 (SMB Office Hub) v2.0 — 오프라인 셸 캐시 서비스워커 (v2.0 업그레이드 25개 모듈 포함) */
 'use strict';
 
-var CACHE_NAME = 'smbofficehub-shell-v1.0.0';
+var CACHE_NAME = 'smbofficehub-shell-v2.0.0';
 var CACHE_PREFIX = 'smbofficehub-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -9,6 +9,7 @@ var SHELL_FILES = [
   './styles.css',
   './data.js',
   './app.js',
+  './upgrade.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
