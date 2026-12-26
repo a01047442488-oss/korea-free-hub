@@ -2,7 +2,7 @@
    외부 요청 없음: 같은 출처의 앱 셸 파일만 캐시합니다. */
 'use strict';
 
-var CACHE_NAME = 'aisafetylab-shell-v2';
+var CACHE_NAME = 'aisafetylab-shell-v3';
 var SHELL_FILES = [
   './',
   './index.html',

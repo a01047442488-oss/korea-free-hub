@@ -1,7 +1,7 @@
 /* AI 팀룸 (AI TeamRoom) — 오프라인 셸 캐시 서비스워커 (aiteamroom-shell-v1) */
 'use strict';
 
-var CACHE_NAME = 'aiteamroom-shell-v2';
+var CACHE_NAME = 'aiteamroom-shell-v3';
 var SHELL_FILES = [
   './',
   './index.html',

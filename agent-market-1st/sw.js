@@ -3,7 +3,7 @@
    같은 출처의 앱 셸 파일만 캐시합니다. 외부 요청은 가로채지 않습니다. */
 'use strict';
 
-var CACHE_NAME = 'agent-market-1st-v1';
+var CACHE_NAME = 'agent-market-1st-v2';
 var SHELL_FILES = [
   './',
   './index.html',
