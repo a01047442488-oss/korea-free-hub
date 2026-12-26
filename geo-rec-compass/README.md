@@ -1,4 +1,4 @@
-# 추천나침반 (Rec Compass) v1.0
+# 추천나침반 (Rec Compass) v2.0
 
 AI 검색(GEO, Generative Engine Optimization)에서 **“왜 경쟁사만 추천할까?”**를 진단하고 즉시 고칠 자료를 만들어 주는 **무료 정적 PWA**입니다. 100% 클라이언트 실행 — 서버·계정·가입 없음, 모든 입력은 이 브라우저(`localStorage`)에만 저장됩니다.
 
@@ -18,9 +18,44 @@ AI 검색(GEO, Generative Engine Optimization)에서 **“왜 경쟁사만 추�
 7. **국내외 GEO 플랫폼 11곳 비교표** (2026-12-21 확인) — KIME·Profound·Peec AI·Otterly.AI·Scrunch AI·AthenaHQ·Semrush AI Visibility Toolkit·Ahrefs Brand Radar·GEOpick·브랜딥·도슨티 GEO, 공개 가격/비공개 투명 표기 + 공식 출처 링크 + `#pgGuideBox` 온보딩 4블록.
 8. **공유·백업·리포트** — 헤더 전체 공유(`navigator.share` + 클립보드 폴백), 진단 리포트 공유 문구 복사, 큰 글씨(`가/가+`), JSON 백업/복원, CSV/HTML 리포트(UTF-8 BOM), A4 진단 리포트 인쇄(`@media print`).
 
+
+## v2.0 업그레이드 (2026-12-26 · 신사업 아이디어 7건 반영 · 섹션 7개 추가)
+
+기존 01~08 기능·저장 키(`reccompass.v1.data`)는 그대로 두고, 새 섹션 7개(09~15)를 추가했습니다. 새 상태는 `localStorage['reccompass.c6.v1']`에 별도 저장됩니다.
+
+### 09 · GEO 유입·캠페인 대시보드 (21-5)
+- AI 엔진·채널별 **UTM 귀속 링크** 생성(계정·브랜드·도착 URL·시작일) → 링크 복사·삭제.
+- 방문·문의·예약·매출 **유입 로그 수동 입력** → AI 유입 방문 합계, 문의·예약 전환율, 최고 캠페인, 캠페인별 표, AI 엔진별 방문 비중 막대, 예약이 가장 많이 붙은 엔진 안내.
+
+### 10 · 1회 GEO 매장 프로필 패키지 (24-3)
+- 방문 취재 **체크리스트 16항목**(사전 준비·현장 촬영·인터뷰·사후 확인, 체크 상태 저장).
+- 매장·인터뷰 입력으로 **매장 프로필 초안**(한 줄 소개·300자 소개·기본 정보·FAQ·LocalBusiness JSON-LD·llms.txt 항목) 생성 → 복사·`.md` 저장.
+
+### 11 · 채널별 광고비 대비 ROAS 대시보드 (32-5)
+- 채널별 광고비·노출·클릭·문의·예약·매출 표 입력(행 추가·삭제) → **ROAS·문의당 비용(CPA)·예약당 비용·문의→예약 전환율** 자동 계산, 효율 순위·판정(우수/보통/개선), ROAS 막대, 적자 경고.
+
+### 12 · AI 에이전트 방문·주문 추적 & 체크아웃 병목 점검 (36-5)
+- 5단계 퍼널 숫자(유입→조회→장바구니/예약→정보 입력→결제/예약 완료) → 단계별 전환율·가장 큰 병목 구간·개선 우선순위.
+- **체크아웃 병목 자가 점검 12항목** → 0~100점, 아직 미흡한 항목 안내.
+
+### 13 · llms.txt·스키마·AI 크롤러 209항목 진단기 (40-1)
+- **10개 그룹·209항목**(llms.txt 24·robots/AI 크롤러 18·Schema 30·구조 28·수치/날짜 22·신뢰 22·지역 N.A.P 18·인용 가능성 20·FAQ 15·메타/성능 12)을 그룹별 3문항(예/일부/아니오)으로 자가 점검 → 209항목 환산 점수·등급.
+- 브랜드 정보로 **llms.txt · robots.txt(AI 크롤러 규칙) · Schema.org JSON-LD 3종 자동 초안** 생성 → 복사·다운로드.
+
+### 14 · 지도 순위·리뷰 답글·AI 추천 월간 점검표 (42-3)
+- 주 3회 게시 체크(4주×3=12칸), 키워드 3개 지도 순위(지난달·국내·글로벌, 변화 ▲▼), 리뷰·답글 현황(답글률·별점), AI 추천 노출(노출/보류/미노출) → **월간 종합 점수 0~100**·리포트(복사·`.txt` 저장).
+- 리뷰 답글 템플릿 3종(긍정·부정·질문).
+
+### 15 · URL 1줄 3종 진단 — 음성 영업·GEO·CRO (42-4)
+- 홈페이지 주소 한 줄(+가게명·업종·지역)으로 ① **20초 음성·전화 영업 스크립트**(인사·문제 제기·제안·반론 대응·마무리) ② **URL 문자열 GEO 진단 0~100점** + AI에 물어볼 질문 5개 ③ **CRO 이탈 방지 자가 점검 6항목**(이탈 위험 지수·우선 개선 3개).
+
+### v2.0 정직한 한계 추가
+- 새 모듈은 모두 브라우저 안에서 계산·저장되는 진단·설계 도구입니다. **외부 사이트 크롤링·AI API 호출·광고/분석 플랫폼 연동·실시간 순위 수집은 하지 않습니다.** UTM 링크 적용·파일 업로드·영업 전화·취재는 사람이 직접 합니다.
+- 209항목 점수는 자가 응답을 항목 수로 가중 환산한 값이며, 실제 크롤러 접근성 테스트가 아닙니다.
+
 ## PWA · 저장
 - `manifest.webmanifest` — `name`: 추천나침반 (Rec Compass) — AI 검색(GEO) 추천 진단·수정 비서 (무료), `short_name`: 추천나침반, `theme_color`: `#3730A3`
-- `sw.js` — `CACHE_NAME = 'reccompass-shell-v1.0.0'`, `install` `cache:'reload'` + `skipWaiting()`, `activate` 구 캐시 삭제 + `clients.claim()`, `fetch` network-first(`cache:'no-store'`) + 오프라인 `./index.html` 폴백
+- `sw.js` — `CACHE_NAME = 'reccompass-shell-v2.0.0'`, `install` `cache:'reload'` + `skipWaiting()`, `activate` 구 캐시 삭제 + `clients.claim()`, `fetch` network-first(`cache:'no-store'`) + 오프라인 `./index.html` 폴백
 - 저장 키: `reccompass.v1.data` (브랜드·경쟁사·측정 이력·자가 진단·설정)
 - `offline.html` · `icons/icon-192.png` · `icons/icon-512.png` · `icons/apple-touch-icon.png`
 
