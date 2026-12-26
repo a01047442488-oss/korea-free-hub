@@ -839,14 +839,14 @@
   ];
 
   window.TD_DATA = {
-    version: '2.0.0',
+    version: '2.1.0',
     updated: '2026-12-21',
     adminBaseline: '2026-07-01',
     brand: {
       ko: '상권해독', en: 'TradeDecode', full: '상권해독 (TradeDecode)',
-      badge: 'v2.0 · 전국 17개 시·도',
+      badge: 'v2.1 · 전국 17개 시·도',
       badgeNote: '2026-07-01 행정구역 기준 · 현재 16개 시·도 · 시·군·구 256곳 · 특화 프리셋 12곳',
-      cacheName: 'tradedecode-shell-v2.0.0'
+      cacheName: 'tradedecode-shell-v2.1.0'
     },
     notice: '전국 시·군·구 내장 수치는 유형별(수도권 핵심/광역시 도심/신도시/지방 거점/관광/산업/농어촌·군)로 자체 구성한 "구조화 참고 시뮬레이션 프로파일"이며 실제 공식 통계가 아닙니다. 특화 프리셋 12곳도 구조화 예시·참고 모델입니다. 직접 입력·CSV/JSON 업로드로 덮어쓴 값만 사용자 실측치로 표시됩니다. 계약·출점 전 공식 공공 포털에서 최종 실측하세요.',
     ADMIN_NOTES: ADMIN_NOTES,

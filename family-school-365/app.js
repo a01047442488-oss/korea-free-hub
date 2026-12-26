@@ -9,7 +9,7 @@
 
   var D = window.FS365_DATA || {};
   var LS_KEY = 'familyschool365_state_v1';
-  var APP_VER = '1.0.0';
+  var APP_VER = '1.1.0';
   var ASSIGNEES = ['엄마', '아빠', '조부모', '학생'];
   var CATS = ['준비물', '제출·회신', '일정', '학습'];
   var DAY_NAMES = ['월', '화', '수', '목', '금', '토', '일'];
@@ -29,7 +29,8 @@
     { id: 'docs', label: '서류 작성', icon: 'doc' },
     { id: 'portfolio', label: '포트폴리오', icon: 'star' },
     { id: 'lunch', label: '급식·알레르기', icon: 'lunch' },
-    { id: 'bench', label: '벤치마크', icon: 'chart' }
+    { id: 'bench', label: '벤치마크', icon: 'chart' },
+    { id: 'habit', label: '오답·습관', icon: 'star' }
   ];
 
   var S = null;

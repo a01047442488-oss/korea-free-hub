@@ -1,7 +1,7 @@
 /* 산지직통 0% v2.0 · 로컬 농수산물·반찬 직거래 — 오프라인 셸 캐시 서비스워커 (자체 제작 · 외부 의존 0) */
 'use strict';
 
-var CACHE_NAME = 'sanjidirect-shell-v1.0.0';
+var CACHE_NAME = 'sanjidirect-shell-v2.1.0';
 var CACHE_PREFIX = 'sanjidirect-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

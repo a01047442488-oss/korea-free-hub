@@ -1,4 +1,4 @@
-/*! 사업자 지원 1번지 (Biz Support 1st) v1.0 — app.js
+/*! 사업자 지원 1번지 (Biz Support 1st) v1.1 — app.js
  *  모든 계산·저장·생성은 브라우저 안에서만 (외부 요청 0, 서버 전송 0)
  */
 (function () {
@@ -797,7 +797,7 @@
       '<div class="a4-sub">' + esc(prog.org) + ' · ' + esc(KIND_SHORT[prog.kind]) + ' · ' + esc(prog.benefit) + '</div>' +
       '<div class="a4-meta">신청인: ____________________ · 사업자등록번호: ' + esc(p.bizNo || '예비창업자(미등록)') + ' · 지역: ' + esc(p.region) + ' · 업종: ' + esc(INDUSTRY_LABEL[p.industry] || p.industry) + ' · 업력: ' + yearBand(p.years) + ' · 직원: ' + empBand(p.employees) + ' · 연매출: ' + revenueBand(p.revenue) + '<br>자부담: ' + esc(prog.selfPay) + ' · 한도: ' + esc(prog.limit) + ' · 마감: ' + esc(prog.deadlineNote || prog.cycle) + ' · 공식 출처: ' + esc(prog.source.name) + '</div>' +
       secsHtml +
-      '<div class="a4-foot">사업자 지원 1번지 (Biz Support 1st) v1.0 · 사업자 지원, 손쉽게! · 2026-12-22 기준 대표 제도 · 이 브리프는 작성 지원용 초안이며 최종 확인·제출은 공식 접수처에서 본인 명의로 진행하세요.</div>' +
+      '<div class="a4-foot">사업자 지원 1번지 (Biz Support 1st) v1.1 · 사업자 지원, 손쉽게! · 2026-12-22 기준 대표 제도 · 이 브리프는 작성 지원용 초안이며 최종 확인·제출은 공식 접수처에서 본인 명의로 진행하세요.</div>' +
     '</div>';
   }
   function buildPrompt() {

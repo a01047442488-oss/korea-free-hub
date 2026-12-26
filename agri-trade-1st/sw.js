@@ -1,9 +1,9 @@
 /* 농수산무역 설계 1번지 (AgriTrade Lab 1st) v1.0 — 오프라인 셸 캐시 서비스워커
- * 앱 고유 캐시 prefix 'agri-trade-1st-v1'으로 격리 — 다른 앱 캐시는 건드리지 않습니다.
+ * 앱 고유 캐시 prefix 'agri-trade-1st-v1.1'으로 격리 — 다른 앱 캐시는 건드리지 않습니다.
  */
 'use strict';
 
-var CACHE_NAME = 'agri-trade-1st-v1';
+var CACHE_NAME = 'agri-trade-1st-v1.1';
 var CACHE_PREFIX = 'agri-trade-1st-';
 var SHELL_FILES = [
   './',

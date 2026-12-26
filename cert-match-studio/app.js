@@ -10,7 +10,7 @@
 
   var D = window.MA365_DATA || {};
   var LS_KEY = 'microacademy365_state_v1';
-  var APP_VER = '1.0.0';
+  var APP_VER = '1.1.0';
   var TABS = [
     { id: 'dashboard', label: '대시보드', icon: 'home' },
     { id: 'builder', label: '코스 빌더', icon: 'book' },
@@ -18,7 +18,10 @@
     { id: 'cert', label: '수료증', icon: 'medal' },
     { id: 'match', label: '매칭 보드', icon: 'handshake' },
     { id: 'sim', label: '수익 시뮬', icon: 'coins' },
-    { id: 'bench', label: '벤치마크', icon: 'chart' }
+    { id: 'bench', label: '벤치마크', icon: 'chart' },
+    { id: 'honest', label: '정직 상담', icon: 'scale' },
+    { id: 'exam', label: '약점 모의고사', icon: 'target' },
+    { id: 'roleplay', label: '숏폼·롤플레이', icon: 'cap' }
   ];
   var SIM_KEYS = ['visitors', 'startRate', 'finishRate', 'passRate', 'certConv', 'certPrice', 'matchConv', 'matchPrice', 'feeRate', 'cost', 'growth'];
   var SIM_FIELDS = [

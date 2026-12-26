@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>진료첫단추 (GwaGuide KR) — 진료과 길잡이·진료 전 1분 문진 준비표 (무료)</title>
+<title>진료첫단추 (GwaGuide KR) v1.1 — 진료과 길잡이·진료 전 1분 문진 준비표·병원비·동행 체크 (무료)</title>
 <meta name="description" content="몸이 어디가 불편할 때 어느 진료과에 가야 할지 막막할 때, 공개 건강정보를 바탕으로 추천 진료과 1·2순위, 응급신호 체크, 진료 전 1분 문진 준비표(복사·인쇄)를 정리해 주는 무료·오프라인 도구. 질병을 진단하거나 약·치료법을 알려드리지 않으며 최종 진단과 치료는 의사·한의사와 상의하세요. 응급 상황은 119.">
 <meta name="theme-color" content="#0C2238">
 <meta name="color-scheme" content="light">
@@ -536,6 +536,7 @@ button { font-family: inherit; cursor: pointer; }
       <button class="tab" id="tabLinks" data-tab="links" role="tab" aria-selected="false" aria-controls="panel-links" type="button"><span class="tab-no">4</span>공식 링크</button>
       <button class="tab" id="tabRecords" data-tab="records" role="tab" aria-selected="false" aria-controls="panel-records" type="button"><span class="tab-no">5</span>보관함</button>
       <button class="tab" id="tabCompare" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare" type="button"><span class="tab-no">6</span>글로벌·국내 비교</button>
+      <button class="tab" id="tabCost" data-tab="cost" role="tab" aria-selected="false" aria-controls="panel-cost" type="button"><span class="tab-no">7</span>병원비·동행</button>
     </nav>
   </div>
 
@@ -956,6 +957,105 @@ button { font-family: inherit; cursor: pointer; }
       <b>자료 기준과 한계.</b> 위 비교표는 2026-12-20에 각 서비스의 공개 웹페이지·앱 스토어·보도자료에서 확인한 내용을 정리한 것이며, 가격·기능·언어·대상 연령은 각 서비스 사정에 따라 바뀔 수 있습니다. 공식 페이지에서 확인하지 못한 항목은 '공개 미확인'으로 표시했습니다. <b>서울대학교병원 건강정보</b>는 공개 기능을 충분히 확인하지 못해 비교표에서 제외했습니다. 각 서비스의 상세한 이용 조건은 해당 공식 페이지를 확인하세요.
     </div>
   </section>
+
+<style id="hgCostStyle">
+/* ===== 진료첫단추 v1.1 신규 — 병원비·실손·지원금·이동편·동행 체크리스트(28-4) · 자체 제작 CSS, 외부 자산 0건 ===== */
+.hg-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.hg-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.hg-box{border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:#fff;min-width:0}
+.hg-box.ok{border-color:var(--ok-line);background:var(--ok-soft)}
+.hg-box.warn{border-color:var(--amber-line);background:var(--amber-soft)}
+.hg-box.bad{border-color:var(--coral-line);background:var(--coral-soft)}
+.hg-box h4{margin:0 0 6px;font-size:.9rem;font-weight:900;color:var(--navy);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hg-tag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:.68rem;font-weight:900;white-space:nowrap;background:var(--teal-soft);color:var(--teal-d);border:1px solid var(--teal-line)}
+.hg-tag.warn{background:var(--amber-soft);color:var(--amber);border-color:var(--amber-line)}
+.hg-tag.bad{background:var(--coral-soft);color:var(--coral-d);border-color:var(--coral-line)}
+.hg-check{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:.82rem;line-height:1.5;margin-top:6px}
+.hg-check input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;accent-color:var(--teal)}
+.hg-check.done{background:var(--ok-soft);border-color:var(--ok-line)}
+.hg-check b{font-weight:800;display:block}
+.hg-check small{display:block;color:var(--muted);font-size:.74rem;line-height:1.5}
+.hg-pre{white-space:pre-wrap;background:var(--teal-soft);border:1px dashed var(--teal-line);border-radius:13px;padding:10px 12px;font-size:.8rem;line-height:1.65;color:var(--navy);margin-top:8px;word-break:break-word}
+.hg-cost-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:6px}
+.hg-cost-row input{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.82rem;font-weight:700;min-width:0;width:100%}
+.hg-cost-row button{border:1px solid var(--coral-line);background:var(--coral-soft);color:var(--coral-d);border-radius:10px;padding:7px 10px;font-weight:800;font-size:.74rem;cursor:pointer}
+.hg-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.hg-kpi div{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff;min-width:0}
+.hg-kpi b{display:block;font-size:1.02rem;font-weight:900;color:var(--teal-d);overflow-wrap:anywhere}
+.hg-kpi span{display:block;font-size:.7rem;color:var(--muted);font-weight:800}
+.hg-note{font-size:.74rem;color:var(--muted);line-height:1.6;margin-top:8px}
+.hg-link{color:var(--sky-d);font-weight:800;text-decoration:underline}
+@media (max-width:640px){ .hg-grid2{grid-template-columns:1fr} .hg-cost-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .hg-cost-row button{grid-column:1/-1} }
+</style>
+
+  <!-- ================= 7. 병원비·실손·지원금·이동편·동행 체크 (v1.1 · 28-4) ================= -->
+  <section class="panel" id="panel-cost" role="tabpanel" aria-labelledby="tabCost" hidden>
+    <div class="sec-head">
+      <div>
+        <h2>병원비·실손·지원금·이동편·동행 체크리스트</h2>
+        <p class="sec-sub">진료 전에 <b>비급여 항목·실손 청구 서류·지원금 자가 확인·이동편·동행 준비물</b>을 한 번에 챙겨요. <b>공개 정보 정리 · 의학적 진단·치료 안내 아님.</b></p>
+      </div>
+      <span class="pill-tag">🧾 5가지 준비 체크</span>
+    </div>
+
+    <div class="hg-grid2">
+      <div class="form-card">
+        <div class="hg-box" style="border:0;padding:0">
+          <h4><span class="hg-tag warn">비급여</span> ① 비급여 진료비 확인 + 예상 비용 메모</h4>
+          <div class="field" style="margin-bottom:8px">
+            <label class="f-label">비급여 항목과 금액(원)을 적어 합계를 봐요 (이 기기에만 저장)</label>
+            <div class="hg-cost-row"><input type="text" id="hgCostName" maxlength="30" placeholder="예: 도수치료 1회"><input type="number" id="hgCostAmt" inputmode="numeric" min="0" step="1000" placeholder="금액(원)"><button type="button" id="hgCostAdd">추가</button></div>
+          </div>
+          <div id="hgCostList"></div>
+          <div class="hg-kpi" id="hgCostKpi"></div>
+          <div id="hgCostChecks"></div>
+          <p class="hg-note">※ 비급여 항목·금액은 병원·의원마다 다르고, 진료 전 설명·동의 절차가 있습니다. <a class="hg-link" href="https://www.hira.or.kr" target="_blank" rel="noopener">건강보험심사평가원(비급여 진료비용 공개)</a>에서 확인해 보세요. 이 앱은 진료비를 조회하지 않아요.</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="hg-box" style="border:0;padding:0">
+          <h4><span class="hg-tag">실손·지원금</span> ② 실손보험 청구 서류 + 지원금 자가 확인</h4>
+          <div id="hgSilsonChecks"></div>
+          <div class="hg-box" style="margin-top:10px">
+            <h4 style="font-size:.84rem"><span class="hg-tag">지원금</span> 내가 해당될 수 있는 제도 (자가 확인용)</h4>
+            <div id="hgSupportChecks"></div>
+            <p class="hg-note">※ 소득·가구·질환 기준은 해마다 바뀌어요. <a class="hg-link" href="https://www.nhis.or.kr" target="_blank" rel="noopener">국민건강보험공단</a>·<a class="hg-link" href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a> 공식 안내에서 확인하세요. 이 앱은 자격을 판정하지 않아요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hg-grid2" style="margin-top:14px">
+      <div class="form-card">
+        <div class="hg-box" style="border:0;padding:0">
+          <h4><span class="hg-tag">이동편</span> ③ 병원 가는 길 정리 메모</h4>
+          <div class="field-row two">
+            <div class="field"><label for="hgFrom">출발지 (동네·역 이름만)</label><input type="text" id="hgFrom" maxlength="40" placeholder="예: 흥해읍 버스터미널"></div>
+            <div class="field"><label for="hgTo">병원명</label><input type="text" id="hgTo" maxlength="40" placeholder="예: OO병원"></div>
+          </div>
+          <div class="field-row two">
+            <div class="field"><label for="hgMode">이동수단</label><select id="hgMode"><option>대중교통(버스·지하철)</option><option>자가용</option><option>택시</option><option>가족·지인 차량</option><option>휠체어·보행 보조 필요</option></select></div>
+            <div class="field"><label for="hgMin">편도 예상 시간(분)</label><input type="number" id="hgMin" inputmode="numeric" min="0" step="5" placeholder="예: 30"></div>
+          </div>
+          <div class="field"><label for="hgMoveMemo">메모 (예약 시간, 주차, 타는 곳)</label><input type="text" id="hgMoveMemo" maxlength="80" placeholder="예: 10시 예약, 병원 뒤 주차장, 급행 200번"></div>
+          <div class="hg-row">
+            <button type="button" class="btn btn-primary btn-sm" id="hgMoveMake">이동 메모 만들기</button>
+            <button type="button" class="btn btn-sm" id="hgMoveCopy">복사</button>
+          </div>
+          <div id="hgMoveOut"></div>
+          <p class="hg-note">※ 출발지·병원명만 적어 주세요. 이름·전화번호·주민번호 같은 개인정보는 적지 마세요. 실제 길찾기·버스 도착 시간은 지도 앱에서 확인하세요.</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="hg-box" style="border:0;padding:0">
+          <h4><span class="hg-tag">동행</span> ④ 동행·준비물 체크리스트 <span class="hg-tag" id="hgAccompCount" style="margin-left:4px">0 / 10</span></h4>
+          <div id="hgAccompChecks"></div>
+          <p class="hg-note">※ 환자 상태·응급 여부는 의료진 판단이 우선이에요. 이 체크는 준비물을 빠뜨리지 않도록 돕는 일반 안내입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
 </main>
 
@@ -1472,7 +1572,7 @@ button { font-family: inherit; cursor: pointer; }
   });
 
   /* ================= 탭 ================= */
-  var TAB_IDS = ['guide', 'redflag', 'note', 'links', 'records', 'compare'];
+  var TAB_IDS = ['guide', 'redflag', 'note', 'links', 'records', 'compare', 'cost'];
   function showTab(name) {
     if (TAB_IDS.indexOf(name) === -1) name = 'guide';
     $$('.tab').forEach(function (t) {
@@ -2075,5 +2175,118 @@ button { font-family: inherit; cursor: pointer; }
 </script>
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-health-info-guide"></script>
+<script>
+(function () {
+  'use strict';
+  var LS = 'gwa_cost_v11';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function loadLS() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
+  function saveLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
+  var mem = loadLS(); mem.costs = mem.costs || []; mem.checks = mem.checks || {};
+
+  var COSTCHK = [
+    '진료 전에 비급여 항목과 예상 금액을 설명받았나요?',
+    '병원에 비급여 진료비용 공개 정보(게시·홈페이지)를 확인했나요?',
+    '진료비 영수증과 세부내역서를 받았나요?',
+    '선택 항목(상급병실·선택진료 등)인지 확인했나요?',
+    '예상과 다른 비용이 생기면 안내받을 담당 창구를 알고 있나요?'
+  ];
+  var SILSON = [
+    '진료비 영수증·세부내역서를 받아 두었나요?',
+    '청구서·신분증·통장 사본(보험사 요청 시)을 준비했나요?',
+    '가입한 실손보험의 자기부담금·공제 기준을 확인했나요?',
+    '청구 기한(보통 3년)과 앱·서류 청구 방법을 확인했나요?',
+    '진단서·처방전 등 보험사가 요청하는 추가 서류를 확인했나요?'
+  ];
+  var SUPPORT = [
+    '재난적 의료비 지원 — 소득·가구 기준에 해당할 수 있는지 확인 (공고 확인)',
+    '산정특례 — 중증질환·희귀질환 등 해당 여부를 병원 원무과에 문의',
+    '65세 이상·저소득 등 계층별 의료 지원 제도 확인 (지자체 포함)',
+    '지자체·공공기관의 지역 의료비 지원 사업 확인 (거주지 보건소)',
+    '국가 건강검진·암 검진 대상 여부 확인 (공단 안내)'
+  ];
+  var ACCOMP = [
+    '신분증 · 건강보험증(모바일 인증), 예약 확인 메시지',
+    '진료의뢰서 · 전원 기록지(있는 경우)',
+    '복용 중인 약 목록 · 최근 검사 결과 사본',
+    '이전 진료 영수증 · 처방전',
+    '안경 · 보청기 · 여분 마스크',
+    '물 · 간식(검사 전 금식 여부 확인)',
+    '휠체어·보조기구 필요 여부 확인',
+    '동행자: 접수·수납·약국 역할을 나눠 정하기',
+    '귀가 교통편(택시·대중교통 시간) 확인',
+    '비상 연락처(가족 등)를 메모해 두기 — 이 앱에 저장하지 않음'
+  ];
+
+  function renderCosts() {
+    var box = $('#hgCostList');
+    if (!box) return;
+    if (!mem.costs.length) { box.innerHTML = '<div class="hg-box" style="margin-top:8px">아직 적은 비급여 항목이 없어요. 병원에서 안내받은 항목과 금액을 추가해 보세요.</div>'; }
+    else {
+      box.innerHTML = mem.costs.map(function (c, i) {
+        return '<div class="hg-cost-row" style="margin-top:6px"><div class="hg-box" style="padding:8px 10px;font-size:.82rem;font-weight:700">' + esc(c.name) + '</div><div class="hg-box" style="padding:8px 10px;font-size:.82rem;font-weight:800;text-align:right">' + Number(c.amt).toLocaleString('ko-KR') + '원</div><button type="button" data-hgdel="' + i + '">삭제</button></div>';
+      }).join('');
+      box.onclick = function (e) { var b = e.target.closest ? e.target.closest('[data-hgdel]') : null; if (b) { mem.costs.splice(+b.dataset.hgdel, 1); saveLS(mem); renderCosts(); } };
+    }
+    var total = mem.costs.reduce(function (s, c) { return s + (Number(c.amt) || 0); }, 0);
+    $('#hgCostKpi').innerHTML = '<div><b>' + mem.costs.length + '건</b><span>비급여 항목</span></div><div><b>' + total.toLocaleString('ko-KR') + '원</b><span>합계(메모)</span></div>';
+  }
+  function renderChecks() {
+    var groups = [
+      ['hgCostChecks', COSTCHK, 'cost'],
+      ['hgSilsonChecks', SILSON, 'silson'],
+      ['hgSupportChecks', SUPPORT, 'support'],
+      ['hgAccompChecks', ACCOMP, 'accomp']
+    ];
+    groups.forEach(function (g) {
+      var el = document.getElementById(g[0]); if (!el) return;
+      el.innerHTML = g[1].map(function (t, i) {
+        var key = g[2] + i, on = !!mem.checks[key];
+        return '<label class="hg-check' + (on ? ' done' : '') + '"><input type="checkbox" data-hgchk="' + key + '"' + (on ? ' checked' : '') + '><span>' + esc(t) + '</span></label>';
+      }).join('');
+    });
+    var n = ACCOMP.filter(function (_, i) { return mem.checks['accomp' + i]; }).length;
+    var c = $('#hgAccompCount'); if (c) c.textContent = n + ' / ' + ACCOMP.length;
+  }
+  function bindChecks() {
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t && t.dataset && t.dataset.hgchk) { mem.checks[t.dataset.hgchk] = t.checked ? 1 : 0; saveLS(mem); renderChecks(); }
+    });
+  }
+  function moveText() {
+    var from = ($('#hgFrom').value || '').trim() || '(출발지 미입력)';
+    var to = ($('#hgTo').value || '').trim() || '(병원명 미입력)';
+    var mode = $('#hgMode').value;
+    var min = $('#hgMin').value;
+    var memo = ($('#hgMoveMemo').value || '').trim();
+    return ['[병원 이동 메모]', '출발: ' + from, '도착: ' + to, '이동수단: ' + mode + (min ? ' · 편도 약 ' + min + '분' : ''), memo ? '메모: ' + memo : ''].filter(Boolean).join('\n');
+  }
+  function copyText(txt, msg) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(msg); }); else fallback(txt, msg); } catch (e) { fallback(txt, msg); }
+  }
+  function fallback(txt, msg) { try { var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg); } catch (e) {} }
+  function toast(msg) { try { var d = document.createElement('div'); d.textContent = msg; d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c2238;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.8rem;z-index:9999'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); } catch (e) {} }
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    bindChecks(); renderCosts(); renderChecks();
+    $('#hgCostAdd').onclick = function () {
+      var nm = ($('#hgCostName').value || '').trim(), am = Number($('#hgCostAmt').value) || 0;
+      if (!nm) { toast('비급여 항목 이름을 적어 주세요'); return; }
+      mem.costs.push({ name: nm, amt: am }); saveLS(mem); $('#hgCostName').value = ''; $('#hgCostAmt').value = ''; renderCosts();
+    };
+    $('#hgMoveMake').onclick = function () { $('#hgMoveOut').innerHTML = '<div class="hg-pre" id="hgMoveText">' + esc(moveText()) + '</div>'; };
+    $('#hgMoveCopy').onclick = function () { copyText(moveText(), '이동 메모를 복사했어요'); };
+  }
+  // showTab이 hidden=false로 바꾸는 순간 초기화
+  var obs = new MutationObserver(function () { var p = document.getElementById('panel-cost'); if (p && !p.hidden) init(); });
+  var panel = document.getElementById('panel-cost'); if (panel) obs.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  if (panel && !panel.hidden) init();
+})();
+</script>
+
 </body>
 </html>

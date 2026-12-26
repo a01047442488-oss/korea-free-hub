@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>아이템나침반 — 팔릴 아이템을 나침반으로 잡는 무료 아이템 발굴</title>
+<title>아이템나침반 v1.1 — 팔릴 아이템을 나침반으로 잡는 무료 아이템 발굴 · 출시 준비도 진단</title>
 <meta name="description" content="아이템나침반: 키워드를 넣으면 수요·경쟁 지표로 계산한 기회점수와 ‘지금 들어가도 되는 키워드 / 피해야 할 키워드’ 판정을 바로 보여 주는 무료 아이템 발굴 도구. 첫 1개월 전면 무료, 로그인 없음, 유입 100명까지 무료 오픈.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0F2540">
@@ -60,6 +60,39 @@ html[lang="en"] #pgGuideBox .pgg-lang-en{display:block;}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="아이템나침반">
 <script src="../shared/pwa-install.js" defer data-app="아이템나침반" data-sw="sw.js"></script>
+<style id="ic9Style">
+/* ===== 아이템나침반 v1.1 신규 — 출시 준비도 진단(9-3) · 자체 제작 CSS, 외부 자산 0건 ===== */
+.ic9-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.ic9-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px 22px;min-width:0}
+.ic9-card h3{margin:0 0 12px;font-size:1.08rem;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.ic9-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ic9-field{display:flex;flex-direction:column;gap:4px;font-size:.74rem;font-weight:800;color:var(--muted);min-width:0}
+.ic9-field input,.ic9-field select,.ic9-field textarea{border:1.5px solid var(--line-2);border-radius:11px;padding:9px 11px;font-size:.86rem;font-weight:600;color:var(--ink);background:#fff;min-width:0;width:100%}
+.ic9-field textarea{min-height:64px;resize:vertical;line-height:1.55}
+.ic9-span2{grid-column:1/-1}
+.ic9-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.ic9-checks{display:flex;flex-direction:column;gap:4px;margin-top:12px}
+.ic9-chk{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;font-size:.82rem;line-height:1.5;color:var(--ink)}
+.ic9-chk input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;accent-color:var(--gold)}
+.ic9-chk.done{background:var(--gold-bg);border-color:var(--gold-3)}
+.ic9-box{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:#fbfcff;min-width:0;margin-top:8px}
+.ic9-box.ok{border-color:#BFE3CF;background:#F1FAF4}
+.ic9-box.warn{border-color:#EFD9A6;background:#FCF6E8}
+.ic9-box.bad{border-color:#EFC1B9;background:#FBF0EE}
+.ic9-box h4{margin:0 0 5px;font-size:.86rem;font-weight:900;color:var(--navy);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ic9-tag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:.68rem;font-weight:900;white-space:nowrap;background:var(--tint-2);color:var(--navy-2)}
+.ic9-tag.ok{background:var(--green-bg);color:var(--green)}
+.ic9-tag.warn{background:var(--amber-bg);color:var(--amber)}
+.ic9-tag.bad{background:var(--red-bg);color:var(--red)}
+.ic9-score{font-size:2.2rem;font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1.1}
+.ic9-bar{height:10px;border-radius:999px;background:var(--tint);overflow:hidden;margin-top:6px}
+.ic9-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(135deg,var(--gold),#e0b266)}
+.ic9-pre{white-space:pre-wrap;background:var(--gold-bg);border:1px dashed var(--gold-3);border-radius:12px;padding:10px 12px;font-size:.82rem;line-height:1.65;color:var(--ink);margin-top:8px;word-break:break-word}
+.ic9-empty{font-size:.85rem;color:var(--muted);line-height:1.6}
+@media (max-width:860px){ .ic9-wrap{grid-template-columns:1fr} }
+@media (max-width:520px){ .ic9-grid{grid-template-columns:1fr} .ic9-card{padding:16px} }
+</style>
+
 </head>
 <body>
 
@@ -91,6 +124,7 @@ html[lang="en"] #pgGuideBox .pgg-lang-en{display:block;}
       <a href="#roadmap">로드맵</a>
       <a href="#compare">비교</a>
       <a href="#myItems">내 아이템 <span class="nav-count" id="headerBookmarkCount">0</span></a>
+      <a href="#launch">출시 진단</a>
       <a href="#pricing" class="header-cta">요금제</a>
     </nav>
   </div>
@@ -464,6 +498,47 @@ html[lang="en"] #pgGuideBox .pgg-lang-en{display:block;}
     </div>
   </section>
 
+  <!-- ============ 출시 준비도 진단 (v1.1 · 9-3) ============ -->
+  <section class="section section-ivory" id="launch" aria-labelledby="launchTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">v1.1 신규 · 출시 준비도 진단</p>
+        <h2 id="launchTitle">출시 직전, 지금 할 일 3가지만</h2>
+        <p class="section-sub">상세페이지 <strong>첫 문장</strong>·<strong>알림 신청</strong>·<strong>미결제 후속</strong>을 점검해 출시 준비도를 계산합니다. 입력은 이 브라우저에만 저장돼요.</p>
+      </div>
+
+      <div class="ic9-wrap">
+        <div class="ic9-card">
+          <h3>① 지금 상태 적기</h3>
+          <div class="ic9-grid">
+            <label class="ic9-field"><span>상품명</span><input type="text" id="ic9Name" maxlength="40" placeholder="예: 전통 수제 약과 세트"></label>
+            <label class="ic9-field"><span>출시 예정일 (선택)</span><input type="date" id="ic9Date"></label>
+            <label class="ic9-field"><span>알림 신청(사전 의향) 수</span><input type="number" id="ic9Alarm" min="0" step="1" value="0"></label>
+            <label class="ic9-field"><span>미결제(장바구니·결제 이탈) 수</span><input type="number" id="ic9Unpaid" min="0" step="1" value="0"></label>
+            <label class="ic9-field"><span>미결제 후속 메시지</span><select id="ic9Follow"><option value="0">아직 안 보냄</option><option value="1">1차만 보냄</option><option value="2">1·2차 보냄</option></select></label>
+            <label class="ic9-field"><span>지금 판매 채널</span><select id="ic9Ch"><option>오픈마켓·스토어</option><option>자사몰</option><option>크라우드펀딩</option><option>SNS·DM 판매</option></select></label>
+            <label class="ic9-field ic9-span2"><span>상세페이지 첫 문장</span><textarea id="ic9First" rows="2" placeholder="예: 새벽 6시 반죽을 시작해 오후 2시에만 굽는 약과, 한 상자로 드셔 보세요."></textarea></label>
+          </div>
+          <div class="ic9-row">
+            <button type="button" class="btn-primary" id="ic9Run">출시 준비도 진단하기</button>
+            <button type="button" class="btn-ghost" id="ic9Sample">예시로 체험</button>
+          </div>
+          <div class="ic9-checks" id="ic9Checks"></div>
+        </div>
+        <div class="ic9-card" id="ic9ResultCard">
+          <h3>② 진단 결과</h3>
+          <div id="ic9Result"><p class="ic9-empty">왼쪽에서 상태를 적고 <strong>출시 준비도 진단하기</strong>를 눌러 주세요.</p></div>
+        </div>
+      </div>
+
+      <div class="ic9-card" style="margin-top:18px">
+        <h3>③ 미결제 고객 후속 메시지 문구</h3>
+        <div id="ic9Msg"></div>
+        <div class="ic9-row"><button type="button" class="btn-ghost" id="ic9Copy">문구 복사</button></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -499,5 +574,122 @@ html[lang="en"] #pgGuideBox .pgg-lang-en{display:block;}
 <script src="js/app.js" defer></script>
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-item-compass"></script>
+<script>
+(function () {
+  'use strict';
+  var LS = 'itemcompass_launch_v11';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function loadLS() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
+  function saveLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
+  var mem = loadLS(); mem.checks = mem.checks || {};
+  var CHECKS = [
+    '상세페이지에 대표 사진 3장 이상이 있어요',
+    '후기·사용 예시가 1개 이상 있어요',
+    '가격·배송비·배송 기간을 적었어요',
+    '환불·교환 기준을 적었어요',
+    '한정 수량·기간 같은 출시 혜택을 알렸어요',
+    '폰 화면에서 가로 넘침 없이 잘 보여요'
+  ];
+  function firstSentenceScore(t) {
+    var s = 0, fb = [];
+    var len = (t || '').replace(/\s+/g, ' ').trim().length;
+    if (len === 0) return { score: 0, fb: ['⚠ 첫 문장이 비어 있어요 — 대상과 혜택을 한 문장으로 적어 보세요.'], len: 0 };
+    if (len >= 15 && len <= 70) { s += 8; fb.push('✅ 길이 적절 (' + len + '자) (+8)'); }
+    else if (len < 15) fb.push('⚠ 너무 짧아요 (' + len + '자) — 15~70자가 읽기 좋아요 (+0)');
+    else fb.push('⚠ 너무 길어요 (' + len + '자) — 15~70자로 줄여 보세요 (+0)');
+    if (/위한|드세요|드셔|줄|받|무료|할인|절약|쉽게|빠르|간편|신선|맛있|특별|해결/.test(t)) { s += 6; fb.push('✅ 혜택·결과 표현 있음 (+6)'); } else fb.push('⚠ 이걸 쓰면 무엇이 좋아지는지(혜택)를 넣어 보세요 (+0)');
+    if (/\d/.test(t)) { s += 5; fb.push('✅ 숫자·구체 정보 있음 (+5)'); } else fb.push('⚠ 숫자(기간·가격·수량)를 하나 넣어 보세요 (+0)');
+    if (/위한|초보|직장인|학생|부모|아이|가족|1인|커플|환영|누구나|분께/.test(t)) { s += 5; fb.push('✅ 대상이 보임 (+5)'); } else fb.push('⚠ “누구를 위한 것인지” 대상을 넣어 보세요 (+0)');
+    if (/[?？]|보세요|확인|생각|고민|어때요/.test(t)) { s += 6; fb.push('✅ 읽는 사람에게 말 거는 표현 있음 (+6)'); } else fb.push('⚠ 질문·말 걸기 표현으로 관심을 끌어 보세요 (+0)');
+    if (/최고|1위|완벽|무조건|100\s*%|최강|유일/.test(t)) { s -= 6; fb.push('❌ 과장 표현(최고·1위·완벽 등)은 신뢰를 떨어뜨려요 (-6)'); }
+    s = Math.max(0, Math.min(30, s));
+    return { score: s, fb: fb, len: len };
+  }
+  function daysLeft(dstr) {
+    if (!dstr) return null;
+    var d = Math.ceil((new Date(dstr + 'T23:59:59+09:00') - new Date()) / 86400000);
+    return d;
+  }
+  function run() {
+    var name = ($('#ic9Name').value || '').trim() || '내 상품';
+    var date = $('#ic9Date').value || '';
+    var alarm = Number($('#ic9Alarm').value) || 0;
+    var unpaid = Number($('#ic9Unpaid').value) || 0;
+    var follow = Number($('#ic9Follow').value) || 0;
+    var ch = $('#ic9Ch').value;
+    var first = ($('#ic9First').value || '').trim();
+    var f = firstSentenceScore(first);
+    var alarmScore = alarm >= 100 ? 20 : alarm >= 30 ? 15 : alarm >= 10 ? 10 : alarm > 0 ? 5 : 0;
+    var followScore = follow >= 2 ? 20 : follow === 1 ? 12 : 0;
+    var chkOn = CHECKS.filter(function (_, i) { return mem.checks[i]; }).length;
+    var chkScore = Math.round(chkOn / CHECKS.length * 20);
+    var dl = daysLeft(date); var dateScore = dl == null ? 0 : dl < 0 ? 2 : dl <= 2 ? 6 : 10;
+    var total = Math.min(100, f.score + alarmScore + followScore + chkScore + dateScore);
+    var grade = total >= 85 ? ['매우 좋아요', 'ok'] : total >= 65 ? ['좋아요', 'ok'] : total >= 45 ? ['조금 더', 'warn'] : ['준비 필요', 'bad'];
+    var todo = [];
+    if (f.score < 18) todo.push('첫 문장을 “대상 + 혜택 + 숫자” 순서로 다시 쓰기');
+    if (alarm < 10) todo.push('알림 신청을 받을 채널 1개 만들기(고정 댓글·DM·폼)');
+    if (unpaid > 0 && follow < 2) todo.push('미결제 ' + unpaid + '명에게 1·2차 후속 메시지 보내기');
+    if (chkOn < 5) todo.push('상세페이지 빠진 항목 채우기 (' + (CHECKS.length - chkOn) + '개 남음)');
+    if (dl == null) todo.push('출시 예정일 정하기');
+    if (dl != null && dl >= 0 && dl <= 3) todo.push('출시 임박(D-' + dl + ') — 알림 신청자에게 오픈 공지 예약하기');
+    if (!todo.length) todo.push('준비가 잘 갖춰졌어요 — 출시 후 첫 후기 요청 문구를 미리 적어 두세요');
+    var sug = '예: ' + (name || '이 상품') + '로 ' + (first ? '그 고민, ' : '') + '오늘 바로 끝내세요 — ' + (alarm >= 1 ? alarm + '명이 먼저 알림 신청한 ' : '') + '첫 출시 혜택.';
+    $('#ic9Result').innerHTML = '<div><span class="ic9-score">' + total + '</span><span style="font-size:1rem;font-weight:800;color:var(--muted)"> / 100</span> <span class="ic9-tag ' + grade[1] + '">' + grade[0] + '</span></div>' +
+      '<div class="ic9-bar"><i style="width:' + total + '%"></i></div>' +
+      '<div class="ic9-box"><h4><span class="ic9-tag">첫 문장 · ' + f.score + '/30</span></h4>' + f.fb.map(function (x) { return '<div style="font-size:.8rem;line-height:1.6">' + esc(x) + '</div>'; }).join('') + '<div class="ic9-pre">' + esc(sug) + '</div></div>' +
+      '<div class="ic9-box"><h4><span class="ic9-tag">점수 구성</span></h4><div style="font-size:.8rem;line-height:1.7;font-weight:700">첫 문장 ' + f.score + '/30 · 알림 신청 ' + alarmScore + '/20 (' + alarm + '명) · 미결제 후속 ' + followScore + '/20 (' + aord(follow) + ') · 상세페이지 체크 ' + chkScore + '/20 (' + chkOn + '/' + CHECKS.length + ') · 출시일 ' + dateScore + '/10' + (dl != null ? ' (D' + (dl >= 0 ? '-' + dl : '+' + Math.abs(dl)) + ')' : '') + '</div></div>' +
+      '<div class="ic9-box ok"><h4><span class="ic9-tag ok">지금 할 일</span> ' + esc(ch) + '</h4>' + todo.slice(0, 3).map(function (t, i) { return '<div style="font-size:.82rem;line-height:1.65;font-weight:700">' + (i + 1) + '. ' + esc(t) + '</div>'; }).join('') + '</div>';
+    makeMsg(name, alarm, unpaid, dl, date);
+    saveLS(mem);
+  }
+  function aord(v) { return v >= 2 ? '1·2차 보냄' : v === 1 ? '1차만' : '안 보냄'; }
+  function makeMsg(name, alarm, unpaid, dl, date) {
+    var lines = [];
+    lines.push('【1차 · 미결제 후속】');
+    lines.push('안녕하세요! 아까 담아 두셨던 ' + name + ' 아직 남아 있어요.');
+    lines.push('고민되시는 점 하나만 알려 주시면 바로 도와드릴게요. 원하실 때 편하게 주문해 주세요 🙏');
+    lines.push('');
+    lines.push('【2차 · 출시·마감 임박】');
+    lines.push(name + (dl != null && dl >= 0 ? ' 오픈까지 D-' + dl + '!' : ' 오픈했어요!') + ' ' + (unpaid > 0 ? '담아 두신 ' + unpaid + '분을 위해 ' : '') + '오늘까지 확인하실 수 있게 준비했어요.');
+    lines.push('준비된 수량이 마감되면 다음 입고까지 기다리셔야 해요. 지금 확인해 보세요!');
+    lines.push('');
+    lines.push('【알림 신청자 공지】');
+    lines.push('알림 신청해 주신 ' + (alarm || '여러') + '분께 먼저 알려드려요 — ' + name + ' 드디어 오픈했어요!');
+    lines.push('먼저 신청해 주신 분들을 위한 혜택도 준비했으니 아래에서 확인해 주세요.');
+    $('#ic9Msg').innerHTML = '<div class="ic9-pre" id="ic9MsgText">' + esc(lines.join('\n')) + '</div><p class="ic9-empty" style="margin-top:8px">※ 문구는 규칙 기반 초안이에요. 실제 발송은 쓰시는 채널에서 직접 해 주세요(이 앱은 발송·연동을 하지 않아요).</p>';
+  }
+  function renderChecks() {
+    var box = $('#ic9Checks'); if (!box) return;
+    box.innerHTML = CHECKS.map(function (t, i) { var on = !!mem.checks[i]; return '<label class="ic9-chk' + (on ? ' done' : '') + '"><input type="checkbox" data-ic9chk="' + i + '"' + (on ? ' checked' : '') + '><span>' + esc(t) + '</span></label>'; }).join('');
+    box.onchange = function (e) { var t = e.target; if (t && t.dataset && t.dataset.ic9chk != null) { mem.checks[t.dataset.ic9chk] = t.checked ? 1 : 0; saveLS(mem); renderChecks(); } };
+  }
+  function copyText(txt, msg) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(msg); }); else fallback(txt, msg); } catch (e) { fallback(txt, msg); }
+  }
+  function fallback(txt, msg) { try { var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg); } catch (e) {} }
+  function toast(msg) { var t = document.getElementById('toast'); if (t) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); return; } try { var d = document.createElement('div'); d.textContent = msg; d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0F2540;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.8rem;z-index:9999'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); } catch (e) {} }
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    renderChecks();
+    $('#ic9Run').onclick = run;
+    $('#ic9Sample').onclick = function () {
+      $('#ic9Name').value = '전통 수제 약과 세트'; $('#ic9Date').value = '2026-12-30'; $('#ic9Alarm').value = 42; $('#ic9Unpaid').value = 7; $('#ic9Follow').value = '1';
+      $('#ic9First').value = '새벽 6시 반죽을 시작해 오후 2시에만 굽는 약과, 한 상자로 드셔 보세요.';
+      [0, 1, 2, 4].forEach(function (i) { mem.checks[i] = 1; }); saveLS(mem); renderChecks(); run();
+    };
+    $('#ic9Copy').onclick = function () { var el = $('#ic9MsgText'); copyText(el ? el.textContent : '', '후속 메시지 문구를 복사했어요'); };
+    if (mem.name) { try { var st = mem; ['ic9Name', 'ic9Date', 'ic9Alarm', 'ic9Unpaid', 'ic9Follow', 'ic9Ch', 'ic9First'].forEach(function (id) { var el = document.getElementById(id); if (el && st[id] != null && st[id] !== '') el.value = st[id]; }); } catch (e) {} }
+    ['ic9Name', 'ic9Date', 'ic9Alarm', 'ic9Unpaid', 'ic9Follow', 'ic9Ch', 'ic9First'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('change', function () { mem[id] = el.value; }); });
+    if (mem.ic9First) run();
+  }
+  var h = (location.hash || '').replace('#', ''); if (h === 'launch') setTimeout(init, 0);
+  window.addEventListener('hashchange', function () { if ((location.hash || '').replace('#', '') === 'launch') setTimeout(init, 0); });
+  document.addEventListener('click', function (e) { var a = e.target.closest ? e.target.closest('a[href="#launch"]') : null; if (a) setTimeout(init, 0); });
+})();
+</script>
+
 </body>
 </html>

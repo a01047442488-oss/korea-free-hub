@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var LS_STATE = 'smj_state_v1';
   var LS_SC = 'smj_scenarios_v1';
-  var APP_VERSION = 'v1.1';
+  var APP_VERSION = 'v1.2';
   var APP_DATE = '2026-12-24';
   var MAX_SCENARIOS = 20;
   var state = null;
@@ -305,7 +305,8 @@
     { id: 'weapon', label: '무기 진단', icon: 'medal' },
     { id: 'compare', label: '비교·합법성', icon: 'scale' },
     { id: 'plan', label: 'A4 실행서', icon: 'doc' },
-    { id: 'store', label: '저장소·히스토리', icon: 'save' }
+    { id: 'store', label: '저장소·히스토리', icon: 'save' },
+    { id: 'coach', label: '하루 1과제', icon: 'flag', badge: 'NEW' }
   ];
   function renderTabs() {
     var nav = $('tabbar');

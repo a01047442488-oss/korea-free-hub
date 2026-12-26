@@ -1,5 +1,5 @@
 /* ============================================================
-   농수산무역 설계 1번지 (AgriTrade Lab 1st) v1.0 — app.js
+   농수산무역 설계 1번지 (AgriTrade Lab 1st) v1.1 — app.js
    모든 계산·생성은 이 파일에서 자체 처리 · 외부 라이브러리 0
    ============================================================ */
 (function () {
@@ -92,7 +92,7 @@
   }
 
   /* ---------- 탭 ---------- */
-  var TAB_NAMES = ['home', 'model', 'landed', 'docs', 'bench', 'cards', 'info'];
+  var TAB_NAMES = ['home', 'model', 'landed', 'docs', 'bench', 'cards', 'info', 'verify', 'managed'];
   function activateTab(name, updateHash) {
     if (TAB_NAMES.indexOf(name) === -1) name = 'home';
     $$('.tab-btn').forEach(function (b) {

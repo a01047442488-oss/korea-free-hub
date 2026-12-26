@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>패밀리스쿨 365 (FamilySchool 365) — 학부모·학생을 위한 올인원 AI 가정통신·일정·학습 비서</title>
-<meta name="description" content="패밀리스쿨 365 (FamilySchool 365) v1.0 — 학교 알림장·가정통신문·학원 문자를 붙여넣으면 마감일·준비물·제출 서류·담당자를 1초 만에 정리하는 무료 PWA. AI 공지 스마트 판독기, 다자녀 할 일·준비물 보드, 주간 시간표 충돌 감지, 결석계·체험학습·투약의뢰서 초안, 수행평가·독서 포트폴리오, 급식 19종 알레르기 검사, 4개국어 안내 카드, 국내·해외 벤치마크. 학부모 모드 ↔ 학생 모드, 큰 글씨(가/가+/가++), 서버 전송 0건·내 기기 localStorage 저장.">
+<title>패밀리스쿨 365 (FamilySchool 365) v1.1 — 학부모·학생을 위한 올인원 AI 가정통신·일정·학습 비서</title>
+<meta name="description" content="패밀리스쿨 365 (FamilySchool 365) v1.1 — 오답·풀이 습관 카드·가정/학원 주간 리포트 추가.  학교 알림장·가정통신문·학원 문자를 붙여넣으면 마감일·준비물·제출 서류·담당자를 1초 만에 정리하는 무료 PWA. AI 공지 스마트 판독기, 다자녀 할 일·준비물 보드, 주간 시간표 충돌 감지, 결석계·체험학습·투약의뢰서 초안, 수행평가·독서 포트폴리오, 급식 19종 알레르기 검사, 4개국어 안내 카드, 국내·해외 벤치마크. 학부모 모드 ↔ 학생 모드, 큰 글씨(가/가+/가++), 서버 전송 0건·내 기기 localStorage 저장.">
 <meta name="theme-color" content="#7c5cf6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="패밀리스쿨 365">
@@ -62,7 +62,7 @@
       <span class="brand-logo" id="brandLogo" aria-hidden="true"></span>
       <span class="brand-text">
         <strong>패밀리스쿨 365</strong>
-        <small>FamilySchool 365 · v1.0</small>
+        <small>FamilySchool 365 · v1.1</small>
       </span>
     </a>
     <div class="top-actions">
@@ -494,7 +494,7 @@
   <section class="tab-panel" data-panel="bench" role="tabpanel" aria-label="국내·해외 벤치마크와 앱 정보">
     <div class="panel-head">
       <h2><span class="ph-ic" data-ic="chart"></span> 국내·해외 벤치마크 &amp; 앱 정보 <small>2026-12-24 공개 자료 조사</small></h2>
-      <span class="badge soft">v1.0.0</span>
+      <span class="badge soft">v1.1.0</span>
     </div>
 
     <div class="callout">
@@ -593,8 +593,99 @@
     </div>
   </section>
 
+<style id="fs9Style">
+/* ===== 패밀리스쿨 365 v1.1 신규 — 학생 오답·풀이 습관 카드·주간 리포트(30-4) · 자체 제작 CSS, 외부 자산 0건 ===== */
+.tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+.fs9-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.fs9-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.fs9-box{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.74);min-width:0}
+.fs9-box.ok{border-color:#6ee7b7;background:#f0fdf8}
+.fs9-box.warn{border-color:#fcd34d;background:#fffbeb}
+.fs9-box.bad{border-color:#fda4af;background:#fff1f2}
+.fs9-box h4{margin:0 0 6px;font-size:.88rem;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fs9-tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.66rem;font-weight:900;white-space:nowrap}
+.fs9-tag.ok{background:var(--mint3);color:#065f46}
+.fs9-tag.bad{background:#ffe4e6;color:#9f1239}
+.fs9-tag.warn{background:var(--gold3);color:#92400e}
+.fs9-tag.soft{background:var(--lav3);color:#5b21b6}
+.fs9-tag.sky{background:var(--sky3);color:#075985}
+.fs9-card{border:1px solid var(--line);border-radius:15px;padding:11px 13px;background:rgba(255,255,255,.82);margin-top:8px;min-width:0}
+.fs9-card .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.fs9-card b{font-size:.86rem;font-weight:900}
+.fs9-card .meta{font-size:.78rem;color:var(--ink3);line-height:1.6;font-weight:600;word-break:keep-all}
+.fs9-card button{margin-left:auto;border:0;background:transparent;color:#be123c;font-weight:800;font-size:.72rem;cursor:pointer}
+.fs9-check{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.82);cursor:pointer;font-size:.82rem;line-height:1.5;margin-top:6px}
+.fs9-check input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;accent-color:var(--lav)}
+.fs9-check.done{background:#f0fdf8;border-color:#6ee7b7}
+.fs9-bar{height:10px;border-radius:999px;background:rgba(237,233,254,.9);overflow:hidden;margin-top:5px}
+.fs9-bar i{display:block;height:100%;border-radius:999px;background:var(--grad)}
+.fs9-pre{white-space:pre-wrap;background:rgba(237,233,254,.45);border:1px dashed #c4b5fd;border-radius:14px;padding:10px 12px;font-size:.78rem;line-height:1.65;color:var(--ink);margin-top:8px;word-break:break-word}
+.fs9-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
+.fs9-kpi div{border:1px solid var(--line);border-radius:13px;padding:9px 11px;background:#fff;min-width:0}
+.fs9-kpi b{display:block;font-size:1.02rem;font-weight:900;color:#5b21b6;overflow-wrap:anywhere}
+.fs9-kpi span{display:block;font-size:.7rem;color:var(--ink3);font-weight:800}
+.fs9-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fs9-form .span2{grid-column:span 2}
+.fs9-form .span3{grid-column:1/-1}
+.fs9-field{display:flex;flex-direction:column;gap:4px;font-size:.72rem;font-weight:900;color:#4c1d95;min-width:0}
+.fs9-field input,.fs9-field select,.fs9-field textarea{border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;font-size:.84rem;background:#fbfbff;color:var(--ink);font-weight:600;min-width:0;width:100%}
+.fs9-field textarea{min-height:60px;resize:vertical}
+@media (max-width:900px){ .tabs{grid-template-columns:repeat(5,minmax(0,1fr))} }
+@media (max-width:620px){ .fs9-grid2{grid-template-columns:1fr} .fs9-form{grid-template-columns:repeat(2,minmax(0,1fr))} .fs9-form .span3{grid-column:1/-1} }
+</style>
+
+<!-- ================= TAB 9: 오답·풀이 습관 카드 · 주간 리포트 (v1.1 · 30-4) ================= -->
+<section class="tab-panel" data-panel="habit" role="tabpanel" aria-label="오답·풀이 습관 카드와 주간 리포트">
+  <div class="panel-head">
+    <h2><span class="ph-ic" data-ic="chart"></span> 오답·풀이 습관 카드 · 가정/학원 주간 리포트 <small>오답 원인 분류 · 습관 체크 · 주간 요약</small></h2>
+    <span class="badge soft" id="fs9Count">오답 0개</span>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3><span class="ci" data-ic="doc"></span> ① 오답 카드 추가 <small>한 문제씩, 원인까지</small></h3></div>
+    <div class="fs9-form">
+      <label class="fs9-field span2"><span>학생 이름</span><input type="text" id="fs9Who" maxlength="20" placeholder="예: 지민"></label>
+      <label class="fs9-field"><span>과목</span><select id="fs9Subj"><option>국어</option><option>수학</option><option>영어</option><option>과학</option><option>사회</option><option>기타</option></select></label>
+      <label class="fs9-field"><span>문제 유형</span><select id="fs9Kind"><option>개념 확인</option><option>계산·연산</option><option>독해·지문</option><option>서술·풀이 과정</option><option>암기·단어</option></select></label>
+      <label class="fs9-field"><span>틀린 원인</span><select id="fs9Cause"><option>개념 부족</option><option>계산 실수</option><option>문제 오독</option><option>시간 부족</option><option>답 옮겨 적기</option><option>모르는 단어</option></select></label>
+      <label class="fs9-field"><span>난이도</span><select id="fs9Level"><option>쉬움</option><option>보통</option><option>어려움</option></select></label>
+      <label class="fs9-field span3"><span>문제 한 줄 · 내 답 → 정답</span><input type="text" id="fs9Note" maxlength="120" placeholder="예: 분수 덧셈 3/4+1/6 → 11/12 (내 답 4/10)"></label>
+      <label class="fs9-field span3"><span>다시 풀 때 기억할 한 줄 (선택)</span><input type="text" id="fs9Fix" maxlength="120" placeholder="예: 통분 먼저! 분모의 최소공배수 확인"></label>
+    </div>
+    <div class="fs9-row">
+      <button type="button" class="btn primary" id="fs9Add">오답 카드 저장</button>
+      <button type="button" class="btn ghost small" id="fs9Sample">예시 오답 3개 넣기</button>
+    </div>
+    <p class="hint">※ 카드는 이 브라우저(localStorage)에만 저장돼요. 사진 인식·자동 채점은 하지 않는 <b>직접 기록형</b> 학습 카드예요.</p>
+  </div>
+
+  <div class="fs9-grid2">
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="check"></span> ② 내 오답 카드</h3><span class="badge pink" id="fs9WeekBadge">이번 주 0개</span></div>
+      <div id="fs9List"></div>
+      <div class="fs9-row"><button type="button" class="btn ghost small" id="fs9Clear">전체 지우기</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3><span class="ci" data-ic="sparkle"></span> ③ 풀이 습관 자가 체크</h3><span class="badge mint" id="fs9HabitBadge">0 / 8</span></div>
+      <div id="fs9Habits"></div>
+      <div class="fs9-bar" style="margin-top:8px"><i id="fs9HabitBar" style="width:0%"></i></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3><span class="ci" data-ic="doc"></span> ④ 가정 / 학원 주간 리포트</h3><span class="badge gold" id="fs9Range">—</span></div>
+    <div id="fs9Stats"></div>
+    <div class="fs9-row">
+      <button type="button" class="btn primary small" id="fs9Make">주간 리포트 만들기</button>
+      <button type="button" class="btn ghost small" id="fs9CopyHome">가정용 복사</button>
+      <button type="button" class="btn ghost small" id="fs9CopyAcad">학원용 복사</button>
+    </div>
+    <div id="fs9Report"></div>
+  </div>
+</section>
+
   <footer class="site-foot">
-    <div class="foot-brand"><span id="footLogo" aria-hidden="true"></span><b>패밀리스쿨 365</b> <span>FamilySchool 365 · v1.0.0 · 2026-12-24</span></div>
+    <div class="foot-brand"><span id="footLogo" aria-hidden="true"></span><b>패밀리스쿨 365</b> <span>FamilySchool 365 · v1.1.0 · 2026-12-26</span></div>
     <p>학부모·학생을 위한 올인원 AI 가정통신·일정·학습 비서 · 무료 · 회원가입 없음 · 서버 전송 0건 · 내 기기 브라우저 저장</p>
     <p class="foot-note">이 앱은 학교·교육청·학원의 공식 앱이 아니며, 공지 내용의 최종 확인은 학교·기관의 공식 안내를 우선하세요.</p>
   </footer>
@@ -624,5 +715,143 @@
 <script src="app.js"></script>
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-family-school-365"></script>
+<script>
+(function () {
+  'use strict';
+  var LS = 'fs365_habit_v11';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function loadLS() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
+  function saveLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
+  var mem = loadLS(); mem.cards = mem.cards || []; mem.habits = mem.habits || {}; mem.who = mem.who || '';
+
+  var HABITS = [
+    '문제를 끝까지 읽고 조건에 표시한다',
+    '시간을 재면서 푼다(타이머 사용)',
+    '풀이 과정을 중간까지 쓴다',
+    '틀린 문제에 표시를 하고 다시 푼다',
+    '오답 카드(오답노트)를 하루 뒤 복습한다',
+    '숙제·준비물은 자기 전에 가방에 싸 둔다',
+    '오늘 배운 것 한 줄로 말해 본다',
+    '휴대폰은 공부 시간 동안 멀리 둔다'
+  ];
+  function monday(d) { var x = new Date(d); var day = (x.getDay() + 6) % 7; x.setDate(x.getDate() - day); return x; }
+  function ymd(d) { var x = new Date(d); var m = ('0' + (x.getMonth() + 1)).slice(-2), dd = ('0' + x.getDate()).slice(-2); return x.getFullYear() + '-' + m + '-' + dd; }
+  function thisWeek() { var m = monday(new Date()); var e = new Date(m); e.setDate(e.getDate() + 6); return { from: ymd(m), to: ymd(e) }; }
+  function count(map, key) { return map[key] || 0; }
+  function addCard(c) { mem.cards.unshift(c); saveLS(mem); }
+
+  function renderList() {
+    var box = $('#fs9List');
+    var wk = thisWeek();
+    var weekCards = mem.cards.filter(function (c) { return c.d >= wk.from; });
+    $('#fs9Count').textContent = '오답 ' + mem.cards.length + '개';
+    $('#fs9WeekBadge').textContent = '이번 주 ' + weekCards.length + '개';
+    $('#fs9Range').textContent = wk.from.slice(5).replace('-', '.') + ' ~ ' + wk.to.slice(5).replace('-', '.');
+    if (!mem.cards.length) { box.innerHTML = '<div class="fs9-box">아직 오답 카드가 없어요. 위 ①에서 오늘 틀린 문제 1개를 먼저 카드로 남겨 보세요.</div>'; return; }
+    box.innerHTML = mem.cards.slice(0, 30).map(function (c, i) {
+      return '<div class="fs9-card"><div class="top"><span class="fs9-tag sky">' + esc(c.subj) + '</span><span class="fs9-tag soft">' + esc(c.kind) + '</span><span class="fs9-tag warn">' + esc(c.cause) + '</span><span class="fs9-tag">' + esc(c.level) + '</span>' + (c.who ? '<span class="fs9-tag">' + esc(c.who) + '</span>' : '') + '<button type="button" data-fs9del="' + i + '">삭제</button></div>' +
+        '<b>' + esc(c.note || '메모 없음') + '</b>' +
+        (c.fix ? '<div class="meta">💡 ' + esc(c.fix) + '</div>' : '') +
+        '<div class="meta">' + esc(c.d) + '</div></div>';
+    }).join('');
+    box.onclick = function (e) { var b = e.target.closest ? e.target.closest('[data-fs9del]') : null; if (b) { mem.cards.splice(+b.dataset.fs9del, 1); saveLS(mem); renderList(); } };
+  }
+  function renderHabits() {
+    var box = $('#fs9Habits');
+    box.innerHTML = HABITS.map(function (h, i) { var on = !!mem.habits[i]; return '<label class="fs9-check' + (on ? ' done' : '') + '"><input type="checkbox" data-fs9habit="' + i + '"' + (on ? ' checked' : '') + '><span>' + esc(h) + '</span></label>'; }).join('');
+    box.onchange = function (e) { var t = e.target; if (t && t.dataset && t.dataset.fs9habit != null) { mem.habits[t.dataset.fs9habit] = t.checked ? 1 : 0; saveLS(mem); renderHabits(); } };
+    var n = HABITS.filter(function (_, i) { return mem.habits[i]; }).length;
+    $('#fs9HabitBadge').textContent = n + ' / ' + HABITS.length;
+    $('#fs9HabitBar').style.width = Math.round(n / HABITS.length * 100) + '%';
+  }
+  function groupCount(arr, key) { var m = {}; arr.forEach(function (c) { m[c[key]] = (m[c[key]] || 0) + 1; }); return Object.keys(m).map(function (k) { return { k: k, n: m[k] }; }).sort(function (a, b) { return b.n - a.n; }); }
+  function stats() {
+    var wk = thisWeek(); var cards = mem.cards.filter(function (c) { return c.d >= wk.from; });
+    var causes = groupCount(cards, 'cause'), subs = groupCount(cards, 'subj');
+    var n = HABITS.filter(function (_, i) { return mem.habits[i]; }).length;
+    var causeTop = causes[0] ? causes[0].k : '—';
+    $('#fs9Stats').innerHTML = '<div class="fs9-kpi"><div><b>' + cards.length + '개</b><span>이번 주 오답</span></div><div><b>' + esc(causeTop) + '</b><span>가장 많은 원인</span></div><div><b>' + n + ' / ' + HABITS.length + '</b><span>습관 체크</span></div><div><b>' + (subs[0] ? esc(subs[0].k) : '—') + '</b><span>가장 많은 과목</span></div></div>' +
+      (cards.length ? '<div class="fs9-box" style="margin-top:10px"><h4><span class="fs9-tag warn">원인별</span></h4><div style="font-size:.8rem;line-height:1.7;font-weight:700">' + causes.map(function (c) { return esc(c.k) + ' ' + c.n + '개'; }).join(' · ') + '</div></div>' : '');
+    return { cards: cards, causes: causes, subs: subs, n: n, wk: wk };
+  }
+  function makeReport(kind) {
+    var s = stats(); var wk = s.wk;
+    var who = mem.who || '우리 아이';
+    var causes = s.causes.map(function (c) { return c.k + ' ' + c.n + '개'; }).join(', ') || '기록 없음';
+    var subs = s.subs.map(function (c) { return c.k + ' ' + c.n + '개'; }).join(', ') || '기록 없음';
+    var habitList = HABITS.filter(function (_, i) { return mem.habits[i]; });
+    var lacks = HABITS.filter(function (_, i) { return !mem.habits[i]; });
+    var tipMap = { '개념 부족': '틀린 문제의 개념을 1장 요약으로 정리하고, 같은 유형 2문제를 더 풀어 보세요.', '계산 실수': '풀이를 옮겨 적고 마지막에 검산하는 습관을 붙여 보세요.', '문제 오독': '문제 문장에서 조건에 밑줄을 긋고 “무엇을 구하는지” 한 줄로 적어 보세요.', '시간 부족': '문제당 시간을 정해 놓고, 막히면 표시하고 넘어가는 연습을 하세요.', '답 옮겨 적기': '답안지에 옮겨 적은 뒤 번호를 한 번 더 맞춰 보세요.', '모르는 단어': '오늘 나온 모르는 단어 3개를 카드로 만들어 아침에 확인하세요.' };
+    var topCause = s.causes[0] ? s.causes[0].k : '';
+    var tip = tipMap[topCause] || '이번 주 오답 카드를다시 보고 같은 유형 2문제로 확인해 보세요.';
+    var lines = [];
+    if (kind === 'home') {
+      lines.push('[' + who + ' 주간 학습 리포트 · 가정용]');
+      lines.push('기간: ' + wk.from + ' ~ ' + wk.to);
+      lines.push('1) 이번 주 오답 카드: ' + s.cards.length + '개');
+      lines.push('   · 과목: ' + subs);
+      lines.push('   · 원인: ' + causes);
+      lines.push('2) 풀이 습관 체크: ' + s.n + '/' + HABITS.length + '개 실천');
+      lines.push('   · 잘하고 있어요: ' + (habitList.slice(0, 3).join(', ') || '—'));
+      lines.push('   · 다음 주에 하나만 더: ' + (lacks[0] || '유지해요'));
+      lines.push('3) 이번 주 한 가지: ' + tip);
+      lines.push('4) 부모님 한마디: (직접 적어 주세요)');
+    } else {
+      lines.push('[' + who + ' 주간 학습 리포트 · 학원 전달용]');
+      lines.push('기간: ' + wk.from + ' ~ ' + wk.to);
+      lines.push('· 이번 주 오답: ' + s.cards.length + '개 (' + subs + ')');
+      lines.push('· 원인 분류: ' + causes);
+      lines.push('· 풀이 습관 자가 체크: ' + s.n + '/' + HABITS.length);
+      lines.push('· 학원에서 봐 주셨으면 하는 점: ' + (topCause ? topCause + ' 유형' : '오답 유형 확인') + ' — 같은 유형 2문제로 확인 부탁드립니다.');
+      lines.push('· 다음 주 목표: ' + (lacks[0] || '오답 카드 꾸준히 기록') );
+      lines.push('※ 위 내용은 가정에서 직접 기록한 오답 카드 요약입니다. 진단·평가는 아닙니다.');
+    }
+    return lines.join('\n');
+  }
+  function showReport(kind) {
+    var txt = makeReport(kind);
+    $('#fs9Report').innerHTML = '<div class="fs9-pre" id="fs9ReportText">' + esc(txt) + '</div>';
+    $('#fs9Report').dataset.kind = kind;
+  }
+  function copyText(txt, msg) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(msg); }); else fallback(txt, msg); } catch (e) { fallback(txt, msg); }
+  }
+  function fallback(txt, msg) { try { var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg); } catch (e) {} }
+  function toast(msg) {
+    var t = document.getElementById('toast'); if (t) { t.textContent = msg; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); return; }
+    try { var d = document.createElement('div'); d.textContent = msg; d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.8rem;z-index:9999'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); } catch (e) {}
+  }
+  var inited = false;
+  function init() {
+    if (inited) return; inited = true;
+    var who = $('#fs9Who'); who.value = mem.who;
+    who.addEventListener('input', function () { mem.who = who.value.trim(); saveLS(mem); });
+    $('#fs9Add').onclick = function () {
+      var note = ($('#fs9Note').value || '').trim();
+      if (!note && !$('#fs9Fix').value.trim()) { toast('문제 한 줄을 적어 주세요'); return; }
+      addCard({ who: who.value.trim(), subj: $('#fs9Subj').value, kind: $('#fs9Kind').value, cause: $('#fs9Cause').value, level: $('#fs9Level').value, note: note, fix: $('#fs9Fix').value.trim(), d: ymd(new Date()) });
+      $('#fs9Note').value = ''; $('#fs9Fix').value = ''; renderList(); stats(); toast('오답 카드를 저장했어요');
+    };
+    $('#fs9Sample').onclick = function () {
+      who.value = who.value || '지민'; mem.who = who.value;
+      addCard({ who: who.value, subj: '수학', kind: '계산·연산', cause: '계산 실수', level: '보통', note: '분수 덧셈 3/4 + 1/6 → 11/12 (내 답 4/10)', fix: '통분 먼저! 분모의 최소공배수 확인', d: ymd(new Date()) });
+      addCard({ who: who.value, subj: '영어', kind: '독해·지문', cause: '문제 오독', level: '보통', note: '본문 빈칸 추론 3번 → ② (내 답 ④)', fix: '빈칸 앞뒤 문장에 밑줄 긋기', d: ymd(new Date()) });
+      addCard({ who: who.value, subj: '국어', kind: '개념 확인', cause: '개념 부족', level: '쉬움', note: '비유와 상징 구분 → 비유 (내 답 상징)', fix: '개념 카드 1장으로 정리', d: ymd(new Date()) });
+      saveLS(mem); renderList(); stats(); toast('예시 오답 3개를 넣었어요');
+    };
+    $('#fs9Clear').onclick = function () { if (!mem.cards.length) return; mem.cards = []; saveLS(mem); renderList(); stats(); toast('오답 카드를 지웠어요'); };
+    $('#fs9Make').onclick = function () { showReport('home'); };
+    $('#fs9CopyHome').onclick = function () { copyText(makeReport('home'), '가정용 리포트를 복사했어요'); };
+    $('#fs9CopyAcad').onclick = function () { copyText(makeReport('acad'), '학원용 리포트를 복사했어요'); };
+    renderList(); renderHabits(); stats();
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('#tabbar .tab-btn[data-tab="habit"]') : null; if (b) setTimeout(init, 0); });
+  if ((location.hash || '').replace('#', '') === 'habit') setTimeout(init, 0);
+  window.addEventListener('hashchange', function () { if ((location.hash || '').replace('#', '') === 'habit') setTimeout(init, 0); });
+})();
+</script>
+
 </body>
 </html>

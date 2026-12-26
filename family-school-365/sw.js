@@ -1,7 +1,7 @@
 /* 패밀리스쿨 365 (FamilySchool 365) v1.0 — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'familyschool365-v1.0.1';
+var CACHE_NAME = 'familyschool365-v1.1.0';
 var CACHE_PREFIX = 'familyschool365-'; /* 자기 prefix 캐시만 삭제 — 같은 오리진의 형제 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

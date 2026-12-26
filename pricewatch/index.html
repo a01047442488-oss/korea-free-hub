@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>알뜰체크 v2.0 · 최저가 비교 & 가격 변동 알림</title>
+<title>알뜰체크 v2.1 · 최저가 비교 & 가격 변동 알림 · 사진·조건 최저가 탐색</title>
 <meta name="description" content="생필품부터 가전·식품·주유·항공권까지 예시 최저가와 평균가를 비교하고, 가격 추이 차트·구매 타이밍 판정(지금 살 타이밍/조금 대기/관망)·단위가격 비교 계산기·목표 가격 알림까지! 다나와·에누리·오피넷 공식 비교 포털 바로가기. 알뜰체크 v2.0.">
 <meta name="keywords" content="최저가 비교, 가격 비교, 가격 변동 알림, 알뜰체크, 다나와, 에누리, 오피넷, 유가정보, 목표 가격, 절약, 다모아0원 무료 플랫폼">
 <meta name="theme-color" content="#0B86BA">
@@ -11,10 +11,10 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="다모아0원 무료 플랫폼">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="알뜰체크 v2.0 · 최저가 비교 & 가격 변동 알림">
+<meta property="og:title" content="알뜰체크 v2.1 · 최저가 비교 & 가격 변동 알림">
 <meta property="og:description" content="생필품·가전·식품·주유·항공권 예시 최저가와 평균가 비교, 목표 가격 알림 등록, 다나와·에누리·오피넷 공식 포털 바로가기. 다모아0원 무료 플랫폼 6위 웹 앱.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="알뜰체크 v2.0 · 최저가 비교 & 가격 변동 알림">
+<meta name="twitter:title" content="알뜰체크 v2.1 · 최저가 비교 & 가격 변동 알림">
 <meta name="twitter:description" content="생필품·가전·식품·주유·항공권 예시 최저가와 평균가 비교, 목표 가격 알림 등록, 다나와·에누리·오피넷 공식 포털 바로가기. 다모아0원 무료 플랫폼 6위 웹 앱.">
 <style>
 /* ===== 다모아0원 무료 플랫폼 공통 테마 (sunny coastal palette) ===== */
@@ -949,7 +949,7 @@ img, svg { max-width: 100%; }
           <path d="M8 27 Q13 22 18 26 T30 24" stroke="#0B86BA" stroke-width="2.4" fill="none" stroke-linecap="round"/>
         </svg>
         <span class="brand-title">알뜰체크</span>
-        <span class="brand-pill">v2.0 · 최저가 비교 · 가격 변동 알림</span>
+        <span class="brand-pill">v2.1 · 최저가 비교 · 가격 변동 알림 · 사진 최저가</span>
       </a>
       <nav class="desktop-nav" aria-label="데스크톱 메뉴">
         <button type="button" class="dnav-btn active" data-view="find">최저가 찾기</button>
@@ -957,6 +957,7 @@ img, svg { max-width: 100%; }
         <button type="button" class="dnav-btn" data-view="alerts">목표가 알림</button>
         <button type="button" class="dnav-btn" data-view="favs">찜한 상품</button>
         <button type="button" class="dnav-btn" data-view="portals">비교 포털</button>
+        <button type="button" class="dnav-btn" data-view="photo">사진 최저가</button>
       </nav>
       <div class="top-actions">
         <a class="hub-link" href="../korea-free-hub/index.html">← 다모아0원 무료 플랫폼</a>
@@ -985,7 +986,8 @@ img, svg { max-width: 100%; }
     <button type="button" class="stab" data-view="alerts">목표가 알림</button>
     <button type="button" class="stab" data-view="favs">찜한 상품</button>
     <button type="button" class="stab" data-view="portals">비교 포털</button>
-    <span class="stab-note">알뜰체크 v2.0 · 다모아0원 무료 플랫폼 6위</span>
+    <button type="button" class="stab" data-view="photo">사진 최저가</button>
+    <span class="stab-note">알뜰체크 v2.1 · 다모아0원 무료 플랫폼 6위</span>
   </div>
 </div>
 
@@ -1298,8 +1300,93 @@ img, svg { max-width: 100%; }
 </div>
 
 <!-- ============ BOTTOM NAV ============ -->
+<style id="pwPhotoStyle">
+/* ===== 알뜰체크 v2.1 신규 — 사진·조건 기반 최저가 탐색·구조화 비교표(23-2) · 자체 제작 CSS, 외부 자산 0건 ===== */
+.nav-inner.nav-6{grid-template-columns:repeat(6,1fr)}
+.pp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);margin-top:14px;min-width:0}
+.pp-card h3{margin:0 0 8px;font-size:1.02rem;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pp-tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.68rem;font-weight:900;white-space:nowrap;background:var(--navy-soft);color:#0A638A}
+.pp-tag.ok{background:var(--mint-soft);color:#0B6B49}
+.pp-tag.warn{background:var(--sun-soft);color:#8A5A00}
+.pp-tag.coral{background:var(--accent-soft);color:#B33E22}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pp-field{display:flex;flex-direction:column;gap:4px;font-size:.72rem;font-weight:900;color:var(--ink-secondary);min-width:0}
+.pp-field input,.pp-field select{border:1.5px solid var(--line-strong);border-radius:11px;padding:9px 11px;font-size:.84rem;font-weight:700;color:var(--ink);background:#fff;min-width:0;width:100%}
+.pp-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pp-photo-box{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pp-photo-prev{width:110px;height:110px;border-radius:14px;border:1.5px dashed var(--line-strong);background:var(--bg-alt);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.7rem;color:var(--ink-muted);font-weight:800;flex:0 0 auto}
+.pp-photo-prev img{width:100%;height:100%;object-fit:cover}
+.pp-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.pp-item{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:#fff;min-width:0}
+.pp-item.best{border-color:var(--mint);background:var(--mint-soft)}
+.pp-item .pp-top{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+.pp-item .pp-name{font-weight:900;font-size:.9rem;color:var(--ink);word-break:keep-all;min-width:0}
+.pp-item .pp-price{font-weight:900;font-size:1rem;color:var(--accent-strong);white-space:nowrap}
+.pp-item .pp-meta{font-size:.76rem;color:var(--ink-muted);font-weight:700;line-height:1.6;margin-top:4px}
+.pp-item button{margin-left:6px;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:4px 10px;font-size:.7rem;font-weight:800;color:var(--ink-secondary);cursor:pointer}
+.pp-empty{border:1px dashed var(--line-strong);border-radius:14px;padding:14px;font-size:.8rem;color:var(--ink-muted);font-weight:700;line-height:1.6}
+.pp-note{font-size:.74rem;color:var(--ink-muted);line-height:1.6;margin-top:8px}
+@media (max-width:640px){ .nav-inner.nav-6{grid-template-columns:repeat(3,1fr)} }
+</style>
+
+  <!-- ============ VIEW: PHOTO SEARCH (v2.1 · 23-2) ============ -->
+  <section id="view-photo" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">사진·조건 기반 최저가 탐색 · 구조화 비교표</h2>
+      <span class="section-note">사진은 내 기기에서만 미리보기 · 후보를 직접 넣어 최저가 계산</span>
+    </div>
+
+    <div class="pp-card">
+      <h3>① 사진 첨부 (선택) <span class="pp-tag warn">기기 안에서만 미리보기</span></h3>
+      <div class="pp-photo-box">
+        <div class="pp-photo-prev" id="ppPhotoPrev">사진 없음</div>
+        <div style="min-width:0;flex:1 1 220px">
+          <input type="file" id="ppPhoto" accept="image/*" aria-label="상품 사진 첨부">
+          <p class="pp-note" style="margin-top:6px">※ 사진은 서버로 보내지 않고 <b>외부 AI 이미지 인식도 하지 않아요</b>. 사진을 고르면 <b>파일 이름</b>을 상품명 힌트로 자동 입력하고, 사진은 이 화면 미리보기용으로만 씁니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pp-card">
+      <h3>② 조건 입력 · 후보 추가 <span class="pp-tag" id="ppCountTag">후보 0개</span></h3>
+      <div class="pp-grid">
+        <label class="pp-field"><span>상품명·조건</span><input type="text" id="ppName" maxlength="50" placeholder="예: 생수 2L 6병"></label>
+        <label class="pp-field"><span>비교 유형 (단가 기준)</span><select id="ppMode">
+          <option value="g">상품 · 원/100g</option>
+          <option value="ml">음료·액체 · 원/100ml</option>
+          <option value="night">숙박 · 원/1박</option>
+          <option value="person">맛집·식사 · 원/1인</option>
+          <option value="lot">경매·입찰 · 원/1건</option>
+        </select></label>
+        <label class="pp-field"><span>판매처·매장</span><input type="text" id="ppShop" maxlength="30" placeholder="예: A마트 온라인"></label>
+        <label class="pp-field"><span>가격 (원)</span><input type="number" id="ppPrice" inputmode="numeric" min="0" step="100" placeholder="예: 8900"></label>
+        <label class="pp-field"><span>배송비·부대비용 (원)</span><input type="number" id="ppShip" inputmode="numeric" min="0" step="100" placeholder="없으면 0"></label>
+        <label class="pp-field"><span>용량·수량 (비교 기준)</span><input type="number" id="ppQty" inputmode="decimal" min="0" step="1" placeholder="예: 1200 (g) · 2 (박)"></label>
+        <label class="pp-field"><span>예산 상한 (원, 선택)</span><input type="number" id="ppBudget" inputmode="numeric" min="0" step="100" placeholder="예: 10000"></label>
+        <label class="pp-field"><span>메모 (쿠폰·중고·조건)</span><input type="text" id="ppMemo" maxlength="60" placeholder="예: 첫 구매 쿠폰 1,000원"></label>
+      </div>
+      <div class="pp-row">
+        <button type="button" class="btn btn-navy" id="ppAdd">후보 추가</button>
+        <button type="button" class="btn btn-soft btn-sm" id="ppSample">예시 3개 넣기</button>
+        <button type="button" class="btn btn-soft btn-sm" id="ppClear">후보 비우기</button>
+      </div>
+    </div>
+
+    <div class="pp-card">
+      <h3>③ 구조화 비교표 <span class="pp-tag ok" id="ppBestTag">최저가 —</span></h3>
+      <div class="pp-row" style="margin-top:0">
+        <label class="pp-field" style="flex-direction:row;align-items:center;gap:6px"><span>정렬</span>
+          <select id="ppSort" style="width:auto"><option value="total">총액(가격+배송비) 순</option><option value="unit">단가 순</option></select>
+        </label>
+        <span class="pp-note" id="ppSummary" style="margin-top:0"></span>
+      </div>
+      <div id="ppList" class="pp-list"></div>
+      <p class="pp-note">※ 가격은 직접 입력한 메모값이에요. 실시간 최저가 조회(외부 API·가격 비교 사이트 연동)는 하지 않습니다. 구매 전 판매처에서 실제 가격·배송비·조건을 확인하세요.</p>
+    </div>
+  </section>
+
 <nav class="bottom-nav" aria-label="주요 메뉴">
-  <div class="nav-inner nav-5">
+  <div class="nav-inner nav-6">
     <button type="button" class="nav-btn active" data-view="find">
       <svg class="glyph"><use href="#glyph-search"></use></svg>
       <span>최저가 찾기</span>
@@ -1320,6 +1407,10 @@ img, svg { max-width: 100%; }
     <button type="button" class="nav-btn" data-view="portals">
       <svg class="glyph"><use href="#glyph-link"></use></svg>
       <span>비교 포털</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="photo">
+      <svg class="glyph"><use href="#glyph-grid"></use></svg>
+      <span>사진 최저가</span>
     </button>
   </div>
 </nav>
@@ -1954,5 +2045,88 @@ renderUnitCalc();
 
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-pricewatch"></script>
+<script>
+(function () {
+  'use strict';
+  var LS = 'pw_photo_v21';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function loadLS() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
+  function saveLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
+  var mem = loadLS(); mem.items = mem.items || []; mem.mode = mem.mode || 'g'; mem.budget = mem.budget || 0;
+
+  var MODE_LABEL = { g: '원/100g', ml: '원/100ml', night: '원/1박', person: '원/1인', lot: '원/1건' };
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function unitOf(it) {
+    if (it.mode === 'g' || it.mode === 'ml') { return it.qty > 0 ? (it.price + it.ship) / it.qty * 100 : null; }
+    return it.qty > 0 ? (it.price + it.ship) / it.qty : null;
+  }
+  function render() {
+    var box = $('#ppList'); if (!box) return;
+    var sort = $('#ppSort').value || 'total';
+    $('#ppCountTag').textContent = '후보 ' + mem.items.length + '개';
+    if (!mem.items.length) {
+      box.innerHTML = '<div class="pp-empty">아직 후보가 없어요. ②에서 판매처와 가격을 넣거나 <b>예시 3개 넣기</b>로 먼저 체험해 보세요.</div>';
+      $('#ppBestTag').textContent = '최저가 —'; $('#ppSummary').textContent = ''; return;
+    }
+    var rows = mem.items.map(function (it, i) { return { it: it, i: i, total: it.price + it.ship, unit: unitOf(it) }; });
+    rows.sort(function (a, b) { if (sort === 'unit' && a.unit != null && b.unit != null) return a.unit - b.unit; return a.total - b.total; });
+    var best = rows[0];
+    box.innerHTML = rows.map(function (r, k) {
+      var it = r.it;
+      var budget = Number($('#ppBudget').value) || mem.budget || 0;
+      var over = budget > 0 && r.total > budget;
+      return '<div class="pp-item' + (k === 0 ? ' best' : '') + '"><div class="pp-top"><div style="min-width:0"><span class="pp-tag ' + (k === 0 ? 'ok' : '') + '">' + (k === 0 ? '최저가' : (k + 1) + '위') + '</span> <span class="pp-name">' + esc(it.name) + '</span></div><span class="pp-price">' + won(r.total) + '</span></div>' +
+        '<div class="pp-meta">' + esc(it.shop) + ' · 가격 ' + won(it.price) + ' + 배송·비용 ' + won(it.ship) + ' = <b>총액 ' + won(r.total) + '</b> · 수량 ' + esc(it.qty) + ' · 단가 ' + (r.unit != null ? won(r.unit) + ' (' + (MODE_LABEL[it.mode] || '') + ')' : '—') + (it.memo ? ' · ' + esc(it.memo) : '') + (over ? ' · <span class="pp-tag coral">예산 초과</span>' : (budget > 0 ? ' · <span class="pp-tag ok">예산 내</span>' : '')) + '</div>' +
+        '<div style="margin-top:6px;text-align:right"><button type="button" data-ppdel="' + r.i + '">삭제</button></div></div>';
+    }).join('');
+    $('#ppBestTag').textContent = '최저가 ' + won(best.total) + (best.unit != null ? ' · 단가 ' + won(best.unit) : '');
+    var spread = rows.length > 1 ? rows[rows.length - 1].total - best.total : 0;
+    $('#ppSummary').textContent = rows.length > 1 ? ('최고가와 차이 ' + won(spread) + ' · 후보 ' + rows.length + '개') : '';
+    box.onclick = function (e) { var b = e.target.closest ? e.target.closest('[data-ppdel]') : null; if (b) { mem.items.splice(+b.dataset.ppdel, 1); saveLS(mem); render(); } };
+  }
+  function add() {
+    var name = ($('#ppName').value || '').trim();
+    var shop = ($('#ppShop').value || '').trim();
+    var price = Number($('#ppPrice').value) || 0;
+    if (!name && !shop) { alert('상품명 또는 판매처를 적어 주세요.'); return; }
+    if (!price) { alert('가격을 넣어 주세요.'); return; }
+    mem.items.push({ name: name || '상품', shop: shop || '판매처', price: price, ship: Number($('#ppShip').value) || 0, qty: Number($('#ppQty').value) || 1, mode: $('#ppMode').value, memo: ($('#ppMemo').value || '').trim() });
+    mem.budget = Number($('#ppBudget').value) || mem.budget || 0;
+    saveLS(mem);
+    ['ppName', 'ppShop', 'ppPrice', 'ppShip', 'ppQty', 'ppMemo'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
+    render();
+  }
+  function init() {
+    var modeEl = $('#ppMode'); if (!modeEl) return;
+    modeEl.value = mem.mode; $('#ppBudget').value = mem.budget || '';
+    $('#ppSort').onchange = render;
+    $('#ppMode').onchange = function () { mem.mode = modeEl.value; saveLS(mem); };
+    $('#ppAdd').onclick = add;
+    $('#ppClear').onclick = function () { mem.items = []; saveLS(mem); render(); };
+    $('#ppSample').onclick = function () {
+      mem.items = [
+        { name: '생수 2L 6병', shop: 'A마트 온라인', price: 8900, ship: 0, qty: 12000, mode: 'ml', memo: '무료배송' },
+        { name: '생수 2L 6병', shop: 'B몰', price: 7900, ship: 3000, qty: 12000, mode: 'ml', memo: '쿠폰 1,000원 별도' },
+        { name: '생수 2L 12병', shop: 'C창고형', price: 15800, ship: 0, qty: 24000, mode: 'ml', memo: '픽업 가능' }
+      ]; saveLS(mem); render();
+    };
+    var ph = $('#ppPhoto');
+    if (ph) ph.onchange = function () {
+      var f = ph.files && ph.files[0]; var prev = $('#ppPhotoPrev');
+      if (!f) { prev.textContent = '사진 없음'; return; }
+      try { var u = URL.createObjectURL(f); prev.innerHTML = '<img alt="첨부 사진 미리보기" src="' + u + '">'; } catch (e) {}
+      var nm = (f.name || '').replace(/\.[a-zA-Z0-9]+$/, '').replace(/[_\-]+/g, ' ').trim();
+      if (nm && !($('#ppName').value || '').trim()) $('#ppName').value = nm.slice(0, 50);
+    };
+    render();
+  }
+  var inited = false;
+  var obs = new MutationObserver(function () { var v = document.getElementById('view-photo'); if (v && v.classList.contains('active') && !inited) { inited = true; init(); } });
+  var vEl = document.getElementById('view-photo'); if (vEl) obs.observe(vEl, { attributes: true, attributeFilter: ['class'] });
+  if (vEl && vEl.classList.contains('active')) { inited = true; init(); }
+})();
+</script>
+
 </body>
 </html>

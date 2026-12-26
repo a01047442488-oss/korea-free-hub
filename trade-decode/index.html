@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>상권해독 (TradeDecode) — 상권 입지·손익분기·학군·생활선호도 해독 무료 도우미</title>
-<meta name="description" content="상권해독 (TradeDecode) v2.0 — 전국 17개 시·도 전 지역(2026-07-01 기준 16개 시·도 · 256개 시·군·구 + 특화 프리셋 12곳) 상권 입지 해독 무료 웹앱. 시·도→시·군·구 2단 선택기와 초성·키워드 실시간 검색, 자유 읍·면·동·주소 직접 추가, 공공 CSV/JSON 실측치 덮어쓰기, 종합 입지 지수(산식 공개), 인구·연령·가구, 학군·육아, 10항목 생활 선호도 가중치, 업종 적합도·손익분기 시뮬레이터, 후보지 3곳 비교, A4 인쇄 리포트, 임장 체크리스트를 무료로 제공합니다.">
+<title>상권해독 (TradeDecode) v2.1 — 상권 입지·손익분기·프로모션·점포 리포트 무료 도우미</title>
+<meta name="description" content="상권해독 (TradeDecode) v2.1 — 동네·업종 매출 참고 비교·날씨·요일 프로모션(9-4), 점포 단위 소비 지능 리포트 A4·PDF(13-4) 추가. 전국 17개 시·도 전 지역(2026-07-01 기준 16개 시·도 · 256개 시·군·구 + 특화 프리셋 12곳) 상권 입지 해독 무료 웹앱. 시·도→시·군·구 2단 선택기와 초성·키워드 실시간 검색, 자유 읍·면·동·주소 직접 추가, 공공 CSV/JSON 실측치 덮어쓰기, 종합 입지 지수(산식 공개), 인구·연령·가구, 학군·육아, 10항목 생활 선호도 가중치, 업종 적합도·손익분기 시뮬레이터, 후보지 3곳 비교, A4 인쇄 리포트, 임장 체크리스트를 무료로 제공합니다.">
 <meta name="theme-color" content="#1D4ED8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="상권해독">
@@ -670,6 +670,8 @@
     <a href="#secCsv"><b>08</b> CSV 분석</a>
     <a href="#secPortals"><b>09</b> 공공 포털</a>
     <a href="#secReport"><b>10</b> 리포트·백업</a>
+    <a href="#secPromo"><b>11</b> 프로모션</a>
+    <a href="#secStore"><b>12</b> 점포 리포트</a>
   </nav>
 </header>
 
@@ -679,7 +681,7 @@
   <div class="pgg-top">
     <div class="pgg-top-l">
       <span class="pgg-eyebrow">처음 오셨나요?</span>
-      <span class="pgg-top-title">상권해독 (TradeDecode) v2.0 사용 안내 <span class="pgg-ver">v2.0 · 전국 17개 시·도</span></span>
+      <span class="pgg-top-title">상권해독 (TradeDecode) v2.1 사용 안내 <span class="pgg-ver">v2.1 · 전국 17개 시·도</span></span>
     </div>
     <button type="button" class="pgg-toggle" id="pggToggle" aria-expanded="true" aria-controls="pggBody">접기</button>
   </div>
@@ -723,7 +725,7 @@
         <a class="btn btn-soft" href="#secCompare"><svg aria-hidden="true"><use href="#ico-compare"/></svg>후보지 3곳 비교</a>
       </div>
       <div class="hero-stats">
-        <span class="hstat hstat-ver"><b>v2.0 · 전국 17개 시·도</b></span>
+        <span class="hstat hstat-ver"><b>v2.1 · 전국 17개 시·도</b></span>
         <span class="hstat"><b>256곳</b> 시·군·구 (일반구 39 포함)</span>
         <span class="hstat"><b>12곳</b> 특화 프리셋</span>
         <span class="hstat"><b>9개</b> 업종 손익분기</span>
@@ -768,7 +770,7 @@
   <div class="card" id="regionPickerCard" style="margin-top:14px">
     <div class="row-between" style="margin-bottom:10px">
       <div class="card-title" style="margin:0"><svg aria-hidden="true"><use href="#ico-globe"/></svg>전국 선택기 — 시·도 → 시·군·구 2단 선택 + 초성·키워드 실시간 검색</div>
-      <span class="badge badge-blue">v2.0 · 전국 17개 시·도</span>
+      <span class="badge badge-blue">v2.1 · 전국 17개 시·도</span>
     </div>
     <div class="picker-grid">
       <div class="field">
@@ -1116,6 +1118,120 @@
   <div class="card" id="dataSourceCard" style="margin-top:14px"></div>
 </section>
 
+<style id="td9Style">
+/* ===== 상권해독 v2.1 신규 — 동네·업종 매출 참고 비교 & 날씨·요일 프로모션(9-4) · 점포 단위 소비 지능 리포트(13-4) · 자체 제작 CSS ===== */
+.td9-card{min-width:0}
+.td9-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.td9-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.td9-box{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;min-width:0}
+.td9-box.ok{border-color:#B6E9DD;background:var(--teal-l)}
+.td9-box.warn{border-color:#F9D98E;background:var(--amber-l)}
+.td9-box.bad{border-color:#F4C4C4;background:var(--coral-l)}
+.td9-box h4{margin:0 0 6px;font-size:.9rem;font-weight:900;color:var(--ink);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.td9-tag{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:.68rem;font-weight:900;white-space:nowrap;background:var(--blue-l);color:var(--blue-d)}
+.td9-tag.ok{background:var(--teal-l);color:var(--teal)}
+.td9-tag.warn{background:var(--amber-l);color:var(--amber-d)}
+.td9-tag.bad{background:var(--coral-l);color:var(--coral-d)}
+.td9-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.td9-kpi div{border:1px solid var(--line);border-radius:13px;padding:9px 11px;background:#fff;min-width:0}
+.td9-kpi b{display:block;font-size:1.02rem;font-weight:900;color:var(--blue-d);overflow-wrap:anywhere}
+.td9-kpi span{display:block;font-size:.7rem;color:var(--muted);font-weight:800}
+.td9-pre{white-space:pre-wrap;background:var(--blue-l);border:1px dashed #BBD3FA;border-radius:13px;padding:10px 12px;font-size:.82rem;line-height:1.65;color:var(--ink);margin-top:8px;word-break:break-word}
+.td9-note{font-size:.74rem;color:var(--muted);line-height:1.6;margin-top:8px}
+.td9-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.td9-chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.76rem;font-weight:800;background:#fff;color:var(--ink2);cursor:pointer}
+.td9-chip.on{background:linear-gradient(135deg,#1D4ED8,#0EA5E9);color:#fff;border-color:transparent}
+.td9-sheet{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff;margin-top:12px}
+.td9-sheet h3{margin:0 0 4px;font-size:1.1rem;font-weight:900;letter-spacing:-.02em}
+.td9-sheet .sub{font-size:.76rem;color:var(--muted);font-weight:700}
+.td9-sheet table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.8rem}
+.td9-sheet th,.td9-sheet td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.td9-sheet th{width:34%;color:var(--ink2);font-weight:900;background:#F8FBFF}
+.td9-score{font-size:2rem;font-weight:900;letter-spacing:-.03em;color:var(--blue-d)}
+@media (max-width:720px){ .td9-grid2{grid-template-columns:1fr} .td9-sheet{padding:14px} .td9-sheet table{font-size:.74rem} }
+@media print{
+  body.c9-print-store #reportSheet, body.c9-print-store #reportSheet *{visibility:hidden !important}
+  body.c9-print-store #c9StoreSheet, body.c9-print-store #c9StoreSheet *{visibility:visible !important}
+  body.c9-print-store #c9StoreSheet{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+  body.c9-print-store #c9StoreSheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+<!-- ========== 11 PROMO (v2.1 · 9-4) ========== -->
+<section class="sec wrap" id="secPromo" aria-labelledby="hPromo">
+  <div class="sec-head">
+    <span class="sec-eyebrow">11 · Promo &amp; Weather</span>
+    <h2 class="sec-title" id="hPromo">동네·업종 매출 참고 비교 · 날씨·요일 맞춤 프로모션</h2>
+    <p class="sec-lead">동네와 업종을 고르면 <b>내장 참고 시뮬레이션 데이터</b>로 예상 매출 규모를 비교하고, <b>날씨·요일·시간대</b>에 맞는 프로모션 문구를 만들어 드려요. 실제 매출·날씨를 조회하지 않아요.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 동네 · 업종 · 내 점포 조건</div>
+    <div class="form-grid cols3">
+      <div class="field"><label for="td9District">동네 (전국 시·군·구 + 특화 프리셋)</label><select class="inp" id="td9District"></select></div>
+      <div class="field"><label for="td9Biz">업종</label><select class="inp" id="td9Biz"></select></div>
+      <div class="field"><label for="td9Shop">점포명 (선택)</label><input class="inp" id="td9Shop" type="text" maxlength="30" placeholder="예: 마초마린"></div>
+    </div>
+    <div class="td9-row"><button type="button" class="btn btn-primary btn-sm" id="td9Run">매출 참고 비교 계산</button></div>
+    <div id="td9Out"></div>
+    <div class="td9-note">※ 내장 데이터는 유형별 <b>구조화 참고 시뮬레이션 프로파일</b>이며 실측 공공데이터가 아닙니다. 실제 매출·유동인구는 소상공인365·서울시 상권분석 등 공식 자료에서 확인하세요.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 날씨·요일 맞춤 프로모션 문구 생성</div>
+    <div class="form-grid cols3">
+      <div class="field"><label for="td9Weather">날씨</label><select class="inp" id="td9Weather">
+        <option value="sunny">맑음 ☀️</option><option value="cloudy">흐림 ☁️</option><option value="rain">비 🌧️</option><option value="snow">눈 ❄️</option><option value="hot">폭염 🔥</option><option value="cold">한파 🥶</option>
+      </select></div>
+      <div class="field"><label for="td9Day">요일</label><select class="inp" id="td9Day">
+        <option value="mon">월요일</option><option value="tue">화요일</option><option value="wed">수요일</option><option value="thu">목요일</option><option value="fri">금요일</option><option value="sat">토요일</option><option value="sun">일요일</option>
+      </select></div>
+      <div class="field"><label for="td9Slot">시간대</label><select class="inp" id="td9Slot">
+        <option value="morning">오전</option><option value="noon">점심</option><option value="afternoon">오후</option><option value="evening">퇴근·저녁</option><option value="night">밤</option>
+      </select></div>
+      <div class="field"><label for="td9Offer">내가 주려는 혜택 (선택)</label><input class="inp" id="td9Offer" type="text" maxlength="40" placeholder="예: 아메리카노 500원 할인"></div>
+      <div class="field"><label for="td9Channel">올릴 채널</label><select class="inp" id="td9Channel"><option value="sns">인스타·블로그</option><option value="store">매장 POP·현수막</option><option value="msg">단체 문자</option></select></div>
+    </div>
+    <div class="td9-row">
+      <button type="button" class="btn btn-primary btn-sm" id="td9PromoMake">프로모션 문구 만들기</button>
+      <button type="button" class="btn btn-sm" id="td9PromoCopy">문구 복사</button>
+    </div>
+    <div id="td9PromoOut"></div>
+  </div>
+</section>
+
+<!-- ========== 12 STORE-LEVEL REPORT (v2.1 · 13-4) ========== -->
+<section class="sec wrap" id="secStore" aria-labelledby="hStore">
+  <div class="sec-head">
+    <span class="sec-eyebrow">12 · Store-Level Report</span>
+    <h2 class="sec-title" id="hStore">점포 단위 추정 소비 지능 리포트</h2>
+    <p class="sec-lead">상권 평균이 아닌 <b>내 점포의 숫자</b>로 소비 구조를 추정합니다. 매출·객단가·재방문율을 넣으면 <b>소비 지능 점수</b>와 A4 인쇄·PDF용 리포트를 만들어 드려요.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 점포 숫자 입력</div>
+    <div class="form-grid">
+      <div class="field"><label for="ts9Name">점포명</label><input class="inp" id="ts9Name" type="text" maxlength="30" placeholder="예: 마초마린"></div>
+      <div class="field"><label for="ts9Biz">업종</label><select class="inp" id="ts9Biz"></select></div>
+      <div class="field"><label for="ts9Sales">월 매출 (만 원)</label><input class="inp" id="ts9Sales" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 1800"></div>
+      <div class="field"><label for="ts9Price">객단가 (원)</label><input class="inp" id="ts9Price" type="number" inputmode="numeric" min="0" step="500" placeholder="예: 8500"></div>
+      <div class="field"><label for="ts9Days">월 영업일 (일)</label><input class="inp" id="ts9Days" type="number" inputmode="numeric" min="1" max="31" step="1" value="26"></div>
+      <div class="field"><label for="ts9Repeat">재방문 고객 비중 (%)</label><input class="inp" id="ts9Repeat" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="예: 35"></div>
+      <div class="field"><label for="ts9Peak">주말 매출 비중 (%)</label><input class="inp" id="ts9Peak" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="예: 45"></div>
+      <div class="field"><label for="ts9Deliv">배달·포장 비중 (%)</label><input class="inp" id="ts9Deliv" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="예: 20"></div>
+    </div>
+    <div class="td9-row">
+      <button type="button" class="btn btn-primary btn-sm" id="ts9Run">소비 지능 리포트 만들기</button>
+      <button type="button" class="btn btn-sm" id="ts9Sample">예시 숫자 넣기</button>
+      <button type="button" class="btn btn-emerald btn-sm" id="ts9Print">A4 인쇄 / PDF 저장</button>
+    </div>
+    <p class="td9-note">※ 입력값은 이 브라우저(localStorage)에만 저장돼요. 점수·비중은 입력값으로 계산한 <b>추정 참고치</b>이며 재무·세무·투자 자문이 아닙니다. A4 인쇄 창에서 ‘PDF로 저장’을 고르면 PDF가 됩니다.</p>
+  </div>
+
+  <div id="c9StoreSheet" class="td9-sheet" aria-live="polite"></div>
+</section>
+
+
 <!-- ========== 10 REPORT ========== -->
 <section class="sec wrap" id="secReport" aria-labelledby="hReport">
   <div class="sec-head">
@@ -1163,7 +1279,7 @@
 </main>
 
 <footer class="footer">
-  <b>상권해독 (TradeDecode) v2.0</b> · <b>v2.0 · 전국 17개 시·도</b> 전 지역(2026-07-01 기준 16개 시·도 · 256개 시·군·구 + 특화 프리셋 12곳) · 상권 입지·손익분기·학군·생활선호도 해독 무료 도우미 · GitHub Pages 정적 웹앱 / 오프라인 PWA<br>
+  <b>상권해독 (TradeDecode) v2.1</b> · <b>v2.1 · 전국 17개 시·도</b> 전 지역(2026-07-01 기준 16개 시·도 · 256개 시·군·구 + 특화 프리셋 12곳) · 상권 입지·손익분기·학군·생활선호도 해독 무료 도우미 · GitHub Pages 정적 웹앱 / 오프라인 PWA<br>
   외부 CDN·웹폰트·외부 이미지 0건 · 100% 자체 제작 3D 인라인 SVG 아이콘 · 서버 전송 없음(브라우저 localStorage 저장)<br>
   전국 시·군·구 내장 수치는 <b>유형별 참고 시뮬레이션 프로파일</b>, 특화 프리셋 12곳은 <b>구조화 예시·참고 모델</b>이며 실측 공공데이터가 아닙니다. 직접 수정·덮어쓴 값만 사용자 입력 실측치로 표시됩니다. 계약·출점 전 소상공인365·서울시 우리마을가게 상권분석·KOSIS·SGIS·학교알리미·공공데이터포털에서 최종 실측하세요.
 </footer>
@@ -1206,5 +1322,205 @@
 <script src="./app.js"></script>
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-trade-decode"></script>
+<script>
+(function () {
+  'use strict';
+  var LS = 'td_promo_store_v21';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function loadLS() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
+  function saveLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
+  var mem = loadLS(); mem.store = mem.store || {}; mem.promo = mem.promo || {};
+  function nf(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function wonMan(v) { return v >= 10000 ? (Math.round(v / 100) / 100) + '억' : Math.round(v).toLocaleString('ko-KR') + '만'; }
+
+  var inited = false;
+  function setup() {
+    if (inited) return; inited = true;
+    var D = window.TD_DATA, T = window.__TD__;
+    if (!D || !T) return;
+    var districts = T.allDistricts();
+    var dSel = $('#td9District'), bSel = $('#td9Biz'), sBiz = $('#ts9Biz');
+    if (!dSel) return;
+    var cur = 'heunghae';
+    try { cur = T.getState().districtId || 'heunghae'; } catch (e) {}
+    var presets = districts.filter(function (d) { return d.kind === 'preset'; });
+    var others = districts.filter(function (d) { return d.kind !== 'preset'; });
+    function opt(d) { return '<option value="' + esc(d.id) + '">' + esc(d.short || d.name) + (d.sidoName && d.kind !== 'preset' ? ' · ' + esc(d.sidoName) : '') + '</option>'; }
+    dSel.innerHTML = '<optgroup label="특화 프리셋 12곳">' + presets.map(opt).join('') + '</optgroup><optgroup label="전국 시·군·구 ' + others.length + '곳">' + others.map(opt).join('') + '</optgroup>';
+    if (districts.some(function (d) { return d.id === cur; })) dSel.value = cur;
+    var bOpts = D.BUSINESS_TYPES.map(function (b) { return '<option value="' + esc(b.id) + '">' + esc(b.name) + '</option>'; }).join('');
+    bSel.innerHTML = bOpts; sBiz.innerHTML = bOpts;
+    if (D.BUSINESS_TYPES.some(function (b) { return b.id === 'cafe'; })) { bSel.value = 'cafe'; sBiz.value = 'cafe'; }
+    if (mem.promo.weather) $('#td9Weather').value = mem.promo.weather;
+    if (mem.promo.day) $('#td9Day').value = mem.promo.day;
+    if (mem.promo.slot) $('#td9Slot').value = mem.promo.slot;
+    if (mem.promo.channel) $('#td9Channel').value = mem.promo.channel;
+    if (mem.promo.offer) $('#td9Offer').value = mem.promo.offer;
+    if (mem.promo.shop) $('#td9Shop').value = mem.promo.shop;
+
+    // store form restore
+    var S = mem.store;
+    ['Name', 'Sales', 'Price', 'Days', 'Repeat', 'Peak', 'Deliv'].forEach(function (k) {
+      var el = document.getElementById('ts9' + k);
+      if (el && S[k.toLowerCase()] != null && S[k.toLowerCase()] !== '') el.value = S[k.toLowerCase()];
+    });
+    if (S.biz) sBiz.value = S.biz;
+
+    $('#td9Run').onclick = runCompare;
+    $('#td9Biz').onchange = runCompare;
+    $('#td9District').onchange = runCompare;
+    $('#td9PromoMake').onclick = makePromo;
+    $('#td9PromoCopy').onclick = function () { var t = $('#td9PromoText'); copyText(t ? t.textContent : promoText(), '프로모션 문구를 복사했어요'); };
+    $('#ts9Run').onclick = runStore;
+    $('#ts9Sample').onclick = function () {
+      $('#ts9Name').value = $('#ts9Name').value || '마초마린'; $('#ts9Biz').value = 'cafe';
+      $('#ts9Sales').value = 1800; $('#ts9Price').value = 8500; $('#ts9Days').value = 26; $('#ts9Repeat').value = 35; $('#ts9Peak').value = 45; $('#ts9Deliv').value = 20;
+      runStore();
+    };
+    $('#ts9Print').onclick = function () {
+      if (!$('#c9StoreSheet').dataset.ready) runStore();
+      document.body.classList.add('c9-print-store');
+      setTimeout(function () { try { window.print(); } catch (e) {} }, 60);
+    };
+    if (window.matchMedia) { try { var mq = window.matchMedia('print'); if (mq.addListener) mq.addListener(function (m) { if (!m.matches) document.body.classList.remove('c9-print-store'); }); } catch (e) {} }
+    window.onafterprint = function () { document.body.classList.remove('c9-print-store'); };
+    runCompare();
+    if (S.sales) runStore();
+  }
+
+  function est(d, b) {
+    var T = window.__TD__;
+    var fit = T.fitOf(d, b);
+    var daily = Math.max(1, Math.round(b.baseCustomers * fit / 100));
+    var sales = daily * 26 * b.avgPrice / 10000; // 만원
+    var fixed = (d.rent.monthly || 0) + (d.rent.maint || 0) + (b.staff || 0);
+    var net = sales * (1 - (b.costRate || 0) / 100) - fixed;
+    return { fit: fit, daily: daily, sales: sales, net: net, fixed: fixed, avgPrice: b.avgPrice, costRate: b.costRate };
+  }
+  function runCompare() {
+    var D = window.TD_DATA, T = window.__TD__; if (!D || !T) return;
+    var did = $('#td9District').value, bid = $('#td9Biz').value;
+    var d = D.DISTRICTS.filter(function (x) { return x.id === did; })[0];
+    var b = D.BUSINESS_TYPES.filter(function (x) { return x.id === bid; })[0];
+    if (!d || !b) return;
+    var e = est(d, b);
+    // 같은 시·도 평균
+    var peers = D.DISTRICTS.filter(function (x) { return x.sidoName === d.sidoName && x.kind !== 'preset'; });
+    var similar = peers.length ? peers.reduce(function (s, x) { return s + est(x, b).sales; }, 0) / peers.length : 0;
+    var all = D.DISTRICTS.filter(function (x) { return x.kind !== 'preset'; });
+    var allAvg = all.reduce(function (s, x) { return s + est(x, b).sales; }, 0) / all.length;
+    var hasPeers = similar > 0;
+    var comp = hasPeers ? similar : allAvg;
+    var vsComp = comp > 0 ? Math.round((e.sales / comp - 1) * 100) : 0;
+    var compLabel = hasPeers ? '같은 시·도 평균 대비' : '전국 평균 대비';
+    var vsAll = allAvg > 0 ? Math.round((e.sales / allAvg - 1) * 100) : 0;
+    $('#td9Out').innerHTML = '<div class="td9-kpi">' +
+      '<div><b>' + nf(e.daily) + '명</b><span>일 예상 손님(추정)</span></div>' +
+      '<div><b>' + wonMan(e.sales) + '원</b><span>월 예상 매출(추정)</span></div>' +
+      '<div><b>' + wonMan(e.net) + '원</b><span>월 예상 순수익(참고)</span></div>' +
+      '<div><b>' + e.fit + '점</b><span>업종 적합도</span></div>' +
+      '<div><b>' + (vsComp >= 0 ? '+' : '') + vsComp + '%</b><span>' + compLabel + '</span></div>' +
+      (hasPeers && !(compLabel === '전국 평균 대비') ? '<div><b>' + (vsAll >= 0 ? '+' : '') + vsAll + '%</b><span>전국 평균 대비</span></div>' : '') + '</div>' +
+      '<div class="td9-box ' + (vsComp >= 0 ? 'ok' : 'warn') + '" style="margin-top:10px"><h4><span class="td9-tag ' + (vsComp >= 0 ? 'ok' : 'warn') + '">참고 비교</span> ' + esc(d.short || d.name) + ' · ' + esc(b.name) + '</h4>' +
+      '<div style="font-size:.82rem;line-height:1.65">' + (hasPeers ? ('같은 시·도(' + esc(d.sidoName) + ')의 이 업종 평균 추정 매출은 <b>' + wonMan(similar) + '원</b>, ') : '특화 프리셋이라 같은 시·도 비교 대상이 없어 ') + '전국 평균은 <b>' + wonMan(allAvg) + '원</b>이에요. 이 동네는 ' + compLabel + ' <b>' + (vsComp >= 0 ? '+' : '') + vsComp + '%</b>' + (hasPeers ? ', 전국 평균 대비 <b>' + (vsAll >= 0 ? '+' : '') + vsAll + '%</b>' : '') + '예요. 객단가 ' + nf(b.avgPrice) + '원 · 원가율 ' + b.costRate + '% · 임대료 참고 월 ' + nf(d.rent.monthly) + '만 원.</div>' +
+      '<div class="td9-note">※ ' + esc(b.tip || '') + '</div></div>';
+  }
+
+  function promoText() {
+    var D = window.TD_DATA;
+    var b = D.BUSINESS_TYPES.filter(function (x) { return x.id === $('#td9Biz').value; })[0] || D.BUSINESS_TYPES[0];
+    var shop = ($('#td9Shop').value || '').trim() || '우리 가게';
+    var w = $('#td9Weather').value, day = $('#td9Day').value, slot = $('#td9Slot').value, ch = $('#td9Channel').value;
+    var offer = ($('#td9Offer').value || '').trim();
+    var W = { sunny: { k: '맑음', t: '햇살 좋은 날' }, cloudy: { k: '흐림', t: '구름 낀 날' }, rain: { k: '비', t: '비 오는 날' }, snow: { k: '눈', t: '눈 오는 날' }, hot: { k: '폭염', t: '더운 날' }, cold: { k: '한파', t: '추운 날' } }[w] || { k: '오늘', t: '오늘' };
+    var DAY = { mon: '월요일', tue: '화요일', wed: '수요일', thu: '목요일', fri: '금요일', sat: '토요일', sun: '일요일' }[day];
+    var SLOT = { morning: '오전', noon: '점심시간', afternoon: '오후', evening: '퇴근길 저녁', night: '밤' }[slot];
+    var hook = '';
+    if (w === 'rain') hook = '☔ 비 오는 날, 발길 멈추는 ' + b.name + ' 한 곳';
+    else if (w === 'snow') hook = '❄️ 눈 오는 날, 따뜻한 ' + b.name + ' 생각';
+    else if (w === 'hot') hook = '🔥 폭염엔 시원한 ' + b.name + ' 한 모금';
+    else if (w === 'cold') hook = '🥶 한파엔 따뜻한 ' + b.name;
+    else if (w === 'sunny') hook = '☀️ 햇살 좋은 ' + DAY + ', ' + b.name + '에서 잠깐';
+    else hook = '☁️ ' + DAY + ' ' + SLOT + ', ' + b.name + '과 함께';
+    var dayTag = (day === 'fri') ? '불금 한정 ' : (day === 'sat' || day === 'sun') ? '주말 한정 ' : (day === 'mon' || day === 'tue') ? '평일 한정 ' : (day === 'wed') ? '수요일 한정 ' : '목요일 한정 ';
+    var title = '[' + shop + '] ' + hook;
+    var body = '';
+    if (ch === 'sns') body = dayTag + SLOT + ' ' + shop + '에서 ' + b.name + ' 준비했어요.\n' + W.t + '에 딱 맞는 ' + (offer || '시즌 메뉴·서비스') + '를 챙겨 드려요.\n지금 바로 들러 주세요 — ' + shop + '.';
+    else if (ch === 'store') body = '오늘 ' + W.k + ' · ' + DAY + ' ' + SLOT + ' 한정\n' + (offer || '시즌 메뉴 할인') + '\n' + shop;
+    else body = '[' + shop + '] ' + DAY + ' ' + W.k + ' 맞이 안내 — ' + (offer || '시즌 혜택') + '. 오늘 ' + SLOT + '까지!';
+    var tags = '#' + shop.replace(/\s+/g, '') + ' #' + b.name.replace(/[^가-힣A-Za-z0-9]/g, '') + ' #' + W.k + (w === 'rain' || w === 'snow' ? '데이트' : '') + ' #' + DAY + ' #동네가게';
+    return { title: title, body: body, tags: tags };
+  }
+  function makePromo() {
+    mem.promo = { weather: $('#td9Weather').value, day: $('#td9Day').value, slot: $('#td9Slot').value, channel: $('#td9Channel').value, offer: $('#td9Offer').value, shop: $('#td9Shop').value };
+    saveLS(mem);
+    var p = promoText();
+    $('#td9PromoOut').innerHTML = '<div class="td9-box ok" style="margin-top:10px"><h4><span class="td9-tag ok">생성 문구</span></h4><div class="td9-pre" id="td9PromoText">' + esc(p.title + '\n' + p.body + '\n' + p.tags) + '</div></div>';
+    // sync shop name to compare form
+    if (mem.promo.shop) runCompare();
+  }
+  function copyText(txt, msg) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(msg); }); else fallback(txt, msg); } catch (e) { fallback(txt, msg); }
+  }
+  function fallback(txt, msg) { try { var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg); } catch (e) {} }
+  function toast(msg) { try { var d = document.createElement('div'); d.textContent = msg; d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0F1E46;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.8rem;z-index:9999'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); } catch (e) {} }
+
+  function runStore() {
+    var D = window.TD_DATA;
+    var b = D.BUSINESS_TYPES.filter(function (x) { return x.id === $('#ts9Biz').value; })[0] || D.BUSINESS_TYPES[0];
+    var name = ($('#ts9Name').value || '').trim() || '내 점포';
+    var sales = Number($('#ts9Sales').value) || 0, price = Number($('#ts9Price').value) || 0, days = Math.max(1, Number($('#ts9Days').value) || 26);
+    var repeat = Math.max(0, Math.min(100, Number($('#ts9Repeat').value) || 0));
+    var peak = Math.max(0, Math.min(100, Number($('#ts9Peak').value) || 0));
+    var deliv = Math.max(0, Math.min(100, Number($('#ts9Deliv').value) || 0));
+    var sheet = $('#c9StoreSheet');
+    if (!sales || !price) { sheet.innerHTML = '<div class="td9-box warn">월 매출과 객단가를 먼저 넣어 주세요.</div>'; return; }
+    mem.store = { name: name, biz: b.id, sales: sales, price: price, days: days, repeat: repeat, peak: peak, deliv: deliv }; saveLS(mem);
+    var dailySales = sales / days * 10000 / 10000; // 만원
+    var dailyCust = Math.max(0, Math.round(sales * 10000 / price / days));
+    var monthlyCust = dailyCust * days;
+    var repCust = Math.round(monthlyCust * repeat / 100), newCust = monthlyCust - repCust;
+    var perHour = Math.round(dailyCust / 10 * 10) / 10;
+    var weekend = sales * peak / 100, weekday = sales - weekend;
+    var delivSales = sales * deliv / 100;
+    var priceIdx = Math.min(100, Math.round(price / b.avgPrice * 60));
+    var repeatIdx = Math.min(100, Math.round(repeat / 40 * 100));
+    var balIdx = Math.max(0, 100 - Math.abs(45 - peak) * 2);
+    var delivIdx = Math.max(0, 100 - Math.abs(20 - deliv) * 2);
+    var score = Math.round(0.3 * priceIdx + 0.35 * repeatIdx + 0.2 * balIdx + 0.15 * delivIdx);
+    var grade = score >= 85 ? '우수' : score >= 70 ? '양호' : score >= 55 ? '보완 필요' : '점검 필요';
+    var tips = [];
+    tips.push(price >= b.avgPrice ? '객단가는 업종 참고 평균(' + nf(b.avgPrice) + '원) 이상이에요 — 구성·서비스로 가치를 느끼게 해 주세요.' : '객단가가 업종 참고 평균(' + nf(b.avgPrice) + '원)보다 낮아요 — 세트·추가 메뉴로 객단가를 올려 볼 수 있어요.');
+    tips.push(repeat >= 30 ? '재방문 비중 ' + repeat + '%로 안정적이에요. 단골 혜택으로 유지해 보세요.' : '재방문 비중 ' + repeat + '%로 낮은 편이에요. 첫 방문 후 7일 내 재방문 혜택을 검토해 보세요.');
+    tips.push(peak > 60 ? '주말 매출 비중이 ' + peak + '%로 높아요 — 평일 프로모션으로 균형을 맞춰 보세요.' : peak < 25 ? '주말 비중이 ' + peak + '%로 낮아요 — 주말 가족·나들이 손님을 겨냥해 보세요.' : '주말·평일 매출 비중이 비교적 균형(주말 ' + peak + '%)이에요.');
+    tips.push(deliv >= 35 ? '배달·포장 비중 ' + deliv + '%로 높아요 — 포장재·배달 수수료가 남는 돈에 미치는 영향을 점검하세요.' : deliv > 0 ? '배달·포장 비중 ' + deliv + '%예요. 배달 수수료를 뺀 실제 마진을 확인해 보세요.' : '배달·포장 비중이 없어요 — 홀 매출 의존도를 낮출 포장 옵션을 검토해 보세요.');
+    var today = new Date().toISOString().slice(0, 10);
+    sheet.dataset.ready = '1';
+    sheet.innerHTML =
+      '<h3>점포 단위 소비 지능 리포트 — ' + esc(name) + '</h3>' +
+      '<div class="sub">' + esc(b.name) + ' · 작성일 ' + today + ' · 상권해독 v2.1 (입력값 기반 추정)</div>' +
+      '<div style="margin-top:10px"><span class="td9-score">' + score + '</span> <span class="td9-tag ' + (score >= 70 ? 'ok' : score >= 55 ? 'warn' : 'bad') + '">소비 지능 ' + grade + '</span></div>' +
+      '<table><tbody>' +
+      '<tr><th>월 매출 / 일 매출(추정)</th><td>' + nf(sales) + '만 원 / ' + nf(sales / days) + '만 원</td></tr>' +
+      '<tr><th>객단가 · 업종 참고 평균</th><td>' + nf(price) + '원 · ' + nf(b.avgPrice) + '원 (지수 ' + priceIdx + ')</td></tr>' +
+      '<tr><th>일 손님 / 월 손님</th><td>' + nf(dailyCust) + '명 / ' + nf(monthlyCust) + '명</td></tr>' +
+      '<tr><th>시간당 손님 (10시간 가정)</th><td>' + perHour + '명</td></tr>' +
+      '<tr><th>재방문 / 신규 손님(월)</th><td>' + nf(repCust) + '명 (' + repeat + '%) / ' + nf(newCust) + '명</td></tr>' +
+      '<tr><th>주말 / 평일 매출</th><td>' + nf(weekend) + '만 원 (' + peak + '%) / ' + nf(weekday) + '만 원</td></tr>' +
+      '<tr><th>배달·포장 매출</th><td>' + nf(delivSales) + '만 원 (' + deliv + '%)</td></tr>' +
+      '<tr><th>소비 지능 점수 구성</th><td>객단가 ' + priceIdx + ' · 재방문 ' + repeatIdx + ' · 주말 균형 ' + balIdx + ' · 배달 분산 ' + delivIdx + ' → ' + score + '점</td></tr>' +
+      '</tbody></table>' +
+      '<div style="margin-top:12px"><b style="font-size:.86rem">한 줄 조언</b>' +
+      tips.map(function (t) { return '<div class="td9-note" style="margin-top:4px">· ' + esc(t) + '</div>'; }).join('') +
+      '</div>' +
+      '<div class="td9-note" style="margin-top:12px">※ 이 리포트는 입력한 숫자로 계산한 추정 참고자료이며 실제 매출·손익의 확정치가 아닙니다. 세무·회계·투자 판단은 전문가와 확인하세요. · 상권해독 (TradeDecode) v2.1 · 무료 · 서버 전송 0건</div>';
+  }
+
+  var waiting = setInterval(function () { if (window.__TD__ && window.TD_DATA) { clearInterval(waiting); setup(); } }, 120);
+  setTimeout(function () { clearInterval(waiting); try { setup(); } catch (e) {} }, 4000);
+})();
+</script>
+
 </body>
 </html>

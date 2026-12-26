@@ -1,7 +1,7 @@
 /* 상권해독 (TradeDecode) v2.0 — 오프라인 셸 서비스워커
- * CACHE_NAME: tradedecode-shell-v2.0.0 (network-first · 구 캐시 전부 삭제 · 오프라인 재로드 지원) */
+ * CACHE_NAME: tradedecode-shell-v2.1.0 (network-first · 구 캐시 전부 삭제 · 오프라인 재로드 지원) */
 'use strict';
-var CACHE_NAME = 'tradedecode-shell-v2.0.0';
+var CACHE_NAME = 'tradedecode-shell-v2.1.0';
 var CACHE_PREFIX = 'tradedecode-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
