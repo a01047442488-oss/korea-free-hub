@@ -117,6 +117,24 @@
   function byId(id) { for (var i = 0; i < D.listings.length; i++) if (D.listings[i].id === id) return D.listings[i]; return null; }
 
   /* ────────────────────────────────────────────
+   * 1-B. 접근 코드 잠금(파일럿) 헬퍼 — gate.js(window.PSJGate) 연동
+   *      무료: 물건 목록·무료 미리보기 3건 상세·가이드·리스크·로드맵
+   *      잠금: 프리미엄 물건 상세(29건)·3대 수익 시뮬레이터·2~10강
+   * ──────────────────────────────────────────── */
+  var FREE_PREVIEW_N = 3;
+  var _freePreviewIds = null;
+  function gateUnlocked() { return !!(window.PSJGate && window.PSJGate.isUnlocked()); }
+  function openGate(reason) { if (window.PSJGate && window.PSJGate.openModal) window.PSJGate.openModal({ reason: reason || 'generic' }); }
+  function freePreviewIds() {
+    if (!_freePreviewIds) {
+      _freePreviewIds = D.listings.slice().sort(function (a, b) { return scoreListing(b) - scoreListing(a); })
+        .slice(0, FREE_PREVIEW_N).map(function (l) { return l.id; });
+    }
+    return _freePreviewIds;
+  }
+  function isListingLocked(id) { return !gateUnlocked() && freePreviewIds().indexOf(id) < 0; }
+
+  /* ────────────────────────────────────────────
    * 2. 상태
    * ──────────────────────────────────────────── */
   var state = {
@@ -144,7 +162,7 @@
    * 3. 탭 전환
    * ──────────────────────────────────────────── */
   function setTab(name, opts) {
-    var names = ['radar', 'sim', 'guide', 'risk', 'roadmap', 'about'];
+    var names = ['radar', 'lectures', 'sim', 'guide', 'risk', 'roadmap', 'about'];
     if (names.indexOf(name) < 0) name = 'radar';
     state.tab = name;
     $$('.tabbtn').forEach(function (b) {
@@ -196,10 +214,11 @@
     var d = daysLeft(l);
     var urgent = d !== null && d >= 0 && d <= 7;
     var saved = state.saved.indexOf(l.id) >= 0;
+    var locked = isListingLocked(l.id);
     if (mini) {
       return '' +
-        '<article class="lcard" data-id="' + esc(l.id) + '">' +
-          '<div class="lcard-top"><span class="type-badge ' + TYPE_CLASS[l.type] + '">' + (l.emoji || '') + ' ' + esc(TYPE_LABEL[l.type]) + '</span></div>' +
+        '<article class="lcard' + (locked ? ' is-locked' : '') + '" data-id="' + esc(l.id) + '">' +
+          '<div class="lcard-top"><span class="type-badge ' + TYPE_CLASS[l.type] + '">' + (l.emoji || '') + ' ' + esc(TYPE_LABEL[l.type]) + '</span>' + (locked ? '<span class="lock-chip">🔒 잠금</span>' : '') + '</div>' +
           '<h3>' + esc(l.name) + '</h3>' +
           '<div class="lcard-metrics">' +
             '<div><span>최저가</span><strong>' + fmtEok(l.minBid) + '</strong></div>' +
@@ -208,17 +227,18 @@
           '</div>' +
           '<div class="lcard-foot">' +
             '<button type="button" class="btn btn-ghost btn-save is-saved" data-save="' + esc(l.id) + '">★ 저장됨</button>' +
-            '<button type="button" class="btn btn-primary" data-detail="' + esc(l.id) + '">상세</button>' +
+            '<button type="button" class="btn btn-primary' + (locked ? ' btn-detail-lock' : '') + '" data-detail="' + esc(l.id) + '">' + (locked ? '🔒 상세' : '상세') + '</button>' +
           '</div>' +
         '</article>';
     }
     return '' +
-      '<article class="lcard" data-id="' + esc(l.id) + '">' +
+      '<article class="lcard' + (locked ? ' is-locked' : '') + '" data-id="' + esc(l.id) + '">' +
         '<div class="lcard-top">' +
           '<span class="type-badge ' + TYPE_CLASS[l.type] + '">' + (l.emoji || '') + ' ' + esc(TYPE_LABEL[l.type]) + '</span>' +
           '<span class="status-badge ' + (l.status === '신건' ? 'st-new' : '') + '">' + esc(statusLabel(l)) + '</span>' +
           (urgent ? '<span class="status-badge st-urgent">⏰ ' + (d === 0 ? '오늘' : 'D-' + d) + '</span>' : '') +
           '<span class="status-badge" title="추천 점수">추천 ' + scoreListing(l) + '</span>' +
+          (locked ? '<span class="lock-chip">🔒 접근 코드</span>' : '<span class="lock-chip lock-chip-free">무료 미리보기</span>') +
         '</div>' +
         '<h3>' + esc(l.name) + '</h3>' +
         '<p class="lcard-addr">' + esc(l.addr) + (l.road ? '<br>' + esc(l.road) : '') + '</p>' +
@@ -237,7 +257,7 @@
         '<div class="lcard-foot">' +
           '<span class="lcard-date' + (urgent ? ' urgent' : '') + '">' + esc(l.court) + ' · ' + esc(dateLabel(l)) + '</span>' +
           '<button type="button" class="btn btn-ghost btn-save' + (saved ? ' is-saved' : '') + '" data-save="' + esc(l.id) + '">' + (saved ? '★ 저장됨' : '☆ 관심 저장') + '</button>' +
-          '<button type="button" class="btn btn-primary" data-detail="' + esc(l.id) + '">상세</button>' +
+          '<button type="button" class="btn btn-primary' + (locked ? ' btn-detail-lock' : '') + '" data-detail="' + esc(l.id) + '">' + (locked ? '🔒 상세' : '상세') + '</button>' +
         '</div>' +
       '</article>';
   }
@@ -279,6 +299,17 @@
     }
     var cnt = $('#radarCount'); if (cnt) cnt.textContent = list.length + '건';
     renderSaved();
+    var strip = $('#radarLockStrip');
+    if (strip) {
+      var unlocked = gateUnlocked();
+      strip.hidden = unlocked;
+      if (!unlocked) {
+        var freeN = freePreviewIds().length;
+        var lt = $('#radarLockTitle'), ld = $('#radarLockDesc');
+        if (lt) lt.textContent = '프리미엄 물건 상세 ' + (D.listings.length - freeN) + '건은 접근 코드 전용입니다';
+        if (ld) ld.textContent = '무료 미리보기 ' + freeN + '건은 코드 없이 상세를 볼 수 있고, 나머지 ' + (D.listings.length - freeN) + '건의 상세(3대 수익 대안·권리 태그)와 3대 수익 시뮬레이터는 접근 코드 인증 후 열립니다.';
+      }
+    }
   }
 
   function renderSaved() {
@@ -337,6 +368,7 @@
   function openDetail(id) {
     var l = byId(id);
     if (!l) return;
+    if (isListingLocked(id)) { openGate('listing'); return; }
     state.detailId = id;
     renderDetail(id);
     var m = $('#detailModal');
@@ -374,16 +406,20 @@
         '<div><span>예상 연 발전량</span><strong>' + Math.round(k.kw * 365 * sim.hours).toLocaleString('ko-KR') + ' kWh</strong></div>' +
       '</div>' +
       '<p class="detail-note">' + esc(l.note) + '</p>' +
-      '<div class="detail-section"><h4>3가지 수익 대안 미리보기 (기준 시나리오 · 기본 가정)</h4><div class="mini-alt">' +
-        '<div><h5>① 직접 설치형</h5><b>' + fmtEok(base.alt.direct.cumNet) + '</b><p>20년 누적 순수익<br>초기 순투자 ' + fmtEok(base.alt.direct.equity) + ' · BEP ' + bepText(base.alt.direct.bep) + '</p></div>' +
-        '<div><h5>② 지붕·부지 임대형</h5><b>' + fmtEok(base.alt.lease.annualAvg) + '/년</b><p>연 임대료 평균 (kW×' + sim.roofRent.toLocaleString('ko-KR') + '원, 선지급 ' + (sim.prepaid || '없음') + ')<br>초기 태양광 투자 0원</p></div>' +
-        '<div><h5>③ 복합 이중 수익형</h5><b>' + fmtEok(base.alt.dual.cumNet) + '</b><p>본업 임대 + 지붕 발전<br>초기 순투자 ' + fmtEok(base.alt.dual.equity) + ' · BEP ' + bepText(base.alt.dual.bep) + '</p></div>' +
-      '</div></div>' +
+      (gateUnlocked()
+        ? ('<div class="detail-section"><h4>3가지 수익 대안 미리보기 (기준 시나리오 · 기본 가정)</h4><div class="mini-alt">' +
+            '<div><h5>① 직접 설치형</h5><b>' + fmtEok(base.alt.direct.cumNet) + '</b><p>20년 누적 순수익<br>초기 순투자 ' + fmtEok(base.alt.direct.equity) + ' · BEP ' + bepText(base.alt.direct.bep) + '</p></div>' +
+            '<div><h5>② 지붕·부지 임대형</h5><b>' + fmtEok(base.alt.lease.annualAvg) + '/년</b><p>연 임대료 평균 (kW×' + sim.roofRent.toLocaleString('ko-KR') + '원, 선지급 ' + (sim.prepaid || '없음') + ')<br>초기 태양광 투자 0원</p></div>' +
+            '<div><h5>③ 복합 이중 수익형</h5><b>' + fmtEok(base.alt.dual.cumNet) + '</b><p>본업 임대 + 지붕 발전<br>초기 순투자 ' + fmtEok(base.alt.dual.equity) + ' · BEP ' + bepText(base.alt.dual.bep) + '</p></div>' +
+          '</div></div>')
+        : ('<div class="detail-section"><h4>3가지 수익 대안 미리보기</h4><div class="lock-teaser"><b>🔒 접근 코드로 열립니다</b><p>20년 현금흐름·손익분기(BEP)·3대 수익 대안 비교는 접근 코드 인증 후 확인할 수 있습니다. 이 물건은 무료 미리보기 3건에 포함되어 기본 정보와 유의 태그를 먼저 볼 수 있습니다.</p><button type="button" class="btn btn-primary btn-sm" data-open-gate="listing">접근 코드 입력</button></div></div>')) +
       '<div class="detail-section"><h4>권리·현황 태그</h4><div class="lcard-tags">' + tagsHtml(l) + '</div>' +
         (warnTags.length ? '<p class="detail-warn">⚠ 유의 태그: ' + esc(warnTags.join(', ')) + ' — 낙찰 전 등기부등본·현황조사서·물건명세서로 반드시 확인하세요.</p>' : '<p class="detail-note">특별한 위험 태그가 없는 물건입니다. 다만 현황조사서·등기부등본 확인은 필수입니다.</p>') +
       '</div>' +
       '<div class="btn-row">' +
-        '<button type="button" class="btn btn-primary" data-sim-id="' + esc(l.id) + '"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#spi-calc"/></svg> 이 물건으로 시뮬레이터 열기</button>' +
+        (gateUnlocked()
+          ? '<button type="button" class="btn btn-primary" data-sim-id="' + esc(l.id) + '"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#spi-calc"/></svg> 이 물건으로 시뮬레이터 열기</button>'
+          : '<button type="button" class="btn btn-soft" data-open-gate="sim">🔒 시뮬레이터는 접근 코드 전용</button>') +
         '<button type="button" class="btn btn-ghost btn-save' + (saved ? ' is-saved' : '') + '" data-save="' + esc(l.id) + '">' + (saved ? '★ 저장됨' : '☆ 관심 저장') + '</button>' +
         '<button type="button" class="btn btn-ghost" id="detailClose2">닫기</button>' +
       '</div>';
@@ -402,6 +438,7 @@
       var b = e.target.closest ? e.target.closest('[data-sim-id], #detailClose2') : null;
       if (!b) return;
       if (b.id === 'detailClose2') { closeDetail(); return; }
+      if (!gateUnlocked()) { closeDetail(); openGate('sim'); return; }
       var id = b.getAttribute('data-sim-id');
       closeDetail();
       applyListingToSim(id);
@@ -1390,8 +1427,27 @@
     if (state.sim) recompute();
   }
 
+  function applyGateUI() {
+    var unlocked = gateUnlocked();
+    var simBody = $('#simBody'), simLock = $('#simLockPanel');
+    if (simBody) simBody.hidden = !unlocked;
+    if (simLock) simLock.hidden = unlocked;
+    if (state.detailId) closeDetail();
+    renderRadar();
+  }
+
+  function initQueryTab() {
+    try {
+      var t0 = new URLSearchParams(location.search).get('tab');
+      if (t0 && ['radar', 'lectures', 'sim', 'guide', 'risk', 'roadmap', 'about'].indexOf(t0) >= 0) {
+        setTab(t0, { scroll: false });
+      }
+    } catch (e) { /* ignore */ }
+  }
+
   function init() {
     initTabs();
+    initQueryTab();
     initHero();
     initFilters();
     initRadarDelegation();
@@ -1408,7 +1464,8 @@
     initBackup();
     initTopActions();
     initSWGuard();
-    renderRadar();
+    applyGateUI();
+    window.addEventListener('psj-gate-change', applyGateUI);
     recompute();
     writeSimToDOM();
   }
