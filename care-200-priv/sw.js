@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'care-200-priv-v1';
+var CACHE_NAME = 'care-200-priv-v2';
 var CACHE_PREFIX = 'care-200-priv-';
 var SHELL_FILES = [
   './',

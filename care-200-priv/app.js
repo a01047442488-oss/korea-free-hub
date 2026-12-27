@@ -13,7 +13,7 @@
   var AUTH_SALT = '10faacdbb421a44d762c4785';
   var AUTH_HASH = 'a01c95d5f37b1c80a0713f7cb1d8e5869d459962ec973acf12b0cbfd893c5761';
   var KEY_PREFIX = 'longevity200.';
-  var APP_VERSION = '1.1';
+  var APP_VERSION = '1.2';
 
   /* --------------------------------------------------------------------------
      1. SHA-256 (동기 구현, 외부 라이브러리 없음)
@@ -628,7 +628,9 @@
   function authKey() { return KEY_PREFIX + 'auth'; }
   function isUnlocked() {
     try {
-      return localStorage.getItem(authKey()) === AUTH_HASH || sessionStorage.getItem(authKey()) === AUTH_HASH;
+      /* 열 때마다 비밀번호를 다시 확인해요 — 현재 탭 세션(sessionStorage)만 인정하고
+         예전 '자동 로그인 유지'(localStorage) 값은 쓰지 않아요. */
+      return sessionStorage.getItem(authKey()) === AUTH_HASH;
     } catch (e) { return false; }
   }
   function wipeAppView() {
@@ -643,7 +645,6 @@
     $('#lock').hidden = false;
     var pw = $('#lockPw');
     if (pw) { pw.value = ''; pw.type = 'password'; var tg = $('#pwToggle'); if (tg) tg.textContent = '보기'; }
-    var rm = $('#rememberMe'); if (rm) rm.checked = false;
     var err = $('#lockErr'); if (err) { err.hidden = true; err.textContent = ''; }
   }
   function lockNow() {
@@ -680,13 +681,9 @@
     var hash = sha256Hex(AUTH_SALT + ':' + val).toLowerCase();
     if (hash === AUTH_HASH) {
       try {
-        if ($('#rememberMe').checked) {
-          localStorage.setItem(authKey(), AUTH_HASH);
-          sessionStorage.removeItem(authKey());
-        } else {
-          sessionStorage.setItem(authKey(), AUTH_HASH);
-          localStorage.removeItem(authKey());
-        }
+        /* 항상 현재 탭 세션에만 잠금 해제 표시 — 이 기기에 영구 저장하지 않아요. */
+        sessionStorage.setItem(authKey(), AUTH_HASH);
+        localStorage.removeItem(authKey());
       } catch (e) {}
       errEl.hidden = true; errEl.textContent = '';
       pwInput.value = '';
@@ -2631,6 +2628,8 @@
      25. 초기화
      -------------------------------------------------------------------------- */
   function initLock() {
+    /* 이전 버전의 '자동 로그인 유지' 값이 남아 있으면 바로 지워요. */
+    try { localStorage.removeItem(authKey()); } catch (e) {}
     var form = $('#lockForm');
     form.addEventListener('submit', function (e) { e.preventDefault(); tryUnlock(); });
     $('#pwToggle').addEventListener('click', function () {
