@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>임대차 프로 자문 (LeaseMaru AI) v2.0 — 상가·오피스 임대차 포트폴리오 4인 에이전트 어드바이저·임대 운영 데스크</title>
+<title>임대차 프로 자문 (LeaseMaru AI) v2.1 — 상가·오피스 임대차 포트폴리오 4인 에이전트 어드바이저·임대 운영 데스크·용역·관리비 계약 누수 점검</title>
 <meta name="description" content="상가·오피스 임대차 포트폴리오를 4인 에이전트 워크플로(전략가→포트폴리오 분석가→갱신 이벤트 매니저→관리비 감사관)로 점검하고, 갱신·축소·이전·해지 3년 총비용 시뮬레이션과 관리비(CAM) 증감률 감사, 의사결정 메모(HTML·TXT·CSV·인쇄)를 무료로 제공하는 브라우저 기반 도구. v2.0 임대 운영 데스크 — 세입자 통합 카드(수리·민원·연체·임장 노쇼), 계약서 정보 추출·공실·수납/미납 대조·점검 누락, 공실·임대 관리 운영 에이전트 패키지.">
 <meta name="theme-color" content="#0F233D">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -436,6 +436,49 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
 .lpo-exp li.warn{border-color:var(--amber-line);background:var(--amber-soft)}
 .lpo-exp li.danger{border-color:var(--danger-line);background:var(--danger-soft)}
 
+/* ===== v2.1 신규 08 (건물 용역·관리비 계약 누수 점검) — lk- 접두사 ===== */
+.lk-summary{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.lk-stat{border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:#fff; min-width:0}
+.lk-stat span{display:block; font-size:11.5px; font-weight:700; color:var(--muted)}
+.lk-stat b{display:block; font-size:clamp(17px,1.8vw,21px); font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.3; overflow-wrap:anywhere}
+.lk-stat small{display:block; font-size:11px; color:var(--muted); line-height:1.45}
+.lk-alerts{display:flex; flex-direction:column; gap:6px; margin-top:12px}
+.lk-alert{display:flex; gap:8px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:8px 11px; font-size:12.3px; font-weight:700; line-height:1.55; background:#fff; word-break:keep-all; overflow-wrap:anywhere}
+.lk-alert.urgent{border-color:#F3B5B5; background:#FEF2F2; color:#9B1C1C}
+.lk-alert.warn{border-color:#EAD7A5; background:#FEFAE9; color:#7A5413}
+.lk-alert.ok{border-color:#BFE3D0; background:#F3FBF6; color:#1E6B48}
+.lk-table{width:100%; border-collapse:collapse; min-width:780px; font-size:12.5px}
+.lk-table th,.lk-table td{padding:7px 8px; border-bottom:1px solid var(--line); text-align:right; vertical-align:middle; font-variant-numeric:tabular-nums}
+.lk-table th{background:var(--paper2); font-size:11px; font-weight:800; color:var(--navy2); letter-spacing:.02em; white-space:nowrap}
+.lk-table th:first-child,.lk-table td:first-child{text-align:left}
+.lk-table tr:last-child td{border-bottom:0}
+.lk-table td input[type="text"],.lk-table td input[type="number"],.lk-table td input[type="date"]{border:1px solid var(--line2); border-radius:8px; padding:5px 7px; font-size:12px; font-weight:700; color:var(--navy); background:#fff; width:100%; min-width:86px}
+.lk-table td input[type="text"]{text-align:left; min-width:150px}
+.lk-table td input[type="number"]{text-align:right}
+.lk-table td input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 2px rgba(184,147,74,.16)}
+.lk-table tr.is-over td{background:#FDF1ED}
+.lk-table tr.is-soon td{background:#FEF8EA}
+.lk-table tr.is-dup td{background:#F3F1FF}
+.lk-dday{font-weight:900; white-space:nowrap}
+.lk-dday.over{color:#B42318}
+.lk-dday.soon{color:#8A5A00}
+.lk-dday.ok{color:#1E6B48}
+.lk-dup{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; white-space:nowrap; cursor:pointer}
+.lk-dup input{width:16px; height:16px; accent-color:var(--gold)}
+.lk-del{border:1px solid var(--line2); background:#fff; border-radius:8px; padding:4px 8px; font-size:11.5px; font-weight:800; color:#9B1C1C; cursor:pointer; white-space:nowrap}
+.lk-del:hover{background:#FEF2F2; border-color:#F3B5B5}
+.lk-add{display:grid; grid-template-columns:1.5fr .8fr 1fr .9fr auto; gap:8px; align-items:end; margin-top:14px}
+.lk-add-dup .lk-dupbox{display:flex; align-items:center; gap:6px; min-height:34px; font-size:12px; font-weight:700; color:var(--navy); border:1px solid var(--line2); border-radius:9px; padding:6px 9px; background:#fff}
+.lk-add-dup .lk-dupbox input{width:16px; height:16px; accent-color:var(--gold)}
+.lk-rec{margin-top:16px}
+.lk-rec h3{margin:0 0 8px; font-size:15px; font-weight:800; color:var(--navy); letter-spacing:-.01em}
+.lk-recs{display:flex; flex-direction:column; gap:6px}
+.lk-rec-item{border:1px solid var(--line); border-radius:12px; padding:9px 12px; background:#fff; font-size:12.5px; line-height:1.6; font-weight:600; color:var(--navy); display:flex; gap:8px; align-items:flex-start; word-break:keep-all; overflow-wrap:anywhere}
+.lk-rec-item .lk-tag{flex:none; font-size:11px; font-weight:900; border-radius:999px; padding:2px 8px; background:var(--gold-soft); color:var(--gold-deep); border:1px solid #E7D6B0; white-space:nowrap}
+.lk-rec-item b{font-weight:900}
+.lk-actions{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+@media(max-width:860px){.lk-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.lk-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.lk-add{grid-template-columns:minmax(0,1fr)}}
 </style>
   <script src="../shared/pwa-install.js" defer data-app="임대차 프로 자문" data-adopt="1"></script>
 </head>
@@ -448,7 +491,7 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
       <img class="logo" src="./icons/icon-192.png" alt="" width="36" height="36">
       <div class="brand-txt">
         <h1>임대차 프로 자문<span>.</span></h1>
-        <p>LEASE PORTFOLIO ADVISOR · LEASEMARU AI · v2.0</p>
+        <p>LEASE PORTFOLIO ADVISOR · LEASEMARU AI · v2.1</p>
       </div>
     </a>
     <div class="top-actions">
@@ -467,7 +510,8 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
     <a href="#secExport"><b>05</b>의사결정 메모</a>
     <a href="#secBench"><b>06</b>글로벌·국내 비교</a>
     <a href="#secOps"><b>07</b>임대 운영 데스크</a>
-    <a href="#secDisclaimer"><b>08</b>정직한 안내</a>
+    <a href="#secLeak"><b>08</b>용역·관리비 누수</a>
+    <a href="#secDisclaimer"><b>09</b>정직한 안내</a>
   </div>
 </nav>
 
@@ -1017,6 +1061,50 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
     <p class="hint">※ 임대 운영 데스크는 입력값으로 계산·문구를 만드는 참고 도구이며 법률·세무 자문이 아닙니다. 실제 통지·계약·정산은 계약서 원문과 전문가 검토로 확인하세요. 입력 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
   </section>
 
+  <!-- ================= 08 SERVICE CONTRACT LEAK CHECK (v2.1 · 48회차 ④ MARC형) ================= -->
+  <section class="block wrap" id="secLeak" aria-labelledby="leakH">
+    <div class="sec-head">
+      <div class="sec-head-l">
+        <span class="sec-no">08 · SERVICE CONTRACT LEAK CHECK</span>
+        <h2 id="leakH">건물 용역·관리비 계약 누수 점검</h2>
+        <p class="sec-sub">경비·청소·엘리베이터·방역·보험 등 <strong>건물 용역 계약 항목별 월 비용·만기·중복 여부</strong>를 넣으면 연간 합계, <strong>만기 D-Day 경고</strong>, <strong>절감 가능 항목 추천</strong>을 계산합니다. CSV 저장·복사로 건물주·관리단에 그대로 보낼 수 있어요.</p>
+      </div>
+      <div class="lk-actions no-print">
+        <button type="button" class="btn btn-gold-soft btn-sm" id="lkPresetBtn">표준 예시 8개 항목 불러오기</button>
+        <button type="button" class="btn btn-soft btn-sm" id="lkCsvBtn">📊 CSV 저장</button>
+        <button type="button" class="btn btn-soft btn-sm" id="lkCopyBtn">📋 요약 복사</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lk-summary" id="lkSummary" aria-live="polite"></div>
+      <div class="lk-alerts" id="lkAlerts"></div>
+
+      <div class="table-wrap">
+        <table class="lk-table" id="lkTable">
+          <thead>
+            <tr><th>계약 항목</th><th>월 비용 (원)</th><th>연 비용 (원)</th><th>만기일</th><th>D-Day</th><th>중복 여부</th><th></th></tr>
+          </thead>
+          <tbody id="lkBody"></tbody>
+        </table>
+      </div>
+      <div id="lkEmpty" class="hint" hidden>아직 용역 계약이 없습니다. 위의 <strong>표준 예시 8개 항목 불러오기</strong>로 시작하거나 아래에서 직접 추가하세요.</div>
+
+      <form class="lk-add no-print" id="lkAddForm" autocomplete="off" novalidate>
+        <label class="fld"><span>계약 항목 (직접 입력 또는 목록 선택)</span><input type="text" id="lkAddName" maxlength="40" list="lkPresetList" placeholder="예: 경비·보안 용역"></label>
+        <label class="fld"><span>월 비용 (원)</span><input type="number" id="lkAddMonthly" min="0" step="1000" inputmode="numeric" placeholder="예: 1800000"></label>
+        <label class="fld"><span>만기일</span><input type="date" id="lkAddExpiry"></label>
+        <label class="fld lk-add-dup"><span>중복 여부</span><span class="lk-dupbox"><input type="checkbox" id="lkAddDup"> <span>같은 항목이 2건 이상</span></span></label>
+        <button type="submit" class="btn btn-navy btn-sm" id="lkAddBtn">＋ 계약 추가</button>
+        <datalist id="lkPresetList"></datalist>
+      </form>
+
+      <div class="lk-rec" id="lkRec" aria-live="polite"></div>
+
+      <p class="hint">※ <strong>외부 회계·관리비 시스템 API를 연동하지 않습니다</strong> — 입력하신 값으로 계산한 참고용 추정입니다. ‘절감 가능’ 금액은 업계 통상 절감률(항목별 10~20%)을 가정한 확인 후보일 뿐 실제 절감 확정액이 아닙니다. 갱신·해지 전 계약서 원문과 견적을 확인하세요.</p>
+    </div>
+  </section>
+
   <!-- ================= 07 DISCLAIMER ================= -->
   <section class="block wrap" id="secDisclaimer" aria-labelledby="discH">
     <div class="disc-card">
@@ -1046,7 +1134,7 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
         <div class="pgg-grid">
           <section class="pgg-block">
             <h3 class="pgg-h"><span class="pgg-chip">1</span>이 플랫폼은?</h3>
-            <p class="pgg-p">임대차 프로 자문(LeaseMaru AI)은 상가·오피스·물류 <strong>임대차 포트폴리오를 4인 에이전트 워크플로</strong>(전략가 → 포트폴리오 분석가 → 갱신 이벤트 매니저 → 관리비(CAM) 감사관)로 점검하는 무료 웹 앱이에요. 갱신·축소·이전·해지 4가지 시나리오의 <strong>3년 총비용</strong>을 인라인 SVG 차트로 비교하고, 관리비 항목별 전년 대비 증감률로 이상 항목을 표시한 뒤, <strong>의사결정 메모(HTML·TXT·CSV·인쇄)</strong>로 정리합니다. 모든 계산은 이 브라우저 안에서만 처리되고 입력 내용은 서버로 전송되지 않아요. <strong>v2.0 임대 운영 데스크</strong>에서는 세입자별 수리·민원·연체·임장 노쇼 통합 카드, 계약서 정보 추출·공실·수납/미납 대조·점검 누락 감지, 공실·임대 관리 운영 에이전트(문의·만기·수선) 패키지를 더했습니다.</p>
+            <p class="pgg-p"><strong>v2.1 신규</strong> — <strong>08 건물 용역·관리비 계약 누수 점검</strong>: 경비·청소·엘리베이터·방역·보험 등 계약 항목별 월 비용·만기·중복 여부를 넣으면 연간 합계·만기 D-Day 경고·절감 가능 항목 추천을 계산하고 CSV·요약 복사로 내보냅니다. 임대차 프로 자문(LeaseMaru AI)은 상가·오피스·물류 <strong>임대차 포트폴리오를 4인 에이전트 워크플로</strong>(전략가 → 포트폴리오 분석가 → 갱신 이벤트 매니저 → 관리비(CAM) 감사관)로 점검하는 무료 웹 앱이에요. 갱신·축소·이전·해지 4가지 시나리오의 <strong>3년 총비용</strong>을 인라인 SVG 차트로 비교하고, 관리비 항목별 전년 대비 증감률로 이상 항목을 표시한 뒤, <strong>의사결정 메모(HTML·TXT·CSV·인쇄)</strong>로 정리합니다. 모든 계산은 이 브라우저 안에서만 처리되고 입력 내용은 서버로 전송되지 않아요. <strong>v2.0 임대 운영 데스크</strong>에서는 세입자별 수리·민원·연체·임장 노쇼 통합 카드, 계약서 정보 추출·공실·수납/미납 대조·점검 누락 감지, 공실·임대 관리 운영 에이전트(문의·만기·수선) 패키지를 더했습니다.</p>
           </section>
           <section class="pgg-block">
             <h3 class="pgg-h"><span class="pgg-chip">2</span>따라 하기 4단계</h3>
@@ -2515,7 +2603,7 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
   }
 
   window.__leasepro = {
-    version: '2.0.0',
+    version: '2.1.0',
     storageKey: STORAGE_KEY,
     guideKey: GUIDE_KEY,
     getState: function () { return JSON.parse(JSON.stringify(state)); },
@@ -3080,6 +3168,254 @@ footer.ft{margin-top:44px;border-top:1px solid var(--line);background:#fff}
   };
 })();
 
+</script>
+<script>
+/* =====================================================================
+   임대차 프로 자문 (LeaseMaru AI) v2.1 — 48회차 ④ 추가 모듈 (08)
+   건물 용역·관리비 계약 누수 점검 (MARC형)
+   · 자체 저장 키: localStorage['leaseproai.leak.v1'] · 외부 요청 0건
+   · 외부 회계·관리비 시스템 API 미연동 — 입력값 기반 참고용 추정
+   ===================================================================== */
+(function () {
+  'use strict';
+  var KEY = 'leaseproai.leak.v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var tTimer = null;
+  function toast(msg) { var el = $('toast'); if (!el) return; el.textContent = msg; el.classList.add('show'); clearTimeout(tTimer); tTimer = setTimeout(function () { el.classList.remove('show'); }, 2600); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function won(n) { n = Math.round(n || 0); return n.toLocaleString('ko-KR') + '원'; }
+  function num(v) { var n = Number(String(v == null ? '' : v).replace(/[^\d.-]/g, '')); return isFinite(n) ? n : 0; }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayD() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayYMD() { return ymd(todayD()); }
+  function offsetYMD(days) { var d = todayD(); d.setDate(d.getDate() + days); return ymd(d); }
+  function parseYMD(s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return null; var d = new Date(+m[1], +m[2] - 1, +m[3]); d.setHours(0, 0, 0, 0); return d; }
+  function diffDays(ymdStr) { var d = parseYMD(ymdStr); if (!d) return null; return Math.round((d.getTime() - todayD().getTime()) / 86400000); }
+
+  var BENCH = [
+    { re: /경비|보안|경호/, rate: 0.15, tip: '야간·주말 시간대 축소, CCTV·무인경비 대체로 10~20% 절감 여지가 있어요.' },
+    { re: /청소|미화|위생/, rate: 0.12, tip: '주 5회 → 주 3회, 공용부만 계약으로 조정해 10~15% 절감 여지가 있어요.' },
+    { re: /엘리베이터|승강기|리프트/, rate: 0.10, tip: '유지관리 업체 2곳 이상 견적 비교·부품비 별도 청구 항목을 확인하세요.' },
+    { re: /방역|소독|해충/, rate: 0.20, tip: '분기 1회로 조정하거나 계약 외 추가 방역 별도 청구를 확인하세요.' },
+    { re: /보험|화재|배상/, rate: 0.15, tip: '갱신 견적을 2곳 이상 비교하면 10~20% 절감 여지가 있어요.' },
+    { re: /주차/, rate: 0.10, tip: '무인 정산기·주차권 정산 방식을 점검하고 관리 인력 배치를 조정하세요.' },
+    { re: /인터넷|통신|CCTV|전화|유선/, rate: 0.20, tip: '약정 만기 후 자동갱신 요금인지 확인하고 재약정·타사 비교를 하세요.' },
+    { re: /기계식|점검|소방|정기/, rate: 0.10, tip: '법정 점검 외 추가 항목이 섞여 있는지 명세서를 확인하세요.' }
+  ];
+  function benchOf(name) {
+    for (var i = 0; i < BENCH.length; i++) if (BENCH[i].re.test(name || '')) return BENCH[i];
+    return { rate: 0.10, tip: '계약 단가·갱신 조건을 다시 확인하고 2곳 이상 견적을 비교해 보세요.' };
+  }
+  var PRESETS = [
+    { name: '경비·보안 용역', monthly: 3500000, days: 90, dup: false },
+    { name: '청소·미화 용역', monthly: 1800000, days: 45, dup: false },
+    { name: '엘리베이터 유지관리', monthly: 450000, days: 200, dup: false },
+    { name: '방역·소독', monthly: 250000, days: 25, dup: false },
+    { name: '화재·배상책임 보험', monthly: 320000, days: 330, dup: false },
+    { name: '주차관리', monthly: 600000, days: 150, dup: false },
+    { name: '인터넷·CCTV 통신', monthly: 180000, days: 18, dup: false },
+    { name: '기계식주차·소방 정기점검', monthly: 220000, days: 120, dup: false }
+  ];
+
+  var items = [];
+  var uid = 1;
+  function nextId() { return 'lk' + Date.now().toString(36) + (uid++); }
+  function normalize(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.map(function (x) {
+      return { id: x.id || nextId(), name: String(x.name || '').slice(0, 40), monthly: Math.max(0, num(x.monthly)), expiry: /^\d{4}-\d{2}-\d{2}$/.test(x.expiry || '') ? x.expiry : '', dup: !!x.dup };
+    });
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { } }
+  function load() { try { var r = JSON.parse(localStorage.getItem(KEY) || 'null'); items = normalize(r); } catch (e) { items = []; } }
+
+  function summarize() {
+    var total = 0, annual = 0, over = 0, soon = 0, dupCount = 0;
+    var recs = [];
+    items.forEach(function (it) {
+      var a = it.monthly * 12; annual += a; total += it.monthly;
+      var dd = diffDays(it.expiry);
+      if (dd !== null && dd < 0) over++;
+      else if (dd !== null && dd <= 60) soon++;
+      if (it.dup) dupCount++;
+      var b = benchOf(it.name);
+      var save = it.dup ? a : Math.round(a * b.rate);
+      recs.push({ it: it, a: a, dd: dd, bench: b, save: save });
+    });
+    recs.sort(function (x, y) { return y.save - x.save; });
+    var potential = recs.reduce(function (s, r) { return s + r.save; }, 0);
+    return { total: total, annual: annual, over: over, soon: soon, dupCount: dupCount, recs: recs, potential: potential, count: items.length };
+  }
+
+  function renderSummary(sm) {
+    var host = $('lkSummary'); if (!host) return;
+    host.innerHTML =
+      '<div class="lk-stat"><span>월 합계</span><b>' + won(sm.total) + '</b><small>계약 ' + sm.count + '건</small></div>' +
+      '<div class="lk-stat"><span>연간 합계 (×12)</span><b>' + won(sm.annual) + '</b><small>모든 용역·관리비 계약</small></div>' +
+      '<div class="lk-stat"><span>만기 60일 내 · 지남</span><b>' + (sm.soon + sm.over) + '건</b><small>지남 ' + sm.over + '건 · 60일 내 ' + sm.soon + '건</small></div>' +
+      '<div class="lk-stat"><span>절감 가능 추정 (연)</span><b>' + won(sm.potential) + '</b><small>중복 + 항목별 10~20% 가정</small></div>';
+  }
+
+  function renderAlerts(sm) {
+    var host = $('lkAlerts'); if (!host) return;
+    var out = [];
+    if (!sm.count) { host.innerHTML = '<div class="lk-alert ok">✳ 아직 계약이 없습니다. [표준 예시 8개 항목 불러오기]로 시작하거나 아래에서 계약을 추가해 주세요.</div>'; return; }
+    var overList = sm.recs.filter(function (r) { return r.dd !== null && r.dd < 0; });
+    var soonList = sm.recs.filter(function (r) { return r.dd !== null && r.dd >= 0 && r.dd <= 60; });
+    var dupList = sm.recs.filter(function (r) { return r.it.dup; });
+    if (overList.length) out.push({ c: 'urgent', t: '⛔ 만기 지난 계약 ' + overList.length + '건 — ' + overList.map(function (r) { return esc(r.it.name) + '(D+' + (-r.dd) + ')'; }).join(', ') + '. 만기가 지나면 묵시적 갱신·자동갱신으로 불리한 조건에 묶일 수 있어요. 계약서 갱신·해지 조항을 바로 확인하세요.' });
+    if (soonList.length) out.push({ c: 'warn', t: '⏰ 60일 안에 만기: ' + soonList.map(function (r) { return esc(r.it.name) + '(D-' + r.dd + ')'; }).join(', ') + ' — 갱신 전에 2곳 이상 견적을 받아 비교하세요.' });
+    if (dupList.length) out.push({ c: 'warn', t: '♻ 중복으로 표시한 항목 ' + dupList.length + '건 — ' + dupList.map(function (r) { return esc(r.it.name); }).join(', ') + '. 같은 용역을 두 번 내고 있지 않은지 계약서·세금계산서를 대조하세요.' });
+    if (!out.length) out.push({ c: 'ok', t: '✓ 만기 임박·중복으로 표시된 계약이 없습니다. 절감 추천은 아래에서 확인하세요.' });
+    host.innerHTML = out.map(function (o) { return '<div class="lk-alert ' + o.c + '">' + o.t + '</div>'; }).join('');
+  }
+
+  function renderTable() {
+    var body = $('lkBody'); if (!body) return;
+    var empty = $('lkEmpty'); if (empty) empty.hidden = items.length > 0;
+    if (!items.length) { body.innerHTML = ''; return; }
+    body.innerHTML = items.map(function (it) {
+      var dd = diffDays(it.expiry);
+      var ddCls = '', ddTxt = '—', rowCls = '';
+      if (dd !== null) {
+        if (dd < 0) { ddCls = 'over'; ddTxt = 'D+' + (-dd); rowCls = 'is-over'; }
+        else if (dd === 0) { ddCls = 'soon'; ddTxt = 'D-Day'; rowCls = 'is-soon'; }
+        else if (dd <= 60) { ddCls = 'soon'; ddTxt = 'D-' + dd; rowCls = 'is-soon'; }
+        else { ddCls = 'ok'; ddTxt = 'D-' + dd; }
+      }
+      if (it.dup) rowCls = rowCls ? rowCls + ' is-dup' : 'is-dup';
+      return '<tr class="' + rowCls + '" data-lk-row="' + esc(it.id) + '">' +
+        '<td><input type="text" data-lk-f="name" value="' + esc(it.name) + '" aria-label="계약 항목" list="lkPresetList"></td>' +
+        '<td><input type="number" data-lk-f="monthly" min="0" step="1000" value="' + (it.monthly || '') + '" aria-label="월 비용"></td>' +
+        '<td data-lk-a="' + esc(it.id) + '">' + won(it.monthly * 12) + '</td>' +
+        '<td><input type="date" data-lk-f="expiry" value="' + esc(it.expiry) + '" aria-label="만기일"></td>' +
+        '<td><span class="lk-dday ' + ddCls + '">' + ddTxt + '</span></td>' +
+        '<td><label class="lk-dup"><input type="checkbox" data-lk-f="dup"' + (it.dup ? ' checked' : '') + '> 중복</label></td>' +
+        '<td><button type="button" class="lk-del" data-lk-del="' + esc(it.id) + '">삭제</button></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function renderRecs(sm) {
+    var host = $('lkRec'); if (!host) return;
+    if (!sm.count) { host.innerHTML = ''; return; }
+    var h = '<h3>절감 가능 항목 추천 <span class="mini-chip">상위 ' + Math.min(6, sm.recs.length) + '건</span></h3><div class="lk-recs">';
+    sm.recs.slice(0, 6).forEach(function (r) {
+      var tag = r.it.dup ? '중복' : '견적 비교 ' + Math.round(r.bench.rate * 100) + '%';
+      var lead = r.it.dup
+        ? '<b>「' + esc(r.it.name) + '」</b> 중복으로 표시 — 실제 이중 계약이면 연 ' + won(r.a) + ' 절감 후보. '
+        : '<b>「' + esc(r.it.name) + '」</b> 연 ' + won(r.a) + ' · ' + Math.round(r.bench.rate * 100) + '% 절감 가정 시 연 ' + won(r.save) + ' 후보. ';
+      h += '<div class="lk-rec-item"><span class="lk-tag">' + tag + '</span><span>' + lead + esc(r.bench.tip) + (r.dd !== null && r.dd >= 0 && r.dd <= 60 ? ' <b>(D-' + r.dd + ' 만기 임박)</b>' : '') + '</span></div>';
+    });
+    h += '</div>';
+    host.innerHTML = h;
+  }
+
+  function renderAll() {
+    var sm = summarize();
+    renderSummary(sm); renderAlerts(sm); renderTable(); renderRecs(sm);
+    window.__leaseLeakLast = sm;
+  }
+
+  function csvText(sm) {
+    function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    var L = ['계약 항목,월 비용(원),연 비용(원),만기일,D-Day,중복 여부,절감 후보(연)'];
+    sm.recs.slice().sort(function (a, b) { return (a.dd === null ? 9999 : a.dd) - (b.dd === null ? 9999 : b.dd); }).forEach(function (r) {
+      var dd = r.dd === null ? '' : (r.dd < 0 ? 'D+' + (-r.dd) : 'D-' + r.dd);
+      L.push([cell(r.it.name), r.it.monthly, r.it.monthly * 12, r.it.expiry || '', dd, r.it.dup ? 'Y' : 'N', r.save].join(','));
+    });
+    L.push(['합계', sm.total, sm.annual, '', '', '', sm.potential].join(','));
+    return L.join('\r\n');
+  }
+  function summaryText(sm) {
+    var L = ['[임대차 프로 자문 · 건물 용역·관리비 계약 누수 점검] ' + todayYMD()];
+    L.push('계약 ' + sm.count + '건 · 월 합계 ' + won(sm.total) + ' · 연간 합계 ' + won(sm.annual));
+    L.push('만기 60일 내 ' + sm.soon + '건 · 만기 지남 ' + sm.over + '건 · 중복 표시 ' + sm.dupCount + '건');
+    L.push('절감 가능 추정(연): ' + won(sm.potential));
+    L.push('');
+    sm.recs.forEach(function (r, i) {
+      var dd = r.dd === null ? '만기 미입력' : (r.dd < 0 ? 'D+' + (-r.dd) + ' (만기 지남)' : 'D-' + r.dd);
+      L.push((i + 1) + '. ' + (r.it.name || '(이름 없음)') + ' — 월 ' + won(r.it.monthly) + ' / 연 ' + won(r.a) + ' / ' + dd + (r.it.dup ? ' / 중복' : ''));
+    });
+    L.push('');
+    L.push('※ 외부 회계·관리비 시스템 API 미연동 — 입력값 기반 참고용 추정입니다. 절감 금액은 항목별 10~20% 절감률을 가정한 확인 후보입니다.');
+    return L.join('\n');
+  }
+  function downloadCsv(sm) {
+    try {
+      var blob = new Blob(['\ufeff' + csvText(sm)], { type: 'text/csv;charset=utf-8' });
+      var url = URL.createObjectURL(blob); var a = document.createElement('a');
+      a.href = url; a.download = 'service-contract-leak-' + todayYMD() + '.csv'; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+      toast('CSV 파일을 저장했습니다.');
+    } catch (e) { toast('CSV 저장에 실패했습니다.'); }
+  }
+  function copySummary(sm) {
+    var text = summaryText(sm);
+    function fb() { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('요약을 복사했습니다.'); } catch (e) { toast('복사가 제한되었습니다.'); } document.body.removeChild(ta); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast('요약을 복사했습니다.'); }, fb); else fb();
+  }
+
+  function init() {
+    if (!$('secLeak')) return;
+    var dl = $('lkPresetList');
+    if (dl) dl.innerHTML = PRESETS.map(function (p) { return '<option value="' + esc(p.name) + '"></option>'; }).join('');
+    load(); renderAll();
+
+    var body = $('lkBody');
+    if (body) {
+      var onEdit = function (ev) {
+        var t = ev.target; var row = t.closest ? t.closest('[data-lk-row]') : null; if (!row) return;
+        var f = t.getAttribute ? t.getAttribute('data-lk-f') : null; if (!f) return;
+        var id = row.getAttribute('data-lk-row');
+        var it = items.filter(function (x) { return x.id === id; })[0]; if (!it) return;
+        if (f === 'name') it.name = String(t.value || '').slice(0, 40);
+        else if (f === 'monthly') it.monthly = Math.max(0, num(t.value));
+        else if (f === 'expiry') it.expiry = /^\d{4}-\d{2}-\d{2}$/.test(t.value || '') ? t.value : '';
+        else if (f === 'dup') it.dup = !!t.checked;
+        save();
+        var sm = summarize(); renderSummary(sm); renderAlerts(sm); renderRecs(sm);
+        var aCell = row.querySelector('[data-lk-a]'); if (aCell) aCell.textContent = won(it.monthly * 12);
+        if (f === 'expiry' || f === 'dup') { renderTable(); }
+        window.__leaseLeakLast = sm;
+      };
+      body.addEventListener('input', onEdit);
+      body.addEventListener('change', onEdit);
+      body.addEventListener('click', function (ev) {
+        var del = ev.target.closest ? ev.target.closest('[data-lk-del]') : null; if (!del) return;
+        var id = del.getAttribute('data-lk-del');
+        items = items.filter(function (x) { return x.id !== id; }); save(); renderAll(); toast('계약 항목을 삭제했습니다.');
+      });
+    }
+    var form = $('lkAddForm');
+    if (form) form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = String(($('lkAddName') || {}).value || '').trim();
+      var monthly = num(($('lkAddMonthly') || {}).value);
+      var expiry = String(($('lkAddExpiry') || {}).value || '');
+      var dup = !!($('lkAddDup') && $('lkAddDup').checked);
+      if (!name) { toast('계약 항목 이름을 넣어 주세요.'); return; }
+      if (!monthly) { toast('월 비용을 넣어 주세요.'); return; }
+      items.push({ id: nextId(), name: name.slice(0, 40), monthly: monthly, expiry: /^\d{4}-\d{2}-\d{2}$/.test(expiry) ? expiry : '', dup: dup });
+      save(); renderAll();
+      if ($('lkAddName')) $('lkAddName').value = ''; if ($('lkAddMonthly')) $('lkAddMonthly').value = '';
+      if ($('lkAddExpiry')) $('lkAddExpiry').value = ''; if ($('lkAddDup')) $('lkAddDup').checked = false;
+      toast('계약 항목을 추가했습니다.');
+    });
+    var pb = $('lkPresetBtn');
+    if (pb) pb.addEventListener('click', function () {
+      if (items.length) { toast('이미 계약 항목이 있어요. 비우려면 행의 [삭제]를 눌러 주세요.'); return; }
+      items = PRESETS.map(function (p) { return { id: nextId(), name: p.name, monthly: p.monthly, expiry: offsetYMD(p.days), dup: p.dup }; });
+      save(); renderAll(); toast('표준 예시 8개 항목을 불러왔습니다.');
+    });
+    var cb = $('lkCsvBtn'); if (cb) cb.addEventListener('click', function () { downloadCsv(summarize()); });
+    var cp = $('lkCopyBtn'); if (cp) cp.addEventListener('click', function () { copySummary(summarize()); });
+    window.__leaseLeak = { version: '2.1.0', list: function () { return JSON.parse(JSON.stringify(items)); }, summarize: summarize, csv: function () { return csvText(summarize()); }, summaryText: function () { return summaryText(summarize()); }, presets: PRESETS.length };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-lease-advisor-ai"></script>

@@ -1,6 +1,6 @@
-/* 제안아틀리에 (Proposal Atelier) v1.3 — 오프라인 셸 서비스워커 (network-first · 구 캐시 전부 삭제) */
+/* 제안아틀리에 (Proposal Atelier) v1.4 — 오프라인 셸 서비스워커 (network-first · 구 캐시 전부 삭제) */
 'use strict';
-var CACHE_NAME = 'proposal-atelier-shell-v1.3.0';
+var CACHE_NAME = 'proposal-atelier-shell-v1.4.0';
 var CACHE_PREFIX = 'proposal-atelier-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -33,7 +33,7 @@ self.addEventListener('activate', function (event) {
       })
       .then(function (hadOld) {
         return self.clients.claim().then(function () {
-          /* 구버전 캐시가 있던 기기만 1회 새로 열어 새 셸을 즉시 반영 (reload self-heal) */
+          /* 구버전 캐시(v1.3)가 있던 기기만 1회 새로 열어 새 셸(v1.4)을 즉시 반영 (reload self-heal) */
           if (!hadOld) return;
           return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
             cs.forEach(function (c) {
