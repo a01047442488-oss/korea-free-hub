@@ -13,7 +13,7 @@
   var AUTH_SALT = 'cbc07b61fbe5e32a777cabb3';
   var AUTH_HASH = '47415f5d8c4d0f607c56afcefdf40c22b8a1ef04501d02fbca265cfd9470a995';
   var KEY_PREFIX = 'longevity200.';
-  var APP_VERSION = '1.3';
+  var APP_VERSION = '1.4';
 
   /* --------------------------------------------------------------------------
      1. SHA-256 (동기 구현, 외부 라이브러리 없음)
