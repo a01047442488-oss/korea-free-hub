@@ -1,5 +1,6 @@
 /* ============================================================
-   중개홍보 1번지 (Broker Promo 1st) v1.3 — app.js
+   중개홍보 1번지 (Broker Promo 1st) v1.4 — app.js
+   v1.4: 매물 다중 채널 7일·30일 발행 캘린더 탭 — 채널 맞춤 캡션·표시광고 유의 점검·상태 체크·CSV/복사
    16개 채널 · 자유 홍보 메모 자동 변환 · SNS 홍보 영상 스튜디오
    v1.3: AI 추천 노출(GEO) 보강 홍보 문구 탭 — 구조화 FAQ·요약·블로그 제목·JSON-LD·체크리스트
    로컬 저장 · 외부 의존 0 · 자동 전송/로그인 대행 없음
@@ -10,7 +11,7 @@
   if (!BA) return;
 
   var STORE = 'broker-assist-1st-v1';
-  var TABS = ['home', 'listing', 'ads', 'geo', 'video', 'shield', 'calc', 'brief', 'board', 'miniweb', 'roi', 'stage', 'about'];
+  var TABS = ['home', 'listing', 'ads', 'calendar', 'geo', 'video', 'shield', 'calc', 'brief', 'board', 'miniweb', 'roi', 'stage', 'about'];
   var state = null;
   var editingId = null;
   var adsChannel = 'portal';
@@ -156,6 +157,7 @@
     qsa('.tabpanel').forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-panel') === name); });
     if (name === 'listing') fillListingForm(editingId ? listingById(editingId) : null);
     if (name === 'ads') renderAds();
+    if (name === 'calendar') renderV14();
     if (name === 'geo') renderGeo();
     if (name === 'video') initVideoTab();
     if (name === 'shield') renderShield(true);
@@ -3340,6 +3342,349 @@
     });
   }
 
+  /* ====================================================================== */
+  /* v1.4 (45회차 · Postiz형) — 매물 다중 채널 7일·30일 발행 캘린더            */
+  /* 실제 SNS 자동 게시 API 미연동 · 규칙 기반 초안 · 로컬 저장 전용            */
+  /* ====================================================================== */
+  var BS_CAL_CH = [
+    { id: 'blog', name: '네이버 블로그', emoji: '📝', time: '09:00~11:00', types: ['매물 상세 정보 글', '지역·생활권 정보 글', 'Q&A 해설 글'], tag: '#부동산블로그' },
+    { id: 'insta', name: '인스타 릴스·피드', emoji: '📸', time: '19:00~21:00', types: ['릴스 15~20초', '피드 카드뉴스', '스토리 질문'], tag: '#부동산' },
+    { id: 'shorts', name: '유튜브 쇼츠', emoji: '▶️', time: '18:00~20:00', types: ['쇼츠 30초 투어', '포인트 3컷 쇼츠', 'FAQ 쇼츠'], tag: '#쇼츠' },
+    { id: 'danggeun', name: '당근 부동산', emoji: '🥕', time: '08:00~10:00 / 20:00~22:00', types: ['동네 매물 소개 글', '질문 답변 글', '동네 부동산 정보'], tag: '#당근부동산' },
+    { id: 'kakao', name: '카카오채널', emoji: '💬', time: '11:30~13:00', types: ['신규 매물 알림', '채널 소식', '상담 안내'], tag: '#카카오채널' },
+    { id: 'threads', name: '스레드', emoji: '🧵', time: '12:00~13:00 / 21:00~22:00', types: ['한 줄 팁', '질문·투표', '짧은 소식'], tag: '#스레드' }
+  ];
+  var BS_CAL_DEFAULT_CH = ['blog', 'insta', 'shorts', 'danggeun'];
+  function bsCalCh(id) { for (var i = 0; i < BS_CAL_CH.length; i++) if (BS_CAL_CH[i].id === id) return BS_CAL_CH[i]; return BS_CAL_CH[0]; }
+
+  /* 20개 매물 홍보 각도 — ti: 0 매물·조건 소개 / 1 현장·후기 / 2 Q&A·안내 */
+  var BS_CAL_ANGLES = [
+    { k: 'intro', label: '매물 첫 소개', ti: 0,
+      head: function (d) { return d.regionShort + ' ' + d.kind + ' — ' + d.name + (d.price ? ' · ' + d.price : ''); },
+      pts: function (d) { return ['위치: ' + d.region, '가격: ' + (d.price || '상담 시 안내'), '면적·구조: ' + (d.area || '상세 확인')]; } },
+    { k: 'points', label: '핵심 포인트 3가지', ti: 1,
+      head: function (d) { return d.name + ' 핵심 포인트 3가지'; },
+      pts: function (d) { var p = (d.points || []).slice(0, 3); if (!p.length) p = ['채광·구조', '주차·편의', '입지·생활권']; return p.map(function (x, i) { return (i + 1) + ') ' + x; }); } },
+    { k: 'price', label: '가격·조건 정리', ti: 0,
+      head: function (d) { return d.name + ' 가격·조건 정리'; },
+      pts: function (d) { return ['거래형태: ' + d.kind, '가격: ' + (d.price || '상담 시 안내'), '관리비 등 추가 비용: ' + (d.mgmt || '확인 필요')]; } },
+    { k: 'area', label: '면적·구조 안내', ti: 1,
+      head: function (d) { return d.name + ', 면적·구조 한눈에'; },
+      pts: function (d) { return ['면적: ' + (d.area || '상세 확인'), '층·방향: ' + [d.floor, d.direction ? d.direction + ' (거실 기준)' : ''].filter(Boolean).join(' · ') || '확인 필요', '구조: ' + (d.rooms || '상세 확인')]; } },
+    { k: 'location', label: '위치·생활권', ti: 2,
+      head: function (d) { return d.regionShort + ' — ' + d.name + ' 위치·생활권'; },
+      pts: function (d) { return ['주소: ' + d.region, '층·방향: ' + ([d.floor, d.direction].filter(Boolean).join(' · ') || '상세 확인'), '주변 학교·상권·교통은 지도와 현장에서 확인하세요.']; } },
+    { k: 'qa', label: '자주 묻는 질문', ti: 2,
+      head: function (d) { return 'Q. ' + d.name + ' 관리비·입주·주차는?'; },
+      pts: function (d) { return ['관리비: ' + (d.mgmt || '문의로 안내'), '입주 가능: ' + (d.moveIn || '문의로 안내'), '주차: ' + (d.parking || '문의로 안내')]; } },
+    { k: 'checklist', label: '계약 전 체크리스트', ti: 2,
+      head: function (d) { return (d.deal || '거래') + ' 전 꼭 확인할 5가지'; },
+      pts: function () { return ['① 등기부등본·건축물대장 확인', '② 소유자 일치·근저당 등 권리관계', '③ 관리비 체납·실제 상태 점검', '④ 중개대상물 확인·설명서 서명', '⑤ 특약·잔금 일정 서면 확인']; } },
+    { k: 'compare', label: '고르는 기준', ti: 1,
+      head: function (d) { return d.regionShort + ' ' + d.kind + ' 고르는 기준 3가지'; },
+      pts: function (d) { return ['1) 가격만 보지 말고 면적·층·방향을 함께 비교', '2) 관리비·주차·입주일 같은 조건도 확인', '3) 이 매물: ' + (d.price || '상담 안내') + ' · ' + (d.area || '면적 확인')]; } },
+    { k: 'visit', label: '임장·방문 상담', ti: 1,
+      head: function (d) { return d.name + ' 임장·방문 상담 안내'; },
+      pts: function (d) { return ['보고 싶은 시간을 알려 주시면 일정을 잡아 드립니다.', '현장에서 확인할 점: ' + ((d.points || [])[0] || '채광·소음·수압'), '문의: ' + d.officeShort]; } },
+    { k: 'detail', label: '현장 디테일', ti: 1,
+      head: function (d) { return d.name + ' 현장 디테일 — ' + (d.direction || '채광') + '·' + (d.floor || '층') + ' 정보'; },
+      pts: function (d) { return ['방향: ' + (d.direction || '확인 필요') + ' (거실 기준)', '층: ' + (d.floor || '확인 필요'), '특징: ' + (d.feature || '현장 확인')]; } },
+    { k: 'market', label: '지역 시장 정보', ti: 2,
+      head: function (d) { return d.regionShort + ' ' + (d.deal || '부동산') + ' 시장 한 줄 정리'; },
+      pts: function (d) { return ['실거래가·시세는 국토교통부 실거래가 공개시스템과 현장 확인이 기준입니다.', '이 매물 가격: ' + (d.price || '상담 시 안내'), '대출·세금은 개인 조건에 따라 달라집니다 — 상담으로 안내드립니다.']; } },
+    { k: 'office', label: '중개사무소 소개', ti: 1,
+      head: function (d) { return (d.office.name || '공인중개사사무소') + ' — 믿고 맡기는 이유'; },
+      pts: function (d) { return ['상호: ' + (d.office.name || '—') + ' · 등록번호: ' + (d.office.regNo || '—'), '개업공인중개사: ' + (d.office.rep || '—'), '소재지: ' + (d.office.addr || '—') + ' · 연락처: ' + (d.office.tel || '—')]; } },
+    { k: 'movein', label: '입주 시기 안내', ti: 2,
+      head: function (d) { return d.name + ' 입주 가능 시기 안내'; },
+      pts: function (d) { return ['입주 가능: ' + (d.moveIn || '문의로 확인하세요'), '일정은 계약 조건에 따라 조율될 수 있습니다.', '문의: ' + d.officeShort]; } },
+    { k: 'parking', label: '주차·편의시설', ti: 2,
+      head: function (d) { return d.name + ' 주차·편의시설'; },
+      pts: function (d) { return ['주차: ' + (d.parking || '문의로 확인하세요'), '편의시설·주변 정보는 현장에서 확인하세요.', '문의: ' + d.officeShort]; } },
+    { k: 'mgmt', label: '관리비 안내', ti: 2,
+      head: function (d) { return d.name + ' 관리비 안내'; },
+      pts: function (d) { return ['관리비: ' + (d.mgmt || '문의로 확인하세요'), '관리비 항목은 건물 관리 규정에 따라 달라질 수 있습니다.', '문의: ' + d.officeShort]; } },
+    { k: 'process', label: '상담 진행 과정', ti: 1,
+      head: function (d) { return d.name + ' 상담 진행 과정'; },
+      pts: function (d) { return ['① 조건 상담 → ② 현장 임장 → ③ 계약 조건 확인 → ④ 계약·잔금', '현장에서 바로 확인할 수 있도록 준비해 두었습니다.', '문의: ' + d.officeShort]; } },
+    { k: 'beginner', label: '초보 가이드', ti: 2,
+      head: function (d) { return (d.deal || '집') + '이 처음이라면 이 순서로'; },
+      pts: function (d) { return ['① 예산·대출 한도 확인', '② 지역·조건 정리 → ③ 현장 확인 → ④ 등기·대장 확인', '처음이어도 하나씩 같이 확인해 드립니다. 문의: ' + d.officeShort]; } },
+    { k: 'available', label: '문의 가능 매물 안내', ti: 0,
+      head: function (d) { return '지금 문의 가능한 ' + d.name; },
+      pts: function (d) { return ['거래형태: ' + d.kind, '가격: ' + (d.price || '상담 시 안내'), '조건이 궁금하면 문의 주세요 — ' + d.officeShort]; } },
+    { k: 'memo', label: '추가 정보 메모', ti: 2,
+      head: function (d) { return d.name + ' 추가 정보 메모'; },
+      pts: function (d) { return ['메모: ' + (d.memo || '현장에서 추가 안내드려요.'), '특징: ' + (d.feature || '현장 확인'), '문의: ' + d.officeShort]; } },
+    { k: 'question', label: '질문 던지기', ti: 2,
+      head: function (d) { return d.regionShort + ' ' + d.kind + ', 궁금한 점 있으신가요?'; },
+      pts: function (d) { return [d.name + '에 대해 궁금한 점을 댓글로 남겨 주세요.', '가격·관리비·입주일 무엇이든 확인해 드립니다.', '문의: ' + d.officeShort]; } }
+  ];
+
+  function bsDefaultV14() {
+    return { cal: { listingId: '', period: 7, start: '', channels: BS_CAL_DEFAULT_CH.slice(), built: false, updatedAt: '', items: [] } };
+  }
+  function ensureV14() {
+    if (!state.v14 || typeof state.v14 !== 'object') state.v14 = bsDefaultV14();
+    if (!state.v14.cal || typeof state.v14.cal !== 'object') state.v14.cal = bsDefaultV14().cal;
+    var c = state.v14.cal;
+    if (!Array.isArray(c.items)) c.items = [];
+    if (!Array.isArray(c.channels) || !c.channels.length) c.channels = BS_CAL_DEFAULT_CH.slice();
+    if (c.period !== 30) c.period = 7;
+    return state.v14;
+  }
+  function bsCalListing() {
+    var c = ensureV14().cal;
+    var l = c.listingId ? listingById(c.listingId) : null;
+    if (!l && state.listings.length) l = state.listings[0];
+    return l;
+  }
+  function bsCalCtx() {
+    var l = bsCalListing() || {};
+    var o = state.office || {};
+    var pts = l.id ? featuresOf(l) : [];
+    var floor = l.floor ? (l.totalFloor ? l.floor + '/' + l.totalFloor + '층' : l.floor + '층') : '';
+    var rooms = [l.rooms ? '방 ' + l.rooms : '', l.baths ? '욕실 ' + l.baths : ''].filter(Boolean).join(' · ');
+    var name = l.title || ([l.addr, l.kind].filter(Boolean).join(' ') || '해당 매물');
+    var region = String(l.addr || '').trim() || '지역 미입력';
+    var kind = [l.kind, l.deal].filter(Boolean).join(' ') || '매물';
+    var officeShort = (o.name || '중개사무소') + (o.tel ? ' ' + o.tel : '');
+    var regionShort = String(region).split(/[\s,]+/).filter(function (x) { return x && !/[0-9]/.test(x); }).slice(0, 3).join(' ') || String(region).slice(0, 16);
+    return {
+      id: l.id || '', name: name, region: region, regionShort: regionShort, kind: kind, deal: l.deal || '', area: l.id && num(l.area) ? areaText(l) : '',
+      price: l.id ? priceText(l) : '', feature: pts.join(', '), points: pts, floor: floor, direction: l.direction || '',
+      moveIn: l.moveIn || '', parking: l.parking || '', mgmt: l.id ? mgmtText(l) : '', rooms: rooms, memo: String(l.memo || '').trim(),
+      office: o, officeShort: officeShort, today: todayStr(),
+      cta: '방문 전 ' + (o.name || '중개사무소') + (o.tel ? ' ' + o.tel : '') + '로 문의 주세요'
+    };
+  }
+
+  function bsCalCap(ch, a, d) {
+    var head = a.head(d), pts = a.pts(d), b = pts.map(function (p) { return '· ' + p; }).join('\n');
+    var legal = ['■ 중개사무소 정보 (표시·광고 명시사항)', '- 상호: ' + (d.office.name || '—') + (d.office.regNo ? ' · 등록번호: ' + d.office.regNo : ''), '- 개업공인중개사: ' + (d.office.rep || '—'), '- 소재지: ' + (d.office.addr || '—'), '- 연락처: ' + (d.office.tel || '—')].join('\n');
+    switch (ch.id) {
+      case 'blog': return head + '\n\n' + pts.join(' ') + '\n\n' + d.cta + '.\n기준일 ' + d.today + ' · 매물 상태·가격은 변경될 수 있습니다.\n\n' + legal;
+      case 'insta': return head + '\n\n' + b + '\n\n📌 ' + d.cta + '\n' + (d.office.name || '') + (d.office.tel ? ' · ' + d.office.tel : '');
+      case 'shorts': return '제목: 「' + head + '」\n0~3초 훅: ' + pts[0] + '\n본문 컷: ' + (pts[1] || '') + '\n엔딩: ' + d.cta + '\n고지: ' + (d.office.name || '중개사무소') + (d.office.regNo ? ' 등록번호 ' + d.office.regNo : '') + ' · 표시광고 명시사항 표시';
+      case 'danggeun': return '[' + d.regionShort + ']\n' + head + '\n' + pts.join('\n') + '\n' + d.cta + '\n※ 개업공인중개사 등록사무소에서 올리는 매물 정보입니다. ' + (d.office.name || '') + (d.office.tel ? ' · ' + d.office.tel : '');
+      case 'kakao': return '[ ' + (d.office.name || '중개사무소') + ' ] ' + head + '\n' + pts.join('\n') + '\n▶ ' + d.cta;
+      case 'threads': return head + '\n' + pts[0] + '\n' + d.cta;
+      default: return head + '\n' + b + '\n' + d.cta;
+    }
+  }
+  function bsCalTags(ch, d) {
+    var t = [];
+    function add(x) { var k = String(x || '').replace(/[^\w가-힣]/g, ''); if (k.length >= 2) { var tag = '#' + k; if (t.indexOf(tag) === -1) t.push(tag); } }
+    (String(d.region).match(/[가-힣A-Za-z0-9]+/g) || []).forEach(add);
+    (String(d.name).match(/[가-힣A-Za-z0-9]+/g) || []).forEach(function (w) { if (t.length < 6) add(w); });
+    (String(d.kind).match(/[가-힣A-Za-z0-9]+/g) || []).forEach(add);
+    if (d.deal) add(d.deal);
+    add('부동산');
+    add(ch.tag);
+    return t.slice(0, 8).join(' ');
+  }
+  var BS_CAL_RISK = /(최고|최상|최저|최강|보장|확정|100%|무조건|유일|절대|대박|급매|손해\s*없|전국\s*1등|1위)/;
+  function bsCalGuard(hook, caption, d) {
+    var hit = BS_CAL_RISK.exec(String(hook || '') + ' ' + String(caption || ''));
+    var officeOk = !!(d.office && d.office.name && (d.office.tel || d.office.regNo));
+    return { risk: hit ? hit[1] : '', office: officeOk };
+  }
+  function bsCalItemText(it) {
+    return '[' + it.date + ' (' + it.dow + ') · ' + it.chName + ' · ' + it.type + ']\n' + it.hook + '\n\n' + it.caption + '\n\n' + it.tags + '\n⏰ 권장 시간대: ' + it.time;
+  }
+  function bsCalAllText() {
+    var items = ensureV14().cal.items || [];
+    if (!items.length) return '';
+    var d = bsCalCtx();
+    var L = ['■ 매물 다중 채널 발행 캘린더 (' + items.length + '일) — ' + d.name + ' · 기준일 ' + (state.v14.cal.updatedAt || '')];
+    L.push('※ 실제 SNS 자동 게시 API 미연동 — 복사해서 채널별 예약 게시로 활용하세요.');
+    items.forEach(function (it, i) { L.push(''); L.push((i + 1) + '. ' + bsCalItemText(it) + '\n   상태: ' + bsCalStatusLabel(it.status) + (it.guard && it.guard.risk ? '\n   ⚠ 과장·허위 주의 표현: ' + it.guard.risk : '')); });
+    return L.join('\n');
+  }
+  function bsCalCsvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function bsCalCsvText() {
+    var items = ensureV14().cal.items || [];
+    var head = ['번호', '날짜', '요일', '채널', '콘텐츠 유형', '훅 제목', '캡션 세트', '해시태그', '권장 시간대', '상태', '표시광고 점검', '구분'];
+    var rows = [head.map(bsCalCsvCell).join(',')];
+    items.forEach(function (it, i) {
+      var g = it.guard || {};
+      rows.push([i + 1, it.date, it.dow, it.chName, it.type, it.hook, it.caption, it.tags, it.time, bsCalStatusLabel(it.status), (g.risk ? '주의표현:' + g.risk : '이상없음') + (g.office ? ' · 명시사항포함' : ' · 명시사항 누락'), it.angle].map(bsCalCsvCell).join(','));
+    });
+    return '\uFEFF' + rows.join('\r\n');
+  }
+  var BS_CAL_STATUS = [{ k: 'todo', label: '작성전' }, { k: 'queue', label: '예약대기' }, { k: 'done', label: '게시완료' }];
+  function bsCalStatusLabel(k) { for (var i = 0; i < BS_CAL_STATUS.length; i++) if (BS_CAL_STATUS[i].k === k) return BS_CAL_STATUS[i].label; return '작성전'; }
+  function bsEl(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function buildCal(showToast) {
+    var v = ensureV14(); var c = v.cal;
+    if (!state.listings.length) { toast('먼저 「매물 등록」에서 매물을 1건 등록하세요'); return; }
+    var l = bsCalListing();
+    if (l && c.listingId !== l.id) c.listingId = l.id;
+    var chs = BS_CAL_CH.filter(function (x) { return c.channels.indexOf(x.id) !== -1; });
+    if (!chs.length) { toast('채널을 하나 이상 골라 주세요'); return; }
+    var d = bsCalCtx();
+    var start = parseD(c.start) || (function () { var t = new Date(); t.setHours(12, 0, 0, 0); return t; })();
+    var prev = {}; (c.items || []).forEach(function (it) { if (it && it.id) prev[it.id] = it.status; });
+    var items = [];
+    for (var i = 0; i < c.period; i++) {
+      var dt = new Date(start.getTime()); dt.setDate(dt.getDate() + i);
+      var ch = chs[i % chs.length];
+      var angIdx = (i + Math.floor(i / BS_CAL_ANGLES.length) * 3) % BS_CAL_ANGLES.length;
+      var a = BS_CAL_ANGLES[angIdx];
+      var ds = dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+      var hook = a.head(d), cap = bsCalCap(ch, a, d);
+      var id = ds + '|' + ch.id + '|' + a.k;
+      items.push({
+        id: id, date: ds, dow: ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()], chId: ch.id, chName: ch.name, chEmoji: ch.emoji,
+        type: ch.types[a.ti % ch.types.length], angle: a.label, hook: hook, caption: cap, tags: bsCalTags(ch, d), time: ch.time,
+        guard: bsCalGuard(hook, cap, d), status: (prev[id] === 'queue' || prev[id] === 'done') ? prev[id] : 'todo'
+      });
+    }
+    c.items = items; c.built = true; c.updatedAt = bsNowLocal();
+    saveState();
+    renderCalList(); updateCalKpis();
+    if (showToast) toast(c.period + '일 · ' + items.length + '건 발행 캘린더를 만들었습니다 — 상태는 내 기기에만 저장됩니다');
+  }
+
+  function updateCalKpis() {
+    var c = ensureV14().cal; var items = c.items || [];
+    var cnt = { todo: 0, queue: 0, done: 0 }; var days = {};
+    items.forEach(function (it) { cnt[it.status] = (cnt[it.status] || 0) + 1; days[it.date] = 1; });
+    var host = $('bsCalKpis');
+    if (host) {
+      host.innerHTML = '';
+      [['전체 일정', items.length, ''], ['작성전', cnt.todo || 0, 't'], ['예약대기', cnt.queue || 0, 'q'], ['게시완료', cnt.done || 0, 'd']].forEach(function (row) {
+        var b = bsEl('div', 'bs-cal-kpi' + (row[2] ? ' ' + row[2] : '')); b.appendChild(bsEl('span', '', row[0])); b.appendChild(bsEl('b', '', String(row[1]))); host.appendChild(b);
+      });
+    }
+    var dc = Object.keys(days).length;
+    if ($('bsCalCount')) $('bsCalCount').textContent = dc + '일 · ' + items.length + '건';
+    if ($('bsCalPrintHead')) { var d = bsCalCtx(); $('bsCalPrintHead').textContent = '중개홍보 1번지 · 매물 발행 캘린더 (' + dc + '일 · ' + items.length + '건) — ' + d.name + ' · ' + d.region; }
+    if ($('bsCalMeta')) $('bsCalMeta').textContent = c.built ? ('마지막 생성 ' + String(c.updatedAt || '').replace('T', ' ') + ' · 자동 게시 API 미연동') : '';
+  }
+
+  function renderCalList() {
+    var c = ensureV14().cal; var host = $('bsCalList'); if (!host) return;
+    host.innerHTML = '';
+    var items = c.items || [];
+    if (!items.length) {
+      host.appendChild(bsEl('div', 'bs-out', '매물을 고르고 [발행 캘린더 만들기]를 누르면 날짜별 채널·콘텐츠 유형·훅 제목·채널 맞춤 캡션·해시태그·권장 시간대·표시광고 점검이 여기에 나옵니다.'));
+      return;
+    }
+    items.forEach(function (it, i) {
+      var card = bsEl('article', 'bs-cal-item' + (it.status === 'done' ? ' is-done' : it.status === 'queue' ? ' is-queue' : ''));
+      card.setAttribute('data-bs-calcard', String(i));
+      var h = bsEl('div', 'bs-cal-head');
+      h.appendChild(bsEl('span', 'bs-cal-date', it.date.slice(5, 7) + '.' + it.date.slice(8, 10)));
+      h.appendChild(bsEl('span', 'bs-cal-dow' + (it.dow === '일' ? ' sun' : it.dow === '토' ? ' sat' : ''), it.dow));
+      h.appendChild(bsEl('span', 'bs-cal-chb', it.chEmoji + ' ' + it.chName));
+      h.appendChild(bsEl('span', 'bs-cal-type', it.type));
+      h.appendChild(bsEl('span', 'bs-cal-time', '⏰ ' + it.time));
+      card.appendChild(h);
+      card.appendChild(bsEl('div', 'bs-cal-hook', it.hook));
+      card.appendChild(bsEl('pre', 'bs-cal-cap', it.caption));
+      card.appendChild(bsEl('div', 'bs-cal-tags', it.tags));
+      var g = it.guard || {}; var gd = bsEl('div', 'bs-cal-guard');
+      gd.appendChild(bsEl('span', 'bs-cal-badge' + (g.risk ? ' warn' : ''), g.risk ? ('⚠ 과장·허위 주의 표현: ' + g.risk + ' — 게시 전 수정') : '✓ 과장·허위 표현 없음'));
+      gd.appendChild(bsEl('span', 'bs-cal-badge' + (g.office ? ' info' : ' warn'), g.office ? '✓ 명시사항(상호·등록번호·연락처) 포함' : '⚠ 중개사무소 정보 미입력 — 매물 등록에서 상호·연락처·등록번호를 확인하세요'));
+      gd.appendChild(bsEl('span', 'bs-cal-badge info', '방향은 거실 기준 · 확인된 사실만'));
+      card.appendChild(gd);
+      var f = bsEl('div', 'bs-cal-foot');
+      var sel = document.createElement('select'); sel.className = 'bs-cal-sel'; sel.setAttribute('data-bs-calst', String(i)); sel.setAttribute('data-st', it.status);
+      sel.setAttribute('aria-label', it.date + ' ' + it.chName + ' 상태');
+      BS_CAL_STATUS.forEach(function (s) { var op = document.createElement('option'); op.value = s.k; op.textContent = s.label; if (s.k === it.status) op.selected = true; sel.appendChild(op); });
+      f.appendChild(sel);
+      var btn = bsEl('button', 'btn btn-soft btn-sm', '📋 캡션 세트 복사'); btn.type = 'button'; btn.setAttribute('data-bs-calcopy', String(i));
+      f.appendChild(btn);
+      f.appendChild(bsEl('span', 'bs-cal-angle', it.angle));
+      card.appendChild(f);
+      host.appendChild(card);
+    });
+  }
+
+  function renderCalChannels() {
+    var host = $('bsCalChannels'); if (!host) return;
+    var c = ensureV14().cal; host.innerHTML = '';
+    BS_CAL_CH.forEach(function (x) {
+      var on = c.channels.indexOf(x.id) !== -1;
+      var lab = document.createElement('label'); lab.className = 'bs-cal-ch' + (on ? ' on' : '');
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = x.id; cb.checked = on; cb.setAttribute('data-bs-calch', x.id);
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(x.emoji + ' ' + x.name));
+      host.appendChild(lab);
+    });
+  }
+  function renderCalPeriodBtns() {
+    var c = ensureV14().cal;
+    qsa('#bsCalPeriod [data-bs-period]').forEach(function (b) {
+      var on = Number(b.getAttribute('data-bs-period')) === c.period;
+      b.classList.toggle('btn-primary', on); b.classList.toggle('btn-ghost', !on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function renderCalListingSelect() {
+    var c = ensureV14().cal; var sel = $('bsCalListing'); if (!sel) return;
+    sel.innerHTML = state.listings.length ? state.listings.map(function (l) { return '<option value="' + esc(l.id) + '">' + esc(l.title) + ' — ' + esc(priceText(l)) + '</option>'; }).join('') : '<option value="">등록 매물 없음 — 먼저 매물을 등록하세요</option>';
+    if (c.listingId && listingById(c.listingId)) sel.value = c.listingId;
+    else if (state.listings.length) { c.listingId = state.listings[0].id; sel.value = c.listingId; }
+    var d = bsCalCtx();
+    if ($('bsCalListingSummary')) $('bsCalListingSummary').textContent = state.listings.length ? ('선택 매물: ' + d.name + ' · ' + d.region + ' · ' + d.kind + (d.price ? ' · ' + d.price : '') + ' · 주소·특징·중개사무소 정보를 그대로 사용합니다.') : '등록된 매물이 없습니다. 「매물 등록」에서 매물을 먼저 1건 등록해 주세요.';
+  }
+  function renderV14() {
+    if (!$('panel-calendar')) return;
+    var c = ensureV14().cal;
+    if (!c.start) { var t = new Date(); c.start = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()); }
+    renderCalListingSelect();
+    if ($('bsCalStart')) $('bsCalStart').value = c.start;
+    renderCalPeriodBtns();
+    renderCalChannels();
+    renderCalList();
+    updateCalKpis();
+  }
+  function bindV14() {
+    if (!$('panel-calendar')) return;
+    ensureV14();
+    if ($('bsCalListing')) $('bsCalListing').addEventListener('change', function () {
+      var c = ensureV14().cal; c.listingId = this.value; saveState(); renderCalListingSelect();
+      if (c.built) { buildCal(false); toast('매물을 바꿔 캘린더를 다시 만들었습니다'); }
+    });
+    if ($('bsCalStart')) $('bsCalStart').addEventListener('change', function () { ensureV14().cal.start = this.value; saveState(); if (ensureV14().cal.built) buildCal(false); });
+    qsa('#bsCalPeriod [data-bs-period]').forEach(function (b) {
+      b.addEventListener('click', function () { ensureV14().cal.period = Number(b.getAttribute('data-bs-period')) === 30 ? 30 : 7; saveState(); renderCalPeriodBtns(); if (ensureV14().cal.built) buildCal(false); });
+    });
+    if ($('bsCalChannels')) $('bsCalChannels').addEventListener('change', function (ev) {
+      var cb = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-bs-calch') ? ev.target : null; if (!cb) return;
+      var c = ensureV14().cal; var id = cb.getAttribute('data-bs-calch'); var i = c.channels.indexOf(id);
+      if (cb.checked && i === -1) c.channels.push(id);
+      if (!cb.checked && i !== -1) c.channels.splice(i, 1);
+      saveState(); renderCalChannels();
+    });
+    if ($('bsCalBuild')) $('bsCalBuild').addEventListener('click', function () { buildCal(true); });
+    if ($('bsCalCopyAll')) $('bsCalCopyAll').addEventListener('click', function () { var t = bsCalAllText(); if (!t) { toast('먼저 발행 캘린더를 만들어 주세요'); return; } copyText(t, '발행 캘린더 전체를 복사했습니다'); });
+    if ($('bsCalCsv')) $('bsCalCsv').addEventListener('click', function () { if (!ensureV14().cal.items.length) { toast('먼저 발행 캘린더를 만들어 주세요'); return; } download('broker-publish-calendar-' + ensureV14().cal.period + 'd.csv', bsCalCsvText(), 'text/csv;charset=utf-8'); toast('CSV 파일을 내려받았습니다'); });
+    if ($('bsCalTxt')) $('bsCalTxt').addEventListener('click', function () { var t = bsCalAllText(); if (!t) { toast('먼저 발행 캘린더를 만들어 주세요'); return; } download('broker-publish-calendar-' + ensureV14().cal.period + 'd.txt', t, 'text/plain;charset=utf-8'); toast('텍스트 파일을 내려받았습니다'); });
+    if ($('bsCalPrint')) $('bsCalPrint').addEventListener('click', function () { if (!ensureV14().cal.items.length) { toast('먼저 발행 캘린더를 만들어 주세요'); return; } document.body.classList.add('printing-cal'); try { window.print(); } catch (e) {} setTimeout(function () { document.body.classList.remove('printing-cal'); }, 800); });
+    window.addEventListener('afterprint', function () { document.body.classList.remove('printing-cal'); });
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (!t || !t.getAttribute) return;
+      var st = t.getAttribute('data-bs-calst'); if (st === null) return;
+      var i = Number(st); var items = ensureV14().cal.items; if (!items[i]) return;
+      items[i].status = (t.value === 'queue' || t.value === 'done') ? t.value : 'todo';
+      t.setAttribute('data-st', items[i].status);
+      var card = t.closest ? t.closest('.bs-cal-item') : null;
+      if (card) { card.classList.toggle('is-done', items[i].status === 'done'); card.classList.toggle('is-queue', items[i].status === 'queue'); }
+      saveState(); updateCalKpis();
+    });
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-bs-calcopy]') : null; if (!b) return;
+      var i = Number(b.getAttribute('data-bs-calcopy')); var it = ensureV14().cal.items[i]; if (!it) return;
+      copyText(bsCalItemText(it), '캡션 세트를 복사했습니다 — 채널에 붙여넣으세요');
+    });
+  }
+
   function renderAll() {
     refreshSelects();
     renderHome();
@@ -3354,6 +3699,7 @@
     renderToneToggles(); renderBrandKit('brandKitAds'); renderMemoPanel();
     renderV12();
     renderV13();
+    renderV14();
   }
 
   function bindEvents() {
@@ -3562,6 +3908,8 @@
     bindV12();
     ensureV13();
     bindV13();
+    ensureV14();
+    bindV14();
     try { window.__baVideo = vstate; } catch (e) {}
     // 폼 옵션
     fillSelectOptions($('lKind'), BA.KINDS); fillSelectOptions($('lDeal'), BA.DEALS); fillSelectOptions($('lStatus'), BA.STATUS);

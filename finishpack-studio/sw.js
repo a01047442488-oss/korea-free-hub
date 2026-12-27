@@ -1,7 +1,7 @@
-/* 완성본 스튜디오 (FinishPack Studio) — 오프라인 셸 캐시 서비스워커 (finishpack-shell-v1) */
+/* 완성본 스튜디오 (FinishPack Studio) v2.1 — 오프라인 셸 캐시 서비스워커 (finishpack-shell-v4) */
 'use strict';
 
-var CACHE_NAME = 'finishpack-shell-v3';
+var CACHE_NAME = 'finishpack-shell-v4';
 var SHELL_FILES = [
   './',
   './index.html',

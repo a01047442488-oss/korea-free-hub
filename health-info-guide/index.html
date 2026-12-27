@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>진료첫단추 (GwaGuide KR) v1.1 — 진료과 길잡이·진료 전 1분 문진 준비표·병원비·동행 체크 (무료)</title>
-<meta name="description" content="몸이 어디가 불편할 때 어느 진료과에 가야 할지 막막할 때, 공개 건강정보를 바탕으로 추천 진료과 1·2순위, 응급신호 체크, 진료 전 1분 문진 준비표(복사·인쇄)를 정리해 주는 무료·오프라인 도구. 질병을 진단하거나 약·치료법을 알려드리지 않으며 최종 진단과 치료는 의사·한의사와 상의하세요. 응급 상황은 119.">
+<title>진료첫단추 (GwaGuide KR) v1.2 — 진료과 길잡이·진료 전 1분 문진 준비표·병원비·동행 체크·계획 시술 비용 질문지 (무료)</title>
+<meta name="description" content="몸이 어디가 불편할 때 어느 진료과에 가야 할지 막막할 때, 공개 건강정보를 바탕으로 추천 진료과 1·2순위, 응급신호 체크, 진료 전 1분 문진 준비표(복사·인쇄)를 정리해 주는 무료·오프라인 도구. 질병을 진단하거나 약·치료법을 알려드리지 않으며 최종 진단과 치료는 의사·한의사와 상의하세요. 계획 시술·입원 전 비용·비급여 질문지, 전후 케어 체크리스트, 병원별 비용 비교표를 정리하는 일반 안내용 정리 도구도 담았습니다. 응급 상황은 119.">
 <meta name="theme-color" content="#0C2238">
 <meta name="color-scheme" content="light">
 <meta name="application-name" content="진료첫단추">
@@ -537,6 +537,7 @@ button { font-family: inherit; cursor: pointer; }
       <button class="tab" id="tabRecords" data-tab="records" role="tab" aria-selected="false" aria-controls="panel-records" type="button"><span class="tab-no">5</span>보관함</button>
       <button class="tab" id="tabCompare" data-tab="compare" role="tab" aria-selected="false" aria-controls="panel-compare" type="button"><span class="tab-no">6</span>글로벌·국내 비교</button>
       <button class="tab" id="tabCost" data-tab="cost" role="tab" aria-selected="false" aria-controls="panel-cost" type="button"><span class="tab-no">7</span>병원비·동행</button>
+      <button class="tab" id="tabCare" data-tab="care" role="tab" aria-selected="false" aria-controls="panel-care" type="button"><span class="tab-no">8</span>시술·비용 질문지</button>
     </nav>
   </div>
 
@@ -988,6 +989,37 @@ button { font-family: inherit; cursor: pointer; }
 @media (max-width:640px){ .hg-grid2{grid-template-columns:1fr} .hg-cost-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .hg-cost-row button{grid-column:1/-1} }
 </style>
 
+
+<style id="hgCareStyle">
+/* ===== 진료첫단추 v1.2 신규 — 계획 시술·비용 질문지 & 전후 케어 체크 (45회차 · Zoomedo형) · 자체 제작 CSS, 외부 자산 0건 ===== */
+.hg2-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.hg2-phase{border:1px solid var(--line);border-radius:15px;padding:12px 14px;background:#fff;margin-top:10px;min-width:0}
+.hg2-phase h5{margin:0 0 4px;font-size:.9rem;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hg2-phase h5 .hg-tag{margin-left:auto}
+.hg2-qgroup{margin-top:10px}
+.hg2-qgroup h5{margin:0 0 2px;font-size:.86rem;font-weight:900;color:var(--teal-d)}
+.hg2-comp-head,.hg2-comp-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:6px}
+.hg2-comp-head{font-size:.7rem;font-weight:800;color:var(--muted);padding:0 2px 4px}
+.hg2-comp-row input{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 9px;font-size:.8rem;font-weight:700;font-family:inherit;color:var(--navy);background:#fff}
+.hg2-comp-row input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.12)}
+.hg2-comp-row input.low{border-color:var(--ok-line);background:var(--ok-soft)}
+.hg2-diff{font-size:.72rem;font-weight:800;color:var(--teal-d);margin:4px 2px 9px;min-height:1.1em}
+.hg2-diff.low{color:var(--ok)}
+.hg2-num{font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .hg2-grid2{grid-template-columns:1fr}
+  .hg2-comp-head{display:none}
+  .hg2-comp-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hg2-comp-row input[data-hc="inc"],.hg2-comp-row input[data-hc="note"]{grid-column:1/-1}
+}
+@media print{
+  body.hg-care-printing *{visibility:hidden !important}
+  body.hg-care-printing #hgCarePrintArea, body.hg-care-printing #hgCarePrintArea *{visibility:visible !important}
+  body.hg-care-printing #hgCarePrintArea{position:absolute;left:0;top:0;width:100%;padding:0 0 12mm;background:#fff}
+  body.hg-care-printing #hgCarePrintArea .hg-pre{border:1px solid #999;background:#fff;font-size:11pt;line-height:1.55}
+}
+</style>
+
   <!-- ================= 7. 병원비·실손·지원금·이동편·동행 체크 (v1.1 · 28-4) ================= -->
   <section class="panel" id="panel-cost" role="tabpanel" aria-labelledby="tabCost" hidden>
     <div class="sec-head">
@@ -1052,6 +1084,59 @@ button { font-family: inherit; cursor: pointer; }
           <div id="hgAccompChecks"></div>
           <p class="hg-note">※ 환자 상태·응급 여부는 의료진 판단이 우선이에요. 이 체크는 준비물을 빠뜨리지 않도록 돕는 일반 안내입니다.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. 계획 시술·비용 질문지 & 전후 케어 체크 (v1.2 · 45회차 Zoomedo형) ================= -->
+  <section class="panel" id="panel-care" role="tabpanel" aria-labelledby="tabCare" hidden>
+    <div class="sec-head">
+      <div>
+        <h2>계획 시술·비용 질문지 &amp; 전후 케어 체크</h2>
+        <p class="sec-sub">계획 중인 시술·입원을 앞두고 <b>진료 전 비용·비급여 질문지</b>, <b>입원·시술 전후 케어 코디네이터 체크리스트</b>, <b>병원별 비용 비교표</b>를 한 번에 정리해요. <b>일반 안내용 정리 도구</b>예요.</p>
+      </div>
+      <span class="pill-tag">🩺 계획 시술 준비</span>
+    </div>
+
+    <div class="hg-box warn" role="note" style="margin-bottom:12px"><b>꼭 읽어 주세요.</b> 일반 안내용 정리 도구예요. 실제 시술 적정성·진단·확정 비용·보험금 지급 여부는 담당 의료진·병원·보험사에 반드시 확인하세요. 응급 증상은 119.</div>
+
+    <div class="form-card">
+      <div class="hg-box" style="border:0;padding:0">
+        <h4><span class="hg-tag">시나리오</span> ① 계획 중인 시술·입원 고르기</h4>
+        <div class="field-row two">
+          <div class="field"><label for="hgCarePreset">시술·입원 시나리오</label><select id="hgCarePreset"></select></div>
+          <div class="field"><label for="hgCareCustom">직접 입력 (시나리오가 '직접 입력'일 때)</label><input type="text" id="hgCareCustom" maxlength="40" placeholder="예: 무릎 관절 내시경"></div>
+        </div>
+        <div class="hg-row">
+          <button type="button" class="btn btn-primary btn-sm" id="hgCareMake">질문지 만들기</button>
+          <button type="button" class="btn btn-sm" id="hgCareCopyQ">질문지 복사</button>
+          <button type="button" class="btn btn-sm" id="hgCarePrint">인쇄 / A4 보기</button>
+        </div>
+        <div id="hgCarePrintArea"><div id="hgCareQOut"></div></div>
+        <p class="hg-note">※ 질문지를 그대로 보여 드리거나 출력해서 병원에 가져가 물어보세요. 이 도구는 일반 안내용 정리 도구이며 진단·처방·확정 견적을 대체할 수 없어요.</p>
+      </div>
+    </div>
+
+    <div class="form-card" style="margin-top:14px">
+      <div class="hg-box" style="border:0;padding:0">
+        <h4><span class="hg-tag">케어 체크</span> ② 입원·시술 전후 케어 코디네이터 체크리스트 <span class="hg-tag" id="hgCareAllCount" style="margin-left:4px">0 / 0</span></h4>
+        <p class="hg-note" style="margin-top:0">시술 1주 전 → 전날 → 당일 → 퇴원·사후 1~7일 순서로 챙길 것을 체크해요. 체크 상태는 이 기기에만 저장돼요.</p>
+        <div id="hgCareChecks"></div>
+      </div>
+    </div>
+
+    <div class="form-card" style="margin-top:14px">
+      <div class="hg-box" style="border:0;padding:0">
+        <h4><span class="hg-tag">비용 비교</span> ③ 메모형 병원별 비용 비교표 (최대 4곳)</h4>
+        <p class="hg-note" style="margin-top:0">병원에서 안내받은 금액만 적어 주세요. 자동으로 최저 금액과 차액을 계산해요. 이름·연락처 등 개인정보는 적지 마세요.</p>
+        <div class="hg2-comp-head" aria-hidden="true"><span>병원명</span><span>안내 금액(원)</span><span>포함 항목</span><span>비고·특이사항</span></div>
+        <div id="hgCareComp"></div>
+        <div class="hg-kpi" id="hgCareCompKpi"></div>
+        <div class="hg-row">
+          <button type="button" class="btn btn-sm" id="hgCareCompCopy">비교표 복사</button>
+          <button type="button" class="btn btn-sm" id="hgCareCompClear">비교표 비우기</button>
+        </div>
+        <p class="hg-note">※ 안내 금액은 병원·시점·재료에 따라 달라질 수 있어요. 실제 비용은 병원의 서면 안내(진료비 세부내역서·견적)로 확인하세요.</p>
       </div>
     </div>
   </section>
@@ -1572,7 +1657,7 @@ button { font-family: inherit; cursor: pointer; }
   });
 
   /* ================= 탭 ================= */
-  var TAB_IDS = ['guide', 'redflag', 'note', 'links', 'records', 'compare', 'cost'];
+  var TAB_IDS = ['guide', 'redflag', 'note', 'links', 'records', 'compare', 'cost', 'care'];
   function showTab(name) {
     if (TAB_IDS.indexOf(name) === -1) name = 'guide';
     $$('.tab').forEach(function (t) {
@@ -2285,6 +2370,292 @@ button { font-family: inherit; cursor: pointer; }
   var obs = new MutationObserver(function () { var p = document.getElementById('panel-cost'); if (p && !p.hidden) init(); });
   var panel = document.getElementById('panel-cost'); if (panel) obs.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
   if (panel && !panel.hidden) init();
+})();
+</script>
+
+<script>
+/* ==========================================================================
+   진료첫단추 v1.2 — 45회차 add-on (Zoomedo형)
+   계획 시술·비용 질문지 & 전후 케어 체크 · 자체 저장 키 localStorage['gwa_care_v12']
+   일반 안내용 정리 도구 · 진단·처방·확정 견적 대체 불가 · 외부 요청 0건
+   ========================================================================== */
+(function () {
+  'use strict';
+  var LS = 'gwa_care_v12';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function loadLS() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
+  function saveLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) { } }
+  function hash(s) { var h = 0; s = String(s || ''); for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; } return (h >>> 0).toString(36); }
+  function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  function toast(msg) { try { var d = document.createElement('div'); d.textContent = msg; d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c2238;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:.8rem;z-index:9999;max-width:90vw;text-align:center'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2000); } catch (e) { } }
+  function copyText(txt, msg) {
+    function fb() { try { var ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg); } catch (e) { } }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(msg); }, fb); else fb(); } catch (e) { fb(); }
+  }
+
+  /* ---------- 시나리오 프리셋 ---------- */
+  var PRESETS = [
+    { id: 'dental', label: '치과 임플란트·교정',
+      extraQ: ['임플란트 재료(국산/수입) 종류와 가격 차이는 얼마인가요?', '뼈이식·상악동거상술이 필요하면 비용과 횟수는 어떻게 안내받나요?', '교정 장치는 종류(메탈·세라믹·투명)별 비용과 치료 기간, 중도 중단 시 환불 기준은 어떻게 되나요?'],
+      extra: { week: ['임플란트·교정 전 CT·혈액검사 등 사전 검사 일정을 확인했나요?'], eve: ['수면 진정이 필요할 때 금식 시간·동행 필요 여부를 병원에 확인했나요?'], day: ['시술 전 비급여 항목 설명·동의 절차를 확인했나요?'], after: ['임플란트·교정 후 재진 일정과 관리(구강 위생) 안내를 받았나요?'] } },
+    { id: 'eye', label: '백내장·안과 시술',
+      extraQ: ['인공수정체 종류(단초점·다초점·난시교정)별 비용 차이와 본인 부담은 얼마인가요?', '한쪽/양쪽 시술 구분과 시술 후 안약·재진 비용이 포함되는지 알려 주세요.', '수술 후 기대 효과와 한계, 부작용 가능성을 어떻게 설명해 주시나요?'],
+      extra: { week: ['시술 전 안과 검사(시력·안압·각막 두께 등) 일정을 확인했나요?'], day: ['시술 후 안약 처방·재진 일정을 확인했나요?'], after: ['당일 운전·계단 등 주의 안내를 확인했나요?', '눈 통증·시야 변화가 있을 때 연락할 곳을 확인했나요?'] } },
+    { id: 'endo', label: '내시경·용종 제거',
+      extraQ: ['수면 내시경의 진정·마취 비용과 건강보험 적용 여부는 어떻게 되나요?', '용종을 발견해 제거할 때 제거 비용·조직검사 비용은 별도인가요?', '수면 진정 후 동행이 필요한지, 당일 운전이 가능한지 알려 주세요.'],
+      extra: { eve: ['금식 시작 시간과 장정결제 복용 방법을 병원 안내로 확인했나요?', '수면 진정 후 동행자·귀가 교통편을 준비했나요?'], day: ['수면 진정 후 당일 운전·기계 조작 금지 안내를 확인했나요?'], after: ['용종 제거 시 조직검사 결과 확인 일정을 잡았나요?'] } },
+    { id: 'rehab', label: '도수·정형외과 주사/시술',
+      extraQ: ['치료 횟수·기간(패키지)과 1회 비용, 중도 중단 시 환불 기준은 어떻게 되나요?', '주사 종류별(보험 적용/비급여) 비용과 권장 횟수는 얼마인가요?', '도수치료·체외충격파 등 비급여 항목의 적용 기준과 치료 간격은 어떻게 되나요?'],
+      extra: { week: ['치료 횟수·기간(패키지)·환불 기준을 확인했나요?'], day: ['치료 후 무리한 운동·일정은 피하도록 안내받았나요?'], after: ['치료 후 통증·부기 변화와 주사 부위 이상 시 연락 기준을 확인했나요?'] } },
+    { id: 'derma', label: '피부과·성형 계획 시술',
+      extraQ: ['시술 횟수·간격·총 패키지 금액과 회차별 단가는 얼마인가요?', '사용하는 장비·제품과 인증 여부를 알려 주세요.', '시술 후 재시술·보상 기준(부작용·만족도)을 서면으로 받을 수 있나요?'],
+      extra: { week: ['시술 장비·제품·인증 여부와 횟수·간격을 확인했나요?'], day: ['시술 후 세안·화장·자외선 차단 안내를 확인했나요?'], after: ['붉어짐·물집 등 부작용 시 연락 기준을 확인했나요?', '재시술·보상 기준을 서면으로 받았나요?'] } },
+    { id: 'surgery', label: '일반 소수술·입원',
+      extraQ: ['입원 기간과 병실 등급(1인실~다인실)별 상급병실료 비급여 금액은 얼마인가요?', '수술 전 검사·마취·수술 재료(재료대) 비용이 총액에 포함되어 있나요?', '퇴원 후 통원 치료·재입원 가능성과 추가 비용은 어떻게 되나요?'],
+      extra: { week: ['수술 전 검사·마취 상담 일정을 확인했나요?', '입원 준비물(실내화·세면도구·편한 옷)을 준비했나요?'], eve: ['금식 시간과 감염 예방 안내(샤워 등)를 확인했나요?'], day: ['수술 전 동의서·비급여 설명을 확인했나요?', '보호자 연락처·대기 장소를 병원에 알렸나요?'], after: ['퇴원 후 처방약·드레싱 교체·재진 일정을 확인했나요?'] } },
+    { id: 'custom', label: '직접 입력', extraQ: [], extra: { week: ['시술·입원 일정과 준비물을 병원 안내로 확인했나요?'] } }
+  ];
+  function presetById(id) { for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i]; return PRESETS[0]; }
+
+  /* ---------- 질문지 5개 영역 (공통) ---------- */
+  var QG = [
+    { k: 'A', title: '급여·비급여 범위', items: [
+      '이 시술에서 건강보험이 적용되는 부분과 비급여(본인부담) 부분은 각각 어디인가요?',
+      '비급여 항목의 공개된 진료비용(병원 게시·홈페이지)과 실제 안내 금액이 같은가요?',
+      '비급여 항목을 선택하기 전에 설명을 듣고 동의하는 절차가 있나요?'
+    ] },
+    { k: 'B', title: '총 예상 비용 구성 (검사·마취·재료·사후 관리)', items: [
+      '총 예상 비용(부가세 포함)은 얼마이고, 검사비·마취비·재료비·사후 관리비가 각각 얼마인가요?',
+      '사전 검사(혈액검사·CT·X-ray 등)와 사후 경과 확인 진료비도 그 금액에 포함되어 있나요?',
+      '약값·보조기·드레싱 등 따로 구매해야 하는 물품이 있나요?'
+    ] },
+    { k: 'C', title: '추가 비용 발생 조건', items: [
+      '예정보다 시술 범위가 늘어날 때 추가 비용은 어떻게 안내받나요?',
+      '시술 중 재료 교체나 합병증 등으로 비용이 추가되는 경우는 어떤 경우이고 얼마인가요?',
+      '비용 안내를 받은 뒤 시술 전에 취소하면 위약금·검사비는 어떻게 되나요?'
+    ] },
+    { k: 'D', title: '재시술·부작용 보장 여부', items: [
+      '시술 결과가 기대에 미치지 못할 때 재시술 비용은 어떻게 되나요?',
+      '부작용·합병증이 생겼을 때의 대응과 치료 비용 부담은 어떻게 되나요?',
+      '배상책임보험 가입 여부와 설명 의무를 어떻게 안내받을 수 있나요?'
+    ] },
+    { k: 'E', title: '실손보험 청구용 필요 서류', items: [
+      '실손보험 청구에 필요한 진료비 세부내역서·진단서·영수증을 언제 받을 수 있나요?',
+      '진단서·소견서 발급 비용은 얼마이고 며칠 걸리나요?',
+      '비급여 항목 중 실손보험에서 보상되는 항목·특약 기준은 어떻게 확인하나요?'
+    ] }
+  ];
+
+  /* ---------- 전후 케어 체크리스트 4단계 (공통 + 시나리오별 추가) ---------- */
+  var PHASES = [
+    { k: 'week', label: '시술 1주 전', items: [
+      '병원에 비급여 항목·예상 비용 질문지를 미리 전달하고 답을 들을 준비를 했나요?',
+      '복용 중인 약(혈압약·당뇨약·아스피린·영양제 등)을 담당 의사에게 모두 알렸나요? (임의로 끊지 않기)',
+      '가입한 실손보험의 보장 범위·청구 서류를 확인했나요?',
+      '동행자와 귀가 교통편(택시·대중교통)을 정했나요?',
+      '사전 검사·문진 예약 일정을 확인했나요?',
+      '가족·지인에게 시술·입원 일정을 공유했나요?'
+    ] },
+    { k: 'eve', label: '전날', items: [
+      '금식 여부와 시간(몇 시부터 물도 안 되는지)을 병원 안내로 확인했나요?',
+      '복용약 지침(당일 아침 약 복용 여부)을 병원에 확인했나요?',
+      '신분증·건강보험증(모바일)·진료의뢰서를 챙겼나요?',
+      '편한 옷·여분 마스크·세면도구를 준비했나요?',
+      '휴대폰 충전·예약 시간·주차 안내를 확인했나요?'
+    ] },
+    { k: 'day', label: '당일', items: [
+      '접수·수납 창구와 순서를 확인했나요?',
+      '비급여 진료비 설명을 듣고 동의서 내용을 확인했나요? (설명을 들은 뒤 서명)',
+      '보호자 연락처를 병원에 전달했나요?',
+      '귀가 시 택시·동행 등 이동 방법을 확인했나요?',
+      '진료비 영수증·세부내역서를 받았나요?'
+    ] },
+    { k: 'after', label: '퇴원·사후 1~7일', items: [
+      '처방약·복용법·주의사항을 확인했나요?',
+      '병원에서 안내받은 주의 증상과 연락 기준(언제 연락할지)을 메모해 두었나요?',
+      '응급 증상이면 즉시 119 — 병원 연락처를 저장해 두었나요?',
+      '재진·경과 확인 예약을 잡았나요?',
+      '실손보험 청구 서류(진료비 세부내역서·진단서·영수증)를 제출했나요?',
+      '운동·샤워·음주 등 일상 주의사항을 병원 안내대로 지키고 있나요?',
+      '상처 부위 변화(붉어짐·부기·통증)를 기록해 두었나요?'
+    ] }
+  ];
+
+  var mem = loadLS();
+  mem.preset = mem.preset || 'dental'; mem.custom = mem.custom || ''; mem.checks = mem.checks || {};
+  if (!Array.isArray(mem.hospitals) || mem.hospitals.length !== 4) {
+    var h0 = Array.isArray(mem.hospitals) ? mem.hospitals : [];
+    mem.hospitals = []; for (var hi = 0; hi < 4; hi++) mem.hospitals.push(h0[hi] || { name: '', amt: '', inc: '', note: '' });
+  }
+
+  function scenarioName() {
+    var p = presetById(mem.preset);
+    if (p.id === 'custom') return (mem.custom || '').trim() || '직접 입력 시술·입원';
+    return p.label;
+  }
+  function phaseItems(ph) {
+    var p = presetById(mem.preset);
+    var ex = (p.extra && p.extra[ph.k]) || [];
+    return ph.items.concat(ex);
+  }
+  function checkKey(ph, text) { return ph.k + '-' + hash(text); }
+
+  /* ---------- 질문지 텍스트 ---------- */
+  function questionText() {
+    var p = presetById(mem.preset); var nm = scenarioName();
+    var L = [];
+    L.push('[계획 시술·비용 질문지 — ' + nm + ']');
+    L.push('※ 일반 안내용 정리 도구예요. 진료 전에 병원에 그대로 보여 드리거나 들고 가서 물어보세요.');
+    L.push('※ 실제 시술 적정성·진단·확정 비용·보험금 지급 여부는 담당 의료진·병원·보험사에 반드시 확인하세요. 응급 증상은 119.');
+    L.push('');
+    QG.forEach(function (g) {
+      L.push('▶ ' + g.k + '. ' + g.title);
+      g.items.forEach(function (q, i) { L.push('   ' + (i + 1) + ') ' + q); });
+      L.push('');
+    });
+    if (p.extraQ && p.extraQ.length) {
+      L.push('▶ F. ' + nm + ' — 꼭 물어볼 것');
+      p.extraQ.forEach(function (q, i) { L.push('   ' + (i + 1) + ') ' + q); });
+      L.push('');
+    }
+    L.push('■ 병원에 들고 갈 메모');
+    L.push('   · 물어본 날짜:            · 답변 담당자:');
+    L.push('   · 총 예상 비용:            · 추가 비용 조건:');
+    L.push('   · 재시술·부작용 기준:       · 실손 청구 서류:');
+    return L.join('\n');
+  }
+
+  function renderQuestions() {
+    var host = $('#hgCareQOut'); if (!host) return;
+    host.innerHTML = '';
+    host.appendChild(el('pre', 'hg-pre', questionText()));
+    host.setAttribute('data-scenario', mem.preset);
+  }
+
+  /* ---------- 체크리스트 ---------- */
+  function renderChecks() {
+    var host = $('#hgCareChecks'); if (!host) return;
+    host.innerHTML = '';
+    var total = 0, done = 0;
+    PHASES.forEach(function (ph) {
+      var items = phaseItems(ph);
+      var box = el('div', 'hg2-phase'); box.setAttribute('data-phase', ph.k);
+      var cnt = 0;
+      items.forEach(function (t) { if (mem.checks[checkKey(ph, t)]) cnt++; });
+      var h = el('h5', '', ph.label); h.appendChild(el('span', 'hg-tag', cnt + ' / ' + items.length)); box.appendChild(h);
+      items.forEach(function (t) {
+        var key = checkKey(ph, t); var on = !!mem.checks[key];
+        var lab = el('label', 'hg-check' + (on ? ' done' : ''));
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.setAttribute('data-hg2chk', key); cb.checked = on;
+        lab.appendChild(cb); lab.appendChild(el('span', '', t));
+        box.appendChild(lab);
+        total++; if (on) done++;
+      });
+      host.appendChild(box);
+    });
+    var all = $('#hgCareAllCount'); if (all) all.textContent = done + ' / ' + total;
+  }
+
+  /* ---------- 병원별 비용 비교표 ---------- */
+  function renderCompareInputs() {
+    var host = $('#hgCareComp'); if (!host) return;
+    host.innerHTML = '';
+    mem.hospitals.forEach(function (h, i) {
+      var row = el('div', 'hg2-comp-row'); row.setAttribute('data-row', String(i));
+      [['name', '병원명 예: OO치과', 'text'], ['amt', '안내 금액(원)', 'number'], ['inc', '포함 항목 예: 검사·마취·재료', 'text'], ['note', '비고·특이사항', 'text']].forEach(function (f) {
+        var inp = document.createElement('input'); inp.type = f[2]; inp.setAttribute('data-hc', f[0]); inp.setAttribute('data-hi', String(i));
+        if (f[2] === 'number') { inp.min = '0'; inp.step = '1000'; inp.setAttribute('inputmode', 'numeric'); }
+        inp.maxLength = f[0] === 'amt' ? 12 : 60; inp.placeholder = f[1]; inp.value = h[f[0]] == null ? '' : h[f[0]];
+        inp.setAttribute('aria-label', (i + 1) + '번째 ' + f[1]);
+        row.appendChild(inp);
+      });
+      host.appendChild(row);
+      var diff = el('div', 'hg2-diff'); diff.setAttribute('data-hg2diff', String(i)); host.appendChild(diff);
+    });
+    updateCompare();
+  }
+  function compRows() {
+    return mem.hospitals.map(function (h) { return { name: String(h.name || '').trim(), amt: Number(String(h.amt).replace(/[^0-9]/g, '')) || 0, inc: String(h.inc || '').trim(), note: String(h.note || '').trim() }; });
+  }
+  function updateCompare() {
+    var rows = compRows();
+    var filled = rows.filter(function (r) { return r.name || r.amt > 0; });
+    var withAmt = rows.filter(function (r) { return r.amt > 0; });
+    var min = null, max = null;
+    withAmt.forEach(function (r) { if (min === null || r.amt < min) min = r.amt; if (max === null || r.amt > max) max = r.amt; });
+    rows.forEach(function (r, i) {
+      var d = document.querySelector('[data-hg2diff="' + i + '"]'); if (!d) return;
+      var inpAmt = document.querySelector('input[data-hc="amt"][data-hi="' + i + '"]');
+      if (inpAmt) inpAmt.classList.toggle('low', min !== null && r.amt === min && withAmt.length >= 2 ? true : (min !== null && r.amt === min && withAmt.length === 1));
+      d.className = 'hg2-diff';
+      if (!r.name && !r.amt) { d.textContent = ''; return; }
+      if (!r.amt) { d.textContent = '· ' + (r.name || (i + 1) + '번째 병원') + ': 금액 미입력'; return; }
+      if (withAmt.length === 1) { d.textContent = '· ' + (r.name || '병원') + ': ' + won(r.amt) + ' (비교할 다른 병원 금액을 입력해 보세요)'; return; }
+      if (r.amt === min) { d.className = 'hg2-diff low'; d.textContent = '✓ 최저 금액 — ' + (r.name || '병원') + ' ' + won(r.amt); }
+      else { d.textContent = '· ' + (r.name || '병원') + ': 최저 대비 +' + won(r.amt - min); }
+    });
+    var k = $('#hgCareCompKpi'); if (!k) return;
+    k.innerHTML = '';
+    [['입력 병원', filled.length + '곳'], ['최저 금액', withAmt.length ? won(min) : '—'], ['최고 금액', withAmt.length ? won(max) : '—'], ['차액(최고−최저)', withAmt.length >= 2 ? won(max - min) : '—']].forEach(function (row) {
+      var box = el('div'); box.appendChild(el('b', 'hg2-num', row[1])); box.appendChild(el('span', '', row[0])); k.appendChild(box);
+    });
+  }
+  function compareText() {
+    var rows = compRows(); var withAmt = rows.filter(function (r) { return r.amt > 0; });
+    var min = null, max = null; withAmt.forEach(function (r) { if (min === null || r.amt < min) min = r.amt; if (max === null || r.amt > max) max = r.amt; });
+    var L = ['[병원별 비용 비교표 — ' + scenarioName() + ']'];
+    L.push('※ 병원에서 안내받은 메모 · 실제 비용은 병원의 서면 안내로 확인하세요.');
+    rows.forEach(function (r, i) {
+      if (!r.name && !r.amt && !r.inc && !r.note) return;
+      var line = (i + 1) + '. ' + (r.name || '병원명 미입력') + ' — ' + (r.amt ? won(r.amt) : '금액 미입력');
+      if (withAmt.length >= 2 && r.amt > 0) line += (r.amt === min ? ' (최저)' : ' (최저 대비 +' + won(r.amt - min) + ')');
+      if (r.inc) line += ' · 포함: ' + r.inc;
+      if (r.note) line += ' · 비고: ' + r.note;
+      L.push(line);
+    });
+    if (withAmt.length >= 2) L.push('→ 최저 ' + won(min) + ' · 최고 ' + won(max) + ' · 차액 ' + won(max - min));
+    return L.join('\n');
+  }
+
+  function init() {
+    if (!$('#panel-care')) return;
+    var sel = $('#hgCarePreset'); if (!sel) return;
+    sel.innerHTML = '';
+    PRESETS.forEach(function (p) { var op = document.createElement('option'); op.value = p.id; op.textContent = p.label; sel.appendChild(op); });
+    sel.value = mem.preset;
+    var cu = $('#hgCareCustom'); if (cu) cu.value = mem.custom || '';
+    renderQuestions(); renderChecks(); renderCompareInputs();
+
+    sel.onchange = function () { mem.preset = sel.value; saveLS(mem); renderQuestions(); renderChecks(); };
+    if (cu) cu.oninput = function () { mem.custom = cu.value; saveLS(mem); if (mem.preset === 'custom') renderQuestions(); };
+    if ($('#hgCareMake')) $('#hgCareMake').onclick = function () { renderQuestions(); toast('질문지를 만들었어요'); };
+    if ($('#hgCareCopyQ')) $('#hgCareCopyQ').onclick = function () { copyText(questionText(), '질문지를 복사했어요'); };
+    if ($('#hgCarePrint')) $('#hgCarePrint').onclick = function () {
+      document.body.classList.add('hg-care-printing'); try { window.print(); } catch (e) { }
+      setTimeout(function () { document.body.classList.remove('hg-care-printing'); }, 800);
+    };
+    window.addEventListener('afterprint', function () { document.body.classList.remove('hg-care-printing'); });
+
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (!t || !t.dataset || !t.dataset.hg2chk) return;
+      mem.checks[t.dataset.hg2chk] = t.checked ? 1 : 0; saveLS(mem); renderChecks();
+    });
+    var comp = $('#hgCareComp');
+    if (comp) comp.addEventListener('input', function (e) {
+      var t = e.target; if (!t || !t.dataset || t.dataset.hc === undefined) return;
+      var i = Number(t.dataset.hi), k = t.dataset.hc; if (!mem.hospitals[i]) return;
+      mem.hospitals[i][k] = t.value; saveLS(mem); updateCompare();
+    });
+    if ($('#hgCareCompCopy')) $('#hgCareCompCopy').onclick = function () { copyText(compareText(), '병원별 비용 비교표를 복사했어요'); };
+    if ($('#hgCareCompClear')) $('#hgCareCompClear').onclick = function () {
+      mem.hospitals = [{ name: '', amt: '', inc: '', note: '' }, { name: '', amt: '', inc: '', note: '' }, { name: '', amt: '', inc: '', note: '' }, { name: '', amt: '', inc: '', note: '' }];
+      saveLS(mem); renderCompareInputs(); toast('비교표를 비웠어요');
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.__gwaCare = { version: '1.2.0', getState: function () { return JSON.parse(JSON.stringify(mem)); }, questionText: questionText, compareText: compareText };
 })();
 </script>
 
