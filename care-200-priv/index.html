@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b5747">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="200세 주치의">
+<meta name="format-detection" content="telephone=no">
+<title>200세 주치의 · 나의 장수 기록실</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<noscript>
+  <div class="noscript">이 기록실은 JavaScript가 필요해요. 브라우저에서 JavaScript를 켜고 다시 열어 주세요.</div>
+</noscript>
+
+<!-- ============================ 잠금 화면 ============================ -->
+<div id="lock" class="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <svg class="lock-art" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="lockGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#E7C685" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#E7C685" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="640" cy="120" r="300" fill="url(#lockGlow)" opacity=".55"/>
+    <g fill="none" stroke="#E7C685" stroke-opacity=".26" stroke-width="1.2">
+      <circle cx="640" cy="120" r="110"/>
+      <circle cx="640" cy="120" r="150"/>
+      <circle cx="640" cy="120" r="200"/>
+      <circle cx="640" cy="120" r="260"/>
+      <circle cx="640" cy="120" r="330" stroke-dasharray="4 9"/>
+      <circle cx="110" cy="800" r="140"/>
+      <circle cx="110" cy="800" r="200"/>
+      <circle cx="110" cy="800" r="270" stroke-dasharray="3 10"/>
+    </g>
+    <g fill="#F6E3B4" opacity=".7">
+      <circle cx="470" cy="230" r="2.4"/><circle cx="560" cy="60" r="1.8"/><circle cx="720" cy="340" r="2"/>
+      <circle cx="270" cy="760" r="2.2"/><circle cx="690" cy="700" r="1.6"/><circle cx="90" cy="180" r="1.8"/>
+    </g>
+  </svg>
+
+  <div class="lock-card">
+    <div class="lock-emblem" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="emGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F8E4B0"/><stop offset="1" stop-color="#C79745"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="55" fill="none" stroke="url(#emGold)" stroke-width="2.4"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#F3D79B" stroke-opacity=".45" stroke-width="1"/>
+        <text x="60" y="73" text-anchor="middle" font-family="'Bodoni Moda', 'Hahmlet', Georgia, serif" font-weight="700" font-size="42" fill="url(#emGold)">200</text>
+      </svg>
+    </div>
+    <p class="lock-kicker">초대 전용 · 비공개 기록실</p>
+    <h1 id="lockTitle" class="lock-title">200세 주치의</h1>
+    <p class="lock-sub">나만의 장수 기록실 — 초대받은 분만 들어올 수 있어요</p>
+
+    <p id="lockInApp" class="lock-inapp" hidden>지금은 카카오톡 등 인앱 브라우저예요. 오른쪽 위 <b>⋮</b> 메뉴 → <b>다른 브라우저로 열기(Chrome·Safari)</b> 후 열면 앱처럼 설치해 쓸 수 있어요.</p>
+
+    <form id="lockForm" novalidate autocomplete="off">
+      <label class="lock-label" for="lockPw">초대 비밀번호</label>
+      <div class="pw-wrap">
+        <input id="lockPw" class="lock-input" type="password" inputmode="text" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="비밀번호를 입력하세요" aria-describedby="lockErr">
+        <button type="button" id="pwToggle" class="pw-toggle" aria-label="비밀번호 보기">보기</button>
+      </div>
+      <p id="lockErr" class="lock-err" role="alert" hidden></p>
+      <label class="lock-check">
+        <input type="checkbox" id="rememberMe">
+        <span>이 기기에서 자동 로그인 유지 <small>(다음부터 바로 열려요)</small></span>
+      </label>
+      <button type="submit" id="lockBtn" class="lock-btn">잠금 해제</button>
+    </form>
+    <p class="lock-foot">기록은 이 기기 브라우저에만 저장되고 어디로도 전송되지 않아요.</p>
+  </div>
+</div>
+
+<!-- ============================ 본 화면 ============================ -->
+<div id="app" class="app" hidden>
+  <div class="topwrap">
+    <header class="app-header">
+      <div class="header-in">
+        <button type="button" class="brand" id="brandHome" aria-label="홈으로 이동">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="#C79745" stroke-width="2.2"/><text x="24" y="30" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="17" fill="#0B5747">200</text></svg>
+          </span>
+          <span class="brand-text"><strong>200세 주치의</strong><small>나의 장수 기록실</small></span>
+        </button>
+        <div class="header-actions">
+          <button type="button" id="installBtn" class="icon-btn install-btn" aria-label="앱 설치"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="btn-label">설치</span></button>
+          <button type="button" id="profileBtn" class="profile-chip" aria-label="프로필 설정"><span class="avatar" id="avatarInitial" aria-hidden="true">나</span><span class="profile-name" id="profileChipName">프로필</span></button>
+          <button type="button" id="lockNowBtn" class="icon-btn locknow-btn" aria-label="잠그기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="btn-label">잠그기</span></button>
+        </div>
+      </div>
+    </header>
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <div class="tabbar-in" id="tabbar" role="tablist">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="home">홈</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="bio">바이오마커</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="protocol">프로토콜</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="checkup">검진 캘린더</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="meds">약·일지</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="brief">진료 브리프</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="bench">벤치마크</button>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main" class="main">
+    <section id="panel-home" class="panel" role="tabpanel" aria-label="홈"></section>
+    <section id="panel-bio" class="panel" role="tabpanel" aria-label="바이오마커" hidden></section>
+    <section id="panel-protocol" class="panel" role="tabpanel" aria-label="일일 장수 프로토콜" hidden></section>
+    <section id="panel-checkup" class="panel" role="tabpanel" aria-label="생애주기 예방검진 캘린더" hidden></section>
+    <section id="panel-meds" class="panel" role="tabpanel" aria-label="복용약·영양제와 일일 생체지표" hidden></section>
+    <section id="panel-brief" class="panel" role="tabpanel" aria-label="주치의 진료 브리프" hidden></section>
+    <section id="panel-bench" class="panel" role="tabpanel" aria-label="글로벌 벤치마크와 안전 고지" hidden></section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>200세 주치의 · 나의 장수 기록실</strong> <span>v1.1</span></p>
+    <p>100% 기기 내 저장 · 서버 전송 0건 · 의료 행위를 대신하지 않는 개인 기록 도구</p>
+  </footer>
+</div>
+
+<div id="sheetRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
