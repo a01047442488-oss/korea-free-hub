@@ -7,14 +7,14 @@
  *    → 비밀번호(솔트·해시)를 바꿔 배포해도 인앱 브라우저에 구버전 app.js가 남지 않습니다.
  *  - 아이콘 등 정적 자산 : cache-first.
  *  - activate에서 구버전 캐시를 지우고, 구버전 캐시가 있었다면 열린 창을 1회 새로 열어
- *    새 셸(index.html · app.js?v=1.1)을 즉시 받게 합니다.
+ *    새 셸(index.html · app.js?v=1.2)을 즉시 받게 합니다.
  */
 'use strict';
 
-var CACHE_NAME = 'broker-office-pack-v2';
+var CACHE_NAME = 'broker-office-pack-v3';
 var CACHE_PREFIX = 'broker-office-pack-';
-var APP_CSS = './styles.css?v=1.1';
-var APP_JS = './app.js?v=1.1';
+var APP_CSS = './styles.css?v=1.2';
+var APP_JS = './app.js?v=1.2';
 var SHELL_FILES = [
   './',
   './index.html',

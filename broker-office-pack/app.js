@@ -484,13 +484,11 @@
     var inquiry = $('#propInquiry'), bank = $('#propBank');
     var line = $('#psContactLine'), inqLine = $('#psInquiryLine'), bankLine = $('#psBankLine');
     var inqStrip = $('#stripInquiry'), bankStrip = $('#stripBank');
-    var PH_INQ = '[문의 번호 · 카카오톡 오픈채팅 링크 입력]';
-    var PH_BANK = '[은행명 · 계좌번호 · 예금주 입력]';
-    function setSlot(node, val, ph) {
+    var inqRow = $('#psInquiryRow'), inqStripRow = $('#stripInquiryRow');
+    var PAY_DEFAULT = '무통장입금 (결제 요청 시 계좌번호 개별 안내)';
+    function setSlot(node, val) {
       if (!node) return;
-      node.innerHTML = val
-        ? '<span class="ps-blank is-filled">' + esc(val) + '</span>'
-        : '<i class="ps-blank">' + esc(ph) + '</i>';
+      node.innerHTML = val ? '<span class="ps-blank is-filled">' + esc(val) + '</span>' : '';
     }
     function renderLine() {
       if (!line) return;
@@ -507,14 +505,20 @@
         line.innerHTML = parts.join(' · ');
       }
     }
-    /* 신청·문의 연락처 / 입금 계좌 — 비워 두면 [대괄호 자리표시자] 그대로, 입력하면 제안서·맛보기 띠에 동시 반영 */
+    /* 결제 방식 / (1:1 인쇄용) 입금 계좌·입금 확인 연락처 — 비워 두면 공개용 완성 문구,
+       입력하면(=박미영님 1:1 인쇄본 전용) 제안서·맛보기 띠에 동시 반영. 입력값은 저장·전송하지 않음. */
     function renderPay() {
       var iq = inquiry ? inquiry.value.trim() : '';
       var bk = bank ? bank.value.trim() : '';
-      setSlot(inqLine, iq, PH_INQ);
-      setSlot(inqStrip, iq, PH_INQ);
-      setSlot(bankLine, bk, PH_BANK);
-      setSlot(bankStrip, bk, PH_BANK);
+      var bankHtml = bk
+        ? '무통장입금 (<span class="ps-blank is-filled">' + esc(bk) + '</span>)'
+        : PAY_DEFAULT;
+      if (bankLine) bankLine.innerHTML = bankHtml;
+      if (bankStrip) bankStrip.innerHTML = bankHtml;
+      setSlot(inqLine, iq);
+      setSlot(inqStrip, iq);
+      if (inqRow) inqRow.hidden = !iq;
+      if (inqStripRow) inqStripRow.hidden = !iq;
     }
     [owner, office, contact].forEach(function (el) { if (el) el.addEventListener('input', renderLine); });
     [inquiry, bank].forEach(function (el) { if (el) el.addEventListener('input', renderPay); });
