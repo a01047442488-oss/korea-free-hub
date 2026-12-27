@@ -3455,7 +3455,7 @@
       price: l.id ? priceText(l) : '', feature: pts.join(', '), points: pts, floor: floor, direction: l.direction || '',
       moveIn: l.moveIn || '', parking: l.parking || '', mgmt: l.id ? mgmtText(l) : '', rooms: rooms, memo: String(l.memo || '').trim(),
       office: o, officeShort: officeShort, today: todayStr(),
-      cta: '방문 전 ' + (o.name || '중개사무소') + (o.tel ? ' ' + o.tel : '') + '로 문의 주세요'
+      cta: '방문 전 ' + (o.name || '중개사무소') + (o.tel ? ' ' + o.tel : '') + '에 문의해 주세요'
     };
   }
 
