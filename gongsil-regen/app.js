@@ -160,6 +160,8 @@
       scoreChecks: {},
       checklists: {},
       compareIds: [],
+      repair: defaultRepair(),
+      icmemo: defaultIcMemo(),
       settings: { fontScale: 0 }
     };
   }
@@ -177,10 +179,17 @@
     if (!Array.isArray(s.compareIds)) s.compareIds = [];
     if (!s.settings) s.settings = { fontScale: 0 };
     if (!s.presetNote) s.presetNote = '';
-    var tabs = ['dashboard', 'property', 'compare', 'target20', 'funding', 'policy', 'vacancy', 'desk', 'ir', 'playbook', 'comparecat', 'projects'];
+    var tabs = ['dashboard', 'property', 'compare', 'target20', 'funding', 'policy', 'vacancy', 'desk', 'repair', 'icmemo', 'ir', 'playbook', 'comparecat', 'projects'];
     if (tabs.indexOf(s.activeTab) < 0) s.activeTab = 'dashboard';
     if (!s.salesDesk || typeof s.salesDesk !== 'object') s.salesDesk = defaultSalesDesk();
     if (!Array.isArray(s.salesDesk.rooms)) s.salesDesk.rooms = defaultSalesDesk().rooms;
+    if (!s.repair || typeof s.repair !== 'object') s.repair = defaultRepair();
+    if (!s.repair.items || typeof s.repair.items !== 'object') s.repair.items = {};
+    if (!s.repair.checklist || typeof s.repair.checklist !== 'object') s.repair.checklist = {};
+    if (!s.repair.urgency) s.repair.urgency = 'normal';
+    if (!(Number(s.repair.area) > 0)) s.repair.area = 20;
+    if (!s.icmemo || typeof s.icmemo !== 'object') s.icmemo = defaultIcMemo();
+    if (!s.icmemo.risks || typeof s.icmemo.risks !== 'object') s.icmemo.risks = {};
     return s;
   }
 
@@ -2526,6 +2535,10 @@
       case 'desk-del-room': case 'desk-refresh': case 'desk-hold-sel': case 'desk-make-reply':
       case 'desk-tpl': case 'desk-tpl-copy': case 'desk-tpl-txt': case 'desk-tpl-print':
         deskAction(act, el); break;
+      case 'repair-calc': case 'repair-sample': case 'repair-reset': case 'repair-copy': case 'repair-print': case 'repair-txt':
+        repairAction(act, el); break;
+      case 'ic-calc': case 'ic-sample': case 'ic-reset': case 'ic-copy': case 'ic-print': case 'ic-txt':
+        icMemoAction(act, el); break;
       default: break;
     }
     void e;
@@ -2752,7 +2765,7 @@
       L.push('※ 접수 안내는 자동 응대가 아니며, 계약 확정·조건 보장이 아닙니다.');
     }
     L.push('');
-    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.1 · ' + todayStr());
+    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.2 · ' + todayStr());
     return L.join('\n');
   }
   function renderDesk() {
@@ -2815,14 +2828,14 @@
     document.querySelectorAll('.desk-tpl-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tpl === (d.tpl || 'inquiry')); });
   }
   function deskTplHtml(text) {
-    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.1 — 문서 발송 템플릿</title>' +
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.2 — 문서 발송 템플릿</title>' +
       '<style>@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:11pt;line-height:1.7}' +
       '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:16mm 15mm 13mm}.top{border-bottom:2px solid #0d9488;padding-bottom:8px;margin-bottom:12px}.top h1{margin:0;font-size:15pt;color:#0f766e}.top .sub{font-size:8.5pt;color:#64748b}' +
       'pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:10.5pt;line-height:1.75;margin:0}.notice{margin-top:16px;padding:10px 12px;border:1px solid #fde68a;background:#fffbeb;border-radius:8px;font-size:8.8pt;color:#78350f;line-height:1.6}' +
       '.foot{margin-top:14px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:8pt;color:#64748b}@media print{body{background:#fff}.sheet{padding:0}}</style></head><body><div class="sheet">' +
-      '<div class="top"><h1>공실 상가 재생 프로젝트 v1.1 · 문서 발송 템플릿</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio</div></div><pre>' + esc(text) + '</pre>' +
+      '<div class="top"><h1>공실 상가 재생 프로젝트 v1.2 · 문서 발송 템플릿</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio</div></div><pre>' + esc(text) + '</pre>' +
       '<div class="notice">참고 문구입니다. 실제 계약 조건·권리관계·본인확인·발송은 대표님이 직접 확인하고 진행하세요. 이 앱은 외부 연동·문자 발송·본인확인(KYC)을 하지 않습니다.</div>' +
-      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.1 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
+      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.2 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
   }
   function deskHoldRoom(id) {
     var d = desk(), r = findById(d.rooms, id); if (!r) return;
@@ -2877,6 +2890,296 @@
     }
   }
 
+  /* ============================================================
+   * 19-B. v1.2 — 수선 견적·시공 매칭 체크(PaiBox형) · IC 메모(Ellie형)
+   * 100% 로컬 계산 · 외부 시공업체/등기/시세 API 미연동
+   * ============================================================ */
+  function defaultRepair() {
+    return { items: {}, area: 20, urgency: 'normal', memo: '', checklist: {} };
+  }
+  function repair() {
+    if (!state.repair || typeof state.repair !== 'object') state.repair = defaultRepair();
+    var r = state.repair;
+    if (!r.items || typeof r.items !== 'object') r.items = {};
+    if (!r.checklist || typeof r.checklist !== 'object') r.checklist = {};
+    if (!(Number(r.area) > 0)) r.area = 20;
+    if (!r.urgency) r.urgency = 'normal';
+    return r;
+  }
+  function defaultIcMemo() {
+    return { name: '', addr: '', dep: '', rent: '', price: '', repair: '', risks: {}, basis: '' };
+  }
+  function icmemo() {
+    if (!state.icmemo || typeof state.icmemo !== 'object') state.icmemo = defaultIcMemo();
+    var m = state.icmemo;
+    if (!m.risks || typeof m.risks !== 'object') m.risks = {};
+    return m;
+  }
+  function repairUrgency(id) {
+    var list = D.REPAIR.urgency;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[1];
+  }
+  function repairNum(v) {
+    var r = Math.round(Number(v) * 10) / 10;
+    return (isFinite(r) ? r : 0).toLocaleString('ko-KR');
+  }
+  function repairRange(a, b) { return repairNum(a) + ' ~ ' + repairNum(b) + '만원'; }
+  function repairCalc() {
+    var r = repair(), area = Math.max(1, Math.round(Number(r.area) || 1)), u = repairUrgency(r.urgency);
+    var rows = [], lo = 0, hi = 0;
+    D.REPAIR.items.forEach(function (it) {
+      if (!r.items[it.id]) return;
+      var qty = it.unit === 'pyeong' ? area : 1;
+      var a = it.min * qty * u.lo, b = it.max * qty * u.hi;
+      lo += a; hi += b;
+      rows.push({ id: it.id, name: it.name, emoji: it.emoji, unit: it.unit, unitLabel: it.unit === 'pyeong' ? '평' : '건', qty: qty, min: it.min, max: it.max, lo: a, hi: b, note: it.note });
+    });
+    return { rows: rows, lo: lo, hi: hi, area: area, urgency: u, count: rows.length, memo: String(r.memo || '').trim() };
+  }
+  function repairSummaryText(res) {
+    var r = repair(), L = [];
+    L.push('[수선 요청 · 개략 견적서] ' + todayStr());
+    L.push('· 현장 메모: ' + (res.memo || '미입력'));
+    L.push('· 면적: ' + res.area + '평 · 긴급도: ' + res.urgency.label);
+    L.push('· 선택 부위(' + res.count + '): ' + (res.rows.length ? res.rows.map(function (x) { return x.name; }).join(', ') : '미선택'));
+    L.push('');
+    L.push('[참고 단가 범위] (VAT 별도 · 공개 시세 기반 규칙 참고값)');
+    if (!res.rows.length) L.push('· 선택한 증상·부위가 없습니다.');
+    res.rows.forEach(function (x) {
+      L.push('· ' + x.name + ' — ' + x.qty + x.unitLabel + ' × ' + repairNum(x.min) + '~' + repairNum(x.max) + '만원 = ' + repairRange(x.lo, x.hi) + ' / ' + x.note);
+    });
+    if (res.rows.length) L.push('· 합계(참고): ' + repairRange(res.lo, res.hi) + ' (긴급도 보정 포함)');
+    L.push('※ 최소 출동·실측비(약 5~15만원)가 별도로 붙을 수 있습니다.');
+    L.push('');
+    L.push('[견적 비교 질문지 6종]');
+    D.REPAIR.questions.forEach(function (q, i) { L.push((i + 1) + '. ' + q); });
+    L.push('');
+    L.push('[업체 체크리스트 — 확인한 항목]');
+    D.REPAIR.checklist.forEach(function (c) { L.push((r.checklist[c.id] ? '✔ ' : '☐ ') + c.t); });
+    L.push('');
+    L.push('※ 참고용이며 실제 견적이 아닙니다. 외부 시공업체 실시간 API·자동 배정 미연동 — 업체 선정·계약·지급은 직접 확인하세요.');
+    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.2 · ' + todayStr());
+    return L.join('\n');
+  }
+  function repairPrintHtml(text) {
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.2 — 수선 요청 · 개략 견적서</title>' +
+      '<style>@page{size:A4;margin:15mm}*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:10.5pt;line-height:1.68}' +
+      '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:15mm 14mm 12mm}.top{border-bottom:2px solid #f59e0b;padding-bottom:7px;margin-bottom:11px}.top h1{margin:0;font-size:15pt;color:#b45309}.top .sub{font-size:8.5pt;color:#64748b}' +
+      'pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:9.8pt;line-height:1.72;margin:0}.notice{margin-top:14px;padding:9px 12px;border:1px solid #fde68a;background:#fffbeb;border-radius:8px;font-size:8.6pt;color:#78350f;line-height:1.6}' +
+      '.foot{margin-top:12px;padding-top:7px;border-top:1px solid #e2e8f0;font-size:8pt;color:#64748b}@media print{body{background:#fff}.sheet{padding:0}}</style></head><body><div class="sheet">' +
+      '<div class="top"><h1>수선 요청 · 개략 견적서</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio v1.2</div></div><pre>' + esc(text) + '</pre>' +
+      '<div class="notice">규칙 기반 참고 단가 범위이며 실제 견적이 아닙니다. 외부 시공업체 실시간 API·자동 배정 미연동 — 업체 선정·계약·지급은 직접 확인하세요.</div>' +
+      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.2 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
+  }
+  function renderRepairResult() {
+    var res = repairCalc(), r = repair();
+    var done = 0; D.REPAIR.checklist.forEach(function (c) { if (r.checklist[c.id]) done++; });
+    if ($('repairChkScore')) $('repairChkScore').textContent = done + '/' + D.REPAIR.checklist.length;
+    var host = $('repairResult');
+    if (host) {
+      if (!res.count) {
+        host.innerHTML = '<div class="note-inline" style="margin-top:10px;margin-bottom:0"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-info"></use></svg> <span>위에서 증상·부위를 1개 이상 고르면 <b>참고 단가 범위</b>가 여기에 나옵니다. 면적은 평 단위 항목(조명·도장·바닥·방수·철거)에 적용됩니다.</span></div>';
+      } else {
+        var h = '<div class="repair-total"><div><span class="pill-note">참고 견적 범위 · VAT 별도</span><div><b>' + repairRange(res.lo, res.hi) + '</b></div><div style="font-size:.72rem;color:#64748b;font-weight:700">면적 ' + res.area + '평 · ' + esc(res.urgency.label) + ' · 선택 ' + res.count + '종</div></div>' +
+          '<div style="font-size:.72rem;color:#64748b;font-weight:700;max-width:36ch;line-height:1.5">규칙 기반 참고값입니다. 같은 조건으로 최소 3곳 견적을 받아 비교하세요.</div></div>';
+        res.rows.forEach(function (x) {
+          h += '<div class="repair-row"><div class="rr-n">' + x.emoji + ' ' + esc(x.name) + '<span class="rr-note">' + esc(x.note) + '</span></div>' +
+            '<div class="rr-calc">' + x.qty + x.unitLabel + ' × ' + repairNum(x.min) + '~' + repairNum(x.max) + '만원</div>' +
+            '<div class="rr-range">' + repairRange(x.lo, x.hi) + '</div></div>';
+        });
+        h += '<div class="note-inline" style="margin-top:10px;margin-bottom:0"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-info"></use></svg> <span>소규모 공사는 <b>최소 출동·실측비(약 5~15만원)</b>가 별도로 붙을 수 있습니다. 외부 시공업체 실시간 API·자동 배정 미연동.</span></div>';
+        host.innerHTML = h;
+      }
+    }
+    if ($('repairOut')) $('repairOut').textContent = repairSummaryText(res);
+  }
+  function renderRepair() {
+    var r = repair();
+    var host = $('repairItems');
+    if (host) {
+      host.innerHTML = D.REPAIR.items.map(function (it) {
+        var on = !!r.items[it.id];
+        var unitTxt = it.unit === 'pyeong' ? '만원/평' : '만원/건';
+        return '<label class="repair-chip' + (on ? ' on' : '') + '"><input type="checkbox" data-repair-item="' + esc(it.id) + '"' + (on ? ' checked' : '') + '><span class="rc-emoji" aria-hidden="true">' + it.emoji + '</span><span class="rc-txt">' + esc(it.name) + '<small>' + repairNum(it.min) + '~' + repairNum(it.max) + unitTxt + '</small></span></label>';
+      }).join('');
+    }
+    var sel = $('repairUrgency');
+    if (sel) {
+      if (!sel.options.length) sel.innerHTML = D.REPAIR.urgency.map(function (u) { return '<option value="' + esc(u.id) + '">' + esc(u.label) + '</option>'; }).join('');
+      sel.value = r.urgency;
+    }
+    var area = $('repairArea'); if (area && document.activeElement !== area) area.value = r.area;
+    var memo = $('repairMemo'); if (memo && document.activeElement !== memo) memo.value = r.memo || '';
+    var chk = $('repairChecklist');
+    if (chk) {
+      chk.innerHTML = D.REPAIR.checklist.map(function (c) {
+        var on = !!r.checklist[c.id];
+        return '<label class="repair-chk' + (on ? ' done' : '') + '"><input type="checkbox" data-repair-chk="' + esc(c.id) + '"' + (on ? ' checked' : '') + '><span>' + esc(c.t) + '</span></label>';
+      }).join('');
+    }
+    var q = $('repairQuestions');
+    if (q) q.innerHTML = D.REPAIR.questions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    renderRepairResult();
+  }
+  function repairAction(act, el) {
+    var r = repair();
+    if (act === 'repair-calc') {
+      persist(); renderRepair();
+      var res = repairCalc();
+      toast(res.count ? ('개략 견적 범위: ' + repairRange(res.lo, res.hi)) : '증상·부위를 1개 이상 선택하세요.');
+    } else if (act === 'repair-sample') {
+      r.items = { leak: true, paint: true, floor: true }; r.area = 20; r.urgency = 'normal'; r.memo = '101호 주방 천장 누수, 내부 도장·장판 들뜸';
+      persist(); renderRepair(); toast('예시 조건을 채웠습니다.');
+    } else if (act === 'repair-reset') {
+      state.repair = defaultRepair(); persist(); renderRepair(); toast('수선 견적 입력을 초기화했습니다.');
+    } else if (act === 'repair-copy') {
+      copyText(repairSummaryText(repairCalc()), '수선 견적 요약을 복사했습니다.');
+    } else if (act === 'repair-txt') {
+      downloadBlob('\ufeff' + repairSummaryText(repairCalc()), 'text/plain;charset=utf-8', '공실상가_수선견적요약_' + todayFile() + '.txt');
+      toast('TXT 파일을 저장했습니다.');
+    } else if (act === 'repair-print') {
+      downloadBlob(repairPrintHtml(repairSummaryText(repairCalc())), 'text/html;charset=utf-8', '공실상가_수선견적요약_' + todayFile() + '.html');
+      toast('A4 문서 HTML을 저장했습니다 — 열어서 인쇄/PDF 저장하세요.');
+    }
+    void el;
+  }
+
+  /* ---- IC 메모 (48회차 ③ Fifth Dimension(Ellie)형) ---- */
+  function icMemoCalc() {
+    var m = icmemo();
+    var dep = n(m.dep), rent = n(m.rent), price = n(m.price), rep = n(m.repair);
+    var total = price + rep;
+    var annual = rent * 12;
+    var yieldPct = total > 0 ? (annual / total) * 100 : 0;
+    var flags = D.ICMEMO.risks.map(function (x) { return { id: x.id, t: x.t, on: !!m.risks[x.id] }; });
+    var riskN = flags.filter(function (x) { return x.on; }).length;
+    var level = riskN >= 3 ? 'high' : (riskN >= 1 ? 'mid' : 'low');
+    var levelLabel = level === 'high' ? '높음' : (level === 'mid' ? '중간' : '낮음');
+    var verdict, vcls;
+    if (total <= 0 || rent <= 0) { verdict = '금액 입력 필요'; vcls = 'warn'; }
+    else if (level === 'high') { verdict = '근거 보완 후 재심의'; vcls = 'coral'; }
+    else if (yieldPct >= 6) { verdict = '긍정 검토 (근거 확인 전제)'; vcls = 'blue'; }
+    else if (yieldPct >= 4) { verdict = '보완 검토'; vcls = 'warn'; }
+    else { verdict = '재검토'; vcls = 'coral'; }
+    var basis = String(m.basis || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    return { name: String(m.name || '').trim(), addr: String(m.addr || '').trim(), dep: dep, rent: rent, price: price, repair: rep, total: total, annual: annual, yieldPct: yieldPct, flags: flags, riskN: riskN, level: level, levelLabel: levelLabel, verdict: verdict, vcls: vcls, basis: basis };
+  }
+  function icMemoSummaryHtml(res) {
+    var dots = res.flags.map(function (f) {
+      return '<div class="ic-risk ' + (f.on ? 'high' : 'off') + '"><span class="rl-dot" aria-hidden="true"></span><span><b>' + (f.on ? '위험' : '미해당') + '</b> ' + esc(f.t) + '</span></div>';
+    }).join('');
+    var verdictText = res.verdict + ' — 단순 임대수익률 ' + fmtPct(res.yieldPct, 1) + ' · 공실 위험 ' + res.levelLabel + '(' + res.riskN + '/5)';
+    return '<div class="ic-kpis">' +
+      '<div class="ic-kpi"><span>총 투입 (매입가+수선비)</span><b>' + fmtMan(res.total) + '</b><em>매입 ' + fmtMan(res.price) + ' · 수선 ' + fmtMan(res.repair) + '</em></div>' +
+      '<div class="ic-kpi"><span>연 임대수익</span><b>' + fmtMan(res.annual) + '</b><em>월세 ' + fmtMan(res.rent) + ' × 12</em></div>' +
+      '<div class="ic-kpi"><span>단순 임대수익률</span><b>' + fmtPct(res.yieldPct, 1) + '</b><em>연 임대수익 ÷ 총 투입</em></div>' +
+      '<div class="ic-kpi"><span>공실 위험</span><b>' + res.levelLabel + ' (' + res.riskN + '/5)</b><em>체크한 위험 항목 수</em></div>' +
+      '</div>' +
+      '<div class="ic-verdict ' + res.vcls + '"><b>종합 판단(규칙 기반 참고): ' + esc(verdictText) + '</b></div>' +
+      '<div class="ic-risk-list">' + dots + '</div>' +
+      '<div class="small" style="font-size:.72rem;color:#64748b;margin-top:8px;line-height:1.55">보증금은 임대인 반환 부채이며 운용수익은 반영하지 않았습니다. 공실·관리비·세금·금융비용도 미반영. 외부 등기·시세 API 미연동 — 입력한 금액·근거 메모만으로 정리한 참고 심의서입니다.</div>';
+  }
+  function icMemoText(res) {
+    var L = [];
+    L.push('[투자심의서 (IC 메모) — 1장 요약] ' + todayStr());
+    L.push('· 매물: ' + (res.name || '미입력'));
+    L.push('· 소재지: ' + (res.addr || '미입력'));
+    L.push('· 보증금 ' + fmtMan(res.dep) + ' / 월세 ' + fmtMan(res.rent));
+    L.push('');
+    L.push('[핵심 수치] (입력값 기준 계산)');
+    L.push('· 매입가: ' + fmtMan(res.price));
+    L.push('· 예상 수선비: ' + fmtMan(res.repair));
+    L.push('· 총 투입(매입가+수선비): ' + fmtMan(res.total));
+    L.push('· 연 임대수익(월세×12): ' + fmtMan(res.annual));
+    L.push('· 단순 임대수익률: ' + fmtPct(res.yieldPct, 1) + ' (연 임대수익 ÷ 총 투입)');
+    L.push('※ 보증금은 임대인 반환 부채 — 운용수익 미포함. 공실·관리비·세금·금융비용 미반영.');
+    L.push('');
+    L.push('[리스크 신호등 — 공실 위험 5항목] · ' + res.levelLabel + ' (' + res.riskN + '/5)');
+    res.flags.forEach(function (f) { L.push((f.on ? '🔴 위험 — ' : '🟢 미해당(직접 확인) — ') + f.t); });
+    L.push('');
+    L.push('[근거 인용]');
+    if (!res.basis.length) L.push('· 입력된 근거 메모가 없습니다 — 근거 메모를 1줄 이상 적어 주세요.');
+    res.basis.forEach(function (b, i) { L.push((i + 1) + ') “' + b + '”'); });
+    L.push('');
+    L.push('[종합 판단 — 규칙 기반 참고]');
+    L.push('· ' + res.verdict + ' — 단순 임대수익률 ' + fmtPct(res.yieldPct, 1) + ' · 공실 위험 ' + res.levelLabel + ' (' + res.riskN + '/5)');
+    L.push('· 참고: 입력값과 체크 항목만으로 정리한 규칙 기반 문서이며 투자 권유·감정평가가 아닙니다. 외부 등기·시세 API 미연동 — 등기부등본·실거래가·현장 실사로 직접 확인하세요.');
+    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.2 · ' + todayStr());
+    return L.join('\n');
+  }
+  function icMemoPrintHtml(text) {
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.2 — 투자심의서(IC 메모) 1장</title>' +
+      '<style>@page{size:A4;margin:13mm}*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:9.6pt;line-height:1.62}' +
+      '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:13mm 13mm 10mm}.top{border-bottom:2px solid #4f46e5;padding-bottom:6px;margin-bottom:9px}.top h1{margin:0;font-size:15pt;color:#3730a3}.top .sub{font-size:8.2pt;color:#64748b}' +
+      'pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:8.8pt;line-height:1.6;margin:0}.notice{margin-top:10px;padding:8px 11px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:8px;font-size:8pt;color:#3730a3;line-height:1.55}' +
+      '.foot{margin-top:9px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:7.6pt;color:#64748b}@media print{body{background:#fff}.sheet{padding:0}}</style></head><body><div class="sheet">' +
+      '<div class="top"><h1>투자심의서 (IC 메모) — 1장 요약</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio v1.2</div></div><pre>' + esc(text) + '</pre>' +
+      '<div class="notice">입력한 금액·근거 메모만으로 정리한 규칙 기반 참고 심의서이며 투자 권유·감정평가가 아닙니다. 외부 등기·시세 API 미연동 — 등기부등본·실거래가·현장 실사로 직접 확인하세요.</div>' +
+      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.2 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
+  }
+  function renderIcMemoOut() {
+    var res = icMemoCalc();
+    if ($('icSummary')) $('icSummary').innerHTML = icMemoSummaryHtml(res);
+    if ($('icOut')) $('icOut').textContent = icMemoText(res);
+  }
+  function renderIcMemo() {
+    var m = icmemo();
+    [['icName', 'name'], ['icAddr', 'addr'], ['icDep', 'dep'], ['icRent', 'rent'], ['icPrice', 'price'], ['icRepair', 'repair']].forEach(function (p) {
+      var el = $(p[0]); if (el && document.activeElement !== el) el.value = m[p[1]] == null ? '' : m[p[1]];
+    });
+    var b = $('icBasis'); if (b && document.activeElement !== b) b.value = m.basis || '';
+    var host = $('icRisks');
+    if (host) {
+      host.innerHTML = D.ICMEMO.risks.map(function (x) {
+        var on = !!m.risks[x.id];
+        return '<label class="repair-chk risk' + (on ? ' on' : '') + '"><input type="checkbox" data-ic-risk="' + esc(x.id) + '"' + (on ? ' checked' : '') + '><span class="rl-dot" aria-hidden="true"></span><span>' + esc(x.t) + '</span></label>';
+      }).join('');
+    }
+    renderIcMemoOut();
+  }
+  function icMemoAction(act, el) {
+    var m = icmemo();
+    if (act === 'ic-calc') {
+      persist(); renderIcMemo();
+      var res = icMemoCalc();
+      toast('IC 메모를 만들었습니다 — ' + res.verdict);
+    } else if (act === 'ic-sample') {
+      m.name = '흥해읍 ○○상가 101호 (예시)'; m.addr = '경북 포항시 북구 흥해읍 ○○리 (예시)';
+      m.dep = 2000; m.rent = 150; m.price = 35000; m.repair = 1800;
+      m.risks = { rk2: true, rk3: true };
+      m.basis = '주변 빈 점포 2곳 (2026-12 현장 확인)\n인근 유사 매물 시세 3.2억~3.6억 (중개사 시세 메모)\n보증금 2천·월세 150만원 시세 확인';
+      persist(); renderIcMemo(); toast('예시 매물을 채웠습니다.');
+    } else if (act === 'ic-reset') {
+      state.icmemo = defaultIcMemo(); persist(); renderIcMemo(); toast('IC 메모 입력을 초기화했습니다.');
+    } else if (act === 'ic-copy') {
+      copyText(icMemoText(icMemoCalc()), 'IC 메모를 복사했습니다.');
+    } else if (act === 'ic-txt') {
+      downloadBlob('\ufeff' + icMemoText(icMemoCalc()), 'text/plain;charset=utf-8', '공실상가_IC메모_' + todayFile() + '.txt');
+      toast('TXT 파일을 저장했습니다.');
+    } else if (act === 'ic-print') {
+      downloadBlob(icMemoPrintHtml(icMemoText(icMemoCalc())), 'text/html;charset=utf-8', '공실상가_IC메모_' + todayFile() + '.html');
+      toast('A4 문서 HTML을 저장했습니다 — 열어서 인쇄/PDF 저장하세요.');
+    }
+    void el;
+  }
+  function bindRepairEvents() {
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (!t || !t.dataset) return;
+      if (t.dataset.repairItem) { repair().items[t.dataset.repairItem] = t.checked; persist(); renderRepair(); return; }
+      if (t.dataset.repairChk) { repair().checklist[t.dataset.repairChk] = t.checked; persist(); renderRepair(); return; }
+      if (t.id === 'repairUrgency') { repair().urgency = t.value; persist(); renderRepair(); return; }
+      if (t.dataset.icRisk) { icmemo().risks[t.dataset.icRisk] = t.checked; persist(); renderIcMemo(); return; }
+    });
+    document.addEventListener('input', function (e) {
+      var t = e.target; if (!t || !t.id) return;
+      if (t.id === 'repairArea') { repair().area = Number(t.value) || 0; persist(); renderRepairResult(); return; }
+      if (t.id === 'repairMemo') { repair().memo = t.value; persist(); renderRepairResult(); return; }
+      var map = { icName: 'name', icAddr: 'addr', icDep: 'dep', icRent: 'rent', icPrice: 'price', icRepair: 'repair', icBasis: 'basis' };
+      if (map[t.id]) { icmemo()[map[t.id]] = t.value; persist(); renderIcMemoOut(); }
+    });
+  }
+
   function renderActive() {
     renderQuickbar();
     var tab = state.activeTab || 'dashboard';
@@ -2888,6 +3191,8 @@
     else if (tab === 'policy') renderPolicy();
     else if (tab === 'vacancy') renderVacancy();
     else if (tab === 'desk') renderDesk();
+    else if (tab === 'repair') renderRepair();
+    else if (tab === 'icmemo') renderIcMemo();
     else if (tab === 'ir') renderIR();
     else if (tab === 'playbook') renderPlaybook();
     else if (tab === 'comparecat') renderCompareCat();
@@ -2905,6 +3210,7 @@
     document.querySelectorAll('#tabbar .tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === tab); });
     bindEvents();
     bindDeskEvents();
+    bindRepairEvents();
     renderActive();
     var btn = $('btnShare'); if (btn) btn.addEventListener('click', shareApp);
     registerSW();

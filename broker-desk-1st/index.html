@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>중개데스크 1번지 (Broker Desk 1st) v1.1 — 공인중개사 사무실 상담·서류 초안·고객 알림·수임 점수 무료 도구</title>
-<meta name="description" content="중개데스크 1번지 (Broker Desk 1st) v1.1 — 공인중개사 사무실의 상담 기록 CRM, 임대차 계약서·중개대상물 확인·설명서 체크 초안, 중개보수 법정 상한 참고 계산, 상황별 고객 알림 문구 12종, JSON 백업과 사무실 수익 시뮬레이터를 담은 100% 무료 로컬 저장형 PWA. v1.1에는 구매 신호 점수(0~100)·우선순위·맞춤 메시지, 문의→수임 점수화→견적·특약 초안→정산 알림 워크벤치, 통화·메신저 상담 기록 CRM·약속 누락 방지, 음성 지시→상담 메모·일정·문자 초안 정리, 물건별·고객별 서류·기한 보드를 추가했습니다. 누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구.">
+<title>중개데스크 1번지 (Broker Desk 1st) v1.2 — 공인중개사 사무실 상담·서류 초안·고객 알림·수임 점수·수선 접수 무료 도구</title>
+<meta name="description" content="중개데스크 1번지 (Broker Desk 1st) v1.2 — 공인중개사 사무실의 상담 기록 CRM, 임대차 계약서·중개대상물 확인·설명서 체크 초안, 중개보수 법정 상한 참고 계산, 상황별 고객 알림 문구 12종, JSON 백업과 사무실 수익 시뮬레이터를 담은 100% 무료 로컬 저장형 PWA. v1.1: 구매 신호 점수(0~100)·우선순위·맞춤 메시지, 문의→수임 점수화→견적·특약 초안→정산 알림 워크벤치, 통화·메신저 상담 기록 CRM·약속 누락 방지, 음성 지시→상담 메모·일정·문자 초안 정리, 물건별·고객별 서류·기한 보드. v1.2 신규: 수선·유지보수 접수 & 견적 요청서(접수→견적요청→시공중→완료 상태 관리, 시공업체에 보낼 표준 견적 요청 문자/메일 초안, 완료 체크리스트). 누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구.">
 <meta name="theme-color" content="#4f46e5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="중개데스크 1번지">
@@ -243,6 +243,9 @@
     </button>
     <button class="tab" type="button" role="tab" id="tabbtn-notes" data-tab="notes" aria-controls="tab-notes" aria-selected="false" tabindex="-1">
       <svg class="ico" aria-hidden="true"><use href="#ic-edit"></use></svg><span class="tab-label">상담·서류 보드</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tabbtn-repair" data-tab="repair" aria-controls="tab-repair" aria-selected="false" tabindex="-1">
+      <svg class="ico" aria-hidden="true"><use href="#ic-tools"></use></svg><span class="tab-label">수선 접수</span>
     </button>
     <button class="tab" type="button" role="tab" id="tabbtn-about" data-tab="about" aria-controls="tab-about" aria-selected="false" tabindex="-1">
       <svg class="ico" aria-hidden="true"><use href="#ic-info"></use></svg><span class="tab-label">벤치마크·안내</span><span class="tab-num">6</span>
@@ -995,6 +998,83 @@
     </div>
   </section>
 
+  <!-- ================= 7-B. 수선·유지보수 접수 & 견적 요청서 (v1.2) ================= -->
+  <section class="tab-panel" id="tab-repair" data-panel="repair" role="tabpanel" aria-labelledby="tabbtn-repair">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">수선·유지보수 접수 &amp; <span class="accent">견적 요청서</span></h2>
+        <p class="panel-desc">임차인·건물주 수선 요청을 <b>접수 → 견적요청 → 시공중 → 완료</b> 단계로 기록하고, 시공업체에 보낼 <b>표준 견적 요청 문자/메일 초안</b>을 자동으로 만듭니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <span class="chip chip-violet"><svg class="ico" aria-hidden="true"><use href="#ic-tools"></use></svg>v1.2 신규 · 수선 접수</span>
+    </div>
+
+    <div class="note small" style="margin-bottom:14px"><b>정직 안내</b> — 외부 시공업체 실시간 API·자동 배정·자동 문자 발송은 연동하지 않습니다. 접수 기록은 이 브라우저(localStorage)에만 저장되고, 초안은 복사해 직접 보내는 참고 문구입니다.</div>
+
+    <div class="card">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-edit"></use></svg> 수선 접수 등록</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="rqKind">접수 구분</label>
+          <select id="rqKind"></select>
+        </div>
+        <div class="field">
+          <label for="rqName">요청자 (이름·별칭)</label>
+          <input type="text" id="rqName" maxlength="30" placeholder="예: 101호 카페 임차인">
+        </div>
+        <div class="field">
+          <label for="rqPlace">물건·호실</label>
+          <input type="text" id="rqPlace" maxlength="50" placeholder="예: 흥해읍 ○○상가 101호">
+        </div>
+        <div class="field">
+          <label for="rqPhone">연락처 뒤 4자리 (선택)</label>
+          <input type="text" id="rqPhone" maxlength="4" inputmode="numeric" placeholder="예: 1234">
+        </div>
+        <div class="field">
+          <label for="rqSymptom">증상·부위</label>
+          <select id="rqSymptom"></select>
+        </div>
+        <div class="field">
+          <label for="rqUrgency">긴급도</label>
+          <select id="rqUrgency"></select>
+        </div>
+        <div class="field">
+          <label for="rqDate">접수일</label>
+          <input type="date" id="rqDate">
+        </div>
+        <div class="field span-full">
+          <label for="rqDesc">상세 내용</label>
+          <textarea id="rqDesc" rows="3" maxlength="500" placeholder="예: 주방 천장에서 물이 샘. 3일 전부터 시작, 아래 세면대에 양동이 받아두는 중."></textarea>
+        </div>
+      </div>
+      <div class="toolbar" style="margin-top:10px;margin-bottom:0">
+        <button class="btn btn-primary" type="button" id="bxRepairAdd"><svg class="ico" aria-hidden="true"><use href="#ic-save"></use></svg>수선 접수 저장</button>
+        <button class="btn btn-sm" type="button" id="bxRepairSample">예시로 채우기</button>
+        <span class="tiny dim">연락처는 뒤 4자리만 적고, 주민번호·계좌번호 등 민감정보는 입력하지 마세요.</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-list"></use></svg> 접수 목록 · 상태 관리 <span class="chip" id="bxRepairCount">0건</span></h3>
+      <div class="bx-list" id="bxRepairList"></div>
+    </div>
+
+    <div class="card" id="bxRepairDraftCard" style="margin-top:16px">
+      <h3><svg class="ico" aria-hidden="true"><use href="#ic-doc"></use></svg> 시공업체 표준 견적 요청서 <span class="chip chip-sky" id="bxRepairDraftWho">선택된 접수 없음</span></h3>
+      <div class="toolbar" style="margin-bottom:8px">
+        <div class="seg" role="group" aria-label="초안 유형">
+          <button type="button" class="bx-repmode is-on" data-bx-repmode="sms" aria-pressed="true">문자용 (짧게)</button>
+          <button type="button" class="bx-repmode" data-bx-repmode="mail" aria-pressed="false">메일용 (격식)</button>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="bxRepairCopy"><svg class="ico" aria-hidden="true"><use href="#ic-copy"></use></svg>견적 요청서 복사</button>
+        <button class="btn btn-sm" type="button" id="bxRepairTxt"><svg class="ico" aria-hidden="true"><use href="#ic-download"></use></svg>TXT 저장</button>
+      </div>
+      <div class="bx-out" id="bxRepairOut"></div>
+      <h4 style="margin:12px 0 6px">시공 완료 체크리스트 <span class="tiny dim">(선택한 접수 기준 · 이 기기에 저장)</span></h4>
+      <div class="bx-checks" id="bxRepairChecks"></div>
+    </div>
+  </section>
+
   <!-- ================= 6. 벤치마크 · 안내 ================= -->
   <section class="tab-panel" id="tab-about" data-panel="about" role="tabpanel" aria-labelledby="tabbtn-about">
     <div class="panel-head">
@@ -1067,7 +1147,7 @@
 <footer class="site">
   <div class="wrap foot-grid">
     <div style="max-width:56ch">
-      <b>중개데스크 1번지 (Broker Desk 1st) v1.1</b> — 공인중개사 사무실의 상담·서류 초안·고객 알림을 한 책상에.<br>
+      <b>중개데스크 1번지 (Broker Desk 1st) v1.2</b> — 공인중개사 사무실의 상담·서류 초안·고객 알림을 한 책상에.<br>
       누구나 편리하게 사용할 수 있도록 정성껏 만든 무료 도구 · 모든 데이터는 내 기기에만 저장 · 서버 전송 없음 · 회원가입 없음.
     </div>
     <div class="tiny dim" style="max-width:60ch">

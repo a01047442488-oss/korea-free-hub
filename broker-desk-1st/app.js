@@ -1,4 +1,4 @@
-/* 중개데스크 1번지 (Broker Desk 1st) v1.1 — 앱 로직
+/* 중개데스크 1번지 (Broker Desk 1st) v1.2 — 앱 로직
  * 로컬 저장(localStorage) · 서버 전송 없음 · 외부 라이브러리 0건
  */
 (function () {
@@ -117,7 +117,7 @@
   }
 
   /* ---------------- tabs ---------------- */
-  var TABS = ['home', 'crm', 'docs', 'alerts', 'score', 'tools', 'notes', 'about'];
+  var TABS = ['home', 'crm', 'docs', 'alerts', 'score', 'tools', 'notes', 'repair', 'about'];
   var currentTab = 'home';
 
   function switchTab(name, opts) {
@@ -133,6 +133,7 @@
     });
     if (name === 'score') renderScore();
     if (name === 'notes') renderNotes();
+    if (name === 'repair') renderRepair();
     if (!opts || !opts.silent) {
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
     }
@@ -1316,10 +1317,181 @@
     });
   }
 
+  /* ====================================================================== */
+  /*   v1.2 신규 — 수선·유지보수 접수 & 견적 요청서 (45회차 ② PaiBox형)          */
+  /*   100% 로컬 저장 · 외부 시공업체 API/자동 문자 발송 0건                */
+  /* ====================================================================== */
+  function ensureV12() {
+    if (!state.v12 || typeof state.v12 !== 'object') state.v12 = {};
+    var v = state.v12;
+    if (!Array.isArray(v.repairs)) v.repairs = [];
+    if (!v.selId) v.selId = '';
+    if (v.mode !== 'mail') v.mode = 'sms';
+    return v;
+  }
+  function repStatusLabel(id) {
+    for (var i = 0; i < BD.REPAIR_STATUSES.length; i++) if (BD.REPAIR_STATUSES[i].id === id) return BD.REPAIR_STATUSES[i].label;
+    return '접수';
+  }
+  function repSymptomLabel(id) {
+    for (var i = 0; i < BD.REPAIR_SYMPTOMS.length; i++) if (BD.REPAIR_SYMPTOMS[i].id === id) return BD.REPAIR_SYMPTOMS[i].label;
+    return '기타';
+  }
+  function repById(id) {
+    var arr = ensureV12().repairs;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function repText(r, mode) {
+    var officeEl = $('#d-office');
+    var office = (officeEl && officeEl.value && officeEl.value.trim()) || '공인중개사사무소';
+    var sym = repSymptomLabel(r.symptom);
+    var who = r.name || '요청자 미입력';
+    var phone = r.phone4 ? (' · 연락처 끝 ' + r.phone4) : '';
+    var L = [];
+    if (mode === 'mail') {
+      L.push('제목: [수선 견적 요청] ' + (r.place || '현장') + ' — ' + sym + ' (' + (r.urgent || '보통') + ')');
+      L.push('');
+      L.push('안녕하세요. ' + office + '입니다.');
+      L.push('아래 수선 건으로 현장 실측과 견적을 요청드립니다.');
+    } else {
+      L.push('[수선 견적 요청] ' + (r.place || '현장'));
+      L.push('안녕하세요. ' + office + '입니다. 아래 건 견적 부탁드립니다.');
+    }
+    L.push('');
+    L.push('· 현장: ' + (r.place || '미입력'));
+    L.push('· 접수 구분: ' + (r.kind || '임차인 요청') + ' / 요청자: ' + who + phone);
+    L.push('· 증상·부위: ' + sym + ' / 긴급도: ' + (r.urgent || '보통') + ' / 접수일: ' + (r.date || todayStr()));
+    L.push('· 접수 내용: ' + (r.desc || '(상세 내용 미입력)'));
+    L.push('· 방문 실측 가능 일정: (조율 가능한 시간을 회신해 주세요)');
+    L.push('');
+    L.push('[견적서에 꼭 적어 주세요]');
+    L.push('1) 자재비·인건비·폐기물 처리비 포함 여부');
+    L.push('2) 부가세 포함/별도');
+    L.push('3) 착공 가능일과 작업 기간');
+    L.push('4) 하자 보증 기간·범위');
+    L.push('5) 추가 비용 발생 시 사전 서면 동의 절차');
+    L.push('6) 입금 계좌 명의(사업자 명의 일치 여부)·선금/잔금 비율');
+    if (mode === 'mail') {
+      L.push('');
+      L.push('회신 시 사업자등록증·배상책임보험 증권 사본도 함께 보내 주시면 감사하겠습니다.');
+      L.push('회신 기한: ○월 ○일까지');
+      L.push('');
+      L.push('감사합니다.');
+      L.push(office + ' 드림');
+    } else {
+      L.push('');
+      L.push('회신 기한은 ○월 ○일까지 부탁드립니다. 감사합니다.');
+    }
+    L.push('');
+    L.push('※ 참고 초안이며 자동 발송되지 않습니다. (중개데스크 1번지 v1.2 · ' + todayStr() + ')');
+    return L.join('\n');
+  }
+  function renderRepair() {
+    var v = ensureV12();
+    var ks = $('#rqKind'); if (ks && !ks.options.length) ks.innerHTML = BD.REPAIR_KINDS.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    var ss = $('#rqSymptom'); if (ss && !ss.options.length) ss.innerHTML = BD.REPAIR_SYMPTOMS.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.label) + '</option>'; }).join('');
+    var us = $('#rqUrgency'); if (us && !us.options.length) us.innerHTML = BD.REPAIR_URGENCY.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+    var dt = $('#rqDate'); if (dt && !dt.value) dt.value = todayStr();
+    var cnt = $('#bxRepairCount'); if (cnt) cnt.textContent = v.repairs.length + '건';
+    var host = $('#bxRepairList');
+    if (host) {
+      host.innerHTML = v.repairs.length ? v.repairs.map(function (r) {
+        var st = r.status || 'recv';
+        var sel = v.selId === r.id;
+        var doneN = 0; BD.REPAIR_DONE_CHECKS.forEach(function (c) { if (r.checks && r.checks[c.id]) doneN++; });
+        return '<div class="bx-item ' + (st === 'done' ? 'is-ok' : (st === 'work' ? 'is-warn' : (sel ? 'is-hot' : ''))) + '">' +
+          '<div class="row-between" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>' + esc(r.place || '물건 미입력') + '</b>' +
+          '<span class="bx-tag ' + (st === 'done' ? 'ok' : (st === 'work' ? 'warn' : (st === 'quote' ? '' : 'bad'))) + '">' + esc(repStatusLabel(st)) + '</span>' +
+          '<span class="bx-tag">' + esc(repSymptomLabel(r.symptom)) + '</span>' + (r.urgent === '긴급' ? '<span class="bx-tag bad">긴급</span>' : '') + '</div>' +
+          '<div class="tiny dim" style="margin-top:3px">' + esc(r.kind || '임차인 요청') + ' · ' + esc(r.name || '요청자 미입력') + (r.phone4 ? ' · 연락처 끝 ' + esc(r.phone4) : '') + ' · 접수 ' + esc(r.date || '') + '</div>' +
+          (r.desc ? '<div class="bx-raw">' + esc(r.desc) + '</div>' : '') +
+          '<div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap;align-items:center">' +
+          '<select data-bx-repstatus="' + bxEscAttr(r.id) + '" aria-label="수선 상태" style="width:auto">' + BD.REPAIR_STATUSES.map(function (s) { return '<option value="' + s.id + '"' + (st === s.id ? ' selected' : '') + '>' + esc(s.label) + '</option>'; }).join('') + '</select>' +
+          '<button class="btn btn-xs btn-soft" type="button" data-bx-repdraft="' + bxEscAttr(r.id) + '">견적 요청서 만들기</button>' +
+          '<button class="btn btn-xs" type="button" data-bx-repcopy="' + bxEscAttr(r.id) + '">요청서 복사</button>' +
+          '<button class="btn btn-xs" type="button" data-bx-repdone="' + bxEscAttr(r.id) + '">' + (st === 'done' ? '완료 취소' : '완료 체크') + '</button>' +
+          '<button class="btn btn-xs btn-danger" type="button" data-bx-repdel="' + bxEscAttr(r.id) + '">삭제</button>' +
+          '<span class="tiny dim">완료 체크 ' + doneN + '/' + BD.REPAIR_DONE_CHECKS.length + '</span></div></div>';
+      }).join('') : emptyBox('접수된 수선 요청이 없습니다. 위 [수선 접수 등록]에서 첫 요청을 적어 주세요.');
+    }
+    var cur = v.selId ? repById(v.selId) : null;
+    if ($('#bxRepairDraftWho')) $('#bxRepairDraftWho').textContent = cur ? ((cur.place || '물건 미입력') + ' · ' + repSymptomLabel(cur.symptom) + ' · ' + repStatusLabel(cur.status || 'recv')) : '선택된 접수 없음';
+    if ($('#bxRepairOut')) $('#bxRepairOut').textContent = cur ? repText(cur, v.mode) : '접수 목록에서 [견적 요청서 만들기]를 누르면 그 건의 표준 견적 요청 문자·메일 초안이 여기에 나옵니다.';
+    var ch = $('#bxRepairChecks');
+    if (ch) ch.innerHTML = cur ? BD.REPAIR_DONE_CHECKS.map(function (c) { return '<label class="bx-chk"><input type="checkbox" data-bx-repchk="' + bxEscAttr(cur.id + '|' + c.id) + '"' + ((cur.checks && cur.checks[c.id]) ? ' checked' : '') + '><span>' + esc(c.t) + '</span></label>'; }).join('') : '<span class="tiny dim">견적 요청서를 만들 접수를 먼저 고르세요.</span>';
+    $$('.bx-repmode').forEach(function (b) { var on = b.getAttribute('data-bx-repmode') === v.mode; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function bindRepairTab() {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('button') : null; if (!t) return;
+      var v = ensureV12();
+      var draftId = t.getAttribute('data-bx-repdraft');
+      if (draftId) {
+        v.selId = draftId; saveState(); renderRepair(); toast('견적 요청서 초안을 만들었습니다');
+        var d = $('#bxRepairDraftCard'); if (d && d.scrollIntoView) { try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }
+        return;
+      }
+      var cp = t.getAttribute('data-bx-repcopy');
+      if (cp) { var r0 = repById(cp); if (r0) copyText(repText(r0, v.mode), '견적 요청서를 복사했습니다'); return; }
+      var dn = t.getAttribute('data-bx-repdone');
+      if (dn) { var r1 = repById(dn); if (r1) { r1.status = r1.status === 'done' ? 'work' : 'done'; saveState(); renderRepair(); toast(r1.status === 'done' ? '시공 완료로 표시했습니다' : '완료를 취소했습니다'); } return; }
+      var del = t.getAttribute('data-bx-repdel');
+      if (del) { v.repairs = v.repairs.filter(function (x) { return x.id !== del; }); if (v.selId === del) v.selId = ''; saveState(); renderRepair(); toast('접수를 삭제했습니다'); return; }
+      if (t.id === 'bxRepairAdd') {
+        var place = ($('#rqPlace') && $('#rqPlace').value || '').trim();
+        var desc = ($('#rqDesc') && $('#rqDesc').value || '').trim();
+        if (!place && !desc) { toast('물건·호실 또는 상세 내용을 입력해 주세요'); return; }
+        var rec = {
+          id: uid('R'), kind: $('#rqKind') ? $('#rqKind').value : '임차인 요청',
+          name: ($('#rqName') && $('#rqName').value || '').trim(), place: place || '물건 미입력',
+          phone4: ($('#rqPhone') && $('#rqPhone').value || '').replace(/[^0-9]/g, '').slice(0, 4),
+          symptom: $('#rqSymptom') ? $('#rqSymptom').value : 'etc', urgent: $('#rqUrgency') ? $('#rqUrgency').value : '보통',
+          date: ($('#rqDate') && $('#rqDate').value) || todayStr(), desc: desc, status: 'recv', checks: {}, createdAt: Date.now()
+        };
+        v.repairs.unshift(rec); v.selId = rec.id; saveState();
+        ['rqName', 'rqPlace', 'rqPhone', 'rqDesc'].forEach(function (id) { var el = $('#' + id); if (el) el.value = ''; });
+        renderRepair(); toast('수선 접수를 저장했습니다 — 상태를 바꿔 가며 관리하세요');
+        return;
+      }
+      if (t.id === 'bxRepairSample') {
+        if ($('#rqKind')) $('#rqKind').value = '임차인 요청';
+        if ($('#rqName')) $('#rqName').value = '101호 카페 임차인';
+        if ($('#rqPlace')) $('#rqPlace').value = '흥해읍 ○○상가 101호';
+        if ($('#rqPhone')) $('#rqPhone').value = '1234';
+        if ($('#rqSymptom')) $('#rqSymptom').value = 'leak';
+        if ($('#rqUrgency')) $('#rqUrgency').value = '긴급';
+        if ($('#rqDate')) $('#rqDate').value = todayStr();
+        if ($('#rqDesc')) $('#rqDesc').value = '주방 천장에서 물이 샘. 3일 전부터 시작, 아래 세면대에 양동이 받아두는 중.';
+        return;
+      }
+      if (t.id === 'bxRepairCopy') {
+        var rc = v.selId ? repById(v.selId) : null;
+        if (rc) copyText(repText(rc, v.mode), '견적 요청서를 복사했습니다'); else toast('먼저 목록에서 [견적 요청서 만들기]를 누르세요');
+        return;
+      }
+      if (t.id === 'bxRepairTxt') {
+        var rt = v.selId ? repById(v.selId) : null;
+        if (!rt) { toast('먼저 목록에서 [견적 요청서 만들기]를 누르세요'); return; }
+        download('broker-desk-repair-request-' + todayStr() + '.txt', repText(rt, v.mode), 'text/plain;charset=utf-8'); toast('TXT 파일을 내려받았습니다'); return;
+      }
+      var md = t.getAttribute('data-bx-repmode');
+      if (md) { v.mode = md === 'mail' ? 'mail' : 'sms'; saveState(); renderRepair(); return; }
+    });
+    document.addEventListener('change', function (e) {
+      var el = e.target; if (!el || !el.getAttribute) return;
+      var st = el.getAttribute('data-bx-repstatus');
+      if (st) { var r = repById(st); if (r) { r.status = el.value; saveState(); renderRepair(); toast('상태를 「' + repStatusLabel(el.value) + '」로 바꿨습니다'); } return; }
+      var ck = el.getAttribute('data-bx-repchk');
+      if (ck) { var p = ck.split('|'); var rr = repById(p[0]); if (rr) { if (!rr.checks) rr.checks = {}; rr.checks[p[1]] = el.checked; saveState(); renderRepair(); } return; }
+    });
+  }
+
   /* ================= INIT ================= */
   function renderAll() {
     renderHome(); renderCrm(); renderAlertCustomers(); renderAlertTemplates(); renderSentLog(); renderSavedDocs(); renderStats(); renderSim();
     renderV11();
+    renderRepair();
   }
 
   function init() {
@@ -1517,7 +1689,9 @@
 
     renderAbout();
     bindNewTabs();
+    bindRepairTab();
     ensureV11();
+    ensureV12();
     renderAll();
     renderDocs();
     selectTpl('t01');

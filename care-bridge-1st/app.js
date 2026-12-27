@@ -1,5 +1,5 @@
 /* ============================================================
-   돌봄안심 1번지 (CareTrust 1st) v2.0 — app.js
+   돌봄안심 1번지 (CareTrust 1st) v2.1 — app.js
    모든 계산·생성은 이 파일에서 자체 처리 · 외부 라이브러리 0
    ============================================================ */
 (function () {
@@ -93,7 +93,7 @@
   }
 
   /* ---------- 탭 ---------- */
-  var TAB_NAMES = ['home', 'calc', 'verify', 'forms', 'support', 'bench', 'cards', 'info', 'carelog'];
+  var TAB_NAMES = ['home', 'calc', 'verify', 'forms', 'support', 'bench', 'cards', 'info', 'carelog', 'senior'];
   function activateTab(name, updateHash) {
     if (TAB_NAMES.indexOf(name) === -1) name = 'home';
     $$('.tab-btn').forEach(function (b) {

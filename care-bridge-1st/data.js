@@ -4,7 +4,7 @@
  */
 window.CB_DATA = {
   updated: '2026-12-25',
-  brand: { ko: '돌봄안심 1번지', en: 'CareTrust 1st', version: 'v1.0' },
+  brand: { ko: '돌봄안심 1번지', en: 'CareTrust 1st', version: 'v2.1' },
 
   /* ── 시장 기준 데이터 ── */
   market: [
