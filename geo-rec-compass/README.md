@@ -1,4 +1,4 @@
-# 추천나침반 (Rec Compass) v2.0
+# 추천나침반 (Rec Compass) v2.1
 
 AI 검색(GEO, Generative Engine Optimization)에서 **“왜 경쟁사만 추천할까?”**를 진단하고 즉시 고칠 자료를 만들어 주는 **무료 정적 PWA**입니다. 100% 클라이언트 실행 — 서버·계정·가입 없음, 모든 입력은 이 브라우저(`localStorage`)에만 저장됩니다.
 
@@ -18,6 +18,9 @@ AI 검색(GEO, Generative Engine Optimization)에서 **“왜 경쟁사만 추�
 7. **국내외 GEO 플랫폼 11곳 비교표** (2026-12-21 확인) — KIME·Profound·Peec AI·Otterly.AI·Scrunch AI·AthenaHQ·Semrush AI Visibility Toolkit·Ahrefs Brand Radar·GEOpick·브랜딥·도슨티 GEO, 공개 가격/비공개 투명 표기 + 공식 출처 링크 + `#pgGuideBox` 온보딩 4블록.
 8. **공유·백업·리포트** — 헤더 전체 공유(`navigator.share` + 클립보드 폴백), 진단 리포트 공유 문구 복사, 큰 글씨(`가/가+`), JSON 백업/복원, CSV/HTML 리포트(UTF-8 BOM), A4 진단 리포트 인쇄(`@media print`).
 
+
+## v2.1 업그레이드 (2026-12-27 · 44회차 5번 · 섹션 16 추가)
+- **16. AI 검색 엔진 노출 추적 · 인용 보강 아웃리치** — 9개 AI 검색 엔진(ChatGPT·Perplexity·Gemini·Claude·Copilot·Google AI 개요·네이버 Cue·AI 브리핑·Grok·Meta AI) 노출 상태·인용 여부·인용 출처·메모 수동 기록 보드(localStorage `reccompass.aiTrace.v1`, 실시간 크롤링·외부 API 미연동 명시), 취약 항목 9종 체크 → 고쳐야 할 페이지·문구 실행 To-do 자동 생성(체크 저장), 인용 페이지 제휴·수정 요청 아웃리치 템플릿(이메일·문자·전화 3종) 생성기, 대행사·소상공인용 화이트라벨 리포트 미리보기·복사·A4 인쇄.
 
 ## v2.0 업그레이드 (2026-12-26 · 신사업 아이디어 7건 반영 · 섹션 7개 추가)
 
@@ -55,7 +58,7 @@ AI 검색(GEO, Generative Engine Optimization)에서 **“왜 경쟁사만 추�
 
 ## PWA · 저장
 - `manifest.webmanifest` — `name`: 추천나침반 (Rec Compass) — AI 검색(GEO) 추천 진단·수정 비서 (무료), `short_name`: 추천나침반, `theme_color`: `#3730A3`
-- `sw.js` — `CACHE_NAME = 'reccompass-shell-v2.0.0'`, `install` `cache:'reload'` + `skipWaiting()`, `activate` 구 캐시 삭제 + `clients.claim()`, `fetch` network-first(`cache:'no-store'`) + 오프라인 `./index.html` 폴백
+- `sw.js` — `CACHE_NAME = 'reccompass-shell-v2.1.0'`, `install` `cache:'reload'` + `skipWaiting()`, `activate` 구 캐시 삭제 + `clients.claim()`, `fetch` network-first(`cache:'no-store'`) + 오프라인 `./index.html` 폴백
 - 저장 키: `reccompass.v1.data` (브랜드·경쟁사·측정 이력·자가 진단·설정)
 - `offline.html` · `icons/icon-192.png` · `icons/icon-512.png` · `icons/apple-touch-icon.png`
 

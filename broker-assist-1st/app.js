@@ -1,6 +1,7 @@
 /* ============================================================
-   중개홍보 1번지 (Broker Promo 1st) v1.2 — app.js
+   중개홍보 1번지 (Broker Promo 1st) v1.3 — app.js
    16개 채널 · 자유 홍보 메모 자동 변환 · SNS 홍보 영상 스튜디오
+   v1.3: AI 추천 노출(GEO) 보강 홍보 문구 탭 — 구조화 FAQ·요약·블로그 제목·JSON-LD·체크리스트
    로컬 저장 · 외부 의존 0 · 자동 전송/로그인 대행 없음
    ============================================================ */
 (function () {
@@ -9,7 +10,7 @@
   if (!BA) return;
 
   var STORE = 'broker-assist-1st-v1';
-  var TABS = ['home', 'listing', 'ads', 'video', 'shield', 'calc', 'brief', 'board', 'miniweb', 'roi', 'stage', 'about'];
+  var TABS = ['home', 'listing', 'ads', 'geo', 'video', 'shield', 'calc', 'brief', 'board', 'miniweb', 'roi', 'stage', 'about'];
   var state = null;
   var editingId = null;
   var adsChannel = 'portal';
@@ -120,7 +121,8 @@
       tone: 'trust',
       video: { ratio: '9:16', dur: 15, theme: 'blue', captions: true, specs: true, legal: true, contact: true, bgm: true, source: 'listing' },
       tpl: { id: 't-reject-1', name: '', money: '', date: '' },
-      v12: bsDefaultV12()
+      v12: bsDefaultV12(),
+      v13: bsDefaultV13()
     };
   }
   function loadState() {
@@ -154,6 +156,7 @@
     qsa('.tabpanel').forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-panel') === name); });
     if (name === 'listing') fillListingForm(editingId ? listingById(editingId) : null);
     if (name === 'ads') renderAds();
+    if (name === 'geo') renderGeo();
     if (name === 'video') initVideoTab();
     if (name === 'shield') renderShield(true);
     if (name === 'brief') { renderBrief(); renderTpl(); }
@@ -2334,7 +2337,8 @@
         state = {
           version: 2, fontLevel: data.fontLevel || 0, office: data.office || d.office, listings: data.listings,
           checks: data.checks || d.checks, ui: data.ui || d.ui, shieldText: data.shieldText || '', shieldUseListing: data.shieldUseListing !== false, tpl: data.tpl || d.tpl,
-          memo: typeof data.memo === 'string' ? data.memo : '', video: data.video || d.video, tone: data.tone || 'trust'
+          memo: typeof data.memo === 'string' ? data.memo : '', video: data.video || d.video, tone: data.tone || 'trust',
+          v12: data.v12 || d.v12, v13: data.v13 || d.v13
         };
         state.ui.adsSource = state.ui.adsSource || 'listing';
         state.checks.visit = state.checks.visit || {}; state.checks.photo = state.checks.photo || {}; state.checks.confirm = state.checks.confirm || {};
@@ -3089,6 +3093,253 @@
     });
   }
 
+  /* ====================================================================== */
+  /*   v1.3 신규 탭 — AI 추천 노출(GEO) 보강 홍보 문구 (44회차 5번)              */
+  /*   구조화 FAQ · 지역/역세권/특징 요약 · 블로그 제목·메타 · JSON-LD · 체크리스트 */
+  /*   100% 로컬 저장 · 외부 크롤링/API 0건 · 규칙 기반 참고 문구                 */
+  /* ====================================================================== */
+  var BS_GEO_CHECKS = [
+    { id: 'g1', t: '네이버 플레이스·지도·홈페이지의 상호·주소·전화·운영시간을 같은 문구로 통일했다' },
+    { id: 'g2', t: '블로그 글 제목을 고객 질문 형태로 바꿨다' },
+    { id: 'g3', t: '블로그 첫 문단에 결론(가격·위치·특징)을 2~3문장으로 먼저 썼다' },
+    { id: 'g4', t: '자주 묻는 질문(FAQ)을 본문 소제목(H2)과 Q&A 형태로 넣었다' },
+    { id: 'g5', t: 'FAQ·매물 구조화 데이터(JSON-LD)를 페이지에 넣었다' },
+    { id: 'g6', t: '사진 파일명·대체텍스트(alt)에 지역·매물명을 넣었다' },
+    { id: 'g7', t: '글·페이지에 기준일(최신 확인 날짜)을 표시했다' },
+    { id: 'g8', t: '상호·등록번호·소재지·대표·연락처(공인중개사법 표시·광고 명시사항)를 확인했다' },
+    { id: 'g9', t: '과장·허위 표현(최고·보장·확정 등)과 확인되지 않은 시세·전망 표현을 뺐다' },
+    { id: 'g10', t: '지역 커뮤니티·지자체·언론 등 3자 페이지에 매물·사무소 정보를 노출했다' }
+  ];
+  var BS_GEO_FIELDS = ['bsGeoName', 'bsGeoRegion', 'bsGeoStation', 'bsGeoKind', 'bsGeoArea', 'bsGeoPrice', 'bsGeoFeature', 'bsGeoExtra'];
+  var BS_GEO_KEYS = { bsGeoName: 'name', bsGeoRegion: 'region', bsGeoStation: 'station', bsGeoKind: 'kind', bsGeoArea: 'area', bsGeoPrice: 'price', bsGeoFeature: 'feature', bsGeoExtra: 'extra' };
+
+  function bsDefaultV13() {
+    return { geo: { listingId: '', name: '', region: '', station: '', kind: '', area: '', price: '', feature: '', extra: '', faq: '', summary: '', blog: '', jsonld: '', checklist: {}, built: false, updatedAt: '' } };
+  }
+  function ensureV13() {
+    if (!state.v13 || typeof state.v13 !== 'object') state.v13 = bsDefaultV13();
+    if (!state.v13.geo || typeof state.v13.geo !== 'object') state.v13.geo = bsDefaultV13().geo;
+    if (!state.v13.geo.checklist || typeof state.v13.geo.checklist !== 'object') state.v13.geo.checklist = {};
+    return state.v13;
+  }
+  function geoOffice() { return state.office || {}; }
+
+  function geoInputs() {
+    var g = ensureV13().geo;
+    var l = g.listingId ? listingById(g.listingId) : null;
+    var gv = function (k) { return String(g[k] == null ? '' : g[k]).trim(); };
+    var name = gv('name') || (l ? l.title : '') || '해당 매물';
+    var region = gv('region') || (l ? String(l.addr || '') : '') || '지역 미입력';
+    var station = gv('station');
+    var kind = gv('kind') || (l ? [l.kind, l.deal].filter(Boolean).join(' ') : '') || '매물';
+    var area = gv('area') || (l && num(l.area) ? areaText(l) : '');
+    var price = gv('price') || (l ? priceText(l) : '');
+    var feature = gv('feature') || (l ? featuresOf(l).join(', ') : '');
+    var extra = gv('extra');
+    return { name: name, region: region, station: station, kind: kind, area: area, price: price, feature: feature, extra: extra, deal: l ? l.deal : (/전세/.test(kind) ? '전세' : /월세/.test(kind) ? '월세' : /매매/.test(kind) ? '매매' : ''), office: geoOffice(), today: todayStr() };
+  }
+  function geoFaqPairs() {
+    var d = geoInputs();
+    var pairs = [];
+    pairs.push(['Q1. ' + d.name + ' 가격은 얼마인가요?', (d.price ? '현재 공개된 매물 정보 기준 ' + d.price + '입니다. ' : '가격은 상담 시 최신 시세로 안내드립니다. ') + '거래 가격은 조건과 시점에 따라 달라질 수 있으므로 방문 전 중개사무소에서 최신 시세를 확인하세요. (기준일 ' + d.today + ')']);
+    pairs.push(['Q2. ' + d.region + '에서 어떤 위치·역세권인가요?', d.region + '에 위치한 ' + d.kind + '입니다.' + (d.station ? ' ' + d.station + ' 등 주요 시설과의 이동이 편리합니다.' : ' 구체적인 위치와 이동 시간은 지도에서 확인하세요.')]);
+    pairs.push(['Q3. 면적과 구조는 어떻게 되나요?', (d.area ? d.area + '입니다. ' : '정확한 면적·구조는 매물 상세 정보에서 확인하세요. ') + '실제 면적은 공부 열람과 현장 실측으로 확인하는 것이 정확합니다.']);
+    pairs.push(['Q4. 주차·관리비 등 거주 조건은 어떤가요?', (d.feature ? '주요 특징은 ' + d.feature + '입니다. ' : '') + (d.extra ? d.extra + ' ' : '') + '주차 대수·관리비·입주 가능 시기는 건축물대장과 현장에서 최종 확인하세요.']);
+    pairs.push(['Q5. 주변 생활 편의·학군은 어떤가요?', (d.station ? d.station + ' 등 이동이 편리합니다. ' : '') + (d.feature ? d.feature + '. ' : '') + '주변 학교·상권·교통 정보는 지도와 현장 확인을 권장합니다.']);
+    pairs.push(['Q6. 대출·세금·입주 시기는 어떻게 되나요?', '대출 가능 여부·세금·입주 가능 시기는 개인 조건과 시점에 따라 달라집니다. 일반 안내이며 세무·법률 자문이 아니므로 계약 전 전문가와 중개사무소에 확인하세요.']);
+    pairs.push(['Q7. 계약 전 꼭 확인해야 할 사항은?', '등기부등본·건축물대장·중개대상물 확인설명서를 확인하고, 소유자 일치·근저당 등 권리관계·관리비 체납·실제 현장 상태를 점검하세요. 공인중개사는 정식으로 등록된 사무소에서 확인합니다.']);
+    pairs.push(['Q8. 중개보수(수수료)는 어떻게 되나요?', '주택 중개보수 요율은 공인중개사법 시행규칙, 비주택은 지자체 조례에 따른 법정 범위 내에서 거래금액별로 달라집니다. 상담 시 정확한 금액을 안내드립니다.']);
+    return pairs;
+  }
+  function geoFaqText() { return geoFaqPairs().map(function (p) { return p[0] + '\n' + p[1]; }).join('\n\n'); }
+
+  function geoSummaryText() {
+    var d = geoInputs();
+    var o = d.office;
+    var who = d.deal === '매매' ? '내 집 마련·실거주·갈아타기를 검토하는 고객' : d.deal === '전세' ? '전세·보증금 승계를 검토하는 고객' : d.deal === '월세' ? '초기 자금 부담을 줄여 임차하려는 고객' : '해당 지역 매물을 찾는 고객';
+    var L = [];
+    L.push('[지역·역세권·특징 요약]');
+    L.push(d.name + '은(는) ' + d.region + '에 위치한 ' + d.kind + '입니다.' + (d.price ? ' 가격은 ' + d.price + '이며,' : '') + (d.area ? ' 면적·구조는 ' + d.area + '입니다.' : ''));
+    L.push('');
+    L.push('· 위치·역세권: ' + d.region + (d.station ? ' / ' + d.station : ''));
+    L.push('· 종류·거래: ' + d.kind);
+    L.push('· 면적·구조: ' + (d.area || '상세 정보 확인'));
+    L.push('· 가격: ' + (d.price || '상담 시 안내'));
+    L.push('· 특징: ' + (d.feature || '현장 확인'));
+    if (d.extra) L.push('· 추가 정보: ' + d.extra);
+    L.push('· 추천 대상: ' + who);
+    L.push('');
+    L.push('■ 중개사무소 정보 (표시·광고 명시사항)');
+    L.push('- 상호: ' + (o.name || '—') + (o.regNo ? ' · 등록번호: ' + o.regNo : ''));
+    L.push('- 대표(개업공인중개사): ' + (o.rep || '—'));
+    L.push('- 소재지: ' + (o.addr || '—'));
+    L.push('- 연락처: ' + (o.tel || '—'));
+    L.push('※ 기준일 ' + d.today + '. 가격·매물 상태는 변경될 수 있으니 방문 전 확인하세요. 이 요약은 입력한 사실 정보만 담았으며 과장·보장 표현을 포함하지 않습니다.');
+    return L.join('\n');
+  }
+
+  function geoBlogText() {
+    var d = geoInputs();
+    var fShort = d.feature ? d.feature.split(/[,·]/)[0].trim() : '';
+    var titles = [
+      d.region + ' ' + d.kind + ' — ' + d.name + (d.price ? ' ' + d.price : '') + ' 정보',
+      (d.station ? d.station.split(/[,·]/)[0].trim() + ' 근처 ' + d.kind + ' 추천? ' : d.region + ' ' + d.kind + ' 찾는다면? ') + d.name + ' 가격·구조 확인',
+      d.name + ' ' + d.kind + ' 한눈에 — ' + [d.area, d.price, fShort].filter(Boolean).join(' · ')
+    ];
+    var meta = (d.region + ' ' + d.kind + ' 매물 ' + d.name + '. ' + [d.area, d.price, d.station, d.feature].filter(Boolean).join('. ') + '. ' + (d.office.name ? d.office.name + ' 공인중개사무소 상담 안내.' : '')).slice(0, 158);
+    var tags = [];
+    var tokens = (d.region + ' ' + d.kind + ' ' + d.name).match(/[가-힣A-Za-z0-9]+/g) || [];
+    tokens.forEach(function (t) { if (t.length >= 2 && tags.length < 8 && tags.indexOf(t) < 0) tags.push(t); });
+    if (d.deal) tags.push(d.deal);
+    var first = d.name + '은(는) ' + d.region + '에 있는 ' + d.kind + '입니다. ' + (d.price ? '가격은 ' + d.price + ', ' : '') + (d.area ? '면적·구조는 ' + d.area + '입니다. ' : '') + (d.feature ? d.feature + '. ' : '') + (d.station ? d.station + ' 등 이동이 편리합니다.' : '') + ' (기준일 ' + d.today + ')';
+    return ['[블로그 제목 후보]', '1. ' + titles[0], '2. ' + titles[1], '3. ' + titles[2], '', '[메타 설명 · 약 ' + meta.length + '자]', meta, '', '[첫 문단 예시]', first, '', '[해시태그]', tags.map(function (t) { return '#' + t.replace(/\s+/g, ''); }).join(' ') + ' #부동산 #중개홍보1번지'].join('\n');
+  }
+
+  function geoJsonLdObj() {
+    var d = geoInputs();
+    var o = d.office;
+    var pairs = geoFaqPairs();
+    var faq = {
+      '@type': 'FAQPage',
+      'mainEntity': pairs.map(function (p) {
+        return { '@type': 'Question', 'name': p[0].replace(/^Q\d+\.\s*/, ''), 'acceptedAnswer': { '@type': 'Answer', 'text': p[1] } };
+      })
+    };
+    var agent = { '@type': 'RealEstateAgent', 'name': o.name || '공인중개사사무소', 'telephone': o.tel || '', 'address': { '@type': 'PostalAddress', 'streetAddress': o.addr || '' }, 'areaServed': d.region };
+    var listing = { '@type': 'RealEstateListing', 'name': d.name, 'description': [d.region, d.kind, d.area, d.price, d.feature].filter(Boolean).join(' / '), 'datePosted': d.today, 'address': { '@type': 'PostalAddress', 'streetAddress': d.region }, 'broker': { '@type': 'RealEstateAgent', 'name': agent.name } };
+    return { '@context': 'https://schema.org', '@graph': [agent, listing, faq] };
+  }
+  function geoJsonLdText() {
+    var json = JSON.stringify(geoJsonLdObj(), null, 2).replace(/</g, '\\u003c');
+    return '<script type="application/ld+json">\n' + json + '\n<' + '/script>';
+  }
+  function geoAllText() {
+    var g = ensureV13().geo;
+    var d = geoInputs();
+    var L = [];
+    L.push('[AI 추천 노출(GEO) 보강 홍보 문구 — ' + d.name + ' · 기준일 ' + d.today + ']');
+    L.push('※ 규칙 기반 참고 문구 · 외부 AI 서비스 실시간 크롤링/API 미연동 · 게시·수정은 직접');
+    L.push('');
+    L.push('■ 1. 구조화 FAQ'); L.push(g.faq || geoFaqText()); L.push('');
+    L.push('■ 2. 지역·역세권·특징 요약 블록'); L.push(g.summary || geoSummaryText()); L.push('');
+    L.push('■ 3. 블로그 제목·메타 설명'); L.push(g.blog || geoBlogText()); L.push('');
+    L.push('■ 4. JSON-LD 구조화 데이터'); L.push(g.jsonld || geoJsonLdText()); L.push('');
+    L.push('■ 5. 블로그·플레이스 수정 체크리스트');
+    BS_GEO_CHECKS.forEach(function (c, i) { L.push('  ' + (i + 1) + '. [' + (g.checklist[c.id] ? '완료' : '미완료') + '] ' + c.t); });
+    return L.join('\n');
+  }
+
+  function geoFromListing(l) {
+    if (!l) return;
+    var g = ensureV13().geo;
+    g.listingId = l.id;
+    g.name = l.title || [addrShort(l), l.kind].filter(function (x) { return x && x !== '—'; }).join(' ');
+    g.region = String(l.addr || '').trim();
+    g.kind = [l.kind, l.deal].filter(Boolean).join(' ');
+    g.area = num(l.area) ? areaText(l) + (l.rooms && num(l.rooms) ? ' · 방 ' + l.rooms + (l.baths && num(l.baths) ? '·욕실 ' + l.baths : '') : '') : '';
+    g.price = priceText(l);
+    g.feature = featuresOf(l).join(', ');
+    var ex = [];
+    if (l.floor) ex.push((l.totalFloor ? l.floor + '/' + l.totalFloor : l.floor));
+    if (l.direction) ex.push('방향 ' + l.direction);
+    if (l.moveIn) ex.push('입주 ' + l.moveIn);
+    if (l.parking) ex.push('주차 ' + l.parking);
+    if (l.mgmtType && l.mgmtType !== '확인 필요' && l.mgmtType !== '없음') ex.push('관리비 ' + mgmtText(l));
+    if (l.memo) ex.push(l.memo);
+    g.extra = ex.join(', ');
+  }
+
+  function writeGeoFields() {
+    var g = ensureV13().geo;
+    BS_GEO_FIELDS.forEach(function (id) { var el = $(id); if (el) el.value = g[BS_GEO_KEYS[id]] || ''; });
+  }
+  function renderGeo() {
+    if (!$('panel-geo')) return;
+    ensureV13();
+    var g = state.v13.geo;
+    var autoInit = false;
+    if (!g.built && !g.listingId && state.listings.length) { g.listingId = state.listings[0].id; geoFromListing(state.listings[0]); autoInit = true; }
+    var sel = $('bsGeoListing');
+    if (sel) {
+      var opts = state.listings.length ? state.listings.map(function (l) { return '<option value="' + esc(l.id) + '">' + esc(l.title) + ' — ' + esc(priceText(l)) + '</option>'; }).join('') : '<option value="">등록 매물 없음 — 직접 입력</option>';
+      sel.innerHTML = opts;
+      if (g.listingId && listingById(g.listingId)) sel.value = g.listingId;
+    }
+    writeGeoFields();
+    if (autoInit) { buildGeo(false); }
+    renderGeoChecklist();
+    if ($('bsGeoFaq')) $('bsGeoFaq').textContent = g.faq || '매물 정보를 채우고 [AI 노출(GEO) 문구 생성]을 누르면 AI 검색 엔진이 인용하기 좋은 Q&A 8개가 여기에 나옵니다.';
+    if ($('bsGeoSummary')) $('bsGeoSummary').textContent = g.summary || '지역·역세권·특징을 한 문단과 항목으로 정리한 요약 블록이 여기에 나옵니다.';
+    if ($('bsGeoBlog')) $('bsGeoBlog').textContent = g.blog || '질문형 제목 후보 3개와 메타 설명이 여기에 나옵니다.';
+    if ($('bsGeoJsonld')) $('bsGeoJsonld').textContent = g.jsonld || 'FAQPage·RealEstateAgent 구조화 데이터(JSON-LD) 스니펫이 여기에 나옵니다.';
+    if ($('bsGeoMeta')) $('bsGeoMeta').textContent = g.built ? ('마지막 생성 ' + (g.updatedAt || '').replace('T', ' ') + ' · 말투: 규칙 기반 사실 요약') : '';
+  }
+  function renderGeoChecklist() {
+    var host = $('bsGeoChecklist'); if (!host) return;
+    var g = ensureV13().geo;
+    var done = 0;
+    host.innerHTML = BS_GEO_CHECKS.map(function (c) {
+      var on = !!g.checklist[c.id]; if (on) done++;
+      return '<label class="bs-chk"><input type="checkbox" data-bs-geochk="' + c.id + '"' + (on ? ' checked' : '') + '><span>' + esc(c.t) + '</span></label>';
+    }).join('');
+    if ($('bsGeoChkCount')) $('bsGeoChkCount').textContent = done + '/' + BS_GEO_CHECKS.length;
+  }
+  function buildGeo(showToast) {
+    var v = ensureV13(); var g = v.geo;
+    BS_GEO_FIELDS.forEach(function (id) { var el = $(id); if (el) g[BS_GEO_KEYS[id]] = el.value || ''; });
+    g.faq = geoFaqText();
+    g.summary = geoSummaryText();
+    g.blog = geoBlogText();
+    g.jsonld = geoJsonLdText();
+    g.built = true;
+    g.updatedAt = bsNowLocal();
+    saveState();
+    if ($('bsGeoFaq')) $('bsGeoFaq').textContent = g.faq;
+    if ($('bsGeoSummary')) $('bsGeoSummary').textContent = g.summary;
+    if ($('bsGeoBlog')) $('bsGeoBlog').textContent = g.blog;
+    if ($('bsGeoJsonld')) $('bsGeoJsonld').textContent = g.jsonld;
+    if ($('bsGeoMeta')) $('bsGeoMeta').textContent = '마지막 생성 ' + g.updatedAt.replace('T', ' ') + ' · 규칙 기반 사실 요약';
+    if (showToast) toast('AI 노출(GEO) 보강 문구를 만들었습니다 — 각 블록을 복사해 블로그·플레이스에 붙여넣으세요');
+  }
+  function renderV13() { ensureV13(); renderGeo(); }
+
+  function bindV13() {
+    if (!$('panel-geo')) return;
+    ensureV13();
+    BS_GEO_FIELDS.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.addEventListener('input', function () { ensureV13().geo[BS_GEO_KEYS[id]] = el.value; saveState(); });
+      el.addEventListener('change', function () { ensureV13().geo[BS_GEO_KEYS[id]] = el.value; saveState(); if (ensureV13().geo.built) buildGeo(false); });
+    });
+    if ($('bsGeoListing')) $('bsGeoListing').addEventListener('change', function () {
+      var v = ensureV13(); v.geo.listingId = this.value; saveState();
+      var l = listingById(this.value); if (l) { geoFromListing(l); writeGeoFields(); buildGeo(false); }
+    });
+    if ($('bsGeoLoad')) $('bsGeoLoad').addEventListener('click', function () {
+      var l = listingById($('bsGeoListing') ? $('bsGeoListing').value : ''); if (!l) { toast('먼저 등록 매물을 선택하세요'); return; }
+      geoFromListing(l); writeGeoFields(); buildGeo(false); toast('선택한 매물 정보로 채우고 GEO 문구를 생성했습니다');
+    });
+    if ($('bsGeoBuild')) $('bsGeoBuild').addEventListener('click', function () { buildGeo(true); });
+    if ($('bsGeoCopyAll')) $('bsGeoCopyAll').addEventListener('click', function () {
+      if (!ensureV13().geo.built) buildGeo(false);
+      copyText(geoAllText(), 'GEO 보강 문구 전체를 복사했습니다');
+    });
+    if ($('bsGeoChecklist')) $('bsGeoChecklist').addEventListener('change', function (e) {
+      var cb = e.target.closest ? e.target.closest('input[data-bs-geochk]') : null; if (!cb) return;
+      var g = ensureV13().geo; var id = cb.getAttribute('data-bs-geochk');
+      if (cb.checked) g.checklist[id] = true; else delete g.checklist[id];
+      saveState(); renderGeoChecklist();
+    });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.bs-geocopy') : null; if (!b) return;
+      var g = ensureV13().geo;
+      if (!g.built) buildGeo(false);
+      var k = b.getAttribute('data-bs-geocopy');
+      var map = { faq: g.faq, summary: g.summary, blog: g.blog, jsonld: g.jsonld };
+      copyText(map[k] || g.faq || '', 'GEO 문구를 복사했습니다');
+    });
+  }
+
   function renderAll() {
     refreshSelects();
     renderHome();
@@ -3102,6 +3353,7 @@
     renderBoard();
     renderToneToggles(); renderBrandKit('brandKitAds'); renderMemoPanel();
     renderV12();
+    renderV13();
   }
 
   function bindEvents() {
@@ -3308,6 +3560,8 @@
     state = loadState();
     ensureV12();
     bindV12();
+    ensureV13();
+    bindV13();
     try { window.__baVideo = vstate; } catch (e) {}
     // 폼 옵션
     fillSelectOptions($('lKind'), BA.KINDS); fillSelectOptions($('lDeal'), BA.DEALS); fillSelectOptions($('lStatus'), BA.STATUS);

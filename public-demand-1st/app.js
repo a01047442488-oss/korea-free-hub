@@ -1,7 +1,8 @@
 /*!
- * 공공수요 1번지 (Public Demand 1st) v1.2 — 앱 로직 (100% 자체 제작 · 외부 요청 0건)
- * 8개 탭: 홈·수요 허브 / LH 매입약정·농지은행·조달 공고 추천(v1.1 → v1.2) / 공고 의도 분석기 / 공급처 매칭 풀(CRM) / 수익 4트랙 / 제안·중개 문서함 / 법적 안전선 / 안내·설정
+ * 공공수요 1번지 (Public Demand 1st) v1.3 — 앱 로직 (100% 자체 제작 · 외부 요청 0건)
+ * 8개 탭: 홈·수요 허브 / LH 매입약정·농지은행·조달 공고 추천(v1.1 → v1.2 → v1.3) / 공고 의도 분석기 / 공급처 매칭 풀(CRM) / 수익 4트랙 / 제안·중개 문서함 / 법적 안전선 / 안내·설정
  * v1.2: D-0~D-3 마감 임박 배지 · 「마감 임박 (D-3)」·「포항·경북」 빠른 필터 · 전국 17개 시·도 선택 · 2026-12-26 신규 검증 공고 5건
+ * v1.3: 업종·지역·자격 맞춤 공고 적합도 점수(0~100점) + 프리셋(저장) · 「제안서 초안으로 보내기」 → 제안아틀리에(v1.2.0) 연동 · 2026-12-27 확인 신규 공고 4건
  */
 (function () {
   'use strict';
@@ -47,6 +48,118 @@
   function findAgencyName(id) { for (var i = 0; i < D.agencyTypes.length; i++) if (D.agencyTypes[i].id === id) return D.agencyTypes[i].name; return '기타 공공'; }
 
   /* ============================================================
+     v1.3 · 업종·지역·자격 맞춤 적합도 점수 (0~100점, localStorage 프리셋)
+     ============================================================ */
+  var FIT_QUAL_ALIAS = {
+    '경비업 허가': ['경비업', '시설경비', '특수경비', '경호'],
+    '직접생산증명': ['직접생산'],
+    '중소기업·소상공인': ['중소기업', '소기업', '소상공인'],
+    '공인중개사': ['공인중개사', '중개'],
+    '정보통신공사업': ['정보통신공사업'],
+    '건설업 면허': ['건설업', '종합건설', '전문건설', '시공능력'],
+    '소프트웨어사업자': ['소프트웨어사업자', 'sw사업자'],
+    '공동수급 가능': ['공동수급']
+  };
+  function fitQualList() { return (D.fitPresets && D.fitPresets.qualOptions) || Object.keys(FIT_QUAL_ALIAS); }
+  function fitPresetList() { return (D.fitPresets && D.fitPresets.presets) || []; }
+  function fitPresetById(id) { var l = fitPresetList(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  function fitPresetLabel(id) { var p = fitPresetById(id); return p ? p.label : '직접 설정'; }
+  function defaultFit() {
+    var p = fitPresetById('security') || { industry: '', regions: [], quals: [] };
+    return { preset: 'security', industry: p.industry || '', regions: (p.regions || []).slice(), quals: (p.quals || []).slice() };
+  }
+  function normalizeFit(o) {
+    var df = defaultFit();
+    if (!o || typeof o !== 'object') return df;
+    return {
+      preset: typeof o.preset === 'string' && fitPresetById(o.preset) ? o.preset : df.preset,
+      industry: typeof o.industry === 'string' ? o.industry : df.industry,
+      regions: Array.isArray(o.regions) ? o.regions.filter(function (r) { return D.regions.indexOf(r) >= 0; }) : df.regions,
+      quals: Array.isArray(o.quals) ? o.quals.filter(function (q) { return fitQualList().indexOf(q) >= 0; }) : df.quals
+    };
+  }
+  function fitFor(item) {
+    var fit = state.fit || defaultFit();
+    var hay = [item && item.title || '', item && item.text || '', (item && item.tags || []).join(' '), item && item.region || '', item && item.org || ''].join(' ').toLowerCase();
+    var words = String(fit.industry || '').split(/[,，/·]+/).map(function (s) { return s.trim().toLowerCase(); }).filter(function (s) { return s.length >= 2; });
+    var seen = {}; var hits = 0; var matchedWords = [];
+    words.forEach(function (w) { if (hay.indexOf(w) >= 0 && !seen[w]) { seen[w] = 1; hits++; matchedWords.push(w); } });
+    var ind = hits === 0 ? 0 : Math.min(40, hits === 1 ? 16 : hits === 2 ? 28 : 40);
+
+    var regs = fit.regions || [];
+    var regionRestricted = /지역\s*제한|지역제한|본점\s*소재|소재한\s*업체|소재 업체|시·도\s*제한|도내\s*소재/.test(hay) || item && item.restricted === true;
+    var regName = (item && item.region) || '';
+    var regMatch = regs.indexOf('전국') >= 0 || !!(regName && regs.indexOf(regName) >= 0) || regName === '전국';
+    var reg = regMatch ? 20 : (regionRestricted ? 0 : 10);
+
+    var myQuals = fit.quals || [];
+    var qHits = 0;
+    myQuals.forEach(function (q) {
+      var al = FIT_QUAL_ALIAS[q] || [q];
+      if (al.some(function (a) { return hay.indexOf(String(a).toLowerCase()) >= 0; })) qHits++;
+    });
+    var qual = myQuals.length ? Math.round(qHits / myQuals.length * 20) : 0;
+
+    var smallMentioned = /중소기업|소기업|소상공인|여성기업|사회적기업/.test(hay);
+    var small = smallMentioned ? 10 : 4;
+
+    var cond = 10;
+    if (/실적/.test(hay)) cond -= 4;
+    if (/직접생산/.test(hay) && myQuals.indexOf('직접생산증명') < 0) cond -= 4;
+    if (/지역\s*제한|지역제한/.test(hay) && !regMatch) cond = 0;
+    cond = Math.max(0, Math.min(10, cond));
+
+    var score = Math.max(0, Math.min(100, ind + reg + qual + small + cond));
+    var grade = score >= 80 ? 'high' : score >= 60 ? 'mid' : 'low';
+    var gradeLabel = grade === 'high' ? '높음' : grade === 'mid' ? '보통' : '낮음';
+    return {
+      score: score, grade: grade, gradeLabel: gradeLabel,
+      parts: { ind: ind, reg: reg, qual: qual, small: small, cond: cond },
+      hits: hits, matchedWords: matchedWords, qHits: qHits, qTotal: myQuals.length,
+      regionRestricted: regionRestricted, regMatch: regMatch, smallMentioned: smallMentioned
+    };
+  }
+  function fitTargetFromNotice(n) {
+    return { title: n.title || '', text: n.text || '', tags: n.tags || [], region: n.region || '', org: n.org || n.agency || '' };
+  }
+  function lhFitTarget(it) {
+    return {
+      title: it.title || '',
+      text: [it.highlight || '', (it.bullets || []).join(' '), (it.matchPoints || []).join(' '), it.period || ''].join(' '),
+      tags: [], region: it.region || '', org: it.org || ''
+    };
+  }
+  function fitBadge(item) {
+    var f = fitFor(item);
+    return '<span class="fit-badge fit-' + f.grade + '" title="업종 ' + f.parts.ind + ' · 지역 ' + f.parts.reg + ' · 자격 ' + f.parts.qual + ' · 소기업 우대 ' + f.parts.small + ' · 조건 ' + f.parts.cond + '">적합 ' + f.score + '점 · ' + f.gradeLabel + '</span>';
+  }
+  function fitPartsText(f) {
+    return '업종 ' + f.parts.ind + ' · 지역 ' + f.parts.reg + ' · 자격 ' + f.parts.qual + ' · 소기업 우대 ' + f.parts.small + ' · 조건 ' + f.parts.cond;
+  }
+  function fitDetailHtml(item) {
+    var f = fitFor(item);
+    return '<div class="fit-detail"><span class="fit-badge fit-' + f.grade + '">적합 ' + f.score + '점 · ' + f.gradeLabel + '</span>'
+      + '<span class="fit-parts">' + fitPartsText(f) + '</span></div>';
+  }
+  function proposalUrl(info) {
+    var map = {
+      from: 'public-demand', title: (info && info.title) || '', org: (info && info.org) || '',
+      no: (info && info.no) || '', budget: (info && info.budget) || '', deadline: (info && info.deadline) || '', region: (info && info.region) || ''
+    };
+    var q = Object.keys(map).filter(function (k) { return map[k] !== ''; }).map(function (k) { return k + '=' + encodeURIComponent(map[k]); }).join('&');
+    return '../proposal-atelier/index.html?' + q + '#secBidPipe';
+  }
+  function lhBudgetText(it) {
+    var hay = ((it.bullets || []).join(' ') + ' ' + (it.highlight || '') + ' ' + (it.title || '')).replace(/,/g, '');
+    var m = hay.match(/(?:추정가격|사업금액|기초금액|배정예산|예산)\s*([0-9]{6,})\s*원/);
+    if (m) { var v = parseInt(m[1], 10); if (isFinite(v) && v > 0) return fmtWonShort(v); }
+    return it.highlight || '';
+  }
+  function lhProposalUrl(it) {
+    return proposalUrl({ title: it.title, org: it.org, no: it.bidNo || '', budget: lhBudgetText(it), deadline: it.deadline || '', region: it.region || '' });
+  }
+
+  /* ============================================================
      상태 (localStorage 자동 저장)
      ============================================================ */
   function defaultState() {
@@ -72,7 +185,8 @@
       lhFilter: 'all',
       lhChecklist: {},
       lhUrgent: false,
-      lhRegion: '전체'
+      lhRegion: '전체',
+      fit: defaultFit()
     };
   }
 
@@ -102,6 +216,7 @@
     if (obj.lhChecklist && typeof obj.lhChecklist === 'object') base.lhChecklist = obj.lhChecklist;
     if (typeof obj.lhUrgent === 'boolean') base.lhUrgent = obj.lhUrgent;
     if (typeof obj.lhRegion === 'string') base.lhRegion = obj.lhRegion;
+    if (obj.fit && typeof obj.fit === 'object') base.fit = normalizeFit(obj.fit);
     return base;
   }
 
@@ -531,6 +646,7 @@
     html += '<span class="res-badge">분류 신뢰도 ' + r.confidence + '%</span>';
     html += '</div>';
     html += '<h4 class="res-title">' + esc(r.title) + '</h4>';
+    html += fitDetailHtml({ title: r.title, text: r.text, tags: (r.quals || []).map(function (q) { return q.key; }), region: r.region || ((r.regions || [])[0] || ''), org: r.agency });
     html += '<div class="fact-grid">';
     html += fact('발주 기관', esc(r.agency) + ' · ' + esc(r.agencyTypeName));
     html += fact('수요 카테고리', esc(r.categoryName));
@@ -563,7 +679,7 @@
     r.cautions.forEach(function (c) { html += '<li>' + esc(c) + '</li>'; });
     html += '</ul></div>';
     if (r.lhHits && r.lhHits.length) {
-      html += '<div class="lh-reco-box"><h4><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pdi-building"/></svg> LH 매입약정 · 농지은행 추천</h4><p>이 공고문은 <b>' + r.lhHits.map(lhTypeName).join(' · ') + '</b> 공고·정책과 관련될 수 있어요. 2026-12-26 공개 확인 보드에서 지금 볼 만한 공고와 준비 체크리스트를 확인하세요.</p><div class="btn-row">';
+      html += '<div class="lh-reco-box"><h4><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pdi-building"/></svg> LH 매입약정 · 농지은행 추천</h4><p>이 공고문은 <b>' + r.lhHits.map(lhTypeName).join(' · ') + '</b> 공고·정책과 관련될 수 있어요. 2026-12-27 공개 확인 보드에서 지금 볼 만한 공고와 준비 체크리스트를 확인하세요.</p><div class="btn-row">';
       r.lhHits.forEach(function (t) {
         html += '<button type="button" class="btn btn-gold btn-sm" data-ract="lh" data-lhtype="' + esc(t) + '"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><use href="#pdi-building"/></svg> ' + esc(lhTypeName(t)) + ' 추천 보기</button>';
       });
@@ -572,6 +688,7 @@
     html += '<div class="res-actions">';
     html += '<button type="button" class="btn btn-primary btn-sm" data-ract="match"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><use href="#pdi-handshake"/></svg> 공급처 매칭으로 보내기</button>';
     html += '<button type="button" class="btn btn-soft btn-sm" data-ract="doc"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><use href="#pdi-docpen"/></svg> 문서 초안 만들기</button>';
+    html += '<a class="btn btn-gold btn-sm" data-ract="proposal" href="' + esc(proposalUrl({ title: r.title, org: r.agency, no: '', budget: r.budgetText, deadline: r.deadline || '', region: r.region || ((r.regions || [])[0] || '') })) + '" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><use href="#pdi-docpen"/></svg> 제안서 초안으로 보내기 →</a>';
     html += '</div>';
     $('#anResult').innerHTML = html;
   }
@@ -638,22 +755,31 @@
     });
     if (sort === 'dday') list.sort(function (a, b) { return (ddayOf(a.deadline) == null ? 9999 : ddayOf(a.deadline)) - (ddayOf(b.deadline) == null ? 9999 : ddayOf(b.deadline)); });
     else if (sort === 'budget') list.sort(function (a, b) { return (b.budget || 0) - (a.budget || 0); });
+    else if (sort === 'fit') {
+      var fitCache = {};
+      list.forEach(function (n) { fitCache[n.id] = fitFor(fitTargetFromNotice(n)).score; });
+      list.sort(function (a, b) { return fitCache[b.id] - fitCache[a.id]; });
+    }
     return list;
   }
 
   function noticeCardHtml(n) {
     var cat = findCat(n.category);
     var fav = state.favourites.indexOf(n.id) >= 0;
+    var f = fitFor(fitTargetFromNotice(n));
+    var purl = proposalUrl({ title: n.title, org: n.agency, no: '', budget: fmtWonShort(n.budget), deadline: n.deadline, region: n.region });
     return '<article class="notice-card" data-nid="' + n.id + '">'
       + '<div class="notice-top"><span class="badge-example">예시 데이터</span>'
       + '<span class="cat-badge" style="background:' + cat.color + '">' + esc(cat.short) + '</span>'
-      + '<span class="chip">' + esc(n.track) + '</span></div>'
+      + '<span class="chip">' + esc(n.track) + '</span>' + fitBadge(fitTargetFromNotice(n)) + '</div>'
       + '<h4>' + esc(n.title) + '</h4>'
       + '<div class="notice-meta"><span>발주 ' + esc(n.agency) + '</span><span>지역 ' + esc(n.region) + '</span><span>예산 ' + esc(fmtWonShort(n.budget)) + '</span></div>'
       + '<div class="notice-tags">' + n.tags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join('') + '</div>'
+      + '<div class="fit-parts fit-parts-card">' + fitPartsText(f) + '</div>'
       + '<div class="notice-foot">' + ddayBadge(n.deadline)
       + '<div class="notice-actions"><button type="button" class="btn btn-primary btn-sm" data-action="analyze" data-nid="' + n.id + '">원클릭 분석</button>'
-      + '<button type="button" class="btn btn-soft btn-sm" data-action="fav" data-nid="' + n.id + '">' + (fav ? '★ 보관됨' : '☆ 보관') + '</button></div></div>'
+      + '<button type="button" class="btn btn-soft btn-sm" data-action="fav" data-nid="' + n.id + '">' + (fav ? '★ 보관됨' : '☆ 보관') + '</button>'
+      + '<a class="btn btn-gold btn-sm" data-action="proposal" data-nid="' + n.id + '" href="' + esc(purl) + '" target="_blank" rel="noopener">제안서 초안으로 보내기 →</a></div></div>'
       + '</article>';
   }
 
@@ -1468,7 +1594,7 @@
   }
 
   function lhBadgeClass(key) {
-    if (key === 'notice26') return 'notice26';
+    if (key === 'notice26' || key === 'notice27') return key;
     return key;
   }
 
@@ -1555,6 +1681,7 @@
     html += '<span class="lh-badge ' + esc(badgeCls) + '">' + esc(lhBadgeText(it.badge)) + '</span>';
     html += '<span class="lh-type-chip">' + esc(it.types.map(lhTypeName).join(' · ')) + '</span>';
     html += '<span class="lh-status">' + esc(past ? '마감' : it.status) + '</span>';
+    html += fitBadge(lhFitTarget(it));
     html += '</div>';
     html += '<h3 class="lh-card-title">' + esc(it.title) + '</h3>';
     html += '<div class="lh-meta">';
@@ -1576,6 +1703,7 @@
     html += '<div class="lh-info-line"><span>접수·방법</span><b>' + esc(it.method) + '</b></div>';
     html += '<div class="lh-info-line"><span>문의</span><b>' + esc(it.phone) + '</b></div>';
     html += '<div class="lh-links">';
+    html += '<a class="btn btn-gold btn-sm" data-lhproposal="' + esc(it.id) + '" href="' + esc(lhProposalUrl(it)) + '" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><use href="#pdi-docpen"/></svg> 제안서 초안으로 보내기 →</a>';
     it.links.forEach(function (l) {
       html += '<a class="btn btn-primary btn-sm lh-ext" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>';
     });
@@ -1635,7 +1763,7 @@
       var quickDesc = [];
       if (state.lhUrgent) quickDesc.push(lhQuickCfg().urgentLabel);
       if (reg !== '전체') quickDesc.push(reg === lhQuickCfg().region ? lhQuickCfg().regionLabel + ' (' + reg + ')' : reg);
-      st.innerHTML = '<span class="lh-count">표시 <b>' + list.length + '</b>건 / 전체 ' + D.lhBoard.items.length + '건 · 기준일 ' + esc(D.lhBoard.asOf || '2026-12-26') + ' 스냅샷'
+      st.innerHTML = '<span class="lh-count">표시 <b>' + list.length + '</b>건 / 전체 ' + D.lhBoard.items.length + '건 · 기준일 ' + esc(D.lhBoard.asOf || '2026-12-27') + ' 스냅샷'
         + (quickDesc.length ? ' · 빠른 필터: ' + esc(quickDesc.join(' + ')) : '') + ' · 실시간 API 미연동</span>'
         + (urgent.length
           ? '<span class="lh-urgent">마감 임박 (D-' + lhUrgentDays() + ') — ' + urgent.map(function (it) { return '<b>' + esc(it.short || it.title) + ' ' + ddayBadge(it.deadline) + '</b>'; }).join(' · ') + '</span>'
@@ -1702,8 +1830,8 @@
         + '<strong>' + esc(it.short || it.title) + '</strong>' + ddayBadge(it.deadline) + '</button>';
     }).join('');
     host.innerHTML = '<div class="lh-spot-head"><span class="lh-spot-ic"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><use href="#pdi-building"/></svg></span>'
-      + '<div><strong>LH 매입약정 · 농지은행 · 조달 공고 추천 — 2026-12-26 공개 확인</strong>'
-      + '<p><span class="lh-badge notice">실제 공고 · 12/23 확인</span> · <span class="lh-badge notice26">실제 공고 · 12/26 확인</span> · <span class="lh-badge policy">공식 정책 · 12/23 확인</span> 기준 — <b>공개 공고·보도자료 기준 · 원문 확인 필수</b>. 다가오는 공고의 마감 D-day와 준비 체크리스트를 한 화면에 모았습니다.</p></div></div>'
+      + '<div><strong>LH 매입약정 · 농지은행 · 조달 공고 추천 — 2026-12-27 공개 확인</strong>'
+      + '<p><span class="lh-badge notice">실제 공고 · 12/23 확인</span> · <span class="lh-badge notice26">실제 공고 · 12/26 확인</span> · <span class="lh-badge notice27">실제 공고 · 12/27 확인</span> · <span class="lh-badge policy">공식 정책 · 12/23 확인</span> 기준 — <b>공개 공고·보도자료 기준 · 원문 확인 필수</b>. 다가오는 공고의 마감 D-day와 준비 체크리스트를 한 화면에 모았습니다.</p></div></div>'
       + (chips ? '<div class="lh-spot-items">' + chips + '</div>' : '')
       + '<div class="btn-row"><button type="button" class="btn btn-gold" data-lhgoto="all"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#pdi-building"/></svg> LH 매입약정·농지은행·조달 공고 보기</button>'
       + '<button type="button" class="btn btn-soft" data-lhquickgoto="urgent"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#pdi-clock"/></svg> 마감 임박 (D-' + lhUrgentDays() + ') ' + urgentN + '건 보기</button>'
@@ -1719,6 +1847,65 @@
     renderLhRelated();
     renderLhLegend();
     renderLhHomeSpot();
+  }
+
+  /* ============================================================
+     v1.3 · 내 업종·지역·자격 프리셋 카드
+     ============================================================ */
+  function fitSummaryHtml() {
+    var fit = normalizeFit(state.fit);
+    var wc = String(fit.industry || '').split(/[,，/·]+/).filter(function (x) { return x.trim().length >= 2; }).length;
+    return '현재 프리셋: <b>' + esc(fitPresetLabel(fit.preset)) + '</b> · 업종 키워드 ' + wc + '개 · 지역 ' + (fit.regions.length ? esc(fit.regions.join('·')) : '없음') + ' · 자격 ' + fit.quals.length + '개';
+  }
+  function renderFitCard() {
+    var host = $('#fitCard');
+    if (!host) return;
+    var fit = normalizeFit(state.fit);
+    state.fit = fit;
+    var pb = $('#fitPresetBtns');
+    if (pb) {
+      pb.innerHTML = fitPresetList().map(function (p) {
+        var on = fit.preset === p.id;
+        return '<button type="button" class="fit-preset-btn' + (on ? ' active' : '') + '" data-fitpreset="' + esc(p.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+          + '<svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#' + esc(p.icon) + '"/></svg>'
+          + '<span><b>' + esc(p.label) + '</b><small>' + esc(p.desc) + '</small></span></button>';
+      }).join('');
+    }
+    var ind = $('#fitIndustry');
+    if (ind && document.activeElement !== ind) ind.value = fit.industry || '';
+    var rg = $('#fitRegions');
+    if (rg) {
+      rg.innerHTML = D.regions.map(function (r) {
+        var on = fit.regions.indexOf(r) >= 0;
+        return '<label class="fit-chip' + (on ? ' on' : '') + '"><input type="checkbox" data-fitreg="' + esc(r) + '"' + (on ? ' checked' : '') + '><span>' + esc(r) + '</span></label>';
+      }).join('');
+    }
+    var ql = $('#fitQuals');
+    if (ql) {
+      ql.innerHTML = fitQualList().map(function (q) {
+        var on = fit.quals.indexOf(q) >= 0;
+        return '<label class="fit-chip' + (on ? ' on' : '') + '"><input type="checkbox" data-fitqual="' + esc(q) + '"' + (on ? ' checked' : '') + '><span>' + esc(q) + '</span></label>';
+      }).join('');
+    }
+    var sm = $('#fitSummary');
+    if (sm) sm.innerHTML = fitSummaryHtml();
+  }
+  function refreshFitViews() {
+    save();
+    renderNotices();
+    renderLhCards();
+    if (state.lastAnalysisId) {
+      var last = findAnalysis(state.lastAnalysisId);
+      if (last) renderResult(last);
+    }
+  }
+  function applyFitPreset(id) {
+    var p = fitPresetById(id);
+    if (!p) return;
+    state.fit = { preset: p.id, industry: p.industry || '', regions: (p.regions || []).slice(), quals: (p.quals || []).slice() };
+    renderFitCard();
+    refreshFitViews();
+    toast('적합도 프리셋을 ‘' + p.label + '’(으)로 바꿨어요 — 공고 카드 점수가 바로 다시 계산됩니다.');
   }
 
   /* ============================================================
@@ -1772,6 +1959,7 @@
     renderHomeCats();
     renderSources();
     renderHomeStats();
+    renderFitCard();
     renderNotices();
     renderHistory();
     if (state.lastAnalysisId) {
@@ -1910,6 +2098,44 @@
       $('#' + id).addEventListener('change', renderNotices);
     });
     $('#fSearch').addEventListener('input', renderNotices);
+
+    /* v1.3 · 적합도 프리셋 카드 */
+    $('#fitPresetBtns').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fitpreset]');
+      if (!b) return;
+      applyFitPreset(b.getAttribute('data-fitpreset'));
+    });
+    $('#fitIndustry').addEventListener('input', function () {
+      state.fit = normalizeFit(state.fit);
+      state.fit.industry = this.value;
+      state.fit.preset = 'custom';
+      var pb = $('#fitPresetBtns');
+      if (pb) $$('[data-fitpreset]', pb).forEach(function (b) { var on = b.getAttribute('data-fitpreset') === 'custom'; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var sm = $('#fitSummary'); if (sm) sm.innerHTML = fitSummaryHtml();
+      refreshFitViews();
+    });
+    $('#fitRegions').addEventListener('change', function (e) {
+      var cb = e.target.closest('input[data-fitreg]');
+      if (!cb) return;
+      state.fit = normalizeFit(state.fit);
+      var r = cb.getAttribute('data-fitreg');
+      var i = state.fit.regions.indexOf(r);
+      if (cb.checked && i < 0) state.fit.regions.push(r);
+      else if (!cb.checked && i >= 0) state.fit.regions.splice(i, 1);
+      state.fit.preset = 'custom';
+      renderFitCard(); refreshFitViews();
+    });
+    $('#fitQuals').addEventListener('change', function (e) {
+      var cb = e.target.closest('input[data-fitqual]');
+      if (!cb) return;
+      state.fit = normalizeFit(state.fit);
+      var q = cb.getAttribute('data-fitqual');
+      var i = state.fit.quals.indexOf(q);
+      if (cb.checked && i < 0) state.fit.quals.push(q);
+      else if (!cb.checked && i >= 0) state.fit.quals.splice(i, 1);
+      state.fit.preset = 'custom';
+      renderFitCard(); refreshFitViews();
+    });
     $('#noticeList').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-action]');
       if (!btn) return;
@@ -2232,12 +2458,16 @@
 
   /* 공개 API (검증·확장용) */
   window.PublicDemand1st = {
-    version: '1.2',
+    version: '1.3',
     getState: function () { return state; },
     analyzeText: analyzeText,
     runAnalysis: runAnalysis,
     decideRoute: decideRoute,
     matchScore: matchScore,
+    fitFor: fitFor,
+    proposalUrl: proposalUrl,
+    lhProposalUrl: lhProposalUrl,
+    applyFitPreset: applyFitPreset,
     getSupplierPool: getSupplierPool,
     computeRevenue: computeRevenue,
     buildDocText: buildDocText,
