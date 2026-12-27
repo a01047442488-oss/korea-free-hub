@@ -12,8 +12,8 @@
   /* ============================================================
      0. 회원 잠금 상수 — 솔트와 SHA-256 해시만 저장 (평문 없음)
      ============================================================ */
-  var AUTH_SALT = 'fc7c92f38d18fb4be628667f0803eb14';
-  var AUTH_HASH = '8fa71b22487bb590d6f6990779dd753a1016522d9f6dc4fdcec44f2525486f19';
+  var AUTH_SALT = '1aeba712260d5a3455044df16979901f';
+  var AUTH_HASH = '074f3394e2ef5ddd05e175e556338fd7704b95f36f8f98b885e3636380c6f9d1';
   var SS_KEY = 'bop_member_session_v1';
   var APPLY_KEY = 'bop_applications_v1';
   var CHECK_KEY = 'bop_checklist_v1';
@@ -481,7 +481,17 @@
      ============================================================ */
   function initProposal() {
     var owner = $('#propOwner'), office = $('#propOffice'), contact = $('#propContact');
-    var line = $('#psContactLine');
+    var inquiry = $('#propInquiry'), bank = $('#propBank');
+    var line = $('#psContactLine'), inqLine = $('#psInquiryLine'), bankLine = $('#psBankLine');
+    var inqStrip = $('#stripInquiry'), bankStrip = $('#stripBank');
+    var PH_INQ = '[문의 번호 · 카카오톡 오픈채팅 링크 입력]';
+    var PH_BANK = '[은행명 · 계좌번호 · 예금주 입력]';
+    function setSlot(node, val, ph) {
+      if (!node) return;
+      node.innerHTML = val
+        ? '<span class="ps-blank is-filled">' + esc(val) + '</span>'
+        : '<i class="ps-blank">' + esc(ph) + '</i>';
+    }
     function renderLine() {
       if (!line) return;
       var o = owner ? owner.value.trim() : '';
@@ -497,8 +507,19 @@
         line.innerHTML = parts.join(' · ');
       }
     }
+    /* 신청·문의 연락처 / 입금 계좌 — 비워 두면 [대괄호 자리표시자] 그대로, 입력하면 제안서·맛보기 띠에 동시 반영 */
+    function renderPay() {
+      var iq = inquiry ? inquiry.value.trim() : '';
+      var bk = bank ? bank.value.trim() : '';
+      setSlot(inqLine, iq, PH_INQ);
+      setSlot(inqStrip, iq, PH_INQ);
+      setSlot(bankLine, bk, PH_BANK);
+      setSlot(bankStrip, bk, PH_BANK);
+    }
     [owner, office, contact].forEach(function (el) { if (el) el.addEventListener('input', renderLine); });
+    [inquiry, bank].forEach(function (el) { if (el) el.addEventListener('input', renderPay); });
     renderLine();
+    renderPay();
 
     var btn = $('#btnPrintProposal');
     if (btn) {
