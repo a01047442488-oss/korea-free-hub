@@ -1,4 +1,4 @@
-/* 시드머니 점프 (SeedMoney Jump) v1.1 — app.js
+/* 시드머니 점프 (SeedMoney Jump) v1.3 — app.js
  * 10개 핵심 모듈 + v1.1 1회차 신규 추천 5선(회차 필터) · localStorage 저장 · JSON/CSV · 인쇄/PNG · 오프라인 SW · 외부 전송 0건
  * 모든 계산은 가상 시뮬레이션이며 미래 수익을 보장하지 않습니다. */
 (function () {
@@ -8,8 +8,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var LS_STATE = 'smj_state_v1';
   var LS_SC = 'smj_scenarios_v1';
-  var APP_VERSION = 'v1.2';
-  var APP_DATE = '2026-12-24';
+  var APP_VERSION = 'v1.3';
+  var APP_DATE = '2026-12-27';
   var MAX_SCENARIOS = 20;
   var state = null;
 
@@ -306,7 +306,8 @@
     { id: 'compare', label: '비교·합법성', icon: 'scale' },
     { id: 'plan', label: 'A4 실행서', icon: 'doc' },
     { id: 'store', label: '저장소·히스토리', icon: 'save' },
-    { id: 'coach', label: '하루 1과제', icon: 'flag', badge: 'NEW' }
+    { id: 'coach', label: '하루 1과제', icon: 'flag', badge: 'NEW' },
+    { id: 'budget', label: '소비·예산 코치', icon: 'wallet', badge: 'v1.3' }
   ];
   function renderTabs() {
     var nav = $('tabbar');

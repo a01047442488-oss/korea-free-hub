@@ -1,7 +1,7 @@
-/* 정리콕 · 1분 탈퇴·구독 해지 대시보드 — 오프라인 셸 캐시 서비스워커 (자체 제작 · 외부 의존 0) */
+/* 정리콕 v2.0 (1분 탈퇴·구독 해지 + 월간 구독·고정비 예산 코치) — 오프라인 셸 캐시 서비스워커 (자체 제작 · 외부 의존 0) */
 'use strict';
 
-var CACHE_NAME = 'jeongrikok-shell-v1.0.0';
+var CACHE_NAME = 'jeongrikok-shell-v2.0.0';
 var CACHE_PREFIX = 'jeongrikok-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -25,9 +25,25 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+        var oldKeys = keys.filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME; });
+        return Promise.all(oldKeys.map(function (k) { return caches.delete(k); })).then(function () { return oldKeys.length > 0; });
       })
-      .then(function () { return self.clients.claim(); })
+      .then(function (hadOld) {
+        return self.clients.claim().then(function () {
+          /* 구버전 캐시가 있던 기기만 1회 새로 열어 새 셸을 즉시 반영 (reload self-heal) */
+          if (!hadOld) return;
+          return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+            cs.forEach(function (c) {
+              try {
+                if (c.url && c.url.indexOf(self.registration.scope) === 0) {
+                  var p = c.navigate(c.url);
+                  if (p && p.catch) p.catch(function () {});
+                }
+              } catch (e) {}
+            });
+          });
+        });
+      })
   );
 });
 

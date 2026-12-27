@@ -1,5 +1,5 @@
 /* =========================================================================
-   연계고용 B2B 매칭허브 (LinkedB2B Hub) v1.0 — app.js
+   연계고용 B2B 매칭허브 (LinkedB2B Hub) v1.1 — app.js
    탭 · 글씨 크기 · 계산기 · 마진 설계기 · 리스크 비교기 · 제안서 · 체크리스트 · 조사
    외부 요청 0건 · localStorage 2개 키(linkedb2b-v1 / linkedb2b-checklist-v1)
    ========================================================================= */
@@ -623,7 +623,7 @@
         '<li>이 문서는 법률·세무 자문이 아니며, 계약 전 공단 관할 지사와 세무·노무 전문가의 확인을 권장합니다.</li>' +
       '</ul>' +
       '<div class="a4-sign">' + esc(p.sender) + '</div>' +
-      '<div class="a4-foot">연계고용 B2B 매칭허브 (LinkedB2B Hub) v1.0에서 생성 · 2026년 고용노동부 고시(제2025-133호) 부담기초액 기준 · 고용노동부 고시 제2024-100호 감면기준</div>';
+      '<div class="a4-foot">연계고용 B2B 매칭허브 (LinkedB2B Hub) v1.1에서 생성 · 2026년 고용노동부 고시(제2025-133호) 부담기초액 기준 · 고용노동부 고시 제2024-100호 감면기준</div>';
     el('proposalDoc').innerHTML = doc;
     state.proposalDocText = p.company + ' 장애인 연계고용 도급 · B2B 정기구독 제안\n\n' + el('proposalDoc').innerText;
     state.proposalEmailText = email;
@@ -757,7 +757,7 @@
     $$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-go'), true); }); });
 
     el('btnShare').addEventListener('click', function () {
-      var data = { title: '연계고용 B2B 매칭허브 (LinkedB2B Hub) v1.0', text: '의무고용 부담금 감면 계산기 · B2B 정기구독 마진 설계 · 무인매장 리스크 비교', url: location.href };
+      var data = { title: '연계고용 B2B 매칭허브 (LinkedB2B Hub) v1.1', text: '의무고용 부담금 감면 계산기 · B2B 정기구독 마진 설계 · 무인매장 리스크 비교 · B2B 영업 메일 키트', url: location.href };
       if (navigator.share) { navigator.share(data).catch(function () { copyText(location.href, '주소를 복사했습니다'); }); }
       else copyText(location.href, '주소를 복사했습니다');
     });
