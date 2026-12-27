@@ -43,11 +43,31 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) {
+        var oldKeys = keys.filter(function (k) {
           return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME;
-        }).map(function (k) { return caches.delete(k); }));
+        });
+        return Promise.all(oldKeys.map(function (k) { return caches.delete(k); }))
+          .then(function () { return oldKeys.length > 0; });
       })
-      .then(function () { return self.clients.claim(); })
+      .then(function (hadOld) {
+        return self.clients.claim().then(function () {
+          // 구버전(v3 캐시-first) 서비스워커로 이미 열려 있던 화면이 옛 app.js를 들고 있으면
+          // 한 번 새로 열어 새 셸(index.html · app.js?v=1.4)을 즉시 받게 한다.
+          // (새 설치처럼 예전 캐시가 없으면 건드리지 않는다)
+          if (!hadOld) return;
+          return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+            cs.forEach(function (c) {
+              try {
+                if (c.url && c.url.indexOf(self.registration.scope) === 0) {
+                  // navigate 약속은 기다리지 않는다(activate가 끝나야 새 탐색이 진행되므로 기다리면 교착).
+                  var p = c.navigate(c.url);
+                  if (p && p.catch) p.catch(function () {});
+                }
+              } catch (e) {}
+            });
+          });
+        });
+      })
   );
 });
 
