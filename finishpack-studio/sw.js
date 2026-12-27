@@ -1,7 +1,8 @@
-/* 완성본 스튜디오 (FinishPack Studio) v2.1 — 오프라인 셸 캐시 서비스워커 (finishpack-shell-v4) */
+/* 완성본 스튜디오 (FinishPack Studio) v2.2 — 오프라인 셸 캐시 서비스워커 (finishpack-shell-v5) */
 'use strict';
 
-var CACHE_NAME = 'finishpack-shell-v4';
+var CACHE_NAME = 'finishpack-shell-v5';
+var CACHE_PREFIX = 'finishpack-';
 var SHELL_FILES = [
   './',
   './index.html',
@@ -23,11 +24,28 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) {
-          return k.indexOf('finishpack-') === 0 && k !== CACHE_NAME;
-        }).map(function (k) { return caches.delete(k); }));
+        var oldKeys = keys.filter(function (k) {
+          return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME;
+        });
+        return Promise.all(oldKeys.map(function (k) { return caches.delete(k); }))
+          .then(function () { return oldKeys.length > 0; });
       })
-      .then(function () { return self.clients.claim(); })
+      .then(function (hadOld) {
+        return self.clients.claim().then(function () {
+          /* 구버전 캐시(v4)로 열려 있던 화면은 한 번 새로 열어 새 셸(v2.2)을 바로 받게 함 */
+          if (!hadOld) return;
+          return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+            cs.forEach(function (c) {
+              try {
+                if (c.url && c.url.indexOf(self.registration.scope) === 0) {
+                  var p = c.navigate(c.url);
+                  if (p && p.catch) p.catch(function () {});
+                }
+              } catch (e) {}
+            });
+          });
+        });
+      })
   );
 });
 

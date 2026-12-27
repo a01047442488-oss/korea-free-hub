@@ -1,4 +1,4 @@
-/* 소기업총무실 (SMB Office Hub) v2.0 — 앱 로직 (v1.0 코어 + v2.0 업그레이드 모듈은 upgrade.js)
+/* 소기업총무실 (SMB Office Hub) v2.1 — 앱 로직 (v1.0 코어 + v2.0 업그레이드 모듈은 upgrade.js + v2.1 AI 도입 진단은 aidx.js)
    모든 데이터는 브라우저 localStorage에만 저장되며 외부로 전송하지 않습니다.
    외부 CDN·웹폰트·외부 이미지·외부 API 요청 0건. */
 (function () {
@@ -490,6 +490,7 @@
     { id: 'receipts', label: '영수증·경리마감', icon: 'receipt' },
     { id: 'outsource', label: '외주·MCP·승인', icon: 'send' },
     { id: 'assistant', label: 'AI 총무 비서', icon: 'robot' },
+    { id: 'aidx', label: 'AI 도입 진단', icon: 'target' },
     { id: 'compare', label: '비교·공식포털', icon: 'scales' },
     { id: 'settings', label: '설정·백업', icon: 'gear' }
   ];

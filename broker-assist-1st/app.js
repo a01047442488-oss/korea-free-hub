@@ -1,5 +1,6 @@
 /* ============================================================
-   중개홍보 1번지 (Broker Promo 1st) v1.4 — app.js
+   중개홍보 1번지 (Broker Promo 1st) v1.5 — app.js
+   v1.5: 메모·통화 요약 → 매물 홍보 팩 변환 탭 — 구조화 매물 요약·블로그/당근/릴스/카드뉴스 4종·표시광고 유의 표현 자동 경고
    v1.4: 매물 다중 채널 7일·30일 발행 캘린더 탭 — 채널 맞춤 캡션·표시광고 유의 점검·상태 체크·CSV/복사
    16개 채널 · 자유 홍보 메모 자동 변환 · SNS 홍보 영상 스튜디오
    v1.3: AI 추천 노출(GEO) 보강 홍보 문구 탭 — 구조화 FAQ·요약·블로그 제목·JSON-LD·체크리스트
@@ -11,7 +12,7 @@
   if (!BA) return;
 
   var STORE = 'broker-assist-1st-v1';
-  var TABS = ['home', 'listing', 'ads', 'calendar', 'geo', 'video', 'shield', 'calc', 'brief', 'board', 'miniweb', 'roi', 'stage', 'about'];
+  var TABS = ['home', 'listing', 'ads', 'mempack', 'calendar', 'geo', 'video', 'shield', 'calc', 'brief', 'board', 'miniweb', 'roi', 'stage', 'about'];
   var state = null;
   var editingId = null;
   var adsChannel = 'portal';
@@ -157,6 +158,7 @@
     qsa('.tabpanel').forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-panel') === name); });
     if (name === 'listing') fillListingForm(editingId ? listingById(editingId) : null);
     if (name === 'ads') renderAds();
+    if (name === 'mempack') renderV15();
     if (name === 'calendar') renderV14();
     if (name === 'geo') renderGeo();
     if (name === 'video') initVideoTab();
@@ -3685,6 +3687,383 @@
     });
   }
 
+  /* ============================================================
+     v1.5 (47회차 · CaptureFlow형) — 메모·통화 요약 → 매물 홍보 팩 변환
+     · 현장 임장 메모·집주인 통화 요약 → 구조화 매물 요약
+     · 블로그 / 당근 / 릴스 대본 / 카드뉴스 4종 변환
+     · scanText() 표시광고 유의 표현 자동 경고 연동
+     · 저장: state.v15.mp (로컬 저장) · 외부 AI·음성인식·링크 크롤링 API 미연동
+     ============================================================ */
+  function bsDefaultV15() {
+    return { mp: { src: '', kind: '', deal: '', built: false, updatedAt: '', summary: null, outputs: null, warn: null } };
+  }
+  function ensureV15() {
+    if (!state.v15 || typeof state.v15 !== 'object') state.v15 = bsDefaultV15();
+    if (!state.v15.mp || typeof state.v15.mp !== 'object') state.v15.mp = bsDefaultV15().mp;
+    return state.v15;
+  }
+
+  var BS_MP_KINDS = ['아파트', '오피스텔', '원룸', '투룸', '쓰리룸', '빌라', '주택', '상가주택', '상가', '사무실', '토지', '공장', '창고', '고시원', '원룸텔'];
+  var BS_MP_FEATURES = ['남동향', '남서향', '북동향', '북서향', '남향', '북향', '동향', '서향', '채광', '리모델링', '올수리', '신축', '준신축', '역세권', '초역세권', '학군', '초등학교', '중학교', '고등학교', '조용', '테라스', '마당', '엘리베이터', '주차', '확장', '오션뷰', '바다', '공원', '시장', '병원', '버스', '관리비', '즉시입주', '풀옵션', '에어컨', '인덕션', '붙박이장', '신발장', 'CCTV', '경비', '로얄층', '탑층', '복층', '판상형', '타워형', '도시가스', '대출', '반려동물', '주방', '수압', '방음', '주전자', '현관', '베란다', '발코니'];
+
+  function mpTxt(s) { return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim(); }
+  function mpNum(txt) {
+    var s = String(txt || '').replace(/\s+/g, ' ').trim();
+    if (!s) return 0;
+    var m = s.match(/([\d,]+(?:\.\d+)?)\s*억/);
+    if (m) {
+      var man = num(m[1]) * 10000;
+      var rest = s.slice(m.index + m[0].length);
+      var m2 = rest.match(/([\d,]+(?:\.\d+)?)\s*(천만|천|만)/);
+      if (m2) { var v = num(m2[1]); man += (m2[2] === '만') ? v : v * 1000; }
+      return man;
+    }
+    m = s.match(/([\d,]+(?:\.\d+)?)\s*만/);
+    if (m) return num(m[1]);
+    m = s.match(/([\d,]+(?:\.\d+)?)\s*원/);
+    if (m) return num(m[1]) / 10000;
+    m = s.match(/([\d,]+(?:\.\d+)?)/);
+    if (m) return num(m[1]);
+    return 0;
+  }
+  function mpWon(man) {
+    man = Math.round(num(man)); if (man <= 0) return '';
+    if (man >= 10000) { var e = Math.floor(man / 10000), r = man % 10000; return e + '억' + (r ? ' ' + fmt(r) + '만' : '') + '원'; }
+    return fmt(man) + '만원';
+  }
+
+  function mpExtract(src, kindSel, dealSel) {
+    var raw = String(src || '').replace(/\r/g, '');
+    var t = ' ' + raw.replace(/\n+/g, ' \n ').replace(/[ \t]+/g, ' ') + ' ';
+    var R = { deal: dealSel || '', kind: kindSel || '', sale: 0, deposit: 0, monthly: 0, jeonse: 0, priceLine: '', area: '', floor: '', rooms: '', baths: '', direction: '', parking: '', moveIn: '', mgmt: '', approval: '', address: '', features: [], extra: [], office: state.office || {} };
+    var m, i;
+    if (!R.deal) {
+      if (/월세/.test(t)) R.deal = '월세';
+      else if (/전세/.test(t)) R.deal = '전세';
+      else if (/매매|매가|분양/.test(t)) R.deal = '매매';
+      else if (/임대/.test(t)) R.deal = '임대';
+    }
+    if (!R.kind) { for (i = 0; i < BS_MP_KINDS.length; i++) { if (t.indexOf(BS_MP_KINDS[i]) !== -1) { R.kind = BS_MP_KINDS[i]; break; } } }
+    var AMT = '([0-9][0-9,\\.]*(?:\\s*(?:억|만|천)\\s*(?:원)?)?(?:\\s*[0-9][0-9,\\.]*\\s*(?:만|천)\\s*(?:원)?)?)';
+    if ((m = t.match(new RegExp('(?:매매가|매매|매가|분양가)\\s*[:：]?\\s*' + AMT)))) R.sale = mpNum(m[1]);
+    if ((m = t.match(new RegExp('(?:전세(?:가|금)?)\\s*[:：]?\\s*' + AMT)))) R.jeonse = mpNum(m[1]);
+    if ((m = t.match(new RegExp('(?:보증금|보증)\\s*[:：]?\\s*' + AMT)))) R.deposit = mpNum(m[1]);
+    if ((m = t.match(new RegExp('(?:월세|월\\s*차임)\\s*[:：]?\\s*([0-9][0-9,\\.]*(?:\\s*(?:만|천)\\s*(?:원)?)?)')))) R.monthly = mpNum(m[1]);
+    if (!R.monthly && (m = t.match(/[ \n]월\s*([0-9][0-9,]*(?:\s*(?:만|천)\s*원?)?)/))) R.monthly = mpNum(m[1]);
+    if (!R.monthly && !R.deposit && (m = t.match(/[ \n](\d[\d,]*)\s*\/\s*(?:월\s*)?(\d[\d,]*)\s*(?:만|원)?[ \n]/))) { R.deposit = num(m[1]); R.monthly = num(m[2]); if (!R.deal) R.deal = '월세'; }
+    /* 가격 표시 */
+    if (R.deal === '매매') R.priceLine = R.sale ? mpWon(R.sale) : '확인 필요';
+    else if (R.deal === '전세') R.priceLine = R.jeonse ? mpWon(R.jeonse) : '확인 필요';
+    else if (R.deal === '월세') R.priceLine = '보증금 ' + (R.deposit ? mpWon(R.deposit) : '확인 필요') + ' / 월세 ' + (R.monthly ? mpWon(R.monthly) : '확인 필요');
+    else {
+      var pp = [];
+      if (R.sale) pp.push('매매 ' + mpWon(R.sale));
+      if (R.jeonse) pp.push('전세 ' + mpWon(R.jeonse));
+      if (R.deposit || R.monthly) pp.push('보증금 ' + (R.deposit ? mpWon(R.deposit) : '확인 필요') + ' / 월세 ' + (R.monthly ? mpWon(R.monthly) : '확인 필요'));
+      R.priceLine = pp.length ? pp.join(' · ') : '확인 필요';
+    }
+    /* 면적 */
+    var m2 = t.match(/(\d+(?:\.\d+)?)\s*(?:㎡|m2|m²|제곱미터)/);
+    var mp = t.match(/(\d+(?:\.\d+)?)\s*평/);
+    var sq = m2 ? num(m2[1]) : (mp ? Math.round(num(mp[1]) * 3.3058 * 10) / 10 : 0);
+    if (sq) {
+      var py = mp ? mp[1] : String(Math.round(sq / 3.3058 * 10) / 10);
+      R.area = sq + '㎡(' + py + '평)';
+    }
+    /* 층 */
+    if ((m = t.match(/(?:지하\s*\d+\s*층|\d+\s*층\s*(?:\/\s*\d+\s*층)?|고층|중층|저층|최상층|탑층|로얄층)/))) R.floor = mpTxt(m[0]);
+    /* 방·욕실 */
+    if ((m = t.match(/방\s*(\d+)\s*(?:개|룸)?/))) R.rooms = m[1];
+    else if ((m = t.match(/(\d+)\s*(?:룸|베드)/))) R.rooms = m[1];
+    if ((m = t.match(/욕실\s*(\d+)\s*(?:개)?/))) R.baths = m[1];
+    else if ((m = t.match(/화장실\s*(\d+)\s*(?:개)?/))) R.baths = m[1];
+    /* 방향 */
+    if ((m = t.match(/(남동향|남서향|북동향|북서향|남향|북향|동향|서향)(?:\s*[^\n]{0,8}기준)?/))) {
+      var dv = mpTxt(m[0]);
+      R.direction = /기준/.test(dv) ? dv : dv + '(거실 기준)';
+    }
+    /* 주차 */
+    if ((m = t.match(/주차\s*[:：]?\s*([^\n,，.。]{1,20})/))) R.parking = mpTxt(m[1]);
+    else if (/주차\s*(가능|불가)/.test(t)) R.parking = (t.match(/주차\s*(가능|불가)/) || [])[1] || '';
+    /* 입주 */
+    if ((m = t.match(/(즉시\s*입주(?:\s*가능)?|즉시|입주\s*가능|입주\s*협의|입주\s*조율|\d{1,2}\s*월\s*입주|\d{4}[-.\/]\d{1,2}(?:[-.\/]\d{1,2})?\s*입주|입주\s*\d{1,2}\s*월)/))) R.moveIn = mpTxt(m[0]);
+    /* 관리비 */
+    if ((m = t.match(/관리비\s*[:：]?\s*([^\n,，.。]{1,24})/))) {
+      var mg = mpTxt(m[1]);
+      if (/(없음|포함|무료|별도)/.test(mg)) R.mgmt = mg;
+      else { var mv = mpNum(mg); R.mgmt = mv ? mpWon(mv) : mg; }
+    }
+    /* 준공·사용승인 */
+    if ((m = t.match(/(\d{4})\s*년?\s*(\d{1,2})?\s*월?\s*(?:준공|사용승인|승인)/))) R.approval = m[1] + '년' + (m[2] ? ' ' + m[2] + '월' : '') + ' 준공';
+    /* 주소 */
+    if ((m = t.match(/(?:[가-힣]{2,}(?:시|군|구)\s*)?[가-힣]{2,}(?:읍|면|동)\s*(?:[가-힣A-Za-z0-9]+(?:로|길)\s*)?\d+(?:-\d+)?(?:\s*,?\s*[^\n,，]{0,24}?(?:동\s*\d+\s*호|\d+동\s*\d+호))?/))) R.address = mpTxt(m[0]).replace(/\s+/g, ' ');
+    if (!R.address && (m = t.match(/(?:[가-힣]{2,}\s+){1,3}[가-힣A-Za-z0-9]+(?:로|길)\s*\d+(?:-\d+)?(?:\s*,?\s*[^\n,，]{0,16}?\d+\s*호)?/))) { var ad1 = mpTxt(m[0]).replace(/\s+/g, ' '); if (ad1.length >= 8) R.address = ad1; }
+    /* 특징 키워드 */
+    BS_MP_FEATURES.forEach(function (f) { if (t.indexOf(f) !== -1 && R.features.indexOf(f) === -1) R.features.push(f); });
+    /* 남은 현장 메모 문장 (가격·면적·층 등 구조화된 줄을 뺀 나머지) */
+    raw.split(/\n|[.。!?]\s*/).forEach(function (line) {
+      var c = mpTxt(line).replace(/^[\-•·*]\s*/, '');
+      if (c.length < 8 || c.length > 90) return;
+      if (/관리비|보증금|월세|매매|전세|㎡|평|층|주차|방\s*\d|욕실|준공|입주/.test(c) && c.length < 30) return;
+      if (R.address && c.indexOf(R.address) !== -1) return;
+      if (R.extra.indexOf(c) === -1 && R.extra.length < 3) R.extra.push(c);
+    });
+    return R;
+  }
+
+  function mpLegalBlock() {
+    var o = state.office || {};
+    return ['■ 중개사무소 정보 (표시·광고 명시사항)',
+      '- 상호: ' + (o.name || '확인 필요') + (o.regNo ? ' · 등록번호: ' + o.regNo : ''),
+      '- 개업공인중개사: ' + (o.rep || '확인 필요'),
+      '- 소재지: ' + (o.addr || '확인 필요'),
+      '- 연락처: ' + (o.tel || '확인 필요')].join('\n');
+  }
+  function mpOfficeShort() {
+    var o = state.office || {};
+    return (o.name || '중개사무소') + (o.tel ? ' ' + o.tel : '');
+  }
+  function mpSummaryRows(r) {
+    var roomTxt = (r.rooms || r.baths) ? ('방 ' + (r.rooms || '?') + ' / 욕실 ' + (r.baths || '?')) : '확인 필요';
+    return [
+      ['거래 유형', r.deal || '확인 필요'],
+      ['매물 유형', r.kind || '확인 필요'],
+      ['가격', r.priceLine || '확인 필요'],
+      ['소재지', r.address || '확인 필요'],
+      ['면적', r.area || '확인 필요'],
+      ['층수', r.floor || '확인 필요'],
+      ['방·욕실', roomTxt],
+      ['방향', r.direction || '확인 필요'],
+      ['입주', r.moveIn || '확인 필요'],
+      ['주차', r.parking || '확인 필요'],
+      ['관리비', r.mgmt || '확인 필요'],
+      ['준공', r.approval || '확인 필요'],
+      ['특징', r.features.length ? r.features.slice(0, 8).join(', ') : '확인 필요']
+    ];
+  }
+  function mpTitleOf(r) {
+    return [r.kind || '매물', r.deal || '', r.priceLine && r.priceLine !== '확인 필요' ? r.priceLine : ''].filter(Boolean).join(' ');
+  }
+  function mpGenOutputs(r) {
+    var rows = mpSummaryRows(r);
+    var bullets = rows.map(function (x) { return '· ' + x[0] + ': ' + x[1]; }).join('\n');
+    var title = mpTitleOf(r);
+    var feat = r.features.filter(function (f) { return ['남동향', '남서향', '북동향', '북서향', '남향', '북향', '동향', '서향', '관리비', '즉시입주', '주차'].indexOf(f) === -1; }).slice(0, 5);
+    var featLine = feat.length ? feat.join(', ') : '현장에서 직접 확인해 보세요';
+    var extra = r.extra.length ? r.extra.join(' ') : '';
+    var o = state.office || {};
+
+    /* 1) 블로그 */
+    var blog = [
+      '제목 3안',
+      '1) [' + (r.address ? r.address.split(/\s+/)[0] : '지역') + '] ' + title + ' — ' + (feat[0] || '매물 소개'),
+      '2) ' + (r.kind || '매물') + ' ' + (r.deal || '') + ' ' + (r.priceLine !== '확인 필요' ? r.priceLine : '') + ' | ' + (r.area || '면적 확인 필요') + ' ' + (r.floor || ''),
+      '3) ' + (r.kind || '매물') + ' 한눈에 정리 — ' + rows[0][1] + ' · ' + (r.area || '면적') + ' · ' + (feat[1] || feat[0] || '특징'),
+      '',
+      '안녕하세요, ' + (o.name || '중개사무소') + '입니다.',
+      (r.address ? r.address + '에 위치한 ' : '') + (r.kind || '매물') + ' ' + (r.deal || '') + ' 매물을 정리해 안내드립니다.',
+      '',
+      '■ 매물 한눈에',
+      bullets,
+      '',
+      '■ 이런 매물이에요',
+      (extra || (title + ' 매물입니다. ' + featLine + ' 장점을 갖췄습니다.')),
+      '',
+      '■ 상담 안내',
+      '궁금한 점은 ' + mpOfficeShort() + '로 문의해 주세요.',
+      '※ 실제 조건은 현장 확인 후 안내드리며, 계약 전 등기부등본·건축물대장 최신본을 확인합니다.',
+      '',
+      mpLegalBlock()
+    ].join('\n');
+
+    /* 2) 당근 */
+    var danggeun = [
+      '[' + (r.address ? r.address.split(/\s+/).slice(0, 2).join(' ') : '우리 동네') + '] ' + (r.kind || '매물') + ' ' + (r.deal || '') + ' 소식',
+      '· 가격: ' + r.priceLine,
+      '· 면적: ' + (r.area || '확인 필요'),
+      '· 층: ' + (r.floor || '확인 필요') + (r.rooms ? ' · 방 ' + r.rooms : '') + (r.baths ? ' / 욕실 ' + r.baths : ''),
+      '· 방향: ' + (r.direction || '확인 필요'),
+      '· 입주: ' + (r.moveIn || '확인 필요') + ' · 주차: ' + (r.parking || '확인 필요'),
+      '· 관리비: ' + (r.mgmt || '확인 필요'),
+      '· 특징: ' + (feat.length ? feat.join(', ') : '현장 확인'),
+      '문의: ' + mpOfficeShort(),
+      '※ 개업공인중개사 등록사무소에서 올리는 매물 정보입니다. ' + (o.name || '') + (o.regNo ? ' · 등록번호 ' + o.regNo : '')
+    ].join('\n');
+
+    /* 3) 릴스 대본 */
+    var reels = [
+      '제목: 「' + title + '」',
+      '[0~3초 · 훅] ' + (feat[0] ? feat[0] + ' ' + (r.kind || '매물') + ', ' + r.priceLine : (r.kind || '매물') + ' ' + r.deal + ' ' + r.priceLine),
+      '[3~7초 · 한눈에] 화면: 외관 → 거실 · 자막 "' + (r.area || '') + ' · ' + (r.floor || '') + ' · ' + (r.direction || '') + '"',
+      '[7~12초 · 포인트] ' + featLine,
+      '[12~18초 · 생활권] ' + (r.address || '위치 확인 필요') + (extra ? ' · ' + extra : ''),
+      '[18~22초 · 마무리] ' + mpOfficeShort() + ' 문의 · 방문 상담 환영',
+      '자막 키워드: #' + (r.kind || '매물') + ' #' + (r.deal || '부동산') + ' #' + (r.address ? r.address.split(/\s+/).slice(0, 2).join('') : '부동산'),
+      '고지: ' + (o.name || '중개사무소') + (o.regNo ? ' 등록번호 ' + o.regNo : '') + ' · 표시광고 명시사항 표시'
+    ].join('\n');
+
+    /* 4) 카드뉴스 */
+    var cards = [
+      '[카드 1/5 · 표지]',
+      '제목: ' + title,
+      '부제: ' + (feat[0] || '현장 확인') + ' · ' + (r.area || '') + ' · ' + (r.floor || ''),
+      '',
+      '[카드 2/5 · 기본 정보]',
+      '헤드: 가격 · 거래',
+      '본문: ' + r.deal + ' · ' + r.priceLine + ' / 관리비 ' + (r.mgmt || '확인 필요'),
+      '',
+      '[카드 3/5 · 구조]',
+      '헤드: 면적 · 구조',
+      '본문: ' + (r.area || '확인 필요') + ' · ' + ((r.rooms || r.baths) ? '방 ' + (r.rooms || '?') + '·욕실 ' + (r.baths || '?') : '방·욕실 확인 필요') + ' · ' + (r.direction || '방향 확인 필요'),
+      '',
+      '[카드 4/5 · 특징]',
+      '헤드: 이런 점이 좋아요',
+      '본문: ' + featLine + (r.moveIn ? ' · ' + r.moveIn : '') + (r.parking ? ' · 주차 ' + r.parking : ''),
+      '',
+      '[카드 5/5 · 안내]',
+      '헤드: ' + (o.name || '중개사무소'),
+      '본문: ' + mpOfficeShort() + (o.regNo ? ' · 등록번호 ' + o.regNo : '') + ' · 개업공인중개사 ' + (o.rep || '확인 필요'),
+      'CTA: 방문 상담 문의'
+    ].join('\n');
+
+    return { blog: blog, danggeun: danggeun, reels: reels, cardnews: cards };
+  }
+
+  var BS_MP_NAMES = { blog: '네이버 블로그', danggeun: '당근', reels: '릴스 대본', cardnews: '카드뉴스' };
+  function mpAllText() {
+    var v = ensureV15().mp; if (!v.built || !v.outputs) return '';
+    var L = ['■ 메모·통화 요약 → 매물 홍보 팩 (' + (v.updatedAt || '') + ')'];
+    ['blog', 'danggeun', 'reels', 'cardnews'].forEach(function (k) { L.push(''); L.push('==== ' + BS_MP_NAMES[k] + ' ===='); L.push(v.outputs[k]); });
+    return L.join('\n');
+  }
+  function mpScanWarnings(text) {
+    if (typeof scanText !== 'function') return [];
+    return scanText(text).map(function (f) {
+      return { id: f.rule.id, label: f.rule.label || f.rule.type || '', penalty: f.rule.penalty || '', safe: f.rule.safe || '', samples: (f.samples || []).slice(0, 4), count: f.count || 0 };
+    });
+  }
+  function mpOfficeMissing() {
+    var o = state.office || {}, miss = [];
+    if (!has(o.name)) miss.push('상호');
+    if (!has(o.regNo)) miss.push('등록번호');
+    if (!has(o.rep)) miss.push('개업공인중개사 성명');
+    if (!has(o.addr)) miss.push('중개사무소 소재지');
+    if (!has(o.tel)) miss.push('연락처');
+    return miss;
+  }
+
+  function mpBuild(showToast) {
+    var v = ensureV15().mp;
+    v.src = String(($('bsMpSrc') && $('bsMpSrc').value) || '');
+    v.kind = $('bsMpKind') ? $('bsMpKind').value : '';
+    v.deal = $('bsMpDeal') ? $('bsMpDeal').value : '';
+    if (!v.src.trim()) { toast('먼저 임장 메모나 통화 요약을 붙여넣어 주세요'); return; }
+    var r = mpExtract(v.src, v.kind, v.deal);
+    if ($('bsMpKind') && !$('bsMpKind').value && r.kind) $('bsMpKind').value = r.kind;
+    if ($('bsMpDeal') && !$('bsMpDeal').value && r.deal) $('bsMpDeal').value = r.deal;
+    var outs = mpGenOutputs(r);
+    var all = [v.src].concat([outs.blog, outs.danggeun, outs.reels, outs.cardnews]).join('\n');
+    v.summary = { rows: mpSummaryRows(r), title: mpTitleOf(r), features: r.features, extra: r.extra, address: r.address, kind: r.kind, deal: r.deal };
+    v.outputs = outs;
+    v.warn = { risk: mpScanWarnings(all), missing: mpOfficeMissing() };
+    v.built = true; v.updatedAt = bsNowLocal();
+    saveState();
+    renderMp();
+    if (showToast) toast('매물 요약과 4종 홍보 팩을 만들었어요 — 표시광고 유의 표현을 함께 점검했습니다');
+  }
+
+  function mpEl(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function renderMp() {
+    if (!$('panel-mempack')) return;
+    var v = ensureV15().mp;
+    if ($('bsMpSrc') && document.activeElement !== $('bsMpSrc')) $('bsMpSrc').value = v.src || '';
+    if ($('bsMpKind')) $('bsMpKind').value = v.kind || '';
+    if ($('bsMpDeal')) $('bsMpDeal').value = v.deal || '';
+    var sumHost = $('bsMpSummary');
+    var outs = v.outputs || {};
+    ['blog', 'danggeun', 'reels', 'cardnews'].forEach(function (k) {
+      var pre = $('bsMp-' + k); if (!pre) return;
+      if (v.built && outs[k]) { pre.textContent = outs[k]; pre.classList.remove('bs-mp-empty'); } else { pre.textContent = '메모를 붙여넣고 [🪄 매물 홍보 팩 만들기]를 누르면 여기에 ' + BS_MP_NAMES[k] + ' 용 홍보 문구가 나옵니다.'; pre.classList.add('bs-mp-empty'); }
+    });
+    if (sumHost) {
+      sumHost.innerHTML = '';
+      if (v.built && v.summary) {
+        var grid = mpEl('div', 'bs-mp-sumgrid');
+        v.summary.rows.forEach(function (row) {
+          var cell = mpEl('div', 'bs-mp-cell' + (row[1] === '확인 필요' ? ' miss' : ''));
+          cell.appendChild(mpEl('span', 'k', row[0]));
+          cell.appendChild(mpEl('b', 'v', row[1]));
+          grid.appendChild(cell);
+        });
+        sumHost.appendChild(grid);
+        if (v.summary.extra && v.summary.extra.length) sumHost.appendChild(mpEl('div', 'bs-mp-extra', '현장 메모: ' + v.summary.extra.join(' / ')));
+        if ($('bsMpCount')) $('bsMpCount').textContent = '항목 ' + v.summary.rows.filter(function (x) { return x[1] !== '확인 필요'; }).length + ' / ' + v.summary.rows.length;
+      } else {
+        sumHost.appendChild(mpEl('div', 'bs-mp-empty', '메모를 붙여넣고 [🪄 매물 홍보 팩 만들기]를 누르면 거래 유형·가격·면적·층·방향·입주·주차·관리비·특징으로 구조화해 정리합니다.'));
+        if ($('bsMpCount')) $('bsMpCount').textContent = '항목 0';
+      }
+    }
+    var warnHost = $('bsMpWarn');
+    if (warnHost) {
+      warnHost.innerHTML = '';
+      if (v.built && v.warn) {
+        var risk = v.warn.risk || [], miss = v.warn.missing || [];
+        if (risk.length) {
+          var h = mpEl('div', 'bs-mp-warnbox bad');
+          h.appendChild(mpEl('b', '', '⚠ 표시·광고 유의 표현 ' + risk.length + '건이 감지됐어요 — 게시 전에 고쳐 주세요'));
+          var ul = mpEl('ul', 'bs-mp-wlist');
+          risk.forEach(function (w) {
+            var li = mpEl('li');
+            li.appendChild(mpEl('b', '', w.label + (w.penalty ? ' · ' + w.penalty : '')));
+            li.appendChild(mpEl('span', '', (w.samples && w.samples.length ? '감지: ' + w.samples.join(', ') + ' — ' : '') + w.safe));
+            ul.appendChild(li);
+          });
+          h.appendChild(ul); warnHost.appendChild(h);
+        } else {
+          warnHost.appendChild(mpEl('div', 'bs-mp-warnbox ok', '✔ 표시·광고 유의 표현(최상급·보장·호객·시세 과장·개발 단정·보증금 단정·직함 표시·관리비 없음·평 단독·휴대전화 번호)이 감지되지 않았어요.'));
+        }
+        if (miss.length) {
+          warnHost.appendChild(mpEl('div', 'bs-mp-warnbox warn', '⚠ 중개사무소 명시사항 누락: ' + miss.join(', ') + ' — 「매물 등록」 탭에서 중개사무소 정보 5종을 채우면 홍보 팩에 자동으로 들어갑니다.'));
+        } else {
+          warnHost.appendChild(mpEl('div', 'bs-mp-warnbox ok', '✔ 중개사무소 명시사항 5종(상호·등록번호·개업공인중개사·소재지·연락처)이 홍보 팩에 포함됐어요.'));
+        }
+      }
+    }
+  }
+
+  var BS_MP_SAMPLE = '포항 흥해읍 흥해로 210 우정아파트 102동 801호. 남향 거실, 전용 74㎡(22평), 8층/15층. 매매 2억 8천. 방 3, 욕실 2. 주차 세대당 1대. 즉시입주 가능. 관리비 16만원. 2008년 준공.\n주방 리모델링 했고 초등학교 도보 5분, 채광 좋음. 집주인 통화: 가격 조금 조율 가능, 방문 상담 환영.';
+
+  function bindV15() {
+    if (!$('panel-mempack')) return;
+    ensureV15();
+    if ($('bsMpBuild')) $('bsMpBuild').addEventListener('click', function () { mpBuild(true); });
+    if ($('bsMpSample')) $('bsMpSample').addEventListener('click', function () {
+      var v = ensureV15().mp; v.src = BS_MP_SAMPLE; v.kind = ''; v.deal = '';
+      if ($('bsMpSrc')) $('bsMpSrc').value = v.src;
+      if ($('bsMpKind')) $('bsMpKind').value = ''; if ($('bsMpDeal')) $('bsMpDeal').value = '';
+      mpBuild(true);
+    });
+    if ($('bsMpReset')) $('bsMpReset').addEventListener('click', function () {
+      state.v15.mp = bsDefaultV15().mp; saveState(); renderMp(); toast('메모와 결과를 초기화했어요');
+    });
+    if ($('bsMpCopyAll')) $('bsMpCopyAll').addEventListener('click', function () { var t = mpAllText(); if (!t) { toast('먼저 [🪄 매물 홍보 팩 만들기]를 눌러 주세요'); return; } copyText(t, '4종 홍보 팩을 한 번에 복사했어요'); });
+    if ($('bsMpToShield')) $('bsMpToShield').addEventListener('click', function () {
+      var v = ensureV15().mp; if (!v.built || !v.outputs) { toast('먼저 [🪄 매물 홍보 팩 만들기]를 눌러 주세요'); return; }
+      state.shieldText = v.outputs.blog; saveState(); if ($('shieldText')) $('shieldText').value = state.shieldText;
+      switchTab('shield'); renderShield(true); toast('만든 블로그 문구를 과태료 방어 스캐너로 보냈습니다');
+    });
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-bs-mpcopy]') : null; if (!b) return;
+      var k = b.getAttribute('data-bs-mpcopy'); var o = (ensureV15().mp.outputs || {})[k]; if (!o) { toast('먼저 [🪄 매물 홍보 팩 만들기]를 눌러 주세요'); return; }
+      copyText(o, BS_MP_NAMES[k] + ' 문구를 복사했어요 — 채널에 붙여넣으세요');
+    });
+  }
+  function renderV15() {
+    if (!$('panel-mempack')) return;
+    renderMp();
+  }
+
   function renderAll() {
     refreshSelects();
     renderHome();
@@ -3700,6 +4079,7 @@
     renderV12();
     renderV13();
     renderV14();
+    renderV15();
   }
 
   function bindEvents() {
@@ -3910,6 +4290,8 @@
     bindV13();
     ensureV14();
     bindV14();
+    ensureV15();
+    bindV15();
     try { window.__baVideo = vstate; } catch (e) {}
     // 폼 옵션
     fillSelectOptions($('lKind'), BA.KINDS); fillSelectOptions($('lDeal'), BA.DEALS); fillSelectOptions($('lStatus'), BA.STATUS);

@@ -1,7 +1,7 @@
-/* 소기업총무실 (SMB Office Hub) v2.0 — 오프라인 셸 캐시 서비스워커 (v2.0 업그레이드 25개 모듈 포함) */
+/* 소기업총무실 (SMB Office Hub) v2.1 — 오프라인 셸 캐시 서비스워커 (v2.0 업그레이드 25개 모듈 + v2.1 AI 도입 우선순위 진단 포함) */
 'use strict';
 
-var CACHE_NAME = 'smbofficehub-shell-v2.0.0';
+var CACHE_NAME = 'smbofficehub-shell-v2.1.0';
 var CACHE_PREFIX = 'smbofficehub-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -10,6 +10,7 @@ var SHELL_FILES = [
   './data.js',
   './app.js',
   './upgrade.js',
+  './aidx.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -28,9 +29,26 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+        var oldKeys = keys.filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE_NAME; });
+        return Promise.all(oldKeys.map(function (k) { return caches.delete(k); }))
+          .then(function () { return oldKeys.length > 0; });
       })
-      .then(function () { return self.clients.claim(); })
+      .then(function (hadOld) {
+        return self.clients.claim().then(function () {
+          /* 구버전 캐시(v2.0.0)로 열려 있던 화면은 한 번 새로 열어 새 셸(v2.1.0)을 바로 받게 함 */
+          if (!hadOld) return;
+          return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
+            cs.forEach(function (c) {
+              try {
+                if (c.url && c.url.indexOf(self.registration.scope) === 0) {
+                  var p = c.navigate(c.url);
+                  if (p && p.catch) p.catch(function () {});
+                }
+              } catch (e) {}
+            });
+          });
+        });
+      })
   );
 });
 

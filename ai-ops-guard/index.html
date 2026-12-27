@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 운영관제 스튜디오 — AI 에이전트 권한·예산·승인 정책 설계 (무료)</title>
-<meta name="description" content="업종을 고르면 6개 AI 에이전트 × 6개 작업의 권한 매트릭스가 완성됩니다. 자율 실행·사람 승인·절대 금지를 한 번에 정하고, 일·월 예산 한도와 건당 결제 상한으로 초과·위험 액션을 차단하는 모의 시험 후 정책서(JSON·Markdown·TXT)를 내려받는 무료 운영관제 도구.">
+<title>AI 운영관제 스튜디오 v2.1 — AI 에이전트 권한·예산·승인 정책 설계 · 업무별 승인선 보드 (무료)</title>
+<meta name="description" content="업종을 고르면 6개 AI 에이전트 × 6개 작업의 권한 매트릭스가 완성됩니다. 자율 실행·사람 승인·절대 금지를 한 번에 정하고, 일·월 예산 한도와 건당 결제 상한으로 초과·위험 액션을 차단하는 모의 시험 후 정책서(JSON·Markdown·TXT)를 내려받는 무료 운영관제 도구. v2.1에는 재무·인사·구매·CS 업무별 승인 단계(자동·확인 후 실행·수동 잠금) 보드, 월간 감사 체크표, 장애·예외 대응 체크리스트, JSON/CSV 백업을 추가했습니다.">
 <meta name="theme-color" content="#0F233D">
 <meta name="color-scheme" content="light">
 <meta name="application-name" content="AI 운영관제 스튜디오">
@@ -673,6 +673,52 @@ table.bench tr:last-child td { border-bottom: 0; }
   .c7-testrow .btn{grid-column:1/-1}
 }
 
+
+/* ══════════ c7 v2.1 (47회차 · 포스코DX 에이전티형) — 업무별 에이전트 승인선·권한 관제 보드 · c7b- prefix ══════════ */
+.c7b-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.c7b-kpi{background:var(--bg,#F4F6FA);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.c7b-kpi span{display:block;font-size:10.5px;font-weight:800;color:var(--muted)}
+.c7b-kpi b{display:block;font-size:19px;font-weight:900;color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.c7b-kpi.auto b{color:var(--emerald)}
+.c7b-kpi.confirm b{color:var(--amber-d)}
+.c7b-kpi.lock b{color:var(--rose)}
+.c7b-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;padding:9px 0;border-top:1px dashed var(--line-2)}
+.c7b-name{flex:1 1 230px;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.c7b-name b{font-size:13px;font-weight:800;color:var(--navy);line-height:1.4;word-break:keep-all}
+.c7b-ar{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 7px;color:#fff;white-space:nowrap}
+.c7b-ar.fin{background:var(--emerald)}
+.c7b-ar.hr{background:#1D5FA8}
+.c7b-ar.buy{background:#6B46C1}
+.c7b-ar.cs{background:#B45309}
+.c7b-high{font-style:normal;font-size:10px;font-weight:800;color:var(--rose);background:var(--rose-soft);border:1px solid var(--rose-line);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.c7b-seg{display:inline-flex;gap:4px;flex:0 0 auto}
+.c7b-step{height:30px;padding:0 9px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:11.5px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit;white-space:nowrap}
+.c7b-step:hover{border-color:#C7D2E0}
+.c7b-step.on.auto{background:var(--emerald-soft);border-color:var(--emerald-line);color:var(--emerald)}
+.c7b-step.on.confirm{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-d)}
+.c7b-step.on.lock{background:var(--rose-soft);border-color:var(--rose-line);color:var(--rose)}
+.c7b-del{border:1px solid var(--line);background:#fff;border-radius:8px;width:26px;height:26px;font-size:12px;color:var(--muted);cursor:pointer;padding:0;flex:0 0 auto}
+.c7b-warnbox{border:1px solid var(--rose-line);background:var(--rose-soft);color:var(--rose);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;line-height:1.55;margin:4px 0 8px}
+.c7b-okbox{border:1px solid var(--emerald-line);background:var(--emerald-soft);color:var(--emerald-d);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700;line-height:1.55;margin:4px 0 8px}
+.c7b-addrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)}
+.c7b-addrow select,.c7b-addrow input[type="text"]{height:34px;border:1px solid var(--line);border-radius:9px;padding:0 9px;font-size:12px;font-weight:700;color:var(--navy);background:#fff;font-family:inherit;min-width:0}
+.c7b-addrow input[type="text"]{flex:1 1 180px}
+.c7b-addhigh{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.c7b-monthrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.c7b-month{height:34px;border:1px solid var(--line);border-radius:9px;padding:0 9px;font-size:12.5px;font-weight:800;color:var(--navy);background:#fff;font-family:inherit}
+.c7b-monthtag{font-size:11.5px;font-weight:800;color:var(--emerald-d);background:var(--emerald-soft);border:1px solid var(--emerald-line);border-radius:999px;padding:2px 9px}
+.c7b-chk{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.45;cursor:pointer}
+.c7b-chk input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--emerald);flex:0 0 auto}
+.c7b-chk.done{background:var(--emerald-soft);border-color:var(--emerald-line);color:var(--emerald-d)}
+.c7b-filebtn{cursor:pointer}
+.c7b-savetag{font-size:11px;font-weight:800;color:var(--muted);margin-left:auto}
+@media (max-width:760px){
+  .c7b-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c7b-step{height:32px;padding:0 8px;font-size:11px}
+  .c7b-seg{flex:1 1 100%}
+  .c7b-step{flex:1 1 0}
+  .c7b-savetag{margin-left:0}
+}
 </style>
   <script src="../shared/pwa-install.js" defer data-app="AI 운영관제 스튜디오" data-adopt="1"></script>
 </head>
@@ -699,6 +745,7 @@ table.bench tr:last-child td { border-bottom: 0; }
       <a href="#govcheck">거버넌스</a>
       <a href="#rulerguard">문서·규칙</a>
       <a href="#fieldops">현장·레거시</a>
+      <a href="#board">승인선 보드</a>
     </nav>
     <div class="header-actions">
       <span class="free-tag">100% 무료</span>
@@ -1395,6 +1442,88 @@ table.bench tr:last-child td { border-bottom: 0; }
       </div>
     </div>
     <p class="c7-honest">※ 새로 추가된 6개 모듈은 모두 <b>브라우저 안에서만 계산·저장(localStorage['aiopsguard.c7.v1'])</b>되는 설계·점검 도구입니다. 실제 MCP 서버·ERP·예약·배달 시스템의 권한을 바꾸거나 실행하지 않으며, 자동 실행 기능은 제공하지 않습니다.</p>
+  </section>
+
+  <!-- ═══════════ c7 v2.1 · 9. 업무별 에이전트 승인선·권한 관제 보드 (47회차 · 포스코DX 에이전티형) ═══════════ -->
+  <section class="section wrap" id="board" aria-labelledby="boardTitle">
+    <div class="sec-head">
+      <span class="eyebrow">STEP 8 · APPROVAL LINE &amp; PERMISSION BOARD <span class="c7-new">NEW v2.1</span></span>
+      <h2 id="boardTitle">업무별 에이전트 승인선·권한 관제 보드</h2>
+      <p class="sub">재무·인사·구매·CS 4개 영역의 업무를 <b>⚡ 자동 실행 → ✋ 확인 후 실행 → ✕ 수동 잠금</b> 3단계 승인선에 배치하고, <b>월간 감사 체크표</b>·<b>장애·예외 대응 체크리스트</b>·<b>JSON/CSV 백업</b>까지 한 화면에서 관리합니다.</p>
+    </div>
+
+    <div class="card c7-card" id="c7b-board">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title"><span class="c7-tag">v2.1-1</span> 업무별 승인선 보드 <span class="c7-new">NEW</span></h3>
+          <p class="card-sub">업무마다 「자동 실행 · 확인 후 실행 · 수동 잠금」 중 하나를 고르세요. 돈이 나가거나 신고를 제출하는 고위험 업무는 수동 잠금 또는 확인 후 실행을 권장합니다.</p>
+        </div>
+        <span class="c7-badge" id="c7bBadge">0건</span>
+      </div>
+      <div class="c7b-kpis" id="c7bKpis"></div>
+      <div id="c7bWarn"></div>
+      <div id="c7bRows"></div>
+      <div class="c7b-addrow">
+        <select id="c7bAddArea" aria-label="새 업무 영역">
+          <option value="fin">재무</option><option value="hr">인사</option><option value="buy">구매</option><option value="cs">CS</option>
+        </select>
+        <input id="c7bAddName" type="text" maxlength="40" placeholder="내 업무 추가 (예: 카드 영수증 첨부 검수)" autocomplete="off" aria-label="새 업무 이름">
+        <label class="c7b-addhigh"><input id="c7bAddHigh" type="checkbox"> 고위험(돈·신고·계약)</label>
+        <button class="btn btn-sm btn-outline" type="button" id="c7bAddBtn">＋ 업무 추가</button>
+      </div>
+      <div class="c7-acts">
+        <button class="btn btn-sm btn-outline" type="button" id="c7bDefaultBtn">기본 승인선 템플릿 불러오기</button>
+        <button class="btn btn-sm btn-outline" type="button" id="c7bLockAllBtn">전체 수동 잠금으로</button>
+        <button class="btn btn-sm btn-outline" type="button" id="c7bCopyBtn">📋 보드 텍스트 복사</button>
+      </div>
+      <p class="c7-note" id="c7bNote">보드 설정은 이 브라우저(localStorage)에만 저장됩니다. 실제로 에이전트 권한을 바꾸거나 실행하지는 않는 설계·점검 보드입니다.</p>
+    </div>
+
+    <div class="c7-grid2" style="margin-top:14px">
+      <div class="card c7-card" id="c7b-audit">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title"><span class="c7-tag">v2.1-2</span> 월간 감사 체크표</h3>
+            <p class="card-sub">매달 한 번, 에이전트 실행 로그·권한·예산·개인정보를 점검합니다. 월별로 따로 저장됩니다.</p>
+          </div>
+          <span class="c7-badge" id="c7bAuditBadge">0 / 10</span>
+        </div>
+        <div class="c7b-monthrow">
+          <label class="c7-subh" for="c7bMonth" style="margin:0">점검 월</label>
+          <input type="month" id="c7bMonth" class="c7b-month" aria-label="점검 월">
+          <span class="c7b-monthtag" id="c7bMonthTag"></span>
+        </div>
+        <div id="c7bAuditList" class="c7-list"></div>
+      </div>
+
+      <div class="card c7-card" id="c7b-exc">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title"><span class="c7-tag">v2.1-3</span> 장애·예외 대응 체크리스트</h3>
+            <p class="card-sub">에이전트가 멈추거나 잘못 실행했을 때 — 멈춤·보고·복구 순서를 미리 정해 둡니다.</p>
+          </div>
+          <span class="c7-badge" id="c7bExcBadge">0 / 8</span>
+        </div>
+        <div id="c7bExcList" class="c7-list"></div>
+      </div>
+    </div>
+
+    <div class="card c7-card" id="c7b-export" style="margin-top:14px">
+      <div class="card-head">
+        <div>
+          <h3 class="card-title"><span class="c7-tag">v2.1-4</span> JSON / CSV 백업 · 복원</h3>
+          <p class="card-sub">보드·월간 감사·예외 체크 상태를 파일로 내려받아 두거나, 내려받은 JSON을 다시 불러올 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="c7-acts">
+        <button class="btn btn-sm btn-primary" type="button" id="c7bJsonBtn">⬇ JSON 백업</button>
+        <button class="btn btn-sm btn-outline" type="button" id="c7bCsvBtn">⬇ CSV 백업</button>
+        <button class="btn btn-sm btn-outline" type="button" id="c7bAllCopyBtn">📋 전체 텍스트 복사</button>
+        <label class="btn btn-sm btn-outline c7b-filebtn" for="c7bRestoreFile">📂 JSON 복원<input id="c7bRestoreFile" type="file" accept="application/json,.json" hidden></label>
+        <span class="c7b-savetag" id="c7bSavedAt"></span>
+      </div>
+    </div>
+    <p class="c7-honest">※ v2.1 승인선 보드는 모두 <b>브라우저 안에서만 저장·계산(localStorage['aiopsguard.board.v1'])</b>되는 설계·점검 도구입니다. 실제 AI 에이전트·결제·계약·정부 시스템의 권한을 바꾸거나 실행하지 않으며, 자동 실행 기능은 제공하지 않습니다.</p>
   </section>
 
   <div class="disclaimer wrap">
@@ -3376,6 +3505,308 @@ table.bench tr:last-child td { border-bottom: 0; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initC7);
   else initC7();
+})();
+</script>
+
+<script>
+/* ══════════ c7 v2.1 (2026-12-27 · 47회차) — 업무별 에이전트 승인선·권한 관제 보드
+   · 재무·인사·구매·CS 업무별 승인 단계(자동/확인 후 실행/수동 잠금)
+   · 월간 감사 체크표 · 장애·예외 대응 체크리스트 · JSON/CSV 백업 · JSON 복원
+   · 모두 브라우저 안에서만 저장(localStorage['aiopsguard.board.v1']). 외부 요청 0건. */
+(function () {
+  'use strict';
+  var KEY = 'aiopsguard.board.v1';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function dstr(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function tstr(d) { d = d || new Date(); return dstr(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  var toastTimer = null;
+  function flash(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function copyOut(text, okMsg) {
+    function done() { flash(okMsg || '복사했어요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fb(text); });
+    } else fb(text);
+  }
+  function fb(text) {
+    try {
+      var ta = document.createElement('textarea'); ta.value = text;
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy'); document.body.removeChild(ta);
+      flash(ok ? '복사했어요' : '복사가 막혀 있어요 — 직접 선택해 주세요');
+    } catch (e) { flash('복사가 막혀 있어요 — 직접 선택해 주세요'); }
+  }
+  function dlText(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+      flash(name + ' 저장을 시작했어요');
+    } catch (e) { copyOut(text); }
+  }
+
+  /* ═════════ 데이터 ═════════ */
+  var AREAS = { fin: '재무', hr: '인사', buy: '구매', cs: 'CS' };
+  var TASKS = [
+    { id: 'fin1', area: 'fin', name: '세금계산서·영수증 자동 분류', def: 'auto', high: false },
+    { id: 'fin2', area: 'fin', name: '거래처 단가·청구 대조', def: 'confirm', high: false },
+    { id: 'fin3', area: 'fin', name: '이체·납부·환불 실행', def: 'lock', high: true },
+    { id: 'fin4', area: 'fin', name: '급여·4대보험·원천세 신고 제출', def: 'lock', high: true },
+    { id: 'hr1', area: 'hr', name: '근태·연차 집계', def: 'auto', high: false },
+    { id: 'hr2', area: 'hr', name: '채용 공고·지원서 정리', def: 'confirm', high: false },
+    { id: 'hr3', area: 'hr', name: '배치신고·경력조회 제출', def: 'lock', high: true },
+    { id: 'buy1', area: 'buy', name: '견적 비교표 작성', def: 'auto', high: false },
+    { id: 'buy2', area: 'buy', name: '발주서·청구서 발송', def: 'confirm', high: false },
+    { id: 'buy3', area: 'buy', name: '대금 지급 승인', def: 'lock', high: true },
+    { id: 'cs1', area: 'cs', name: '문의 답변 초안 작성', def: 'auto', high: false },
+    { id: 'cs2', area: 'cs', name: '고객 안내 문자 발송', def: 'confirm', high: false },
+    { id: 'cs3', area: 'cs', name: '환불·보상 확정 처리', def: 'lock', high: true }
+  ];
+  var STEPS = [
+    { k: 'auto', l: '⚡ 자동' },
+    { k: 'confirm', l: '✋ 확인 후' },
+    { k: 'lock', l: '✕ 잠금' }
+  ];
+  function stepLabel(k) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].k === k) return STEPS[i].l; return '✋ 확인 후'; }
+  var AUDIT = [
+    ['a1', '에이전트 실행 로그에서 비정상 실행·차단 내역을 확인했다'],
+    ['a2', '자동 실행 권한이 부여된 업무 목록을 다시 확인했다'],
+    ['a3', '돈이 나가는 실행(이체·환불)에 모두 사람 승인 기록이 있는지 확인했다'],
+    ['a4', '권한 변경·계정 추가/삭제 이력을 확인했다'],
+    ['a5', '일·월 예산 한도 소진과 초과 알림이 정상 작동했는지 확인했다'],
+    ['a6', '장애·예외 처리 기록이 남아 있는지 확인했다'],
+    ['a7', '에이전트 지시문·규칙 문서가 최신인지 확인했다'],
+    ['a8', '고객·직원 개인정보가 외부로 나가지 않았는지 점검했다'],
+    ['a9', '담당자에게 권한·승인선 변경 사항을 공유했다'],
+    ['a10', '다음 달 개선 항목 1개를 정했다']
+  ];
+  var EXC = [
+    ['e1', '에이전트가 멈췄을 때 바로 「수동 잠금」으로 전환하는 방법을 정해 두었다'],
+    ['e2', '같은 결제·발주가 중복 실행되지 않았는지 실행 직후 상태를 확인한다'],
+    ['e3', '오류·차단 메시지를 캡처해 담당자에게 전달하는 창구가 있다'],
+    ['e4', '금액 상한 초과·권한 밖 요청이 오면 즉시 멈추고 사람에게 넘긴다'],
+    ['e5', '같은 요청이 2~3회 실패하면 자동 재시도를 멈춘다'],
+    ['e6', '장애 대응 담당자와 연락 순서(1차·2차)를 정해 두었다'],
+    ['e7', '복구 후 원인과 재발 방지 한 줄 기록을 남긴다'],
+    ['e8', '고객·거래처에 영향이 간 경우 안내 문구를 준비해 두었다']
+  ];
+
+  var S = null;
+  function defState() {
+    var s = { steps: {}, custom: [], audit: {}, exc: {}, month: '', updatedAt: '' };
+    TASKS.forEach(function (t) { s.steps[t.id] = t.def; });
+    return s;
+  }
+  function load() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { o = null; }
+    if (!o || typeof o !== 'object') o = defState();
+    o.steps = o.steps && typeof o.steps === 'object' ? o.steps : {};
+    o.custom = Array.isArray(o.custom) ? o.custom : [];
+    o.audit = o.audit && typeof o.audit === 'object' ? o.audit : {};
+    o.exc = o.exc && typeof o.exc === 'object' ? o.exc : {};
+    if (!/^\d{4}-\d{2}$/.test(o.month || '')) o.month = dstr().slice(0, 7);
+    TASKS.forEach(function (t) { if (o.steps[t.id] !== 'auto' && o.steps[t.id] !== 'confirm' && o.steps[t.id] !== 'lock') o.steps[t.id] = t.def; });
+    o.custom.forEach(function (c) { if (o.steps[c.id] !== 'auto' && o.steps[c.id] !== 'confirm' && o.steps[c.id] !== 'lock') o.steps[c.id] = c.def || 'confirm'; });
+    S = o; return S;
+  }
+  function save() { S.updatedAt = tstr(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  function allTasks() { return TASKS.concat(S.custom); }
+  function counts() {
+    var c = { auto: 0, confirm: 0, lock: 0 }, risky = [];
+    allTasks().forEach(function (t) {
+      var st = S.steps[t.id] || 'confirm'; c[st] = (c[st] || 0) + 1;
+      if (t.high && st === 'auto') risky.push(t);
+    });
+    return { c: c, risky: risky, n: allTasks().length };
+  }
+
+  /* ═════════ 렌더 ═════════ */
+  function renderBoard() {
+    var host = $('c7bRows'); if (!host) return;
+    var h = [];
+    allTasks().forEach(function (t) {
+      var cur = S.steps[t.id] || 'confirm';
+      h.push('<div class="c7b-row" data-c7brow="' + esc(t.id) + '">');
+      h.push('<div class="c7b-name"><span class="c7b-ar ' + esc(t.area) + '">' + esc(AREAS[t.area] || t.area) + '</span><b>' + esc(t.name) + '</b>' + (t.high ? '<em class="c7b-high">고위험</em>' : '') + '</div>');
+      h.push('<div class="c7b-seg" role="group" aria-label="' + esc(t.name) + ' 승인 단계">');
+      STEPS.forEach(function (s) {
+        h.push('<button type="button" class="c7b-step ' + s.k + (cur === s.k ? ' on' : '') + '" data-c7bstep="' + esc(t.id) + '" data-c7bval="' + s.k + '" aria-pressed="' + (cur === s.k ? 'true' : 'false') + '">' + s.l + '</button>');
+      });
+      h.push('</div>');
+      if (t.custom) h.push('<button type="button" class="c7b-del" data-c7bdel="' + esc(t.id) + '" aria-label="' + esc(t.name) + ' 삭제">✕</button>');
+      h.push('</div>');
+    });
+    host.innerHTML = h.join('');
+    var r = counts();
+    $('c7bKpis').innerHTML = '<div class="c7b-kpi auto"><span>⚡ 자동 실행</span><b>' + r.c.auto + '</b></div>' +
+      '<div class="c7b-kpi confirm"><span>✋ 확인 후 실행</span><b>' + r.c.confirm + '</b></div>' +
+      '<div class="c7b-kpi lock"><span>✕ 수동 잠금</span><b>' + r.c.lock + '</b></div>' +
+      '<div class="c7b-kpi"><span>관리 업무</span><b>' + r.n + '</b></div>';
+    $('c7bBadge').textContent = '자동 ' + r.c.auto + ' · 확인 후 ' + r.c.confirm + ' · 잠금 ' + r.c.lock;
+    $('c7bBadge').className = 'c7-badge' + (r.risky.length ? ' bad' : ' ok');
+    $('c7bWarn').innerHTML = r.risky.length
+      ? '<div class="c7b-warnbox">⚠ 고위험 업무 ' + r.risky.length + '건이 「자동 실행」으로 설정돼 있어요 — ' + r.risky.map(function (t) { return esc(t.name); }).join(', ') + '. 돈·신고·계약 업무는 「확인 후 실행」 이상으로 바꾸세요.</div>'
+      : '<div class="c7b-okbox">✔ 고위험 업무(이체·환불·신고 제출·대금 지급·계약)는 모두 자동 실행에서 잠겨 있어요.</div>';
+  }
+  function renderAudit() {
+    var host = $('c7bAuditList'); if (!host) return;
+    var h = [], done = 0;
+    AUDIT.forEach(function (a) {
+      var on = !!S.audit[S.month + '|' + a[0]]; if (on) done++;
+      h.push('<label class="c7b-chk' + (on ? ' done' : '') + '"><input type="checkbox" data-c7baudit="' + a[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(a[1]) + '</span></label>');
+    });
+    host.innerHTML = h.join('');
+    $('c7bAuditBadge').textContent = done + ' / ' + AUDIT.length;
+    $('c7bAuditBadge').className = 'c7-badge' + (done === AUDIT.length ? ' ok' : done > 0 ? ' mid' : '');
+    if ($('c7bMonth')) $('c7bMonth').value = S.month;
+    if ($('c7bMonthTag')) $('c7bMonthTag').textContent = S.month + (done === AUDIT.length ? ' · 완료' : ' · ' + done + '/' + AUDIT.length);
+  }
+  function renderExc() {
+    var host = $('c7bExcList'); if (!host) return;
+    var h = [], done = 0;
+    EXC.forEach(function (e) {
+      var on = !!S.exc[e[0]]; if (on) done++;
+      h.push('<label class="c7b-chk' + (on ? ' done' : '') + '"><input type="checkbox" data-c7bexc="' + e[0] + '"' + (on ? ' checked' : '') + '><span>' + esc(e[1]) + '</span></label>');
+    });
+    host.innerHTML = h.join('');
+    $('c7bExcBadge').textContent = done + ' / ' + EXC.length;
+    $('c7bExcBadge').className = 'c7-badge' + (done === EXC.length ? ' ok' : done > 0 ? ' mid' : '');
+  }
+  function renderAllBoard() {
+    if (!$('c7bRows')) return;
+    renderBoard(); renderAudit(); renderExc();
+    if ($('c7bSavedAt')) $('c7bSavedAt').textContent = S.updatedAt ? '마지막 저장 ' + S.updatedAt : '';
+  }
+
+  /* ═════════ 내보내기 ═════════ */
+  function boardText() {
+    var L = ['[업무별 에이전트 승인선·권한 관제 보드 — ' + dstr() + ']'];
+    L.push('※ 설계·점검 보드 · 실제 에이전트 권한 변경·실행 없음');
+    ['fin', 'hr', 'buy', 'cs'].forEach(function (ar) {
+      var list = allTasks().filter(function (t) { return t.area === ar; });
+      if (!list.length) return;
+      L.push('');
+      L.push('■ ' + AREAS[ar]);
+      list.forEach(function (t) { L.push('  · ' + t.name + (t.high ? ' [고위험]' : '') + ' — ' + stepLabel(S.steps[t.id] || 'confirm')); });
+    });
+    var ad = 0; AUDIT.forEach(function (a) { if (S.audit[S.month + '|' + a[0]]) ad++; });
+    L.push('');
+    L.push('■ 월간 감사 체크표 — ' + S.month + ' (' + ad + '/' + AUDIT.length + ')');
+    AUDIT.forEach(function (a) { L.push('  ' + (S.audit[S.month + '|' + a[0]] ? '[x]' : '[ ]') + ' ' + a[1]); });
+    var ed = 0; EXC.forEach(function (e) { if (S.exc[e[0]]) ed++; });
+    L.push('');
+    L.push('■ 장애·예외 대응 체크리스트 (' + ed + '/' + EXC.length + ')');
+    EXC.forEach(function (e) { L.push('  ' + (S.exc[e[0]] ? '[x]' : '[ ]') + ' ' + e[1]); });
+    return L.join('\n');
+  }
+  function csvCell(v) { var s = String(v == null ? '' : v); if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"'; return s; }
+  function csvText() {
+    var rows = [['구분', '영역', '업무/항목', '승인 단계 / 체크', '고위험', '비고']];
+    allTasks().forEach(function (t) { rows.push(['승인선보드', AREAS[t.area] || t.area, t.name, stepLabel(S.steps[t.id] || 'confirm'), t.high ? '고위험' : '', t.custom ? '내 업무' : '기본']); });
+    rows.push([]);
+    AUDIT.forEach(function (a) { rows.push(['월간감사(' + S.month + ')', '', a[1], S.audit[S.month + '|' + a[0]] ? '완료' : '미완료', '', '']); });
+    rows.push([]);
+    EXC.forEach(function (e) { rows.push(['장애예외', '', e[1], S.exc[e[0]] ? '완료' : '미완료', '', '']); });
+    return '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function jsonText() {
+    return JSON.stringify({ app: 'ai-ops-guard', doc: 'approval-board', version: '2.1', exportedAt: tstr(), data: S }, null, 2);
+  }
+  function restoreFromFile(file) {
+    if (!file) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var o = JSON.parse(String(rd.result || ''));
+        var d = (o && o.data && typeof o.data === 'object') ? o.data : o;
+        if (!d || typeof d !== 'object' || !d.steps || typeof d.steps !== 'object') { flash('이 파일은 승인선 보드 백업이 아니에요'); return; }
+        S = { steps: d.steps || {}, custom: Array.isArray(d.custom) ? d.custom : [], audit: d.audit && typeof d.audit === 'object' ? d.audit : {}, exc: d.exc && typeof d.exc === 'object' ? d.exc : {}, month: /^\d{4}-\d{2}$/.test(d.month || '') ? d.month : dstr().slice(0, 7), updatedAt: d.updatedAt || '' };
+        TASKS.forEach(function (t) { if (S.steps[t.id] !== 'auto' && S.steps[t.id] !== 'confirm' && S.steps[t.id] !== 'lock') S.steps[t.id] = t.def; });
+        S.custom.forEach(function (c) { if (S.steps[c.id] !== 'auto' && S.steps[c.id] !== 'confirm' && S.steps[c.id] !== 'lock') S.steps[c.id] = c.def || 'confirm'; });
+        save(); renderAllBoard(); flash('JSON 백업을 복원했어요');
+      } catch (e) { flash('JSON 파일을 읽을 수 없어요'); }
+    };
+    rd.readAsText(file);
+  }
+
+  /* ═════════ 이벤트 ═════════ */
+  function uid() { return 'cx' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+  function onClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var st = t.closest('[data-c7bstep]');
+    if (st) {
+      var id = st.getAttribute('data-c7bstep'); var v = st.getAttribute('data-c7bval');
+      if (v !== 'auto' && v !== 'confirm' && v !== 'lock') return;
+      S.steps[id] = v; save(); renderBoard(); return;
+    }
+    var del = t.closest('[data-c7bdel]');
+    if (del) {
+      var did = del.getAttribute('data-c7bdel');
+      S.custom = S.custom.filter(function (c) { return c.id !== did; }); delete S.steps[did];
+      save(); renderBoard(); flash('내 업무를 삭제했어요'); return;
+    }
+    var id = t.id;
+    if (id === 'c7bAddBtn') {
+      var nm = ($('c7bAddName').value || '').trim();
+      if (!nm) { flash('추가할 업무 이름을 적어 주세요'); return; }
+      var ar = $('c7bAddArea').value || 'fin';
+      var hi = !!(($('c7bAddHigh') && $('c7bAddHigh').checked));
+      var cid = uid();
+      S.custom.push({ id: cid, area: ar, name: nm.slice(0, 40), high: hi, custom: true, def: hi ? 'confirm' : 'auto' });
+      S.steps[cid] = hi ? 'confirm' : 'auto';
+      $('c7bAddName').value = ''; if ($('c7bAddHigh')) $('c7bAddHigh').checked = false;
+      save(); renderBoard(); flash('업무를 추가했어요'); return;
+    }
+    if (id === 'c7bDefaultBtn') {
+      TASKS.forEach(function (tk) { S.steps[tk.id] = tk.def; });
+      save(); renderBoard(); flash('기본 승인선 템플릿을 불러왔어요'); return;
+    }
+    if (id === 'c7bLockAllBtn') {
+      allTasks().forEach(function (tk) { S.steps[tk.id] = 'lock'; });
+      save(); renderBoard(); flash('모든 업무를 수동 잠금으로 바꿨어요'); return;
+    }
+    if (id === 'c7bCopyBtn') { copyOut(boardText(), '승인선 보드 텍스트를 복사했어요'); return; }
+    if (id === 'c7bJsonBtn') { dlText('ai-ops-guard-board-' + dstr().replace(/-/g, '') + '.json', jsonText(), 'application/json'); return; }
+    if (id === 'c7bCsvBtn') { dlText('ai-ops-guard-board-' + dstr().replace(/-/g, '') + '.csv', csvText(), 'text/csv'); return; }
+    if (id === 'c7bAllCopyBtn') { copyOut(boardText(), '전체 텍스트를 복사했어요'); return; }
+  }
+  function onChange(ev) {
+    var t = ev.target; if (!t || !t.getAttribute) return;
+    if (t.id === 'c7bMonth') {
+      var v = t.value; if (!/^\d{4}-\d{2}$/.test(v)) return;
+      S.month = v; save(); renderAudit(); return;
+    }
+    if (t.id === 'c7bRestoreFile') { restoreFromFile(t.files && t.files[0]); t.value = ''; return; }
+    var a = t.getAttribute('data-c7baudit');
+    if (a !== null) { S.audit[S.month + '|' + a] = t.checked; save(); renderAudit(); return; }
+    var e = t.getAttribute('data-c7bexc');
+    if (e !== null) { S.exc[e] = t.checked; save(); renderExc(); return; }
+  }
+
+  function initBoard() {
+    if (!$('c7bRows')) return;
+    load(); renderAllBoard();
+    document.addEventListener('click', onClick);
+    document.addEventListener('change', onChange);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBoard); else initBoard();
+  window.__aiopsBoard = { version: '2.1.0', text: boardText, csv: csvText, json: jsonText, state: function () { return JSON.parse(JSON.stringify(S)); } };
 })();
 </script>
 
