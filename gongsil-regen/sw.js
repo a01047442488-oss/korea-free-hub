@@ -1,21 +1,32 @@
-/* 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.2 — 오프라인 셸 캐시 서비스워커
- * v1.2: 수선 견적·시공 매칭 체크(PaiBox형) · 투자심의서(IC 메모) 1장 빌더(Ellie형)
+/* 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.3 — network-first 오프라인 셸 캐시 서비스워커
+ * v1.3: 🏛️ 정부 로드맵·RE:CORE(roadmap.js/css) · 🎬 박쌤 강의(lectures.js/data/css) · proposal.html · assets
+ * 강의 영상(./lectures/*.mp4)과 .mp4·/lectures/·/videos/ 경로는 프리캐시 목록에 넣지 않으며,
+ * fetch 핸들러에서도 캐시하지 않습니다(브라우저 기본 네트워크·Range 스트리밍에 맡김).
  */
 'use strict';
 
-var CACHE_NAME = 'gongsil-regen-shell-v1.2.0';
+var CACHE_NAME = 'gongsil-regen-shell-v1.3.0';
 var CACHE_PREFIX = 'gongsil-regen-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
   './index.html',
   './styles.css',
+  './roadmap.css',
+  './lectures.css',
   './data.js',
   './app.js',
+  './roadmap.js',
+  './lectures-data.js',
+  './lectures.js',
+  './proposal.html',
   './manifest.webmanifest',
   './llms.txt',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon-512-maskable.png'
+  './icons/icon-512-maskable.png',
+  './assets/instructor_main.jpg',
+  './assets/instructor_explaining.jpg',
+  './assets/instructor_cheering.jpg'
 ];
 
 self.addEventListener('install', function (event) {
@@ -36,7 +47,7 @@ self.addEventListener('activate', function (event) {
       })
       .then(function (hadOld) {
         return self.clients.claim().then(function () {
-          /* 구버전 캐시(v1.1.0)로 열려 있던 화면은 한 번 새로 열어 새 셸(v1.2.0)을 바로 받게 함 */
+          /* 구버전 캐시(v1.2.0 이하)로 열려 있던 화면은 한 번 새로 열어 새 셸(v1.3.0)을 바로 받게 함 */
           if (!hadOld) return;
           return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
             cs.forEach(function (c) {
@@ -59,6 +70,10 @@ self.addEventListener('fetch', function (event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
+
+  /* 강의 영상(MP4)과 /lectures/ · /videos/ 경로는 프리캐시·런타임 캐시에서 제외 (Range 스트리밍·용량 보호).
+     respondWith를 호출하지 않고 브라우저 기본 네트워크 처리에 맡깁니다. */
+  if (/\.mp4$/i.test(url.pathname) || url.pathname.indexOf('/lectures/') >= 0 || url.pathname.indexOf('/videos/') >= 0) return;
 
   event.respondWith(
     fetch(req)
