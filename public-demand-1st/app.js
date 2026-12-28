@@ -1,8 +1,10 @@
 /*!
- * 공공수요 1번지 (Public Demand 1st) v1.3 — 앱 로직 (100% 자체 제작 · 외부 요청 0건)
+ * 공공수요 1번지 (Public Demand 1st) v1.5 — 앱 로직 (100% 자체 제작 · 외부 요청 0건)
  * 8개 탭: 홈·수요 허브 / LH 매입약정·농지은행·조달 공고 추천(v1.1 → v1.2 → v1.3) / 공고 의도 분석기 / 공급처 매칭 풀(CRM) / 수익 4트랙 / 제안·중개 문서함 / 법적 안전선 / 안내·설정
  * v1.2: D-0~D-3 마감 임박 배지 · 「마감 임박 (D-3)」·「포항·경북」 빠른 필터 · 전국 17개 시·도 선택 · 2026-12-26 신규 검증 공고 5건
  * v1.3: 업종·지역·자격 맞춤 공고 적합도 점수(0~100점) + 프리셋(저장) · 「제안서 초안으로 보내기」 → 제안아틀리에(v1.2.0) 연동 · 2026-12-27 확인 신규 공고 4건
+ * v1.4: ‘모두의 AI’ 2027 실증·공모 준비 트랙(moduai.js) 연동
+ * v1.5: 2026-12-28 공개 확인 신규 공고·사전규격 6건 상단 고정 정렬(pin) · D-3 마감 리마인더 · 「공매·매입」 유형 필터 · 「12/28 신규」 빠른 필터 · ‘실제 공고 · 12/28 확인’ 배지
  */
 (function () {
   'use strict';
@@ -185,6 +187,7 @@
       lhFilter: 'all',
       lhChecklist: {},
       lhUrgent: false,
+      lhNew: false,
       lhRegion: '전체',
       fit: defaultFit()
     };
@@ -215,6 +218,7 @@
     if (typeof obj.lhFilter === 'string') base.lhFilter = obj.lhFilter;
     if (obj.lhChecklist && typeof obj.lhChecklist === 'object') base.lhChecklist = obj.lhChecklist;
     if (typeof obj.lhUrgent === 'boolean') base.lhUrgent = obj.lhUrgent;
+    if (typeof obj.lhNew === 'boolean') base.lhNew = obj.lhNew;
     if (typeof obj.lhRegion === 'string') base.lhRegion = obj.lhRegion;
     if (obj.fit && typeof obj.fit === 'object') base.fit = normalizeFit(obj.fit);
     return base;
@@ -1584,6 +1588,7 @@
     if (id === 'existing') return '구축·기존주택';
     if (id === 'farmland') return '농지은행';
     if (id === 'bid') return '조달 공고';
+    if (id === 'sale') return '공매·매입';
     return '전체';
   }
 
@@ -1605,7 +1610,7 @@
   }
 
   function lhQuickCfg() {
-    return (D.lhBoard && D.lhBoard.quick) || { urgentDays: 3, urgentLabel: '마감 임박 (D-3)', regionLabel: '포항·경북', region: '경북' };
+    return (D.lhBoard && D.lhBoard.quick) || { urgentDays: 3, urgentLabel: '마감 임박 (D-3)', regionLabel: '포항·경북', region: '경북', newLabel: '12/28 신규' };
   }
 
   function lhUrgentDays() {
@@ -1641,10 +1646,11 @@
     return reg;
   }
 
-  function lhMatchFilters(it, typeId, region, urgentOnly) {
+  function lhMatchFilters(it, typeId, region, urgentOnly, newOnly) {
     if (typeId && typeId !== 'all' && it.types.indexOf(typeId) < 0) return false;
     if (!lhRegionMatch(it, region)) return false;
     if (urgentOnly && !lhIsUrgent(it)) return false;
+    if (newOnly && !it.isNew) return false;
     return true;
   }
 
@@ -1660,6 +1666,9 @@
   function lhSortedItems() {
     var list = (D.lhBoard && D.lhBoard.items ? D.lhBoard.items.slice() : []);
     list.sort(function (a, b) {
+      /* v1.5: 2026-12-28 신규 항목(pin)을 맨 위로 고정 정렬한 뒤, 기존은 마감 임박순 */
+      var pa = a.pin || 0, pb = b.pin || 0;
+      if (pa !== pb) return pb - pa;
       var ra = lhRank(a), rb = lhRank(b);
       if (ra !== rb) return ra - rb;
       return String(b.posted || '').localeCompare(String(a.posted || ''));
@@ -1670,7 +1679,8 @@
   function lhItemsByFilter(f) {
     var reg = lhCurrentRegion();
     var urgentOnly = !!state.lhUrgent;
-    return lhSortedItems().filter(function (it) { return lhMatchFilters(it, f, reg, urgentOnly); });
+    var newOnly = !!state.lhNew;
+    return lhSortedItems().filter(function (it) { return lhMatchFilters(it, f, reg, urgentOnly, newOnly); });
   }
 
   function lhCardHtml(it) {
@@ -1722,6 +1732,7 @@
     var q = lhQuickCfg();
     var all = lhSortedItems();
     var urgentN = all.filter(lhIsUrgent).length;
+    var newN = all.filter(function (it) { return it.isNew; }).length;
     var pohangN = all.filter(function (it) { return lhRegionMatch(it, q.region); }).length;
     var curReg = lhCurrentRegion();
     var regOpts = '<option value="전체"' + (curReg === '전체' ? ' selected' : '') + '>전국 (전체 지역)</option>'
@@ -1730,6 +1741,8 @@
       '<span class="lh-quick-title"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><use href="#pdi-spark"/></svg> 빠른 필터</span>'
       + '<button type="button" class="lh-quick-chip lh-quick-urgent' + (state.lhUrgent ? ' active' : '') + '" id="chipUrgent" data-lhquick="urgent" aria-pressed="' + (state.lhUrgent ? 'true' : 'false') + '">'
       + '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pdi-clock"/></svg><span>' + esc(q.urgentLabel) + '</span><b>' + urgentN + '</b></button>'
+      + '<button type="button" class="lh-quick-chip lh-quick-new' + (state.lhNew ? ' active' : '') + '" id="chipNew" data-lhquick="new" aria-pressed="' + (state.lhNew ? 'true' : 'false') + '">'
+      + '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pdi-spark"/></svg><span>' + esc(q.newLabel || '12/28 신규') + '</span><b>' + newN + '</b></button>'
       + '<button type="button" class="lh-quick-chip lh-quick-region' + (curReg === q.region ? ' active' : '') + '" id="chipPohang" data-lhquick="region" aria-pressed="' + (curReg === q.region ? 'true' : 'false') + '">'
       + '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pdi-pin"/></svg><span>' + esc(q.regionLabel) + '</span><b>' + pohangN + '</b></button>'
       + '<label class="lh-region-field"><span>지역 선택</span><select id="lhRegion" aria-label="전국 17개 시·도 지역 선택">' + regOpts + '</select></label>';
@@ -1741,8 +1754,9 @@
     var cur = state.lhFilter || 'all';
     var reg = lhCurrentRegion();
     var urgentOnly = !!state.lhUrgent;
+    var newOnly = !!state.lhNew;
     host.innerHTML = D.lhBoard.filters.map(function (f) {
-      var n = D.lhBoard.items.filter(function (it) { return lhMatchFilters(it, f.id, reg, urgentOnly); }).length;
+      var n = D.lhBoard.items.filter(function (it) { return lhMatchFilters(it, f.id, reg, urgentOnly, newOnly); }).length;
       var on = cur === f.id;
       return '<button type="button" class="lh-filter-btn' + (on ? ' active' : '') + '" data-lhfilter="' + esc(f.id) + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">'
         + '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#' + esc(f.icon) + '"/></svg>'
@@ -1762,8 +1776,9 @@
       var reg = lhCurrentRegion();
       var quickDesc = [];
       if (state.lhUrgent) quickDesc.push(lhQuickCfg().urgentLabel);
+      if (state.lhNew) quickDesc.push(lhQuickCfg().newLabel || '12/28 신규');
       if (reg !== '전체') quickDesc.push(reg === lhQuickCfg().region ? lhQuickCfg().regionLabel + ' (' + reg + ')' : reg);
-      st.innerHTML = '<span class="lh-count">표시 <b>' + list.length + '</b>건 / 전체 ' + D.lhBoard.items.length + '건 · 기준일 ' + esc(D.lhBoard.asOf || '2026-12-27') + ' 스냅샷'
+      st.innerHTML = '<span class="lh-count">표시 <b>' + list.length + '</b>건 / 전체 ' + D.lhBoard.items.length + '건 · 기준일 ' + esc(D.lhBoard.asOf || '2026-12-28') + ' 스냅샷'
         + (quickDesc.length ? ' · 빠른 필터: ' + esc(quickDesc.join(' + ')) : '') + ' · 실시간 API 미연동</span>'
         + (urgent.length
           ? '<span class="lh-urgent">마감 임박 (D-' + lhUrgentDays() + ') — ' + urgent.map(function (it) { return '<b>' + esc(it.short || it.title) + ' ' + ddayBadge(it.deadline) + '</b>'; }).join(' · ') + '</span>'
@@ -1822,6 +1837,7 @@
     var all = lhSortedItems();
     var upcoming = all.filter(function (it) { return it.deadline && ddayOf(it.deadline) !== null && ddayOf(it.deadline) >= 0; }).slice(0, 5);
     var urgentN = all.filter(lhIsUrgent).length;
+    var newN = all.filter(function (it) { return it.isNew; }).length;
     var pohangN = all.filter(function (it) { return lhRegionMatch(it, q.region); }).length;
     var chips = upcoming.map(function (it) {
       var pastCls = lhIsPast(it) ? ' lh-spot-past' : '';
@@ -1830,17 +1846,42 @@
         + '<strong>' + esc(it.short || it.title) + '</strong>' + ddayBadge(it.deadline) + '</button>';
     }).join('');
     host.innerHTML = '<div class="lh-spot-head"><span class="lh-spot-ic"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><use href="#pdi-building"/></svg></span>'
-      + '<div><strong>LH 매입약정 · 농지은행 · 조달 공고 추천 — 2026-12-27 공개 확인</strong>'
-      + '<p><span class="lh-badge notice">실제 공고 · 12/23 확인</span> · <span class="lh-badge notice26">실제 공고 · 12/26 확인</span> · <span class="lh-badge notice27">실제 공고 · 12/27 확인</span> · <span class="lh-badge policy">공식 정책 · 12/23 확인</span> 기준 — <b>공개 공고·보도자료 기준 · 원문 확인 필수</b>. 다가오는 공고의 마감 D-day와 준비 체크리스트를 한 화면에 모았습니다.</p></div></div>'
+      + '<div><strong>LH 매입약정 · 농지은행 · 조달 공고 추천 — 2026-12-28 공개 확인</strong>'
+      + '<p><span class="lh-badge notice">실제 공고 · 12/23 확인</span> · <span class="lh-badge notice26">실제 공고 · 12/26 확인</span> · <span class="lh-badge notice27">실제 공고 · 12/27 확인</span> · <span class="lh-badge notice28">실제 공고 · 12/28 확인</span> · <span class="lh-badge policy">공식 정책 · 12/23 확인</span> 기준 — <b>공개 공고·보도자료 기준 · 원문 확인 필수</b>. 다가오는 공고의 마감 D-day와 준비 체크리스트를 한 화면에 모았습니다.</p></div></div>'
       + (chips ? '<div class="lh-spot-items">' + chips + '</div>' : '')
       + '<div class="btn-row"><button type="button" class="btn btn-gold" data-lhgoto="all"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#pdi-building"/></svg> LH 매입약정·농지은행·조달 공고 보기</button>'
+      + '<button type="button" class="btn btn-soft" data-lhquickgoto="new"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#pdi-spark"/></svg> ' + esc(q.newLabel || '12/28 신규') + ' ' + newN + '건 보기</button>'
       + '<button type="button" class="btn btn-soft" data-lhquickgoto="urgent"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#pdi-clock"/></svg> 마감 임박 (D-' + lhUrgentDays() + ') ' + urgentN + '건 보기</button>'
       + '<button type="button" class="btn btn-soft" data-lhquickgoto="pohang"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><use href="#pdi-pin"/></svg> 포항·경북 ' + pohangN + '건 보기</button></div>';
+  }
+
+  /* ── v1.5 · D-3 마감 리마인더 (2026-12-28 기준 · 정적 스냅샷) ── */
+  function renderLhReminders() {
+    var host = $('#lhReminders');
+    if (!host) return;
+    var rm = D.lhBoard && D.lhBoard.reminders;
+    if (!rm || !rm.items || !rm.items.length) { host.innerHTML = ''; return; }
+    host.innerHTML = '<div class="lh-remind-head">'
+      + '<span class="lh-remind-ic"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><use href="#pdi-clock"/></svg></span>'
+      + '<strong>' + esc(rm.title || 'D-3 마감 리마인더') + ' <span class="pill-count">' + esc(rm.asOf || '') + '</span></strong>'
+      + '<span class="lh-remind-note">' + esc(rm.note || '') + '</span>'
+      + '</div>'
+      + '<ul class="lh-remind-list">' + rm.items.map(function (it) {
+        return '<li class="lh-remind-item ' + esc(it.tone || 'soon') + '" data-rmid="' + esc(it.id || '') + '">'
+          + '<div class="lh-remind-top"><span class="lh-remind-day">' + esc(it.day || '') + '</span>'
+          + '<span class="lh-remind-tag">' + esc(it.tag || '마감') + '</span>'
+          + (it.status ? '<span class="lh-remind-status">' + esc(it.status) + '</span>' : '')
+          + '</div>'
+          + '<span class="lh-remind-name">' + esc(it.name || '') + '</span>'
+          + '<span class="lh-remind-meta">' + esc([it.time, it.value].filter(Boolean).join(' · ')) + '</span>'
+          + '</li>';
+      }).join('') + '</ul>';
   }
 
   function renderLhBoard() {
     renderLhQuick();
     renderLhFilter();
+    renderLhReminders();
     renderLhCards();
     renderLhChecklist();
     renderLhPortals();
@@ -2334,11 +2375,14 @@
       if (q === 'urgent') {
         /* 빠른 필터 칩은 원클릭 바로가기 — 켜면 다른 빠른/유형 필터를 풀고 그 결과만 보여줌, 다시 누르면 해제 */
         if (state.lhUrgent) { state.lhUrgent = false; }
-        else { state.lhUrgent = true; state.lhRegion = '전체'; state.lhFilter = 'all'; }
+        else { state.lhUrgent = true; state.lhNew = false; state.lhRegion = '전체'; state.lhFilter = 'all'; }
+      } else if (q === 'new') {
+        if (state.lhNew) { state.lhNew = false; }
+        else { state.lhNew = true; state.lhUrgent = false; state.lhRegion = '전체'; state.lhFilter = 'all'; }
       } else if (q === 'region') {
         var target = lhQuickCfg().region || '경북';
         if (lhCurrentRegion() === target) { state.lhRegion = '전체'; }
-        else { state.lhRegion = target; state.lhUrgent = false; state.lhFilter = 'all'; }
+        else { state.lhRegion = target; state.lhUrgent = false; state.lhNew = false; state.lhFilter = 'all'; }
       }
       save();
       renderLhQuick(); renderLhFilter(); renderLhCards();
@@ -2348,6 +2392,7 @@
         var v = e.target.value || '전체';
         state.lhRegion = (v === '전체') ? '전체' : v;
         state.lhUrgent = false;
+        state.lhNew = false;
         if (v !== '전체') state.lhFilter = 'all';
         save();
         renderLhQuick(); renderLhFilter(); renderLhCards();
@@ -2375,6 +2420,7 @@
         var q = qbtn.getAttribute('data-lhquickgoto');
         state.lhFilter = 'all';
         state.lhUrgent = (q === 'urgent');
+        state.lhNew = (q === 'new');
         state.lhRegion = (q === 'pohang') ? (lhQuickCfg().region || '경북') : '전체';
         save();
         switchTab('lh', true);
@@ -2385,6 +2431,7 @@
       if (!btn) return;
       state.lhFilter = btn.getAttribute('data-lhgoto') || 'all';
       state.lhUrgent = false;
+      state.lhNew = false;
       state.lhRegion = '전체';
       save();
       switchTab('lh', true);
@@ -2458,7 +2505,7 @@
 
   /* 공개 API (검증·확장용) */
   window.PublicDemand1st = {
-    version: '1.3',
+    version: '1.5',
     getState: function () { return state; },
     analyzeText: analyzeText,
     runAnalysis: runAnalysis,
