@@ -1,5 +1,5 @@
 /* ============================================================
- * 경매 환골탈태 (Auction Rebirth) v1.0 — app.js
+ * 경매 환골탈태 (Auction Rebirth) v1.1 — app.js
  * 순수 클라이언트 계산 · 외부 요청 0건 · localStorage 저장
  * 모든 수치는 참고 예시/사용자 입력 기반 시뮬레이션입니다.
  * ============================================================ */
@@ -7,7 +7,7 @@
 
 (function () {
   var STORAGE_KEY = 'auctionRebirth.v1';
-  var SW_CACHE = 'auction-rebirth-shell-v1.0.0';
+  var SW_CACHE = 'auction-rebirth-shell-v1.1.0';
   var state = null;
   var toastTimer = null;
 
@@ -59,7 +59,7 @@
   }
 
   /* ============================================================
-   * 2. 데이터 — 환골탈태 분석 예시 5선 (공개 기준 · 시뮬레이션)
+   * 2. 데이터 — 환골탈태 분석 예시 8선 (최초 5선 + 2026-12-28 신규 3선 · 공개 기준 · 시뮬레이션)
    * ============================================================ */
   function deal(over) {
     var base = {
@@ -364,6 +364,184 @@
         acqLtv: 65, acqRate: 4.8, acqTerm: 240, facLtv: 40, facRate: 5.2, facTerm: 120,
         monthlyRent: 480, vacancyRate: 10, opexRate: 10, capRate: 6.8, refiLtv: 70, refiRate: 4.5
       })
+    },
+    {
+      id: 'c6', no: 6, isNew: true, tint: 'indigo', icon: 'ic-building', badge: '지식산업센터',
+      title: '지식산업센터 반값 낙찰 → 실수요 소형 스튜디오·창고형 임대 전환',
+      tagline: '3회 유찰 지식산업센터 호실 180평 · 감정가 12.0억 → 낙찰 5.38억(44.8%) → 소형 스튜디오·창고형 임대, 월 850만',
+      meta: [
+        { k: '지역', v: '수도권 지식산업센터 (G밸리·역세권 인접, 예시)' },
+        { k: '규모', v: '연면적 180평 · 호실 3개(각 60평)' },
+        { k: '현황', v: '3회 유찰 지식산업센터 호실 (감정가 대비 44.8%)' },
+        { k: '전략', v: '반값 낙찰 + 소형 스튜디오·창고형 임대 전환 + 금리 4.5%+ 역레버리지 방어' }
+      ],
+      reasons: [
+        '3회+ 유찰 구간(44.8%)에서 낙찰 — 3분기 수도권 지식산업센터 평균 낙찰가율 44.7%·낙찰률 18.5%와 같은 반값 구간으로, 감정가 12.0억의 44.8%인 5.38억에 매입하는 예시입니다.',
+        '자가 사무·보관 수요가 확실한 권역(G밸리·역세권)의 호실만 선별해, 60평 단위 소형 스튜디오 사무실 2실 + 창고형 임대 1실로 나눠 공실 충격을 분산합니다.',
+        '지식산업센터는 비주택으로 주택 LTV 규제 밖 — 금융사 담보·사업성 심사로 LTV 70%(가정)를 적용하되, 금리 4.9% 구간에서 월 원리금 351만원이 NOI 613만원을 넘지 않는지(역레버리지 방어)를 먼저 확인합니다.',
+        '11월 업무·상업 경매 낙찰률 19.5% 저점 구간 — 낙찰 경쟁이 적은 대신 전체 공실률과 임대료 하향 압력을 실사에서 확인해야 합니다.',
+        '관리비 체납·연체료는 승계될 수 있어 매각물건명세서·관리단에서 확인하고, 권리·명도비 1,500만원을 별도 계상했습니다.',
+        '공개 기준 분석 예시이며 실제 물건·호실·관리비·임대차와 무관합니다. 수익을 보장하지 않습니다.'
+      ],
+      timeline: [
+        { when: 'D-30 ~ D-1', phase: '입찰 준비', what: '호실 등기·관리비 체납·전체 공실률·현황조사서, 지식산업센터 입주 자격·임대 제한 확인, 3회 유찰 44.8% 기준 입찰가 산정' },
+        { when: 'D+0 ~ D+45', phase: '낙찰·잔금', what: '매각허가결정·대금납부, 경락잔금대출 70%(3.76억) 실행 — 비주택 담보·사업성 심사, 취득세 신고' },
+        { when: 'D+45 ~ D+90', phase: '명도·인도', what: '점유 호실 명도 협의(권리·명도비 1,500만 포함), 관리단에 체납 관리비 정산 확인, 소유권 이전' },
+        { when: 'D+70 ~ D+130', phase: '설계·인허가', what: '호실별 용도·건축물대장 정리, 소방·전기 증설 설계, 시설자금대출 50%(0.98억) 실행' },
+        { when: 'D+110 ~ D+230', phase: '리모델링 4개월', what: '소형 스튜디오 사무실 120평 인테리어, 창고형 임대 60평 보안·제습·출입, 공용부 마감(공사비 1.71억 + 예비비 1,560만)' },
+        { when: 'D+230 ~ D+320', phase: '임대·재조달', what: '호실 3개 임대차(월 850만), 재감정 후 재대출 65% 검토, 금리 4.5%+ 역레버리지 스트레스 확인' }
+      ],
+      capex: {
+        reno: [
+          { item: '소형 스튜디오 사무실 인테리어', spec: '120평 × 110만원/평 (2실)', amount: 13200 },
+          { item: '창고형 임대 보안·제습·출입', spec: '60평 × 65만원/평', amount: 3900 }
+        ],
+        permit: [
+          { item: '호실별 용도·건축물대장 정리·소방 설계', spec: '소방·피난 동선·방화구획', amount: 1500 },
+          { item: '전기 용량 증설·감리', spec: '분전반·수전 증설', amount: 900 }
+        ]
+      },
+      rentRoll: [
+        { unit: '301호', use: '소형 스튜디오 사무실', area: 60, deposit: 1800, rent: 280 },
+        { unit: '302호', use: '소형 스튜디오 사무실', area: 60, deposit: 1800, rent: 280 },
+        { unit: '303호', use: '창고형 임대', area: 60, deposit: 1200, rent: 290 }
+      ],
+      rentNote: '보증금 합계 4,800만원 · 월세 합계 850만원 (임대면적 180평, 평균 약 4.7만원/평·월). 공실률 12%·운영비율 18% 가정 — 건물 전체 공실률에 따라 임대료·공실률을 다시 조정하세요.',
+      benchmark: ['Knowledge Industry Center', '한국형 ② 공실 상가·근생 리포지셔닝', 'Adaptive Reuse', 'BRRRR', '70% ARV 룰'],
+      risk: [
+        '관리비 체납·연체료·장기수선충당금 승계 여부 — 매각물건명세서·관리단 확인 필수',
+        '건물 전체 공실률·임대료 하향 압력 — 입주율과 주변 호실 시세 확인',
+        '금리 4.5%+ 구간 역레버리지 — 월 원리금이 NOI를 넘으면 LTV·금리 가정 재조정',
+        '지식산업센터 입주 자격(제조·지식산업·정보통신 등)과 임대 제한 확인',
+        '업무시설 취득세·보유세·부가가치세 세무 검토'
+      ],
+      state: deal({
+        name: '지식산업센터 반값 낙찰 → 소형 스튜디오·창고형 임대',
+        appraisal: 120000, bidRate: 44.8, failCount: 3, rightsCost: 1500, acqTaxRate: 4.6, legalCost: 700, brokerRate: 0.9,
+        area: 180, capexPerPyeong: 95, permitCost: 2400, contingencyRate: 8, constructionMonths: 4,
+        acqLtv: 70, acqRate: 4.9, acqTerm: 240, facLtv: 50, facRate: 5.3, facTerm: 120,
+        monthlyRent: 850, vacancyRate: 12, opexRate: 18, capRate: 6.5, refiLtv: 65, refiRate: 4.7
+      })
+    },
+    {
+      id: 'c7', no: 7, isNew: true, tint: 'em', icon: 'ic-house', badge: '그린리모델링 결합',
+      title: '지방 비규제 노후 상가주택(2016년 이전) → 그린리모델링 이자지원 결합 밸류업',
+      tagline: '2회 유찰 2014년 사용승인 상가주택 240평 · 감정가 12.0억 → 낙찰 6.14억(51.2%) → 외벽 단열·고성능 창호 + 1층 근생·상부 주거, 월 820만',
+      meta: [
+        { k: '지역', v: '지방 비규제지역 상가주택 (예시)' },
+        { k: '규모', v: '연면적 240평 · 대지 110평 · 지상4층 (1층 근생 80평 + 주거 8세대 160평)' },
+        { k: '현황', v: '2014년 사용승인 노후 상가주택 (2016.1.1 이전 건물)' },
+        { k: '전략', v: '외벽 단열 + 고성능 창호(성능개선 20~30%+) + 그린리모델링 이자지원 4.5~5.5% + 15년+ 리모델링 심의 검토' }
+      ],
+      reasons: [
+        '2016.1.1 이전 사용승인 건물이 대상인 민간건축물 그린리모델링 이자지원(국토부 2026-876호 · 예산 80억원 소진 시까지) 요건을 충족하는 2014년 사용승인 건물입니다. 비주거 최대 200억원 한도(주거부는 별도 기준 확인), 성능개선 20~30% 4.5% · 30%+ 5.5% 이차보전(사업자 선신청 필수).',
+        '지방 비규제지역 주택매매사업자 LTV 60%(수도권·규제지역 0%) 적용 가정 — 주택 부분 외 1층 근생은 비주택 담보·사업성 심사 대상입니다.',
+        '2회 유찰 감정가의 51.2%(6.14억) 낙찰 — 12월 3주 2회 유찰 평균 60.8%보다 낮은 구간으로, 1층 근생·상부 주거 혼합 수요를 그대로 흡수합니다.',
+        '외벽 단열 + 고성능 3중 창호로 성능개선 30%+를 목표로 하면 이차보전 5.5% 구간을 노릴 수 있고, 15년 이상 건물 리모델링 심의(건축법 시행령 제6조 · 연면적 20% 증축·외벽 단열 면적 제외 검토)로 증축 여지도 함께 검토합니다.',
+        '본 계산의 시설자금 금리 5.0%에는 이차보전을 반영하지 않은 보수 가정입니다 — 이자지원 확정 시 금리 부담이 추가로 낮아집니다. 착공 전 그린리모델링 사업확인서를 먼저 받아야 합니다.',
+        '공개 기준 분석 예시이며 실제 건물·지역·공고 조건과 다를 수 있습니다. 수익을 보장하지 않습니다.'
+      ],
+      timeline: [
+        { when: 'D-30 ~ D-1', phase: '입찰 준비', what: '건축물대장 사용승인일(2014년 · 2016.1.1 이전) 확인, 등기·임차인 8세대 대항력·보증금 현황, 지방 비규제지역 LTV 60%·그린리모델링 공고 원문 확인' },
+        { when: 'D+0 ~ D+55', phase: '낙찰·잔금', what: '2회 유찰 51.2% 낙찰(6.14억), 경락잔금대출 60%(3.69억) 실행 — 지방 비규제 주택매매사업자 LTV 기준, 취득세 신고' },
+        { when: 'D+55 ~ D+110', phase: '명도·인도', what: '임차인 보증금 승계·협의 명도(권리·명도비 1,800만), 소유권 이전 등기' },
+        { when: 'D+80 ~ D+150', phase: '설계·인허가', what: '그린리모델링 사업확인서·성능평가 선신청(착공 전 필수), 15년+ 리모델링 심의·소방 설계, 시설자금 55% 실행' },
+        { when: 'D+140 ~ D+320', phase: '리모델링 6개월', what: '외벽 단열·고성능 창호·기밀 시공(성능개선 30%+ 목표), 1층 근생 인테리어, 주거 8세대 올수리(공사비 2.16억 + 예비비 1,968만)' },
+        { when: 'D+320 ~ D+420', phase: '임대·재조달', what: '이자지원 신청 결과 확인·1층 근생 및 주거 8세대 임대차(월 820만), 재감정 후 재대출 65% 또는 매각 검토' }
+      ],
+      capex: {
+        reno: [
+          { item: '외벽 단열 + 고성능 3중 창호·기밀 시공', spec: '성능개선 30%+ 목표 · 240평 건물 외피', amount: 12000 },
+          { item: '1층 근생 인테리어·급배수·전기', spec: '80평 × 60만원/평', amount: 4800 },
+          { item: '주거 8세대 욕실·주방·마감 올수리', spec: '8세대 × 600만원', amount: 4800 }
+        ],
+        permit: [
+          { item: '그린리모델링 사업확인서·성능평가·인허가·설계', spec: '사업자 선신청·성능개선 목표 설정 포함', amount: 1700 },
+          { item: '15년+ 리모델링 심의·소방·감리', spec: '건축법 시행령 제6조 검토 포함', amount: 1300 }
+        ]
+      },
+      rentRoll: [
+        { unit: '1층 근생', use: '편의·세탁·카페 등 근린생활시설', area: 80, deposit: 2000, rent: 400 },
+        { unit: '2~3층 주거 4세대', use: '주거(전월세)', area: 80, deposit: 2000, rent: 210 },
+        { unit: '4층 주거 4세대', use: '주거(전월세)', area: 80, deposit: 2000, rent: 210 }
+      ],
+      rentNote: '보증금 합계 6,000만원 · 월세 합계 820만원 (1층 근생 400만 + 주거 8세대 420만). 공실률 9%·운영비율 16% 가정. 그린리모델링 이자지원은 계산에 미반영한 보수 가정이며 실제 공고·심사 결과에 따라 달라집니다.',
+      benchmark: ['Green Retrofit', 'Subsidy Stacking', 'Adaptive Reuse', '한국형 ③ 다가구·단독 리브랜딩', 'BRRRR'],
+      risk: [
+        '그린리모델링 이자지원은 사업자 선신청·예산 80억원 소진 시 종료 — 공고 원문·접수 기한 확인',
+        '성능개선 20~30%/30%+ 목표 미달 시 이차보전 4.5%/5.5% 구간이 달라짐 — 에너지 성능평가 필요',
+        '상가주택 주거부는 별도 기준·한도 확인 필요, 지자체 지원사업은 관할 지자체가 달라지면 적용 불가',
+        '15년+ 리모델링 심의·증축 가능 여부는 지자체 심의 기준에 따라 결정',
+        '주거 8세대 임대 관리·명도 민원, 공사 중 거주 민원 리스크'
+      ],
+      state: deal({
+        name: '지방 비규제 노후 상가주택 → 그린리모델링 결합 밸류업',
+        appraisal: 120000, bidRate: 51.2, failCount: 2, rightsCost: 1800, acqTaxRate: 4.6, legalCost: 800, brokerRate: 0.9,
+        area: 240, capexPerPyeong: 90, permitCost: 3000, contingencyRate: 8, constructionMonths: 6,
+        acqLtv: 60, acqRate: 4.7, acqTerm: 240, facLtv: 55, facRate: 5.0, facTerm: 120,
+        monthlyRent: 820, vacancyRate: 9, opexRate: 16, capRate: 6.5, refiLtv: 65, refiRate: 4.5
+      })
+    },
+    {
+      id: 'c8', no: 8, isNew: true, tint: 'pink', icon: 'ic-store', badge: '공실 중대형 상가',
+      title: '공실 중대형 상가 → 공유오피스·무인 스터디/취미 공간·소형 근생 분할',
+      tagline: '3회 유찰 중대형 상가 500평 · 감정가 38.0억 → 낙찰 17.02억(44.8%) → 4개 존 분할, 월 2,300만',
+      meta: [
+        { k: '지역', v: '지방 중소도시 주거밀집 배후 중대형 상가 (예시)' },
+        { k: '규모', v: '연면적 500평(약 1,650㎡) · 지상 3~4층' },
+        { k: '현황', v: '장기 공실 중대형 상가 (3회 유찰 · 감정가 대비 44.8%)' },
+        { k: '전략', v: '공유오피스·무인 스터디·취미 공간·소형 근생 5실 분할 + 에너지절약계획서·주차 사전 검토' }
+      ],
+      reasons: [
+        '11월 업무·상업 경매 낙찰률 19.5% 저점 구간 — 3회 유찰로 감정가의 44.8%(17.02억)까지 내려온 물건을 주차·위반건축물 없는 급매·다회 유찰 조건으로 선별하는 예시입니다.',
+        '500평 중대형 공실 상가를 한 임차인에 통임대하지 않고 공유오피스 150평 · 무인 스터디 100평 · 취미 공간 100평 · 소형 근생 5실 150평으로 4개 존 분할해 공실 충격을 분산합니다.',
+        '연면적 500㎡ 이상 용도변경 시 에너지절약계획서가 필요하고, 주차장법 시행령 제6조(다가구 전환 시 예외 제외)와 부설주차 기준을 설계 전에 확인해 인허가 리스크를 선반영했습니다.',
+        '비주택 상가로 주택 LTV 규제 밖 — 금융사 담보·사업성 심사로 LTV 60%(가정), 금리 4.9% 구간에서 DSCR 1.73·월 순현금흐름 701만원이 나오는지 역레버리지부터 점검합니다.',
+        '자기자본 11.77억 투입, DSCR 1.73·연환산 ROE 7.1%, 목표 Cap Rate 6.5% 기준 예상 매각가 30.64억 − 총사업비 24.69억 = 세전 시세차익 약 5.37억.',
+        '공개 기준 분석 예시이며 실제 물건·주차·위반건축물·임대차와 무관합니다. 수익을 보장하지 않습니다.'
+      ],
+      timeline: [
+        { when: 'D-30 ~ D-1', phase: '입찰 준비', what: '등기·구분 지분·관리단 규약, 건축물대장 용도·위반건축물·부설주차, 연면적 500㎡ 이상 에너지절약계획서 대상 여부 확인' },
+        { when: 'D+0 ~ D+55', phase: '낙찰·잔금', what: '3회 유찰 44.8% 낙찰(17.02억), 경락잔금대출 60%(10.21억) 실행 — 비주택 담보·사업성 심사, 취득세 신고' },
+        { when: 'D+55 ~ D+120', phase: '명도·인도', what: '기존 점유·보증금 정리, 명도 협의(권리·명도비 4,000만), 소유권 이전' },
+        { when: 'D+90 ~ D+170', phase: '설계·인허가', what: '용도변경·에너지절약계획서·주차장법 시행령 제6조·소방 설계, 전기 용량 증설, 시설자금 50% 실행' },
+        { when: 'D+150 ~ D+360', phase: '리모델링 7개월', what: '공유오피스 150평·무인 스터디 100평·취미 공간 100평·소형 근생 5실 150평 분할(공사비 4.75억 + 예비비 4,320만)' },
+        { when: 'D+360 ~ D+460', phase: '임대·재조달', what: '4개 존 임대차(월 2,300만), 재감정 후 재대출 65% 또는 매각 검토' }
+      ],
+      capex: {
+        reno: [
+          { item: '공유오피스 150평 (좌석·회의실·방음·조명)', spec: '150평 × 110만원/평', amount: 16500 },
+          { item: '무인 스터디 공간 100평 (방음·출입·좌석)', spec: '100평 × 95만원/평', amount: 9500 },
+          { item: '취미 공간 100평 (방음·환기·수납)', spec: '100평 × 95만원/평', amount: 9500 },
+          { item: '소형 근생 5실 150평 (급배수·환기·분할)', spec: '150평 × 80만원/평 (30평 × 5실)', amount: 12000 }
+        ],
+        permit: [
+          { item: '용도변경·에너지절약계획서·주차·소방 설계', spec: '500㎡ 이상 변경 · 주차장법 시행령 제6조 검토', amount: 4500 },
+          { item: '전기 용량 증설·감리', spec: '수전 증설·분전반', amount: 2000 }
+        ]
+      },
+      rentRoll: [
+        { unit: '3층 공유오피스', use: '공유오피스(좌석·회의실)', area: 150, deposit: 3000, rent: 750 },
+        { unit: '2층 무인 스터디', use: '무인 스터디 공간', area: 100, deposit: 1500, rent: 450 },
+        { unit: '2층 취미 공간', use: '무인 취미·공방', area: 100, deposit: 1500, rent: 400 },
+        { unit: '1층 소형 근생 5실', use: '소형 근생 분할 (30평 × 5)', area: 150, deposit: 2500, rent: 700 }
+      ],
+      rentNote: '보증금 합계 8,500만원 · 월세 합계 2,300만원 (평균 약 4.6만원/평·월). 공실률 12%·운영비율 18% 가정 — 공유오피스·무인업종의 실제 임대료는 배후 수요와 운영 방식에 따라 크게 달라집니다.',
+      benchmark: ['Adaptive Reuse', 'HMO(다호실 분할 사고)', '한국형 ② 공실 상가·근생 리포지셔닝', '층별 MD 믹스', 'BRRRR'],
+      risk: [
+        '500㎡ 이상 용도변경 시 에너지절약계획서·주차장법 시행령 제6조(다가구 전환 예외 제외) 사전 검토 필수',
+        '위반건축물·부설주차 부족 시 용도변경 불가 — 건축물대장·현장 실사 확인',
+        '무인 스터디·취미 공간의 보안·민원·운영 리스크, 공유오피스 운영 인건비·관리비 변동',
+        '배후 인구·유동인구에 따른 공실률 변동 — 공실 +10%p 스트레스 확인',
+        '구분 지분·관리단 규약, 전기 용량 증설 가능 여부 확인'
+      ],
+      state: deal({
+        name: '공실 중대형 상가 → 공유오피스·무인 스터디/취미·소형 근생 분할',
+        appraisal: 380000, bidRate: 44.8, failCount: 3, rightsCost: 4000, acqTaxRate: 4.6, legalCost: 1200, brokerRate: 0.9,
+        area: 500, capexPerPyeong: 95, permitCost: 6500, contingencyRate: 8, constructionMonths: 7,
+        acqLtv: 60, acqRate: 4.9, acqTerm: 240, facLtv: 50, facRate: 5.3, facTerm: 120,
+        monthlyRent: 2300, vacancyRate: 12, opexRate: 18, capRate: 6.5, refiLtv: 65, refiRate: 4.7
+      })
     }
   ];
 
@@ -380,6 +558,79 @@
     { icon: 'ic-factory', title: '④ 외곽 공장·창고 → 미니창고·도심물류·태양광 결합', desc: '칸막이·보안·제습·IoT 출입으로 미니창고로 전환하고, 지붕 태양광·계통연계로 부수입을 더하며 하역장·접근성을 개선합니다.', meta: ['미니창고', '도심 물류', '지붕 태양광'] },
     { icon: 'ic-target', title: '⑤ 저평가 토지 → 도로접면·지목/용도변경·개발 인허가 밸류업', desc: '맹지 해소(도로 확보·점용·지상권), 토지이음으로 용도지역·개발행위 확인, 농지/산지전용·개발행위허가 후 임대야적장·신축·분할 매각으로 가치를 올립니다.', meta: ['도로 접면', '지목·용도변경', '개발행위허가'] }
   ];
+
+  /* ============================================================
+   * 3-B. 2026-12-28 최신 시장·지원 근거 (공개 자료 기준 · 참고 정보)
+   * ============================================================ */
+  var EVIDENCE = {
+    updated: '2026-12-28 (월)',
+    rate: {
+      title: '1. 금리 · 경락잔금대출 동향',
+      badge: '2026-12-28 기준',
+      stats: [
+        { cls: 'sky', k: '한국은행 기준금리', v: '3.25%', s: '기준금리 3.25% 구간' },
+        { cls: 'indigo', k: '신규 주담대 평균', v: '4.98%', s: '12월 5대 은행 변동 4.46~6.62%' },
+        { cls: 'amber', k: '스트레스 DSR (지방)', v: '+0.75%p', s: '수도권·규제지역 +3.0%p · 2027-06-30 연장' },
+        { cls: 'violet', k: '주택매매사업자 LTV', v: '0% / 60%', s: '수도권·규제지역 0% · 지방 비규제 60%' },
+        { cls: 'em', k: '비주택 (상가·오피스·토지)', v: 'LTV 규제 외', s: '금융사 담보·사업성 심사 적용' }
+      ],
+      note: '경락잔금대출·시설자금대출은 금융기관별 담보가치·사업성 심사로 한도와 금리가 달라집니다. 비주택(상가·오피스·토지)은 주택 LTV 규제 밖이지만, 금리 4.5%+ 구간에서는 월 원리금이 NOI를 넘는 역레버리지를 먼저 점검해야 합니다.'
+    },
+    market: {
+      title: '2. 유찰률 · 낙찰가율 동향',
+      badge: '2026년 11~12월 · 공개 보도 기준',
+      stats: [
+        { cls: 'indigo', k: '1~11월 전국 경매', v: '332,116건', s: '20년 만의 최다 · 매각가율 50%대 추락' },
+        { cls: 'sky', k: '11월 업무·상업', v: '10,002건', s: '낙찰률 19.5%' },
+        { cls: 'teal', k: '11월 토지', v: '9,181건', s: '낙찰률 15.5% · 낙찰가율 38.9%' },
+        { cls: 'violet', k: '3분기 수도권 지식산업센터', v: '44.7%', s: '낙찰가율 · 낙찰률 18.5%' },
+        { cls: 'amber', k: '12월 3주 평균', v: '64.0%', s: '2회 유찰 60.8% · 3회+ 44.8%' }
+      ],
+      note: '유찰이 깊어질수록 최저가가 내려가지만(12월 3주 평균 64.0%, 3회+ 44.8%) 권리·명도·하자 리스크가 함께 커집니다. 낙찰률 19.5%(업무·상업)·15.5%(토지) 저점 구간에서는 경쟁이 적은 대신 출구(임대·매각) 수요를 먼저 확인해야 합니다.'
+    },
+    support: [
+      {
+        num: '①', tone: 'em', title: '민간건축물 그린리모델링 이자지원 재개', badge: '국토부 2026-876호 · 예산 80억 원 소진 시까지',
+        items: [
+          '대상: 2016.1.1 이전 사용승인 건물',
+          '한도: 비주거 최대 200억 원 (주거부는 별도 기준 확인)',
+          '이차보전: 성능개선 20~30% → 4.5% · 30%+ → 5.5%',
+          '신청: 사업자 선신청 필수 — 착공 전 사업확인서'
+        ],
+        caseId: 'c7', caseLabel: '케이스 7(그린리모델링 결합) 불러오기'
+      },
+      {
+        num: '②', tone: 'amber', title: '화성시 2027 녹색건축물 조성 지원', badge: '12/31 18:00 마감',
+        items: [
+          '대상: 15년 이상 노후 주택·상가주택 주거부',
+          '지원: 공사비 50% · 최대 1,000만 원',
+          '마감: 12/31 18:00 — 관할 지자체가 화성시인 경우에 한정',
+          '실제 지원 조건·제출 서류는 공고 원문 확인'
+        ],
+        caseId: null, caseLabel: ''
+      },
+      {
+        num: '③', tone: 'sky', title: '건축법 시행령 제6조 — 15년 이상 리모델링 심의', badge: '제도 검토 사항',
+        items: [
+          '15년 이상 리모델링 심의 시 연면적 20% 증축·외벽 단열 면적 제외 검토',
+          '적용 범위·완화 여부는 관할 지자체·심의 기준에 따라 결정',
+          '리모델링 설계 전 건축과 사전 상담으로 적용 가능성 확인'
+        ],
+        caseId: null, caseLabel: ''
+      }
+    ],
+    newCases: [
+      { no: '⑥', caseId: 'c6', caseNo: '6', title: '지식산업센터 반값 낙찰 → 실수요 소형 스튜디오/창고형 임대 전환', desc: '감정가 대비 44~50%대 유찰 호실을 선별해 자가 사무·보관 수요가 확실한 권역(G밸리·역세권)만 공략합니다.', checkLabel: '핵심 체크:', check: '관리비 체납 · 전체 공실률 · 금리 4.5%+ 역레버리지 방어' },
+      { no: '⑦', caseId: 'c7', caseNo: '7', title: '지방 비규제 노후 상가주택(2016년 이전) → 그린리모델링 이자지원 결합 밸류업', desc: '1층 근생·상부 주거 혼합 건물을 경매 매수 후 외벽 단열+고성능 창호(성능개선 20~30%+)로 이자지원 4.5~5.5% 확보 + 15년+ 리모델링 심의 검토.', checkLabel: '자금조달:', check: '비주택/지방 비규제 LTV + 착공 전 그린리모델링 사업확인서' },
+      { no: '⑧', caseId: 'c8', caseNo: '8', title: '공실 중대형 상가 → 공유오피스·무인 스터디/취미 공간·소형 근생 분할', desc: '11월 낙찰률 19.5% 저점 구간에서 주차·위반건축물 없는 급매·다회 유찰 물건을 선별합니다.', checkLabel: '사전 검토:', check: '500㎡ 이상 변경 시 에너지절약계획서 · 주차장법 시행령 제6조(다가구 전환 시 예외 제외)' }
+    ],
+    sources: [
+      { name: '매일경제', label: '전국 경매 33만 건 보도', url: 'https://www.mk.co.kr/news/realestate/12243543' },
+      { name: '빌딩로그인', label: '3분기 수도권 지식산업센터 낙찰가율 44.7% 분석', url: 'https://bdlogin.co.kr/insight/knowledge-industry-center-investment-auction-2026-q3' },
+      { name: '그린리모델링 이자지원 안내', label: '민간건축물 그린리모델링 이자지원', url: 'https://carbon-reducing-city.com/private-green-remodeling-interest-support/' }
+    ],
+    disclaimer: '공개 자료 기반 시뮬레이션·참고 자료이며 실제 입찰·공사 전 등기부·매각물건명세서·조례·금융기관 한도 원문 확인 필수. 유료 경매 플랫폼 실명·무단 수집 미사용.'
+  };
 
   /* ============================================================
    * 4. 자금조달 5구조
@@ -677,11 +928,11 @@
     {
       id: 'green', group: 'global', icon: 'ic-shield', tint: 'teal', origin: '글로벌 · 유럽 EU Green Retrofit · 에너지 보조금 스태킹',
       title: 'Green Retrofit & Subsidy Stacking — 친환경 리트로핏·지원 결합',
-      body: '단열·창호·냉난방·태양광·조명을 성능 중심으로 개선하고, 에너지·리모델링 지원사업·세제·저리자금을 조합(스태킹)해 순투자비를 낮추는 전략입니다. 보조금은 사업명·요건·한도가 매년 달라지므로 공고 시점의 공식 공고문을 확인해야 합니다.',
+      body: '단열·창호·냉난방·태양광·조명을 성능 중심으로 개선하고, 에너지·리모델링 지원사업·세제·저리자금을 조합(스태킹)해 순투자비를 낮추는 전략입니다. 보조금은 사업명·요건·한도가 매년 달라지므로 공고 시점의 공식 공고문을 확인해야 합니다. 2026-12-28 기준 민간건축물 그린리모델링 이자지원(국토부 2026-876호 · 예산 80억 원 소진 시까지)이 재개되어 2016.1.1 이전 사용승인 건물은 성능개선 20~30% 4.5% · 30%+ 5.5% 이차보전(비주거 최대 200억 원, 사업자 선신청 필수)을 신청할 수 있습니다 — 실제 요건·기한은 공고 원문 확인.',
       formula: '순투자비 = 설비비 − 보조금 − 세제·저리 이자 절감 − 에너지 절감액',
       steps: ['노후 설비·에너지 사용량 진단', '성능 개선 항목별 비용·절감액 산정', '지원사업·세제·저리자금 요건 대조', '보조금 확정 전후로 자금조달 구조 확정'],
       liveFn: null,
-      foot: ['정책자금 2.8% 가정 구조 연계', '공고·요건 변동 주의'],
+      foot: ['정책자금 2.8% 가정 구조 연계', '그린리모델링 이자지원 4.5~5.5% (2026-12-28 재개)', '공고·요건 변동 주의'],
       apply: { action: 'apply-structure', struct: 'gov', label: '정책 연계 구조 계산기 적용' }
     },
     {
@@ -741,6 +992,18 @@
    * ============================================================ */
   var CHANGELOG = [
     {
+      version: 'v1.1.0', date: '2026-12-28 (월)', type: '근거·케이스 3선 반영', pending: false,
+      items: [
+        '【새 탭】 시장·지원 근거 — 금리·경락잔금대출 동향, 유찰률·낙찰가율 동향, 리모델링·용도변경 지원 공고, 신규 추천 케이스 3선, 출처 & 유의 문구. 대시보드 상단에 최신 근거 요약 카드 추가.',
+        '금리·경락잔금대출: 한국은행 기준금리 3.25% · 신규 주담대 평균 4.98%(12월 5대 은행 변동 4.46~6.62%) · 스트레스 DSR 수도권·규제지역 +3.0%p / 지방 +0.75%p(2027-06-30 연장) · 주택매매사업자 LTV 수도권·규제지역 0% / 지방 비규제 60% · 상가·오피스·토지 등 비주택은 주택 LTV 규제 외 금융사 담보·사업성 심사.',
+        '유찰률·낙찰가율: 1~11월 전국 경매 332,116건(20년 만의 최다 · 매각가율 50%대 추락) · 11월 업무·상업 10,002건(낙찰률 19.5%) · 토지 9,181건(낙찰률 15.5% · 낙찰가율 38.9%) · 3분기 수도권 지식산업센터 낙찰가율 44.7%(낙찰률 18.5%) · 12월 3주 평균 64.0%(2회 유찰 60.8% · 3회+ 44.8%).',
+        '리모델링·용도변경 지원 공고: ① 민간건축물 그린리모델링 이자지원 재개(국토부 2026-876호 · 예산 80억 원 소진 시까지 · 2016.1.1 이전 사용승인 · 비주거 최대 200억 원 · 성능개선 20~30% 4.5% / 30%+ 5.5% 이차보전 · 사업자 선신청 필수) ② 화성시 2027 녹색건축물 조성 지원(15년+ 노후 주택·상가주택 주거부 · 공사비 50% · 최대 1,000만 원 · 12/31 18:00 마감) ③ 건축법 시행령 제6조(15년+ 리모델링 심의 시 연면적 20% 증축·외벽 단열 면적 제외 검토).',
+        '신규 밸류애드 케이스 3선(케이스 6~8) 추가: ⑥ 지식산업센터 반값 낙찰 → 실수요 소형 스튜디오/창고형 임대 전환 ⑦ 지방 비규제 노후 상가주택(2016년 이전) → 그린리모델링 이자지원 결합 밸류업 ⑧ 공실 중대형 상가 → 공유오피스·무인 스터디/취미 공간·소형 근생 분할. 각 카드에 추천 사유·타임라인·자금조달·비용 명세·수익 구조·리스크 + 계산기 원클릭 불러오기.',
+        '그린 리트로핏 플레이북에 2026-12-28 재개된 그린리모델링 이자지원(4.5~5.5%) 내용 반영. 기존 5선·계산기·자금조달 5구조·용도변경·분석기·스트레스 테스트·A4 브리프·PWA 설치 버튼·앱 안내 유지.',
+        '출처: 매일경제(mk.co.kr/news/realestate/12243543) · 빌딩로그인(bdlogin.co.kr) · 그린리모델링 이자지원 안내(carbon-reducing-city.com). 서비스워커 캐시 auction-rebirth-shell-v1.1.0 갱신.'
+      ]
+    },
+    {
       version: 'v1.0.0', date: '2026-12-22 (화)', type: '최초 공개', pending: false,
       items: [
         '10+ 핵심 모듈 공개: 대시보드 · 환골탈태 5선 · 원스톱 계산기 · 자금조달 5구조 · 용도변경·공사비 · 밸류애드 플레이북 · 내 관심 물건 분석기 · 스트레스 테스트 · A4 1페이지 브리프 · 업데이트 로그 · 준법·한계.',
@@ -753,7 +1016,7 @@
       ]
     },
     {
-      version: 'v1.1 (예정)', date: '다음 월·목 정기 점검 (예정 · 미확정)', type: '예정', pending: true,
+      version: 'v1.2 (예정)', date: '다음 월·목 정기 점검 (예정 · 미확정)', type: '예정', pending: true,
       items: [
         '사용자 피드백 반영 및 오류·표현 점검 (매주 월요일 08:00 점검 예정).',
         '공개 기준 변경 반영: 취득세율·대출 금리·정책자금 공고 등 공개 기준 재확인 (매주 목요일 08:00 점검 예정).',
@@ -997,9 +1260,10 @@
   }
 
   function renderCases() {
-    var wrap = $('caseList');
-    if (!wrap) return;
-    wrap.innerHTML = CASES.map(function (c) {
+    var wrapOld = $('caseList'), wrapNew = $('caseListNew');
+    if (!wrapOld && !wrapNew) return;
+    var htmlOld = '', htmlNew = '';
+    CASES.forEach(function (c) {
       var s = c.state, m = computeMetrics(s);
       var sumReno = c.capex.reno.reduce(function (a, b) { return a + b.amount; }, 0);
       var sumPermit = c.capex.permit.reduce(function (a, b) { return a + b.amount; }, 0);
@@ -1018,7 +1282,7 @@
         '<div class="case-head">' +
         '<span class="case-ic">' + icon(c.icon) + '</span>' +
         '<div class="case-title">' +
-        '<span class="case-rank">🏆 케이스 ' + c.no + ' · ' + esc(c.badge) + '</span><span class="badge amber">공개 기준 분석 예시 · 시뮬레이션 케이스</span>' +
+        '<span class="case-rank">' + (c.isNew ? '🆕' : '🏆') + ' 케이스 ' + c.no + ' · ' + esc(c.badge) + '</span><span class="badge amber">공개 기준 분석 예시 · 시뮬레이션 케이스</span>' + (c.isNew ? '<span class="badge em">2026-12-28 신규</span>' : '') +
         '<h4>' + esc(c.title) + '</h4>' +
         '<div class="case-tag">' + esc(c.tagline) + '</div>' +
         '</div>' +
@@ -1093,8 +1357,10 @@
         '<ul class="tick-list">' + c.risk.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>' +
         '<div class="case-note">※ 위 수치는 모두 공개 기준 가정과 입력값으로 계산한 참고 예시(세전·정액 가정)이며 실제 물건·시세·대출·인허가 결과와 다를 수 있습니다. 원금·수익을 보장하지 않으며 투자 권유가 아닙니다. 실제 입찰 전 대법원 경매정보(courtauction.go.kr)·토지이음(eum.go.kr)·등기부등본·건축물대장·은행에서 직접 확인하세요.</div>' +
         '</div></article>';
-      return html;
-    }).join('');
+      if (c.isNew) htmlNew += html; else htmlOld += html;
+    });
+    if (wrapOld) wrapOld.innerHTML = htmlOld;
+    if (wrapNew) wrapNew.innerHTML = htmlNew;
   }
 
   function renderKrPatterns() {
@@ -1104,6 +1370,39 @@
       return '<div class="kp-card"><span class="kp-ic">' + icon(p.icon) + '</span><b>' + esc(p.title) + '</b><p>' + esc(p.desc) + '</p>' +
         '<div class="kp-meta">' + p.meta.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>';
     }).join('');
+  }
+
+  /* ============================================================
+   * 11-B. 렌더 — 2026-12-28 최신 시장·지원 근거
+   * ============================================================ */
+  function renderEvidence() {
+    var el = $('evidenceBody');
+    if (!el) return;
+    function evStats(list) {
+      return '<div class="ev-grid">' + list.map(function (x) {
+        return '<div class="kpi ' + x.cls + '"><div class="k-top">' + esc(x.k) + '</div><div class="k-val">' + esc(x.v) + '</div><div class="k-sub">' + esc(x.s) + '</div></div>';
+      }).join('') + '</div>';
+    }
+    var html = '';
+    html += '<div class="ev-sec"><h4 class="pb-section-title ev-title">' + esc(EVIDENCE.rate.title) + ' <span class="badge sky">' + esc(EVIDENCE.rate.badge) + '</span></h4>' +
+      evStats(EVIDENCE.rate.stats) + '<div class="mini-note">' + esc(EVIDENCE.rate.note) + '</div></div>';
+    html += '<div class="ev-sec"><h4 class="pb-section-title ev-title">' + esc(EVIDENCE.market.title) + ' <span class="badge indigo">' + esc(EVIDENCE.market.badge) + '</span></h4>' +
+      evStats(EVIDENCE.market.stats) + '<div class="mini-note">' + esc(EVIDENCE.market.note) + '</div></div>';
+    html += '<div class="ev-sec"><h4 class="pb-section-title ev-title">3. 리모델링 · 용도변경 지원 공고 <span class="badge em">공고 원문 확인 필수</span></h4><div class="ev-support-grid">' +
+      EVIDENCE.support.map(function (sp) {
+        var btn = sp.caseId ? '<button type="button" class="btn primary sm" data-action="load-case" data-case="' + sp.caseId + '">' + icon('ic-calc') + esc(sp.caseLabel) + '</button>' : '';
+        return '<article class="ev-support" data-ev-support="' + esc(sp.num) + '"><div class="ev-support-head"><span class="ev-num">' + esc(sp.num) + '</span><div><b>' + esc(sp.title) + '</b><span class="badge ' + sp.tone + '">' + esc(sp.badge) + '</span></div></div><ul class="tick-list">' +
+          sp.items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>' + btn + '</article>';
+      }).join('') + '</div></div>';
+    html += '<div class="ev-sec"><h4 class="pb-section-title ev-title">4. 신규 환골탈태 추천 케이스 3선 <span class="badge amber">시뮬레이션 기준 · 2026-12-28</span></h4><div class="ev-case-grid">' +
+      EVIDENCE.newCases.map(function (nc) {
+        return '<article class="ev-case" data-ev-case="' + nc.caseId + '"><span class="badge amber">' + esc(nc.no) + ' 신규 케이스</span><b>' + esc(nc.title) + '</b><p>' + esc(nc.desc) + '</p><div class="ev-check"><b>' + esc(nc.checkLabel) + '</b> ' + esc(nc.check) + '</div><button type="button" class="btn primary sm" data-action="load-case" data-case="' + nc.caseId + '">' + icon('ic-calc') + '케이스 ' + esc(nc.caseNo) + ' 계산기에 불러오기</button></article>';
+      }).join('') + '</div></div>';
+    html += '<div class="ev-sec"><h4 class="pb-section-title ev-title">5. 출처 &amp; 유의 문구 <span class="badge slate">공개 자료</span></h4><ul class="ev-sources">' +
+      EVIDENCE.sources.map(function (src) {
+        return '<li><b>' + esc(src.name) + '</b> — ' + esc(src.label) + ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.url) + '</a></li>';
+      }).join('') + '</ul><div class="ev-disclaimer">⚠️ ' + esc(EVIDENCE.disclaimer) + '</div></div>';
+    el.innerHTML = html;
   }
 
   /* ============================================================
@@ -1521,7 +1820,7 @@
     function kv(a, b) { return '<tr><td style="text-align:left">' + a + '</td><td><b>' + b + '</b></td></tr>'; }
 
     var html = '<div class="ps-head">' +
-      '<div class="ps-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-logo"></use></svg><div><b>경매 환골탈태</b><small>투자·리모델링 1페이지 브리프 · Auction Rebirth v1.0</small></div></div>' +
+      '<div class="ps-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-logo"></use></svg><div><b>경매 환골탈태</b><small>투자·리모델링 1페이지 브리프 · Auction Rebirth v1.1</small></div></div>' +
       '<div class="ps-meta">작성일 ' + esc(dateStr) + ' · 작성자 ' + esc(author) + '<br>' + esc(loc) + '</div>' +
       '</div>' +
       '<h2>' + esc(d.name || '경매 물건 전환 브리프') + '</h2>' +
@@ -1597,7 +1896,7 @@
       '<li>출구전략 — 주변 시세·임대료·공실률·매각 기간</li>' +
       '</ol></div>' +
 
-      '<div class="ps-disclaimer">⚠️ 본 브리프는 입력값과 공개 기준 가정으로 계산한 참고용 시뮬레이션이며 실제 시세·대출 한도·금리·세금·인허가 결과와 다를 수 있습니다. 원금과 수익을 보장하지 않으며 투자 권유·법률·세무·감정평가 자문이 아닙니다. 실제 입찰 전 대법원 경매정보(courtauction.go.kr)·토지이음(eum.go.kr)·등기부등본·건축물대장·은행·관할 지자체에서 직접 확인하세요. · 경매 환골탈태(Auction Rebirth) v1.0 · 외부 전송 0건 · ' + esc(dateStr) + '</div>';
+      '<div class="ps-disclaimer">⚠️ 본 브리프는 입력값과 공개 기준 가정으로 계산한 참고용 시뮬레이션이며 실제 시세·대출 한도·금리·세금·인허가 결과와 다를 수 있습니다. 원금과 수익을 보장하지 않으며 투자 권유·법률·세무·감정평가 자문이 아닙니다. 실제 입찰 전 대법원 경매정보(courtauction.go.kr)·토지이음(eum.go.kr)·등기부등본·건축물대장·은행·관할 지자체에서 직접 확인하세요. · 경매 환골탈태(Auction Rebirth) v1.1 · 외부 전송 0건 · ' + esc(dateStr) + '</div>';
     $('printSheet').innerHTML = html;
   }
 
@@ -1943,6 +2242,7 @@
     applyFont();
     renderKrPatterns();
     renderCases();
+    renderEvidence();
     renderChangelog();
     renderAll();
     syncCalcInputs();
