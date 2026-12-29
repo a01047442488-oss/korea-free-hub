@@ -1,5 +1,5 @@
 /* ============================================================
- * 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 — imdesk.js
+ * 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 — imdesk.js
  * 「🧾 공실 IM·담보검토」 탭 (17번째 탭)
  * · ① 공실 상가 재생 매각 IM ② 매수·경매 저가 선점 투자분석(BUY·HOLD·PASS)
  *   ③ 리모델링·담보 사전검토 참고자료
@@ -488,7 +488,7 @@
     var L = [];
     L.push('# ' + m.track.doc + ' — ' + (m.f.Name || '매물명 미입력'));
     L.push('');
-    L.push('작성일 ' + todayISO() + ' · 공실 상가 재생 프로젝트 v1.4 · 규칙 기반 참고용 초안 · 외부 부동산 API 미연동');
+    L.push('작성일 ' + todayISO() + ' · 공실 상가 재생 프로젝트 v1.5 · 규칙 기반 참고용 초안 · 외부 부동산 API 미연동');
     L.push('');
     L.push('## 0. 커버레터');
     L.push(coverLetter(m));
@@ -567,13 +567,13 @@
     L.push('- 외부 부동산 시스템·실거래가·시세·공시 API를 실시간으로 연동하지 않았습니다. 공식 포털에서 직접 조회한 뒤 확인 체크해 주세요.');
     L.push('- RE:CORE 신청 주체는 광역지자체이며 선정·지원금·수익을 보장하지 않습니다. 「도심 유휴 상가·업무시설 주거전환 특별법안」은 심의 중 법안으로 확정 법령이 아닙니다.');
     L.push('- 출처 4유형: ' + pill('사용자 입력') + ' ' + pill('공적 원자료 확인') + ' ' + pill('산식 계산') + ' ' + pill('참고 가정'));
-    L.push('- 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 · ' + todayISO());
+    L.push('- 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 · ' + todayISO());
     return L.join('\n');
   }
 
   function printHtml(m, sc, vd) {
     var td = todoList(m), rd = sc.rd, ab = m.ab;
-    var h = '<div class="ps-top"><h1>' + esc(m.track.doc) + '</h1><div class="ps-sub">' + esc(m.f.Name || '매물명 미입력') + ' · ' + (m.area > 0 ? m.area + '㎡' : '') + '<br>작성일 ' + todayISO() + ' · 공실 상가 재생 프로젝트 v1.4 · 참고용 초안(외부 API 미연동)</div></div>';
+    var h = '<div class="ps-top"><h1>' + esc(m.track.doc) + '</h1><div class="ps-sub">' + esc(m.f.Name || '매물명 미입력') + ' · ' + (m.area > 0 ? m.area + '㎡' : '') + '<br>작성일 ' + todayISO() + ' · 공실 상가 재생 프로젝트 v1.5 · 참고용 초안(외부 API 미연동)</div></div>';
     h += '<div class="ps-note">' + esc(vd.label + ' — ' + vd.line) + '</div>';
     h += '<h2>커버레터</h2><p>' + esc(coverLetter(m)) + '</p>';
     h += '<h2>1. 종합 점수 (7축 합계 100) — ' + sc.total + ' / 100 · 등급 ' + sc.grade + ' (' + esc(sc.gdesc) + ')</h2><table>';
@@ -611,7 +611,7 @@
     td.extra.forEach(function (x) { h += '<tr><th>추가 실사</th><td>' + esc(x) + '</td></tr>'; });
     h += '</table>';
     h += '<h2>7. 정책수혜 적합도 (정부 로드맵·RE:CORE 연동)</h2><p>' + (rd.exists ? 'RE:CORE 요건 ' + rd.reqOk + '/4 · 참고 가점 ' + rd.pts + '/' + rd.maxPts + ' · 주거전환 14 체크 ' + rd.chkDone + '/14' : '로드맵 자가진단 미입력 — 정부 로드맵·RE:CORE 탭에서 채우면 자동 반영') + '</p>';
-    h += '<p class="ps-foot">※ 이 문서는 입력한 숫자·확인 체크·정부 로드맵 자가진단값만으로 만든 규칙 기반 참고용 초안이며, 감정평가·투자권유·법률·세무 자문이 아닙니다. 외부 부동산 API 미연동(공식 포털 원클릭 조회). RE:CORE 신청 주체는 광역지자체이고 선정·지원금·수익을 보장하지 않습니다. 계약 전 등기부등본·건축물대장·실거래가·현장 확인과 전문가 검토를 직접 해 주세요. · 공실 상가 재생 프로젝트 v1.4 · ' + todayISO() + '</p>';
+    h += '<p class="ps-foot">※ 이 문서는 입력한 숫자·확인 체크·정부 로드맵 자가진단값만으로 만든 규칙 기반 참고용 초안이며, 감정평가·투자권유·법률·세무 자문이 아닙니다. 외부 부동산 API 미연동(공식 포털 원클릭 조회). RE:CORE 신청 주체는 광역지자체이고 선정·지원금·수익을 보장하지 않습니다. 계약 전 등기부등본·건축물대장·실거래가·현장 확인과 전문가 검토를 직접 해 주세요. · 공실 상가 재생 프로젝트 v1.5 · ' + todayISO() + '</p>';
     return h;
   }
 

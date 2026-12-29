@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>필지가설계3D v6.0 — 정밀 3D 도면·CAD 치수선·공사비 10단계 견적·수익·일조·법규 재검증·자재 발주량 계산기</title>
-<meta name="description" content="필지가설계3D v6.0 — 주소·지번, 건축 스타일 6종, 규모 계획 딱 3가지만 고르면 용도지역 21종 법정 건폐율·용적률과 9개 지자체 도시계획조례를 근거 조항·원문 링크와 함께 자동 반영해 건축 CG 감성의 정밀 3D 조감도(다층 창호·발코니·캐노피·옥상 설비·외장 패턴·시간대 하늘·노을 점등 창호·도로·보도·가로등·차량·조경수)를 보여 주고, CAD 치수선·평면 배치도·CAD 선도면·태양·그림자·일조권 사선·A/B/C 비교·PNG/A4 리포트·공사비 10단계 사양 견적기(참고 추정치·BOM CSV·HTML 견적 참고표)·시공사 견적서 감별기를 무료로 제공하는 오프라인 PWA 웹앱. 토지이음 결과 텍스트 스마트 자동 인식 지원. v6.0 신규: 수익·일조·법규 3축 재검증 리포트, 현장 사진·메모 기반 자재 발주량·로스율·시공 단가 비교표.">
+<title>필지가설계3D v6.1 — 정밀 3D 도면·CAD 치수선·공사비 10단계 견적·수익·일조·법규 재검증·자재 발주량·인허가·보완 자동화</title>
+<meta name="description" content="필지가설계3D v6.1 — 주소·지번, 건축 스타일 6종, 규모 계획 딱 3가지만 고르면 용도지역 21종 법정 건폐율·용적률과 9개 지자체 도시계획조례를 근거 조항·원문 링크와 함께 자동 반영해 건축 CG 감성의 정밀 3D 조감도(다층 창호·발코니·캐노피·옥상 설비·외장 패턴·시간대 하늘·노을 점등 창호·도로·보도·가로등·차량·조경수)를 보여 주고, CAD 치수선·평면 배치도·CAD 선도면·태양·그림자·일조권 사선·A/B/C 비교·PNG/A4 리포트·공사비 10단계 사양 견적기(참고 추정치·BOM CSV·HTML 견적 참고표)·시공사 견적서 감별기를 무료로 제공하는 오프라인 PWA 웹앱. 토지이음 결과 텍스트 스마트 자동 인식 지원. v6.1 신규: 📋 인허가·보완 자동화(관할 지자체 프리셋 6종 · 인허가 트랙 6종 · 자동 서류 체크리스트 · 보완 요청 방어 8선 · D-Day 트래커 · 1장 인허가 브리프 복사·A4 저장), 수익·일조·법규 3축 재검증 리포트, 현장 사진·메모 기반 자재 발주량·로스율·시공 단가 비교표.">
 <meta name="theme-color" content="#0F233D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -660,7 +660,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .ct-total>strong{font-size:22px}
 }
 
-/* ============ v5.0 · 정밀 도면 뷰어 · 치수선 토글 ============ */
+/* ============ v6.1 · 정밀 도면 뷰어 · 치수선 토글 ============ */
 .v-left{display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none;min-width:0}
 .v-left .view-presets,.v-toolrow{pointer-events:auto}
 .v-toolrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -681,7 +681,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   body{background:#fff}
 }
 
-/* ============ v6.0 · 기준 검증 시뮬레이터 · 자재 발주 계산기 ============ */
+/* ============ v6.1 · 기준 검증 시뮬레이터 · 자재 발주 계산기 ============ */
 .vfy-wrap,.mat-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;align-items:start}
 .vfy-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;min-width:0}
 .vfy-card h3{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -734,6 +734,80 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   #tabbar .tab i{font-size:12px}
 }
 @media (max-width:380px){ #tabbar .tab{font-size:9px} }
+/* ============ v6.1 · 📋 인허가·보완 자동화 ============ */
+.pmt-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:14px;align-items:start}
+.pmt-wrap2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:start;margin-top:14px}
+.pmt-card{margin-top:14px}
+.pmt-ctx{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.pmt-ctx span{display:inline-flex;align-items:center;gap:3px;background:var(--sky);border:1px solid #CFE0F0;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+.pmt-ctx span b{font-weight:800}
+.pmt-presets{display:flex;flex-wrap:wrap;gap:6px}
+.pmt-preset{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;color:var(--navy);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.pmt-preset[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pmt-preset:hover{border-color:var(--gold)}
+.pmt-tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pmt-track{border:1px solid var(--line2);background:#fff;border-radius:11px;padding:9px 10px;text-align:left;transition:border-color .15s, box-shadow .15s, background .15s;min-width:0}
+.pmt-track b{display:block;font-size:12.5px;font-weight:800;color:var(--navy);line-height:1.25}
+.pmt-track small{display:block;font-size:10px;color:var(--muted);margin-top:2px;line-height:1.35;font-weight:600}
+.pmt-track[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(180deg,#FFFDF8,#FBF5E9);box-shadow:0 0 0 1px var(--gold),0 6px 14px -10px rgba(184,147,74,.7)}
+.pmt-track[aria-pressed=true] b{color:#7A5A17}
+.pmt-prog{height:9px;border-radius:999px;background:#EEEAE1;overflow:hidden;margin:2px 0 4px}
+.pmt-prog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#3E8A74,var(--sage));transition:width .2s}
+.pmt-docs{display:grid;gap:6px;margin-top:4px;max-height:520px;overflow-y:auto;padding-right:2px}
+.pmt-doc{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:8px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff;min-width:0}
+.pmt-doc.is-reject{border-color:#E7BEB3;background:#FFF7F5}
+.pmt-doc b{display:block;font-size:12px;font-weight:800;color:var(--navy);line-height:1.3}
+.pmt-doc small{display:block;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:1px;font-weight:600}
+.pmt-doc em{display:inline-block;font-style:normal;margin-top:3px;font-size:9.5px;font-weight:800;color:#7A5A17;background:var(--gold-soft);border-radius:6px;padding:1px 6px;line-height:1.5}
+.pmt-doc select{border:1px solid var(--line2);border-radius:9px;padding:7px 5px;font-size:11px;font-weight:800;color:var(--navy);width:100%;min-width:0}
+.pmt-doc select.st-todo{background-color:#fff}
+.pmt-doc select.st-doing{background-color:#FBF1DC;border-color:#EBD3A0;color:#8A5A10}
+.pmt-doc select.st-done{background-color:var(--sage-soft);border-color:#BFDCCF;color:var(--sage)}
+.pmt-doc select.st-reject{background-color:#FBE5DF;border-color:#E7BEB3;color:var(--danger)}
+.pmt-defs{display:grid;gap:6px}
+.pmt-def{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff;cursor:pointer}
+.pmt-def input{width:18px;height:18px;margin:2px 0 0;accent-color:#2F6F5E}
+.pmt-def b{display:block;font-size:12px;font-weight:800;color:var(--navy)}
+.pmt-def small{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;font-weight:600;margin-top:1px}
+.pmt-def.on{background:var(--sage-soft);border-color:#BFDCCF}
+.pmt-rejform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.pmt-rejform .pmt-span2{grid-column:1/-1}
+.pmt-rej{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:start;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff;margin-top:6px;min-width:0}
+.pmt-rej.done{background:var(--paper);opacity:.82}
+.pmt-rej b{display:block;font-size:12px;font-weight:800;color:var(--navy);line-height:1.35}
+.pmt-rej small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.45;word-break:break-word}
+.pmt-rej-acts{display:flex;gap:4px;flex-direction:column}
+.pmt-rej-acts button{border:1px solid var(--line2);background:#fff;border-radius:8px;font-size:10.5px;font-weight:700;padding:4px 7px;color:var(--navy);white-space:nowrap}
+.pmt-dday{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800;white-space:nowrap;line-height:1.3}
+.pmt-dday.ok{background:var(--sage-soft);color:var(--sage)}
+.pmt-dday.warn{background:#FBF1DC;color:#8A5A10}
+.pmt-dday.over{background:#FBE5DF;color:var(--danger)}
+.pmt-dday.done{background:#EEF2F7;color:var(--navy2)}
+.pmt-brief{white-space:pre-wrap;font-family:inherit;font-size:11.5px;line-height:1.62;color:#33404F;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 0;overflow-x:auto;max-height:420px;overflow-y:auto}
+.pmt-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pmt-links a{text-decoration:none}
+.pmt-note{padding:9px 11px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:10px;font-size:11px;line-height:1.6;color:#5E4A1F;font-weight:600;margin-top:8px}
+.pmt-note b{color:#4A3810}
+.pmt-legend{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:6px}
+.pmt-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.pmt-legend .g-todo{background:#fff;border:1px solid var(--line2)}
+.pmt-legend .g-doing{background:#FBF1DC;border:1px solid #EBD3A0}
+.pmt-legend .g-done{background:var(--sage-soft);border:1px solid #BFDCCF}
+.pmt-legend .g-reject{background:#FBE5DF;border:1px solid #E7BEB3}
+@media (max-width:1080px){
+  .pmt-wrap,.pmt-wrap2{grid-template-columns:1fr}
+  .pmt-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pmt-docs{max-height:none}
+  #tabbar{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #tabbar::-webkit-scrollbar{display:none}
+  #tabbar .tab{flex:1 0 auto;min-width:46px}
+}
+@media (max-width:380px){
+  .pmt-tracks{grid-template-columns:1fr}
+  .pmt-doc{grid-template-columns:minmax(0,1fr) 92px}
+  .pmt-rejform{grid-template-columns:1fr}
+}
+
 </style>
 
 <script src="../shared/pwa-install.js" defer data-app="필지가설계3D" data-no-fab="1"></script>
@@ -744,7 +818,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0F233D"/><circle cx="36.5" cy="11.5" r="5" fill="#E2C276"/><path d="M9 31.5 20 26l10 5.5v9L20 46 9 40.5z" fill="#2F6F5E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M30 31.5 20 26v14.5l10-5.5z" fill="#2C547E" transform="translate(0,-5) scale(.92) translate(2 2)"/><path d="M20 21l10 5.5L20 32l-10-5.5z" fill="#D4B06B" transform="translate(0,-5) scale(.92) translate(2 2)"/></svg>
     <div class="brand-txt">
       <h1>필지가설계<span>3D</span></h1>
-      <p>PILJI STUDIO 3D v6.0 · 정밀 3D 도면 · CAD 치수선 · 견적 · 검증 시뮬레이션 · 자재 발주</p>
+      <p>PILJI STUDIO 3D v6.1 · 정밀 3D 도면 · CAD 치수선 · 견적 · 검증 · 자재 · 인허가 자동화</p>
     </div>
   </div>
   <div class="top-actions">
@@ -755,10 +829,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 <!-- ===== 다모아0원 온보딩 안내 카드 (pgGuideBox · pgg-*) ===== -->
 <div class="pgg-wrap">
-<section id="pgGuideBox" class="pgg" data-pgg-folder="pilji-studio-3d" aria-label="필지가설계3D v5.0 처음 사용 안내">
+<section id="pgGuideBox" class="pgg" data-pgg-folder="pilji-studio-3d" aria-label="필지가설계3D v6.1 처음 사용 안내">
   <div class="pgg-head">
     <div class="pgg-head-txt">
-      <span class="pgg-kicker">처음 오셨나요? · 필지가설계3D v5.0 1분 안내</span>
+      <span class="pgg-kicker">처음 오셨나요? · 필지가설계3D v6.1 1분 안내</span>
       <h2 class="pgg-title">주소·지번, 스타일, 규모 3가지만 고르면 건축사무소급 정밀 3D 도면 — CAD 치수선·평면 배치도·견적까지</h2>
     </div>
     <button type="button" class="pgg-toggle" id="pgGuideToggle" aria-expanded="true" aria-controls="pgGuideBody">접기</button>
@@ -767,7 +841,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="pgg-grid">
       <section class="pgg-block">
         <h3 class="pgg-h"><span class="pgg-chip">1</span>이 플랫폼은?</h3>
-        <p class="pgg-p">필지가설계3D v5.0은 <strong>3단계 간편 입력</strong>만으로 용도지역 21종의 법정 건폐율·용적률과 <strong>9개 지자체(서울·부산·대구·인천·제주·수원·성남·포항·경주) 도시계획조례</strong>를 자동 반영해 3D 가설계를 보여 주는 무료 웹 앱이에요. 주소·지번에 지자체 키워드를 넣으면 조례가 <strong>자동 적용</strong>되고, 토지이음 화면을 복사해 붙여넣으면 <strong>용도지역·대지면적을 스마트 자동 인식</strong>해요. 건축 스타일 6종 3D 매스, 태양·그림자, 정북 일조권 사선(2026.11.12 시행), 공사비 시뮬레이터, <strong>A/B/C안 한눈에 비교</strong>, 손님 브리핑용 3D PNG·A4 리포트까지 한 화면에서 쓰고, 모든 계산은 이 브라우저 안에서만 처리돼요. <strong>v5.0 신규:</strong> 다층 창호·멀리언·반사광·커튼·창턱, 층간 슬래브 띠·옥상 파라펫·두겁·옥탑·HVAC·태양광·루프탑 데크·미니 풀, 입체 발코니·캐노피·양개 유리문·스트라이프 어닝·외장 줄눈 패턴까지 살린 <strong>건축 CG 감성 정밀 3D 외관</strong>(스타일 6종 개성화), 시간대별 하늘·노을 골든아워·저녁 점등 창호, 도로·연석·보도·횡단보도·가로등·주차 번호판·3D 차량·다층 조경수·생울타리, <strong>CAD 치수선 토글</strong>(대지 가로·세로·전면/측면 이격·건물 높이), 건축사사무소 스타일 <strong>평면 배치도</strong>(대지 경계·이격선 점선·지붕 해칭·계단실/출입구 화살표·주차 구획 번호·조경 해칭·방위표·스케일 바·요약 스탬프)와 <strong>CAD 선도면</strong>(외곽선·창호·치수선·층고 보조선)을 더했어요. <strong>v4.0 기능:</strong> 현재 연면적·스타일에 바로 연동되는 <strong>공사비 10단계 사양 견적기</strong>(Lv.1 인허가 최소 충족~Lv.10 최고급 하이엔드, 공종별 사양·참고 단가·±12% 범위·VAT 토글·BOM CSV·HTML 견적 참고표)와 <strong>시공사 견적서 감별기</strong>(‘일식’ 뭉뚱그리기·누락 공종·과다/저가 신호등·업체에 보낼 확인 질문 리스트 복사)를 더했어요. <strong>v6.0 신규:</strong> 현재 설계(대지·연면적·층수·용도지역·조례·일조권 사선)를 그대로 불러와 <strong>수익·일조·법규 3축을 다시 계산하고 오류·누락을 잡아내는 재검증 리포트</strong>(통과·주의·오류·누락 항목별 점검·A4 저장)와 <strong>현장 사진·손글씨 메모에서 치수를 읽어 자재 발주량·로스율·업체 3곳 시공 단가를 비교하는 자재 발주 계산기</strong>(BOM CSV·A4 저장)를 더했어요.</p>
+        <p class="pgg-p">필지가설계3D v6.1은 <strong>3단계 간편 입력</strong>만으로 용도지역 21종의 법정 건폐율·용적률과 <strong>9개 지자체(서울·부산·대구·인천·제주·수원·성남·포항·경주) 도시계획조례</strong>를 자동 반영해 3D 가설계를 보여 주는 무료 웹 앱이에요. 주소·지번에 지자체 키워드를 넣으면 조례가 <strong>자동 적용</strong>되고, 토지이음 화면을 복사해 붙여넣으면 <strong>용도지역·대지면적을 스마트 자동 인식</strong>해요. 건축 스타일 6종 3D 매스, 태양·그림자, 정북 일조권 사선(2026.11.12 시행), 공사비 시뮬레이터, <strong>A/B/C안 한눈에 비교</strong>, 손님 브리핑용 3D PNG·A4 리포트까지 한 화면에서 쓰고, 모든 계산은 이 브라우저 안에서만 처리돼요. <strong>v5.0 추가 기능:</strong> 다층 창호·멀리언·반사광·커튼·창턱, 층간 슬래브 띠·옥상 파라펫·두겁·옥탑·HVAC·태양광·루프탑 데크·미니 풀, 입체 발코니·캐노피·양개 유리문·스트라이프 어닝·외장 줄눈 패턴까지 살린 <strong>건축 CG 감성 정밀 3D 외관</strong>(스타일 6종 개성화), 시간대별 하늘·노을 골든아워·저녁 점등 창호, 도로·연석·보도·횡단보도·가로등·주차 번호판·3D 차량·다층 조경수·생울타리, <strong>CAD 치수선 토글</strong>(대지 가로·세로·전면/측면 이격·건물 높이), 건축사사무소 스타일 <strong>평면 배치도</strong>(대지 경계·이격선 점선·지붕 해칭·계단실/출입구 화살표·주차 구획 번호·조경 해칭·방위표·스케일 바·요약 스탬프)와 <strong>CAD 선도면</strong>(외곽선·창호·치수선·층고 보조선)을 더했어요. <strong>v4.0 기능:</strong> 현재 연면적·스타일에 바로 연동되는 <strong>공사비 10단계 사양 견적기</strong>(Lv.1 인허가 최소 충족~Lv.10 최고급 하이엔드, 공종별 사양·참고 단가·±12% 범위·VAT 토글·BOM CSV·HTML 견적 참고표)와 <strong>시공사 견적서 감별기</strong>(‘일식’ 뭉뚱그리기·누락 공종·과다/저가 신호등·업체에 보낼 확인 질문 리스트 복사)를 더했어요. <strong>v6.0 기능:</strong> 현재 설계(대지·연면적·층수·용도지역·조례·일조권 사선)를 그대로 불러와 <strong>수익·일조·법규 3축을 다시 계산하고 오류·누락을 잡아내는 재검증 리포트</strong>(통과·주의·오류·누락 항목별 점검·A4 저장)와 <strong>현장 사진·손글씨 메모에서 치수를 읽어 자재 발주량·로스율·업체 3곳 시공 단가를 비교하는 자재 발주 계산기</strong>(BOM CSV·A4 저장)를 더했어요. <strong>v6.1 신규:</strong> 관할 지자체 프리셋 6종과 인허가 트랙 6종(건축허가·건축신고·개발행위허가·용도변경·대수선·가설건축물)을 고르면 현재 설계(대지·연면적·층수·용도지역·조례·일조·주차)를 자동으로 읽어 <strong>필수 서류 체크리스트</strong>를 만들고 준비 상태(미착수·작성중·완료·보완요청)를 저장하는 <strong>📋 인허가·보완 자동화</strong> 모듈(보완 방어 8선·D-Day 트래커·1장 인허가 브리프 복사·A4 저장)을 더했어요.</p>
       </section>
       <section class="pgg-block">
         <h3 class="pgg-h"><span class="pgg-chip">2</span>따라 하기 (3단계)</h3>
@@ -833,6 +907,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <button class="tab" role="tab" type="button" data-tabbtn="export" aria-selected="false"><i>📤</i>내보내기</button>
   <button class="tab" role="tab" type="button" data-tabbtn="verify" aria-selected="false"><i>🧪</i>검증</button>
   <button class="tab" role="tab" type="button" data-tabbtn="material" aria-selected="false"><i>🧱</i>자재</button>
+  <button class="tab" role="tab" type="button" data-tabbtn="permit" aria-selected="false"><i>📋</i>인허가</button>
   <button class="tab" role="tab" type="button" data-tabbtn="guide" aria-selected="false"><i>ℹ️</i>안내</button>
 </div>
 
@@ -883,7 +958,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     <div class="quick-mode" id="quickMode" aria-label="3단계 간편 입력">
       <div class="qm-head">
         <span class="qm-kicker">3단계 간편 설계</span>
-        <span class="qm-badge">v5.0 · 95% 자동</span>
+        <span class="qm-badge">v6.1 · 95% 자동</span>
       </div>
 
       <!-- ① 주소·지번 -->
@@ -1189,7 +1264,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     </div>
   </section>
 
-  <!-- ===================== v6.0 · 기준 검증형 설계 시뮬레이터 (아이템 22-5) ===================== -->
+  <!-- ===================== v6.1 · 기준 검증형 설계 시뮬레이터 (아이템 22-5) ===================== -->
   <section id="secVerify" class="sec verify" data-tab="verify" aria-label="기준 검증형 설계 시뮬레이터와 오류 누락 재검증 리포트">
     <div class="sec-inner">
       <div class="sec-head">
@@ -1232,7 +1307,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     </div>
   </section>
 
-  <!-- ===================== v6.0 · 현장 사진·메모 → 자재 발주량·로스율·시공 단가 비교 (아이템 42-2) ===================== -->
+  <!-- ===================== v6.1 · 현장 사진·메모 → 자재 발주량·로스율·시공 단가 비교 (아이템 42-2) ===================== -->
   <section id="secMaterial" class="sec material" data-tab="material" aria-label="현장 사진과 메모로 자재 발주량 로스율 계산과 시공 단가 비교표">
     <div class="sec-inner">
       <div class="sec-head">
@@ -1278,6 +1353,78 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
           </div>
           <p class="vfy-note"><b>단가는 예시(참고)</b>입니다 — 실제 자재·시공 단가는 브랜드·지역·물량·시점·현장 조건에 따라 달라집니다. 로스율은 타일 10~15%, 벽지 10~20%, 도장 5~10%, 목재 8~15%가 일반적인 참고 범위입니다(현장 재단·파손·시공 여유 반영).</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== v6.1 · 📋 인허가·보완 자동화 ===================== -->
+  <section id="secPermit" class="sec permit" data-tab="permit" aria-label="인허가·보완 자동화 — 트랙별 서류 체크리스트와 보완 방어">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-kicker">PERMIT AUTOMATION · 글로벌 인허가 자동화 AI 모델 벤치마크 → 관할·트랙별 규칙 기반 자동화</span>
+        <h2>📋 인허가·보완 자동화 — 트랙을 고르면 필수 서류와 보완 방어 8선을 자동으로 만듭니다</h2>
+        <p>관할 지자체와 인허가 트랙(건축허가·건축신고·개발행위허가·용도변경·대수선·가설건축물)을 고르면 현재 설계(<b>대지면적·연면적·층수·용도지역·조례·일조권 사선·주차</b>)를 자동으로 읽어 <b>필수 서류 체크리스트</b>를 구성하고, 준비 상태(<b>미착수·작성중·완료·보완요청</b>)를 저장합니다. <b>보완 요청(리젝) 방어 8선</b>과 <b>D-Day 트래커</b>, 제출용 <b>1장 인허가 브리프</b>(복사·A4 저장)까지 한 화면에서 정리합니다. 글로벌 인허가 자동화 AI 모델(2만+ 관할권 서류·제출·보완 자동화)의 흐름을 참고한 <b>규칙 기반 참고 도구</b>이며, 실제 인허가 처분·세움터 API 연동은 없습니다.</p>
+      </div>
+
+      <div class="pmt-wrap">
+        <div class="vfy-card">
+          <h3>① 관할 지자체 · 인허가 트랙 선택</h3>
+          <div class="pmt-presets" id="pmtPresets" role="group" aria-label="관할 지자체 프리셋 6종"></div>
+          <p class="vfy-note" id="pmtPresetNote"></p>
+          <div class="vfy-sep">인허가 트랙 6종</div>
+          <div class="pmt-tracks" id="pmtTracks" role="group" aria-label="인허가 트랙 6종"></div>
+          <p class="vfy-note" id="pmtTrackNote"></p>
+          <div class="vfy-sep">현재 설계 필지 조건 (설계 탭 자동 연동)</div>
+          <div class="pmt-ctx" id="pmtCtx"></div>
+          <div class="vfy-btns">
+            <button class="btn btn-soft btn-sm" id="pmtSync" type="button">🔄 현재 설계 값 다시 불러오기</button>
+          </div>
+          <p class="vfy-note"><b>안내:</b> 전국 지자체 조례·지구단위계획 최종 기준은 <b>세움터 / 해당 시청</b>에서 반드시 확인하세요. 아래 프리셋은 담당 창구·조례 이름을 정리한 참고값입니다.</p>
+        </div>
+
+        <div class="vfy-card">
+          <h3>② 자동 생성 서류 체크리스트 <span class="hint" id="pmtDocStat"></span></h3>
+          <div class="pmt-prog"><i id="pmtDocBar"></i></div>
+          <div class="vfy-kpis" id="pmtDocKpis"></div>
+          <div class="pmt-legend"><span><i class="g-todo"></i>미착수</span><span><i class="g-doing"></i>작성중</span><span><i class="g-done"></i>완료</span><span><i class="g-reject"></i>보완요청</span></div>
+          <div class="pmt-docs" id="pmtDocs"></div>
+          <p class="vfy-note">서류 구성은 <b>선택한 트랙 + 현재 필지 조건</b>으로 자동 생성한 <b>일반적 예시 목록</b>입니다. 관할청·사업 유형에 따라 추가·생략 서류가 있을 수 있으니 세움터의 해당 민원 서식과 대조하세요.</p>
+        </div>
+      </div>
+
+      <div class="pmt-wrap2">
+        <div class="vfy-card">
+          <h3>③ 보완 요청(리젝) 방어 8선 <span class="hint" id="pmtDefStat"></span></h3>
+          <div class="pmt-defs" id="pmtDefs"></div>
+          <p class="vfy-note">흔한 보완 사유 8가지를 <b>제출 전에 미리 점검</b>하면 리젝·재접수로 흐르는 시간을 줄일 수 있습니다. 점검한 항목은 이 브라우저에만 저장됩니다.</p>
+        </div>
+
+        <div class="vfy-card">
+          <h3>④ 보완 요청 대응 트래커 <span class="hint" id="pmtRejStat"></span></h3>
+          <div class="pmt-rejform">
+            <label class="vfy-fld">보완 사유<select id="pmtRejReason" aria-label="보완 사유"></select></label>
+            <label class="vfy-fld">담당자<input id="pmtRejOwner" type="text" maxlength="30" placeholder="예: 건축사 ○○○"></label>
+            <label class="vfy-fld">보완 기한<input id="pmtRejDue" type="date" aria-label="보완 기한"></label>
+            <label class="vfy-fld">사유 메모<input id="pmtRejMemo" type="text" maxlength="120" placeholder="예: 주차 2대 부족 — 기계식 주차안 반영"></label>
+            <div class="pmt-span2 vfy-btns" style="margin-top:0">
+              <button class="btn btn-navy btn-sm" id="pmtRejAdd" type="button">➕ 보완 요청 기록 추가</button>
+            </div>
+          </div>
+          <div id="pmtRejList"></div>
+          <p class="vfy-note">기한(<b>D-Day</b>)은 오늘 날짜 기준으로 <b>D-n · D-DAY · D+n 지연</b>을 자동 표시합니다. [대응 완료]를 누르면 회색으로 내려갑니다.</p>
+        </div>
+      </div>
+
+      <div class="vfy-card pmt-card">
+        <h3>⑤ 제출용 1장 인허가 브리프 <span class="hint">— 복사 · A4 저장/인쇄에 그대로 들어갑니다</span></h3>
+        <div class="vfy-btns" style="margin-top:0">
+          <button class="btn btn-navy btn-sm" id="pmtCopy" type="button">📋 1장 브리프 복사</button>
+          <button class="btn btn-gold btn-sm" id="pmtPrint" type="button">📄 A4 저장/인쇄</button>
+          <a class="btn btn-soft btn-sm" href="https://cloud.eais.go.kr/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🏛 세움터(건축행정시스템) ↗</a>
+          <a class="btn btn-soft btn-sm" href="https://www.eum.go.kr/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🗺 토지이음 ↗</a>
+        </div>
+        <pre id="pmtBrief" class="pmt-brief" aria-live="polite">트랙과 관할 지자체를 고르면 1장 인허가 브리프가 여기에 자동으로 만들어집니다.</pre>
+        <div class="pmt-note"><b>정직 고지 —</b> 이 모듈은 입력값과 현재 설계 조건으로 만든 <b>규칙 기반 참고용 체크리스트·초안</b>이며, 법률·행정 대리 자문이 아닙니다. 실제 인허가 처분·허가 여부를 보장하지 않고, 실시간 지자체 인허가 API도 연동하지 않습니다. 전국 지자체 조례·지구단위계획 최종 기준은 <b>세움터(cloud.eais.go.kr) / 해당 시청</b>에서 반드시 확인하고, 허가권자·건축사사무소·관할청 사전 상담을 거치세요.</div>
       </div>
     </div>
   </section>
@@ -1395,7 +1542,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
           </ul>
         </div>
         <div class="g-card">
-          <h3>정밀 3D 도면·CAD 치수선·평면 배치도 (v5.0)</h3>
+          <h3>정밀 3D 도면·CAD 치수선·평면 배치도 (v6.1)</h3>
           <ul>
             <li><strong>건축 CG 감성 정밀 3D 외관</strong>: 다층 창호(짙은 프레임 + 수직·수평 멀리언 + 대각선 유리 반사광 + 실내 커튼 + 돌출 창턱 + 상부 음영), 층간 슬래브 띠(belt course), 옥상 파라펫·두겁(coping)·방수 슬래브 테두리, 옥탑·HVAC 실외기(팬 그릴)·태양광 패널·물탱크·루프탑 우드 데크·유리 난간·미니 풀, 입체 발코니(유리 난간·금속 핸드레일·깊은 음영), 출입구 캐노피·양개 유리문·계단, 외벽 재질 줄눈(수평·수직·우드 슬랫·징크·벽돌) 패턴을 스타일 6종(카페·단독주택·펜션·근린생활시설·다가구·상가주택)에 맞게 그립니다.</li>
             <li><strong>시간대 하늘(08~18시)</strong>: 맑은 아침·선명한 낮·따뜻한 노을 골든아워 그라데이션과 지평선 언덕·구름, 16~18시 창문·상점 실내 점등과 가로등 불빛. 도로·연석·보도블록·점선 차선·횡단보도·가로등·볼라드·주차 구획 번호·3D 차량 자동 배치·다층 잎 클러스터 조경수·생울타리·낮은 담장까지 표현합니다.</li>
@@ -1440,7 +1587,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   </section>
 
   <footer class="foot">
-    <b>필지가설계3D (Pilji Studio 3D)</b> v6.0 · 상담·기획용 정밀 3D 도면·검증 시뮬레이션·자재 발주 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
+    <b>필지가설계3D (Pilji Studio 3D)</b> v6.1 · 상담·기획용 정밀 3D 도면·검증 시뮬레이션·자재 발주·인허가 자동화 참고 도구 · 모든 계산과 저장은 이 브라우저 안에서만 처리됩니다(서버 전송 없음).<br>
     법령 기준: 국토계획법 시행령 제84·85조, 건축법 제61조(2026.11.12 시행) · 실제 인허가·시공은 건축사 검토가 필요합니다.
   </footer>
 </div>
@@ -2400,7 +2547,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 
   /* =====================================================================
-     3D 엔진 v5.0 — Canvas 2D 자체 렌더러 (외부 라이브러리·CDN·외부 이미지 0건)
+     3D 엔진 v6.1 — Canvas 2D 자체 렌더러 (외부 라이브러리·CDN·외부 이미지 0건)
      · 건축 CG 감성 외관 디테일(다층 창호·발코니·캐노피·옥상 설비·외장 패턴)
      · 시간대(08~18시) 하늘·노을·점등 창호
      · CAD 치수선 · 평면 배치도 · CAD 선도면
@@ -2460,7 +2607,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     return lower.concat(upper);
   }
 
-  /* ---------- v5.0 색 유틸 · 시간대 하늘 팔레트 ---------- */
+  /* ---------- v6.1 색 유틸 · 시간대 하늘 팔레트 ---------- */
   function mixRgb(a, b, t) {
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   }
@@ -2495,7 +2642,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     };
   }
 
-  /* ---------- v5.0 건축 자재 색 팔레트 ---------- */
+  /* ---------- v6.1 건축 자재 색 팔레트 ---------- */
   var C = {
     white: [246, 243, 236], ivory: [240, 234, 222], cream: [244, 238, 226], stone: [214, 208, 196], stoneDark: [170, 165, 155],
     brick: [172, 102, 82], brickDark: [140, 80, 64], wood: [180, 138, 96], woodDark: [126, 90, 60],
@@ -3800,7 +3947,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     ctx.textAlign = 'left';
     ctx.font = '700 ' + Math.round(h * 0.026) + 'px system-ui,sans-serif';
     var modeTxt = mode === 'plan' ? '평면 배치도' : (mode === 'cad' ? 'CAD 선도면' : '3D 조감도');
-    ctx.fillText('필지가설계3D v5.0 · ' + modeTxt + ' · 가설계 참고용', w * 0.025, h - h * 0.018);
+    ctx.fillText('필지가설계3D v6.1 · ' + modeTxt + ' · 가설계 참고용', w * 0.025, h - h * 0.018);
     ctx.textAlign = 'right';
     ctx.font = '600 ' + Math.round(h * 0.022) + 'px system-ui,sans-serif';
     ctx.fillText(STYLES[st.style].name + ' · ' + ZONE_MAP[st.zone].name + ' · ' + regTxt + ' · ' + dateKo(), w * 0.975, h - h * 0.018);
@@ -4088,7 +4235,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       var tf = Math.max(9.5, Math.round(w * 0.0118));
       var ty = w < 700 ? 104 : 78;
       ctx.font = '800 ' + tf + 'px system-ui,sans-serif';
-      var titleTxt = 'CAD 선도면 · PILJI STUDIO 3D v5.0';
+      var titleTxt = 'CAD 선도면 · PILJI STUDIO 3D v6.1';
       var tw1 = ctx.measureText(titleTxt).width;
       ctx.fillStyle = 'rgba(250,253,255,0.92)';
       ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(14, ty, tw1 + 22, tf + 14, 7); else ctx.rect(14, ty, tw1 + 22, tf + 14); ctx.fill();
@@ -4494,11 +4641,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       var sfs = small ? Math.max(8.8, w * 0.0235) : Math.max(9.5, Math.min(11.5, w * 0.0082));
       var lh = sfs * 1.5;
       var lines = small ? [
-        '평면 배치도 · PILJI STUDIO 3D v5.0',
+        '평면 배치도 · PILJI STUDIO 3D v6.1',
         '대지 ' + areaNum(M.A) + '㎡(' + one(M.A / PY) + '평) · ' + M.style.name + ' · ' + M.zone.name.replace('지역', '') + ' · ' + M.builtFloors + '층 H' + one(M.height) + 'm',
         '건폐율 ' + one(M.bcrActual) + '%/' + st.ordBcr + '% · 용적률 ' + one(M.farActual) + '%/' + st.ordFar + '% · 건축 ' + num(M.footArea) + '㎡ · 연면적 ' + num(M.gfa) + '㎡'
       ] : [
-        '평면 배치도 · PILJI STUDIO 3D v5.0',
+        '평면 배치도 · PILJI STUDIO 3D v6.1',
         '대지 ' + areaNum(M.A) + '㎡ (' + one(M.A / PY) + '평) · ' + M.style.name + ' · ' + M.zone.name + ' · ' + regionLabel(st),
         '건폐율 ' + one(M.bcrActual) + '% / 한도 ' + st.ordBcr + '% · 용적률 ' + one(M.farActual) + '% / 한도 ' + st.ordFar + '%',
         '건축면적 ' + num(M.footArea) + '㎡ · 연면적 ' + num(M.gfa) + '㎡ · ' + M.builtFloors + '층 · 높이 ' + one(M.height) + 'm'
@@ -5178,7 +5325,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     rows.push(['VAT', '부가세 10%', '', '', '', r2(c.vatWon), '', ''].map(q).join(','));
     rows.push(['총액', c.vat ? '총액(VAT 포함)' : '총액(VAT 별도)', '', '', '', r2(c.totalWon), r2(c.loWon), r2(c.hiWon)].map(q).join(','));
     var head = [
-      '# 필지가설계3D v5.0 — 공사비 10단계 사양 견적기 (참고 추정치 · 공개 단가 범위 기반 · 견적서 아님)',
+      '# 필지가설계3D v6.1 — 공사비 10단계 사양 견적기 (참고 추정치 · 공개 단가 범위 기반 · 견적서 아님)',
       '# 작성일: ' + dateKo(),
       '# 건축 스타일: ' + M.style.name + ' / 용도지역: ' + M.zone.name,
       '# 대지면적: ' + areaNum(M.A) + '㎡ (' + one(M.A / PY) + '평) / 연면적: ' + num(M.gfa) + '㎡ (' + one(M.gfa / PY) + '평) / ' + M.builtFloors + '층',
@@ -5217,7 +5364,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       '.warn{margin-top:12px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}' +
       '.foot{margin-top:10px;padding-top:7px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A}' +
       '@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}</style></head><body><div class="sheet">' +
-      '<div class="top"><div><h1>필지가설계<span>3D</span> 공사비 10단계 견적 참고표</h1><div class="sub">PILJI STUDIO 3D v5.0 · 참고 추정치</div></div><div class="sub">' + esc(dateKo()) + '</div></div>' +
+      '<div class="top"><div><h1>필지가설계<span>3D</span> 공사비 10단계 견적 참고표</h1><div class="sub">PILJI STUDIO 3D v6.1 · 참고 추정치</div></div><div class="sub">' + esc(dateKo()) + '</div></div>' +
       '<table class="meta"><tr><th>사양 레벨</th><td><b>Lv.' + c.lv + ' ' + esc(c.name) + '</b> — ' + esc(c.desc) + '</td></tr>' +
       '<tr><th>건축 스타일 · 용도지역</th><td>' + esc(M.style.name) + ' · ' + esc(M.zone.name) + '</td></tr>' +
       '<tr><th>대지면적 · 연면적</th><td>대지 ' + areaNum(M.A) + '㎡ (' + one(M.A / PY) + '평) · 연면적 ' + num(M.gfa) + '㎡ (' + one(M.gfa / PY) + '평) · ' + M.builtFloors + '층</td></tr>' +
@@ -5232,7 +5379,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       '<div><span>Lv.10 하이엔드</span><b>' + fmtMan(t10) + '</b></div></div>' +
       '<p style="font-size:9pt;color:#5F6B7A;margin-top:6px">선택 Lv.' + c.lv + ' 기준 — Lv.1 대비 ' + deltaTxt(ts - t1, t1) + ' · Lv.5 대비 ' + deltaTxt(ts - t5, t5) + ' · Lv.10 대비 ' + deltaTxt(ts - t10, t10) + '</p>' +
       '<div class="warn"><b>⚠ 참고 추정치 · 공개 단가 범위 기반 — 견적서가 아닙니다</b><br>이 표는 공개된 건축 공사비 단가 범위를 바탕으로 계산한 참고 추정치(±12% 범위)이며, 특정 시공사의 실제 견적이나 법정 확정 금액이 아닙니다. 지역·구조·토목·현장 조건에 따라 크게 달라집니다. <b>저가 견적은 부실시공·추가금 위험</b>이 있으므로, 최종 계약 전 <b>시공사 2~3곳의 실견적과 일위대가·내역서 비교</b>가 필수입니다.</div>' +
-      '<div class="foot">필지가설계3D (Pilji Studio 3D) v5.0 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리됩니다.</div>' +
+      '<div class="foot">필지가설계3D (Pilji Studio 3D) v6.1 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리됩니다.</div>' +
       '</div></body></html>';
   }
   function downloadCostHtml() {
@@ -5974,7 +6121,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </script>
 <script>
 /* =====================================================================
-   필지가설계3D v6.0 — 기준 검증형 설계 시뮬레이터(22-5) · 자재 발주량·로스율·시공 단가 비교(42-2)
+   필지가설계3D v6.1 — 기준 검증형 설계 시뮬레이터(22-5) · 자재 발주량·로스율·시공 단가 비교(42-2)
    · 100% 브라우저 안에서 동작 · 외부 요청 0건 · 참고용 규칙 기반 시뮬레이션
    ===================================================================== */
 (function () {
@@ -6158,7 +6305,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   function verifyReportText() {
     var R = vfLast || calcVerify(); if (!R) return '';
     var M = R.M, L = [];
-    L.push('【필지가설계3D v6.0 · 오류·누락 재검증 리포트】');
+    L.push('【필지가설계3D v6.1 · 오류·누락 재검증 리포트】');
     L.push('작성: ' + today());
     L.push('설계: ' + M.style.name + ' · ' + M.zone.name + ' · 대지 ' + fmtNum(M.A, 1) + '㎡(' + R.landP.toFixed(1) + '평) · 연면적 ' + fmtNum(M.gfa) + '㎡ · ' + M.builtFloors + '층 · 높이 ' + M.height.toFixed(1) + 'm');
     L.push('조례값: 건폐율 ' + R.st.ordBcr + '% / 용적률 ' + R.st.ordFar + '% (지자체: ' + (R.st.region === 'legal' ? '법정 상한' : R.st.region) + ')');
@@ -6182,7 +6329,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     });
     L.push('');
     L.push('※ 규칙 기반 참고 시뮬레이션입니다. 실제 인허가·일조분석·시공비·금융·세무는 공식 기관·전문가 확인이 필요합니다.');
-    L.push('필지가설계3D v6.0 · ' + (typeof location !== 'undefined' ? location.href.split('#')[0] : ''));
+    L.push('필지가설계3D v6.1 · ' + (typeof location !== 'undefined' ? location.href.split('#')[0] : ''));
     return L.join('\n');
   }
 
@@ -6194,7 +6341,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       return '<tr><td class="lv ' + c.level + '">' + lbl + '</td><td><b>' + esc(c.title) + '</b><br>' + esc(c.text) + '</td></tr>';
     }).join('');
     return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>필지가설계3D v6.0 — 오류·누락 재검증 리포트</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#17212E;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:10.5pt;line-height:1.55}' +
+      '<title>필지가설계3D v6.1 — 오류·누락 재검증 리포트</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#17212E;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:10.5pt;line-height:1.55}' +
       '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:14mm 13mm 12mm}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F233D;padding-bottom:8px;margin-bottom:12px}' +
       '.top h1{margin:0;font-size:16pt;color:#0F233D}.top .sub{font-size:8.5pt;color:#5F6B7A}' +
       'h2{font-size:11pt;color:#0F233D;margin:14px 0 6px;padding-left:8px;border-left:4px solid #B8934A}' +
@@ -6204,7 +6351,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       '.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.kpi div{border:1px solid #E4E0D6;border-radius:8px;padding:6px 8px}.kpi span{display:block;font-size:8pt;color:#5F6B7A}.kpi b{font-size:11pt;color:#0F233D}' +
       '.notice{margin-top:14px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}' +
       '.foot{margin-top:12px;padding-top:8px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A}@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}</style></head><body><div class="sheet">' +
-      '<div class="top"><div><h1>필지가설계<span style="color:#B8934A">3D</span> v6.0 · 오류·누락 재검증 리포트</h1><div class="sub">수익 · 일조 · 법규 3축 시뮬레이션 (참고용)</div></div><div class="sub">' + esc(today()) + '</div></div>' +
+      '<div class="top"><div><h1>필지가설계<span style="color:#B8934A">3D</span> v6.1 · 오류·누락 재검증 리포트</h1><div class="sub">수익 · 일조 · 법규 3축 시뮬레이션 (참고용)</div></div><div class="sub">' + esc(today()) + '</div></div>' +
       '<div class="verdict">' + esc(R.verdictTxt) + ' — 통과 ' + R.cnt.pass + ' · 주의 ' + R.cnt.warn + ' · 오류 ' + R.cnt.fail + ' · 누락 ' + R.cnt.miss + '</div>' +
       '<h2>설계 조건</h2><table><tr><th>스타일·용도지역</th><td>' + esc(M.style.name + ' · ' + M.zone.name) + '</td></tr>' +
       '<tr><th>대지 · 연면적</th><td>' + fmtNum(M.A, 1) + '㎡ (' + R.landP.toFixed(1) + '평) · ' + fmtNum(M.gfa) + '㎡ · ' + M.builtFloors + '층 · 높이 ' + M.height.toFixed(1) + 'm</td></tr>' +
@@ -6215,7 +6362,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       '<div><span>건폐율 / 한도</span><b>' + M.bcrActual.toFixed(1) + '% / ' + R.st.ordBcr + '%</b></div><div><span>용적률 / 한도</span><b>' + M.farActual.toFixed(1) + '% / ' + R.st.ordFar + '%</b></div><div><span>동지 그림자</span><b>' + R.shadow.toFixed(1) + 'm</b></div></div>' +
       '<h2>항목별 재검증</h2><table>' + rows + '</table>' +
       '<div class="notice"><b>참고용 안내 —</b> 이 리포트는 현재 입력값과 설계 조건을 규칙으로 점검한 참고 결과입니다. 일조는 동지 정오 태양 고도(' + R.alt.toFixed(1) + '°) 기반 간이 기하 모델이며, 실제 인허가용 일조분석·구조·설비·조례 해석은 건축사사무소·전문가·해당 지자체 확인이 필요합니다. 공사비·임대료·금리·세금은 예시·입력값 기반 추정입니다.</div>' +
-      '<div class="foot">필지가설계3D v6.0 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리 · 인쇄: Ctrl+P → A4</div></div></body></html>';
+      '<div class="foot">필지가설계3D v6.1 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리 · 인쇄: Ctrl+P → A4</div></div></body></html>';
   }
 
   function bindVerify() {
@@ -6366,7 +6513,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
   function matReportText() {
     var S = matState(), r = S.row, t = S.t, L = [];
-    L.push('【필지가설계3D v6.0 · 자재 발주량·로스율·시공 단가 비교표】');
+    L.push('【필지가설계3D v6.1 · 자재 발주량·로스율·시공 단가 비교표】');
     L.push('작성: ' + today());
     L.push('공종: ' + t.name + ' (' + t.spec + ')');
     L.push('총 면적: ' + fmtNum(S.area, 1) + '㎡ (' + (S.area / PY).toFixed(1) + '평) · 로스율 ' + S.loss + '% · 자재 단가 ' + fmtWon(S.unit) + '/' + t.unit + ' · 시공 단가 ' + fmtWon(S.labor) + '/㎡');
@@ -6383,7 +6530,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
     S.rows.forEach(function (v) { L.push(v.name + ' | ' + fmtWon(v.unit) + ' | ' + fmtWon(v.labor) + ' | ' + v.loss + '% | ' + fmtNum(v.qty) + ' ' + t.unit + ' | ' + fmtWon(v.matCost) + ' | ' + fmtWon(v.laborCost) + ' | ' + fmtWon(v.total)); });
     if (S.best) L.push('최저가: ' + S.best.name + ' (' + fmtWon(S.best.total) + ')');
     L.push(''); L.push('※ 단가는 예시(참고)이며 실제 자재·시공 단가는 브랜드·지역·물량·시점·현장 조건에 따라 달라집니다. 사진 자동 인식(AI)은 하지 않았습니다.');
-    L.push('필지가설계3D v6.0 · ' + (typeof location !== 'undefined' ? location.href.split('#')[0] : ''));
+    L.push('필지가설계3D v6.1 · ' + (typeof location !== 'undefined' ? location.href.split('#')[0] : ''));
     return L.join('\n');
   }
 
@@ -6393,13 +6540,13 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       return '<tr' + (v.idx === S.bestIdx ? ' style="background:#E3EFEA;font-weight:800"' : '') + '><td>' + esc(v.name) + '</td><td>' + fmtWon(v.unit) + '</td><td>' + fmtWon(v.labor) + '</td><td>' + v.loss + '%</td><td>' + fmtNum(v.qty) + ' ' + esc(t.unit) + '</td><td>' + fmtWon(v.matCost) + '</td><td>' + fmtWon(v.laborCost) + '</td><td>' + fmtWon(v.total) + '</td></tr>';
     }).join('');
     var mrows = memo.items.map(function (it) { return '<tr><td>' + esc(it.label) + '</td><td>' + (it.w ? it.w + 'm × ' + it.d + 'm' : '평 환산') + '</td><td>' + it.area.toFixed(2) + '㎡</td></tr>'; }).join('');
-    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>필지가설계3D v6.0 — 자재 발주량·시공 단가 비교표</title>' +
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>필지가설계3D v6.1 — 자재 발주량·시공 단가 비교표</title>' +
       '<style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#17212E;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:10.5pt;line-height:1.55}' +
       '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:14mm 13mm 12mm}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F233D;padding-bottom:8px;margin-bottom:12px}.top h1{margin:0;font-size:16pt;color:#0F233D}.top .sub{font-size:8.5pt;color:#5F6B7A}' +
       'h2{font-size:11pt;color:#0F233D;margin:14px 0 6px;padding-left:8px;border-left:4px solid #B8934A}table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #E4E0D6;padding:5px 8px;text-align:left;vertical-align:top}th{background:#F8F7F4;color:#5F6B7A}' +
       '.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.kpi div{border:1px solid #E4E0D6;border-radius:8px;padding:6px 8px}.kpi span{display:block;font-size:8pt;color:#5F6B7A}.kpi b{font-size:11pt;color:#0F233D}' +
       '.notice{margin-top:14px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}.foot{margin-top:12px;padding-top:8px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A}@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}</style></head><body><div class="sheet">' +
-      '<div class="top"><div><h1>필지가설계<span style="color:#B8934A">3D</span> v6.0 · 자재 발주량·시공 단가 비교표</h1><div class="sub">현장 메모 치수 → 면적 → 발주량(로스율 포함) → 업체 3곳 비교</div></div><div class="sub">' + esc(today()) + '</div></div>' +
+      '<div class="top"><div><h1>필지가설계<span style="color:#B8934A">3D</span> v6.1 · 자재 발주량·시공 단가 비교표</h1><div class="sub">현장 메모 치수 → 면적 → 발주량(로스율 포함) → 업체 3곳 비교</div></div><div class="sub">' + esc(today()) + '</div></div>' +
       '<h2>발주 요약</h2><div class="kpi">' +
       '<div><span>공종</span><b>' + esc(t.name) + '</b></div><div><span>총 면적</span><b>' + fmtNum(S.area, 1) + '㎡ (' + (S.area / PY).toFixed(1) + '평)</b></div><div><span>로스율</span><b>' + S.loss + '%</b></div>' +
       '<div><span>발주량</span><b>' + fmtNum(r.qty) + ' ' + esc(t.unit) + '</b></div><div><span>자재비</span><b>' + esc(fmtWon(r.matCost)) + '</b></div><div><span>시공비</span><b>' + esc(fmtWon(r.laborCost)) + '</b></div>' +
@@ -6407,7 +6554,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       (memo.items.length ? '<h2>현장 메모에서 읽은 치수 (합계 ' + memo.total.toFixed(2) + '㎡)</h2><table><tr><th>메모</th><th>치수</th><th>면적</th></tr>' + mrows + '</table>' : '') +
       '<h2>업체 3곳 시공 단가 비교</h2><table><tr><th>업체</th><th>자재 단가(원/' + esc(t.unit) + ')</th><th>시공 단가(원/㎡)</th><th>로스율</th><th>발주량</th><th>자재비</th><th>시공비</th><th>합계</th></tr>' + vrows + '</table>' +
       '<div class="notice"><b>참고용 안내 —</b> 단가는 예시(참고)이며 실제 자재·시공 단가는 브랜드·지역·물량·시점·현장 조건에 따라 달라집니다. 로스율은 재단·파손·시공 여유를 반영한 참고값이므로 실제 시공사 견적·내역서와 비교한 뒤 발주하세요. 현장 사진은 자동 분석(AI)하지 않으며 기록·미리보기 용도입니다.</div>' +
-      '<div class="foot">필지가설계3D v6.0 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리 · 인쇄: Ctrl+P → A4</div></div></body></html>';
+      '<div class="foot">필지가설계3D v6.1 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리 · 인쇄: Ctrl+P → A4</div></div></body></html>';
   }
 
   function renderPhotos() {
@@ -6514,6 +6661,531 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 })();
 
 </script>
+<script>
+/* =====================================================================
+   필지가설계3D v6.1 — 📋 인허가·보완 자동화
+   · 관할 지자체 프리셋 6종 · 인허가 트랙 6종 · 자동 서류 체크리스트
+   · 보완 요청(리젝) 방어 8선 · 보완 요청 대응 트래커(D-Day) · 제출용 1장 브리프
+   · 100% 브라우저 안에서 동작 · 외부 요청 0건 · localStorage 저장 · 규칙 기반 참고용
+   ===================================================================== */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var PK_KEY = 'pilji_v61_permit';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function nf(v, d) { var x = Number(v); return isFinite(x) ? x : (d || 0); }
+  function fmtNum(v, d) { var x = Number(v); if (!isFinite(x)) return '—'; return x.toLocaleString('ko-KR', { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: d == null ? 0 : d }); }
+  function today() { var d = new Date(); var p = function (x) { return (x < 10 ? '0' : '') + x; }; return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function dateStamp() { var d = new Date(); var p = function (x) { return (x < 10 ? '0' : '') + x; }; return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()); }
+  function toast(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2400);
+  }
+  function copyText(text, okMsg) {
+    if (!text) { toast('복사할 내용이 없습니다.'); return; }
+    var done = function (ok) { toast(ok ? (okMsg || '복사했습니다.') : '복사가 제한되어 직접 선택해 복사해 주세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else done(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  function downloadBlob(blob, filename) {
+    try {
+      var url = URL.createObjectURL(blob); var a = document.createElement('a');
+      a.href = url; a.download = filename; a.style.display = 'none'; document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 900);
+      toast(filename + ' 저장을 시작했습니다.');
+    } catch (e) { toast('파일을 저장하지 못했습니다.'); }
+  }
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 실패 무시 */ } }
+
+  /* =====================================================================
+     데이터 — 트랙·프리셋·보완 방어 8선·트랙별 서류
+     ===================================================================== */
+  var ST_OPTS = [['todo', '미착수'], ['doing', '작성중'], ['done', '완료'], ['reject', '보완요청']];
+  var ST_LABEL = { todo: '미착수', doing: '작성중', done: '완료', reject: '보완요청' };
+
+  var TRACKS = [
+    { id: 'hg', name: '건축허가', sub: '건축법 §11 · 지자체장 허가', law: '건축법 제11조',
+      desc: '바닥면적 합계 100㎡ 초과 신축·증축·개축·재축, 연면적 200㎡ 초과 대수선 등 — 관할 지자체장(시장·군수·구청장)의 허가 트랙입니다. 설계도서·구조·소방·주차를 한 번에 봅니다.' },
+    { id: 'sg', name: '건축신고', sub: '건축법 §14 · 소규모·간이', law: '건축법 제14조',
+      desc: '바닥면적 합계 100㎡ 이하 신축·증축·개축·재축, 연면적 200㎡ 이하 대수선, 높이 3m 이하 증축 등 — 허가 대신 신고로 처리되는 소규모 트랙입니다.' },
+    { id: 'gh', name: '개발행위허가', sub: '국토계획법 §56 · 형질변경·분할', law: '국토의 계획 및 이용에 관한 법률 제56조',
+      desc: '건축허가 대상이 아닌 건축물의 건축, 공작물 설치, 토지의 형질변경, 토지분할, 물건 쌓기 — 토지 자체를 바꾸는 행위의 허가 트랙입니다.' },
+    { id: 'yd', name: '용도변경', sub: '건축법 §19 · 시설군 분류', law: '건축법 제19조',
+      desc: '건축물의 용도를 다른 시설군으로 바꾸는 허가, 같은 시설군 안에서 바꾸는 신고 트랙입니다. 내화·소방·주차·용도지역 허용 여부를 함께 점검합니다.' },
+    { id: 'ds', name: '대수선', sub: '건축법 §2·§11·§14', law: '건축법 제2조·제11조·제14조',
+      desc: '기둥·보·내력벽·지붕틀의 증설·해체·보강, 외부 마감재 변경 등 주요 구조부를 수선하는 트랙입니다(규모에 따라 허가 또는 신고).' },
+    { id: 'gs', name: '가설건축물', sub: '건축법 §20 · 축조신고·허가', law: '건축법 제20조',
+      desc: '공사용 임시 건축물·전시용 모델하우스·비닐하우스 등 — 도시지역 3층 이하·연면적 500㎡ 이하 등은 축조신고 대상, 그 외는 허가 대상으로 분류됩니다.' }
+  ];
+
+  var PRESETS = [
+    { id: 'pohang', name: '포항시', full: '경상북도 포항시', agency: '포항시청 건축 담당 부서', ord: '포항시 도시계획 조례',
+      note: '포항시 도시계획조례 기준 — 계획관리지역 성장관리계획·지구단위계획·경관지구 등 시 기준을 함께 확인하세요.' },
+    { id: 'gyeongju', name: '경주시', full: '경상북도 경주시', agency: '경주시청 건축 담당 부서', ord: '경주시 도시계획 조례',
+      note: '경주시 도시계획조례 기준 — 고도지구·문화재보호구역·역사문화환경 보존지역이면 별도 협의가 필요합니다.' },
+    { id: 'daegu', name: '대구광역시', full: '대구광역시', agency: '대구광역시청 · 해당 구청 건축 담당 부서', ord: '대구광역시 도시계획 조례',
+      note: '대구광역시 도시계획조례 기준 — 구청별 건축허가 민원 창구와 처리 절차를 확인하세요.' },
+    { id: 'seoul', name: '서울특별시', full: '서울특별시', agency: '서울특별시청 · 해당 자치구청', ord: '서울특별시 도시계획 조례',
+      note: '서울특별시 도시계획조례 기준 — 상업지역 서울도심 기준·지구단위계획·경관지구·고도지구 등 별도 기준을 확인하세요.' },
+    { id: 'gyeonggi', name: '경기도', full: '경기도 (해당 시·군)', agency: '경기도청 · 해당 시·군청 건축 담당 부서', ord: '해당 시·군 도시계획 조례',
+      note: '경기도 내 시·군은 기초지자체 조례가 우선입니다 — 수원시·성남시 조례는 이 앱의 지자체 조례 프리셋과 연동됩니다. 그 밖의 시·군은 해당 조례를 확인하세요.' },
+    { id: 'general', name: '일반 지자체', full: '전국 일반 지자체', agency: '해당 시·군·구청 건축 담당 부서', ord: '해당 지자체 도시계획 조례',
+      note: '전국 어디서나 쓸 수 있는 일반 프리셋입니다 — 최종 기준은 세움터·해당 시청에서 반드시 확인하세요.' }
+  ];
+
+  var DEFEND = [
+    { id: 'd1', t: '건폐율·용적률 초과', d: '건폐율 또는 용적률이 조례 한도를 넘으면 즉시 보완 — 계획 건폐율·층수 하향, 완화 조항(조례 단서) 확인.',
+      tip: '계획 건폐율·층수 하향 후 배치도 재작성 · 완화 조항 확인 · 검증 탭 재검증 실행' },
+    { id: 'd2', t: '일조권 사선제한', d: '전용·일반주거지역의 정북 일조 사선(건축법 제61조) 후퇴 부족 — 최고 높이·층수 조정, 이격거리 재산정.',
+      tip: '정북 일조 사선 필요 이격 재산정 · 최고 높이 조정 · 일조권 검토서 보완' },
+    { id: 'd3', t: '주차장 법정대수 부족', d: '부설주차장 설치기준(지자체 조례) 대비 부족 — 주차 구획 재배치, 인근 주차장 임대·기계식 주차 검토.',
+      tip: '부설주차장 법정대수 재산정 · 주차계획서 갱신 · 인근 주차장 임대 확인' },
+    { id: 'd4', t: '접도요건 미충족', d: '건축법 제44조 — 대지가 4m 이상 도로에 접하지 않으면 보완 또는 허가 불가.',
+      tip: '도로 폭·접면 길이 실측 · 지적도·도로대장 확인 · 접도요건 확인서 작성' },
+    { id: 'd5', t: '소방차 진입·소방시설 협의', d: '소방차 진입 동선·전용주차장·소방시설 설치 협의 미완 — 소방서 사전 협의와 소방동의서 보완.',
+      tip: '소방서 사전 협의 메모 · 소방차 진입 동선 도면 · 소방동의서 신청' },
+    { id: 'd6', t: '정화조·오수처리 미비', d: '오수 발생량·정화조 용량 산정 누락 또는 부족(하수도법) — 용량 재산정·증설 계획 제출.',
+      tip: '오수 발생량 산정 · 정화조 용량 증설 견적 · 배수·오수 처리 계획서' },
+    { id: 'd7', t: '지구단위계획 불일치', d: '지구단위계획구역·경관지구·고도지구 기준(건폐율·높이·외관·용도)과 어긋남 — 토지이음으로 사전 확인.',
+      tip: '토지이음 지구단위계획 확인 · 외관·높이 계획 조정 · 경관계획 검토서' },
+    { id: 'd8', t: '동의서·첨부 누락', d: '토지소유자·임차인·인접주민 동의서, 등기·대장·토지이용계획확인서 등 첨부 누락 — 제출 목록으로 재점검.',
+      tip: '동의서 서명·인감 확보 · 첨부 목록 체크리스트 대조 · 세움터 보완 요청 원문 확인' }
+  ];
+  var REJ_REASONS = DEFEND.map(function (x) { return x.t; }).concat(['직접 입력 (기타 보완 사유)']);
+
+  /* 트랙별 서류: c(ctx) 가 문자열을 반환하면 포함(사유), 빈값/거짓이면 제외. c 가 없으면 w 를 사유로 항상 포함 */
+  var DOCS = {
+    hg: [
+      { id: 'hg01', n: '건축허가신청서', d: '신청인·대지·건축물 개요 (건축법 시행규칙 별지 서식)', w: '모든 건축허가 공통' },
+      { id: 'hg02', n: '토지이용계획확인서', d: '토지이음 발급 — 용도지역·지구단위계획·토지이용규제 확인', w: '대지 규제 확인' },
+      { id: 'hg03', n: '등기사항증명서 · 토지·건축물대장', d: '소유권·권리 제한, 위반건축물 여부 확인', w: '대지 권리 확인' },
+      { id: 'hg04', n: '배치도', d: '대지경계선·도로·건축선·이격거리·주차 구획 표시', w: '설계도서 필수' },
+      { id: 'hg05', n: '평면도 (층별)', d: '각 층 평면·면적·용도 표시', w: '설계도서 필수' },
+      { id: 'hg06', n: '단면도 · 입면도', d: '층고·높이·외부 마감 표시', w: '설계도서 필수' },
+      { id: 'hg07', n: '구조안전확인서', d: '건축법 제48조 — 구조기술사 검토 대상 시 제출', c: function (x) { return (x.floors >= 3 || x.gfa >= 1000) ? ('층수 ' + x.floors + '층 · 연면적 ' + fmtNum(x.gfa) + '㎡ — 구조 검토 대상') : ''; } },
+      { id: 'hg08', n: '일조권 검토서 (정북 일조 사선)', d: '건축법 제61조 — 정북 방향 일조 사선 검토', c: function (x) { return (x.sunLawActive && x.floors >= 2) ? (x.zone.name + ' · ' + x.floors + '층 — 일조 사선 적용') : ''; } },
+      { id: 'hg09', n: '주차계획서 (부설주차장)', d: '부설주차장 설치기준(지자체 조례)에 따른 주차 대수·배치', c: function (x) { return x.parkCount > 0 ? ('권장 주차 약 ' + x.parkCount + '대 · 표시 구획 ' + x.parks + '대') : ''; } },
+      { id: 'hg10', n: '소방동의서 (소방서 협의)', d: '건축허가 시 소방관서 동의 — 소방시설·피난 동선 검토', c: function (x) { return (x.floors >= 2 || x.gfa >= 200) ? ('층수 ' + x.floors + '층 · 연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'hg11', n: '에너지절약계획서', d: '에너지절약 설계기준 — 제출 대상 규모 확인', c: function (x) { return x.gfa >= 500 ? ('연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'hg12', n: '오수·정화조 설치(변경) 검토서', d: '하수도법 — 오수 발생량·정화조 용량 산정', c: function (x) { return x.gfa >= 200 ? ('연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'hg13', n: '지구단위계획 · 경관계획 검토서', d: '지구단위계획구역·경관지구·고도지구 기준과의 부합 여부', c: function (x) { return (x.zoneGroup === '상업' || x.zoneGroup === '일반주거' || x.zoneGroup === '전용주거') ? (x.zone.name + ' — 도시지역 계획 제한 확인') : ''; } },
+      { id: 'hg14', n: '접도요건 확인서 (대지와 도로의 관계)', d: '건축법 제44조 — 4m 이상 도로 접면 여부', w: '대지 접도 확인' },
+      { id: 'hg15', n: '공사감리자 지정(변경) 신고서', d: '건축법 제25조 — 공사감리 계약·지정', c: function (x) { return x.floors >= 2 ? ('층수 ' + x.floors + '층') : ''; } }
+    ],
+    sg: [
+      { id: 'sg01', n: '건축신고서', d: '신청인·대지·건축물 개요 (건축법 시행규칙 별지 서식)', w: '모든 건축신고 공통' },
+      { id: 'sg02', n: '토지이용계획확인서', d: '토지이음 발급 — 용도지역·지구단위계획·토지이용규제 확인', w: '대지 규제 확인' },
+      { id: 'sg03', n: '등기사항증명서 · 토지·건축물대장', d: '소유권·권리 제한, 위반건축물 여부 확인', w: '대지 권리 확인' },
+      { id: 'sg04', n: '배치도', d: '대지경계선·도로·건축선·이격거리 표시', w: '설계도서 필수' },
+      { id: 'sg05', n: '평면도 (층별)', d: '각 층 평면·면적·용도 표시', w: '설계도서 필수' },
+      { id: 'sg06', n: '단면도 · 입면도', d: '층고·높이·외부 마감 표시', w: '설계도서 필수' },
+      { id: 'sg07', n: '구조안전확인서', d: '건축법 제48조 — 구조 검토 대상 시 제출', c: function (x) { return (x.floors >= 3 || x.gfa >= 500) ? ('층수 ' + x.floors + '층 · 연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'sg08', n: '일조권 검토서 (정북 일조 사선)', d: '건축법 제61조 — 정북 방향 일조 사선 검토', c: function (x) { return (x.sunLawActive && x.floors >= 2) ? (x.zone.name + ' · ' + x.floors + '층 — 일조 사선 적용') : ''; } },
+      { id: 'sg09', n: '주차계획서 (부설주차장)', d: '부설주차장 설치기준(지자체 조례)에 따른 주차 대수·배치', c: function (x) { return x.parkCount > 0 ? ('권장 주차 약 ' + x.parkCount + '대 · 표시 구획 ' + x.parks + '대') : ''; } },
+      { id: 'sg10', n: '소방동의서 (소방서 협의)', d: '건축신고 시 소방관서 동의 — 소방시설·피난 동선 검토', c: function (x) { return (x.floors >= 2 || x.gfa >= 200) ? ('층수 ' + x.floors + '층 · 연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'sg11', n: '오수·정화조 설치(변경) 검토서', d: '하수도법 — 오수 발생량·정화조 용량 산정', c: function (x) { return x.gfa >= 200 ? ('연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'sg12', n: '접도요건 확인서 (대지와 도로의 관계)', d: '건축법 제44조 — 4m 이상 도로 접면 여부', w: '대지 접도 확인' },
+      { id: 'sg13', n: '지구단위계획 · 경관계획 검토서', d: '지구단위계획구역·경관지구·고도지구 기준과의 부합 여부', c: function (x) { return (x.zoneGroup === '상업' || x.zoneGroup === '일반주거' || x.zoneGroup === '전용주거') ? (x.zone.name + ' — 도시지역 계획 제한 확인') : ''; } }
+    ],
+    gh: [
+      { id: 'gh01', n: '개발행위허가신청서', d: '신청인·토지·행위 개요 (국토계획법 시행규칙 별지 서식)', w: '모든 개발행위허가 공통' },
+      { id: 'gh02', n: '토지이용계획확인서', d: '토지이음 발급 — 용도지역·개발제한구역·농지·산지 등 규제 확인', w: '토지 규제 확인' },
+      { id: 'gh03', n: '토지 등기사항증명서 · 토지대장', d: '소유권·권리 제한(근저당·지상권·가압류) 확인', w: '토지 권리 확인' },
+      { id: 'gh04', n: '토지소유자 · 임차인 동의서', d: '신청인 외 소유자·권리자·임차인이 있으면 동의서 첨부', w: '권리자 동의 확인' },
+      { id: 'gh05', n: '사업계획서', d: '목적·규모·공정·자금 계획, 사후 토지 이용 계획', w: '허가 심사 핵심' },
+      { id: 'gh06', n: '설계도서 (배치도·평면도·단면도)', d: '행위 범위·표고·경사·성토량 표시', w: '설계도서 필수' },
+      { id: 'gh07', n: '개발행위 허가기준 검토서', d: '입지·주변 환경·경관·교통·재해 등 허가기준 자체 점검', w: '허가기준 확인' },
+      { id: 'gh08', n: '도시계획 · 지구단위계획 검토서', d: '용도지역·지구단위계획·도시계획시설 부합 여부', w: '계획 부합 확인' },
+      { id: 'gh09', n: '교통 · 재해 영향 검토서', d: '대규모 개발 시 교통·재해 영향 검토', c: function (x) { return x.A >= 5000 ? ('대지면적 ' + fmtNum(x.A, 1) + '㎡ — 5,000㎡ 이상') : ''; } },
+      { id: 'gh10', n: '환경 · 생태 · 경관 검토서', d: '녹지 훼손·생태·경관 영향과 저감 대책', w: '환경·경관 확인' },
+      { id: 'gh11', n: '농지전용허가(협의)', d: '농지법 — 농지 전용 시 별도 허가·협의', c: function (x) { return x.zoneGroup === '농림' ? (x.zone.name + ' — 농지 해당 여부 확인') : ''; } },
+      { id: 'gh12', n: '산지전용허가(협의)', d: '산지관리법 — 산지 전용 시 별도 허가·협의', c: function (x) { return (x.zoneGroup === '관리' || x.zoneGroup === '농림' || x.zoneGroup === '녹지') ? (x.zone.name + ' — 산지 해당 여부 확인') : ''; } },
+      { id: 'gh13', n: '배수 · 우수 · 오수 처리 계획서', d: '우수 유출 저감·배수 계획, 오수 처리 방안', w: '배수 계획 확인' },
+      { id: 'gh14', n: '관련 기관 협의 (도로·하천·상수도 등)', d: '도로점용·하천점용·상수도·농어촌공사 등 협의', w: '유관기관 협의' },
+      { id: 'gh15', n: '경사지 · 옹벽 안전 검토서', d: '경사지·옹벽·급경사지 안전 검토(해당 시)', c: function (x) { return (x.zoneGroup === '관리' || x.zoneGroup === '농림' || x.zoneGroup === '녹지') ? (x.zone.name + ' — 경사지·옹벽 여부 확인') : ''; } }
+    ],
+    yd: [
+      { id: 'yd01', n: '용도변경 허가(신고)신청서', d: '건축법 제19조 — 시설군 변경은 허가, 같은 시설군 내 변경은 신고', w: '모든 용도변경 공통' },
+      { id: 'yd02', n: '건축물대장 · 현황도', d: '층별 용도·면적·위반건축물 여부 확인', w: '공부 확인' },
+      { id: 'yd03', n: '변경 전·후 용도 비교표', d: '시설군 분류(1~10 시설군)와 변경 내역 정리', w: '용도 분류 확인' },
+      { id: 'yd04', n: '변경 설계도면 (평면도·입면도)', d: '변경 부분을 구분 표시한 도면', w: '설계도서 필수' },
+      { id: 'yd05', n: '구조안전 확인서', d: '건축법 제48조 — 용도 변경에 따른 구조 검토', c: function (x) { return (x.floors >= 2 || x.gfa >= 200) ? ('층수 ' + x.floors + '층 · 연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'yd06', n: '소방동의서 (소방서 협의)', d: '용도 변경 시 소방시설·피난 동선 검토', c: function (x) { return (x.floors >= 2 || x.gfa >= 200) ? ('층수 ' + x.floors + '층 · 연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'yd07', n: '내화 · 방화구획 검토서', d: '숙박·주거 등 전환 시 내화구조·방화구획 기준 확인', c: function (x) { return x.floors >= 2 ? ('층수 ' + x.floors + '층 — 방화구획·내화구조 확인') : ''; } },
+      { id: 'yd08', n: '주차계획서 (용도별 부설주차 기준)', d: '변경 용도에 맞는 부설주차장 설치기준 재산정', c: function (x) { return x.parkCount > 0 ? ('권장 주차 약 ' + x.parkCount + '대 · 표시 구획 ' + x.parks + '대') : ''; } },
+      { id: 'yd09', n: '오수·정화조 용량 검토서', d: '용도 변경으로 늘어난 오수 발생량·정화조 용량 재산정', c: function (x) { return x.gfa >= 200 ? ('연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'yd10', n: '에너지절약계획서', d: '에너지절약 설계기준 — 제출 대상 규모 확인', c: function (x) { return x.gfa >= 500 ? ('연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'yd11', n: '위반건축물 시정 · 이행강제금 확인서', d: '위반건축물이 있으면 시정 후 용도변경 신청', w: '위반건축물 확인' },
+      { id: 'yd12', n: '지구단위계획 · 용도지역 허용 용도 확인서', d: '용도지역·지구단위계획에서 허용하는 용도인지 확인', w: '허용 용도 확인' },
+      { id: 'yd13', n: '대지 소유자 · 구분소유자 동의서', d: '복합건축물·집합건물이면 구분소유자 동의 확인', w: '권리자 동의 확인' },
+      { id: 'yd14', n: '일조 · 이격 검토서', d: '증축·용도 변경이 일조·이격 기준에 미치는 영향 검토', c: function (x) { return x.sunLawActive ? (x.zone.name + ' — 일조 사선 적용') : ''; } }
+    ],
+    ds: [
+      { id: 'ds01', n: '대수선 허가(신고)신청서', d: '건축법 제11조·제14조 — 규모에 따라 허가 또는 신고', w: '모든 대수선 공통' },
+      { id: 'ds02', n: '건축물대장 · 현황도', d: '기존 건축물 현황·구조·위반건축물 여부 확인', w: '공부 확인' },
+      { id: 'ds03', n: '변경 전·후 설계도면', d: '구조부·외벽 변경 부위를 구분 표시', w: '설계도서 필수' },
+      { id: 'ds04', n: '구조안전 확인서 (구조기술사)', d: '기둥·보·내력벽·지붕틀 보강 안전 검토', w: '대수선 핵심 서류' },
+      { id: 'ds05', n: '소방동의서 (소방서 협의)', d: '대수선 시 소방시설·피난 동선 검토', c: function (x) { return x.floors >= 2 ? ('층수 ' + x.floors + '층') : ''; } },
+      { id: 'ds06', n: '에너지절약계획서', d: '에너지절약 설계기준 — 제출 대상 규모 확인', c: function (x) { return x.gfa >= 500 ? ('연면적 ' + fmtNum(x.gfa) + '㎡') : ''; } },
+      { id: 'ds07', n: '외벽 마감 · 단열 · 창호 계획서', d: '외부 마감재·단열·창호 변경 범위와 사양', w: '외부 마감 변경 대비' },
+      { id: 'ds08', n: '미관 · 경관 협의서', d: '지구단위계획·경관지구의 외관 기준 확인', c: function (x) { return (x.zoneGroup === '상업' || x.zoneGroup === '일반주거' || x.zoneGroup === '전용주거') ? (x.zone.name + ' — 도시지역 외관 기준 확인') : ''; } },
+      { id: 'ds09', n: '일조 · 이격 검토서', d: '높이·외벽 변경에 따른 일조 사선·이격 영향 검토', c: function (x) { return x.sunLawActive ? (x.zone.name + ' — 일조 사선 적용') : ''; } },
+      { id: 'ds10', n: '주차 · 대지경계 확인서', d: '주차 구획·대지경계·접도 요건 변동 여부 확인', w: '대지·주차 확인' },
+      { id: 'ds11', n: '공사감리자 지정(변경) 신고서', d: '건축법 제25조 — 공사감리 계약·지정', c: function (x) { return x.floors >= 2 ? ('층수 ' + x.floors + '층') : ''; } }
+    ],
+    gs: [
+      { id: 'gs01', n: '가설건축물 축조신고서 (허가 대상이면 허가신청서)', d: '건축법 제20조 — 도시지역 3층 이하·연면적 500㎡ 이하 등은 신고', w: '모든 가설건축물 공통' },
+      { id: 'gs02', n: '배치도 · 평면도 · 구조도', d: '설치 위치·규모·구조·존치 기간 표시', w: '설계도서 필수' },
+      { id: 'gs03', n: '대지 사용 승낙서', d: '타인 대지에 설치할 경우 소유자 승낙서', w: '대지 사용 승낙' },
+      { id: 'gs04', n: '구조안전 확인서', d: '2층 이상 등 구조 검토가 필요한 경우', c: function (x) { return x.floors >= 2 ? ('층수 ' + x.floors + '층') : ''; } },
+      { id: 'gs05', n: '소방시설 · 피난 검토서', d: '2층 이상·다중이용 가설건축물의 소방시설·피난 동선', c: function (x) { return x.floors >= 2 ? ('층수 ' + x.floors + '층') : ''; } },
+      { id: 'gs06', n: '도로 점용 · 횡단 허가', d: '도로·보도에 걸쳐 설치하는 경우 도로점용 허가', w: '도로 점유 시' },
+      { id: 'gs07', n: '위해 방지 · 안전관리 계획서', d: '추락·풍하중·화재 등 위해 방지 대책', w: '안전관리 확인' },
+      { id: 'gs08', n: '철거 계획서 · 존치 기간 확인', d: '존치 기간 만료 후 철거·원상복구 계획', w: '존치 기간·철거 확인' },
+      { id: 'gs09', n: '도시계획 · 용도지역 확인서', d: '가설건축물 설치 가능 지역·용도지역 확인', w: '용도지역 확인' },
+      { id: 'gs10', n: '농지 · 산지 전용 허가(협의)', d: '농지·산지에 설치하는 경우 별도 허가·협의', c: function (x) { return (x.zoneGroup === '농림' || x.zoneGroup === '관리') ? (x.zone.name + ' — 농지·산지 해당 여부 확인') : ''; } }
+    ]
+  };
+
+  var state = { preset: 'general', track: 'hg', doc: {}, defend: {}, rej: [] };
+
+  function trackById(id) { for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i].id === id) return TRACKS[i]; return TRACKS[0]; }
+  function presetById(id) { for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i]; return PRESETS[5]; }
+  function regionName(id) {
+    try {
+      var rs = window.__pilji3d && window.__pilji3d.regions;
+      if (rs) { for (var i = 0; i < rs.length; i++) if (rs[i].id === id) return rs[i].name; }
+    } catch (e) {}
+    return id === 'legal' ? '법정 상한' : id;
+  }
+
+  function load() {
+    var s = lsGet(PK_KEY); if (!s || typeof s !== 'object') return;
+    if (typeof s.preset === 'string' && presetById(s.preset).id === s.preset) state.preset = s.preset;
+    if (typeof s.track === 'string') state.track = trackById(s.track).id;
+    if (s.doc && typeof s.doc === 'object') state.doc = s.doc;
+    if (s.defend && typeof s.defend === 'object') state.defend = s.defend;
+    if (Array.isArray(s.rej)) state.rej = s.rej.filter(function (r) { return r && typeof r === 'object'; });
+  }
+  function save() { lsSet(PK_KEY, { v: 1, preset: state.preset, track: state.track, doc: state.doc, defend: state.defend, rej: state.rej }); }
+
+  function getState() { try { return window.__pilji3d && window.__pilji3d.state ? window.__pilji3d.state() : null; } catch (e) { return null; } }
+  function getMetrics() {
+    try {
+      var M = window.__pilji3d && window.__pilji3d.metrics ? window.__pilji3d.metrics() : null;
+      if (!M) { var st = getState(); if (st && window.__pilji3d.compute) M = window.__pilji3d.compute(st); }
+      return M;
+    } catch (e) { return null; }
+  }
+
+  function ctxOf() {
+    var M = getMetrics(), st = getState();
+    if (!M || !st) return null;
+    var zone = M.zone || {};
+    return {
+      A: nf(M.A), W: nf(M.W), D: nf(M.D), gfa: nf(M.gfa), foot: nf(M.footArea),
+      floors: nf(M.builtFloors != null ? M.builtFloors : st.floors),
+      height: nf(M.height), zone: zone, zoneGroup: zone.group || '',
+      region: st.region || 'legal', ordBcr: nf(st.ordBcr), ordFar: nf(st.ordFar),
+      bcrActual: nf(M.bcrActual), farActual: nf(M.farActual),
+      sunLawActive: !!M.sunLawActive, parkCount: nf(M.parkCount), parks: M.parking ? nf(M.parking.n) : 0,
+      roadW: nf(M.roadW), clipped: nf(M.clippedFloors), stopped: nf(M.stoppedFloors)
+    };
+  }
+
+  function docList() {
+    var ctx = ctxOf(), arr = DOCS[state.track] || [], out = [];
+    arr.forEach(function (d) {
+      var why;
+      if (d.c) {
+        if (!ctx) why = d.w || '설계 조건 확인 필요 — 직접 확인';
+        else { why = d.c(ctx) || ''; if (!why) return; }
+      } else why = d.w;
+      out.push({ id: d.id, n: d.n, d: d.d, why: why, st: ST_LABEL[state.doc[d.id]] ? state.doc[d.id] : 'todo' });
+    });
+    return out;
+  }
+  function docCounts(list) {
+    var c = { todo: 0, doing: 0, done: 0, reject: 0 };
+    list.forEach(function (d) { c[d.st]++; });
+    return c;
+  }
+
+  function parseDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); if (!m) return null; return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])); }
+  function ddayOf(due, done) {
+    if (done) return { cls: 'done', txt: '대응 완료' };
+    var d = parseDate(due); if (!d) return { cls: 'done', txt: '기한 미정' };
+    var t = new Date(); var t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var diff = Math.round((d - t0) / 86400000);
+    if (diff > 0) return { cls: diff <= 3 ? 'warn' : 'ok', txt: 'D-' + diff };
+    if (diff === 0) return { cls: 'warn', txt: 'D-DAY' };
+    return { cls: 'over', txt: 'D+' + (-diff) + ' 지연' };
+  }
+
+  /* =====================================================================
+     렌더
+     ===================================================================== */
+  function renderPresets() {
+    var box = $('pmtPresets'); if (!box) return;
+    box.innerHTML = PRESETS.map(function (p) {
+      return '<button type="button" class="pmt-preset" data-pmt-preset="' + p.id + '" aria-pressed="' + (state.preset === p.id ? 'true' : 'false') + '">' + esc(p.name) + '</button>';
+    }).join('');
+    var pr = presetById(state.preset), n = $('pmtPresetNote');
+    if (n) n.innerHTML = '<b>' + esc(pr.full) + '</b> · 담당: ' + esc(pr.agency) + ' · 조례: ' + esc(pr.ord) + ' — ' + esc(pr.note);
+  }
+  function renderTracks() {
+    var box = $('pmtTracks'); if (!box) return;
+    box.innerHTML = TRACKS.map(function (t) {
+      return '<button type="button" class="pmt-track" data-pmt-track="' + t.id + '" aria-pressed="' + (state.track === t.id ? 'true' : 'false') + '"><b>' + esc(t.name) + '</b><small>' + esc(t.sub) + '</small></button>';
+    }).join('');
+    var tr = trackById(state.track), n = $('pmtTrackNote');
+    if (n) n.innerHTML = '<b>' + esc(tr.name) + ' (' + esc(tr.law) + ')</b> — ' + esc(tr.desc);
+  }
+  function renderCtx() {
+    var box = $('pmtCtx'); if (!box) return;
+    var x = ctxOf();
+    if (!x) { box.innerHTML = '<span>설계 조건을 불러오지 못했습니다 — 설계 탭에서 대지·용도지역을 입력하세요</span>'; return; }
+    var chips = [
+      '용도지역 <b>' + esc(x.zone.name || '—') + '</b>',
+      '대지 <b>' + fmtNum(x.A, 1) + '㎡</b>',
+      '연면적 <b>' + fmtNum(x.gfa) + '㎡</b>',
+      '층수 <b>' + x.floors + '층</b>',
+      '높이 <b>' + x.height.toFixed(1) + 'm</b>',
+      '건폐율 <b>' + x.bcrActual.toFixed(1) + '%</b> / 한도 ' + x.ordBcr + '%',
+      '용적률 <b>' + x.farActual.toFixed(1) + '%</b> / 한도 ' + x.ordFar + '%',
+      '일조 사선 <b>' + (x.sunLawActive ? '적용' : '미적용') + '</b>',
+      '권장 주차 <b>' + x.parkCount + '대</b> (표시 ' + x.parks + '대)',
+      '접도 <b>' + x.roadW + 'm</b>',
+      '조례 <b>' + esc(regionName(x.region)) + '</b>'
+    ];
+    box.innerHTML = chips.map(function (c) { return '<span>' + c + '</span>'; }).join('');
+  }
+  function renderDocs() {
+    var box = $('pmtDocs'); if (!box) return;
+    var list = docList(), c = docCounts(list);
+    box.innerHTML = list.length ? list.map(function (d) {
+      var opts = ST_OPTS.map(function (o) { return '<option value="' + o[0] + '"' + (d.st === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+      return '<div class="pmt-doc' + (d.st === 'reject' ? ' is-reject' : '') + '"><div><b>' + esc(d.n) + '</b><small>' + esc(d.d) + '</small><em>' + esc(d.why) + '</em></div>' +
+        '<select class="st-' + d.st + '" data-pmt-doc="' + d.id + '" aria-label="' + esc(d.n) + ' 준비 상태">' + opts + '</select></div>';
+    }).join('') : '<p class="vfy-note">표시할 서류가 없습니다.</p>';
+    var total = list.length, pct = total ? Math.round(c.done / total * 100) : 0;
+    var bar = $('pmtDocBar'); if (bar) bar.style.width = pct + '%';
+    var stat = $('pmtDocStat'); if (stat) stat.textContent = '자동 구성 ' + total + '건 · 완료 ' + c.done + '/' + total + ' (' + pct + '%)';
+    var kp = $('pmtDocKpis');
+    if (kp) kp.innerHTML =
+      '<div class="vfy-kpi"><span>완료</span><strong>' + c.done + '건</strong><em>' + pct + '% 진행</em></div>' +
+      '<div class="vfy-kpi"><span>작성중 · 보완요청</span><strong>' + c.doing + ' · ' + c.reject + '건</strong><em>진행 중 서류</em></div>' +
+      '<div class="vfy-kpi"><span>미착수</span><strong>' + c.todo + '건</strong><em>아직 시작 전</em></div>';
+  }
+  function renderDefend() {
+    var box = $('pmtDefs'); if (!box) return;
+    box.innerHTML = DEFEND.map(function (x, i) {
+      var on = !!state.defend[x.id];
+      return '<label class="pmt-def' + (on ? ' on' : '') + '"><input type="checkbox" data-pmt-def="' + x.id + '"' + (on ? ' checked' : '') + '><span><b>' + (i + 1) + '. ' + esc(x.t) + '</b><small>' + esc(x.d) + '</small></span></label>';
+    }).join('');
+    var n = DEFEND.filter(function (x) { return state.defend[x.id]; }).length;
+    var st = $('pmtDefStat'); if (st) st.textContent = '사전 점검 ' + n + '/8';
+  }
+  function renderRej() {
+    var box = $('pmtRejList'); if (!box) return;
+    var open = 0;
+    state.rej.forEach(function (r) { if (!r.done) open++; });
+    var st = $('pmtRejStat'); if (st) st.textContent = '진행 ' + open + '건 · 전체 ' + state.rej.length + '건';
+    if (!state.rej.length) { box.innerHTML = '<p class="vfy-note">아직 기록된 보완 요청이 없습니다. 보완 요청을 받으면 사유·기한·담당자를 적고 [보완 요청 기록 추가]를 누르세요.</p>'; return; }
+    box.innerHTML = state.rej.map(function (r) {
+      var dd = ddayOf(r.due, r.done);
+      return '<div class="pmt-rej' + (r.done ? ' done' : '') + '"><span class="pmt-dday ' + dd.cls + '">' + dd.txt + '</span>' +
+        '<div><b>' + esc(r.reason || '보완 사유') + '</b><small>기한 ' + esc(r.due || '미정') + ' · 담당 ' + esc(r.owner || '미지정') + (r.memo ? ' · ' + esc(r.memo) : '') + '</small></div>' +
+        '<span class="pmt-rej-acts"><button type="button" data-pmt-rej-done="' + r.id + '">' + (r.done ? '완료 취소' : '대응 완료') + '</button><button type="button" data-pmt-rej-del="' + r.id + '">삭제</button></span></div>';
+    }).join('');
+  }
+
+  /* =====================================================================
+     1장 인허가 브리프 (텍스트 · A4 HTML)
+     ===================================================================== */
+  function briefText() {
+    var tr = trackById(state.track), pr = presetById(state.preset), x = ctxOf(), docs = docList(), c = docCounts(docs);
+    var defDone = DEFEND.filter(function (d) { return state.defend[d.id]; }).length;
+    var L = [];
+    L.push('【필지가설계3D v6.1 · 1장 인허가·보완 브리프】');
+    L.push('작성: ' + today());
+    L.push('관할: ' + pr.full + ' · 담당 ' + pr.agency + ' · 조례 ' + pr.ord);
+    L.push('트랙: ' + tr.name + ' (' + tr.law + ')');
+    L.push('대상: ' + tr.desc);
+    L.push('');
+    L.push('■ 필지 조건 (설계 탭 자동 연동)');
+    if (x) {
+      L.push('- 용도지역: ' + (x.zone.name || '—') + ' · 조례: ' + regionName(x.region));
+      L.push('- 대지면적 ' + fmtNum(x.A, 1) + '㎡ · 연면적 ' + fmtNum(x.gfa) + '㎡ · ' + x.floors + '층 · 높이 ' + x.height.toFixed(1) + 'm');
+      L.push('- 건폐율 ' + x.bcrActual.toFixed(1) + '% / 한도 ' + x.ordBcr + '% · 용적률 ' + x.farActual.toFixed(1) + '% / 한도 ' + x.ordFar + '%');
+      L.push('- 일조권 사선 ' + (x.sunLawActive ? '적용' : '미적용') + ' · 권장 주차 약 ' + x.parkCount + '대(표시 ' + x.parks + '대) · 접도 ' + x.roadW + 'm');
+    } else L.push('- 설계 조건을 불러오지 못했습니다 — 설계 탭에서 조건을 입력하세요.');
+    L.push('');
+    L.push('■ 자동 생성 서류 체크리스트 (' + docs.length + '건 · 완료 ' + c.done + ' · 작성중 ' + c.doing + ' · 미착수 ' + c.todo + ' · 보완요청 ' + c.reject + ')');
+    docs.forEach(function (d, i) { L.push((i + 1) + '. [' + ST_LABEL[d.st] + '] ' + d.n + ' — ' + d.d + ' (' + d.why + ')'); });
+    L.push('');
+    L.push('■ 보완 요청 방어 8선 사전 점검 (' + defDone + '/8)');
+    DEFEND.forEach(function (d, i) { L.push((i + 1) + '. [' + (state.defend[d.id] ? '점검 완료' : '미점검') + '] ' + d.t + ' — ' + d.tip); });
+    L.push('');
+    L.push('■ 보완 요청 대응 트래커' + (state.rej.length ? '' : ' — 기록 없음'));
+    state.rej.forEach(function (r) { var dd = ddayOf(r.due, r.done); L.push('- [' + dd.txt + '] ' + (r.reason || '') + ' | 기한 ' + (r.due || '미정') + ' | 담당 ' + (r.owner || '미지정') + (r.memo ? ' | ' + r.memo : '')); });
+    L.push('');
+    L.push('■ 공식 조회');
+    L.push('- 세움터(건축행정시스템): https://cloud.eais.go.kr/');
+    L.push('- 토지이음: https://www.eum.go.kr/');
+    L.push('');
+    L.push('※ 규칙 기반 참고용 초안입니다 — 실제 인허가 처분·허가 여부를 보장하지 않으며, 전국 지자체 조례·지구단위계획 최종 기준은 세움터/해당 시청에서 반드시 확인하세요.');
+    L.push('필지가설계3D v6.1 · ' + (typeof location !== 'undefined' ? location.href.split('#')[0] : ''));
+    return L.join('\n');
+  }
+
+  function briefHtml() {
+    var tr = trackById(state.track), pr = presetById(state.preset), x = ctxOf(), docs = docList(), c = docCounts(docs);
+    var rows = docs.map(function (d) {
+      return '<tr><td class="st ' + d.st + '">' + ST_LABEL[d.st] + '</td><td><b>' + esc(d.n) + '</b><br>' + esc(d.d) + '<br><span class="why">' + esc(d.why) + '</span></td></tr>';
+    }).join('');
+    var defs = DEFEND.map(function (d, i) { return '<li>' + (state.defend[d.id] ? '☑' : '☐') + ' <b>' + esc(d.t) + '</b> — ' + esc(d.tip) + '</li>'; }).join('');
+    var rejs = state.rej.length
+      ? '<table><tr><th>D-Day</th><th>보완 사유</th><th>기한</th><th>담당</th><th>메모</th></tr>' + state.rej.map(function (r) { var dd = ddayOf(r.due, r.done); return '<tr><td>' + esc(dd.txt) + '</td><td>' + esc(r.reason || '') + '</td><td>' + esc(r.due || '—') + '</td><td>' + esc(r.owner || '—') + '</td><td>' + esc(r.memo || '') + '</td></tr>'; }).join('') + '</table>'
+      : '<p>등록된 보완 요청이 없습니다.</p>';
+    var cond = '';
+    if (x) {
+      cond = '<table><tr><th>관할 · 조례</th><td>' + esc(pr.full + ' · ' + pr.agency + ' · ' + pr.ord) + '</td></tr>' +
+        '<tr><th>트랙</th><td><b>' + esc(tr.name) + '</b> (' + esc(tr.law) + ') — ' + esc(tr.desc) + '</td></tr>' +
+        '<tr><th>용도지역</th><td>' + esc((x.zone.name || '—') + ' · 조례 ' + regionName(x.region)) + '</td></tr>' +
+        '<tr><th>규모</th><td>대지 ' + fmtNum(x.A, 1) + '㎡ · 연면적 ' + fmtNum(x.gfa) + '㎡ · ' + x.floors + '층 · 높이 ' + x.height.toFixed(1) + 'm</td></tr>' +
+        '<tr><th>건폐율 / 용적률</th><td>' + x.bcrActual.toFixed(1) + '% / ' + x.ordBcr + '% · ' + x.farActual.toFixed(1) + '% / ' + x.ordFar + '%</td></tr>' +
+        '<tr><th>일조 · 주차 · 접도</th><td>일조 사선 ' + (x.sunLawActive ? '적용' : '미적용') + ' · 권장 주차 약 ' + x.parkCount + '대(표시 ' + x.parks + '대) · 접도 ' + x.roadW + 'm</td></tr></table>';
+    } else cond = '<p>설계 조건을 불러오지 못했습니다.</p>';
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<title>필지가설계3D v6.1 — 1장 인허가·보완 브리프</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;background:#F8F7F4;color:#17212E;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:10.5pt;line-height:1.55}' +
+      '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:14mm 13mm 12mm}.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0F233D;padding-bottom:8px;margin-bottom:12px}' +
+      '.top h1{margin:0;font-size:16pt;color:#0F233D}.top .sub{font-size:8.5pt;color:#5F6B7A;text-align:right}' +
+      'h2{font-size:11pt;color:#0F233D;margin:14px 0 6px;padding-left:8px;border-left:4px solid #B8934A}' +
+      'table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #E4E0D6;padding:5px 8px;text-align:left;vertical-align:top}th{background:#F8F7F4;color:#5F6B7A}' +
+      'td.st{width:58px;text-align:center;font-weight:800}td.st.done{color:#2F6F5E;background:#E3EFEA}td.st.doing{color:#8A5A10;background:#FBF1DC}td.st.reject{color:#B3412E;background:#FBE5DF}td.st.todo{color:#1C3A5C;background:#EEF2F7}' +
+      '.why{font-size:8.8pt;color:#8A5A10}.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.kpi div{border:1px solid #E4E0D6;border-radius:8px;padding:6px 8px}.kpi span{display:block;font-size:8pt;color:#5F6B7A}.kpi b{font-size:11pt;color:#0F233D}' +
+      'ul{margin:6px 0;padding-left:18px;font-size:9.5pt}li{margin-bottom:3px}' +
+      '.notice{margin-top:14px;padding:10px 12px;border:1px solid #EBD9B0;background:#FFF9EC;border-radius:8px;font-size:8.8pt;color:#5E4A1F;line-height:1.6}' +
+      '.foot{margin-top:12px;padding-top:8px;border-top:1px solid #E4E0D6;font-size:8pt;color:#5F6B7A}@media print{body{background:#fff}.sheet{box-shadow:none;max-width:none;padding:0}}</style></head><body><div class="sheet">' +
+      '<div class="top"><div><h1>필지가설계<span style="color:#B8934A">3D</span> v6.1 · 1장 인허가·보완 브리프</h1><div class="sub">' + esc(tr.name) + ' · ' + esc(pr.full) + '</div></div><div class="sub">' + esc(today()) + '</div></div>' +
+      cond +
+      '<h2>자동 생성 서류 체크리스트 (' + docs.length + '건)</h2><div class="kpi"><div><span>완료</span><b>' + c.done + '건</b></div><div><span>작성중</span><b>' + c.doing + '건</b></div><div><span>미착수</span><b>' + c.todo + '건</b></div><div><span>보완요청</span><b>' + c.reject + '건</b></div></div>' +
+      '<table>' + rows + '</table>' +
+      '<h2>보완 요청 방어 8선 사전 점검 (' + DEFEND.filter(function (d) { return state.defend[d.id]; }).length + '/8)</h2><ul>' + defs + '</ul>' +
+      '<h2>보완 요청 대응 트래커</h2>' + rejs +
+      '<h2>공식 조회</h2><table><tr><th>세움터(건축행정시스템)</th><td>https://cloud.eais.go.kr/</td></tr><tr><th>토지이음</th><td>https://www.eum.go.kr/</td></tr></table>' +
+      '<div class="notice"><b>정직 고지 —</b> 이 브리프는 입력값과 현재 설계 조건으로 만든 규칙 기반 참고용 체크리스트입니다. 실제 인허가 처분·허가 여부를 보장하지 않고, 실시간 지자체 인허가 API도 연동하지 않습니다. 전국 지자체 조례·지구단위계획 최종 기준은 세움터/해당 시청에서 반드시 확인하고, 허가권자·건축사사무소·관할청 사전 상담을 거치세요.</div>' +
+      '<div class="foot">필지가설계3D v6.1 · 1평 = 3.305785㎡ · 모든 계산은 브라우저 안에서만 처리 · 인쇄: Ctrl+P → A4</div></div></body></html>';
+  }
+
+  function renderAll() {
+    renderPresets(); renderTracks(); renderCtx(); renderDocs(); renderDefend(); renderRej();
+    var b = $('pmtBrief'); if (b) b.textContent = briefText();
+  }
+
+  /* =====================================================================
+     이벤트 · 초기화
+     ===================================================================== */
+  function bind() {
+    if (!$('secPermit')) return;
+    load();
+
+    $('pmtPresets').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-pmt-preset]') : null; if (!b) return;
+      state.preset = b.getAttribute('data-pmt-preset'); save(); renderPresets(); renderBriefOnly(); toast('관할 지자체: ' + presetById(state.preset).full);
+    });
+    $('pmtTracks').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-pmt-track]') : null; if (!b) return;
+      state.track = b.getAttribute('data-pmt-track'); save(); renderTracks(); renderDocs(); renderBriefOnly(); toast('인허가 트랙: ' + trackById(state.track).name);
+    });
+    $('pmtDocs').addEventListener('change', function (e) {
+      var sel = e.target; if (!sel || !sel.getAttribute) return;
+      var id = sel.getAttribute('data-pmt-doc'); if (!id) return;
+      state.doc[id] = sel.value; save(); renderDocs(); renderBriefOnly();
+    });
+    $('pmtDefs').addEventListener('change', function (e) {
+      var cb = e.target; if (!cb || !cb.getAttribute) return;
+      var id = cb.getAttribute('data-pmt-def'); if (!id) return;
+      state.defend[id] = !!cb.checked; save(); renderDefend(); renderBriefOnly();
+    });
+    $('pmtRejAdd').addEventListener('click', function () {
+      var reason = $('pmtRejReason').value || '';
+      var memo = ($('pmtRejMemo').value || '').trim();
+      if (reason.indexOf('직접 입력') >= 0) { if (!memo) { toast('직접 입력을 골랐다면 사유 메모를 적어 주세요.'); $('pmtRejMemo').focus(); return; } reason = memo.slice(0, 60); }
+      if (!reason) { toast('보완 사유를 골라 주세요.'); return; }
+      state.rej.unshift({ id: 'r' + Date.now(), reason: reason, memo: memo, due: $('pmtRejDue').value || '', owner: ($('pmtRejOwner').value || '').trim(), done: false });
+      $('pmtRejMemo').value = ''; save(); renderRej(); renderBriefOnly();
+      toast('보완 요청을 기록했습니다 — ' + ddayOf(state.rej[0].due, false).txt);
+    });
+    $('pmtRejList').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      var idDone = b.getAttribute('data-pmt-rej-done'), idDel = b.getAttribute('data-pmt-rej-del');
+      if (idDone) { state.rej.forEach(function (r) { if (r.id === idDone) r.done = !r.done; }); save(); renderRej(); renderBriefOnly(); return; }
+      if (idDel) { state.rej = state.rej.filter(function (r) { return r.id !== idDel; }); save(); renderRej(); renderBriefOnly(); toast('보완 요청 기록을 삭제했습니다.'); }
+    });
+    $('pmtCopy').addEventListener('click', function () { copyText(briefText(), '1장 인허가 브리프를 복사했습니다.'); });
+    $('pmtPrint').addEventListener('click', function () { downloadBlob(new Blob([briefHtml()], { type: 'text/html;charset=utf-8' }), '필지가설계3D_인허가브리프_' + dateStamp() + '.html'); });
+    $('pmtSync').addEventListener('click', function () { renderAll(); toast('현재 설계 조건을 다시 불러왔습니다.'); });
+
+    /* 보완 사유 선택지 */
+    var sel = $('pmtRejReason');
+    if (sel) sel.innerHTML = REJ_REASONS.map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + '</option>'; }).join('');
+
+    /* 설계 변경 시 필지 조건 자동 갱신 (이 섹션 내부 입력은 제외, 디바운스) */
+    var t = null;
+    function schedule() { clearTimeout(t); t = setTimeout(function () { try { renderCtx(); renderDocs(); renderBriefOnly(); } catch (e) {} }, 350); }
+    document.addEventListener('input', function (e) { if (e.target && e.target.closest && e.target.closest('#secPermit')) return; schedule(); });
+    document.addEventListener('change', function (e) { if (e.target && e.target.closest && e.target.closest('#secPermit')) return; schedule(); });
+
+    /* 탭 진입 시 렌더 */
+    var tb = $('tabbar');
+    if (tb) tb.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.tab') : null; if (!b) return;
+      if (b.getAttribute('data-tabbtn') === 'permit') setTimeout(function () { try { renderAll(); } catch (err) {} }, 0);
+    });
+
+    /* 저장값에서 트랙/프리셋이 없으면 현재 설계의 지자체로 프리셋 자동 선택 */
+    if (!lsGet(PK_KEY)) {
+      var st = getState();
+      if (st && st.region) {
+        var map = { pohang: 'pohang', gyeongju: 'gyeongju', daegu: 'daegu', seoul: 'seoul', suwon: 'gyeonggi', seongnam: 'gyeonggi' };
+        if (map[st.region]) state.preset = map[st.region];
+      }
+    }
+    renderAll();
+  }
+
+  function renderBriefOnly() { var b = $('pmtBrief'); if (b) b.textContent = briefText(); }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  function boot() { try { bind(); } catch (e) { /* 모듈 오류가 본 앱을 막지 않게 */ } }
+
+  /* 진단용(읽기 전용) 훅 */
+  window.__pilji3dPermit = {
+    state: function () { return state; },
+    docs: docList,
+    brief: briefText,
+    briefHtml: briefHtml,
+    dday: ddayOf,
+    tracks: TRACKS,
+    presets: PRESETS,
+    defend: DEFEND
+  };
+})();
+</script>
+
 <script src="/korea-free-hub/shared/mobile-back.js" defer data-home="/korea-free-hub/app-boutique/"></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="kfh-pilji-studio-3d"></script>
 </body>

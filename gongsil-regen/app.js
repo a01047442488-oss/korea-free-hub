@@ -1,5 +1,5 @@
 /* ============================================================
- * 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 — app.js
+ * 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 — app.js
  * 순수 클라이언트 계산 · 외부 요청 0건 · localStorage 저장
  * 모든 수치는 참고 예시/사용자 입력 기반 시뮬레이션입니다.
  * ============================================================ */
@@ -179,7 +179,7 @@
     if (!Array.isArray(s.compareIds)) s.compareIds = [];
     if (!s.settings) s.settings = { fontScale: 0 };
     if (!s.presetNote) s.presetNote = '';
-    var tabs = ['dashboard', 'roadmap', 'lectures', 'property', 'compare', 'target20', 'funding', 'policy', 'vacancy', 'desk', 'repair', 'icmemo', 'ir', 'playbook', 'comparecat', 'projects', 'imcheck'];
+    var tabs = ['dashboard', 'roadmap', 'lectures', 'property', 'compare', 'target20', 'funding', 'policy', 'vacancy', 'desk', 'repair', 'icmemo', 'ir', 'playbook', 'comparecat', 'projects', 'imcheck', 'permit'];
     if (tabs.indexOf(s.activeTab) < 0) s.activeTab = 'dashboard';
     if (!s.salesDesk || typeof s.salesDesk !== 'object') s.salesDesk = defaultSalesDesk();
     if (!Array.isArray(s.salesDesk.rooms)) s.salesDesk.rooms = defaultSalesDesk().rooms;
@@ -2767,7 +2767,7 @@
       L.push('※ 접수 안내는 자동 응대가 아니며, 계약 확정·조건 보장이 아닙니다.');
     }
     L.push('');
-    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 · ' + todayStr());
+    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 · ' + todayStr());
     return L.join('\n');
   }
   function renderDesk() {
@@ -2830,14 +2830,14 @@
     document.querySelectorAll('.desk-tpl-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tpl === (d.tpl || 'inquiry')); });
   }
   function deskTplHtml(text) {
-    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.4 — 문서 발송 템플릿</title>' +
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.5 — 문서 발송 템플릿</title>' +
       '<style>@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:11pt;line-height:1.7}' +
       '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:16mm 15mm 13mm}.top{border-bottom:2px solid #0d9488;padding-bottom:8px;margin-bottom:12px}.top h1{margin:0;font-size:15pt;color:#0f766e}.top .sub{font-size:8.5pt;color:#64748b}' +
       'pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:10.5pt;line-height:1.75;margin:0}.notice{margin-top:16px;padding:10px 12px;border:1px solid #fde68a;background:#fffbeb;border-radius:8px;font-size:8.8pt;color:#78350f;line-height:1.6}' +
       '.foot{margin-top:14px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:8pt;color:#64748b}@media print{body{background:#fff}.sheet{padding:0}}</style></head><body><div class="sheet">' +
       '<div class="top"><h1>공실 상가 재생 프로젝트 v1.2 · 문서 발송 템플릿</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio</div></div><pre>' + esc(text) + '</pre>' +
       '<div class="notice">참고 문구입니다. 실제 계약 조건·권리관계·본인확인·발송은 대표님이 직접 확인하고 진행하세요. 이 앱은 외부 연동·문자 발송·본인확인(KYC)을 하지 않습니다.</div>' +
-      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
+      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
   }
   function deskHoldRoom(id) {
     var d = desk(), r = findById(d.rooms, id); if (!r) return;
@@ -2961,18 +2961,18 @@
     D.REPAIR.checklist.forEach(function (c) { L.push((r.checklist[c.id] ? '✔ ' : '☐ ') + c.t); });
     L.push('');
     L.push('※ 참고용이며 실제 견적이 아닙니다. 외부 시공업체 실시간 API·자동 배정 미연동 — 업체 선정·계약·지급은 직접 확인하세요.');
-    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 · ' + todayStr());
+    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 · ' + todayStr());
     return L.join('\n');
   }
   function repairPrintHtml(text) {
-    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.4 — 수선 요청 · 개략 견적서</title>' +
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.5 — 수선 요청 · 개략 견적서</title>' +
       '<style>@page{size:A4;margin:15mm}*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:10.5pt;line-height:1.68}' +
       '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:15mm 14mm 12mm}.top{border-bottom:2px solid #f59e0b;padding-bottom:7px;margin-bottom:11px}.top h1{margin:0;font-size:15pt;color:#b45309}.top .sub{font-size:8.5pt;color:#64748b}' +
       'pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:9.8pt;line-height:1.72;margin:0}.notice{margin-top:14px;padding:9px 12px;border:1px solid #fde68a;background:#fffbeb;border-radius:8px;font-size:8.6pt;color:#78350f;line-height:1.6}' +
       '.foot{margin-top:12px;padding-top:7px;border-top:1px solid #e2e8f0;font-size:8pt;color:#64748b}@media print{body{background:#fff}.sheet{padding:0}}</style></head><body><div class="sheet">' +
-      '<div class="top"><h1>수선 요청 · 개략 견적서</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio v1.4</div></div><pre>' + esc(text) + '</pre>' +
+      '<div class="top"><h1>수선 요청 · 개략 견적서</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio v1.5</div></div><pre>' + esc(text) + '</pre>' +
       '<div class="notice">규칙 기반 참고 단가 범위이며 실제 견적이 아닙니다. 외부 시공업체 실시간 API·자동 배정 미연동 — 업체 선정·계약·지급은 직접 확인하세요.</div>' +
-      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
+      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
   }
   function renderRepairResult() {
     var res = repairCalc(), r = repair();
@@ -3107,18 +3107,18 @@
     L.push('[종합 판단 — 규칙 기반 참고]');
     L.push('· ' + res.verdict + ' — 단순 임대수익률 ' + fmtPct(res.yieldPct, 1) + ' · 공실 위험 ' + res.levelLabel + ' (' + res.riskN + '/5)');
     L.push('· 참고: 입력값과 체크 항목만으로 정리한 규칙 기반 문서이며 투자 권유·감정평가가 아닙니다. 외부 등기·시세 API 미연동 — 등기부등본·실거래가·현장 실사로 직접 확인하세요.');
-    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 · ' + todayStr());
+    L.push('공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 · ' + todayStr());
     return L.join('\n');
   }
   function icMemoPrintHtml(text) {
-    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.4 — 투자심의서(IC 메모) 1장</title>' +
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공실 상가 재생 프로젝트 v1.5 — 투자심의서(IC 메모) 1장</title>' +
       '<style>@page{size:A4;margin:13mm}*{box-sizing:border-box}body{margin:0;background:#f8fafc;color:#0f172a;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:9.6pt;line-height:1.62}' +
       '.sheet{max-width:190mm;margin:0 auto;background:#fff;padding:13mm 13mm 10mm}.top{border-bottom:2px solid #4f46e5;padding-bottom:6px;margin-bottom:9px}.top h1{margin:0;font-size:15pt;color:#3730a3}.top .sub{font-size:8.2pt;color:#64748b}' +
       'pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:8.8pt;line-height:1.6;margin:0}.notice{margin-top:10px;padding:8px 11px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:8px;font-size:8pt;color:#3730a3;line-height:1.55}' +
       '.foot{margin-top:9px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:7.6pt;color:#64748b}@media print{body{background:#fff}.sheet{padding:0}}</style></head><body><div class="sheet">' +
-      '<div class="top"><h1>투자심의서 (IC 메모) — 1장 요약</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio v1.4</div></div><pre>' + esc(text) + '</pre>' +
+      '<div class="top"><h1>투자심의서 (IC 메모) — 1장 요약</h1><div class="sub">' + esc(todayStr()) + ' · Vacancy Regen Studio v1.5</div></div><pre>' + esc(text) + '</pre>' +
       '<div class="notice">입력한 금액·근거 메모만으로 정리한 규칙 기반 참고 심의서이며 투자 권유·감정평가가 아닙니다. 외부 등기·시세 API 미연동 — 등기부등본·실거래가·현장 실사로 직접 확인하세요.</div>' +
-      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
+      '<div class="foot">공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.5 · 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</div></div></body></html>';
   }
   function renderIcMemoOut() {
     var res = icMemoCalc();
@@ -3200,6 +3200,7 @@
     else if (tab === 'comparecat') renderCompareCat();
     else if (tab === 'projects') renderProjects();
     else if (tab === 'imcheck') { if (window.GR_IMDESK) window.GR_IMDESK.render(); }
+    else if (tab === 'permit') { if (window.GR_PERMIT) window.GR_PERMIT.render(); }
   }
 
   function init() {
