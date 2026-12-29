@@ -1,6 +1,6 @@
-/* 실무중개일번지 (Silmu Broker 1) v2.2 — 오프라인 셸 서비스워커 (network-first · 구 캐시 전부 삭제) */
+/* 실무중개일번지 (Silmu Broker 1) v2.3 — 오프라인 셸 서비스워커 (network-first · 구 캐시 전부 삭제) */
 'use strict';
-var CACHE_NAME = 'silmubroker1-shell-v2.2.0';
+var CACHE_NAME = 'silmubroker1-shell-v2.3.0';
 var CACHE_PREFIX = 'silmubroker1-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',

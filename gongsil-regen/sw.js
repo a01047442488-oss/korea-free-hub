@@ -1,11 +1,12 @@
-/* 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.3 — network-first 오프라인 셸 캐시 서비스워커
+/* 공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.4 — network-first 오프라인 셸 캐시 서비스워커
  * v1.3: 🏛️ 정부 로드맵·RE:CORE(roadmap.js/css) · 🎬 박쌤 강의(lectures.js/data/css) · proposal.html · assets
+ * v1.4: 🧾 공실 IM·담보검토(imdesk.js/css) 추가 — 기존 16탭·강의 11편·proposal.html 그대로 보존
  * 강의 영상(./lectures/*.mp4)과 .mp4·/lectures/·/videos/ 경로는 프리캐시 목록에 넣지 않으며,
  * fetch 핸들러에서도 캐시하지 않습니다(브라우저 기본 네트워크·Range 스트리밍에 맡김).
  */
 'use strict';
 
-var CACHE_NAME = 'gongsil-regen-shell-v1.3.0';
+var CACHE_NAME = 'gongsil-regen-shell-v1.4.0';
 var CACHE_PREFIX = 'gongsil-regen-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -18,6 +19,8 @@ var SHELL_FILES = [
   './roadmap.js',
   './lectures-data.js',
   './lectures.js',
+  './imdesk.css',
+  './imdesk.js',
   './proposal.html',
   './manifest.webmanifest',
   './llms.txt',
@@ -47,7 +50,7 @@ self.addEventListener('activate', function (event) {
       })
       .then(function (hadOld) {
         return self.clients.claim().then(function () {
-          /* 구버전 캐시(v1.2.0 이하)로 열려 있던 화면은 한 번 새로 열어 새 셸(v1.3.0)을 바로 받게 함 */
+          /* 구버전 캐시(v1.3.0 이하)로 열려 있던 화면은 한 번 새로 열어 새 셸(v1.4.0)을 바로 받게 함 */
           if (!hadOld) return;
           return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
             cs.forEach(function (c) {
