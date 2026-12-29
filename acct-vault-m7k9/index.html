@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#6D28D9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="내 계정 수첩">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<title>내 계정 수첩 · 비공개</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=1.0.0">
+</head>
+<body class="is-locked">
+
+<noscript>
+  <div class="noscript">이 수첩은 JavaScript가 필요해요. 브라우저에서 JavaScript를 켜고 다시 열어 주세요.</div>
+</noscript>
+
+<!-- ============================== 잠금 화면 ============================== -->
+<section id="lockScreen" class="lock-screen" aria-labelledby="lockTitle">
+  <div class="lock-wrap">
+    <div class="lock-card">
+      <div class="lock-emblem" aria-hidden="true"><span>🔐</span></div>
+      <h1 id="lockTitle" class="lock-title">내 계정 수첩</h1>
+      <p class="lock-sub" id="lockSub">박미영님만의 비공개 계정 정리 노트</p>
+
+      <!-- 첫 설정 -->
+      <form id="setupForm" class="lock-form" hidden novalidate>
+        <div class="lock-step-badge">첫 설정 · 나만의 마스터 암호 만들기</div>
+        <label class="field-label" for="setupPw">마스터 암호 <small>숫자 4~8자리 또는 영문·숫자 6자 이상</small></label>
+        <div class="pw-row">
+          <input id="setupPw" type="password" inputmode="text" autocomplete="new-password" maxlength="64" placeholder="예: 4826 또는 내가 기억하기 쉬운 암호">
+          <button type="button" class="pw-eye" data-eye="setupPw" aria-label="암호 보기">👁</button>
+        </div>
+        <div class="strength-line" id="setupStrength" aria-live="polite"><div class="strength-bar"><span></span></div><em>암호 강도</em></div>
+        <label class="field-label" for="setupPw2">마스터 암호 한 번 더</label>
+        <div class="pw-row">
+          <input id="setupPw2" type="password" inputmode="text" autocomplete="new-password" maxlength="64" placeholder="같은 암호를 한 번 더 입력">
+          <button type="button" class="pw-eye" data-eye="setupPw2" aria-label="암호 보기">👁</button>
+        </div>
+        <label class="ack-line">
+          <input type="checkbox" id="setupAck">
+          <span>이 기기에만 암호화 저장되고, 마스터 암호를 잊으면 <b>되찾을 수 없다</b>는 점을 이해했어요.</span>
+        </label>
+        <button type="submit" id="setupBtn" class="btn btn-primary btn-big">🔐 내 수첩 열기</button>
+        <p class="lock-tip">이 암호는 서버로 보내지 않고 이 기기에서만 키를 만드는 데 써요. 잊지 않게 꼭 기억해 주세요.</p>
+      </form>
+
+      <!-- 잠금 해제 -->
+      <form id="unlockForm" class="lock-form" hidden novalidate>
+        <label class="field-label" for="unlockPw">마스터 암호</label>
+        <div class="pw-row">
+          <input id="unlockPw" type="password" inputmode="text" autocomplete="current-password" maxlength="64" placeholder="마스터 암호를 입력하세요">
+          <button type="button" class="pw-eye" data-eye="unlockPw" aria-label="암호 보기">👁</button>
+        </div>
+        <button type="submit" id="unlockBtn" class="btn btn-primary btn-big">🔓 잠금 풀기</button>
+      </form>
+
+      <p id="lockMsg" class="lock-msg" role="alert" aria-live="polite"></p>
+
+      <div class="lock-honest">
+        <strong>🔒 솔직한 안내</strong>
+        <p>이 앱은 빈 껍데기 코드만 열리며, 입력하신 모든 기록은 기기 안에 암호화되어 저장되고 외부 서버로 전송되지 않습니다. 전체 비밀번호는 절대 입력하지 마시고, 끝자리 2~3자리를 뺀 힌트·패턴만 기록하세요.</p>
+      </div>
+
+      <button type="button" class="btn btn-install btn-block" data-action="install">📲 홈 화면에 앱 설치</button>
+    </div>
+    <p class="lock-foot">외부 전송 0건 · 트래커 없음 · GitHub Pages에는 빈 앱 코드만</p>
+  </div>
+</section>
+
+<!-- ============================== 앱 본체 ============================== -->
+<div id="app" class="app" hidden>
+
+  <div class="top-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true"><span>🔐</span></div>
+        <div class="brand-text">
+          <h1>내 계정 수첩</h1>
+          <p>기기 안에만 AES-256 암호화 저장 · 외부 전송 0건</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="installBtn" class="btn btn-install" data-action="install">📲 PWA 앱 설치</button>
+        <button type="button" id="lockBtn" class="btn btn-lock" data-action="lock">🔒 지금 잠그기</button>
+      </div>
+    </header>
+
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <button type="button" class="tab is-active" data-tab="cards" aria-selected="true"><span class="tab-ico">📇</span><span>내 계정 카드</span></button>
+      <button type="button" class="tab" data-tab="watchtower" aria-selected="false"><span class="tab-ico">🛡️</span><span>보안 진단실</span></button>
+      <button type="button" class="tab" data-tab="handover" aria-selected="false"><span class="tab-ico">🚨</span><span>비상 인계 지도</span></button>
+      <button type="button" class="tab" data-tab="generator" aria-selected="false"><span class="tab-ico">🎲</span><span>비번 생성기</span></button>
+      <button type="button" class="tab" data-tab="fixed" aria-selected="false"><span class="tab-ico">💸</span><span>대출이자·고정비</span></button>
+      <button type="button" class="tab" data-tab="settings" aria-selected="false"><span class="tab-ico">⚙️</span><span>설정·백업·안내</span></button>
+    </nav>
+  </div>
+
+  <main class="app-main">
+
+    <!-- ============ 1. 내 계정 카드 ============ -->
+    <section id="tab-cards" class="tab-panel" data-panel="cards">
+      <div class="hero-strip">
+        <div class="hero-text">
+          <h2>📇 내 계정 카드</h2>
+          <p>서비스마다 <b>앞자리 힌트</b>와 <b>어디에 저장했는지</b>만 정리해요. 전체 비밀번호는 넣지 않아요.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill"><b id="statTotal">0</b><span>개 계정</span></div>
+          <div class="stat-pill"><b id="statFav">0</b><span>즐겨찾기</span></div>
+          <div class="stat-pill warn"><b id="statDue">0</b><span>점검 필요</span></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input id="searchInput" type="search" placeholder="서비스명 · 아이디 · 메모 · 태그 검색" aria-label="계정 검색" autocomplete="off">
+        </div>
+        <select id="sortSelect" class="select" aria-label="정렬">
+          <option value="frequent">자주 찾는 순</option>
+          <option value="name">이름순</option>
+          <option value="checked">최근 점검순</option>
+          <option value="expiry">만료 임박순</option>
+        </select>
+        <button type="button" class="btn btn-primary" data-action="add">＋ 새 계정</button>
+      </div>
+
+      <div class="cat-chips" id="catChips" role="group" aria-label="카테고리"></div>
+
+      <div class="sample-bar" id="sampleBar" hidden>
+        <span>🧪 구조를 보여 주는 <b>예시 항목</b>이 남아 있어요. 실제 정보로 바꾸거나 지워 주세요.</span>
+        <button type="button" class="btn btn-small btn-soft-danger" data-action="clear-samples">예시 한 번에 지우기</button>
+      </div>
+
+      <div id="cardGrid" class="card-grid"></div>
+    </section>
+
+    <!-- ============ 2. 보안 진단실 ============ -->
+    <section id="tab-watchtower" class="tab-panel" data-panel="watchtower" hidden>
+      <div class="hero-strip purple">
+        <div class="hero-text">
+          <h2>🛡️ 보안 진단실</h2>
+          <p>1Password Watchtower처럼 — 내 계정 관리 점수와 약한 곳을 한눈에 봐요.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" data-action="recheck">🔄 다시 진단</button>
+      </div>
+
+      <div class="score-card">
+        <div class="score-ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7C3AED"/><stop offset=".5" stop-color="#EC4899"/><stop offset="1" stop-color="#F97316"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-base" cx="60" cy="60" r="50"/>
+            <circle id="scoreArc" class="ring-arc" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="score-num"><b id="scoreNum">—</b><span>/100</span></div>
+        </div>
+        <div class="score-info">
+          <div id="scoreGrade" class="grade-pill">진단 중…</div>
+          <p id="scoreSummary" class="score-summary"></p>
+          <ul id="scoreBreakdown" class="breakdown"></ul>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="summaryGrid"></div>
+      <div id="watchSections"></div>
+    </section>
+
+    <!-- ============ 3. 비상 인계 지도 ============ -->
+    <section id="tab-handover" class="tab-panel" data-panel="handover" hidden>
+      <div class="hero-strip amber no-print">
+        <div class="hero-text">
+          <h2>🚨 비상 인계 지도</h2>
+          <p>가족이나 대동기업 업무 인계 때 <b>"어디에 무엇이 있는지"</b>만 알려 주는 한 장이에요.</p>
+        </div>
+        <div class="handover-actions">
+          <label class="switch-line"><input type="checkbox" id="hoIncludeHint"><span>앞자리 힌트 포함 <small>(기본 꺼짐 · 안전 권장)</small></span></label>
+          <label class="switch-line"><input type="checkbox" id="hoIncludeAmount" checked><span>고정비 금액 표시 <small>(월별 출금 요약표)</small></span></label>
+          <button type="button" class="btn btn-primary" data-action="print-handover">🖨️ 인쇄 / PDF로 저장 (A4)</button>
+        </div>
+      </div>
+      <div class="notice amber no-print">
+        기본 설정에서는 <b>서비스명 · 아이디 · 로그인 방식 · 실제 비번 금고 위치 · 2차 인증 · 복구코드 보관 위치</b>만 나오고,
+        <b>앞자리 힌트는 자동으로 빠져요.</b> 실제 비밀번호는 이 지도에 절대 넣지 않아요. 아래에는 <b>월별 고정비·대출이자 출금 요약표</b>도 함께 실려요.</div>
+      <div id="handoverSheet" class="print-sheet"></div>
+    </section>
+
+    <!-- ============ 4. 로컬 비번 생성기 ============ -->
+    <section id="tab-generator" class="tab-panel" data-panel="generator" hidden>
+      <div class="hero-strip teal">
+        <div class="hero-text">
+          <h2>🎲 로컬 비번 생성기</h2>
+          <p>이 기기 안에서만 무작위로 만들고 <b>어디에도 저장하지 않아요.</b></p>
+        </div>
+        <span class="badge badge-safe big">저장 0건 · 외부 전송 0건</span>
+      </div>
+
+      <div class="gen-card">
+        <div class="gen-mode" role="radiogroup" aria-label="생성 방식">
+          <label class="mode-pill"><input type="radio" name="genMode" value="chars" checked><span>🔤 무작위 문자</span></label>
+          <label class="mode-pill"><input type="radio" name="genMode" value="words"><span>🗣️ 발음 쉬운 단어 조합</span></label>
+        </div>
+
+        <div id="genCharOpts">
+          <div class="range-row">
+            <label for="genLen">길이</label>
+            <input type="range" id="genLen" min="8" max="24" value="16">
+            <output id="genLenVal">16</output><span>자</span>
+          </div>
+          <div class="check-row">
+            <label class="check-pill"><input type="checkbox" id="genUpper" checked><span>대문자 A-Z</span></label>
+            <label class="check-pill"><input type="checkbox" id="genLower" checked><span>소문자 a-z</span></label>
+            <label class="check-pill"><input type="checkbox" id="genDigits" checked><span>숫자 0-9</span></label>
+            <label class="check-pill"><input type="checkbox" id="genSymbols" checked><span>특수문자 !@#%</span></label>
+          </div>
+        </div>
+
+        <div id="genWordOpts" hidden>
+          <div class="range-row">
+            <label for="genWords">단어 수</label>
+            <input type="range" id="genWords" min="3" max="5" value="4">
+            <output id="genWordsVal">4</output><span>단어</span>
+          </div>
+          <p class="hint">기억하기 쉬운 짧은 영어 단어를 하이픈으로 잇고 끝에 숫자 2자리를 붙여요. 예: mango-river-cloud-47</p>
+        </div>
+
+        <div class="gen-output" id="genOutput" aria-live="polite">···</div>
+
+        <div class="gen-strength">
+          <div class="strength-bar big"><span id="genStrengthBar"></span></div>
+          <em id="genStrengthTxt">강도</em>
+        </div>
+
+        <div class="gen-actions">
+          <button type="button" class="btn btn-primary" data-action="gen-copy">📋 전체 복사</button>
+          <button type="button" class="btn btn-accent" data-action="gen-copy-prefix">✂️ 앞부분만 복사 (끝 2자리 직접 추가용)</button>
+          <button type="button" class="btn btn-ghost" data-action="gen-regen">🔄 다시 생성</button>
+        </div>
+
+        <p class="gen-note">🔒 생성한 값은 저장되지 않아요 — 이 화면을 벗어나면 사라집니다. 실제 비밀번호는 쓰는 곳의 비밀번호 관리자(Google 비밀번호 관리자 · 삼성 패스 등)에 저장하고, 이 수첩에는 <b>끝 2~3자리를 뺀 앞자리 힌트만</b> 적어 주세요.</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. 대출이자 · 고정비 출금 일정 ============ -->
+    <section id="tab-fixed" class="tab-panel" data-panel="fixed" hidden>
+      <div class="hero-strip green">
+        <div class="hero-text">
+          <h2>💸 대출이자 · 고정비 출금 일정</h2>
+          <p>며칠에 얼마가 빠져나가는지 기억하기 좋게 정리해요. 같은 암호 금고에 <b>AES-256 암호화</b>로 저장돼요.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-action="fc-add">＋ 고정비 추가</button>
+      </div>
+
+      <div class="fc-summary" id="fcSummary"></div>
+
+      <div class="sample-bar" id="fcSampleBar" hidden>
+        <span>🧪 구조를 보여 주는 <b>예시 고정비</b>가 남아 있어요. 실제 정보로 바꾸거나 지워 주세요.</span>
+        <button type="button" class="btn btn-small btn-soft-danger" data-action="clear-samples">예시 한 번에 지우기</button>
+      </div>
+
+      <div class="fc-viewbar">
+        <div class="fc-viewtabs" role="tablist" aria-label="고정비 보기 방식">
+          <button type="button" class="view-pill is-active" data-fcview="both">📅 달력 + 리스트</button>
+          <button type="button" class="view-pill" data-fcview="list">📋 리스트만</button>
+          <button type="button" class="view-pill" data-fcview="calendar">📅 달력만</button>
+          <button type="button" class="view-pill" data-fcview="share">📊 분류별 비중</button>
+        </div>
+      </div>
+
+      <div id="fcBody" class="fc-body"></div>
+    </section>
+
+    <!-- ============ 6. 설정 · 백업 · 안내 ============ -->
+    <section id="tab-settings" class="tab-panel" data-panel="settings" hidden>
+      <div class="hero-strip blue">
+        <div class="hero-text">
+          <h2>⚙️ 설정 · 백업 · 안내</h2>
+          <p>자동 잠금, 마스터 암호 변경, 암호화 백업, 앱 설치, 전체 삭제를 여기서 해요.</p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="panel-card">
+          <h3>⏱️ 자동 잠금</h3>
+          <label class="row-label" for="autoLockSelect">무동작 시 자동 잠금</label>
+          <select id="autoLockSelect" class="select full">
+            <option value="1">1분</option>
+            <option value="3">3분 (기본)</option>
+            <option value="5">5분</option>
+            <option value="10">10분</option>
+          </select>
+          <p class="hint">다른 앱으로 전환하거나 홈 화면으로 나가면 <b>즉시</b> 잠기고 화면이 가려져요. 상단 <b>🔒 지금 잠그기</b> 버튼은 언제든 쓸 수 있어요.</p>
+          <hr class="sep">
+          <h3>🔑 마스터 암호 변경</h3>
+          <button type="button" class="btn btn-ghost btn-small" id="pwToggleBtn" data-action="toggle-pw-form">마스터 암호 바꾸기 ▾</button>
+          <form id="pwChangeForm" class="pw-change" hidden novalidate>
+            <label class="field-label" for="pwCur">현재 마스터 암호</label>
+            <input id="pwCur" type="password" autocomplete="current-password" maxlength="64">
+            <label class="field-label" for="pwNew">새 마스터 암호 <small>숫자 4~8자리 또는 영문·숫자 6자 이상</small></label>
+            <input id="pwNew" type="password" autocomplete="new-password" maxlength="64">
+            <label class="field-label" for="pwNew2">새 마스터 암호 한 번 더</label>
+            <input id="pwNew2" type="password" autocomplete="new-password" maxlength="64">
+            <button type="submit" class="btn btn-primary btn-small" id="pwChangeBtn">🔐 새 암호로 다시 암호화</button>
+          </form>
+          <p class="hint" id="pwChangeMsg" role="status"></p>
+          <p class="hint">기존 기록은 그대로 두고, 새 마스터 암호로 <b>안전하게 다시 암호화</b>해요.</p>
+        </div>
+
+        <div class="panel-card">
+          <h3>💾 암호화 백업 · 복원</h3>
+          <p class="hint">폰 교체·브라우저 데이터 삭제에 대비해 <b>암호문(.json)</b>만 내려받아요. 그 파일을 그대로 열어도 마스터 암호 없이는 볼 수 없어요.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-small" data-action="backup-export">⬇️ 암호화 백업 내보내기 (.json)</button>
+            <button type="button" class="btn btn-ghost btn-small" data-action="backup-import">⬆️ 백업 가져오기 (복원)</button>
+          </div>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+          <p class="hint">가져오기를 하면 지금 기기의 기록이 백업 파일의 내용으로 바뀌고, 백업의 마스터 암호를 입력해 열게 돼요.</p>
+        </div>
+
+        <div class="panel-card">
+          <h3>📄 평문 CSV 내보내기 <span class="badge badge-warn">주의</span></h3>
+          <p class="hint">엑셀에서 열 수 있는 <b>평문 파일</b>이에요. 실수하지 않게 경고를 꼭 확인하고, 기본값으로 <b>힌트 제외(아이디·위치만)</b>가 켜져 있어요.</p>
+          <button type="button" class="btn btn-soft-danger btn-small" data-action="csv-export">📄 CSV 내보내기 (평문 · 경고 확인)</button>
+        </div>
+
+        <div class="panel-card">
+          <h3>📲 앱 설치 (PWA)</h3>
+          <p class="hint">Android Chrome · 삼성 인터넷 · iPhone Safari · PC Chrome/Edge 어디서든 홈 화면에 설치해 일반 앱처럼 열 수 있어요. 설치한 뒤에는 <b>인터넷 없이도</b> 열려요.</p>
+          <button type="button" class="btn btn-install btn-small" data-action="install">📲 PWA 앱 설치</button>
+        </div>
+
+        <div class="panel-card danger-zone">
+          <h3>🗑️ 전체 데이터 완전 삭제</h3>
+          <p class="hint">이 기기에 저장된 암호문·설정·캐시를 모두 지워요. <b>두 번 확인</b>한 뒤에만 삭제해요. 되돌릴 수 없어요.</p>
+          <button type="button" class="btn btn-danger btn-small" data-action="wipe">전체 데이터 완전 삭제</button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-tabs" role="tablist" aria-label="안내">
+          <button type="button" class="info-tab is-active" data-info="about" role="tab" aria-selected="true">이 앱은?</button>
+          <button type="button" class="info-tab" data-info="security" role="tab" aria-selected="false">보안 원칙 (외부 전송 0건)</button>
+          <button type="button" class="info-tab" data-info="top3" role="tab" aria-selected="false">전 세계 TOP 3 비교 요약</button>
+        </div>
+        <div id="infoBody" class="info-body"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-foot">
+    <span>🔐 내 계정 수첩 · 박미영님 전용 비공개 PWA</span>
+    <span>모든 기록은 이 기기 안에만 · 외부 전송 0건 · 검색 노출 없음(noindex)</span>
+  </footer>
+</div>
+
+<!-- ============================== 모달 ============================== -->
+<div id="modalRoot" class="modal-root" hidden>
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-head">
+      <h3 id="modalTitle">제목</h3>
+      <button type="button" class="modal-x" data-modal-close aria-label="닫기">✕</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=1.0.0"></script>
+</body>
+</html>
