@@ -1,7 +1,7 @@
-/* 알뜰체크 v2.0 · 최저가 비교 & 가격 변동 알림 — 오프라인 셸 캐시 서비스워커 (자체 제작 · 외부 의존 0) */
+/* 알뜰체크 v2.2 · 오늘의 AI 편의점 매대 · 최저가 비교 & 가격 변동 알림 — 오프라인 셸 캐시 서비스워커 (자체 제작 · 외부 의존 0) */
 'use strict';
 
-var CACHE_NAME = 'pricewatch-shell-v2.1.0';
+var CACHE_NAME = 'pricewatch-shell-v2.2.0';
 var CACHE_PREFIX = 'pricewatch-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -54,7 +54,7 @@ self.addEventListener('fetch', function (event) {
           if (hit) return hit;
           if (req.mode === 'navigate') {
             return caches.match('./index.html').then(function (shell) {
-              return shell || caches.match('./') || new Response('오프라인 상태입니다. 알뜰체크 v2.0 · 최저가 비교 & 가격 변동 알림을(를) 다시 열려면 온라인으로 한 번 접속해 주세요.', {
+              return shell || caches.match('./') || new Response('오프라인 상태입니다. 알뜰체크 v2.2 · 오늘의 AI 편의점 매대 · 최저가 비교 & 가격 변동 알림을(를) 다시 열려면 온라인으로 한 번 접속해 주세요.', {
                 status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' }
               });
             });
