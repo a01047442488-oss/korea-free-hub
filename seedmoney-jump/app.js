@@ -1,5 +1,5 @@
-/* 시드머니 점프 (SeedMoney Jump) v1.4 — app.js
- * 15개 핵심 모듈 + v1.4 2회차 신규 추천 5선(회차 필터) · v1.1 1회차 신규 5선 · v1.0 기본 5선 보존 · localStorage 저장 · JSON/CSV · 인쇄/PNG · 오프라인 SW · 외부 전송 0건
+/* 시드머니 점프 (SeedMoney Jump) v1.5 — app.js
+ * 15개 핵심 모듈 + v1.5 3회차 신규 추천 5선(회차 필터) · v1.4 2회차 신규 5선 · v1.1 1회차 신규 5선 · v1.0 기본 5선 보존 · 국내·글로벌 TOP 3 벤치마크 · localStorage 저장 · JSON/CSV · 인쇄/PNG · 오프라인 SW · 외부 전송 0건
  * 모든 계산은 가상 시뮬레이션이며 미래 수익을 보장하지 않습니다. */
 (function () {
   'use strict';
@@ -8,8 +8,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var LS_STATE = 'smj_state_v1';
   var LS_SC = 'smj_scenarios_v1';
-  var APP_VERSION = 'v1.4';
-  var APP_DATE = '2026-12-28';
+  var APP_VERSION = 'v1.5';
+  var APP_DATE = '2026-12-31';
   var MAX_SCENARIOS = 20;
   var state = null;
 
@@ -92,9 +92,11 @@
   function allPrograms() { return D.ALL_PROGRAMS || D.PROGRAMS; }
   function r1Programs() { return D.PROGRAMS_R1 || []; }
   function r2Programs() { return D.PROGRAMS_R2 || []; }
-  function isNewProg(p) { return !!(p && (p.cohort === 'r1' || p.cohort === 'r2')); }
+  function r3Programs() { return D.PROGRAMS_R3 || []; }
+  function isNewProg(p) { return !!(p && (p.cohort === 'r1' || p.cohort === 'r2' || p.cohort === 'r3')); }
   function isR2Prog(p) { return !!(p && p.cohort === 'r2'); }
-  function progCohort(p) { return p && p.cohort === 'r2' ? 'r2' : (p && p.cohort === 'r1' ? 'r1' : 'base'); }
+  function isR3Prog(p) { return !!(p && p.cohort === 'r3'); }
+  function progCohort(p) { return p && p.cohort === 'r3' ? 'r3' : (p && p.cohort === 'r2' ? 'r2' : (p && p.cohort === 'r1' ? 'r1' : 'base')); }
   function programById(id) {
     var all = allPrograms();
     for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
@@ -105,14 +107,15 @@
   }
   function progFilterNow() {
     var f = state && state.progFilter;
-    return (f === 'r2' || f === 'r1' || f === 'base') ? f : 'all';
+    return (f === 'r3' || f === 'r2' || f === 'r1' || f === 'base') ? f : 'all';
   }
   function visiblePrograms() {
     var f = progFilterNow();
+    if (f === 'r3') return r3Programs();
     if (f === 'r2') return r2Programs();
     if (f === 'r1') return r1Programs();
     if (f === 'base') return D.PROGRAMS;
-    return r2Programs().concat(r1Programs()).concat(D.PROGRAMS);
+    return r3Programs().concat(r2Programs()).concat(r1Programs()).concat(D.PROGRAMS);
   }
 
   /* ---------------- 상태 ---------------- */
@@ -158,7 +161,7 @@
     s.cycleVal = clamp(s.cycleVal, 1, 365);
     if (['day', 'week', 'month'].indexOf(s.cycleUnit) < 0) s.cycleUnit = 'month';
     if (!D.WEAPON_WEIGHTS[s.programId]) s.programId = 'p1';
-    if (['all', 'r2', 'r1', 'base'].indexOf(s.progFilter) < 0) s.progFilter = 'all';
+    if (['all', 'r3', 'r2', 'r1', 'base'].indexOf(s.progFilter) < 0) s.progFilter = 'all';
     s.emergencyPct = clamp(s.emergencyPct, 25, 30);
     s.fs = Number(s.fs) === 1 ? 1 : 0;
     return s;
@@ -301,7 +304,7 @@
    * ================================================================ */
   var TABS = [
     { id: 'dashboard', label: '대시보드', icon: 'home' },
-    { id: 'programs', label: '프로그램 15선', icon: 'star', badge: 'v1.4' },
+    { id: 'programs', label: '프로그램 20선', icon: 'star', badge: 'v1.5' },
     { id: 'sim', label: '회전 시뮬레이터', icon: 'refresh' },
     { id: 'planner', label: '1/3 플래너', icon: 'pie' },
     { id: 'grants', label: '지원금 캘린더', icon: 'calendar' },
@@ -424,13 +427,13 @@
       '<p>' + esc(top.fitNote) + '</p>' +
       '<div class="prog-actions">' +
       '<button type="button" class="btn apply small" data-apply="' + top.id + '">' + ic('refresh', 'sm') + ' 시뮬레이터에 적용</button>' +
-      '<button type="button" class="btn ghost small" data-detail="' + top.id + '">' + ic('doc', 'sm') + ' 프로그램 15선에서 보기</button>' +
+      '<button type="button" class="btn ghost small" data-detail="' + top.id + '">' + ic('doc', 'sm') + ' 프로그램 20선에서 보기</button>' +
       '</div></div>' +
       '<p class="hint" style="margin-top:0">현재 선택된 프로그램: <b>' + esc(cur.name) + '</b> (' + esc(cur.margin) + ' · ' + esc(cur.sub) + ')</p>';
   }
 
   /* ================================================================
-   * 추천 프로그램 15선 (v1.4: 2026-12-28 2회차 신규 5선 + v1.1 1회차 신규 5선 + v1.0 기본 5선)
+   * 추천 프로그램 20선 (v1.5: 2026-12-31 3회차 신규 5선 + v1.4 2회차 신규 5선 + v1.1 1회차 신규 5선 + v1.0 기본 5선)
    * ================================================================ */
   function renderRoundBanner(elId, meta, badgeText, extraCls) {
     var el = $(elId);
@@ -440,6 +443,9 @@
       '<div class="vb-stats">' + meta.stats.map(function (s) {
         return '<span class="vb-stat"><small>' + esc(s[0]) + '</small><b>' + esc(s[1]) + '</b></span>';
       }).join('') + '</div>';
+  }
+  function renderV15Banner() {
+    renderRoundBanner('v15Banner', D.ROUND13, 'NEW · v1.5 · 2026-12-31 3회차 업데이트');
   }
   function renderV14Banner() {
     renderRoundBanner('v14Banner', D.ROUND12, 'NEW · v1.4 · 2026-12-28 2회차 업데이트');
@@ -451,10 +457,11 @@
     var el = $('progFilters');
     if (!el) return;
     var f = progFilterNow();
-    var n2 = r2Programs().length, n1 = r1Programs().length, nb = D.PROGRAMS.length;
+    var n3 = r3Programs().length, n2 = r2Programs().length, n1 = r1Programs().length, nb = D.PROGRAMS.length;
     var defs = [
-      { id: 'all', label: '전체', cnt: n2 + n1 + nb },
-      { id: 'r2', label: 'NEW · 2026-12-28 2회차 신규', cnt: n2 },
+      { id: 'all', label: '전체', cnt: n3 + n2 + n1 + nb },
+      { id: 'r3', label: 'NEW · 2026-12-31 3회차 신규', cnt: n3 },
+      { id: 'r2', label: '2026-12-28 2회차 신규', cnt: n2 },
       { id: 'r1', label: '2026-12-24 1회차 신규', cnt: n1 },
       { id: 'base', label: '기본 5선 (v1.0)', cnt: nb }
     ];
@@ -481,12 +488,14 @@
     var caution = nw && p.cautionNote ? '<div class="prog-caution"><b>⚠ 주의·리스크</b> ' + esc(p.cautionNote) + '</div>' : '';
     var src = (nw || (p.source && p.source.length)) ? '<div class="prog-sources"><b>원본 출처</b> ' + progSourcesHtml(p, ' · ') + '</div>' : '';
     var co = progCohort(p);
-    var rank = co === 'r2'
-      ? '<span class="prog-rank">2회차 신규 ' + p.rank + '</span><span class="prog-cohort r2">NEW · 2026-12-28</span>'
-      : (co === 'r1'
-        ? '<span class="prog-rank">1회차 신규 ' + p.rank + '</span><span class="prog-cohort new">NEW · 2026-12-24</span>'
-        : '<span class="prog-rank">추천 ' + p.rank + '순위</span><span class="prog-cohort base">기본 5선 v1.0</span>');
-    return '<article class="prog-card' + (sel ? ' selected' : '') + (nw ? ' is-new' : '') + (co === 'r2' ? ' is-r2' : '') + '" data-prog="' + p.id + '" data-cohort="' + co + '" style="--ac:' + p.accent + '" tabindex="0" aria-label="' + esc(p.name) + '">' +
+    var rank = co === 'r3'
+      ? '<span class="prog-rank">3회차 신규 ' + p.rank + '</span><span class="prog-cohort r3">NEW · 2026-12-31</span>'
+      : (co === 'r2'
+        ? '<span class="prog-rank">2회차 신규 ' + p.rank + '</span><span class="prog-cohort r2">NEW · 2026-12-28</span>'
+        : (co === 'r1'
+          ? '<span class="prog-rank">1회차 신규 ' + p.rank + '</span><span class="prog-cohort new">NEW · 2026-12-24</span>'
+          : '<span class="prog-rank">추천 ' + p.rank + '순위</span><span class="prog-cohort base">기본 5선 v1.0</span>'));
+    return '<article class="prog-card' + (sel ? ' selected' : '') + (nw ? ' is-new' : '') + (co === 'r3' ? ' is-r3' : (co === 'r2' ? ' is-r2' : '')) + '" data-prog="' + p.id + '" data-cohort="' + co + '" style="--ac:' + p.accent + '" tabindex="0" aria-label="' + esc(p.name) + '">' +
       '<div class="prog-top"><span class="prog-ic">' + ic(p.icon) + '</span>' +
       '<div style="min-width:0"><div class="prog-badges">' + rank + '</div><div class="prog-name">' + esc(p.name) + '</div><div class="prog-sub">' + esc(p.sub) + '</div></div></div>' +
       '<div class="prog-tag">' + esc(p.tag) + '</div>' +
@@ -507,7 +516,9 @@
     var list = visiblePrograms();
     var html = '';
     if (f === 'all') {
-      html += '<div class="prog-group-label r2"><span>NEW · 2026-12-28 2회차 신규 5선</span><small>v1.4 업데이트 · 공개 공고·사례 기반 참고 전략</small></div>';
+      html += '<div class="prog-group-label r3"><span>NEW · 2026-12-31 3회차 신규 5선</span><small>v1.5 업데이트 · 공개 공고·사례 기반 참고 전략</small></div>';
+      html += r3Programs().map(progCardHtml).join('');
+      html += '<div class="prog-group-label r2"><span>2026-12-28 2회차 신규 5선</span><small>v1.4 업데이트 · 그대로 보존</small></div>';
       html += r2Programs().map(progCardHtml).join('');
       html += '<div class="prog-group-label new"><span>2026-12-24 1회차 신규 5선</span><small>v1.1 업데이트 · 그대로 보존</small></div>';
       html += r1Programs().map(progCardHtml).join('');
@@ -533,7 +544,7 @@
     var figs = nw && p.keyFigures ? '<div class="pd-figs">' + p.keyFigures.map(function (f) {
       return '<span class="prog-fig"><small>' + esc(f[0]) + '</small><b>' + esc(f[1]) + '</b></span>';
     }).join('') + '</div>' : '';
-    var change = nw && p.change ? '<div class="pd-change"><b>' + (co === 'r2' ? '2회차 신규 포인트' : '직전(v1.0) 대비 달라진 점') + '</b> ' + esc(p.change) + '</div>' : '';
+    var change = nw && p.change ? '<div class="pd-change"><b>' + (co === 'r3' ? '3회차 신규 포인트' : co === 'r2' ? '2회차 신규 포인트' : '직전(v1.0) 대비 달라진 점') + '</b> ' + esc(p.change) + '</div>' : '';
     var caution = nw && p.cautionNote ? '<div class="pd-caution"><b>⚠ 주의·리스크</b> ' + esc(p.cautionNote) + '</div>' : '';
     $('programDetail').innerHTML =
       '<div class="pd-head"><span class="prog-ic">' + ic(p.icon) + '</span>' +
@@ -583,6 +594,8 @@
       return '<button type="button" class="preset-btn new' + (p.id === state.programId ? ' active' : '') + '" data-preset="' + p.id + '">NEW ' + esc(p.short || p.name) + '</button>';
     }).join('') + r2Programs().map(function (p) {
       return '<button type="button" class="preset-btn new r2' + (p.id === state.programId ? ' active' : '') + '" data-preset="' + p.id + '">2회차 ' + esc(p.short || p.name) + '</button>';
+    }).join('') + r3Programs().map(function (p) {
+      return '<button type="button" class="preset-btn new r3' + (p.id === state.programId ? ' active' : '') + '" data-preset="' + p.id + '">3회차 ' + esc(p.short || p.name) + '</button>';
     }).join('');
     $('simFormulas').innerHTML = D.FORMULAS.map(function (f) {
       return '<div class="formula-row"><b>' + esc(f.name) + '</b><code>' + esc(f.expr) + '</code><small>' + esc(f.note) + '</small></div>';
@@ -919,7 +932,23 @@
     $('legalCards').innerHTML = D.LEGAL.map(function (l) {
       return '<div class="legal-card"><div class="lc-top">' + ic(l.icon) + '<span>' + esc(l.title) + '</span></div><p>' + esc(l.body) + '</p></div>';
     }).join('');
+    renderBench();
     renderScam();
+  }
+  function renderBench() {
+    var el = $('benchBoard');
+    if (!el || !D.BENCHMARKS) return;
+    var B = D.BENCHMARKS;
+    el.innerHTML = '<div class="card-head"><h3>' + ic('trophy', 'sm') + ' 국내·글로벌 TOP 3 벤치마크 — 수익 모델 탐색 플랫폼에서 배운 점</h3><span class="badge soft">' + esc(B.date) + ' 조사 · 앱 안에 탑재</span></div>' +
+      '<p class="lead">' + esc(B.note) + '</p>' +
+      '<div class="bench-grid">' + B.groups.map(function (g) {
+        return '<div class="bench-group"><div class="bench-group-label">' + esc(g.label) + '</div>' +
+          g.items.map(function (it) {
+            return '<div class="bench-item"><div class="bench-name">' + esc(it.name) + ' <small>' + esc(it.kind) + '</small></div>' +
+              '<ul><li><b>강점</b> ' + esc(it.focus) + '</li><li><b>우리 앱에 반영</b> ' + esc(it.took) + '</li><li><b>한계</b> ' + esc(it.limit) + '</li></ul></div>';
+          }).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<p class="hint">※ 벤치마크는 플랫폼 공개 안내·정책 문서를 정리한 참고 자료이며, 특정 플랫폼 이용을 권유하거나 제휴한 것이 아닙니다.</p>';
   }
   function renderScam() {
     $('scamList').innerHTML = D.SCAM_ITEMS.map(function (it, i) {
@@ -964,7 +993,7 @@
   }
   function renderPlanSheet() {
     var d = planData();
-    $('planProgramNote').textContent = '현재 반영된 프로그램: ' + d.p.name + ' (' + d.p.sub + ') · 프로그램 변경은 [프로그램 15선] 탭에서';
+    $('planProgramNote').textContent = '현재 반영된 프로그램: ' + d.p.name + ' (' + d.p.sub + ') · 프로그램 변경은 [프로그램 20선] 탭에서';
     $('planSheet').innerHTML =
       '<div class="ps-top"><div><h3>시드머니 점프 실행 계획서</h3><small>SeedMoney Jump ' + APP_VERSION + ' · A4 1장 실행서 · ' + d.date + '</small></div>' +
       '<div style="text-align:right"><small><b>시드 ' + fmtMoney(d.seed) + ' → 목표 ' + d.mult + '× (' + fmtMoney(d.seed * d.mult) + ')</b></small><br><small>가상 시뮬레이션 · 수익 보장 아님</small></div></div>' +
@@ -1336,7 +1365,7 @@
     var sim = computeSim();
     return '시드머니 점프 (SeedMoney Jump) ' + APP_VERSION + ' — ' + fmtMoney(state.seed) + ' → ' + fmtMoney(state.seed * state.targetMult) +
       ' (' + state.targetMult + '×) · 순마진 ' + netMarginPct() + '% · ' + reachInfo(sim, state.targetMult).text +
-      ' · 합법 비주식·비코인 시드 성장 로드맵 + 추천 프로그램 15선(기본 5선 + 1회차 5선 + 2026-12-28 2회차 신규 5선)';
+      ' · 합법 비주식·비코인 시드 성장 로드맵 + 추천 프로그램 20선(기본 5선 + 1회차 5선 + 2회차 5선 + 2026-12-31 3회차 신규 5선)';
   }
   function copyShare() {
     var url = location.href.split('#')[0].split('?')[0];
@@ -1446,7 +1475,7 @@
       var dt = e.target.closest('[data-detail]'); if (dt) { state.programId = dt.getAttribute('data-detail'); state.progFilter = 'all'; saveState(); renderPrograms(); renderPlanSheet(); activateTab('programs'); }
     });
 
-    // 프로그램 15선
+    // 프로그램 20선
     $('progFilters').addEventListener('click', function (e) {
       var b = e.target.closest('[data-prog-filter]'); if (!b) return;
       state.progFilter = b.getAttribute('data-prog-filter');
@@ -1577,7 +1606,8 @@
 
     bindEvents();
     syncInputsFromState();
-    renderCompare();     // 정적 표·합법성·사기 체크
+    renderCompare();     // 정적 표·합법성·벤치마크·사기 체크
+    renderV15Banner();   // v1.5 3회차 업데이트 요약
     renderV14Banner();   // v1.4 2회차 업데이트 요약
     renderV11Banner();   // v1.1 1회차 업데이트 요약
     renderAllOutputs();
