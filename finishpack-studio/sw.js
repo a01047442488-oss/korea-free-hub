@@ -1,7 +1,7 @@
-/* 완성본 스튜디오 (FinishPack Studio) v2.3 — 오프라인 셸 캐시 서비스워커 (finishpack-shell-v6) */
+/* 완성본 스튜디오 (FinishPack Studio) v2.4 — 오프라인 셸 캐시 서비스워커 (finishpack-shell-v7) */
 'use strict';
 
-var CACHE_NAME = 'finishpack-shell-v6';
+var CACHE_NAME = 'finishpack-shell-v7';
 var CACHE_PREFIX = 'finishpack-';
 var SHELL_FILES = [
   './',
@@ -32,7 +32,7 @@ self.addEventListener('activate', function (event) {
       })
       .then(function (hadOld) {
         return self.clients.claim().then(function () {
-          /* 구버전 캐시(v5)로 열려 있던 화면은 한 번 새로 열어 새 셸(v2.3)을 바로 받게 함 */
+          /* 구버전 캐시(v6)로 열려 있던 화면은 한 번 새로 열어 새 셸(v2.4)을 바로 받게 함 */
           if (!hadOld) return;
           return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
             cs.forEach(function (c) {
