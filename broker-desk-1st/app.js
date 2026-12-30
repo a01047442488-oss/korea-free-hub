@@ -117,7 +117,7 @@
   }
 
   /* ---------------- tabs ---------------- */
-  var TABS = ['home', 'crm', 'docs', 'alerts', 'score', 'tools', 'notes', 'repair', 'actiondesk', 'about'];
+  var TABS = ['home', 'crm', 'docs', 'alerts', 'score', 'tools', 'notes', 'repair', 'actiondesk', 'sales', 'about'];
   var currentTab = 'home';
 
   function switchTab(name, opts) {
@@ -135,6 +135,7 @@
     if (name === 'notes') renderNotes();
     if (name === 'repair') renderRepair();
     if (name === 'actiondesk' && window.BDActionDesk && window.BDActionDesk.render) { try { window.BDActionDesk.render(); } catch (e) {} }
+    if (name === 'sales' && window.BDSalesDesk && window.BDSalesDesk.render) { try { window.BDSalesDesk.render(); } catch (e) {} }
     if (!opts || !opts.silent) {
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
     }
