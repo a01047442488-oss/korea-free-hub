@@ -1,13 +1,13 @@
-/* 보험 내비게이터 v1.0 — 서비스워커 (자체 제작 · 외부 요청 0)
+/* 보험 내비게이터 v1.0.1 — 서비스워커 (자체 제작 · 외부 요청 0)
  * 캐시 prefix 'ins-nav-v1-'로 격리되어 같은 오리진의 다른 앱 캐시는 건드리지 않습니다.
  * 전략: HTML·JS·CSS network-first(cache: 'no-store') → 오프라인일 때만 캐시 폴백.
  *       아이콘 등 정적 자산은 cache-first. 구버전 캐시가 있던 기기는 1회 자동 새로고침.
  */
 'use strict';
 
-var CACHE_NAME = 'ins-nav-v1.0.0';
+var CACHE_NAME = 'ins-nav-v1.0.1';
 var CACHE_PREFIX = 'ins-nav-v1-';
-var APP_CSS = './styles.css?v=1.0';
+var APP_CSS = './styles.css?v=1.0.1';
 var APP_JS = './app.js';
 var DATA_JS = './data.js';
 var SHELL_FILES = [

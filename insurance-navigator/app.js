@@ -183,7 +183,7 @@
   /* ═══════════════════════════════════════════════════════════
      탭 내비게이션
      ═══════════════════════════════════════════════════════════ */
-  var TABS = ['compare', 'diagnose', 'tco', 'navigator', 'claim', 'benchmark', 'ledger', 'leads'];
+  var TABS = ['compare', 'leads', 'diagnose', 'tco', 'navigator', 'claim', 'benchmark', 'ledger'];
   var curTab = 'compare';
   var RENDER = {};
 
