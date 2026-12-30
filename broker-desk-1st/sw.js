@@ -1,10 +1,11 @@
-/* 중개데스크 1번지 (Broker Desk 1st) v1.2 — 오프라인 셸 캐시 서비스워커
+/* 중개데스크 1번지 (Broker Desk 1st) v1.3 — 오프라인 셸 캐시 서비스워커
  * 앱 고유 캐시 prefix 'broker-desk-1st-'로 격리 — 다른 앱 캐시는 건드리지 않습니다.
  * v1.2: 수선·유지보수 접수 & 견적 요청서(문자/메일 초안·완료 체크리스트) 추가
+ * v1.3: ⚡ 승인형 액션 데스크(승인형 워크플로우 허브·메모 추출·하루 자동 배치·TOP 3 비교 보드) 추가
  */
 'use strict';
 
-var CACHE_NAME = 'broker-desk-1st-v1.2';
+var CACHE_NAME = 'broker-desk-1st-v1.3';
 var CACHE_PREFIX = 'broker-desk-1st-';
 var SHELL_FILES = [
   './',
@@ -12,6 +13,7 @@ var SHELL_FILES = [
   './styles.css',
   './data.js',
   './app.js',
+  './actiondesk.js',
   './manifest.webmanifest',
   './llms.txt',
   './icons/icon-192.png',
@@ -37,7 +39,7 @@ self.addEventListener('activate', function (event) {
       })
       .then(function (hadOld) {
         return self.clients.claim().then(function () {
-          /* 구버전 캐시(v1.1)로 열려 있던 화면은 한 번 새로 열어 새 셸(v1.2)을 바로 받게 함 */
+          /* 구버전 캐시(v1.2)로 열려 있던 화면은 한 번 새로 열어 새 셸(v1.3)을 바로 받게 함 */
           if (!hadOld) return;
           return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
             cs.forEach(function (c) {

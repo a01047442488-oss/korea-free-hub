@@ -1,4 +1,4 @@
-/* 소기업총무실 (SMB Office Hub) v2.2 — 정적 데이터·가상 샘플·3D 인라인 SVG 아이콘 정의
+/* 소기업총무실 (SMB Office Hub) v2.3 — 정적 데이터·가상 샘플·3D 인라인 SVG 아이콘 정의
    모든 샘플은 가상의 회사·가상 인물이며, 실제 회사·개인 정보는 포함하지 않습니다. 외부 자산 0건. */
 (function () {
   'use strict';
@@ -6,8 +6,8 @@
   var META = {
     name: '소기업총무실',
     nameEn: 'SMB Office Hub',
-    version: '2.2.0',
-    cache: 'smbofficehub-shell-v2.2.0',
+    version: '2.3.0',
+    cache: 'smbofficehub-shell-v2.3.0',
     url: 'https://a01047442488-oss.github.io/korea-free-hub/smb-office-hub/',
     storageKey: 'smbOfficeHub.v1'
   };

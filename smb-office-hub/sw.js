@@ -1,7 +1,7 @@
-/* 소기업총무실 (SMB Office Hub) v2.2 — 오프라인 셸 캐시 서비스워커 (v2.0 업그레이드 25개 모듈 + v2.1 AI 도입 진단 + v2.2 용역·계약 누수 보드 포함) */
+/* 소기업총무실 (SMB Office Hub) v2.3 — 오프라인 셸 캐시 서비스워커 (v2.0 업그레이드 25개 모듈 + v2.1 AI 도입 진단 + v2.2 용역·계약 누수 보드 + v2.3 ⚡ 승인형 총무 에이전트 포함) */
 'use strict';
 
-var CACHE_NAME = 'smbofficehub-shell-v2.2.0';
+var CACHE_NAME = 'smbofficehub-shell-v2.3.0';
 var CACHE_PREFIX = 'smbofficehub-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
@@ -12,6 +12,7 @@ var SHELL_FILES = [
   './upgrade.js',
   './aidx.js',
   './leakboard.js',
+  './agentdesk.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -36,7 +37,7 @@ self.addEventListener('activate', function (event) {
       })
       .then(function (hadOld) {
         return self.clients.claim().then(function () {
-          /* 구버전 캐시(v2.0.0)로 열려 있던 화면은 한 번 새로 열어 새 셸(v2.1.0)을 바로 받게 함 */
+          /* 구버전 캐시(v2.2.0)로 열려 있던 화면은 한 번 새로 열어 새 셸(v2.3.0)을 바로 받게 함 */
           if (!hadOld) return;
           return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (cs) {
             cs.forEach(function (c) {

@@ -117,7 +117,7 @@
   }
 
   /* ---------------- tabs ---------------- */
-  var TABS = ['home', 'crm', 'docs', 'alerts', 'score', 'tools', 'notes', 'repair', 'about'];
+  var TABS = ['home', 'crm', 'docs', 'alerts', 'score', 'tools', 'notes', 'repair', 'actiondesk', 'about'];
   var currentTab = 'home';
 
   function switchTab(name, opts) {
@@ -134,6 +134,7 @@
     if (name === 'score') renderScore();
     if (name === 'notes') renderNotes();
     if (name === 'repair') renderRepair();
+    if (name === 'actiondesk' && window.BDActionDesk && window.BDActionDesk.render) { try { window.BDActionDesk.render(); } catch (e) {} }
     if (!opts || !opts.silent) {
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
     }
@@ -1681,7 +1682,7 @@
       var tag = (e.target && e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
       if (!e.altKey) return;
-      var m = /^Digit([1-8])$/.exec(e.code || '');
+      var m = /^Digit([1-9])$/.exec(e.code || '');
       if (m) { e.preventDefault(); switchTab(TABS[Number(m[1]) - 1]); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); switchTab(TABS[(TABS.indexOf(currentTab) + 1) % TABS.length]); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); switchTab(TABS[(TABS.indexOf(currentTab) - 1 + TABS.length) % TABS.length]); }

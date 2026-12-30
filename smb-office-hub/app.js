@@ -492,6 +492,7 @@
     { id: 'assistant', label: 'AI 총무 비서', icon: 'robot' },
     { id: 'aidx', label: 'AI 도입 진단', icon: 'target' },
     { id: 'leakboard', label: '용역·계약 누수', icon: 'contract' },
+    { id: 'agentdesk', label: '승인형 총무', icon: 'robot' },
     { id: 'compare', label: '비교·공식포털', icon: 'scales' },
     { id: 'settings', label: '설정·백업', icon: 'gear' }
   ];
@@ -507,6 +508,7 @@
       b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     $$('.tab-panel').forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === id); });
+    if (id === 'agentdesk' && window.SMBAGENT && window.SMBAGENT.render) { try { window.SMBAGENT.render(); } catch (e) {} }
     var panel = $('.tab-panel[data-panel="' + id + '"]');
     if (panel) {
       var bar = $('#tabbar');
@@ -597,6 +599,7 @@
       ['corpadmin', 'building2', '법인행정 · 현장', '법인 행정 캘린더·경비원 교대·결원 대체·현장 점검일지·안전 승인'],
       ['receipts', 'receipt', '영수증 · 경리마감', '영수증 분류·세금계산서 대조·다통화·경리 21개 마감·대표 승인'],
       ['outsource', 'send', '외주 · MCP · 승인', '권한별 청구서·대행 플랜·AI 전달 패키지·MCP 전자결재·모바일 승인'],
+      ['agentdesk', 'sparkle', '승인형 총무 에이전트 (v2.3)', 'HITL 승인 허브·공지 체크리스트 구조화·월말 마감 타임라인 보호·TOP 3 비교'],
       ['compare', 'scales', '비교 · 공식 포털', '카테고리 비교표·공식 기관 13곳 직링크'],
       ['settings', 'gear', '설정 · 백업', '회사 프로필·요율·백업/복원·큰 글씨']
     ];
