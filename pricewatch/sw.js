@@ -1,7 +1,7 @@
 /* 알뜰체크 v2.2 · 오늘의 AI 편의점 매대 · 최저가 비교 & 가격 변동 알림 — 오프라인 셸 캐시 서비스워커 (자체 제작 · 외부 의존 0) */
 'use strict';
 
-var CACHE_NAME = 'pricewatch-shell-v2.2.0';
+var CACHE_NAME = 'pricewatch-shell-v2.2.1'; /* v2.2.1: 문구 정리 + 모바일 플로팅 버튼 도크 여백 보정 */
 var CACHE_PREFIX = 'pricewatch-shell-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var SHELL_FILES = [
   './',
