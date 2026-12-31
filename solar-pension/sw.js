@@ -1,7 +1,7 @@
-/* 태양광 노후든든 (v1.1) — network-first 오프라인 셸 캐시 서비스워커 · 강의 MP4는 캐시 제외 */
+/* 태양광 노후든든 (v1.2) — network-first 오프라인 셸 캐시 서비스워커 · 강의 MP4는 캐시 제외 */
 'use strict';
 
-var CACHE_NAME = 'solar-pension-v1.1.0';
+var CACHE_NAME = 'solar-pension-v1.2.0';
 var CACHE_PREFIX = 'solar-pension-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 /* 강의 영상(./lectures/*.mp4)은 프리캐시 목록에 넣지 않으며, fetch 핸들러에서도 캐시하지 않습니다. */
 var SHELL_FILES = [

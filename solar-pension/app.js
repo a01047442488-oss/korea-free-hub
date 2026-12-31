@@ -192,11 +192,14 @@
   /* ────────────────────────────────────────────
    * 4. 추천 물건 레이더
    * ──────────────────────────────────────────── */
+  function isClosed(l) { return !!(l.status && (l.status.indexOf('낙찰') >= 0 || l.status.indexOf('취하') >= 0)); }
   function statusLabel(l) {
     if (l.status === '신건') return '신건 · 감정가 100%';
+    if (isClosed(l)) return l.status;
     return l.status + ' · 감정가 ' + l.disc + '%';
   }
   function dateLabel(l) {
+    if (isClosed(l)) return l.bidDate + ' 기일 · ' + (l.status.indexOf('낙찰') >= 0 ? '낙찰(종결)' : '미진행');
     var d = daysLeft(l);
     if (d === null) return l.bidDate + ' ' + (l.bidTime || '');
     if (d < 0) return '기일 경과 (' + l.bidDate + ')';
@@ -235,7 +238,7 @@
       '<article class="lcard' + (locked ? ' is-locked' : '') + '" data-id="' + esc(l.id) + '">' +
         '<div class="lcard-top">' +
           '<span class="type-badge ' + TYPE_CLASS[l.type] + '">' + (l.emoji || '') + ' ' + esc(TYPE_LABEL[l.type]) + '</span>' +
-          '<span class="status-badge ' + (l.status === '신건' ? 'st-new' : '') + '">' + esc(statusLabel(l)) + '</span>' +
+          '<span class="status-badge ' + (l.status === '신건' ? 'st-new' : (isClosed(l) ? 'st-closed' : '')) + '">' + esc(statusLabel(l)) + '</span>' +
           (urgent ? '<span class="status-badge st-urgent">⏰ ' + (d === 0 ? '오늘' : 'D-' + d) + '</span>' : '') +
           '<span class="status-badge" title="추천 점수">추천 ' + scoreListing(l) + '</span>' +
           (locked ? '<span class="lock-chip">🔒 접근 코드</span>' : '<span class="lock-chip lock-chip-free">무료 미리보기</span>') +
@@ -355,10 +358,11 @@
 
   function initRadarDelegation() {
     document.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('[data-save], [data-detail]') : null;
+      var t = e.target.closest ? e.target.closest('[data-save], [data-detail], [data-ru-open]') : null;
       if (!t) return;
       if (t.hasAttribute('data-save')) { e.preventDefault(); toggleSave(t.getAttribute('data-save')); return; }
       if (t.hasAttribute('data-detail')) { e.preventDefault(); openDetail(t.getAttribute('data-detail')); return; }
+      if (t.hasAttribute('data-ru-open')) { e.preventDefault(); openDetail(t.getAttribute('data-ru-open')); return; }
     });
   }
 
@@ -391,7 +395,7 @@
     var html = '' +
       '<div class="detail-meta">' +
         '<span class="type-badge ' + TYPE_CLASS[l.type] + '">' + (l.emoji || '') + ' ' + esc(TYPE_LABEL[l.type]) + '</span>' +
-        '<span class="status-badge ' + (l.status === '신건' ? 'st-new' : '') + '">' + esc(statusLabel(l)) + '</span>' +
+        '<span class="status-badge ' + (l.status === '신건' ? 'st-new' : (isClosed(l) ? 'st-closed' : '')) + '">' + esc(statusLabel(l)) + '</span>' +
         '<span class="status-badge">' + esc(l.court) + ' · ' + esc(l.caseNo) + '</span>' +
       '</div>' +
       '<p class="detail-addr"><b>' + esc(l.addr) + '</b>' + (l.road ? '<br>' + esc(l.road) : '') + '</p>' +
@@ -478,7 +482,7 @@
       localSubsidy: 0,
       recRestricted: false,
       policyLimit: 80,
-      policyRate: 2.0,
+      policyRate: 2.25,
       policyGrace: 5,
       policyTerm: 10,
       rentPerSqm: l.bldg > 0 ? 4000 : 0,
@@ -872,7 +876,7 @@
       ['2', '국비 보조금 (융복합 등)', f.natSub, '총사업비 × ' + m.natSubsidy + '%', '신재생에너지 융복합·보급사업 2026 공고 (공고별 지원비율 상이)', '지방비 보조와 병행 가능(총사업비 범위 내)', '보조금 수령 설비는 원칙적으로 REC 발급 제한 가능성(국회예산정책처 분석 등)', 'row-sub'],
       ['3', '지방비(지자체) 추가 지원', f.localSub, '(총사업비 − 국비) × ' + m.localSubsidy + '%', '지자체 조례·공모 지원사업 (포항시·경주시 등)', '국비 보조와 병행 가능(지자체 상한 확인)', '동일 — 보조금 수령 시 REC 발급 제한 가능성', 'row-sub'],
       ['4', '<strong>사업자 부담액</strong>', f.ownerCost, '총사업비 − 국비 보조 − 지방비 보조', '—', '—', '—', ''],
-      ['5', '정책금융 융자 (재생에너지 금융지원사업)', f.loan, 'min(사업자 부담액, 총사업비 × ' + m.policyLimit + '%)', '기후에너지환경부 공고 제2026-311호·제2026-671호 / 중소기업 80%·중견 75%·대기업 45% / 산단·공장 우선지원 +5%p / 햇빛소득마을 최대 85% / 2026.2분기 기준 연 ' + m.policyRate + '% 변동 / ' + m.policyGrace + '년 거치 ' + m.policyTerm + '년 분할 / 모듈 탄소배출 655kgCO₂/kW 이하', '보조금 차감 후 잔액 범위 내', '융자만으로는 REC 발급 제한 없음 (보조금과 구별)', 'row-loan'],
+      ['5', '정책금융 융자 (재생에너지 금융지원사업)', f.loan, 'min(사업자 부담액, 총사업비 × ' + m.policyLimit + '%)', '기후에너지환경부 공고 제2026-311호·제2026-671호 / 중소기업 80%·중견 75%·대기업 45% / 산단·공장 우선지원 +5%p / 햇빛소득마을 최대 85% / 2027.1분기 기준 연 ' + m.policyRate + '% 변동(한국에너지공단 2026-12-29) / ' + m.policyGrace + '년 거치 ' + m.policyTerm + '년 분할 / 모듈 탄소배출 655kgCO₂/kW 이하', '보조금 차감 후 잔액 범위 내', '융자만으로는 REC 발급 제한 없음 (보조금과 구별)', 'row-loan'],
       ['6', '<strong>태양광 자기자본(자부담)</strong>', f.equity, '사업자 부담액 − 정책융자', '—', '—', recRestrictNote, 'row-equity'],
       ['7', '① 부동산 낙찰 순실투자금', f.propNet, '낙찰가 ' + fmtEok(m.bid) + ' + 취득세·법무·명도 ' + fmtEok(f.acq) + ' − 부동산 대출 ' + fmtEok(f.reLoan) + ' − 보증금 ' + fmtEok(m.deposit), '취득세율 ' + m.deedRate + '% (사용자 입력) · 법무·명도 ' + fmtWon(m.legalFee), '—', '—', ''],
       ['8', '<strong>총 순투자 금액</strong>', f.totalNet, '① 부동산 순실투자금 + ⑥ 태양광 자기자본', '—', '—', '—', 'row-total']
@@ -1024,6 +1028,38 @@
   /* ────────────────────────────────────────────
    * 9. 가이드 탭
    * ──────────────────────────────────────────── */
+  /* ────────────────────────────────────────────
+   * 9-B. 3회차 점검 결과(물건 상태 변동) · 정책 업데이트 렌더
+   * ──────────────────────────────────────────── */
+  function renderRoundUpdate() {
+    var el = $('#roundUpdate');
+    var ru = D.roundUpdate;
+    if (!el || !ru) return;
+    var ch = (ru.changes || []).map(function (c) {
+      return '<li><button type="button" class="ru-link" data-ru-open="' + esc(c.id) + '"><b>' + esc(c.caseNo) + '</b> ' + esc(c.name) + '</button><span>' + esc(c.text) + '</span></li>';
+    }).join('');
+    var ad = (ru.added || []).map(function (c) {
+      return '<li><button type="button" class="ru-link is-new" data-ru-open="' + esc(c.id) + '"><b>' + esc(c.caseNo) + '</b> ' + esc(c.name) + '</button><span>' + esc(c.text) + '</span></li>';
+    }).join('');
+    var nt = (ru.noted || []).map(function (c) {
+      return '<li class="ru-noted"><b>' + esc(c.caseNo) + '</b> ' + esc(c.name) + '<span>' + esc(c.text) + '</span></li>';
+    }).join('');
+    el.innerHTML = '<div class="ru-head"><span class="ru-badge">' + esc(ru.round) + '</span><div><h3>🔄 ' + esc(ru.date) + ' 경매 물건 상태 점검 — ' + esc(ru.headline) + '</h3><p>' + esc(ru.checked) + ' 기준 · 기존 32건 전수 재조회(변동 없음 ' + esc(ru.unchanged) + '건)</p></div></div>' +
+      '<ul class="ru-list"><li class="ru-sub">변동 ' + (ru.changes || []).length + '건</li>' + ch + ad + '<li class="ru-sub">참고(미수록) ' + (ru.noted || []).length + '건</li>' + nt + '</ul>' +
+      '<p class="hint">목록 조회 수치 기준이며 권리·계통연계·구조안전·현황조사서 원문은 미확인입니다. 상세 사유·매각허가 여부 등은 법원 공고문으로 확인하세요.</p>';
+  }
+  function renderPolicyUpdates() {
+    var el = $('#policyUpdates');
+    if (!el || !D.policyUpdates) return;
+    el.innerHTML = D.policyUpdates.map(function (u) {
+      return '<article class="pu-card tone-' + esc(u.tone) + '" data-policy="' + esc(u.id) + '">' +
+        '<div class="pu-head"><span class="pu-date">' + esc(u.date) + '</span><span class="pu-tag">' + esc(u.tag) + '</span></div>' +
+        '<h3>' + esc(u.title) + '</h3>' +
+        '<ul>' + u.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+        '<p class="pu-src">출처: ' + esc(u.source) + '</p>' +
+      '</article>';
+    }).join('');
+  }
   function renderGuide() {
     var wrap = $('#guideList');
     if (wrap) {
@@ -1455,6 +1491,8 @@
     initSimListingSelect();
     initSimInputs();
     initSimDefault();
+    renderRoundUpdate();
+    renderPolicyUpdates();
     renderGuide();
     initGuide();
     initRisk();
